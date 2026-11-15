@@ -11,7 +11,7 @@ kotlin {
     jvmToolchain(17)
 
     android {
-        namespace = "com.examelon.app.ui"
+        namespace = "app.examelon.ui"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         withHostTest {}

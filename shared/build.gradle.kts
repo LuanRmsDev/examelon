@@ -10,7 +10,7 @@ kotlin {
     jvmToolchain(17)
 
     android {
-        namespace = "com.examelon.shared"
+        namespace = "app.examelon.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         withHostTest {}

@@ -5,7 +5,7 @@ plugins {
     application
 }
 
-group = "com.examelon"
+group = "app.examelon"
 version = "0.1.0"
 
 kotlin {
@@ -13,7 +13,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("com.examelon.server.ApplicationKt")
+    mainClass.set("app.examelon.server.ApplicationKt")
 }
 
 ktor {
