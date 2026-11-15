@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 343 52" role="img" aria-label="Examelon">
+  <title>Examelon</title>
+  <g fill="none" stroke="#14231C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 40 H35.5 A15.5 15.5 0 1 0 31.9 50"/>
+    <path d="M50.5 24.5 L75.5 55.5 M75.5 24.5 L50.5 55.5"/>
+    <circle cx="106" cy="40" r="15.5"/><path d="M121.5 24.5 V55.5"/>
+    <path d="M136.5 55.5 V36 A12.5 12.5 0 0 1 161.5 36 V55.5 M161.5 36 A12.5 12.5 0 0 1 186.5 36 V55.5"/>
+    <path d="M201.5 40 H232.5 A15.5 15.5 0 1 0 228.9 50"/>
+    <path d="M247.5 12.5 V55.5"/>
+    <circle cx="278" cy="40" r="15.5"/>
+    <path d="M308.5 55.5 V36 A12.5 12.5 0 0 1 333.5 36 V55.5"/>
+  </g>
+</svg>

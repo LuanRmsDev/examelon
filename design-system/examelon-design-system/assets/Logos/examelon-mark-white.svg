@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 24 108 92" role="img" aria-label="Examelon">
+  <title>Examelon</title>
+  <defs><mask id="m"><rect x="0" y="0" width="120" height="120" fill="#fff"/><circle cx="87" cy="53" r="8.5" fill="#000"/><path d="M104 65.5 C99.5 68.5 95 69.5 90.5 69" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></mask></defs>
+  <g mask="url(#m)"><g fill="#FFFFFF">
+    <path d="M18 76 C18 51 37 34 60 34 C69 34 75 33 79.5 30.5 Q83 28.8 85.5 31.5 C94 41 102 51 107 61 Q108.5 64 106 66 C99.5 72 92 76 82 76 Z"/>
+    <rect x="36" y="68" width="10" height="20" rx="5"/>
+    <rect x="66" y="68" width="10" height="20" rx="5"/>
+  </g>
+  <path d="M20 72 C14 78 12 85 12 92 A16 16 0 0 0 28 108 A14 14 0 0 0 42 94 A11 11 0 0 0 31 83 A8 8 0 0 0 23 91 A5.5 5.5 0 0 0 28.5 96.5" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 65.5 C99.5 68.5 95 69.5 90.5 69" fill="none" stroke="none" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="87" cy="53" r="8.5" fill="none"/>
+  <circle cx="89.6" cy="52" r="3.8" fill="none"/></g>
+  <circle cx="89.6" cy="52" r="3.8" fill="#FFFFFF"/>
+</svg>

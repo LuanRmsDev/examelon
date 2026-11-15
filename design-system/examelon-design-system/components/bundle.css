@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap");
+
+/* Examelon component styles. Every value comes from tokens.css (tokens.json); prefix ex- */
+
+body { margin: 0; font-family: var(--font-text); font-size: 15px; line-height: 22px; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.ex-stage { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
+.ex-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); max-width: 420px; }
+.ex-num { font-variant-numeric: tabular-nums; }
+
+/* Icon: an Icons-group SVG used as a mask, so it takes currentColor. Set --ex-icon: url(...) */
+.ex-icon { display: inline-block; flex: none; width: var(--size-icon); height: var(--size-icon); background: currentColor; -webkit-mask: var(--ex-icon) center / contain no-repeat; mask: var(--ex-icon) center / contain no-repeat; }
+.ex-icon-sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+/* Button */
+.ex-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--size-tap); padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid transparent; font: 600 15px/22px var(--font-text); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.ex-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ex-btn-primary { background: var(--brand); color: var(--on-brand); }
+.ex-btn-primary:hover, .ex-btn-primary.is-pressed { background: var(--brand-strong); }
+.ex-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+.ex-btn-quiet { background: transparent; color: var(--brand); padding: 0 var(--space-3); }
+.ex-btn-exam { background: var(--exam); color: var(--on-exam); }
+.ex-btn-block { width: 100%; }
+.ex-btn[disabled], .ex-btn.is-disabled { background: var(--surface-sunken); color: var(--ink-subtle); border-color: transparent; cursor: not-allowed; }
+
+/* Skill chip */
+.ex-chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 36px; padding: 0 var(--space-3) 0 10px; border-radius: var(--radius-pill); border: 1px solid transparent; font: 600 13px/18px var(--font-text); letter-spacing: .01em; cursor: pointer; }
+.ex-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ex-chip.is-selected { color: var(--on-skill); }
+.ex-chip-listening { background: var(--skill-listening-soft); color: var(--skill-listening); }
+.ex-chip-speaking { background: var(--skill-speaking-soft); color: var(--skill-speaking); }
+.ex-chip-reading { background: var(--skill-reading-soft); color: var(--skill-reading); }
+.ex-chip-writing { background: var(--skill-writing-soft); color: var(--skill-writing); }
+.ex-chip-grammar { background: var(--skill-grammar-soft); color: var(--skill-grammar); }
+.ex-chip-vocabulary { background: var(--skill-vocabulary-soft); color: var(--skill-vocabulary); }
+.ex-chip-listening.is-selected { background: var(--skill-listening); color: var(--on-skill); }
+.ex-chip-speaking.is-selected { background: var(--skill-speaking); color: var(--on-skill); }
+.ex-chip-reading.is-selected { background: var(--skill-reading); color: var(--on-skill); }
+.ex-chip-writing.is-selected { background: var(--skill-writing); color: var(--on-skill); }
+.ex-chip-grammar.is-selected { background: var(--skill-grammar); color: var(--on-skill); }
+.ex-chip-vocabulary.is-selected { background: var(--skill-vocabulary); color: var(--on-skill); }
+
+/* Exam tag */
+.ex-tag { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--border-strong); color: var(--ink-muted); font: 600 12px/16px var(--font-text); letter-spacing: .01em; white-space: nowrap; }
+.ex-tag-target { background: var(--exam-soft); border-color: transparent; color: var(--on-exam-soft); }
+
+/* Level badge (CEFR) */
+.ex-level { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font: 700 14px/18px var(--font-display); letter-spacing: .01em; border: 1.5px solid transparent; }
+.ex-level-a1 { background: var(--level-a1); color: var(--on-level-a1); }
+.ex-level-a2 { background: var(--level-a2); color: var(--on-level-a2); }
+.ex-level-b1 { background: var(--level-b1); color: var(--on-level-b1); }
+.ex-level-b2 { background: var(--level-b2); color: var(--on-level-b2); }
+.ex-level-c1 { background: var(--level-c1); color: var(--on-level-c1); }
+.ex-level-c2 { background: var(--level-c2); color: var(--on-level-c2); }
+.ex-level.is-provisional { background: var(--surface); color: var(--ink); border: 1.5px dashed var(--border-strong); }
+.ex-level.is-provisional small { font: 400 12px/16px var(--font-text); color: var(--ink-muted); }
+.ex-level-lg { height: 40px; min-width: 64px; font-size: 20px; line-height: 24px; padding: 0 var(--space-4); }
+
+/* Card + skill level card */
+.ex-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-4); }
+.ex-skillcard { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; }
+.ex-skillcard-tile { width: 44px; height: 44px; border-radius: var(--radius-md); display: grid; place-items: center; }
+.ex-skillcard h3 { margin: 0; font: 650 17px/22px var(--font-display); color: var(--ink); }
+.ex-skillcard p { margin: 2px 0 0; font: 400 12px/16px var(--font-text); color: var(--ink-muted); }
+.ex-skillcard-meter { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.ex-track { height: 8px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
+.ex-track > span { display: block; height: 100%; border-radius: var(--radius-pill); }
+.ex-meter-row { display: flex; justify-content: space-between; font: 400 12px/16px var(--font-text); color: var(--ink-subtle); }
+
+/* Answer option */
+.ex-option { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font: 400 15px/22px var(--font-text); text-align: left; width: 100%; box-sizing: border-box; cursor: pointer; }
+.ex-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ex-option-key { flex: none; width: 28px; height: 28px; border-radius: var(--radius-pill); display: grid; place-items: center; border: 1.5px solid var(--border-strong); font: 700 13px/1 var(--font-display); color: var(--ink-muted); box-sizing: border-box; }
+.ex-option-text { flex: 1; }
+.ex-option-note { flex: none; font: 600 12px/16px var(--font-text); }
+.ex-option.is-selected { background: var(--brand-soft); border: 2px solid var(--brand); padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); }
+.ex-option.is-selected .ex-option-key { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.ex-option.is-correct { background: var(--success-soft); border: 2px solid var(--success); padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); }
+.ex-option.is-correct .ex-option-key { background: var(--success); border-color: var(--success); color: var(--on-success); }
+.ex-option.is-correct .ex-option-note { color: var(--success); }
+.ex-option.is-incorrect { background: var(--danger-soft); border: 2px dashed var(--danger); padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); }
+.ex-option.is-incorrect .ex-option-key { background: var(--surface); border: 2px solid var(--danger); color: var(--danger); }
+.ex-option.is-incorrect .ex-option-text { text-decoration: line-through; text-decoration-thickness: 1px; }
+.ex-option.is-incorrect .ex-option-note { color: var(--danger); }
+
+/* Record button (speaking) */
+.ex-record { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); font: 600 13px/18px var(--font-text); color: var(--ink-muted); }
+.ex-record-btn { width: var(--size-record); height: var(--size-record); border-radius: var(--radius-pill); border: 0; display: grid; place-items: center; cursor: pointer; background: var(--brand); color: var(--on-brand); box-shadow: var(--shadow-md); }
+.ex-record-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.ex-record-btn .ex-icon { width: 32px; height: 32px; }
+.ex-record.is-recording .ex-record-btn { background: var(--danger); color: var(--on-danger); box-shadow: 0 0 0 6px var(--danger-soft), var(--shadow-md); }
+.ex-record-stop { width: 22px; height: 22px; border-radius: var(--radius-sm); background: currentColor; }
+.ex-record.is-recording .ex-record-time { color: var(--danger); }
+.ex-record.is-done .ex-record-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); box-shadow: none; }
+
+/* Exam header (exam mode chrome) */
+.ex-examhead { background: var(--exam); color: var(--on-exam); padding: var(--space-3) var(--space-4) var(--space-4); display: grid; grid-template-columns: 1fr auto; gap: var(--space-3) var(--space-4); align-items: center; }
+.ex-examhead-title { font: 650 17px/22px var(--font-display); margin: 0; }
+.ex-examhead-sub { font: 400 12px/16px var(--font-text); margin: 2px 0 0; }
+.ex-timer { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--exam-raised); color: var(--on-exam); font: 700 15px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ex-timer.is-low { background: var(--sun); color: var(--on-sun); }
+.ex-steps { grid-column: 1 / -1; display: flex; gap: 4px; }
+.ex-steps > span { flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--exam-track); }
+.ex-steps > span.is-done { background: var(--on-exam); }
