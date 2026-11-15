@@ -1,0 +1,68 @@
+# ---------- OS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# ---------- Gradle / Kotlin ----------
+.gradle/
+build/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+*.hprof
+*.log
+
+# ---------- IDEs ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+.fleet/
+*.swp
+*~
+
+# ---------- Android ----------
+local.properties
+*.apk
+*.aab
+*.ap_
+captures/
+.cxx/
+.externalNativeBuild/
+.navigation/
+
+# ---------- iOS / Xcode ----------
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+iosApp/Pods/
+iosApp/build/
+*.ipa
+*.dSYM.zip
+*.dSYM/
+
+# ---------- fastlane (store uploads) ----------
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+# ---------- Secrets — never commit; use CI secrets instead ----------
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+secrets.properties
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*service-account*.json
