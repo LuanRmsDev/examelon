@@ -73,8 +73,34 @@ jobs:
       - name: Test shared code on iOS simulator
         run: ./gradlew :shared:iosSimulatorArm64Test
 
-      - name: Build iOS framework
-        run: ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+      - name: Build iOS app (simulator, unsigned)
+        run: |
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+            -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath iosApp/build/DerivedData \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
 
-      # TODO: once iosApp/ (Xcode wrapper) exists, build it with xcodebuild,
-      # then add signing + TestFlight upload (e.g. fastlane) for releases.
+      # TODO (release): add signing + TestFlight upload (e.g. fastlane).
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build web app (Wasm)
+        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: examelon-web
+          path: composeApp/build/dist/wasmJs/productionExecutable/
+
+      # TODO (release): deploy the folder above to static hosting
+      # (GitHub Pages, Cloudflare Pages, Firebase Hosting, ...).

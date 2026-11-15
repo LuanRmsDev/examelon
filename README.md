@@ -9,9 +9,9 @@ Product and architecture docs: [docs/README.md](docs/README.md) (start there).
 | Path | What | CI workflow |
 | --- | --- | --- |
 | `shared/` | KMP module: domain models, validation, objective scoring, API types. Used by the apps **and** the server. | both |
-| `composeApp/` | Compose Multiplatform UI shared by Android and iOS | `app.yml` |
+| `composeApp/` | Compose Multiplatform UI shared by Android, iOS and web | `app.yml` |
 | `androidApp/` | Android application entry point | `app.yml` |
-| `iosApp/` | Xcode wrapper (not created yet) | `app.yml` |
+| `iosApp/` | Xcode wrapper (SwiftUI host for the Compose UI) | `app.yml` |
 | `server/` | Ktor backend | `backend.yml` |
 | `design-system/` | Design tokens, components, logos, app icons | — |
 | `docs/` | Product context pack | — |
@@ -25,6 +25,7 @@ Each workflow runs only when its paths change. A change to `shared/` or the Grad
 ./gradlew :server:test                     # backend tests
 ./gradlew :androidApp:assembleDebug        # Android debug APK
 ./gradlew :androidApp:installDebug         # install on a connected device/emulator
+./gradlew :composeApp:wasmJsBrowserDevelopmentRun   # web app on http://localhost:3000
 ./gradlew :shared:allTests                 # shared tests on every target
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64   # iOS framework (needs Xcode)
 ```

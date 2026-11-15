@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
@@ -16,6 +18,8 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
     jvm() // used by :server
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs { browser() } // used by the web app
 
     sourceSets {
         commonMain.dependencies {
