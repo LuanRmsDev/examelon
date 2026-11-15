@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.examelon.app.android"
+    namespace = "app.examelon.android"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.examelon.app"
+        applicationId = "app.examelon"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
