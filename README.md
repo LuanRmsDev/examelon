@@ -21,7 +21,7 @@ Each workflow runs only when its paths change. A change to `shared/` or the Grad
 ## Common commands
 
 ```sh
-./gradlew :server:run                      # backend on http://localhost:8080 (GET /health)
+SUPABASE_URL=https://<project-ref>.supabase.co ./gradlew :server:run   # backend on http://localhost:8080 (GET /health, GET /v1/me)
 ./gradlew :server:test                     # backend tests
 ./gradlew :androidApp:assembleDebug        # Android debug APK
 ./gradlew :androidApp:installDebug         # install on a connected device/emulator
@@ -29,5 +29,7 @@ Each workflow runs only when its paths change. A change to `shared/` or the Grad
 ./gradlew :shared:allTests                 # shared tests on every target
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64   # iOS framework (needs Xcode)
 ```
+
+The backend checks Supabase Auth access tokens against the project's public signing keys, so `SUPABASE_URL` is the only setting it needs (no secret).
 
 Requirements: JDK 17+, Android SDK (compileSdk 37), and full Xcode for iOS.
