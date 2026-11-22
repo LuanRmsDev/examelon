@@ -5,5 +5,13 @@
 	<!-- Lets Compose render at 120 Hz on ProMotion displays -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Examelon listens to you repeat sentences so it can tell you how clearly you were understood.</string>
+	<!-- Lets debug builds reach the backend on this Mac (http://localhost:8080) -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 </dict>
 </plist>

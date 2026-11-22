@@ -1,0 +1,72 @@
+package app.examelon.server.listenrepeat
+
+import org.slf4j.LoggerFactory
+import java.nio.file.Files
+import java.util.concurrent.TimeUnit
+
+/** Turns a recording (16 kHz mono WAV) into the English text that was said. */
+fun interface Transcriber {
+    /** Returns the recognized text (empty when nothing intelligible was said). */
+    fun transcribe(wav: ByteArray): String
+}
+
+class TranscriptionException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
+/**
+ * Runs a local [whisper.cpp](https://github.com/ggml-org/whisper.cpp) `whisper-cli`. Free, offline, no API key.
+ *
+ * Settings: `WHISPER_MODEL` (path to a ggml model such as `ggml-base.en.bin`, required) and
+ * `WHISPER_CLI` (executable, default `whisper-cli`).
+ */
+class WhisperCliTranscriber(
+    private val executable: String,
+    private val modelPath: String,
+    private val timeoutSeconds: Long = 30,
+) : Transcriber {
+    override fun transcribe(wav: ByteArray): String {
+        val file = Files.createTempFile("examelon-attempt-", ".wav")
+        try {
+            Files.write(file, wav)
+            val process = try {
+                // -nt: no timestamps, -np: print only the result, -l en: the exercises are English.
+                ProcessBuilder(executable, "-m", modelPath, "-f", file.toString(), "-l", "en", "-nt", "-np")
+                    .redirectErrorStream(false)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start()
+            } catch (e: java.io.IOException) {
+                throw TranscriptionException("Could not start '$executable'. Is whisper.cpp installed?", e)
+            }
+            // Read before waiting so a full pipe cannot block the process.
+            val output = process.inputStream.bufferedReader().readText()
+            if (!process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) {
+                process.destroyForcibly()
+                throw TranscriptionException("Speech recognition timed out")
+            }
+            if (process.exitValue() != 0) throw TranscriptionException("whisper-cli exited with ${process.exitValue()}")
+            return clean(output)
+        } finally {
+            Files.deleteIfExists(file)
+        }
+    }
+
+    companion object {
+        private val log = LoggerFactory.getLogger(WhisperCliTranscriber::class.java)
+
+        /** Null when `WHISPER_MODEL` is not set. */
+        fun fromEnv(): Transcriber? {
+            val model = System.getenv("WHISPER_MODEL")?.takeIf { it.isNotBlank() }
+            if (model == null) {
+                log.warn("WHISPER_MODEL is not set: speaking attempts will be rejected. See README.")
+                return null
+            }
+            require(Files.isReadable(java.nio.file.Path.of(model))) { "WHISPER_MODEL file not found: $model" }
+            return WhisperCliTranscriber(System.getenv("WHISPER_CLI")?.takeIf { it.isNotBlank() } ?: "whisper-cli", model)
+        }
+
+        /** Drops whisper's non-speech markers such as `[BLANK_AUDIO]` or `(music)`. */
+        internal fun clean(raw: String): String =
+            raw.replace(Regex("\\[[^\\]]*]|\\([^)]*\\)|\\*[^*]*\\*"), " ")
+                .replace(Regex("\\s+"), " ")
+                .trim()
+    }
+}

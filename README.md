@@ -32,4 +32,25 @@ SUPABASE_URL=https://<project-ref>.supabase.co ./gradlew :server:run   # backend
 
 The backend checks Supabase Auth access tokens against the project's public signing keys, so `SUPABASE_URL` is the only setting it needs (no secret).
 
+## Listen & repeat (first feature)
+
+Home → **Listen & repeat**. Press Listen, then the microphone, say the sentence, and get an instant score. 200 CC0 clips (Mozilla Common Voice, 21 accents) are bundled in `server/src/main/resources/listen-repeat/`; see the README there.
+
+Scoring needs speech recognition on the backend, which runs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) locally (free, no API key). One-time setup:
+
+```sh
+brew install whisper-cpp
+mkdir -p ~/.examelon && curl -L -o ~/.examelon/ggml-base.en.bin \
+  https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+```
+
+Then run the backend with the model, and the web app in a second terminal:
+
+```sh
+SUPABASE_URL=https://<project-ref>.supabase.co WHISPER_MODEL=$HOME/.examelon/ggml-base.en.bin ./gradlew :server:run
+./gradlew :composeApp:wasmJsBrowserDevelopmentRun   # http://localhost:3000 (allow the microphone)
+```
+
+Without `WHISPER_MODEL` the backend still starts and plays clips, but scoring answers 503. On the Android emulator the app reaches the backend at `10.0.2.2:8080`; a physical device needs your computer's LAN address in `AppConfig.apiBaseUrl`. Set `WHISPER_CLI` if the binary is not `whisper-cli` on your PATH, and `CORS_ORIGINS` for a deployed web app.
+
 Requirements: JDK 17+, Android SDK (compileSdk 37), and full Xcode for iOS.
