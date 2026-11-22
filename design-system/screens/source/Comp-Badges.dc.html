@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badges and tags</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/fd21e79b5c08b7a0bb7667e1e11b06b5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<section data-theme="{{t.id}}" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">{{t.label}}</span>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Level badge · CEFR A1 to C2</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-a1); color: var(--on-level-a1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">A1</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-a2); color: var(--on-level-a2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">A2</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b1); color: var(--on-level-b1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B1</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-c1); color: var(--on-level-c1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">C1</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-c2); color: var(--on-level-c2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">C2</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Large and provisional</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 48px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 700">B2</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; box-sizing: border-box; border-radius: 999px; background: var(--surface); border: 1.5px dashed var(--border-strong); color: var(--ink); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B1<span style="font-family: var(--font-text); font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted)">Provisional</span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Tags · target exam and exam name</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--exam-soft); color: var(--on-exam-soft); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">Target</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--border-strong); color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">IELTS Academic</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--border-strong); color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">TOEFL iBT</span>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      themes: [
+        { id: 'light', label: 'Light' },
+        { id: 'dark', label: 'Dark' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

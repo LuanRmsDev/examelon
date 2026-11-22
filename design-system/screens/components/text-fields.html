@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text fields</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="width: 880px; height: 620px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+
+<section data-theme="light" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Light</span>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Default</span>
+<input type="email" placeholder="Email" aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Filled</span>
+<input type="email" value="maya@example.com" readonly aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Focused</span>
+<input type="email" value="maya@exa" readonly aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px; outline: 2px solid var(--focus-ring); outline-offset: 2px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Error</span>
+<input type="email" value="maya@" readonly aria-label="Email" aria-invalid="true" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 2px solid var(--danger); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--danger)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg>Enter a valid email address.</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Password</span>
+<span style="position: relative; display: block">
+<input type="password" value="examelon" readonly aria-label="Password" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 76px 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<button type="button" aria-label="Show password" style="position: absolute; top: 4px; right: 4px; height: 44px; min-width: 64px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--brand); font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer">Show</button>
+</span>
+</label>
+</section>
+
+<section data-theme="dark" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Dark</span>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Default</span>
+<input type="email" placeholder="Email" aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Filled</span>
+<input type="email" value="maya@example.com" readonly aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Focused</span>
+<input type="email" value="maya@exa" readonly aria-label="Email" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px; outline: 2px solid var(--focus-ring); outline-offset: 2px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Error</span>
+<input type="email" value="maya@" readonly aria-label="Email" aria-invalid="true" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border: 2px solid var(--danger); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--danger)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg>Enter a valid email address.</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Password</span>
+<span style="position: relative; display: block">
+<input type="password" value="examelon" readonly aria-label="Password" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 76px 0 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<button type="button" aria-label="Show password" style="position: absolute; top: 4px; right: 4px; height: 44px; min-width: 64px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--brand); font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer">Show</button>
+</span>
+</label>
+</section>
+
+</div>
+</body>
+</html>

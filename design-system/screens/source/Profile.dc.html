@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/fd21e79b5c08b7a0bb7667e1e11b06b5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main data-theme="{{theme}}" style="width: 390px; height: 980px; display: flex; flex-direction: column; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<div style="flex: 1; min-height: 0; overflow: hidden; box-sizing: border-box; padding: 56px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink)">Profile</h1>
+
+<div style="display: flex; align-items: center; gap: 16px">
+<span aria-hidden="true" style="flex: none; width: 64px; height: 64px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--on-brand-soft); font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 700">MS</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 650; color: var(--ink)">Maya Santos</span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">maya@example.com</span>
+</div>
+</div>
+
+<section aria-labelledby="details-title" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="details-title" style="margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink)">Your details</h2>
+<ul style="list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<li><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Native language</span><span style="color: var(--ink-muted)">Portuguese</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+<li style="border-top: 1px solid var(--border)"><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Target exam</span><span style="color: var(--ink-muted)">IELTS Academic</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+<li style="border-top: 1px solid var(--border)"><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Target score</span><span style="color: var(--ink-muted)">Band 7.5</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+<li style="border-top: 1px solid var(--border)"><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Exam date</span><span style="color: var(--ink-muted)">Mar 14, 2027</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="appearance-title" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="appearance-title" style="margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink)">Appearance</h2>
+<div role="radiogroup" aria-labelledby="appearance-title" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--surface-sunken); border-radius: 12px">
+<button type="button" role="radio" aria-checked="{{system.checked}}" onClick="{{system.pick}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border: 0; border-radius: 9px; background: {{system.bg}}; box-shadow: {{system.shadow}}; color: {{system.color}}; font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>System</button>
+<button type="button" role="radio" aria-checked="{{light.checked}}" onClick="{{light.pick}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border: 0; border-radius: 9px; background: {{light.bg}}; box-shadow: {{light.shadow}}; color: {{light.color}}; font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg>Light</button>
+<button type="button" role="radio" aria-checked="{{dark.checked}}" onClick="{{dark.pick}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border: 0; border-radius: 9px; background: {{dark.bg}}; box-shadow: {{dark.shadow}}; color: {{dark.color}}; font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>Dark</button>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-muted)">System follows your device setting.</p>
+</section>
+
+<section aria-labelledby="legal-title" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="legal-title" style="margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink)">Legal</h2>
+<ul style="list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<li><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Terms of Service</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+<li style="border-top: 1px solid var(--border)"><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Privacy Policy</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+<li style="border-top: 1px solid var(--border)"><a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Open-source licenses</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+</ul>
+</section>
+
+<a href="{{logoutHref}}" style="display: flex; align-items: center; justify-content: center; height: 48px; box-sizing: border-box; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 15px; line-height: 22px; font-weight: 600; text-decoration: none">Log out</a>
+</div>
+<dc-import name="TabBar" active="profile" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var device = this.props.theme ?? 'light';
+    var appearance = (this.state && this.state.appearance) || 'system';
+    var theme = appearance === 'system' ? device : appearance;
+    var self = this;
+    var option = function (key) {
+      var on = appearance === key;
+      return {
+        checked: on ? 'true' : 'false',
+        pick: function () { self.setState({ appearance: key }); },
+        bg: on ? 'var(--surface)' : 'transparent',
+        shadow: on ? 'var(--shadow-sm)' : 'none',
+        color: on ? 'var(--ink)' : 'var(--ink-muted)'
+      };
+    };
+    return {
+      theme: theme,
+      system: option('system'),
+      light: option('light'),
+      dark: option('dark'),
+      logoutHref: theme === 'dark' ? 'SignIn-Dark.dc.html' : 'Main.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

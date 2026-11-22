@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tests, web</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/fd21e79b5c08b7a0bb7667e1e11b06b5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--canvas); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+<div style="flex: 1 1 240px; max-width: 100%; background: var(--surface); border-right: 1px solid var(--border)">
+<dc-import name="WebSidebar" active="tests" theme="{{theme}}" hint-size="240px,320px"></dc-import>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 48px 48px 64px">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: var(--font-display); font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink)">Tests</h1>
+<p style="margin: 0; font-size: 17px; line-height: 27px; color: var(--ink-muted)">Mock tests that follow each exam’s format.</p>
+</header>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">TOEFL iBT</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Score 1–6</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">IELTS Academic</span><span style="flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--exam-soft); color: var(--on-exam-soft); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">Target</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Band 0–9</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">IELTS General Training</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Band 0–9</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">Cambridge B2 First</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Cambridge English Scale</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">Cambridge C1 Advanced</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Cambridge English Scale</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">Cambridge C2 Proficiency</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Cambridge English Scale</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">TOEIC Listening &amp; Reading</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">2 skills · Score 10–990</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">Duolingo English Test</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">Adaptive · Score 10–160</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">PTE Academic</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">4 skills · Score 10–90</span>
+</a></li>
+<li><a href="#" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600">SVAR Spoken English</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">Speaking only · 6 subscores</span>
+</a></li>
+</ul>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      theme: this.props.theme ?? 'light'
+    };
+  }
+}
+</script>
+</body>
+</html>

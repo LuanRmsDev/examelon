@@ -1,0 +1,162 @@
+/* Examelon — app screen tokens, generated from the Examelon design system tokens.json */
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f7f6f1;
+  --surface: #ffffff;
+  --surface-sunken: #efeee7;
+  --border: #e2e1d8;
+  --border-strong: #858f89;
+  --ink: #14231c;
+  --ink-muted: #4a5a52;
+  --ink-subtle: #5f6c66;
+  --brand: #1e7b4f;
+  --brand-strong: #17603e;
+  --on-brand: #ffffff;
+  --brand-soft: #e2f1e8;
+  --on-brand-soft: #145236;
+  --sun: #f2b33d;
+  --on-sun: #14231c;
+  --sun-soft: #fcefd2;
+  --on-sun-soft: #704a00;
+  --exam: #1d2b4f;
+  --on-exam: #ffffff;
+  --exam-raised: rgba(255, 255, 255, 0.14);
+  --exam-track: rgba(255, 255, 255, 0.30);
+  --exam-soft: #e5e9f3;
+  --on-exam-soft: #1d2b4f;
+  --skill-listening: #6447d6;
+  --skill-listening-soft: #eeeafc;
+  --skill-speaking: #c13d22;
+  --skill-speaking-soft: #fce9e4;
+  --skill-reading: #2560c4;
+  --skill-reading-soft: #e6eefb;
+  --skill-writing: #ad3780;
+  --skill-writing-soft: #f9e7f1;
+  --skill-grammar: #0a7488;
+  --skill-grammar-soft: #e0f2f5;
+  --skill-vocabulary: #8f5c08;
+  --skill-vocabulary-soft: #f7eedb;
+  --on-skill: #ffffff;
+  --level-a1: #f2b33d;
+  --level-a2: #d2b23a;
+  --level-b1: #a3ae3e;
+  --level-b2: #347a3d;
+  --level-c1: #1e7b4f;
+  --level-c2: #0f4d38;
+  --on-level-a1: #14231c;
+  --on-level-a2: #14231c;
+  --on-level-b1: #14231c;
+  --on-level-b2: #ffffff;
+  --on-level-c1: #ffffff;
+  --on-level-c2: #ffffff;
+  --success: #0e5a33;
+  --on-success: #ffffff;
+  --success-soft: #e3f3e9;
+  --warning: #975a00;
+  --warning-soft: #fbf0da;
+  --danger: #c2342b;
+  --on-danger: #ffffff;
+  --danger-soft: #fbe6e3;
+  --info: #2560c4;
+  --focus-ring: #2560c4;
+  --scrim: rgba(15, 23, 20, 0.56);
+  --shadow-sm: 0 1px 2px rgba(20, 35, 28, 0.08);
+  --shadow-md: 0 6px 16px rgba(20, 35, 28, 0.10);
+  --shadow-lg: 0 16px 40px rgba(20, 35, 28, 0.16);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0f1714;
+  --surface: #17221d;
+  --surface-sunken: #0b120f;
+  --border: #2a3832;
+  --border-strong: #6a7a72;
+  --ink: #eef1ec;
+  --ink-muted: #aab7b0;
+  --ink-subtle: #8e9c95;
+  --brand: #4cc38a;
+  --brand-strong: #74d6a5;
+  --on-brand: #06180f;
+  --brand-soft: #173a2b;
+  --on-brand-soft: #a9e8c7;
+  --sun: #f5c25e;
+  --on-sun: #14231c;
+  --sun-soft: #3a2d10;
+  --on-sun-soft: #f6d58e;
+  --exam: #2c3e6b;
+  --on-exam: #ffffff;
+  --exam-raised: rgba(255, 255, 255, 0.14);
+  --exam-track: rgba(255, 255, 255, 0.30);
+  --exam-soft: #1a2541;
+  --on-exam-soft: #c5d1f0;
+  --skill-listening: #ae9cff;
+  --skill-listening-soft: #2a2450;
+  --skill-speaking: #ff917a;
+  --skill-speaking-soft: #3d1f18;
+  --skill-reading: #82b0ff;
+  --skill-reading-soft: #172b49;
+  --skill-writing: #f290c8;
+  --skill-writing-soft: #3b1b2e;
+  --skill-grammar: #5fcfe2;
+  --skill-grammar-soft: #11333b;
+  --skill-vocabulary: #e9b65c;
+  --skill-vocabulary-soft: #3a2c12;
+  --on-skill: #0f1714;
+  --level-a1: #f2b33d;
+  --level-a2: #d9be4c;
+  --level-b1: #b0c655;
+  --level-b2: #7cc86c;
+  --level-c1: #4cc38a;
+  --level-c2: #3dd9a8;
+  --on-level-a1: #0f1714;
+  --on-level-a2: #0f1714;
+  --on-level-b1: #0f1714;
+  --on-level-b2: #0f1714;
+  --on-level-c1: #0f1714;
+  --on-level-c2: #0f1714;
+  --success: #9aedbf;
+  --on-success: #06180f;
+  --success-soft: #14301f;
+  --warning: #f2b54e;
+  --warning-soft: #33270f;
+  --danger: #f26b60;
+  --on-danger: #1a0806;
+  --danger-soft: #3a1a17;
+  --info: #82b0ff;
+  --focus-ring: #82b0ff;
+  --scrim: rgba(0, 0, 0, 0.64);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.60);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --size-tap: 48px;
+  --size-icon: 24px;
+  --size-icon-sm: 16px;
+  --size-record: 72px;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Base rules for screens: placeholders, links and the focus ring (README: Color) */
+[data-theme] input::placeholder { color: var(--ink-subtle); opacity: 1; }
+[data-theme] a { color: var(--brand); }
+[data-theme] a:hover { color: var(--brand-strong); }
+[data-theme] a:focus-visible, [data-theme] button:focus-visible, [data-theme] input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

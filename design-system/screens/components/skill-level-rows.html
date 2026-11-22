@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill level rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="width: 880px; height: 400px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+
+<section data-theme="light" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Light</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Skill icon in its color, skill name, level badge</span>
+<ul style="list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px">
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-listening)"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><path d="M4 15.5A2.5 2.5 0 0 1 6.5 13H8v7H6.5A2.5 2.5 0 0 1 4 17.5z"></path><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5H16v7h1.5a2.5 2.5 0 0 0 2.5-2.5z"></path></svg>
+<span style="flex: 1">Listening</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-speaking)"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg>
+<span style="flex: 1">Speaking</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b1); color: var(--on-level-b1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B1</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-reading)"><path d="M12 7c-2.5-1.6-5.5-2-9-1.5v13c3.5-.5 6.5 0 9 1.5 2.5-1.5 5.5-2 9-1.5v-13C17.5 5 14.5 5.4 12 7z"></path><path d="M12 7v13"></path></svg>
+<span style="flex: 1">Reading</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-c1); color: var(--on-level-c1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">C1</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-writing)"><path d="M16 4.5l3.5 3.5L9 18.5 4.5 19.5 5.5 15z"></path><path d="M13.5 7l3.5 3.5"></path></svg>
+<span style="flex: 1">Writing</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-grammar)"><path d="M3 19L7.5 5 12 19"></path><path d="M4.6 14h5.8"></path><circle cx="17.5" cy="15.5" r="3.5"></circle><path d="M21 12v7"></path></svg>
+<span style="flex: 1">Grammar</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-vocabulary)"><rect x="3" y="8" width="13" height="13" rx="2"></rect><path d="M7.5 4h10A2.5 2.5 0 0 1 20 6.5v10"></path><path d="M6.5 12.5h6"></path><path d="M6.5 16.5h3.5"></path></svg>
+<span style="flex: 1">Vocabulary</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+</ul>
+</div>
+</section>
+
+<section data-theme="dark" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Dark</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Skill icon in its color, skill name, level badge</span>
+<ul style="list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px">
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-listening)"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><path d="M4 15.5A2.5 2.5 0 0 1 6.5 13H8v7H6.5A2.5 2.5 0 0 1 4 17.5z"></path><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5H16v7h1.5a2.5 2.5 0 0 0 2.5-2.5z"></path></svg>
+<span style="flex: 1">Listening</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-speaking)"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg>
+<span style="flex: 1">Speaking</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b1); color: var(--on-level-b1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B1</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-reading)"><path d="M12 7c-2.5-1.6-5.5-2-9-1.5v13c3.5-.5 6.5 0 9 1.5 2.5-1.5 5.5-2 9-1.5v-13C17.5 5 14.5 5.4 12 7z"></path><path d="M12 7v13"></path></svg>
+<span style="flex: 1">Reading</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-c1); color: var(--on-level-c1); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">C1</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-writing)"><path d="M16 4.5l3.5 3.5L9 18.5 4.5 19.5 5.5 15z"></path><path d="M13.5 7l3.5 3.5"></path></svg>
+<span style="flex: 1">Writing</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-grammar)"><path d="M3 19L7.5 5 12 19"></path><path d="M4.6 14h5.8"></path><circle cx="17.5" cy="15.5" r="3.5"></circle><path d="M21 12v7"></path></svg>
+<span style="flex: 1">Grammar</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+<li style="display: flex; align-items: center; gap: 12px; height: 34px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--skill-vocabulary)"><rect x="3" y="8" width="13" height="13" rx="2"></rect><path d="M7.5 4h10A2.5 2.5 0 0 1 20 6.5v10"></path><path d="M6.5 12.5h6"></path><path d="M6.5 16.5h3.5"></path></svg>
+<span style="flex: 1">Vocabulary</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--level-b2); color: var(--on-level-b2); font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700">B2</span>
+</li>
+</ul>
+</div>
+</section>
+
+</div>
+</body>
+</html>

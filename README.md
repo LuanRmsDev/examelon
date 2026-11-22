@@ -13,7 +13,7 @@ Product and architecture docs: [docs/README.md](docs/README.md) (start there).
 | `androidApp/` | Android application entry point | `app.yml` |
 | `iosApp/` | Xcode wrapper (SwiftUI host for the Compose UI) | `app.yml` |
 | `server/` | Ktor backend | `backend.yml` |
-| `design-system/` | Design tokens, components, logos, app icons | — |
+| `design-system/` | Tokens, components, screens, logos, app icons (start at `design-system/CLAUDE.md`) | — |
 | `docs/` | Product context pack | — |
 
 Each workflow runs only when its paths change. A change to `shared/` or the Gradle build runs both.
