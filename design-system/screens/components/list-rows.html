@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../screens.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div style="width: 880px; height: 600px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: var(--font-text); font-size: 15px; line-height: 22px">
+
+<section data-theme="light" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Light</span>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Section header</span>
+<h2 style="margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink)">Your details</h2>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Navigation row · icon, title, description</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--on-brand-soft)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"></path><path d="M17.5 6.5v11"></path><path d="M3.5 9.5v5"></path><path d="M20.5 9.5v5"></path><path d="M6.5 12h11"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">Practice a skill</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted)">Listening, speaking, grammar and more</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Exam row · with target tag</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 10px 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">IELTS Academic</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted)">4 skills · Band 0–9</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--exam-soft); color: var(--on-exam-soft); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">Target</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Value row · label and current value</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Target exam</span><span style="color: var(--ink-muted)">IELTS Academic</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Simple row</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Privacy Policy</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+</section>
+
+<section data-theme="dark" style="box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; background: var(--canvas); color: var(--ink)">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-subtle)">Dark</span>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Section header</span>
+<h2 style="margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink)">Your details</h2>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Navigation row · icon, title, description</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--on-brand-soft)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"></path><path d="M17.5 6.5v11"></path><path d="M3.5 9.5v5"></path><path d="M20.5 9.5v5"></path><path d="M6.5 12h11"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">Practice a skill</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted)">Listening, speaking, grammar and more</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Exam row · with target tag</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 58px; box-sizing: border-box; padding: 10px 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">IELTS Academic</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted)">4 skills · Band 0–9</span></span>
+<span style="flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--exam-soft); color: var(--on-exam-soft); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em">Target</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Value row · label and current value</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Target exam</span><span style="color: var(--ink-muted)">IELTS Academic</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted)">Simple row</span>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden">
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 0 16px; text-decoration: none; color: var(--ink)">
+<span style="flex: 1">Privacy Policy</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--ink-subtle)"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+</section>
+
+</div>
+</body>
+</html>

@@ -4,7 +4,7 @@ Every launcher, store and system icon for Android and iOS, generated from the Ex
 
 ## Android
 
-Copy `android/app/src/main/res/` into your Android module's `res` folder (in a Kotlin Multiplatform project: `composeApp/src/androidMain/res/`). It merges with what is there and replaces the default launcher icons.
+Copy `android/app/src/main/res` into your Android module's `res` folder (in a Kotlin Multiplatform project: `composeApp/src/androidMain/res/`). It merges with what is there and replaces the default launcher icons.
 
 | File | What it is |
 | --- | --- |
@@ -57,7 +57,7 @@ Notifications: `setSmallIcon(R.drawable.ic_stat_examelon)` and `setColor(0xFF1E7
 | iPad Pro app | 83.5 | 167 |
 | App Store | 1024 | 1024 |
 
-**Liquid Glass (Icon Composer, Xcode 26 and later):** `ios/IconComposer-layers/` has the mark split into full-canvas (1024×1024) SVG layers: `1-body.svg`, `2-eye.svg`, `3-smile.svg`, plus `mono-mark.svg`. In Icon Composer, set the background to the solid color `#1E7B4F`, drag in the three layers, put each in its own group (glass settings apply per group), and keep the eye and smile flat or lightly glassed so the face stays crisp. Save the `.icon` file into your project and set it as the app icon.
+**Liquid Glass (Icon Composer, Xcode 26 and later):** `ios/IconComposer-layers` has the mark split into full-canvas (1024×1024) SVG layers: `1-body.svg`, `2-eye.svg`, `3-smile.svg`, plus `mono-mark.svg`. In Icon Composer, set the background to the solid color `#1E7B4F`, drag in the three layers, put each in its own group (glass settings apply per group), and keep the eye and smile flat or lightly glassed so the face stays crisp. Save the `.icon` file into your project and set it as the app icon.
 
 ## Colors
 

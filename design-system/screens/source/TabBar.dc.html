@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottom navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/fd21e79b5c08b7a0bb7667e1e11b06b5">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="width: 390px; box-sizing: border-box; padding: 8px 8px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--border); font-family: var(--font-text); color: var(--ink-muted)">
+<a href="{{home.href}}" aria-current="{{home.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 52px; text-decoration: none; color: {{home.color}}">
+<span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 28px; border-radius: 999px; background: {{home.bg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z"></path></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Home</span>
+</a>
+<a href="{{tests.href}}" aria-current="{{tests.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 52px; text-decoration: none; color: {{tests.color}}">
+<span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 28px; border-radius: 999px; background: {{tests.bg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 9.5v4l2.5 2"></path><path d="M9.5 2.5h5"></path><path d="M18.5 6l1.5-1.5"></path></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Tests</span>
+</a>
+<a href="{{practice.href}}" aria-current="{{practice.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 52px; text-decoration: none; color: {{practice.color}}">
+<span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 28px; border-radius: 999px; background: {{practice.bg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"></path><path d="M17.5 6.5v11"></path><path d="M3.5 9.5v5"></path><path d="M20.5 9.5v5"></path><path d="M6.5 12h11"></path></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Practice</span>
+</a>
+<a href="{{profile.href}}" aria-current="{{profile.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 52px; text-decoration: none; color: {{profile.color}}">
+<span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 28px; border-radius: 999px; background: {{profile.bg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Profile</span>
+</a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","tests","practice","profile"],"default":"home"},"theme":{"editor":null,"default":"light"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var active = this.props.active ?? 'home';
+    var suffix = (this.props.theme ?? 'light') === 'dark' ? '-Dark' : '';
+    var tab = function (key, file) {
+      var on = active === key;
+      return {
+        href: file + suffix + '.dc.html',
+        current: on ? 'page' : undefined,
+        color: on ? 'var(--brand)' : 'var(--ink-muted)',
+        bg: on ? 'var(--brand-soft)' : 'transparent'
+      };
+    };
+    return {
+      home: tab('home', 'Home'),
+      tests: tab('tests', 'Tests'),
+      practice: tab('practice', 'Practice'),
+      profile: tab('profile', 'Profile')
+    };
+  }
+}
+</script>
+</body>
+</html>
