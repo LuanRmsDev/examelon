@@ -141,13 +141,17 @@ fun AlertMark(color: Color, modifier: Modifier = Modifier) {
     }
 }
 
-/** Text input: label above, `surface` fill, `border-strong` outline, `radius-md`, 48dp tall. */
+/**
+ * Text input: `surface` fill, `border-strong` outline, `radius-md`, 48dp tall.
+ * The label sits above the field, or with [labelInside] it shows as a placeholder and stays the accessible name.
+ */
 @Composable
 fun ExTextField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
+    labelInside: Boolean = false,
     error: String? = null,
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
@@ -168,7 +172,7 @@ fun ExTextField(
         tween(150),
     )
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        Text(label, style = t.label, color = c.ink)
+        if (!labelInside) Text(label, style = t.label, color = c.ink)
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
@@ -181,6 +185,7 @@ fun ExTextField(
             keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
             modifier = Modifier.fillMaxWidth().semantics {
+                if (labelInside) contentDescription = label
                 if (error != null) this.error(error)
             },
             decorationBox = { inner ->
@@ -194,7 +199,10 @@ fun ExTextField(
                         .padding(start = Space.s4, end = if (trailing != null) Space.s1 else Space.s4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(Modifier.weight(1f)) { inner() }
+                    Box(Modifier.weight(1f)) {
+                        if (labelInside && value.isEmpty()) Text(label, style = t.body, color = c.inkSubtle)
+                        inner()
+                    }
                     trailing?.invoke()
                 }
             },
