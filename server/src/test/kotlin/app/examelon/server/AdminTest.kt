@@ -213,6 +213,34 @@ class AdminTest {
         assertEquals(HttpStatusCode.OK, client.get("/admin/assets/admin.js").status)
     }
 
+    /**
+     * A browser sends `Origin` even for the page's own module script and for its own POSTs, and the CORS plugin answers
+     * 403 to origins it does not know. That once left the dashboard as a blank page in production.
+     */
+    @Test
+    fun theDashboardWorksWhenTheBrowserSendsItsOwnOrigin() = testApplication {
+        val w = world()
+        application { module(auth, w.catalog, null, w.deps, selfOrigin = "https://api.test/", corsOrigins = "https://app.example.com") }
+        val own = "https://api.test"
+        assertEquals(HttpStatusCode.OK, client.get("/admin/assets/admin.js") { header(HttpHeaders.Origin, own) }.status, "own module script")
+        assertEquals(HttpStatusCode.OK, client.get("/admin") { header(HttpHeaders.Origin, own) }.status, "own page")
+        assertEquals(HttpStatusCode.OK, client.get("/admin/assets/admin.js") { header(HttpHeaders.Origin, "https://app.example.com") }.status, "the web app is still allowed")
+        assertEquals(HttpStatusCode.Forbidden, client.get("/admin/assets/admin.js") { header(HttpHeaders.Origin, "https://evil.example") }.status, "strangers are not")
+        // Its own POST reaches the login handler: a refusal from the app, not from CORS.
+        val login = client.post("/admin/api/login") {
+            header(HttpHeaders.Origin, own); header(HttpHeaders.Host, "api.test"); header("X-Forwarded-Proto", "https"); header("X-Examelon-Admin", "1")
+            contentType(ContentType.Application.Json); setBody("""{"email":"a@b.c","password":"x"}""")
+        }
+        assertEquals(HttpStatusCode.Unauthorized, login.status)
+        assertTrue(login.bodyAsText().contains("Wrong e-mail or password"))
+        // Another site cannot do the same.
+        val cross = client.post("/admin/api/login") {
+            header(HttpHeaders.Origin, "https://evil.example"); header("X-Examelon-Admin", "1")
+            contentType(ContentType.Application.Json); setBody("""{"email":"a@b.c","password":"x"}""")
+        }
+        assertEquals(HttpStatusCode.Forbidden, cross.status)
+    }
+
     @Test
     fun withoutConfigurationThereIsNoDashboardAtAll() = testApplication {
         application { module(auth, ClipCatalog.fromResources(), null, null) }
@@ -576,7 +604,7 @@ class AdminTest {
         val port = System.getenv("ADMIN_HARNESS_PORT")?.toIntOrNull() ?: return
         val stop = java.io.File(requireNotNull(System.getenv("ADMIN_HARNESS_STOP")))
         val w = world(); w.gotrue.addUser(ADMIN_EMAIL, "pw")
-        val server = io.ktor.server.engine.embeddedServer(io.ktor.server.netty.Netty, port = port) { module(auth, w.catalog, null, w.deps) }.start(wait = false)
+        val server = io.ktor.server.engine.embeddedServer(io.ktor.server.netty.Netty, port = port) { module(auth, w.catalog, null, w.deps, selfOrigin = System.getenv("ADMIN_HARNESS_SELF"), corsOrigins = "https://app.example.com") }.start(wait = false)
         try { while (!stop.exists()) Thread.sleep(200) } finally { server.stop(0, 0) }
     }
 
