@@ -7,7 +7,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends build-essential
     && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 --branch ${WHISPER_VERSION} https://github.com/ggml-org/whisper.cpp /src
 WORKDIR /src
+# No -mcpu=native: under QEMU (CI) it detects an emulated CPU the compiler rejects. Fix the target to the Ampere A1
+# of the Oracle VM (Neoverse N1: ARMv8.2 with dot product) instead.
 RUN cmake -B build -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON \
+        -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod \
     && cmake --build build -j"$(nproc)" --config Release --target whisper-cli
 RUN mkdir /model && curl -fL -o /model/${WHISPER_MODEL} https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${WHISPER_MODEL}
 
