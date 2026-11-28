@@ -188,8 +188,34 @@ class ApplicationTest {
         app()
         val body = client.get("/v1/listen-repeat/clips").bodyAsText()
         val list = Json.decodeFromString<ClipListResponse>(body)
-        assertEquals(200, list.clips.size)
-        assertTrue("text" !in body && "accent" !in body)
+        // Only a small batch per request, to keep the payload (and the bill) small.
+        assertEquals(10, list.clips.size)
+        assertEquals(200, list.total)
+        assertEquals(10, list.nextOffset)
+        assertTrue("\"text\"" !in body && "\"accent\"" !in body)
+    }
+
+    @Test
+    fun batchesContinueTheSameRandomOrderWithoutRepeats() = testApplication {
+        app()
+        suspend fun batch(query: String) = Json.decodeFromString<ClipListResponse>(client.get("/v1/listen-repeat/clips$query").bodyAsText())
+        val first = batch("")
+        val seen = first.clips.map { it.id }.toMutableList()
+        var next = first.nextOffset
+        while (next != null) {
+            val page = batch("?seed=${first.seed}&offset=$next&limit=50")
+            assertEquals(first.seed, page.seed)
+            seen += page.clips.map { it.id }
+            next = page.nextOffset
+        }
+        assertEquals(200, seen.size)
+        assertEquals(200, seen.toSet().size, "every clip exactly once")
+        assertEquals(first.clips, batch("?seed=${first.seed}").clips, "the same seed gives the same order")
+        assertTrue(batch("").clips != first.clips, "a new session is shuffled differently")
+        assertEquals(50, batch("?limit=9999").clips.size, "the batch size is capped")
+        assertEquals(1, batch("?limit=0").clips.size)
+        assertEquals(emptyList(), batch("?offset=5000").clips)
+        assertEquals(null, batch("?offset=5000").nextOffset)
     }
 
     @Test
@@ -200,8 +226,17 @@ class ApplicationTest {
         assertEquals(200, options.accents.sumOf { it.count })
         assertEquals(200, options.lengths.sumOf { it.count })
 
-        suspend fun ids(query: String) =
-            Json.decodeFromString<ClipListResponse>(client.get("/v1/listen-repeat/clips$query").bodyAsText()).clips.map { it.id }.toSet()
+        suspend fun ids(query: String): Set<String> {
+            val sep = if ("?" in query) "&" else "?"
+            val out = mutableSetOf<String>()
+            var offset: Int? = 0
+            while (offset != null) {
+                val page = Json.decodeFromString<ClipListResponse>(client.get("/v1/listen-repeat/clips$query${sep}seed=1&limit=50&offset=$offset").bodyAsText())
+                out += page.clips.map { it.id }
+                offset = page.nextOffset
+            }
+            return out
+        }
         val indian = "India / South Asia"
         assertEquals(catalog.clips.filter { it.accent == indian }.map { it.id }.toSet(), ids("?accent=India%20/%20South%20Asia"))
         val two = ids("?accent=$indian&accent=Ireland".replace(" ", "%20"))

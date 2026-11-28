@@ -8,6 +8,9 @@ interface AudioPlayer {
     val isPlaying: Boolean
     fun play(url: String)
     fun stop()
+
+    /** Warms the [AudioCache] for a clip the learner is about to reach. */
+    fun prefetch(url: String)
 }
 
 /** Records the microphone as a WAV file: 16 kHz, mono, 16-bit PCM (what the server's speech recognizer expects). */

@@ -20,12 +20,17 @@ enum class Step { LOADING, LOAD_FAILED, NO_MATCH, READY, RECORDING, SCORING, RES
 /** Longest answer we record. Clips are at most 5 s, so this leaves room to hesitate. */
 const val MAX_RECORDING_MS = 12_000
 
+/** When this few clips are left in the batch, the next batch is requested. */
+private const val PREFETCH_AHEAD = 3
+
 /** Drives one practice session: listen to a clip, say it back, see the score, move on. */
 class ListenRepeatController(
     private val scope: CoroutineScope,
     private val api: ListenRepeatApi,
     val player: AudioPlayer,
     private val recorder: AudioRecorder,
+    /** Accents a session starts with (Settings). Empty means all. */
+    defaultAccents: Set<String> = emptySet(),
 ) {
     var step by mutableStateOf(Step.LOADING)
         private set
@@ -48,13 +53,17 @@ class ListenRepeatController(
     var options by mutableStateOf<FilterOptions?>(null)
         private set
     /** Selected accents and lengths. Nothing selected means "any". */
-    var accents by mutableStateOf<Set<String>>(emptySet())
+    var accents by mutableStateOf(defaultAccents)
         private set
     var lengths by mutableStateOf<Set<ClipLength>>(emptySet())
         private set
 
     private var clips: List<ClipSummary> = emptyList()
     private var index = 0
+    /** Which random order this session follows, and where the next batch starts (null: that was the last one). */
+    private var seed: Long? = null
+    private var nextOffset: Int? = null
+    private var moreJob: Job? = null
     private var timer: Job? = null
     private var loadJob: Job? = null
     private var starting = false
@@ -63,15 +72,22 @@ class ListenRepeatController(
 
     fun load() {
         loadJob?.cancel()
+        moreJob?.cancel()
+        moreJob = null
         step = Step.LOADING
         message = null
         player.stop()
         loadJob = scope.launch {
             try {
                 if (options == null) options = runCatching { api.filterOptions() }.getOrNull()
-                clips = api.clips(accents, lengths)
+                // A saved default that the catalog no longer has would show an empty session.
+                options?.let { o -> accents = accents.filterTo(mutableSetOf()) { name -> o.accents.any { it.name == name } } }
+                val first = api.clips(accents, lengths)
+                clips = first.clips
+                seed = first.seed
+                nextOffset = first.nextOffset
                 index = 0
-                total = clips.size
+                total = first.total
                 if (clips.isEmpty()) { result = null; number = 0; step = Step.NO_MATCH } else showClip()
             } catch (e: ApiException) {
                 message = e.message
@@ -152,18 +168,47 @@ class ListenRepeatController(
         if (step == Step.RECORDING) { timer?.cancel(); recorder.cancel() }
         if (step == Step.SCORING) return
         player.stop()
-        if (index + 1 < clips.size) {
-            index++
-            showClip()
-            current?.let { hasListened = true; player.play(api.audioUrl(it)) }
+        if (index + 1 < clips.size) advance()
+        else if (nextOffset != null) {
+            // The learner got ahead of the download: wait for the batch instead of starting over.
+            step = Step.LOADING
+            loadJob = scope.launch {
+                fetchMore().join()
+                if (index + 1 < clips.size) advance() else load()
+            }
         } else {
             load()
         }
     }
 
+    private fun advance() {
+        index++
+        showClip()
+        current?.let { hasListened = true; player.play(api.audioUrl(it)) }
+    }
+
+    /** Asks for the next batch (once at a time) and starts downloading its first clip's audio. */
+    private fun fetchMore(): Job {
+        moreJob?.takeIf { it.isActive }?.let { return it }
+        val offset = nextOffset ?: return Job().also { it.complete() }
+        val job = scope.launch {
+            try {
+                val page = api.clips(accents, lengths, seed = seed, offset = offset)
+                clips = clips + page.clips
+                nextOffset = page.nextOffset
+                total = page.total
+            } catch (e: ApiException) {
+                // Offline or a hiccup: the next tap on "Next" tries again.
+            }
+        }
+        moreJob = job
+        return job
+    }
+
     fun dispose() {
         timer?.cancel()
         loadJob?.cancel()
+        moreJob?.cancel()
         recorder.cancel()
         player.stop()
     }
@@ -175,5 +220,9 @@ class ListenRepeatController(
         number = index + 1
         hasListened = false
         step = Step.READY
+        // Keep a few clips ahead and have the next audio on the device before the learner gets there.
+        if (nextOffset != null && clips.size - index <= PREFETCH_AHEAD) fetchMore()
+        clips.getOrNull(index)?.let { player.prefetch(api.audioUrl(it)) }
+        clips.getOrNull(index + 1)?.let { player.prefetch(api.audioUrl(it)) }
     }
 }

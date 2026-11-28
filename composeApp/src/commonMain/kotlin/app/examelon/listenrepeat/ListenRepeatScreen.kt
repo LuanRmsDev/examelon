@@ -57,7 +57,9 @@ import app.examelon.audio.rememberAudioPlayer
 import app.examelon.audio.rememberAudioRecorder
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
+import app.examelon.settings.UserSettings
 import app.examelon.shared.api.FilterOptions
+import app.examelon.storage.rememberKeyValueStore
 import app.examelon.shared.api.Rating
 import app.examelon.shared.api.WordResult
 import app.examelon.shared.api.WordStatus
@@ -69,11 +71,12 @@ import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 
 @Composable
-fun ListenRepeatScreen(onBack: () -> Unit) {
+fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
+    val store = rememberKeyValueStore()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
-    val controller = remember { ListenRepeatController(scope, ListenRepeatApi(), player, recorder) }
+    val controller = remember { ListenRepeatController(scope, ListenRepeatApi(store), player, recorder, settings.defaultAccents) }
     LaunchedEffect(controller) { controller.load() }
     DisposableEffect(controller) { onDispose { controller.dispose() } }
 
@@ -246,7 +249,7 @@ private fun FilterChoices(controller: ListenRepeatController, options: FilterOpt
 
 /** A toggle. The check mark and fill both show it is on, so color is never the only signal. */
 @Composable
-private fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+internal fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val c = Examelon.colors
     val shape = RoundedCornerShape(Radius.md)
     Box(

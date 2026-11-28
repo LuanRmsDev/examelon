@@ -41,6 +41,11 @@ import platform.Foundation.NSURL
 import platform.Foundation.dataWithContentsOfURL
 import platform.posix.memcpy
 import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 private fun configureSession(): Boolean {
     val session = AVAudioSession.sharedInstance()
@@ -51,23 +56,37 @@ private fun configureSession(): Boolean {
 private class IosPlayer : AudioPlayer {
     private var player: AVPlayer? = null
     private var observer: Any? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var loading: Job? = null
     override var isPlaying by mutableStateOf(false)
         private set
 
     override fun play(url: String) {
         stop()
-        val nsUrl = NSURL.URLWithString(url) ?: return
+        isPlaying = true
+        // From the device when the clip was heard or prefetched, otherwise fetched now (a clip is tens of KB), and streamed if that fails.
+        loading = scope.launch {
+            val local = IosAudioCache.get(url)
+            start(if (local != null) NSURL.fileURLWithPath(local) else NSURL.URLWithString(url))
+        }
+    }
+
+    private fun start(nsUrl: NSURL?) {
+        if (nsUrl == null) { isPlaying = false; return }
         configureSession()
         val p = AVPlayer(uRL = nsUrl)
         player = p
-        isPlaying = true
         observer = NSNotificationCenter.defaultCenter.addObserverForName(
             AVPlayerItemDidPlayToEndTimeNotification, p.currentItem, NSOperationQueue.mainQueue,
         ) { if (player === p) { isPlaying = false } }
         p.play()
     }
 
+    override fun prefetch(url: String) = IosAudioCache.prefetch(url)
+
     override fun stop() {
+        loading?.cancel()
+        loading = null
         observer?.let { NSNotificationCenter.defaultCenter.removeObserver(it) }
         observer = null
         player?.pause()
@@ -117,6 +136,9 @@ private class IosRecorder : AudioRecorder {
         recorder = null
     }
 }
+
+@Composable
+actual fun rememberAudioCache(): AudioCache = IosAudioCache
 
 @Composable
 actual fun rememberAudioPlayer(): AudioPlayer {

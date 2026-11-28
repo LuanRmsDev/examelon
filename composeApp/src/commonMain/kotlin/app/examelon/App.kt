@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import app.examelon.audio.rememberAudioCache
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,6 +29,8 @@ import app.examelon.shared.Skill
 import app.examelon.ui.components.ExamelonLogo
 import app.examelon.ui.components.ExamelonMark
 import app.examelon.listenrepeat.ListenRepeatScreen
+import app.examelon.settings.SettingsScreen
+import app.examelon.settings.rememberUserSettings
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.theme.Examelon
@@ -51,15 +57,23 @@ fun App() {
     }
 }
 
+private enum class Screen { HOME, PRACTICE, SETTINGS }
+
 @Composable
 private fun SignedIn() {
-    var practicing by remember { mutableStateOf(false) }
-    if (practicing) ListenRepeatScreen(onBack = { practicing = false })
-    else HomeScreen(onListenRepeat = { practicing = true })
+    var screen by remember { mutableStateOf(Screen.HOME) }
+    // One instance for the whole signed-in session, so a change in Settings is there when practice starts.
+    val settings = rememberUserSettings()
+    CacheSpaceDialog()
+    when (screen) {
+        Screen.PRACTICE -> ListenRepeatScreen(settings, onBack = { screen = Screen.HOME })
+        Screen.SETTINGS -> SettingsScreen(settings, onBack = { screen = Screen.HOME })
+        Screen.HOME -> HomeScreen(onListenRepeat = { screen = Screen.PRACTICE }, onSettings = { screen = Screen.SETTINGS })
+    }
 }
 
 @Composable
-private fun HomeScreen(onListenRepeat: () -> Unit) {
+private fun HomeScreen(onListenRepeat: () -> Unit, onSettings: () -> Unit) {
     val scope = rememberCoroutineScope()
     Column(
         modifier = Modifier.safeDrawingPadding().padding(24.dp),
@@ -68,6 +82,34 @@ private fun HomeScreen(onListenRepeat: () -> Unit) {
         // TODO: move strings to resources (i18n-ready, decision 3).
         ExamelonLogo(height = 32.dp)
         PrimaryButton("Listen & repeat", onListenRepeat)
+        QuietAction("Settings", onSettings)
         QuietAction("Sign out", { scope.launch { runCatching { supabase.auth.signOut() } } })
     }
+}
+
+/**
+ * Downloaded clips are what keeps the app from asking the server again and again, so nothing is deleted without
+ * the learner's say-so. This appears only when the storage set aside for them is full.
+ */
+@Composable
+private fun CacheSpaceDialog() {
+    val cache = rememberAudioCache()
+    val scope = rememberCoroutineScope()
+    var size by remember { mutableStateOf(0L) }
+    if (!cache.needsSpace) return
+    LaunchedEffect(Unit) { size = cache.sizeBytes() }
+    AlertDialog(
+        onDismissRequest = cache::notNow,
+        title = { Text("Make room for more clips?") },
+        text = {
+            Text(
+                "Examelon keeps the clips you listen to on this device${if (size > 0) " (${size / 1_000_000} MB so far)" else ""}, " +
+                    "so they play instantly and use no mobile data. That space is now full. " +
+                    "May we delete the saved clips to make room? They will download again when you need them. " +
+                    "If you say not now, clips still play, but they use data each time.",
+            )
+        },
+        confirmButton = { TextButton({ scope.launch { cache.freeSpace() } }) { Text("Delete and continue") } },
+        dismissButton = { TextButton(cache::notNow) { Text("Not now") } },
+    )
 }

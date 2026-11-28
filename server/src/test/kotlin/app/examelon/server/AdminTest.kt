@@ -192,6 +192,18 @@ class AdminTest {
 
     private fun mp3(id: String) = ClipCatalog.fromResources().audio(id)!!
 
+    /** The app's clip list is served in batches: walk them all and return the ids as one text. */
+    private suspend fun HttpClient.allPublicClips(): String {
+        val ids = StringBuilder()
+        var offset: Int? = 0
+        while (offset != null) {
+            val page = Json.parseToJsonElement(get("/v1/listen-repeat/clips?seed=1&limit=50&offset=$offset").bodyAsText()).jsonObject
+            ids.append(page.getValue("clips").toString())
+            offset = page["nextOffset"]?.takeIf { it !is kotlinx.serialization.json.JsonNull }?.jsonPrimitive?.int
+        }
+        return ids.toString()
+    }
+
     private suspend fun HttpClient.upload(bytes: ByteArray, text: String, accent: String = "Scotland", extra: Map<String, String> = emptyMap()): HttpResponse =
         submitFormWithBinaryData("/admin/api/listen-repeat/clips", formData {
             append("text", text); append("accent", accent); extra.forEach { (k, v) -> append(k, v) }
@@ -489,7 +501,7 @@ class AdminTest {
         assertEquals("medium", stored.metadata["length"])
         assertEquals("my_clip.mp3", stored.metadata["source-clip"], "the file name is made safe")
         assertEquals(201, w.catalog.clips.size, "the apps see it at once")
-        assertTrue(client.get("/v1/listen-repeat/clips").bodyAsText().contains("lr-201"))
+        assertTrue(client.allPublicClips().contains("lr-201"))
     }
 
     @Test
@@ -536,7 +548,7 @@ class AdminTest {
         val hide = c.post("/admin/api/listen-repeat/clips/active") { contentType(ContentType.Application.Json); setBody("""{"ids":["lr-001","lr-002"],"active":false}""") }
         assertEquals(2, json.parseToJsonElement(hide.bodyAsText()).jsonObject["changed"]!!.jsonPrimitive.int)
         assertEquals(198, w.catalog.clips.size)
-        assertFalse(client.get("/v1/listen-repeat/clips").bodyAsText().contains("lr-001"))
+        assertFalse(client.allPublicClips().contains("lr-001"))
         assertTrue(w.store.exists("listen-repeat/audio/lr-001.mp3"), "hiding is not deleting")
         assertEquals(1, json.parseToJsonElement(c.get("/admin/api/listen-repeat/clips?active=false&pageSize=1").bodyAsText()).jsonObject["items"]!!.jsonArray.size)
         assertEquals(2, json.parseToJsonElement(c.get("/admin/api/listen-repeat/clips?active=false").bodyAsText()).jsonObject["total"]!!.jsonPrimitive.int)

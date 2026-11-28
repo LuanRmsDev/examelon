@@ -11,9 +11,18 @@ data class ClipSummary(
     val audioUrl: String? = null,
 )
 
-/** All available clips, in a fresh random order on every request. */
+/**
+ * One batch of clips from a random order that is fixed by [seed]. To continue the same session ask again with the
+ * same seed and `offset = nextOffset`; `nextOffset` is null on the last batch.
+ */
 @Serializable
-data class ClipListResponse(val clips: List<ClipSummary>)
+data class ClipListResponse(
+    val clips: List<ClipSummary>,
+    val seed: Long = 0,
+    /** How many clips match the filters in all, so the app can show progress without downloading them. */
+    val total: Int = clips.size,
+    val nextOffset: Int? = null,
+)
 
 /** How one word of the original sentence came out in the learner's attempt. */
 @Serializable
