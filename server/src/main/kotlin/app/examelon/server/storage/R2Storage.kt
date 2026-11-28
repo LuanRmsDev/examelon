@@ -13,6 +13,8 @@ import software.amazon.awssdk.services.s3.model.HeadObjectRequest
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request
 import software.amazon.awssdk.services.s3.model.NoSuchKeyException
 import software.amazon.awssdk.services.s3.model.PutObjectRequest
+import software.amazon.awssdk.services.s3.model.S3Exception
+import org.slf4j.LoggerFactory
 import java.net.URI
 
 /** Where an uploaded object ends up and how browsers and apps may cache it. */
@@ -34,6 +36,9 @@ interface ObjectStore {
     fun exists(key: String): Boolean
     fun usage(prefix: String): StorageUsage
     fun ping(): Boolean
+
+    /** Null when the bucket answers, otherwise a short, secret-free reason for the System page. */
+    fun problem(): String? = if (ping()) null else "Cannot reach the bucket"
 }
 
 /** Write access to the Cloudflare R2 bucket. Only the server (and the migration task) holds these credentials. */
@@ -58,7 +63,22 @@ class R2Storage(
         return StorageUsage(objects, bytes)
     }
 
-    override fun ping(): Boolean = runCatching { client.headBucket(HeadBucketRequest.builder().bucket(bucket).build()) }.isSuccess
+    override fun ping(): Boolean = problem() == null
+
+    override fun problem(): String? = try {
+        client.headBucket(HeadBucketRequest.builder().bucket(bucket).build()); null
+    } catch (e: S3Exception) {
+        val code = e.awsErrorDetails()?.errorCode()
+        log.warn("Bucket check failed: HTTP {} {}", e.statusCode(), code)
+        when (e.statusCode()) {
+            403 -> "Access denied (HTTP 403). Check the R2 keys, their permission and that R2_BUCKET is exactly the bucket name"
+            404 -> "Bucket \"$bucket\" does not exist. Check R2_BUCKET"
+            else -> "The bucket answered HTTP ${e.statusCode()}${code?.let { " ($it)" }.orEmpty()}"
+        }
+    } catch (e: Exception) {
+        log.warn("Bucket check failed", e)
+        "Cannot reach R2 (${e.javaClass.simpleName})"
+    }
 
     override fun put(upload: ObjectUpload) {
         client.putObject(
@@ -76,6 +96,11 @@ class R2Storage(
     override fun close() = client.close()
 
     companion object {
+        private val log = LoggerFactory.getLogger(R2Storage::class.java)
+
+        /** R2 bucket names: 3 to 63 lowercase letters, digits and hyphens. A stray ")" or space is a typo. */
+        val BUCKET_NAME = Regex("^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")
+
         /**
          * Reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
          * Fails with the list of missing variables.
@@ -90,6 +115,7 @@ class R2Storage(
             val names = WRITE_SETTINGS
             val missing = names.filter { env(it) == null }
             require(missing.isEmpty()) { "Missing environment variables: ${missing.joinToString()}" }
+            require(BUCKET_NAME.matches(env("R2_BUCKET")!!)) { "R2_BUCKET is not a valid bucket name (lowercase letters, digits and hyphens only)" }
             val client = S3Client.builder()
                 .endpointOverride(URI.create("https://${env("R2_ACCOUNT_ID")}.r2.cloudflarestorage.com"))
                 .region(Region.of("auto"))

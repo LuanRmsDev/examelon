@@ -84,6 +84,7 @@ td.actions { white-space: nowrap; display: flex; gap: 6px; }
 /* login */
 .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .login .card { width: min(420px, 100%); }
+.login form { display: grid; gap: 16px; }
 .qr { display: grid; justify-items: center; gap: 8px; }
 .qr img { width: 200px; height: 200px; background: #fff; border-radius: 12px; padding: 8px; }
 .error { background: var(--danger-soft); color: var(--danger); padding: 8px 12px; border-radius: 10px; font-size: 14px; }

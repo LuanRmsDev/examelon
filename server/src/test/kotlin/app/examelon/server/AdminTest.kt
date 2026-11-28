@@ -318,6 +318,14 @@ class AdminTest {
     }
 
     @Test
+    fun aMistypedBucketNameIsRecognised() {
+        val valid = app.examelon.server.storage.R2Storage.BUCKET_NAME
+        assertTrue(valid.matches("examelon-content"))
+        assertTrue(valid.matches("a1b"))
+        for (bad in listOf("examelon-content)", "Examelon", "examelon content", "ab", "-abc", "abc-", "exa_melon", "")) assertFalse(valid.matches(bad), "[$bad]")
+    }
+
+    @Test
     fun adminEmailsAreMatchedIgnoringCase() {
         val config = AdminConfig.parse(" Boss@Example.com ; other@example.com ")
         assertTrue(config.isAdmin("BOSS@example.com"))
