@@ -10,6 +10,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
+import io.ktor.server.response.respondRedirect
 import io.ktor.server.response.respondBytes
 import io.ktor.server.response.header
 import io.ktor.server.routing.Route
@@ -33,7 +34,8 @@ private const val MIN_WAV_BYTES = 1_000
  * - `GET  /filters`          the accents and lengths available, with clip counts.
  * - `GET  /clips`            the clip order for a session (ids and durations only, no transcripts).
  *                            Optional repeated `accent=` and `length=short|medium|long` narrow it down.
- * - `GET  /clips/{id}/audio` the audio. Public: the content is CC0 and `<audio>` cannot send a token.
+ * - `GET  /clips/{id}/audio` redirects to the audio on the CDN (served from the classpath when no CDN is configured).
+ *                            The summaries carry `audioUrl`, so apps normally skip this. Public: `<audio>` cannot send a token.
  * - `POST /clips/{id}/attempt` a WAV recording (16 kHz mono) in, the score out. Requires sign-in.
  */
 fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
@@ -50,6 +52,7 @@ fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
         }
 
         get("/clips/{id}/audio") {
+            catalog.audioUrl(call.parameters["id"].orEmpty())?.let { return@get call.respondRedirect(it) }
             val bytes = catalog.audio(call.parameters["id"].orEmpty())
                 ?: return@get call.respond(HttpStatusCode.NotFound, ApiError("Unknown clip"))
             call.response.header("Cache-Control", "public, max-age=86400")

@@ -1,0 +1,8 @@
+{$API_DOMAIN} {
+	encode zstd gzip
+	# Recordings are small WAV files; refuse anything much bigger before it reaches the server.
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy api:8080
+}

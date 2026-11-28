@@ -30,6 +30,8 @@ SUPABASE_URL=https://<project-ref>.supabase.co ./gradlew :server:run   # backend
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64   # iOS framework (needs Xcode)
 ```
 
+Set `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` and `R2_PUBLIC_BASE_URL` to serve the listen & repeat catalog from Supabase Postgres and its audio from the R2 bucket. Load it first with `./gradlew :server:migrateAudio` (see `server/src/main/resources/listen-repeat/README.md`). Without them the server uses the bundled clips.
+
 The backend checks Supabase Auth access tokens against the project's public signing keys, so `SUPABASE_URL` is the only setting it needs (no secret).
 
 ## Listen & repeat (first feature)

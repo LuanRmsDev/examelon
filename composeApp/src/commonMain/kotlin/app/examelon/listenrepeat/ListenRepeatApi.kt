@@ -36,7 +36,8 @@ class ListenRepeatApi(
     private val json = Json { ignoreUnknownKeys = true }
     private val http = HttpClient { install(ContentNegotiation) { json(json) } }
 
-    fun audioUrl(clipId: String) = "$baseUrl/v1/listen-repeat/clips/$clipId/audio"
+    /** The CDN URL the server gave for the clip, or the server's own audio endpoint when it has none. */
+    fun audioUrl(clip: ClipSummary) = clip.audioUrl ?: "$baseUrl/v1/listen-repeat/clips/${clip.id}/audio"
 
     suspend fun filterOptions(): FilterOptions = call { http.get("$baseUrl/v1/listen-repeat/filters") }.body()
 

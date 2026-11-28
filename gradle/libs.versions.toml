@@ -9,6 +9,11 @@ ktor = "3.6.1"
 logback = "1.6.7"
 kotlinx-serialization = "1.13.0"
 supabase = "3.9.0"
+aws-sdk = "2.30.38"
+postgresql = "42.7.5"
+hikari = "6.2.1"
+flyway = "11.3.0"
+h2 = "2.3.232"
 
 android-compileSdk = "37"
 android-targetSdk = "36"
@@ -42,6 +47,13 @@ ktor-serialization-kotlinx-json-client = { module = "io.ktor:ktor-serialization-
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
 ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+aws-s3 = { module = "software.amazon.awssdk:s3", version.ref = "aws-sdk" }
+aws-url-connection-client = { module = "software.amazon.awssdk:url-connection-client", version.ref = "aws-sdk" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 
 [plugins]

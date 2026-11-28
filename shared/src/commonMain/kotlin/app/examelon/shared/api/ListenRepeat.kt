@@ -4,7 +4,12 @@ import kotlinx.serialization.Serializable
 
 /** One clip the learner can listen to. The transcript is withheld until they answer. */
 @Serializable
-data class ClipSummary(val id: String, val durationMs: Int)
+data class ClipSummary(
+    val id: String,
+    val durationMs: Int,
+    /** Where to play the audio from (the CDN). Null when the server serves it itself: use the clip's `/audio` endpoint. */
+    val audioUrl: String? = null,
+)
 
 /** All available clips, in a fresh random order on every request. */
 @Serializable

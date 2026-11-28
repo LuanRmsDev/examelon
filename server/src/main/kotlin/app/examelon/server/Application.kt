@@ -36,7 +36,7 @@ fun main() {
 
 fun Application.module(
     auth: SupabaseAuthConfig,
-    clips: ClipCatalog = ClipCatalog.fromResources(),
+    clips: ClipCatalog = ClipCatalog.fromEnv(),
     transcriber: Transcriber? = null,
 ) {
     install(ContentNegotiation) { json() }

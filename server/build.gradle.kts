@@ -32,7 +32,25 @@ dependencies {
     implementation(libs.ktor.server.auth)
     implementation(libs.ktor.server.auth.jwt)
     implementation(libs.logback)
+    implementation(libs.postgresql)
+    implementation(libs.hikari)
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.postgresql)
+    // Only the one-off audio migration (MigrateAudio.kt) talks to R2; the running server reads over the public URL.
+    implementation(libs.aws.s3) { exclude(group = "software.amazon.awssdk", module = "apache-client"); exclude(group = "software.amazon.awssdk", module = "netty-nio-client") }
+    implementation(libs.aws.url.connection.client)
 
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test)
+    testImplementation(libs.h2)
+}
+
+// Uploads the bundled clips and their metadata to the R2 bucket. See server/src/main/resources/listen-repeat/README.md.
+// ./gradlew :server:migrateAudio [-PdryRun]
+tasks.register<JavaExec>("migrateAudio") {
+    group = "application"
+    description = "Uploads the bundled listen & repeat audio to Cloudflare R2 and records the clips in the database"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("app.examelon.server.storage.MigrateAudioKt")
+    if (project.hasProperty("dryRun")) args("--dry-run")
 }
