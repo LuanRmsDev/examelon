@@ -250,9 +250,31 @@ class AdminTest {
     fun dataIsClosedToAnonymousVisitors() = testApplication {
         val w = world(); start(w)
         val c = browser()
-        for (path in listOf("/admin/api/features", "/admin/api/system", "/admin/api/audit", "/admin/api/listen-repeat/clips", "/admin/api/listen-repeat/summary", "/admin/api/session")) {
+        for (path in listOf("/admin/api/features", "/admin/api/system", "/admin/api/audit", "/admin/api/listen-repeat/clips", "/admin/api/listen-repeat/summary", "/admin/api/session", "/admin/api/openapi.yaml")) {
             assertEquals(HttpStatusCode.Unauthorized, c.get(path).status, path)
         }
+    }
+
+    @Test
+    fun apiDocsAreServedToSignedInAdminsOnly() = testApplication {
+        val w = world(); start(w)
+        val c = browser()
+        // The page and Swagger UI itself are public files, with a CSP that only here allows inline styles.
+        val page = c.get("/admin/docs")
+        assertEquals(HttpStatusCode.OK, page.status)
+        assertTrue(page.bodyAsText().contains("swagger-ui-bundle.js"))
+        assertTrue("style-src 'self' 'unsafe-inline'" in page.headers["Content-Security-Policy"]!!)
+        assertTrue("'unsafe-inline'" !in c.get("/admin").headers["Content-Security-Policy"]!!)
+        assertEquals(HttpStatusCode.OK, c.get("/admin/docs/ui/swagger-ui-bundle.js").status)
+        assertEquals(HttpStatusCode.OK, c.get("/admin/assets/docs.js").status)
+        // The description of the API is not.
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/openapi.yaml").status)
+        c.signInAsAdmin(w)
+        val spec = c.get("/admin/api/openapi.yaml")
+        assertEquals(HttpStatusCode.OK, spec.status)
+        val text = spec.bodyAsText()
+        assertTrue(text.startsWith("openapi: 3.0.3"))
+        for (path in listOf("/health", "/v1/me", "/v1/listen-repeat/clips", "/admin/api/system", "/admin/api/listen-repeat/clips/{id}")) assertTrue("  $path:" in text, path)
     }
 
     @Test

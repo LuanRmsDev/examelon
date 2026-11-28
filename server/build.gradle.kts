@@ -39,6 +39,8 @@ dependencies {
     // R2 speaks the S3 API. The URL-connection client keeps the AWS SDK from pulling in Apache and Netty HTTP clients.
     implementation(libs.aws.s3) { exclude(group = "software.amazon.awssdk", module = "apache-client"); exclude(group = "software.amazon.awssdk", module = "netty-nio-client") }
     implementation(libs.aws.url.connection.client)
+    // Swagger UI for the admin dashboard's API docs, bundled so the pages load nothing from outside (the CSP forbids it).
+    implementation(libs.swagger.ui)
 
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test)

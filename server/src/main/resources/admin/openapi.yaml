@@ -1,0 +1,689 @@
+openapi: 3.0.3
+info:
+  title: Examelon API
+  version: 0.1.0
+  description: |
+    The server behind the Examelon apps and the admin dashboard.
+
+    * **App API** (`/v1`, `/health`): used by the mobile and web apps. Endpoints marked with a lock need a Supabase access token (`Authorize` > `bearerAuth`).
+    * **Admin API** (`/admin/api`): used by the dashboard. It authenticates with the dashboard's own cookies, so
+      *Try it out* works for these once you are signed in to the dashboard in this browser. Changes made here are real and are written to the audit log.
+
+    This file is maintained by hand in `server/src/main/resources/admin/openapi.yaml`. Update it together with the routes.
+servers:
+  - url: /
+tags:
+  - name: App
+    description: Public and signed-in endpoints used by the apps
+  - name: Listen & repeat
+    description: Clips and attempts for the listen & repeat feature
+  - name: Admin session
+    description: Sign in to the dashboard (password, then authenticator code)
+  - name: Admin
+    description: Dashboard data and system status
+  - name: Admin clips
+    description: Manage listen & repeat clips
+
+paths:
+  /health:
+    get:
+      tags: [App]
+      summary: Is the server up?
+      responses:
+        '200':
+          description: The server is running
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+
+  /v1/me:
+    get:
+      tags: [App]
+      summary: The signed-in user
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Who the token belongs to
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MeResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/listen-repeat/filters:
+    get:
+      tags: [Listen & repeat]
+      summary: Accents and lengths available, with clip counts
+      responses:
+        '200':
+          description: Filter options
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FilterOptions' }
+
+  /v1/listen-repeat/clips:
+    get:
+      tags: [Listen & repeat]
+      summary: Clips for a practice session, in a fresh random order
+      description: Ids, durations and audio URLs only. The transcript is withheld until the learner answers.
+      parameters:
+        - name: accent
+          in: query
+          description: Repeat to allow several accents
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: length
+          in: query
+          description: Repeat to allow several lengths
+          schema: { type: array, items: { $ref: '#/components/schemas/ClipLength' } }
+          style: form
+          explode: true
+      responses:
+        '200':
+          description: The clips
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipListResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /v1/listen-repeat/clips/{id}/audio:
+    get:
+      tags: [Listen & repeat]
+      summary: The clip's audio
+      description: Redirects to the CDN. When no CDN is configured the MP3 is served directly. Public, because `<audio>` cannot send a token.
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+      responses:
+        '200':
+          description: The MP3
+          content:
+            audio/mpeg:
+              schema: { type: string, format: binary }
+        '302': { description: Redirect to the audio on the CDN }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/listen-repeat/clips/{id}/attempt:
+    post:
+      tags: [Listen & repeat]
+      summary: Score a recording
+      description: Send a short 16 kHz mono WAV recording (1 KB to 1 MB). Needs speech recognition configured on the server.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+          audio/wav:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: The score and a word-by-word breakdown
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Error' }
+        '502': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/login:
+    post:
+      tags: [Admin session]
+      summary: Step 1, e-mail and password
+      description: Always answers 401 "Wrong e-mail or password" for any refusal. Rate limited.
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Next step
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/mfa/enroll:
+    post:
+      tags: [Admin session]
+      summary: Start setting up the authenticator app
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: QR code and secret to scan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EnrollResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/mfa/verify:
+    post:
+      tags: [Admin session]
+      summary: Step 2, the 6-digit code
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Signed in. The session cookies are set.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/refresh:
+    post:
+      tags: [Admin session]
+      summary: Renew the session using the refresh cookie
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: Renewed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/logout:
+    post:
+      tags: [Admin session]
+      summary: Sign out and end the session
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '204': { description: Signed out }
+
+  /admin/api/session:
+    get:
+      tags: [Admin]
+      summary: The current dashboard session
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Signed-in admin
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/features:
+    get:
+      tags: [Admin]
+      summary: Feature cards for the hub page
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: One card per feature
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/FeatureCard' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/system:
+    get:
+      tags: [Admin]
+      summary: Health of the database, storage, speech recognition and catalog
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: System status
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SystemDto' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/audit:
+    get:
+      tags: [Admin]
+      summary: The audit log, newest first
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 50 } }
+        - { name: action, in: query, description: 'Only this action, e.g. clip.delete', schema: { type: string, maxLength: 64 } }
+      responses:
+        '200':
+          description: A page of entries
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditPageDto' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/summary:
+    get:
+      tags: [Admin clips]
+      summary: Totals, breakdowns and storage use
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Feature summary
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeatureSummary' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/accents:
+    get:
+      tags: [Admin clips]
+      summary: Accents in use, with counts
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Accents
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips:
+    get:
+      tags: [Admin clips]
+      summary: Search and page through clips
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: q, in: query, description: Text search, schema: { type: string, maxLength: 100 } }
+        - { name: accent, in: query, schema: { type: string } }
+        - { name: length, in: query, schema: { type: string, enum: [short, medium, long] } }
+        - { name: active, in: query, schema: { type: boolean } }
+        - { name: sort, in: query, description: Sort column (unknown values fall back to ID), schema: { type: string, default: ID } }
+        - { name: dir, in: query, schema: { type: string, enum: [asc, desc], default: asc } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 25 } }
+      responses:
+        '200':
+          description: A page of clips
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipPageDto' }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin clips]
+      summary: Upload a new clip
+      description: Multipart form with an MP3 (up to 2 MB). The clip is checked, stored in R2 and recorded in the database.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, text, accent]
+              properties:
+                file: { type: string, format: binary }
+                text: { type: string }
+                accent: { type: string }
+                license: { type: string }
+                source: { type: string }
+                allowDuplicateText: { type: boolean }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/{id}:
+    patch:
+      tags: [Admin clips]
+      summary: Edit a clip's text, accent, license or source
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EditRequest' }
+      responses:
+        '200':
+          description: The updated clip
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin clips]
+      summary: Delete a clip and its audio file
+      description: Final. Removes the database row and the file in the bucket. The id must be repeated in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The clip id again, schema: { type: string } }
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeleteResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/{id}/audio:
+    put:
+      tags: [Admin clips]
+      summary: Replace a clip's audio
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200':
+          description: The updated clip
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/active:
+    post:
+      tags: [Admin clips]
+      summary: Show or hide several clips at once
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BulkActiveRequest' }
+      responses:
+        '200':
+          description: How many clips changed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BulkActiveResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/refresh:
+    post:
+      tags: [Admin clips]
+      summary: Reload the clip catalog from the database now
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: Number of clips loaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clips: { type: integer }
+        '401': { $ref: '#/components/responses/Error' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase access token of the signed-in learner
+    adminCookie:
+      type: apiKey
+      in: cookie
+      name: exl_admin
+      description: Set by the dashboard sign-in. Nothing to fill in here, just be signed in to the dashboard in this browser.
+  parameters:
+    ClipId:
+      name: id
+      in: path
+      required: true
+      description: Clip id, e.g. lr-001
+      schema: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+    AdminHeader:
+      name: X-Examelon-Admin
+      in: header
+      required: true
+      description: Must be `1` on every change. Added automatically by this page.
+      schema: { type: string, enum: ['1'], default: '1' }
+  responses:
+    Error:
+      description: The request was refused
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Missing or invalid token
+  schemas:
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    HealthResponse:
+      type: object
+      required: [status, version]
+      properties:
+        status: { type: string, example: ok }
+        version: { type: string }
+    MeResponse:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        email: { type: string, nullable: true }
+    ClipLength:
+      type: string
+      enum: [SHORT, MEDIUM, LONG]
+      description: Up to 5 words is short, 6 to 8 medium, 9 or more long
+    ClipSummary:
+      type: object
+      required: [id, durationMs]
+      properties:
+        id: { type: string }
+        durationMs: { type: integer }
+        audioUrl: { type: string, nullable: true, description: 'Null when the server serves the audio itself: use the clip''s /audio endpoint' }
+    ClipListResponse:
+      type: object
+      required: [clips]
+      properties:
+        clips: { type: array, items: { $ref: '#/components/schemas/ClipSummary' } }
+    AccentOption:
+      type: object
+      properties:
+        name: { type: string }
+        count: { type: integer }
+    LengthOption:
+      type: object
+      properties:
+        length: { $ref: '#/components/schemas/ClipLength' }
+        count: { type: integer }
+    FilterOptions:
+      type: object
+      properties:
+        accents: { type: array, items: { $ref: '#/components/schemas/AccentOption' } }
+        lengths: { type: array, items: { $ref: '#/components/schemas/LengthOption' } }
+    WordResult:
+      type: object
+      required: [word, status]
+      properties:
+        word: { type: string }
+        status: { type: string, enum: [CORRECT, CLOSE, WRONG, MISSED] }
+        heard: { type: string, nullable: true }
+    AttemptResponse:
+      type: object
+      properties:
+        clipId: { type: string }
+        referenceText: { type: string }
+        transcript: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        rating: { type: string, enum: [EXCELLENT, GOOD, ALMOST, RETRY] }
+        words: { type: array, items: { $ref: '#/components/schemas/WordResult' } }
+        extraWords: { type: integer }
+        accent: { type: string }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+    LoginResponse:
+      type: object
+      properties:
+        next: { type: string, enum: [mfa_verify, mfa_enroll] }
+        factorId: { type: string, nullable: true }
+    EnrollResponse:
+      type: object
+      properties:
+        factorId: { type: string }
+        qrCode: { type: string }
+        secret: { type: string }
+    VerifyRequest:
+      type: object
+      required: [factorId, code]
+      properties:
+        factorId: { type: string }
+        code: { type: string, pattern: '^\d{6}$' }
+    SessionResponse:
+      type: object
+      properties:
+        email: { type: string }
+        expiresAt: { type: integer, format: int64, description: Unix seconds }
+    ClipDto:
+      type: object
+      properties:
+        id: { type: string }
+        text: { type: string }
+        accent: { type: string }
+        length: { type: string }
+        wordCount: { type: integer }
+        durationMs: { type: integer }
+        audioUrl: { type: string }
+        source: { type: string }
+        sourceClip: { type: string }
+        license: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        updatedBy: { type: string, nullable: true }
+    ClipPageDto:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/ClipDto' } }
+        total: { type: integer }
+        page: { type: integer }
+        pageSize: { type: integer }
+    EditRequest:
+      type: object
+      properties:
+        text: { type: string, nullable: true }
+        accent: { type: string, nullable: true }
+        license: { type: string, nullable: true }
+        source: { type: string, nullable: true }
+    BulkActiveRequest:
+      type: object
+      required: [ids, active]
+      properties:
+        ids: { type: array, items: { type: string } }
+        active: { type: boolean }
+    BulkActiveResponse:
+      type: object
+      properties:
+        changed: { type: integer }
+    DeleteResponse:
+      type: object
+      properties:
+        id: { type: string }
+        objectDeleted: { type: boolean }
+    CountDto:
+      type: object
+      properties:
+        name: { type: string }
+        count: { type: integer }
+    FeatureCard:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        skill: { type: string }
+        total: { type: integer }
+        active: { type: integer }
+    FeatureSummary:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        skill: { type: string }
+        total: { type: integer }
+        active: { type: integer }
+        inactive: { type: integer }
+        byAccent: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        byLength: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        byLicense: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        avgDurationMs: { type: integer, nullable: true }
+        lastUpdated: { type: string, nullable: true }
+        storageObjects: { type: integer, format: int64, nullable: true }
+        storageBytes: { type: integer, format: int64, nullable: true }
+        catalogClips: { type: integer }
+        catalogLoadedAt: { type: string }
+        publicBaseUrl: { type: string }
+        rules: { type: array, items: { type: string } }
+    AuditEntryDto:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        at: { type: string }
+        actor: { type: string }
+        action: { type: string }
+        target: { type: string, nullable: true }
+        detail: { type: string, nullable: true }
+        ip: { type: string, nullable: true }
+    AuditPageDto:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/AuditEntryDto' } }
+        total: { type: integer }
+        page: { type: integer }
+        pageSize: { type: integer }
+    CheckDto:
+      type: object
+      properties:
+        ok: { type: boolean }
+        detail: { type: string, nullable: true }
+    SystemDto:
+      type: object
+      properties:
+        version: { type: string }
+        startedAt: { type: string }
+        uptimeSeconds: { type: integer, format: int64 }
+        heapUsedMb: { type: integer, format: int64 }
+        heapMaxMb: { type: integer, format: int64 }
+        database: { $ref: '#/components/schemas/CheckDto' }
+        storage: { $ref: '#/components/schemas/CheckDto' }
+        whisper: { $ref: '#/components/schemas/CheckDto' }
+        catalog: { $ref: '#/components/schemas/CheckDto' }
+        admins: { type: integer }
+        activeSessions: { type: integer }
+        mfaRequired: { type: boolean }
