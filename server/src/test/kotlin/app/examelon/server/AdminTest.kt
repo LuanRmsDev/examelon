@@ -117,7 +117,8 @@ private class FakeGoTrue(private val signer: (sub: String, email: String, aal: S
     override fun enrollTotp(accessToken: String): Enrollment {
         val id = UUID.randomUUID().toString()
         byToken(accessToken).factors += mutableMapOf<String, Any>("id" to id, "verified" to false)
-        return Enrollment(id, "data:image/svg+xml;utf-8,<svg/>", "JBSWY3DPEHPK3PXP")
+        // Like the real API: raw SVG text with a prolog, quotes and # in it, not a data URL.
+        return Enrollment(id, """<?xml version="1.0" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9" fill="#fff"/><rect width="3" height="3" fill="#000"/></svg>""", "JBSWY3DPEHPK3PXP")
     }
     override fun challenge(accessToken: String, factorId: String) = "challenge-$factorId"
     override fun verify(accessToken: String, factorId: String, challengeId: String, code: String): GoTrueSession? {
