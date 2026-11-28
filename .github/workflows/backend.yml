@@ -154,7 +154,7 @@ jobs:
           $SSH 'chmod 600 examelon/.env'
           # The job token only lives for this run, so log in, pull and log out in one go.
           echo "$GH_TOKEN" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin >/dev/null"
-          $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d && docker image prune -f >/dev/null"
+          $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && docker image prune -f >/dev/null"
           $SSH 'docker logout ghcr.io >/dev/null'
       - name: Check it is up
         run: |
