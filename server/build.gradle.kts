@@ -39,13 +39,15 @@ dependencies {
     // R2 speaks the S3 API. The URL-connection client keeps the AWS SDK from pulling in Apache and Netty HTTP clients.
     implementation(libs.aws.s3) { exclude(group = "software.amazon.awssdk", module = "apache-client"); exclude(group = "software.amazon.awssdk", module = "netty-nio-client") }
     implementation(libs.aws.url.connection.client)
+    // Swagger UI for the admin dashboard's API docs, bundled so the pages load nothing from outside (the CSP forbids it).
+    implementation(libs.swagger.ui)
 
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.h2)
 }
 
-// Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (README, "Load the catalog").
+// Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (docs/engineering/environment-setup.md, "Load the catalog").
 tasks.register<JavaExec>("migrateAudio") {
     group = "application"
     description = "Uploads the bundled listen & repeat audio to Cloudflare R2 and records the clips in the database"

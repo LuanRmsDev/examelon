@@ -14,6 +14,7 @@ postgresql = "42.7.5"
 hikari = "6.2.1"
 flyway = "11.3.0"
 h2 = "2.3.232"
+swagger-ui = "5.36.0"
 
 android-compileSdk = "37"
 android-targetSdk = "36"
@@ -54,6 +55,7 @@ hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
 flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
 flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
+swagger-ui = { module = "org.webjars:swagger-ui", version.ref = "swagger-ui" }
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 
 [plugins]

@@ -157,7 +157,8 @@ function shell(active, ...content) {
   app.replaceChildren(
     h('header', { class: 'top' },
       h('a', { class: 'brand', href: '#/', text: 'Examelon admin' }),
-      h('nav', { 'aria-label': 'Main' }, link('#/', 'Features', 'features'), link('#/system', 'System', 'system'), link('#/audit', 'Audit log', 'audit')),
+      h('nav', { 'aria-label': 'Main' }, link('#/', 'Features', 'features'), link('#/system', 'System', 'system'), link('#/audit', 'Audit log', 'audit'),
+        h('a', { href: '/admin/docs', target: '_blank', rel: 'noopener', text: 'API docs' })),
       h('div', { class: 'who' },
         h('span', { class: 'small muted', text: me?.email || '' }),
         h('button', { class: 'btn small', text: 'Theme', onclick: () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') }),

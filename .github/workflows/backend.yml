@@ -53,7 +53,7 @@ jobs:
           path: server/build/libs/examelon-server.jar
 
   # Builds the arm64 image (the VM is Ampere ARM), pushes it to GHCR and rolls it out over SSH.
-  # Everything it needs lives in the "production" environment (README, "Settings reference").
+  # Everything it needs lives in the "production" environment (docs/engineering/environment-setup.md, "Settings reference").
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
