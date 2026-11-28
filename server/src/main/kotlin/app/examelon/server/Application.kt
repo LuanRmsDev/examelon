@@ -10,7 +10,14 @@ import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.listenrepeat.WhisperCliTranscriber
 import app.examelon.server.listenrepeat.listenRepeatRoutes
+import app.examelon.server.admin.AdminDeps
+import app.examelon.server.admin.adminRoutes
 import io.ktor.http.HttpHeaders
+import io.ktor.server.application.log
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.minutes
 import io.ktor.http.HttpMethod
 import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.serialization.kotlinx.json.json
@@ -30,15 +37,26 @@ fun main() {
     val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
     val auth = SupabaseAuthConfig.fromEnv()
     val transcriber = WhisperCliTranscriber.fromEnv()
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, transcriber = transcriber) })
+    val wiring = Wiring.fromEnv(auth)
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin) })
         .start(wait = true)
 }
 
 fun Application.module(
     auth: SupabaseAuthConfig,
-    clips: ClipCatalog = ClipCatalog.fromEnv(),
+    clips: ClipCatalog = ClipCatalog.fromResources(),
     transcriber: Transcriber? = null,
+    admin: AdminDeps? = null,
 ) {
+    if (clips.canRefresh) {
+        // Changes made outside the dashboard (a SQL edit, a second server) reach the apps within minutes.
+        launch {
+            while (isActive) {
+                delay(5.minutes)
+                runCatching { clips.refresh() }.onFailure { environment.log.warn("Could not refresh the clip catalog", it) }
+            }
+        }
+    }
     install(ContentNegotiation) { json() }
     install(CORS) {
         // The web app runs on another origin during development (localhost:3000 -> localhost:8080).
@@ -55,6 +73,7 @@ fun Application.module(
     }
     install(Authentication) { supabaseJwt(auth) }
     routing {
+        if (admin != null) adminRoutes(admin)
         get("/health") {
             call.respond(HealthResponse(status = "ok", version = "0.1.0"))
         }

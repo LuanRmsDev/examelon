@@ -42,6 +42,39 @@ Set `DATABASE_URL` and `R2_PUBLIC_BASE_URL` together or not at all. Without them
 
 Then, to let the workflow push the image: Settings → Actions → General → Workflow permissions → *Read and write permissions*.
 
+## Admin dashboard
+
+`https://api.examelon.app/admin` is served by the API itself. It is **off** (the routes do not exist) until every setting below is present; the deploy refuses a half-configured set.
+
+What it does: pick a feature, see how it is doing (clips, accents, lengths, storage, rules), and manage its content. For listen & repeat that means searching, editing, hiding, uploading, replacing audio and deleting clips (the row **and** the file in the bucket). It also shows system health and an audit log.
+
+**Settings** (Environment `production`)
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `ADMIN_EMAILS` | variable | comma-separated e-mails allowed in |
+| `SUPABASE_ANON_KEY` | variable | the project's anon / publishable key (Settings → API). It is public by design; the dashboard uses it to talk to Supabase Auth |
+| `R2_ACCOUNT_ID`, `R2_BUCKET` | variables | as in the Cloudflare console |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | **secrets** | an R2 API token with *Object Read & Write*, limited to the bucket |
+
+**One-time setup in Supabase**
+1. Authentication → Users → *Add user*, with an e-mail from `ADMIN_EMAILS`, a long password and *Auto confirm user*. The dashboard refuses accounts whose e-mail is not confirmed.
+2. Authentication → Sign In / Providers: turn off *Allow new users to sign up* if the app does not need public sign-up, so nobody can register an admin e-mail first.
+3. Authentication → Multi-Factor: TOTP must be enabled.
+4. The first sign-in shows a QR code. Scan it with an authenticator app and enter the code; from then on every sign-in asks for the code.
+
+**How it is protected**
+- Only e-mails in `ADMIN_EMAILS`, with a confirmed e-mail, a password **and** a TOTP code (`aal2`). A token without the second factor opens nothing.
+- Sessions live in `HttpOnly`, `Secure`, `SameSite=Strict` cookies, end after 30 minutes without use or 12 hours in total, and signing out revokes them at once.
+- Every write needs a same-origin request carrying a custom header; cross-site pages cannot send it.
+- Five failed attempts per address or account lock sign-in for 15 minutes.
+- Pages are served with a strict Content-Security-Policy (no inline scripts, no framing) and `no-store`.
+- Uploads must be real MP3 files (checked by reading the frames), at most 2 MB and 15 s, and duplicates are refused.
+- Every action is written to `admin_audit_log`, which Postgres refuses to update or delete.
+- Deleting a clip needs its id typed back.
+
+To add an admin: add the e-mail to `ADMIN_EMAILS`, create the user in Supabase, redeploy. To remove one: take the e-mail out and redeploy; any open session stops working at its next request.
+
 ## Settings on the server
 
 Every deploy rewrites `~/examelon/.env` from the GitHub environment, so never edit that file by hand. Put anything that should survive a deploy in `~/examelon/.env.local` instead (Compose reads it too, and it is optional). Use it for the R2 write keys while you run the one-time migration, then delete them:

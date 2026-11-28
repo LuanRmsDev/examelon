@@ -1,0 +1,589 @@
+package app.examelon.server
+
+import app.examelon.server.admin.AdminConfig
+import app.examelon.server.admin.AdminDeps
+import app.examelon.server.admin.AdminSessions
+import app.examelon.server.admin.AdminTokenVerifier
+import app.examelon.server.admin.AttemptLimiter
+import app.examelon.server.admin.CheckDto
+import app.examelon.server.admin.Enrollment
+import app.examelon.server.admin.GoTrue
+import app.examelon.server.admin.GoTrueFactor
+import app.examelon.server.admin.GoTrueSession
+import app.examelon.server.admin.ListenRepeatAdmin
+import app.examelon.server.admin.SystemDto
+import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.Database
+import app.examelon.server.db.JdbcAuditLog
+import app.examelon.server.db.JdbcClipAdminRepository
+import app.examelon.server.db.JdbcClipRepository
+import app.examelon.server.listenrepeat.ClipCatalog
+import app.examelon.server.storage.Mp3
+import app.examelon.server.storage.ObjectStore
+import app.examelon.server.storage.ObjectUpload
+import app.examelon.server.storage.StorageUsage
+import app.examelon.server.storage.withAudioKey
+import com.auth0.jwk.Jwk
+import com.auth0.jwk.JwkProvider
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.cookies.HttpCookies
+import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.request.forms.formData
+import io.ktor.client.request.forms.submitFormWithBinaryData
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.patch
+import io.ktor.client.request.request
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.post
+import io.ktor.client.request.delete
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.Headers
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
+import io.ktor.server.testing.ApplicationTestBuilder
+import io.ktor.server.testing.testApplication
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.math.BigInteger
+import java.security.KeyPairGenerator
+import java.security.interfaces.ECPrivateKey
+import java.security.interfaces.ECPublicKey
+import java.security.spec.ECGenParameterSpec
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneOffset
+import java.util.Base64
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+private const val ISSUER = "https://test-project.supabase.co/auth/v1"
+private const val CDN = "https://cdn.test"
+private const val ADMIN_EMAIL = "boss@example.com"
+private const val GOOD_CODE = "123456"
+
+/** An in-memory bucket. */
+private class FakeStore : ObjectStore {
+    val objects = ConcurrentHashMap<String, ObjectUpload>()
+    var failDeletes = false
+    override fun put(upload: ObjectUpload) { objects[upload.key] = upload }
+    override fun delete(key: String) { if (failDeletes) error("storage is down"); objects.remove(key) }
+    override fun exists(key: String) = objects.containsKey(key)
+    override fun usage(prefix: String) = StorageUsage(objects.size.toLong(), objects.values.sumOf { it.bytes.size.toLong() })
+    override fun ping() = true
+}
+
+/** Supabase Auth, as far as the dashboard sign-in sees it. */
+private class FakeGoTrue(private val signer: (sub: String, email: String, aal: String, session: String) -> String) : GoTrue {
+    class User(val id: String, val email: String, val password: String, val confirmed: Boolean = true) { val factors = mutableListOf<MutableMap<String, Any>>() }
+    val users = mutableMapOf<String, User>()
+    private val refreshTokens = mutableMapOf<String, User>()
+    val signedOut = mutableListOf<String>()
+
+    fun addUser(email: String, password: String, confirmed: Boolean = true) = User(UUID.randomUUID().toString(), email, password, confirmed).also { users[email] = it }
+
+    private fun byToken(token: String) = users.values.first { it.id == JWT.decode(token).subject }
+    private fun session(u: User, aal: String): GoTrueSession {
+        val refresh = "refresh-" + UUID.randomUUID()
+        refreshTokens[refresh] = u
+        return GoTrueSession(signer(u.id, u.email, aal, "sess-" + u.id), refresh, 3600, u.id, u.email, u.confirmed)
+    }
+
+    override fun passwordLogin(email: String, password: String) =
+        users[email.lowercase()]?.takeIf { it.password == password }?.let { session(it, "aal1") }
+
+    override fun refresh(refreshToken: String) = refreshTokens.remove(refreshToken)?.let { session(it, "aal2") }
+    override fun factors(accessToken: String) = byToken(accessToken).factors.map { GoTrueFactor(it["id"] as String, "totp", it["verified"] as Boolean) }
+    override fun deleteFactor(accessToken: String, factorId: String) { byToken(accessToken).factors.removeIf { it["id"] == factorId } }
+    override fun enrollTotp(accessToken: String): Enrollment {
+        val id = UUID.randomUUID().toString()
+        byToken(accessToken).factors += mutableMapOf<String, Any>("id" to id, "verified" to false)
+        return Enrollment(id, "data:image/svg+xml;utf-8,<svg/>", "JBSWY3DPEHPK3PXP")
+    }
+    override fun challenge(accessToken: String, factorId: String) = "challenge-$factorId"
+    override fun verify(accessToken: String, factorId: String, challengeId: String, code: String): GoTrueSession? {
+        if (code != GOOD_CODE) return null
+        val u = byToken(accessToken)
+        u.factors.first { it["id"] == factorId }["verified"] = true
+        return session(u, "aal2")
+    }
+    override fun signOut(accessToken: String) { signedOut += accessToken }
+}
+
+class AdminTest {
+    private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+    private val publicKey = keyPair.public as ECPublicKey
+    private val privateKey = keyPair.private as ECPrivateKey
+    private val jwkProvider = JwkProvider { Jwk.fromValues(mapOf("kid" to "k", "kty" to "EC", "alg" to "ES256", "use" to "sig", "crv" to "P-256", "x" to b64(publicKey.w.affineX), "y" to b64(publicKey.w.affineY))) }
+    private val auth = SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider)
+    private val json = Json { ignoreUnknownKeys = true }
+
+    private fun sign(sub: String, email: String, aal: String, session: String, expires: Instant = Instant.now().plusSeconds(3600)): String =
+        JWT.create().withKeyId("k").withIssuer(ISSUER).withAudience("authenticated").withSubject(sub).withClaim("email", email)
+            .withClaim("aal", aal).withClaim("session_id", session)
+            .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
+            .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
+
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository)
+
+    private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter()): World {
+        val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
+        Database.migrate(db)
+        val local = ClipCatalog.fromResources()
+        val store = FakeStore()
+        val seed = JdbcClipRepository(db)
+        local.clips.forEach {
+            seed.save(it.withAudioKey(), ClipCatalog.EXERCISE, "speaking", "en", "CC0-1.0")
+            store.objects["listen-repeat/audio/${it.id}.mp3"] = ObjectUpload("listen-repeat/audio/${it.id}.mp3", local.audio(it.id)!!, "audio/mpeg", "x")
+        }
+        val catalog = ClipCatalog.fromRepository(seed, CDN)
+        val repo = JdbcClipAdminRepository(db)
+        val audit = JdbcAuditLog(db)
+        val gotrue = FakeGoTrue(::sign)
+        val sessions = AdminSessions(clock)
+        val deps = AdminDeps(
+            config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), audit = audit,
+            system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
+            publicBaseUrl = CDN,
+        )
+        return World(gotrue, store, catalog, deps, repo)
+    }
+
+    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps) }
+
+    private fun ApplicationTestBuilder.browser(): HttpClient = createClient {
+        install(HttpCookies)
+        defaultRequest { header("X-Examelon-Admin", "1") }
+    }
+
+    private suspend fun HttpClient.login(w: World, email: String = ADMIN_EMAIL, password: String = "pw"): HttpResponse =
+        post("/admin/api/login") { contentType(ContentType.Application.Json); setBody("""{"email":"$email","password":"$password"}""") }
+
+    /** Goes through password and authenticator code, like the dashboard does. */
+    private suspend fun HttpClient.signInAsAdmin(w: World) {
+        w.gotrue.users[ADMIN_EMAIL] ?: w.gotrue.addUser(ADMIN_EMAIL, "pw")
+        val first = json.parseToJsonElement(login(w).bodyAsText()).jsonObject
+        val factorId = if (first["next"]!!.jsonPrimitive.content == "mfa_enroll") {
+            json.parseToJsonElement(post("/admin/api/mfa/enroll").bodyAsText()).jsonObject["factorId"]!!.jsonPrimitive.content
+        } else first["factorId"]!!.jsonPrimitive.content
+        val verified = post("/admin/api/mfa/verify") { contentType(ContentType.Application.Json); setBody("""{"factorId":"$factorId","code":"$GOOD_CODE"}""") }
+        assertEquals(HttpStatusCode.OK, verified.status, verified.bodyAsText())
+    }
+
+    private fun mp3(id: String) = ClipCatalog.fromResources().audio(id)!!
+
+    private suspend fun HttpClient.upload(bytes: ByteArray, text: String, accent: String = "Scotland", extra: Map<String, String> = emptyMap()): HttpResponse =
+        submitFormWithBinaryData("/admin/api/listen-repeat/clips", formData {
+            append("text", text); append("accent", accent); extra.forEach { (k, v) -> append(k, v) }
+            append("file", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mpeg"); append(HttpHeaders.ContentDisposition, "filename=\"my clip.mp3\"") })
+        })
+
+    // ---------------------------------------------------------------- the page and its headers
+
+    @Test
+    fun theDashboardIsLockedDownAndOffWhenNotConfigured() = testApplication {
+        val w = world(); start(w)
+        val page = client.get("/admin")
+        assertEquals(HttpStatusCode.OK, page.status)
+        assertTrue(page.bodyAsText().contains("Examelon admin"))
+        val csp = page.headers["Content-Security-Policy"]!!
+        assertTrue("script-src 'self'" in csp && "frame-ancestors 'none'" in csp && "'unsafe-inline'" !in csp, csp)
+        assertEquals("no-store", page.headers["Cache-Control"])
+        assertEquals("DENY", page.headers["X-Frame-Options"])
+        assertEquals(HttpStatusCode.OK, client.get("/admin/assets/admin.js").status)
+    }
+
+    @Test
+    fun withoutConfigurationThereIsNoDashboardAtAll() = testApplication {
+        application { module(auth, ClipCatalog.fromResources(), null, null) }
+        assertEquals(HttpStatusCode.NotFound, client.get("/admin").status)
+        assertEquals(HttpStatusCode.NotFound, client.get("/admin/api/features").status)
+    }
+
+    // ---------------------------------------------------------------- signing in
+
+    @Test
+    fun dataIsClosedToAnonymousVisitors() = testApplication {
+        val w = world(); start(w)
+        val c = browser()
+        for (path in listOf("/admin/api/features", "/admin/api/system", "/admin/api/audit", "/admin/api/listen-repeat/clips", "/admin/api/listen-repeat/summary", "/admin/api/session")) {
+            assertEquals(HttpStatusCode.Unauthorized, c.get(path).status, path)
+        }
+    }
+
+    @Test
+    fun wrongPasswordUnknownUserNonAdminAndUnconfirmedAllLookTheSame() = testApplication {
+        val w = world(); start(w)
+        w.gotrue.addUser(ADMIN_EMAIL, "pw")
+        w.gotrue.addUser("learner@example.com", "pw")
+        w.gotrue.addUser("new@example.com", "pw", confirmed = false)
+        val c = browser()
+        val answers = listOf(
+            c.login(w, ADMIN_EMAIL, "wrong"), c.login(w, "nobody@example.com", "pw"), c.login(w, "learner@example.com", "pw"), c.login(w, "new@example.com", "pw"),
+        )
+        answers.forEach { assertEquals(HttpStatusCode.Unauthorized, it.status) }
+        assertEquals(1, answers.map { it.bodyAsText() }.toSet().size, "every refusal must read the same")
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/session").status)
+    }
+
+    @Test
+    fun anAdminNeedsTheAuthenticatorCodeBeforeAnythingOpens() = testApplication {
+        val w = world(); start(w)
+        w.gotrue.addUser(ADMIN_EMAIL, "pw")
+        val c = browser()
+        assertEquals("mfa_enroll", json.parseToJsonElement(c.login(w).bodyAsText()).jsonObject["next"]!!.jsonPrimitive.content)
+        // Password alone opens nothing.
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/features").status)
+        val factor = json.parseToJsonElement(c.post("/admin/api/mfa/enroll").bodyAsText()).jsonObject["factorId"]!!.jsonPrimitive.content
+        val wrong = c.post("/admin/api/mfa/verify") { contentType(ContentType.Application.Json); setBody("""{"factorId":"$factor","code":"000000"}""") }
+        assertEquals(HttpStatusCode.Unauthorized, wrong.status)
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/features").status)
+        val right = c.post("/admin/api/mfa/verify") { contentType(ContentType.Application.Json); setBody("""{"factorId":"$factor","code":"$GOOD_CODE"}""") }
+        assertEquals(HttpStatusCode.OK, right.status)
+        assertEquals(HttpStatusCode.OK, c.get("/admin/api/features").status)
+        assertEquals(ADMIN_EMAIL, json.parseToJsonElement(c.get("/admin/api/session").bodyAsText()).jsonObject["email"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun theNextSignInAsksForTheCodeInsteadOfEnrollingAgain() = testApplication {
+        val w = world(); start(w)
+        browser().signInAsAdmin(w)
+        val again = json.parseToJsonElement(browser().login(w).bodyAsText()).jsonObject
+        assertEquals("mfa_verify", again["next"]!!.jsonPrimitive.content)
+        assertNotNull(again["factorId"])
+    }
+
+    @Test
+    fun aTokenWithoutTheSecondFactorOrForAStrangerIsRefused() = testApplication {
+        val w = world(); start(w)
+        val raw = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        suspend fun asToken(token: String) = raw.get("/admin/api/features") { header(HttpHeaders.Cookie, "exl_admin=$token") }.status
+        assertEquals(HttpStatusCode.Unauthorized, asToken(sign("u1", ADMIN_EMAIL, "aal1", "s1")), "password only")
+        assertEquals(HttpStatusCode.Forbidden, asToken(sign("u2", "stranger@example.com", "aal2", "s2")), "not on the list")
+        assertEquals(HttpStatusCode.Unauthorized, asToken(sign("u1", ADMIN_EMAIL, "aal2", "s3", Instant.now().minusSeconds(120))), "expired")
+        assertEquals(HttpStatusCode.OK, asToken(sign("u1", ADMIN_EMAIL, "aal2", "s4")), "the real thing")
+        val forged = JWT.create().withKeyId("k").withIssuer(ISSUER).withAudience("authenticated").withSubject("u1").withClaim("email", ADMIN_EMAIL)
+            .withClaim("aal", "aal2").withClaim("session_id", "s5").withExpiresAt(Instant.now().plusSeconds(60)).sign(Algorithm.HMAC256("guess"))
+        assertEquals(HttpStatusCode.Unauthorized, asToken(forged), "signed with another key")
+        assertEquals(HttpStatusCode.Unauthorized, asToken(sign("u1", ADMIN_EMAIL, "aal2", "s6").dropLast(3) + "abc"), "tampered")
+    }
+
+    @Test
+    fun adminEmailsAreMatchedIgnoringCase() {
+        val config = AdminConfig.parse(" Boss@Example.com ; other@example.com ")
+        assertTrue(config.isAdmin("BOSS@example.com"))
+        assertTrue(config.isAdmin("other@example.com"))
+        assertFalse(config.isAdmin("boss@example.org"))
+        assertFalse(config.isAdmin(null))
+        assertEquals(0, AdminConfig.parse(null).adminCount)
+    }
+
+    @Test
+    fun writesWithoutOurHeaderOrFromAnotherSiteAreBlocked() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val bare = createClient { install(HttpCookies) }   // no X-Examelon-Admin header
+        assertEquals(HttpStatusCode.Forbidden, bare.post("/admin/api/listen-repeat/refresh").status)
+        val crossSite = c.post("/admin/api/listen-repeat/refresh") { header(HttpHeaders.Origin, "https://evil.example") }
+        assertEquals(HttpStatusCode.Forbidden, crossSite.status)
+        assertEquals(HttpStatusCode.Forbidden, c.post("/admin/api/listen-repeat/refresh") { header(HttpHeaders.Origin, "http://localhost.evil.example") }.status, "look-alike host")
+        assertEquals(HttpStatusCode.Forbidden, c.post("/admin/api/listen-repeat/refresh") { header(HttpHeaders.Origin, "https://localhost") }.status, "wrong scheme")
+        assertEquals(HttpStatusCode.Forbidden, c.post("/admin/api/listen-repeat/refresh") { header(HttpHeaders.Origin, "null") }.status, "sandboxed page")
+        assertEquals(HttpStatusCode.OK, c.post("/admin/api/listen-repeat/refresh") { header(HttpHeaders.Origin, "http://localhost") }.status)
+        // Cross-origin browsers may not even ask: the preflight is not granted for our header.
+        val preflight = client.request("/admin/api/listen-repeat/refresh") {
+            method = HttpMethod.Options
+            header(HttpHeaders.Origin, "https://evil.example"); header("Access-Control-Request-Method", "POST"); header("Access-Control-Request-Headers", "x-examelon-admin")
+        }
+        assertNull(preflight.headers["Access-Control-Allow-Origin"])
+    }
+
+    @Test
+    fun guessingPasswordsOrCodesIsStopped() = testApplication {
+        val w = world(); start(w)
+        w.gotrue.addUser(ADMIN_EMAIL, "pw")
+        val c = browser()
+        repeat(5) { assertEquals(HttpStatusCode.Unauthorized, c.login(w, ADMIN_EMAIL, "nope$it").status) }
+        assertEquals(HttpStatusCode.TooManyRequests, c.login(w, ADMIN_EMAIL, "pw").status, "even the right password waits")
+    }
+
+    @Test
+    fun signingOutEndsTheSessionEverywhere() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val token = (w.gotrue.users[ADMIN_EMAIL]!!.let { sign(it.id, it.email, "aal2", "sess-" + it.id) })
+        val raw = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        assertEquals(HttpStatusCode.OK, raw.get("/admin/api/features") { header(HttpHeaders.Cookie, "exl_admin=$token") }.status)
+        assertEquals(HttpStatusCode.NoContent, c.post("/admin/api/logout").status)
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/features").status)
+        assertEquals(HttpStatusCode.Unauthorized, raw.get("/admin/api/features") { header(HttpHeaders.Cookie, "exl_admin=$token") }.status, "a copied token is dead too")
+        assertEquals(1, w.gotrue.signedOut.size)
+    }
+
+    @Test
+    fun aSessionEndsAfterIdleTimeOrTooManyHours() {
+        val start = Instant.parse("2026-01-01T00:00:00Z")
+        var now = start
+        val clock = object : Clock() {
+            override fun getZone() = ZoneOffset.UTC
+            override fun withZone(zone: java.time.ZoneId?) = this
+            override fun instant(): Instant = now
+        }
+        val sessions = AdminSessions(clock)
+        assertTrue(sessions.touch("a"))
+        now = now.plus(Duration.ofMinutes(29)); assertTrue(sessions.touch("a"))
+        now = now.plus(Duration.ofMinutes(31)); assertFalse(sessions.touch("a"), "idle for 31 minutes")
+        assertFalse(sessions.touch("a"), "stays dead")
+
+        now = start
+        assertTrue(sessions.touch("b"))
+        // Used every 20 minutes without a break: fine for 12 hours, then over.
+        while (now.isBefore(start.plus(Duration.ofHours(12)).minusSeconds(1200))) {
+            now = now.plus(Duration.ofMinutes(20)); assertTrue(sessions.touch("b"), "still inside 12 hours at $now")
+        }
+        now = start.plus(Duration.ofHours(12)).plusSeconds(60)
+        assertFalse(sessions.touch("b"), "12 hours is the limit even when used constantly")
+        sessions.revoke("c"); assertFalse(sessions.touch("c"), "revoked sessions stay revoked")
+    }
+
+    // ---------------------------------------------------------------- the content
+
+    @Test
+    fun theFeatureOverviewDescribesTheContent() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
+        assertEquals("listen-repeat", cards.single().jsonObject["id"]!!.jsonPrimitive.content)
+        val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
+        assertEquals(200, s["total"]!!.jsonPrimitive.int)
+        assertEquals(200, s["active"]!!.jsonPrimitive.int)
+        assertEquals(200, s["storageObjects"]!!.jsonPrimitive.int)
+        assertTrue(s["byAccent"]!!.jsonArray.size >= 15)
+        assertTrue(s["rules"]!!.jsonArray.isNotEmpty())
+        val sys = json.parseToJsonElement(c.get("/admin/api/system").bodyAsText()).jsonObject
+        assertEquals("test", sys["version"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun clipsCanBeSearchedFilteredSortedAndPaged() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        fun page(q: String) = json.parseToJsonElement(runBlocking { c.get("/admin/api/listen-repeat/clips$q").bodyAsText() }).jsonObject
+        val first = page("?pageSize=10")
+        assertEquals(200, first["total"]!!.jsonPrimitive.int)
+        assertEquals(10, first["items"]!!.jsonArray.size)
+        assertEquals("lr-001", first["items"]!!.jsonArray[0].jsonObject["id"]!!.jsonPrimitive.content)
+        assertEquals("lr-011", page("?pageSize=10&page=2")["items"]!!.jsonArray[0].jsonObject["id"]!!.jsonPrimitive.content)
+        assertEquals("lr-200", page("?sort=id&dir=desc&pageSize=1")["items"]!!.jsonArray[0].jsonObject["id"]!!.jsonPrimitive.content)
+        val canada = page("?accent=Canada&pageSize=100")
+        assertEquals(29, canada["total"]!!.jsonPrimitive.int)
+        assertTrue(canada["items"]!!.jsonArray.all { it.jsonObject["accent"]!!.jsonPrimitive.content == "Canada" })
+        assertEquals(1, page("?q=lr-077")["total"]!!.jsonPrimitive.int)
+        assertEquals(0, page("?q=%25%27%3B%20DROP%20TABLE%20clips%3B--")["total"]!!.jsonPrimitive.int, "wildcards and quotes are plain text")
+        assertEquals(200, page("?q=")["total"]!!.jsonPrimitive.int)
+        val item = first["items"]!!.jsonArray[0].jsonObject
+        assertTrue(item["audioUrl"]!!.jsonPrimitive.content.startsWith("$CDN/listen-repeat/audio/"))
+    }
+
+    @Test
+    fun uploadingAClipPutsItInTheBucketTheDatabaseAndTheApps() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val bytes = mp3("lr-005") + ByteArray(0)
+        // Make the audio unique so it is not a duplicate of the seeded clip.
+        val res = c.upload(bytes, "  A brand new sentence, spoken slowly.  ", "Scotland")
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        val clip = json.parseToJsonElement(res.bodyAsText()).jsonObject
+        assertEquals("lr-201", clip["id"]!!.jsonPrimitive.content)
+        assertEquals("A brand new sentence, spoken slowly.", clip["text"]!!.jsonPrimitive.content)
+        assertEquals("medium", clip["length"]!!.jsonPrimitive.content)
+        assertEquals("CC0-1.0", clip["license"]!!.jsonPrimitive.content)
+        assertEquals(ADMIN_EMAIL, clip["updatedBy"]!!.jsonPrimitive.content)
+        val stored = w.store.objects["listen-repeat/audio/lr-201.mp3"]!!
+        assertEquals("audio/mpeg", stored.contentType)
+        assertEquals("public, max-age=31536000, immutable", stored.cacheControl)
+        assertEquals("Scotland", stored.metadata["accent"])
+        assertEquals("medium", stored.metadata["length"])
+        assertEquals("my_clip.mp3", stored.metadata["source-clip"], "the file name is made safe")
+        assertEquals(201, w.catalog.clips.size, "the apps see it at once")
+        assertTrue(client.get("/v1/listen-repeat/clips").bodyAsText().contains("lr-201"))
+    }
+
+    @Test
+    fun uploadsAreChecked() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val before = w.store.objects.size
+        assertEquals(HttpStatusCode.BadRequest, c.upload("not an mp3 at all".toByteArray(), "Some sentence here").status, "not audio")
+        assertEquals(HttpStatusCode.PayloadTooLarge, c.upload(ByteArray(3 * 1024 * 1024), "Some sentence here").status, "far too big")
+        assertEquals(HttpStatusCode.BadRequest, c.upload(ByteArray(2 * 1024 * 1024 + 10), "Some sentence here").status, "a little too big")
+        assertEquals(HttpStatusCode.BadRequest, c.upload(ByteArray(300_000), "Some sentence here").status, "bigger than a form field but not audio")
+        assertEquals(HttpStatusCode.BadRequest, c.upload(mp3("lr-001"), "no").status, "sentence too short")
+        assertEquals(HttpStatusCode.BadRequest, c.upload(mp3("lr-001"), "Fine sentence here", "<script>").status, "accent")
+        assertEquals(HttpStatusCode.BadRequest, c.upload(mp3("lr-001"), "Fine sentence here", "Scotland", mapOf("license" to "x\ny")).status, "license")
+        assertEquals(HttpStatusCode.BadRequest, c.submitFormWithBinaryData("/admin/api/listen-repeat/clips", formData { append("text", "Fine sentence"); append("accent", "Wales") }).status, "no file")
+        assertEquals(before, w.store.objects.size, "a refused upload leaves nothing behind")
+        assertEquals(200, w.clips.stats("listen-repeat").total)
+        val first = c.upload(mp3("lr-002"), "A genuinely new sentence")
+        assertEquals(HttpStatusCode.Created, first.status)
+        assertEquals(HttpStatusCode.Conflict, c.upload(mp3("lr-002"), "A different sentence entirely").status, "same audio twice")
+        assertEquals(HttpStatusCode.Conflict, c.upload(mp3("lr-003"), "a GENUINELY new sentence!").status, "same sentence twice")
+        assertEquals(HttpStatusCode.Created, c.upload(mp3("lr-003"), "a GENUINELY new sentence!", extra = mapOf("allowDuplicateText" to "true")).status)
+    }
+
+    @Test
+    fun editingRecomputesTheLengthAndIsVisibleToTheApps() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val edited = c.patch("/admin/api/listen-repeat/clips/lr-001") { contentType(ContentType.Application.Json); setBody("""{"text":"Hi there.","accent":"Wales"}""") }
+        assertEquals(HttpStatusCode.OK, edited.status, edited.bodyAsText())
+        val body = json.parseToJsonElement(edited.bodyAsText()).jsonObject
+        assertEquals("short", body["length"]!!.jsonPrimitive.content)
+        assertEquals(2, body["wordCount"]!!.jsonPrimitive.int)
+        assertEquals("Wales", w.catalog["lr-001"]!!.accent)
+        assertEquals(HttpStatusCode.NotFound, c.patch("/admin/api/listen-repeat/clips/lr-999") { contentType(ContentType.Application.Json); setBody("""{"text":"Hi there."}""") }.status)
+        assertEquals(HttpStatusCode.BadRequest, c.patch("/admin/api/listen-repeat/clips/lr-001") { contentType(ContentType.Application.Json); setBody("""{"text":"x"}""") }.status)
+        assertEquals(HttpStatusCode.BadRequest, c.patch("/admin/api/listen-repeat/clips/..%2F..%2Fetc") { contentType(ContentType.Application.Json); setBody("""{"text":"Hi there."}""") }.status)
+    }
+
+    @Test
+    fun hidingAClipTakesItOutOfTheAppsButKeepsIt() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val hide = c.post("/admin/api/listen-repeat/clips/active") { contentType(ContentType.Application.Json); setBody("""{"ids":["lr-001","lr-002"],"active":false}""") }
+        assertEquals(2, json.parseToJsonElement(hide.bodyAsText()).jsonObject["changed"]!!.jsonPrimitive.int)
+        assertEquals(198, w.catalog.clips.size)
+        assertFalse(client.get("/v1/listen-repeat/clips").bodyAsText().contains("lr-001"))
+        assertTrue(w.store.exists("listen-repeat/audio/lr-001.mp3"), "hiding is not deleting")
+        assertEquals(1, json.parseToJsonElement(c.get("/admin/api/listen-repeat/clips?active=false&pageSize=1").bodyAsText()).jsonObject["items"]!!.jsonArray.size)
+        assertEquals(2, json.parseToJsonElement(c.get("/admin/api/listen-repeat/clips?active=false").bodyAsText()).jsonObject["total"]!!.jsonPrimitive.int)
+        c.post("/admin/api/listen-repeat/clips/active") { contentType(ContentType.Application.Json); setBody("""{"ids":["lr-001","lr-002"],"active":true}""") }
+        assertEquals(200, w.catalog.clips.size)
+        assertEquals(HttpStatusCode.BadRequest, c.post("/admin/api/listen-repeat/clips/active") { contentType(ContentType.Application.Json); setBody("""{"ids":[],"active":false}""") }.status)
+    }
+
+    @Test
+    fun deletingRemovesTheRowAndTheFileAndNeedsTheIdTyped() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.PreconditionFailed, c.delete("/admin/api/listen-repeat/clips/lr-010").status)
+        assertEquals(HttpStatusCode.PreconditionFailed, c.delete("/admin/api/listen-repeat/clips/lr-010") { header("X-Confirm-Delete", "lr-011") }.status)
+        assertEquals(200, w.catalog.clips.size)
+        val done = c.delete("/admin/api/listen-repeat/clips/lr-010") { header("X-Confirm-Delete", "lr-010") }
+        assertEquals(HttpStatusCode.OK, done.status, done.bodyAsText())
+        assertTrue(json.parseToJsonElement(done.bodyAsText()).jsonObject["objectDeleted"]!!.jsonPrimitive.content.toBoolean())
+        assertNull(w.clips.get("lr-010"), "row gone")
+        assertFalse(w.store.exists("listen-repeat/audio/lr-010.mp3"), "file gone")
+        assertEquals(199, w.catalog.clips.size)
+        assertEquals(HttpStatusCode.NotFound, c.delete("/admin/api/listen-repeat/clips/lr-010") { header("X-Confirm-Delete", "lr-010") }.status)
+    }
+
+    @Test
+    fun ifTheFileCannotBeDeletedTheClipIsStillGoneAndTheAdminIsTold() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        w.store.failDeletes = true
+        val done = c.delete("/admin/api/listen-repeat/clips/lr-020") { header("X-Confirm-Delete", "lr-020") }
+        assertEquals(HttpStatusCode.OK, done.status)
+        assertFalse(json.parseToJsonElement(done.bodyAsText()).jsonObject["objectDeleted"]!!.jsonPrimitive.content.toBoolean())
+        assertNull(w.clips.get("lr-020"))
+        assertTrue(c.get("/admin/api/audit").bodyAsText().contains("\\\"fileDeleted\\\":false"))
+    }
+
+    private suspend fun HttpClient.putAudio(id: String, bytes: ByteArray): HttpResponse = request("/admin/api/listen-repeat/clips/$id/audio") {
+        method = HttpMethod.Put
+        setBody(MultiPartFormDataContent(formData {
+            append("file", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mpeg"); append(HttpHeaders.ContentDisposition, "filename=\"x.mp3\"") })
+        }))
+    }
+
+    @Test
+    fun replacingAudioUsesANewFileNameBecauseTheOldOneIsCachedForAYear() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val replaced = c.putAudio("lr-030", mp3("lr-031"))
+        assertEquals(HttpStatusCode.OK, replaced.status, replaced.bodyAsText())
+        val row = w.clips.get("lr-030")!!
+        assertTrue(Regex("^listen-repeat/audio/lr-030-[0-9a-f]{8}\\.mp3$").matches(row.audioKey), row.audioKey)
+        assertTrue(w.store.exists(row.audioKey))
+        assertFalse(w.store.exists("listen-repeat/audio/lr-030.mp3"), "the old file is removed")
+        assertEquals(row.audioKey, w.catalog["lr-030"]!!.audioKey)
+        assertEquals(HttpStatusCode.Conflict, c.putAudio("lr-030", mp3("lr-031")).status, "the same audio again")
+        assertEquals(HttpStatusCode.NotFound, c.putAudio("lr-999", mp3("lr-032")).status)
+        assertEquals(HttpStatusCode.BadRequest, c.putAudio("lr-030", "garbage".toByteArray()).status)
+    }
+
+    @Test
+    fun everythingAnAdminDoesIsInTheAuditLog() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.upload(mp3("lr-040"), "A sentence for the log")
+        c.patch("/admin/api/listen-repeat/clips/lr-041") { contentType(ContentType.Application.Json); setBody("""{"accent":"Wales"}""") }
+        c.post("/admin/api/listen-repeat/clips/active") { contentType(ContentType.Application.Json); setBody("""{"ids":["lr-042"],"active":false}""") }
+        c.delete("/admin/api/listen-repeat/clips/lr-043") { header("X-Confirm-Delete", "lr-043") }
+        c.post("/admin/api/listen-repeat/refresh")
+        val log = json.parseToJsonElement(c.get("/admin/api/audit?pageSize=100").bodyAsText()).jsonObject["items"]!!.jsonArray.map { it.jsonObject }
+        val actions = log.map { it["action"]!!.jsonPrimitive.content }
+        for (a in listOf("login", "clip.create", "clip.edit", "clip.deactivate", "clip.delete", "catalog.refresh")) assertTrue(a in actions, "$a missing from $actions")
+        assertTrue(log.all { it["actor"]!!.jsonPrimitive.content == ADMIN_EMAIL })
+        assertEquals(1, json.parseToJsonElement(c.get("/admin/api/audit?action=clip.delete").bodyAsText()).jsonObject["total"]!!.jsonPrimitive.int)
+        browser().login(w, ADMIN_EMAIL, "wrong")
+        assertTrue(c.get("/admin/api/audit?action=login.denied").bodyAsText().contains("login.denied"))
+    }
+
+    // ---------------------------------------------------------------- the audio reader
+
+    @Test
+    fun mp3DurationMatchesWhatTheDatasetSays() {
+        val catalog = ClipCatalog.fromResources()
+        for (clip in catalog.clips.take(60)) {
+            val ms = Mp3.durationMs(catalog.audio(clip.id)!!)
+            assertNotNull(ms, clip.id)
+            assertTrue(kotlin.math.abs(ms - clip.durationMs) <= 250, "${clip.id}: read $ms ms, dataset says ${clip.durationMs} ms")
+        }
+        assertNull(Mp3.durationMs(ByteArray(0)))
+        assertNull(Mp3.durationMs("RIFF....WAVEfmt ".toByteArray() + ByteArray(2000)))
+        assertNull(Mp3.durationMs(ByteArray(5000) { 0x41 }))
+    }
+
+    /**
+     * Not a test: with ADMIN_HARNESS_PORT set, serves the dashboard on that port (in-memory database, fake storage and
+     * fake Supabase Auth with the code 123456) until the file named by ADMIN_HARNESS_STOP appears, so the page can be
+     * driven by a real DOM. Without the variable it does nothing.
+     */
+    @Test
+    fun dashboardHarness() {
+        val port = System.getenv("ADMIN_HARNESS_PORT")?.toIntOrNull() ?: return
+        val stop = java.io.File(requireNotNull(System.getenv("ADMIN_HARNESS_STOP")))
+        val w = world(); w.gotrue.addUser(ADMIN_EMAIL, "pw")
+        val server = io.ktor.server.engine.embeddedServer(io.ktor.server.netty.Netty, port = port) { module(auth, w.catalog, null, w.deps) }.start(wait = false)
+        try { while (!stop.exists()) Thread.sleep(200) } finally { server.stop(0, 0) }
+    }
+
+    private fun b64(n: BigInteger): String {
+        val bytes = n.toByteArray().let { if (it.size > 32) it.takeLast(32).toByteArray() else it }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32 - bytes.size) + bytes)
+    }
+
+    private fun <T> runBlocking(block: suspend () -> T): T = kotlinx.coroutines.runBlocking { block() }
+}

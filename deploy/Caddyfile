@@ -1,8 +1,25 @@
 {$API_DOMAIN} {
 	encode zstd gzip
-	# Recordings are small WAV files; refuse anything much bigger before it reaches the server.
-	request_body {
-		max_size 2MB
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
 	}
-	reverse_proxy api:8080
+
+	# The admin dashboard uploads audio files (up to 2 MB each).
+	handle /admin/api/* {
+		request_body {
+			max_size 3MB
+		}
+		reverse_proxy api:8080
+	}
+
+	# Everything else is small: a learner's recording is a few hundred KB of WAV.
+	handle {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy api:8080
+	}
 }
