@@ -58,6 +58,11 @@ class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?) {
                 log.error("The admin dashboard is off: missing {}", missing.joinToString())
                 return null
             }
+            val bucket = env("R2_BUCKET").orEmpty()
+            if (!R2Storage.BUCKET_NAME.matches(bucket)) {
+                log.error("The admin dashboard is off: R2_BUCKET [{}] is not a valid bucket name (lowercase letters, digits, hyphens)", bucket)
+                return null
+            }
             val config = AdminConfig.parse(emails)
             if (config.adminCount == 0) {
                 log.error("The admin dashboard is off: ADMIN_EMAILS has no valid e-mail")
@@ -79,7 +84,7 @@ class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?) {
                     heapUsedMb = (runtime.totalMemory() - runtime.freeMemory()) / mb,
                     heapMaxMb = runtime.maxMemory() / mb,
                     database = repository.ping().let { CheckDto(it, if (it) "Schema version ${repository.schemaVersion() ?: "unknown"}" else "Cannot reach the database") },
-                    storage = store.ping().let { CheckDto(it, if (it) "Bucket reachable" else "Cannot reach the bucket") },
+                    storage = store.problem().let { CheckDto(it == null, it ?: "Bucket reachable") },
                     whisper = whisper(),
                     catalog = CheckDto(catalog.clips.isNotEmpty(), "${catalog.clips.size} clips, read at ${catalog.loadedAt}"),
                     admins = config.adminCount,
