@@ -101,7 +101,7 @@ class ListenRepeatController(
         if (step == Step.RECORDING || step == Step.SCORING) return
         if (player.isPlaying) player.stop() else {
             hasListened = true
-            player.play(api.audioUrl(clip.id))
+            player.play(api.audioUrl(clip))
         }
     }
 
@@ -155,7 +155,7 @@ class ListenRepeatController(
         if (index + 1 < clips.size) {
             index++
             showClip()
-            current?.let { hasListened = true; player.play(api.audioUrl(it.id)) }
+            current?.let { hasListened = true; player.play(api.audioUrl(it)) }
         } else {
             load()
         }

@@ -10,6 +10,7 @@ on:
       - "gradle/**"
       - "*.gradle.kts"
       - "gradle.properties"
+      - "deploy/**"
       - ".github/workflows/backend.yml"
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - "gradle/**"
       - "*.gradle.kts"
       - "gradle.properties"
+      - "deploy/**"
       - ".github/workflows/backend.yml"
   workflow_dispatch:
 
@@ -50,15 +52,70 @@ jobs:
           name: examelon-server
           path: server/build/libs/examelon-server.jar
 
+  # Builds the arm64 image (the VM is Ampere ARM), pushes it to GHCR and rolls it out over SSH.
+  # Needs these secrets in the "production" environment: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS.
+  # The server settings live in ~/examelon/.env on the VM, never in GitHub. See deploy/README.md.
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/examelon-api
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
           name: examelon-server
-      # TODO: deploy once hosting is chosen (e.g. build a Docker image and push
-      # to Cloud Run / Fly.io / ECS). Secrets go in the "production" environment.
-      - run: ls -la examelon-server.jar
+          path: deploy
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: deploy
+          platforms: linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Roll out
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key $TARGET"
+          $SSH 'mkdir -p examelon && test -f examelon/.env' || { echo "~/examelon/.env is missing on the server"; exit 1; }
+          scp -i ~/.ssh/deploy_key deploy/docker-compose.yml deploy/Caddyfile "$TARGET:examelon/"
+          # The job token only lives for this run, so log in, pull and log out in one go.
+          echo "$GH_TOKEN" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin >/dev/null"
+          $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d && docker image prune -f >/dev/null"
+          $SSH 'docker logout ghcr.io >/dev/null'
+      - name: Check it is up
+        run: |
+          for i in $(seq 1 12); do
+            curl -fsS https://api.examelon.app/health && exit 0
+            sleep 10
+          done
+          echo "Health check failed"; exit 1

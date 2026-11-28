@@ -3,6 +3,11 @@ package app.examelon.server
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
+import app.examelon.server.storage.asciiSafe
+import app.examelon.server.storage.withAudioKey
+import app.examelon.server.db.Database
+import app.examelon.server.db.JdbcClipRepository
+import app.examelon.server.storage.objectMetadata
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipListResponse
 import app.examelon.shared.api.Rating
@@ -52,8 +57,19 @@ class ApplicationTest {
         )
     }
 
-    private fun ApplicationTestBuilder.app(transcriber: Transcriber? = null) =
-        application { module(SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider), transcriber = transcriber) }
+    private fun ApplicationTestBuilder.app(transcriber: Transcriber? = null, clips: ClipCatalog = ClipCatalog.fromResources()) =
+        application { module(SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider), clips = clips, transcriber = transcriber) }
+
+    /** The catalog the server builds from the clips table, with the audio on the CDN. */
+    private fun cdnCatalog(): ClipCatalog {
+        val db = Database.dataSource("jdbc:h2:mem:${java.util.UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
+        Database.migrate(db)
+        val repository = JdbcClipRepository(db)
+        ClipCatalog.fromResources().clips.forEach {
+            repository.save(it.withAudioKey(), ClipCatalog.EXERCISE, "speaking", "en", "CC0-1.0")
+        }
+        return ClipCatalog.fromRepository(repository, "https://cdn.example.com/")
+    }
 
     /** A WAV-shaped body (header only matters to the server; the fake transcriber ignores the samples). */
     private fun fakeWav(size: Int = 32_044) =
@@ -123,6 +139,48 @@ class ApplicationTest {
         assertEquals(200, catalog.clips.map { it.id }.toSet().size)
         assertTrue(catalog.clips.all { it.durationMs <= 5000 && it.text.isNotBlank() && catalog.audio(it.id)!!.size > 1000 })
         assertTrue(catalog.clips.map { it.accent }.toSet().size >= 15)
+    }
+
+    @Test
+    fun migratedAudioCarriesTheMetadataTheAppCategorizesBy() {
+        val clip = ClipCatalog.fromResources()["lr-001"]!!
+        val meta = clip.objectMetadata()
+        assertEquals("listen-repeat/audio/lr-001.mp3", clip.withAudioKey().audioKey)
+        assertEquals(
+            mapOf("clip-id" to "lr-001", "accent" to "New Zealand", "length" to "medium", "skill" to "speaking", "exercise" to "listen-repeat"),
+            meta.filterKeys { it in setOf("clip-id", "accent", "length", "skill", "exercise") },
+        )
+        assertEquals("CC0-1.0", meta["license"])
+        assertTrue(meta.values.all { v -> v.all { it.code in 32..126 } })
+        assertEquals("Hello%20caf%C3%A9", asciiSafe("Hello café"))
+    }
+
+    @Test
+    fun databaseCatalogKeepsTheMetadataItWasGiven() {
+        val local = ClipCatalog.fromResources()
+        val fromDb = cdnCatalog()
+        assertEquals(local.clips.size, fromDb.clips.size)
+        val expected = local["lr-001"]!!
+        val actual = fromDb["lr-001"]!!
+        assertEquals(expected.copy(audioKey = "listen-repeat/audio/lr-001.mp3"), actual)
+        assertEquals(expected.length, actual.length)
+        assertEquals(local.filterOptions, fromDb.filterOptions)
+    }
+
+    @Test
+    fun cdnCatalogGivesSummariesAPublicAudioUrl() = testApplication {
+        app(clips = cdnCatalog())
+        val clip = Json.decodeFromString<ClipListResponse>(client.get("/v1/listen-repeat/clips").bodyAsText()).clips.first()
+        assertEquals("https://cdn.example.com/listen-repeat/audio/${clip.id}.mp3", clip.audioUrl)
+    }
+
+    @Test
+    fun audioEndpointRedirectsToTheCdn() = testApplication {
+        app(clips = cdnCatalog())
+        val noFollow = createClient { followRedirects = false }
+        val response = noFollow.get("/v1/listen-repeat/clips/lr-001/audio")
+        assertEquals(HttpStatusCode.Found, response.status)
+        assertEquals("https://cdn.example.com/listen-repeat/audio/lr-001.mp3", response.headers["Location"])
     }
 
     @Test
