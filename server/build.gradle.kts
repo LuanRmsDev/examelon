@@ -45,7 +45,7 @@ dependencies {
     testImplementation(libs.h2)
 }
 
-// Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (README, "Load the catalog").
+// Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (docs/engineering/environment-setup.md, "Load the catalog").
 tasks.register<JavaExec>("migrateAudio") {
     group = "application"
     description = "Uploads the bundled listen & repeat audio to Cloudflare R2 and records the clips in the database"

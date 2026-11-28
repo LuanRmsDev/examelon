@@ -38,7 +38,7 @@ const val IMMUTABLE = "public, max-age=31536000, immutable"
  * `clips` table. Safe to run again: objects are overwritten with the same content and rows are updated.
  *
  * Needs the `R2_*` write settings and `DATABASE_*`. `--dry-run` only lists what would be uploaded.
- * How to run it on a server: README, "Load the catalog".
+ * How to run it on a server: docs/engineering/environment-setup.md, "Load the catalog".
  */
 fun main(args: Array<String>) {
     val dryRun = "--dry-run" in args

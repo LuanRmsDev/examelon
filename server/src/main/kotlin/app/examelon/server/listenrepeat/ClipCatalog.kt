@@ -96,7 +96,7 @@ class ClipCatalog(
 
         fun fromRepository(repository: ClipRepository, publicBaseUrl: String): ClipCatalog {
             val clips = repository.active(EXERCISE)
-            // A new install starts empty and is loaded from inside the running server (README, "Load the catalog"),
+            // A new install starts empty and is loaded from inside the running server (docs/engineering/environment-setup.md, "Load the catalog"),
             // so an empty table must not stop it from starting.
             if (clips.isEmpty()) LoggerFactory.getLogger(ClipCatalog::class.java).warn("The clips table has no active {} clips", EXERCISE)
             return ClipCatalog(clips, publicBaseUrl = publicBaseUrl.trimEnd('/'), reload = { repository.active(EXERCISE) })
