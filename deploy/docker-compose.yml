@@ -4,7 +4,10 @@ services:
     # Built and pushed by CI (.github/workflows/backend.yml); the sha tag is set at deploy time.
     image: ${API_IMAGE:-ghcr.io/luanrmsdev/examelon-api:latest}
     restart: unless-stopped
-    env_file: .env
+    env_file:
+      - .env                # written by CI from the GitHub environment on every deploy
+      - path: .env.local    # optional, by hand on the server (e.g. R2 write keys for a migration); survives deploys
+        required: false
     expose:
       - "8080"
     healthcheck:
