@@ -68,7 +68,6 @@ import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 
-/** Listen to a short clip, say it back, get instant feedback, go to the next one. */
 @Composable
 fun ListenRepeatScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()

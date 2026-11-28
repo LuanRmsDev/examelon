@@ -3,8 +3,6 @@
 const API = '/admin/api';
 const app = document.getElementById('app');
 
-// ---------------------------------------------------------------- tiny helpers
-
 function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -36,8 +34,6 @@ function toast(message, bad = false) {
   toastTimer = setTimeout(() => t.remove(), bad ? 6000 : 3500);
 }
 
-// ---------------------------------------------------------------- talking to the server
-
 class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -68,15 +64,11 @@ async function api(path, opts = {}) {
   return data;
 }
 
-// ---------------------------------------------------------------- theme
-
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('exl-theme', theme);
 }
 applyTheme(localStorage.getItem('exl-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-
-// ---------------------------------------------------------------- sign in: password, then the authenticator code
 
 let me = null;
 
@@ -160,8 +152,6 @@ function loginFrame(title, lead, form) {
     h('span', { class: 'brand', text: 'Examelon' }), h('h1', { text: title }), h('p', { class: 'muted', text: lead }), form)));
 }
 
-// ---------------------------------------------------------------- shell and routing
-
 function shell(active, ...content) {
   const link = (href, label, key) => h('a', { href, 'aria-current': active === key ? 'page' : null, text: label });
   app.replaceChildren(
@@ -194,8 +184,6 @@ async function route() {
 }
 window.addEventListener('hashchange', route);
 
-// ---------------------------------------------------------------- hub: pick a feature
-
 async function viewHub() {
   shell('features', h('p', { class: 'muted', text: 'Loading…' }));
   const features = await api('/features');
@@ -208,8 +196,6 @@ async function viewHub() {
         h('div', { class: 'row' }, h('span', { class: 'chip ok', text: f.active + ' active' }),
           f.total > f.active ? h('span', { class: 'chip warn', text: (f.total - f.active) + ' hidden' }) : null)))));
 }
-
-// ---------------------------------------------------------------- feature: listen & repeat
 
 const clipState = { q: '', accent: '', length: '', active: '', sort: 'ID', dir: 'asc', page: 1, pageSize: 25, selected: new Set() };
 const player = new Audio();
@@ -412,8 +398,6 @@ function replaceAudio(clip, reload) {
   document.body.append(input); input.click(); input.addEventListener('cancel', () => input.remove()); setTimeout(() => input.remove(), 120000);
 }
 
-// ---------------------------------------------------------------- upload
-
 function uploadTab(accents) {
   const cards = [];
   const list = h('div', { class: 'grid' });
@@ -479,8 +463,6 @@ function uploadCard(file, accents) {
   return card;
 }
 
-// ---------------------------------------------------------------- system and audit
-
 async function viewSystem() {
   shell('system', h('p', { class: 'muted', text: 'Loading…' }));
   const s = await api('/system');
@@ -522,8 +504,6 @@ async function viewAudit() {
         h('button', { class: 'btn small', text: 'Previous', disabled: data.page <= 1, onclick: () => { auditState.page--; route(); } }),
         h('button', { class: 'btn small', text: 'Next', disabled: data.page >= pages, onclick: () => { auditState.page++; route(); } }))));
 }
-
-// ---------------------------------------------------------------- start
 
 // A visit with an expired access token but a live refresh cookie signs back in without asking again.
 (async () => {

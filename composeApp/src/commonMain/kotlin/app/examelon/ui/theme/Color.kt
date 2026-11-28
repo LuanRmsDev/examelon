@@ -5,7 +5,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Examelon color tokens, mapped one-to-one from design-system/examelon-design-system/tokens.json.
+ * Examelon color tokens, mapped one-to-one from design-system/tokens.json.
  * Use these names, not Material's, so screens read like the design system.
  */
 @Immutable

@@ -8,6 +8,7 @@ import app.examelon.shared.api.LengthOption
 import kotlinx.serialization.Serializable
 import app.examelon.server.storage.ListenRepeatKeys
 import kotlinx.serialization.json.Json
+import org.slf4j.LoggerFactory
 import java.time.Instant
 import app.examelon.server.db.ClipRepository
 
@@ -19,7 +20,7 @@ data class Clip(
     val durationMs: Int,
     val source: String,
     val sourceClip: String,
-    /** Object key in the bucket, set in the manifest the migration uploads. */
+    /** Object key in the bucket. Null for the bundled clips, whose key follows from the id. */
     val audioKey: String? = null,
 ) {
     val wordCount: Int get() = text.split(' ').count { it.isNotBlank() }
@@ -29,12 +30,10 @@ data class Clip(
 private val lenientJson = Json { ignoreUnknownKeys = true }
 
 /**
- * The clips the apps can use (see `resources/listen-repeat/README.md`).
+ * The clips the apps can play. [refresh] swaps in a fresh list atomically, so readers never see a half-loaded one.
  *
- * With [publicBaseUrl] set, the audio lives in the R2 bucket and the apps fetch it from there.
- * Without it (local development, tests), audio is served from the classpath.
- *
- * [reload] re-reads the clips (from the database); [refresh] swaps the new list in without a restart.
+ * With [publicBaseUrl] the audio is on the CDN and the apps fetch it from there; without it (local development,
+ * tests) it is read from the classpath.
  */
 class ClipCatalog(
     initial: List<Clip>,
@@ -95,10 +94,11 @@ class ClipCatalog(
 
         const val EXERCISE = "listen-repeat"
 
-        /** The clips in the database, with their audio on the CDN at [publicBaseUrl]. */
         fun fromRepository(repository: ClipRepository, publicBaseUrl: String): ClipCatalog {
             val clips = repository.active(EXERCISE)
-            require(clips.isNotEmpty()) { "The clips table has no active $EXERCISE clips. Run :server:migrateAudio first." }
+            // A new install starts empty and is loaded from inside the running server (README, "Load the catalog"),
+            // so an empty table must not stop it from starting.
+            if (clips.isEmpty()) LoggerFactory.getLogger(ClipCatalog::class.java).warn("The clips table has no active {} clips", EXERCISE)
             return ClipCatalog(clips, publicBaseUrl = publicBaseUrl.trimEnd('/'), reload = { repository.active(EXERCISE) })
         }
     }

@@ -90,8 +90,6 @@ fun Route.adminRoutes(d: AdminDeps) {
     }
 }
 
-// ------------------------------------------------------------------ sign-in: password, then TOTP
-
 private fun Route.authRoutes(d: AdminDeps) {
     post("/login") {
         if (!call.csrfOk()) return@post call.blocked()
@@ -185,8 +183,6 @@ private fun Route.authRoutes(d: AdminDeps) {
     }
 }
 
-// ------------------------------------------------------------------ the dashboard itself
-
 private fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
@@ -270,8 +266,6 @@ private fun Route.dataRoutes(d: AdminDeps) {
         }
     }
 }
-
-// ------------------------------------------------------------------ guards and helpers
 
 /** Every dashboard request: same-origin, signed in with a second factor, e-mail on the list, session alive. */
 private suspend fun ApplicationCall.admin(d: AdminDeps, block: suspend (AdminPrincipal) -> Unit) {

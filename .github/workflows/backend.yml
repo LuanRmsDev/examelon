@@ -53,8 +53,7 @@ jobs:
           path: server/build/libs/examelon-server.jar
 
   # Builds the arm64 image (the VM is Ampere ARM), pushes it to GHCR and rolls it out over SSH.
-  # Needs these secrets in the "production" environment: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS.
-  # The server settings are written to ~/examelon/.env from the environment's variables and secrets. See deploy/README.md.
+  # Everything it needs lives in the "production" environment (README, "Settings reference").
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
@@ -72,7 +71,7 @@ jobs:
         with:
           name: examelon-server
           path: deploy
-      # Registry names must be lowercase, and the owner is "LuanRmsDev".
+      # GHCR refuses uppercase, and GitHub owner names may have it.
       - name: Set image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/examelon-api" >> "$GITHUB_ENV"
 

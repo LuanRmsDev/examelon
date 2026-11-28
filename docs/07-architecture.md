@@ -49,10 +49,10 @@ flowchart TB
 | --- | --- |
 | Mobile clients | Kotlin Multiplatform + Compose Multiplatform (Android and iOS) |
 | Web / desktop | Compose Multiplatform (Wasm/desktop) or a separate web client. Writing practice benefits from a desktop experience. |
-| Backend | Kotlin with Ktor or Spring Boot |
-| Database | PostgreSQL |
-| Object storage | S3-compatible storage for content assets and user recordings, accessed through signed URLs |
-| Authentication | OAuth2 / OpenID Connect; social login (Google, Apple) plus email |
+| Backend | Kotlin with Ktor, one VM behind Caddy (HTTPS) on Oracle Cloud |
+| Database | PostgreSQL on Supabase; schema versioned with Flyway |
+| Object storage | Cloudflare R2 (S3-compatible, no egress fees). Content audio is public through a custom domain and written only by the server. User recordings are not stored: they are scored and discarded. If that changes they need a separate private bucket, signed URLs and consent (NFR-07) |
+| Authentication | Supabase Auth: email and password today, Google and Apple later. The server verifies the access tokens against the project's public signing keys and holds no Supabase secret |
 | AI | LLM provider(s), speech-to-text, pronunciation assessment, text-to-speech |
 | Async processing | A job queue for scoring and audio generation |
 | Payments | Google Play Billing, App Store in-app purchase; a card processor for the web |

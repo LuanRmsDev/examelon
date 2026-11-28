@@ -18,11 +18,10 @@ interface AudioRecorder {
     /** Stops and returns the WAV file, or null if nothing was being recorded. */
     suspend fun stop(): ByteArray?
 
-    /** Discards the recording in progress, if any. */
     fun cancel()
 }
 
-/** The recorder format every platform produces. */
+/** What the server's speech recognizer expects; every platform recorder must produce it. */
 const val RECORDING_SAMPLE_RATE = 16_000
 
 @Composable

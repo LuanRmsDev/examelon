@@ -3,9 +3,7 @@ package app.examelon.server.db
 import app.examelon.server.listenrepeat.Clip
 import javax.sql.DataSource
 
-/** Reads and writes the `clips` table. */
 interface ClipRepository {
-    /** The active clips of an exercise, e.g. `listen-repeat`. */
     fun active(exercise: String): List<Clip>
 
     /** Inserts the clip, or updates it when the id already exists. */

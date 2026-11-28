@@ -3,27 +3,14 @@
 200 short English clips (1.5–5 s) with their transcripts in `clips.json`.
 
 - **Source:** [Mozilla Common Voice 17.0](https://commonvoice.mozilla.org/en/datasets), English test split.
-- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain dedication). No attribution or permission needed.
-- **Selection:** clips with a self-reported accent, at least 2 up-votes and 0 down-votes, 3+ words, plain-text sentence. Large accent groups are capped so smaller ones stay represented.
+- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): no attribution or permission needed.
+- **Selection:** a self-reported accent, at least 2 up-votes and 0 down-votes, 3+ words, plain-text sentence. Large accent groups are capped so smaller ones stay represented.
 - **Accent labels** are what each speaker reported, mapped to a country or region.
 
-## Where the audio and its metadata live
+## How the server uses them
 
-Production does not read this folder. These files are the source for the one-off migration and the fallback for local development and tests.
+Production does not read this folder. The server serves the catalog from the `clips` table and the audio from the R2 bucket; these files are the seed that fills them (README, "Load the catalog") and the fallback when no database is configured (local development, tests).
 
-- **Audio:** the R2 bucket, `listen-repeat/audio/lr-001.mp3`, with `Cache-Control: public, max-age=31536000, immutable`. Never overwrite a clip with different audio; add a new id.
-- **Catalog:** the `clips` table in the Supabase Postgres database (id, transcript, accent, length, word count, duration, `audio_key`, source, license, `active`). The server reads it at startup and builds the filters from it. To retire a clip, set `active = false`.
-- **Object metadata:** each MP3 also carries `x-amz-meta-*` headers (`clip-id`, `skill`, `exercise`, `language`, `accent`, `length`, `word-count`, `duration-ms`, `text`, `source`, `source-clip`, `license`) so a file is self-describing. The table is the source of truth. Non-ASCII values are percent-encoded.
-
-The schema is versioned with Flyway (`resources/db/migration`) and applied when the server or the migration starts. The `db/migration-postgres` scripts turn on row level security, so the Supabase anon key cannot read or write the table.
-
-### Migrating
-
-Needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`. Use the direct connection or session pooler (port 5432), not the transaction pooler (6543), which Flyway cannot use.
-
-```sh
-./gradlew :server:migrateAudio -PdryRun   # list what would be uploaded
-./gradlew :server:migrateAudio            # upload the 200 clips and record them
-```
-
-Then run the server with the same `DATABASE_*` settings and `R2_PUBLIC_BASE_URL=https://cdn.examelon.app`. Once the app plays from the CDN, the `audio/` folder here can be deleted.
+- Bucket key: `listen-repeat/audio/<id>.mp3`, cached for a year (`immutable`). Never overwrite a clip with different audio: a changed file needs a new name, which the dashboard does when you replace audio.
+- Each object also carries its metadata as `x-amz-meta-*` headers (`clip-id`, `accent`, `length`, `word-count`, `duration-ms`, `text`, `source`, `source-clip`, `license`, ...). The database is the source of truth; the headers only make a file self-describing. Non-ASCII values are percent-encoded.
+- Once the catalog is loaded in a database, the `audio/` folder here is dead weight (5.7 MB in the jar) and can be deleted.
