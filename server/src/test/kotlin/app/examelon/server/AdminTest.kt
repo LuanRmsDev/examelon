@@ -81,7 +81,6 @@ private const val CDN = "https://cdn.test"
 private const val ADMIN_EMAIL = "boss@example.com"
 private const val GOOD_CODE = "123456"
 
-/** An in-memory bucket. */
 private class FakeStore : ObjectStore {
     val objects = ConcurrentHashMap<String, ObjectUpload>()
     var failDeletes = false
@@ -199,8 +198,6 @@ class AdminTest {
             append("file", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mpeg"); append(HttpHeaders.ContentDisposition, "filename=\"my clip.mp3\"") })
         })
 
-    // ---------------------------------------------------------------- the page and its headers
-
     @Test
     fun theDashboardIsLockedDownAndOffWhenNotConfigured() = testApplication {
         val w = world(); start(w)
@@ -248,8 +245,6 @@ class AdminTest {
         assertEquals(HttpStatusCode.NotFound, client.get("/admin").status)
         assertEquals(HttpStatusCode.NotFound, client.get("/admin/api/features").status)
     }
-
-    // ---------------------------------------------------------------- signing in
 
     @Test
     fun dataIsClosedToAnonymousVisitors() = testApplication {
@@ -315,6 +310,17 @@ class AdminTest {
             .withClaim("aal", "aal2").withClaim("session_id", "s5").withExpiresAt(Instant.now().plusSeconds(60)).sign(Algorithm.HMAC256("guess"))
         assertEquals(HttpStatusCode.Unauthorized, asToken(forged), "signed with another key")
         assertEquals(HttpStatusCode.Unauthorized, asToken(sign("u1", ADMIN_EMAIL, "aal2", "s6").dropLast(3) + "abc"), "tampered")
+    }
+
+    @Test
+    fun aFreshInstallStartsWithAnEmptyCatalogAndFillsUp() = testApplication {
+        val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
+        Database.migrate(db)
+        val catalog = ClipCatalog.fromRepository(JdbcClipRepository(db), CDN)
+        assertEquals(0, catalog.clips.size)
+        JdbcClipRepository(db).save(ClipCatalog.fromResources()["lr-001"]!!.withAudioKey(), ClipCatalog.EXERCISE, "speaking", "en", "CC0-1.0")
+        catalog.refresh()
+        assertEquals(1, catalog.clips.size)
     }
 
     @Test
@@ -402,8 +408,6 @@ class AdminTest {
         assertFalse(sessions.touch("b"), "12 hours is the limit even when used constantly")
         sessions.revoke("c"); assertFalse(sessions.touch("c"), "revoked sessions stay revoked")
     }
-
-    // ---------------------------------------------------------------- the content
 
     @Test
     fun theFeatureOverviewDescribesTheContent() = testApplication {
@@ -587,8 +591,6 @@ class AdminTest {
         browser().login(w, ADMIN_EMAIL, "wrong")
         assertTrue(c.get("/admin/api/audit?action=login.denied").bodyAsText().contains("login.denied"))
     }
-
-    // ---------------------------------------------------------------- the audio reader
 
     @Test
     fun mp3DurationMatchesWhatTheDatasetSays() {

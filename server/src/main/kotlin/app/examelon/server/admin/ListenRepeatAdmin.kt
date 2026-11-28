@@ -181,8 +181,6 @@ class ListenRepeatAdmin(
         return catalog.clips.size
     }
 
-    // --- helpers ---
-
     private class AudioFile(val durationMs: Int, val checksum: String)
 
     private fun checkAudio(audio: ByteArray): AudioFile {

@@ -36,7 +36,7 @@ dependencies {
     implementation(libs.hikari)
     implementation(libs.flyway.core)
     implementation(libs.flyway.postgresql)
-    // Only the one-off audio migration (MigrateAudio.kt) talks to R2; the running server reads over the public URL.
+    // R2 speaks the S3 API. The URL-connection client keeps the AWS SDK from pulling in Apache and Netty HTTP clients.
     implementation(libs.aws.s3) { exclude(group = "software.amazon.awssdk", module = "apache-client"); exclude(group = "software.amazon.awssdk", module = "netty-nio-client") }
     implementation(libs.aws.url.connection.client)
 
@@ -45,8 +45,7 @@ dependencies {
     testImplementation(libs.h2)
 }
 
-// Uploads the bundled clips and their metadata to the R2 bucket. See server/src/main/resources/listen-repeat/README.md.
-// ./gradlew :server:migrateAudio [-PdryRun]
+// Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (README, "Load the catalog").
 tasks.register<JavaExec>("migrateAudio") {
     group = "application"
     description = "Uploads the bundled listen & repeat audio to Cloudflare R2 and records the clips in the database"

@@ -6,7 +6,7 @@ This folder describes **Examelon**, a mobile and web app for people who already 
 
 **Read this file first.** Then open the other files as your task requires.
 
-Status: product definition, before development. Last updated: 2026-11-15.
+Status: product definition; the first feature (listen & repeat) and the admin dashboard are built. How to run and deploy what exists: the [root README](../README.md). Last updated: 2026-11-28.
 
 ---
 

@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import app.examelon.ui.theme.Examelon
 
-// Paths copied from design-system/examelon-design-system/assets/Logos/examelon-logo.svg.
+// Paths copied from design-system/assets/Logos/examelon-logo.svg.
 // Mark viewBox: 4 24 108 92. Full logo viewBox: 4 24 464 92. The wordmark is custom lettering: never retype it in a font.
 private const val BODY =
     "M18 76 C18 51 37 34 60 34 C69 34 75 33 79.5 30.5 Q83 28.8 85.5 31.5 C94 41 102 51 107 61 Q108.5 64 106 66 C99.5 72 92 76 82 76 Z"
