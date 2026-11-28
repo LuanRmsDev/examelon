@@ -1,0 +1,49 @@
+# Operations
+
+Running an environment that already exists: the admin dashboard, routine tasks and fixing what goes wrong. Building one is in [environment-setup.md](environment-setup.md).
+
+## Admin dashboard
+
+`https://api.<domain>/admin`, served by the API. Hub of features; each feature page shows what it is doing (clips, accents, lengths, licenses, storage, rules) and manages its content. For listen & repeat: search, filter, play, edit, hide or show, upload several MP3s, replace audio, delete (the database row **and** the file in the bucket, after typing the id). Also a System page (database, storage, speech recognition, catalog) and an append-only audit log.
+
+**Turn it on:** add `ADMIN_EMAILS`, `SUPABASE_ANON_KEY`, `R2_ACCOUNT_ID`, `R2_BUCKET` (variables) and `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (secrets), then deploy. The log says `The admin dashboard is on for N admin(s)`.
+
+**First sign-in:** e-mail and password of the admin user made in [step 1](environment-setup.md#1-supabase), then a QR code: scan it with an authenticator app, type the 6 digits. From then on every sign-in asks for the code. (If the QR does not render, type the key shown under it into the app.)
+
+**Protection:** only listed e-mails with a confirmed address, a password *and* a TOTP code (a token without the second factor opens nothing); `HttpOnly`, `SameSite=Strict` session cookies, ended after 30 minutes idle or 12 hours total, and revoked on sign-out; same-origin check plus a custom header on every write; 5 failed attempts per address or account lock sign-in for 15 minutes; strict Content-Security-Policy; uploads must parse as MP3 (duration read from the frames, 2 MB, 0.5–15 s) and duplicates are refused; the audit table cannot be updated or deleted, not even by the server's own role.
+
+**Admins:** add or remove an address in `ADMIN_EMAILS` and redeploy; a removed admin loses access on their next request. A new admin also needs a confirmed Supabase user.
+
+## Operations
+
+| Task | How |
+| --- | --- |
+| Deploy | Merge to `main`, or Actions → Backend → Run workflow. Config changes (variables, secrets) apply on the next deploy |
+| Logs | `ssh ubuntu@<host> 'cd examelon && docker compose logs -f api'` |
+| Roll back | Re-run the deploy of an earlier commit, or on the VM `API_IMAGE=ghcr.io/<owner>/examelon-api:<sha> docker compose up -d` |
+| Reload Caddy by hand | `docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` (deploys already do this) |
+| Rotate the R2 token | Create a new token, update the two secrets, redeploy, revoke the old one in Cloudflare |
+| Change the database password | Supabase → Project Settings → Database, update `DATABASE_PASSWORD`, redeploy |
+| Resize the VM | Edit the instance shape in Oracle; no rebuild |
+| Retire a clip without deleting | Dashboard → Hide |
+
+Containers restart on their own after a reboot, and the VM keeps nothing irreplaceable: the data is in Supabase and R2, the config in GitHub.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `/admin` is a blank page | The browser sends `Origin` for the page's own script and the server answered 403 because it did not know its own origin. `PUBLIC_ORIGIN` fixes it; CI writes it from `API_DOMAIN`. Check the variable and redeploy |
+| `/admin` returns 404 | The dashboard is off: a setting is missing. `docker compose logs api` says which (`The admin dashboard is off: missing ...`) |
+| "Wrong e-mail or password" for a correct password | The user does not exist, its e-mail is not confirmed, or it is not in `ADMIN_EMAILS`. The page gives the same answer for all three on purpose |
+| QR code is a broken image | Fixed in the current dashboard. Supabase returns raw SVG, the page wraps it. Use the typed key under the QR meanwhile |
+| System: "File storage ... Cannot reach / Access denied" | `R2_BUCKET` is not exactly the bucket name (a stray `)` once caused this), or the token lacks Object Read & Write on that bucket. Test from the VM with the real keys: `curl --aws-sigv4 "aws:amz:auto:s3" --user "$R2_ACCESS_KEY_ID:$R2_SECRET_ACCESS_KEY" -I https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com/$R2_BUCKET` |
+| Port 80/443 times out | Cloud security list or the VM's iptables is closed ([step 3](environment-setup.md#3-oracle-cloud-vm)). *Refused* means the network is fine and nothing listens yet |
+| A Caddyfile change (headers, upload limit) has no effect | Caddy keeps the old config until reloaded. Deploys do it; by hand: `docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` |
+| Server fails to start, "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" | Set both or neither |
+| Flyway or connection errors on start | `DATABASE_URL` is the direct host (IPv6 only) or the transaction pooler (6543). Use the session pooler, port 5432, user `postgres.<ref>` |
+| Deploy fails at "Write server settings" | The message names the variable: missing `SUPABASE_URL`, a partial group, an invalid `R2_BUCKET`, or a value with a quote or newline. It fails before touching the server |
+| Deploy fails at "Build and push image" | `repository name must be lowercase` means the image name was uppercased (handled); `unauthorized` means Workflow permissions are not Read and write |
+| `/v1/listen-repeat/clips` shows `"audioUrl":null` | The server is on the bundled clips: `DATABASE_URL` and `R2_PUBLIC_BASE_URL` are not set |
+| Scoring answers 503 | Whisper is not configured (local runs: set `WHISPER_MODEL`). In the image it is built in, so check the System page |
+| Scoring is slow | Whisper runs on the VM's CPU. Give the instance more OCPUs |

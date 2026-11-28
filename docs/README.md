@@ -6,7 +6,7 @@ This folder describes **Examelon**, a mobile and web app for people who already 
 
 **Read this file first.** Then open the other files as your task requires.
 
-Status: product definition; the first feature (listen & repeat) and the admin dashboard are built. How to run and deploy what exists: the [root README](../README.md). Last updated: 2026-11-28.
+Status: product definition; the first feature (listen & repeat) and the admin dashboard are built. How to run, build an environment for and operate what exists: [engineering guides](engineering/local-development.md). Last updated: 2026-11-28.
 
 ---
 
@@ -46,6 +46,14 @@ When a task conflicts with one of these, follow these rules and point out the co
 | [08-non-functional-requirements.md](08-non-functional-requirements.md) | Performance, privacy, security, accessibility and more |
 | [09-roadmap.md](09-roadmap.md) | Phases from MVP to growth |
 | [10-glossary-and-open-questions.md](10-glossary-and-open-questions.md) | Terms, abbreviations and decisions still open |
+
+## Outside this folder
+
+| Where | What |
+| --- | --- |
+| [engineering/](engineering/local-development.md) | Engineering guides: [local development](engineering/local-development.md), [environment setup](engineering/environment-setup.md), [operations](engineering/operations.md) |
+| [../design-system/](../design-system/CLAUDE.md) | The design source the UI is built from: tokens, components, screens, logos, icons |
+| [../deploy/](../deploy) | The production server's Dockerfile, Compose file and Caddyfile (CI reads them, so they stay next to the code) |
 
 ## Conventions used in these docs
 
