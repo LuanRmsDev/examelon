@@ -47,6 +47,10 @@ fun Application.module(
     clips: ClipCatalog = ClipCatalog.fromResources(),
     transcriber: Transcriber? = null,
     admin: AdminDeps? = null,
+    /** This server's own public origin, e.g. `https://api.examelon.app` (`PUBLIC_ORIGIN`). */
+    selfOrigin: String? = System.getenv("PUBLIC_ORIGIN"),
+    /** Other origins allowed to call the API from a browser, comma separated (`CORS_ORIGINS`). */
+    corsOrigins: String? = System.getenv("CORS_ORIGINS"),
 ) {
     if (clips.canRefresh) {
         // Changes made outside the dashboard (a SQL edit, a second server) reach the apps within minutes.
@@ -61,11 +65,13 @@ fun Application.module(
     install(CORS) {
         // The web app runs on another origin during development (localhost:3000 -> localhost:8080).
         // Native apps are not subject to CORS. Set CORS_ORIGINS="https://app.example.com,..." for deployments.
-        val origins = System.getenv("CORS_ORIGINS")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
-        if (origins.isNullOrEmpty()) {
-            allowOrigins { it.startsWith("http://localhost:") || it.startsWith("http://127.0.0.1:") }
-        } else {
-            origins.forEach { allowHost(it.substringAfter("://"), schemes = listOf(it.substringBefore("://"))) }
+        val origins = corsOrigins?.split(',')?.map { it.trim().trimEnd('/') }?.filter { it.isNotEmpty() }.orEmpty().toSet()
+        val own = selfOrigin?.trim()?.trimEnd('/')?.takeIf { it.isNotEmpty() }
+        // The server's own origin must always pass: browsers send Origin even on same-site module scripts and form
+        // posts, and this plugin answers 403 to any origin it does not know, which would lock the admin dashboard out.
+        allowOrigins { origin ->
+            origin == own || origin in origins ||
+                (origins.isEmpty() && (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")))
         }
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)

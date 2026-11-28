@@ -142,6 +142,8 @@ jobs:
             esac
             printf "%s='%s'\n" "$name" "$value" >> server.env
           done
+          # The server must recognise its own origin: browsers send Origin even for the dashboard's own scripts.
+          printf "PUBLIC_ORIGIN='https://%s'\n" "${API_DOMAIN:-api.examelon.app}" >> server.env
       - name: Roll out
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
