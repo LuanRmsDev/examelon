@@ -1,0 +1,118 @@
+package app.examelon.server
+
+import app.examelon.server.admin.AdminConfig
+import app.examelon.server.admin.AdminDeps
+import app.examelon.server.admin.AdminSessions
+import app.examelon.server.admin.AdminTokenVerifier
+import app.examelon.server.admin.AttemptLimiter
+import app.examelon.server.admin.CheckDto
+import app.examelon.server.admin.HttpGoTrue
+import app.examelon.server.admin.ListenRepeatAdmin
+import app.examelon.server.admin.SystemDto
+import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.Database
+import app.examelon.server.db.JdbcAuditLog
+import app.examelon.server.db.JdbcClipAdminRepository
+import app.examelon.server.db.JdbcClipRepository
+import app.examelon.server.listenrepeat.ClipCatalog
+import app.examelon.server.storage.R2Storage
+import org.slf4j.LoggerFactory
+import java.io.File
+import java.lang.management.ManagementFactory
+import java.time.Instant
+
+/** What the server runs on: where the clips come from and whether the admin dashboard is on. */
+class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?) {
+    companion object {
+        private val log = LoggerFactory.getLogger(Wiring::class.java)
+        private fun env(name: String) = System.getenv(name)?.takeIf { it.isNotBlank() }
+
+        /**
+         * Production (`DATABASE_URL` and `R2_PUBLIC_BASE_URL` set): clips from the database, audio from the bucket.
+         * Local development without either: the bundled clips. Setting only one of them is a mistake and fails at startup.
+         *
+         * The dashboard is on only when the e-mails (`ADMIN_EMAILS`), the Supabase key (`SUPABASE_ANON_KEY`) and the
+         * R2 write settings are all there; otherwise its routes do not exist at all.
+         */
+        fun fromEnv(auth: SupabaseAuthConfig): Wiring {
+            val cdn = env("R2_PUBLIC_BASE_URL")
+            val db = Database.fromEnv()
+            if (db == null && cdn == null) {
+                if (env("ADMIN_EMAILS") != null) log.warn("ADMIN_EMAILS is set but the dashboard needs DATABASE_URL and R2_PUBLIC_BASE_URL: it is off")
+                return Wiring(ClipCatalog.fromResources(), null)
+            }
+            requireNotNull(db) { "R2_PUBLIC_BASE_URL is set but DATABASE_URL is not" }
+            requireNotNull(cdn) { "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" }
+            Database.migrate(db)
+            val catalog = ClipCatalog.fromRepository(JdbcClipRepository(db), cdn)
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn))
+        }
+
+        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String): AdminDeps? {
+            val emails = env("ADMIN_EMAILS") ?: return null.also { log.info("ADMIN_EMAILS is not set: the admin dashboard is off") }
+            val missing = buildList {
+                if (env("SUPABASE_ANON_KEY") == null) add("SUPABASE_ANON_KEY")
+                addAll(R2Storage.missingSettings())
+            }
+            if (missing.isNotEmpty()) {
+                log.error("The admin dashboard is off: missing {}", missing.joinToString())
+                return null
+            }
+            val config = AdminConfig.parse(emails)
+            if (config.adminCount == 0) {
+                log.error("The admin dashboard is off: ADMIN_EMAILS has no valid e-mail")
+                return null
+            }
+            val store = R2Storage.fromEnv()
+            val repository = JdbcClipAdminRepository(db)
+            val audit = JdbcAuditLog(db)
+            val sessions = AdminSessions()
+            val started = Instant.now()
+            val whisper = whisperCheck()
+            val system = {
+                val runtime = Runtime.getRuntime()
+                val mb = 1024 * 1024
+                SystemDto(
+                    version = env("GIT_SHA")?.take(7) ?: "dev",
+                    startedAt = started.toString(),
+                    uptimeSeconds = ManagementFactory.getRuntimeMXBean().uptime / 1000,
+                    heapUsedMb = (runtime.totalMemory() - runtime.freeMemory()) / mb,
+                    heapMaxMb = runtime.maxMemory() / mb,
+                    database = repository.ping().let { CheckDto(it, if (it) "Schema version ${repository.schemaVersion() ?: "unknown"}" else "Cannot reach the database") },
+                    storage = store.ping().let { CheckDto(it, if (it) "Bucket reachable" else "Cannot reach the bucket") },
+                    whisper = whisper(),
+                    catalog = CheckDto(catalog.clips.isNotEmpty(), "${catalog.clips.size} clips, read at ${catalog.loadedAt}"),
+                    admins = config.adminCount,
+                    activeSessions = sessions.activeCount(),
+                    mfaRequired = true,
+                )
+            }
+            log.info("The admin dashboard is on for {} admin(s) at /admin", config.adminCount)
+            return AdminDeps(
+                config = config,
+                gotrue = HttpGoTrue(requireNotNull(env("SUPABASE_URL")), requireNotNull(env("SUPABASE_ANON_KEY"))),
+                verifier = AdminTokenVerifier(auth),
+                sessions = sessions,
+                loginLimiter = AttemptLimiter(),
+                listenRepeat = ListenRepeatAdmin(repository, audit, store, catalog, cdn),
+                audit = audit,
+                system = system,
+                publicBaseUrl = cdn,
+            )
+        }
+
+        /** Whether speech recognition can run here: the model file and the executable are both in place. */
+        private fun whisperCheck(): () -> CheckDto = {
+            val model = env("WHISPER_MODEL")
+            val cli = env("WHISPER_CLI") ?: "whisper-cli"
+            val onPath = if (cli.contains('/')) File(cli).canExecute()
+            else System.getenv("PATH").orEmpty().split(File.pathSeparator).any { File(it, cli).canExecute() }
+            when {
+                model == null -> CheckDto(false, "WHISPER_MODEL is not set")
+                !File(model).canRead() -> CheckDto(false, "Model file not found")
+                !onPath -> CheckDto(false, "$cli is not installed")
+                else -> CheckDto(true, "${File(model).name}, ${File(model).length() / (1024 * 1024)} MB")
+            }
+        }
+    }
+}

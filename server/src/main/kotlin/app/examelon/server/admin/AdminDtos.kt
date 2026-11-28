@@ -1,0 +1,87 @@
+package app.examelon.server.admin
+
+import kotlinx.serialization.Serializable
+
+@Serializable data class LoginRequest(val email: String, val password: String)
+@Serializable data class LoginResponse(val next: String, val factorId: String? = null)
+@Serializable data class EnrollResponse(val factorId: String, val qrCode: String, val secret: String)
+@Serializable data class VerifyRequest(val factorId: String, val code: String)
+@Serializable data class SessionResponse(val email: String, val expiresAt: Long)
+
+@Serializable
+data class ClipDto(
+    val id: String,
+    val text: String,
+    val accent: String,
+    val length: String,
+    val wordCount: Int,
+    val durationMs: Int,
+    val audioUrl: String,
+    val source: String,
+    val sourceClip: String,
+    val license: String,
+    val active: Boolean,
+    val createdAt: String,
+    val updatedAt: String,
+    val updatedBy: String?,
+)
+
+@Serializable data class ClipPageDto(val items: List<ClipDto>, val total: Int, val page: Int, val pageSize: Int)
+@Serializable data class EditRequest(val text: String? = null, val accent: String? = null, val license: String? = null, val source: String? = null)
+@Serializable data class BulkActiveRequest(val ids: List<String>, val active: Boolean)
+@Serializable data class BulkActiveResponse(val changed: Int)
+@Serializable data class DeleteResponse(val id: String, val objectDeleted: Boolean)
+@Serializable data class CountDto(val name: String, val count: Int)
+
+@Serializable
+data class FeatureCard(
+    val id: String,
+    val name: String,
+    val description: String,
+    val skill: String,
+    val total: Int,
+    val active: Int,
+)
+
+@Serializable
+data class FeatureSummary(
+    val id: String,
+    val name: String,
+    val description: String,
+    val skill: String,
+    val total: Int,
+    val active: Int,
+    val inactive: Int,
+    val byAccent: List<CountDto>,
+    val byLength: List<CountDto>,
+    val byLicense: List<CountDto>,
+    val avgDurationMs: Int?,
+    val lastUpdated: String?,
+    val storageObjects: Long?,
+    val storageBytes: Long?,
+    val catalogClips: Int,
+    val catalogLoadedAt: String,
+    val publicBaseUrl: String,
+    val rules: List<String>,
+)
+
+@Serializable data class AuditEntryDto(val id: Long, val at: String, val actor: String, val action: String, val target: String?, val detail: String?, val ip: String?)
+@Serializable data class AuditPageDto(val items: List<AuditEntryDto>, val total: Int, val page: Int, val pageSize: Int)
+
+@Serializable data class CheckDto(val ok: Boolean, val detail: String? = null)
+
+@Serializable
+data class SystemDto(
+    val version: String,
+    val startedAt: String,
+    val uptimeSeconds: Long,
+    val heapUsedMb: Long,
+    val heapMaxMb: Long,
+    val database: CheckDto,
+    val storage: CheckDto,
+    val whisper: CheckDto,
+    val catalog: CheckDto,
+    val admins: Int,
+    val activeSessions: Int,
+    val mfaRequired: Boolean,
+)

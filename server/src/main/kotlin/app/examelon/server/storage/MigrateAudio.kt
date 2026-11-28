@@ -13,7 +13,7 @@ object ListenRepeatKeys {
 }
 
 /** The metadata stored on each audio object, so a file is self-describing even outside the manifest. */
-fun Clip.objectMetadata(): Map<String, String> = mapOf(
+fun Clip.objectMetadata(license: String = "CC0-1.0"): Map<String, String> = mapOf(
     "clip-id" to id,
     "skill" to "speaking",
     "exercise" to "listen-repeat",
@@ -25,13 +25,13 @@ fun Clip.objectMetadata(): Map<String, String> = mapOf(
     "text" to text,
     "source" to source,
     "source-clip" to sourceClip,
-    "license" to "CC0-1.0",
+    "license" to license,
 ).mapValues { asciiSafe(it.value) }
 
 /** The clip as stored in the database: the same data plus where its audio lives. */
 fun Clip.withAudioKey(): Clip = copy(audioKey = ListenRepeatKeys.audio(id))
 
-private const val IMMUTABLE = "public, max-age=31536000, immutable"
+const val IMMUTABLE = "public, max-age=31536000, immutable"
 
 /**
  * One-off migration: uploads the bundled clips (`resources/listen-repeat`) to R2 and records each one in the

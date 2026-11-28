@@ -89,6 +89,7 @@ jobs:
           context: deploy
           platforms: linux/arm64
           push: true
+          build-args: GIT_SHA=${{ github.sha }}
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
@@ -104,6 +105,7 @@ jobs:
       # The server's settings come from the "production" environment: variables for plain values, secrets for
       # DATABASE_PASSWORD. Blank ones are left out, so the server falls back to its bundled clips until
       # DATABASE_URL and R2_PUBLIC_BASE_URL are both set. Values are single-quoted so Compose does not expand "$".
+      # A value may not contain a single quote or a newline.
       - name: Write server settings
         env:
           API_DOMAIN: ${{ vars.API_DOMAIN }}
@@ -113,14 +115,26 @@ jobs:
           DATABASE_USER: ${{ vars.DATABASE_USER }}
           DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+          # The admin dashboard: only on when all of these are set.
+          ADMIN_EMAILS: ${{ vars.ADMIN_EMAILS }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
           : "${SUPABASE_URL:?Set the SUPABASE_URL variable in the production environment}"
           if { [ -n "$DATABASE_URL" ] && [ -z "$R2_PUBLIC_BASE_URL" ]; } || { [ -z "$DATABASE_URL" ] && [ -n "$R2_PUBLIC_BASE_URL" ]; }; then
             echo "::error::Set DATABASE_URL and R2_PUBLIC_BASE_URL together, or neither"; exit 1
           fi
+          if [ -n "$ADMIN_EMAILS" ]; then
+            for name in SUPABASE_ANON_KEY R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY DATABASE_URL R2_PUBLIC_BASE_URL; do
+              if [ -z "${!name}" ]; then echo "::error::ADMIN_EMAILS is set, so $name must be set too (the dashboard needs it)"; exit 1; fi
+            done
+          fi
           umask 077
           : > server.env
-          for name in API_DOMAIN SUPABASE_URL CORS_ORIGINS DATABASE_URL DATABASE_USER DATABASE_PASSWORD R2_PUBLIC_BASE_URL; do
+          for name in API_DOMAIN SUPABASE_URL CORS_ORIGINS DATABASE_URL DATABASE_USER DATABASE_PASSWORD R2_PUBLIC_BASE_URL ADMIN_EMAILS SUPABASE_ANON_KEY R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
             value="${!name:-}"
             [ -z "$value" ] && continue
             case "$value" in

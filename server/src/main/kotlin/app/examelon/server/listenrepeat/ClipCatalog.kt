@@ -8,9 +8,8 @@ import app.examelon.shared.api.LengthOption
 import kotlinx.serialization.Serializable
 import app.examelon.server.storage.ListenRepeatKeys
 import kotlinx.serialization.json.Json
+import java.time.Instant
 import app.examelon.server.db.ClipRepository
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcClipRepository
 
 @Serializable
 data class Clip(
@@ -30,39 +29,58 @@ data class Clip(
 private val lenientJson = Json { ignoreUnknownKeys = true }
 
 /**
- * The CC0 clips (see `resources/listen-repeat/README.md`).
+ * The clips the apps can use (see `resources/listen-repeat/README.md`).
  *
  * With [publicBaseUrl] set, the audio lives in the R2 bucket and the apps fetch it from there.
  * Without it (local development, tests), audio is served from the classpath.
+ *
+ * [reload] re-reads the clips (from the database); [refresh] swaps the new list in without a restart.
  */
 class ClipCatalog(
-    val clips: List<Clip>,
+    initial: List<Clip>,
     private val publicBaseUrl: String? = null,
+    private val reload: (() -> List<Clip>)? = null,
     private val audioLoader: (String) -> ByteArray? = { null },
 ) {
-    private val byId = clips.associateBy { it.id }
+    private class Snapshot(val clips: List<Clip>, val loadedAt: Instant) {
+        val byId = clips.associateBy { it.id }
+        val filterOptions = FilterOptions(
+            accents = clips.groupingBy { it.accent }.eachCount().map { AccentOption(it.key, it.value) }
+                .sortedWith(compareByDescending<AccentOption> { it.count }.thenBy { it.name }),
+            lengths = ClipLength.entries.map { l -> LengthOption(l, clips.count { it.length == l }) },
+        )
+    }
 
-    operator fun get(id: String): Clip? = byId[id]
+    @Volatile
+    private var snapshot = Snapshot(initial, Instant.now())
 
-    fun audio(id: String): ByteArray? = if (id in byId) audioLoader(id) else null
+    val clips: List<Clip> get() = snapshot.clips
+    val filterOptions: FilterOptions get() = snapshot.filterOptions
+    val loadedAt: Instant get() = snapshot.loadedAt
+    val canRefresh: Boolean get() = reload != null
+
+    operator fun get(id: String): Clip? = snapshot.byId[id]
+
+    fun audio(id: String): ByteArray? = if (id in snapshot.byId) audioLoader(id) else null
+
+    /** Re-reads the clips. Returns false when the catalog has no source to reload from. */
+    fun refresh(): Boolean {
+        val load = reload ?: return false
+        snapshot = Snapshot(load(), Instant.now())
+        return true
+    }
 
     /** The public URL of a clip's audio, or null when audio is not on the CDN. */
     fun audioUrl(id: String): String? {
         val base = publicBaseUrl ?: return null
-        val clip = byId[id] ?: return null
+        val clip = snapshot.byId[id] ?: return null
         return "$base/${clip.audioKey ?: ListenRepeatKeys.audio(id)}"
     }
 
     /** Clips matching the filters (an empty filter means "any"), in a fresh random order. */
     fun shuffledSummaries(accents: Set<String> = emptySet(), lengths: Set<ClipLength> = emptySet()): List<ClipSummary> =
-        clips.filter { (accents.isEmpty() || it.accent in accents) && (lengths.isEmpty() || it.length in lengths) }
+        snapshot.clips.filter { (accents.isEmpty() || it.accent in accents) && (lengths.isEmpty() || it.length in lengths) }
             .shuffled().map { ClipSummary(it.id, it.durationMs, audioUrl(it.id)) }
-
-    val filterOptions: FilterOptions = FilterOptions(
-        accents = clips.groupingBy { it.accent }.eachCount().map { AccentOption(it.key, it.value) }
-            .sortedWith(compareByDescending<AccentOption> { it.count }.thenBy { it.name }),
-        lengths = ClipLength.entries.map { l -> LengthOption(l, clips.count { it.length == l }) },
-    )
 
     companion object {
         private const val ROOT = ListenRepeatKeys.PREFIX
@@ -72,7 +90,7 @@ class ClipCatalog(
             val json = requireNotNull(loader.getResourceAsStream("$ROOT/clips.json")) { "$ROOT/clips.json is missing" }
                 .use { it.readBytes().decodeToString() }
             val clips = lenientJson.decodeFromString<List<Clip>>(json)
-            return ClipCatalog(clips, publicBaseUrl = null) { id -> loader.getResourceAsStream("$ROOT/audio/$id.mp3")?.use { it.readBytes() } }
+            return ClipCatalog(clips, publicBaseUrl = null, audioLoader = { id -> loader.getResourceAsStream("$ROOT/audio/$id.mp3")?.use { it.readBytes() } })
         }
 
         const val EXERCISE = "listen-repeat"
@@ -81,21 +99,7 @@ class ClipCatalog(
         fun fromRepository(repository: ClipRepository, publicBaseUrl: String): ClipCatalog {
             val clips = repository.active(EXERCISE)
             require(clips.isNotEmpty()) { "The clips table has no active $EXERCISE clips. Run :server:migrateAudio first." }
-            return ClipCatalog(clips, publicBaseUrl = publicBaseUrl.trimEnd('/'))
-        }
-
-        /**
-         * Production (`DATABASE_URL` and `R2_PUBLIC_BASE_URL` set): clips from the database, audio from the bucket.
-         * Local development without either: the bundled clips. Setting only one of them is a mistake and fails at startup.
-         */
-        fun fromEnv(): ClipCatalog {
-            val cdn = System.getenv("R2_PUBLIC_BASE_URL")?.takeIf { it.isNotBlank() }
-            val db = Database.fromEnv()
-            if (db == null && cdn == null) return fromResources()
-            requireNotNull(db) { "R2_PUBLIC_BASE_URL is set but DATABASE_URL is not" }
-            requireNotNull(cdn) { "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" }
-            Database.migrate(db)
-            return fromRepository(JdbcClipRepository(db), cdn)
+            return ClipCatalog(clips, publicBaseUrl = publicBaseUrl.trimEnd('/'), reload = { repository.active(EXERCISE) })
         }
     }
 }

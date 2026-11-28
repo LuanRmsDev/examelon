@@ -21,9 +21,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY --from=whisper /src/build/bin/whisper-cli /usr/local/bin/whisper-cli
 COPY --from=whisper /model /opt/whisper
 COPY examelon-server.jar /app/examelon-server.jar
+ARG GIT_SHA=dev
 ENV WHISPER_CLI=/usr/local/bin/whisper-cli \
     WHISPER_MODEL=/opt/whisper/ggml-base.en.bin \
     PORT=8080 \
+    GIT_SHA=${GIT_SHA} \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50 -XX:+ExitOnOutOfMemoryError"
 USER examelon
 EXPOSE 8080
