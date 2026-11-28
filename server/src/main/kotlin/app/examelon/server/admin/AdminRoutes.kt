@@ -60,13 +60,28 @@ private val indexHtml: ByteArray by lazy {
     requireNotNull(AdminDeps::class.java.classLoader.getResourceAsStream("admin/index.html")) { "admin/index.html is missing" }.use { it.readBytes() }
 }
 
+private val docsHtml: ByteArray by lazy {
+    requireNotNull(AdminDeps::class.java.classLoader.getResourceAsStream("admin/docs.html")) { "admin/docs.html is missing" }.use { it.readBytes() }
+}
+
+/** The hand-written OpenAPI description of every endpoint, shown by Swagger UI at /admin/docs. */
+private val openApiYaml: ByteArray by lazy {
+    requireNotNull(AdminDeps::class.java.classLoader.getResourceAsStream("admin/openapi.yaml")) { "admin/openapi.yaml is missing" }.use { it.readBytes() }
+}
+
+/** Swagger UI, bundled from the webjar so the page loads nothing from outside. */
+private const val SWAGGER_UI_PACKAGE = "META-INF/resources/webjars/swagger-ui/5.36.0"
+private val SWAGGER_UI_FILES = setOf("swagger-ui-bundle.js", "swagger-ui.css")
+
 /** Headers that lock the pages down: no scripts but our own, no framing, no caching, no referrer. */
 private fun securityHeaders(publicBaseUrl: String) = createRouteScopedPlugin("AdminSecurityHeaders") {
     onCall { call ->
         val h = call.response.headers
         h.append(HttpHeaders.CacheControl, "no-store")
+        // Swagger UI sets style attributes, which 'self' alone would block. Only the docs page gets this allowance.
+        val styles = if (call.request.local.uri.startsWith("/admin/docs")) "'self' 'unsafe-inline'" else "'self'"
         h.append("Content-Security-Policy",
-            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src ${publicBaseUrl.trimEnd('/')} blob:; " +
+            "default-src 'none'; script-src 'self'; style-src $styles; img-src 'self' data:; media-src ${publicBaseUrl.trimEnd('/')} blob:; " +
                 "connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
         h.append("X-Frame-Options", "DENY")
         h.append("X-Content-Type-Options", "nosniff")
@@ -83,6 +98,16 @@ fun Route.adminRoutes(d: AdminDeps) {
         get { call.respondBytes(indexHtml, ContentType.Text.Html) }
         get("/") { call.respondRedirect("/admin", permanent = false) }
         staticResources("/assets", "admin/assets")
+        // The page and the Swagger UI files are not secret. The API description is, and needs an admin session.
+        get("/docs") { call.respondBytes(docsHtml, ContentType.Text.Html) }
+        get("/docs/") { call.respondRedirect("/admin/docs", permanent = false) }
+        get("/docs/ui/{file}") {
+            // Not staticResources: it reads the dots in the version folder as package separators.
+            val name = call.parameters["file"].orEmpty()
+            val bytes = if (name in SWAGGER_UI_FILES) AdminDeps::class.java.classLoader.getResourceAsStream("$SWAGGER_UI_PACKAGE/$name")?.use { it.readBytes() } else null
+            if (bytes == null) call.respond(HttpStatusCode.NotFound, ApiError("Not found"))
+            else call.respondBytes(bytes, (if (name.endsWith(".css")) ContentType.Text.CSS else ContentType.Text.JavaScript))
+        }
         route("/api") {
             authRoutes(d)
             dataRoutes(d)
@@ -189,6 +214,7 @@ private fun Route.dataRoutes(d: AdminDeps) {
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
     get("/features") { call.admin(d) { call.respond(listOf(lr.card())) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
+    get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 
     get("/audit") {
         call.admin(d) {

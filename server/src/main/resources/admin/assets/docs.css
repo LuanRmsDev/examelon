@@ -1,0 +1,5 @@
+body { margin: 0; background: #fff; }
+.docs-top { display: flex; gap: 16px; align-items: center; padding: 12px 24px; background: #14231b; color: #fff; font: 600 14px system-ui, sans-serif; }
+.docs-top a { color: #fff; text-decoration: none; opacity: .85; }
+.docs-top a:hover { opacity: 1; text-decoration: underline; }
+.swagger-ui .topbar { display: none; }

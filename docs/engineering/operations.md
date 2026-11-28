@@ -4,7 +4,7 @@ Running an environment that already exists: the admin dashboard, routine tasks a
 
 ## Admin dashboard
 
-`https://api.<domain>/admin`, served by the API. Hub of features; each feature page shows what it is doing (clips, accents, lengths, licenses, storage, rules) and manages its content. For listen & repeat: search, filter, play, edit, hide or show, upload several MP3s, replace audio, delete (the database row **and** the file in the bucket, after typing the id). Also a System page (database, storage, speech recognition, catalog) and an append-only audit log.
+`https://api.<domain>/admin`, served by the API. Hub of features; each feature page shows what it is doing (clips, accents, lengths, licenses, storage, rules) and manages its content. For listen & repeat: search, filter, play, edit, hide or show, upload several MP3s, replace audio, delete (the database row **and** the file in the bucket, after typing the id). Also a System page (database, storage, speech recognition, catalog) and an append-only audit log. **API docs** (Swagger UI, link in the top bar, `/admin/docs`) describe every endpoint and let you try them; the description lives in `server/src/main/resources/admin/openapi.yaml` and is edited by hand together with the routes, and it is only served to a signed-in admin.
 
 **Turn it on:** add `ADMIN_EMAILS`, `SUPABASE_ANON_KEY`, `R2_ACCOUNT_ID`, `R2_BUCKET` (variables) and `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (secrets), then deploy. The log says `The admin dashboard is on for N admin(s)`.
 
