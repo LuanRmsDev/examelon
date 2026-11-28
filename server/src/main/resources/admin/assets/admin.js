@@ -106,6 +106,15 @@ function renderLogin(message) {
   email.focus();
 }
 
+// Supabase's REST API returns the QR code as raw SVG text; only its JavaScript library wraps it in a data URL.
+// Accept both, and encode the markup so characters such as # and " cannot cut the URL short.
+function qrSource(qr) {
+  if (typeof qr !== 'string') return '';
+  if (qr.startsWith('data:image/')) return qr;
+  if (/^\s*(<\?xml|<!DOCTYPE svg|<svg)/i.test(qr)) return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(qr.trim());
+  return '';
+}
+
 async function renderEnroll() {
   let setup;
   try { setup = await api('/mfa/enroll', { method: 'POST', auth: true }); }
@@ -114,8 +123,8 @@ async function renderEnroll() {
   const error = h('div', { class: 'error', role: 'alert', hidden: true });
   const form = h('form', { onsubmit: (e) => submitCode(e, setup.factorId, code, error) },
     h('div', { class: 'qr' },
-      h('img', { src: setup.qrCode, alt: 'QR code to add Examelon admin to your authenticator app' }),
-      h('span', { class: 'small muted', text: 'Or type this key in your app:' }),
+      qrSource(setup.qrCode) ? h('img', { src: qrSource(setup.qrCode), alt: 'QR code to add Examelon admin to your authenticator app' }) : null,
+      h('span', { class: 'small muted', text: qrSource(setup.qrCode) ? 'Or type this key in your app:' : 'Type this key in your authenticator app:' }),
       h('code', { class: 'mono', text: setup.secret })),
     h('label', {}, 'Code from the app', code), error, h('button', { class: 'btn primary', type: 'submit', text: 'Turn on two-step sign in' }));
   loginFrame('Set up two-step sign in', 'Scan the code with an authenticator app (1Password, Google Authenticator, Authy), then enter the 6 digits it shows. You only do this once.', form);
