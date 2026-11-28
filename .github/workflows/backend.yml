@@ -54,7 +54,7 @@ jobs:
 
   # Builds the arm64 image (the VM is Ampere ARM), pushes it to GHCR and rolls it out over SSH.
   # Needs these secrets in the "production" environment: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS.
-  # The server settings live in ~/examelon/.env on the VM, never in GitHub. See deploy/README.md.
+  # The server settings are written to ~/examelon/.env from the environment's variables and secrets. See deploy/README.md.
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
@@ -101,14 +101,43 @@ jobs:
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      # The server's settings come from the "production" environment: variables for plain values, secrets for
+      # DATABASE_PASSWORD. Blank ones are left out, so the server falls back to its bundled clips until
+      # DATABASE_URL and R2_PUBLIC_BASE_URL are both set. Values are single-quoted so Compose does not expand "$".
+      - name: Write server settings
+        env:
+          API_DOMAIN: ${{ vars.API_DOMAIN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          CORS_ORIGINS: ${{ vars.CORS_ORIGINS }}
+          DATABASE_URL: ${{ vars.DATABASE_URL }}
+          DATABASE_USER: ${{ vars.DATABASE_USER }}
+          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: |
+          : "${SUPABASE_URL:?Set the SUPABASE_URL variable in the production environment}"
+          if { [ -n "$DATABASE_URL" ] && [ -z "$R2_PUBLIC_BASE_URL" ]; } || { [ -z "$DATABASE_URL" ] && [ -n "$R2_PUBLIC_BASE_URL" ]; }; then
+            echo "::error::Set DATABASE_URL and R2_PUBLIC_BASE_URL together, or neither"; exit 1
+          fi
+          umask 077
+          : > server.env
+          for name in API_DOMAIN SUPABASE_URL CORS_ORIGINS DATABASE_URL DATABASE_USER DATABASE_PASSWORD R2_PUBLIC_BASE_URL; do
+            value="${!name:-}"
+            [ -z "$value" ] && continue
+            case "$value" in
+              *"'"*|*$'\n'*) echo "::error::$name contains a quote or a newline"; exit 1 ;;
+            esac
+            printf "%s='%s'\n" "$name" "$value" >> server.env
+          done
       - name: Roll out
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           SSH="ssh -i ~/.ssh/deploy_key $TARGET"
-          $SSH 'mkdir -p examelon && test -f examelon/.env' || { echo "~/examelon/.env is missing on the server"; exit 1; }
+          $SSH 'mkdir -p examelon'
           scp -i ~/.ssh/deploy_key deploy/docker-compose.yml deploy/Caddyfile "$TARGET:examelon/"
+          scp -i ~/.ssh/deploy_key server.env "$TARGET:examelon/.env"
+          $SSH 'chmod 600 examelon/.env'
           # The job token only lives for this run, so log in, pull and log out in one go.
           echo "$GH_TOKEN" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin >/dev/null"
           $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d && docker image prune -f >/dev/null"
