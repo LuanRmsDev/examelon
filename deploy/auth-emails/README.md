@@ -1,6 +1,12 @@
 # Auth emails
 
-Branded templates for Supabase Auth. Supabase has no file-based config on the hosted plan, so paste each file by hand:
+Branded templates for Supabase Auth. Push all six (templates and subjects) with one command:
+
+```sh
+SUPABASE_ACCESS_TOKEN=sbp_... deploy/auth-emails/push.sh <project-ref>   # add --dry-run to only check the files
+```
+
+The token is a personal access token (Supabase → Account → Access Tokens); nothing is stored. Or paste each file by hand:
 **Authentication → Emails → Templates**, pick the template, set the subject and paste the HTML into the message body.
 
 | Supabase template | File | Subject |
