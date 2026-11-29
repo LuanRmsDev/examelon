@@ -22,14 +22,19 @@ class WhisperCliTranscriber(
     private val executable: String,
     private val modelPath: String,
     private val timeoutSeconds: Long = 30,
+    private val threads: Int = Runtime.getRuntime().availableProcessors().coerceIn(1, 8),
 ) : Transcriber {
     override fun transcribe(wav: ByteArray): String {
+        // Cut the quiet either side of the speech; whisper's time depends on the length it is given.
+        val audio = WavAudio.parse(wav)?.trimmed()
+        if (audio != null && audio.samples.isEmpty()) return ""
+        val input = audio?.toWav() ?: wav
         val file = Files.createTempFile("examelon-attempt-", ".wav")
         try {
-            Files.write(file, wav)
+            Files.write(file, input)
             val process = try {
                 // -nt: no timestamps, -np: print only the result, -l en: the exercises are English.
-                ProcessBuilder(executable, "-m", modelPath, "-f", file.toString(), "-l", "en", "-nt", "-np")
+                ProcessBuilder(arguments(file.toString(), audio?.seconds))
                     .redirectErrorStream(false)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start()
@@ -49,8 +54,19 @@ class WhisperCliTranscriber(
         }
     }
 
+    /** `-nt`: no timestamps, `-np`: print only the result, `-l en`: the exercises are English. */
+    internal fun arguments(file: String, seconds: Double?): List<String> = buildList {
+        addAll(listOf(executable, "-m", modelPath, "-f", file, "-l", "en", "-nt", "-np", "-t", threads.toString()))
+        // Whisper encodes a padded 30 s window by default, however short the clip. Telling it the real length is
+        // several times faster with the same words out.
+        if (seconds != null) addAll(listOf("-ac", audioContext(seconds).toString()))
+    }
+
     companion object {
         private val log = LoggerFactory.getLogger(WhisperCliTranscriber::class.java)
+
+        /** Whisper's encoder works in 50 frames per second, to at most 1500 (30 s). Keeps 3 s spare and never goes under 256. */
+        internal fun audioContext(seconds: Double): Int = (kotlin.math.ceil(seconds * 50).toInt() + 150).coerceIn(256, 1500)
 
         /** Null when `WHISPER_MODEL` is not set. */
         fun fromEnv(): Transcriber? {
