@@ -9,7 +9,9 @@ import app.examelon.server.admin.CheckDto
 import app.examelon.server.admin.HttpGoTrue
 import app.examelon.server.admin.ListenRepeatAdmin
 import app.examelon.server.admin.SystemDto
+import app.examelon.server.auth.SessionCheck
 import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.JdbcSessionCheck
 import app.examelon.server.db.Database
 import app.examelon.server.db.JdbcAuditLog
 import app.examelon.server.db.JdbcClipAdminRepository
@@ -22,7 +24,7 @@ import java.lang.management.ManagementFactory
 import java.time.Instant
 
 /** What the server runs on: where the clips come from and whether the admin dashboard is on. */
-class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?) {
+class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?, val sessions: SessionCheck? = null) {
     companion object {
         private val log = LoggerFactory.getLogger(Wiring::class.java)
         private fun env(name: String) = System.getenv(name)?.takeIf { it.isNotBlank() }
@@ -45,7 +47,7 @@ class Wiring(val catalog: ClipCatalog, val admin: AdminDeps?) {
             requireNotNull(cdn) { "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" }
             Database.migrate(db)
             val catalog = ClipCatalog.fromRepository(JdbcClipRepository(db), cdn)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn))
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn), JdbcSessionCheck(db))
         }
 
         private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String): AdminDeps? {
