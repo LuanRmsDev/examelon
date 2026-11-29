@@ -54,4 +54,6 @@ tasks.register<JavaExec>("migrateAudio") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("app.examelon.server.storage.MigrateAudioKt")
     if (project.hasProperty("dryRun")) args("--dry-run")
+    // -Pdir=/path/to/folder loads that folder's clips.json and audio/ instead of the bundled 200
+    project.findProperty("dir")?.let { args("--dir", it.toString()) }
 }

@@ -106,6 +106,12 @@ class ClipCatalog(
             return ClipCatalog(clips, publicBaseUrl = null, audioLoader = { id -> loader.getResourceAsStream("$ROOT/audio/$id.mp3")?.use { it.readBytes() } })
         }
 
+        /** Clips kept in a folder outside the jar: `clips.json` and `audio/<id>.mp3`. Used to load big batches into the database. */
+        fun fromDirectory(dir: java.io.File): ClipCatalog {
+            val clips = lenientJson.decodeFromString<List<Clip>>(java.io.File(dir, "clips.json").readText())
+            return ClipCatalog(clips, publicBaseUrl = null, audioLoader = { id -> java.io.File(dir, "audio/$id.mp3").takeIf { it.isFile }?.readBytes() })
+        }
+
         const val EXERCISE = "listen-repeat"
 
         fun fromRepository(repository: ClipRepository, publicBaseUrl: String): ClipCatalog {

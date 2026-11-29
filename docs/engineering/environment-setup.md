@@ -153,4 +153,6 @@ curl -I https://cdn.<domain>/listen-repeat/audio/lr-001.mp3         # 200, audio
 
 From a development machine, with the same variables exported: `./gradlew :server:migrateAudio [-PdryRun]`.
 
+**Bigger sets.** To load clips kept in a folder (`clips.json` and `audio/<id>.mp3`, for example the 2,256 built by `tools/listen-repeat`), add `--dir FOLDER` to the command, or `-Pdir=FOLDER` to the Gradle task. On the server, copy the folder in first and mount it into the container (or run the Gradle task from your machine). Ids already in the table are updated, new ones added.
+
 After this the dashboard is how you add, edit or remove clips. Provenance of the data: `server/src/main/resources/listen-repeat/README.md`.
