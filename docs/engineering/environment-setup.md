@@ -15,7 +15,7 @@ The server reads plain environment variables. In production CI writes them to `~
 | `DATABASE_USER` | variable | idem | `postgres.<ref>` (the pooler's form; plain `postgres` only works on the direct host) |
 | `DATABASE_PASSWORD` | **secret** | idem | The password set when the project was created; reset it in Project Settings → Database. No `'` or newlines |
 | `R2_PUBLIC_BASE_URL` | variable | audio URLs for the apps | The bucket's custom domain, e.g. `https://cdn.examelon.app` |
-| `CORS_ORIGINS` | variable | web app calling the API | Origins of the web app, comma separated, e.g. `https://app.examelon.app` |
+| `CORS_ORIGINS` | variable | web app calling the API | Origins of the web app, comma separated, e.g. `https://examelon.app` |
 | `API_DOMAIN` | variable, optional | Caddy and `PUBLIC_ORIGIN` | Defaults to `api.examelon.app` |
 | `ADMIN_EMAILS` | variable | dashboard | Comma-separated admin e-mails |
 | `SUPABASE_ANON_KEY` | variable | dashboard | Project Settings → API Keys → **Publishable key** (public by design) |
@@ -54,7 +54,10 @@ Order matters: each step uses what the previous one produced. Keep a scratch lis
 3. Authentication → Multi-Factor: **TOTP** must be enabled.
 4. Authentication → Providers → Email: keep *Minimum password length* in line with `MIN_PASSWORD_LENGTH` in `shared/.../auth/Credentials.kt`.
 5. Project Settings → JWT Keys: the project must use asymmetric signing keys (the default on new projects). Check that `https://<ref>.supabase.co/auth/v1/.well-known/jwks.json` lists at least one key: the server verifies tokens against it.
-6. Collect: Project URL, Publishable key, database password, and from *Connect → Session pooler* the host and the `postgres.<ref>` user.
+6. Authentication → URL Configuration: **Site URL** `https://examelon.app`; **Redirect URLs** `https://examelon.app/**` and `http://localhost:3000/**`. Left at the default, confirmation links point at `localhost:3000`. The app also passes the redirect explicitly (`AppConfig.EMAIL_CONFIRMED_URL`), but the allowlist must contain it or Supabase falls back to the Site URL. A dev project uses its own values.
+7. Authentication → SMTP Settings: turn on custom SMTP, see [Auth emails](#auth-emails). The built-in sender is limited to a few mails an hour.
+8. Authentication → Emails → Templates: paste the files in `deploy/auth-emails/` (see its README).
+9. Collect: Project URL, Publishable key, database password, and from *Connect → Session pooler* the host and the `postgres.<ref>` user.
 
 Use the **session pooler** (port 5432). The direct host is IPv6-only and the VM has no IPv6; the transaction pooler (6543) breaks Flyway.
 
@@ -103,6 +106,28 @@ The Always Free ARM shape is enough: `VM.Standard.A1.Flex` (the free tier allows
    ```
    Paste `deploy_key` (the whole file, private key) into the `DEPLOY_SSH_KEY` secret, then delete both key files locally. To revoke later, remove the `github-deploy` line from `~/.ssh/authorized_keys`.
 4. Fill the environment from the [Settings reference](#settings-reference): every variable and secret in the Server and Deploy tables. Start **without** `ADMIN_EMAILS` if you want the API up first; add it when the catalog is loaded.
+
+### Web app (examelon.app)
+
+The web build is published to **Cloudflare Pages** by the `deploy-web` job in `app.yml` on every merge to `main` that touches client code.
+
+1. Cloudflare → Workers & Pages → Create → Pages → **Direct upload**, name it `examelon-web`, and upload any file (the first real upload comes from CI).
+2. The project → Custom domains → add `examelon.app` (Cloudflare creates the DNS record). Add `www.examelon.app` as well, then Rules → Redirect Rules: `www.examelon.app/*` to `https://examelon.app/${1}`, status 301.
+3. Cloudflare → My Profile → API Tokens → Create token from the *Edit Cloudflare Workers* template, limited to your account (needs *Cloudflare Pages: Edit*).
+4. GitHub → Settings → Environments → `production`: secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (dashboard sidebar or the URL) and variable `CLOUDFLARE_PAGES_PROJECT` = `examelon-web`. Until all three exist the job skips itself.
+5. Set `CORS_ORIGINS=https://examelon.app` and redeploy the backend, or the web app cannot call the API.
+
+`/confirmed` (the page Supabase's confirmation link opens) and `/email/logo.png` (used by the emails) are plain files in the same build.
+
+### Auth emails
+
+Verification and reset mails come from Supabase. To send from `noreply@examelon.app` with real deliverability:
+
+1. Create a [Resend](https://resend.com) account (free tier), Domains → add `examelon.app`, and add the SPF, DKIM and MX records it shows in Cloudflare DNS (set them to *DNS only*, not proxied). Wait for *Verified*.
+2. Resend → API Keys → create one with *Sending access*.
+3. Supabase → Authentication → SMTP Settings: enable custom SMTP. Host `smtp.resend.com`, port `465`, user `resend`, password the API key, sender `noreply@examelon.app`, sender name `Examelon`.
+4. Authentication → Rate Limits: raise *emails sent per hour* to something sensible (30).
+5. Test: sign up with a fresh address and check the link opens `https://examelon.app/confirmed`.
 
 ### 5. First deploy
 

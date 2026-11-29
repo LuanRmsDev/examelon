@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Confirm your email</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f7f6f1;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Confirm your email to start practicing</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f6f1;">
+<tr><td align="center" style="padding:32px 16px;">
+  <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:480px;">
+    <tr><td align="left" style="padding:0 8px 24px 8px;">
+      <img src="https://examelon.app/email/logo.png" width="140" height="28" alt="Examelon" style="display:block;border:0;height:28px;width:140px;">
+    </td></tr>
+    <tr><td style="background-color:#ffffff;border:1px solid #e2e1d8;border-radius:20px;padding:32px 28px;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#14231c;font-size:16px;line-height:24px;">
+      <h1 style="margin:0 0 12px 0;font-family:'Bricolage Grotesque',Helvetica,Arial,sans-serif;font-size:26px;line-height:32px;font-weight:700;color:#14231c;">Confirm your email</h1>
+      <p style="margin:0 0 24px 0;color:#4a5a52;">Welcome to Examelon. Confirm your email address and your account is ready. Then pick your exam and start practicing.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:12px;background-color:#1e7b4f;">
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 24px;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px;">Confirm email</a>
+      </td></tr></table>
+      <p style="margin:20px 0 0 0;font-size:14px;line-height:21px;color:#5f6c66;">Button not working? Paste this link into your browser:<br><a href="{{ .ConfirmationURL }}" style="color:#1e7b4f;word-break:break-all;">{{ .ConfirmationURL }}</a></p>
+      <p style="margin:24px 0 0 0;font-size:14px;line-height:21px;color:#5f6c66;">If you didn't ask for this, you can ignore this email. Nothing changes until you use the link. The link works for 24 hours.</p>
+    </td></tr>
+    <tr><td align="left" style="padding:20px 8px 0 8px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:#5f6c66;">
+      Examelon, English exam prep that adapts to your exam.<br>Sent to {{ .Email }}.
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

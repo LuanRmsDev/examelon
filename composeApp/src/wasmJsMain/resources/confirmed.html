@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Email confirmed · Examelon</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --canvas:#f7f6f1; --surface:#fff; --border:#e2e1d8; --ink:#14231c; --ink-muted:#4a5a52; --brand:#1e7b4f; --brand-strong:#17603e; --on-brand:#fff; --brand-soft:#e2f1e8; --on-brand-soft:#145236; --danger:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --canvas:#0f1714; --surface:#17221d; --border:#2a3832; --ink:#eef1ec; --ink-muted:#aab7b0; --brand:#4cc38a; --brand-strong:#74d6a5; --on-brand:#06180f; --brand-soft:#173a2b; --on-brand-soft:#a9e8c7; --danger:#f2b8b5; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:var(--canvas); color:var(--ink); font-family:"Instrument Sans",system-ui,sans-serif; font-size:16px; line-height:1.5; }
+  main { width:100%; max-width:420px; text-align:center; }
+  .logo { height:32px; width:auto; margin-bottom:32px; }
+  .logo-dark { display:none; }
+  @media (prefers-color-scheme: dark) { .logo-light { display:none; } .logo-dark { display:inline-block; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:32px 24px; }
+  .badge { width:56px; height:56px; border-radius:50%; background:var(--brand-soft); color:var(--on-brand-soft); display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  h1 { font-family:"Bricolage Grotesque",system-ui,sans-serif; font-size:26px; line-height:1.2; margin:0 0 8px; }
+  p { margin:0 0 24px; color:var(--ink-muted); }
+  a.button { display:block; padding:14px 20px; border-radius:12px; background:var(--brand); color:var(--on-brand); font-weight:600; text-decoration:none; }
+  a.button:hover { background:var(--brand-strong); }
+  a.button:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .problem .badge { background:transparent; border:2px dashed var(--danger); color:var(--danger); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo logo-light" src="logo.svg" alt="Examelon">
+  <img class="logo logo-dark" src="logo-dark.svg" alt="Examelon">
+  <div class="card" id="ok">
+    <div class="badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Email confirmed</h1>
+    <p>Your account is ready. Open Examelon and sign in with your email and password.</p>
+    <a class="button" href="/">Continue to Examelon</a>
+  </div>
+  <div class="card problem" id="bad" hidden>
+    <div class="badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <h1>This link didn't work</h1>
+    <p id="why">The link may have expired or already been used. Sign in to the app to request a new one.</p>
+    <a class="button" href="/">Go to Examelon</a>
+  </div>
+</main>
+<script>
+  // Supabase reports a failed link in the URL hash or query (error=access_denied, error_code=otp_expired, ...).
+  var p = new URLSearchParams((location.hash || "").replace(/^#/, "") + "&" + (location.search || "").replace(/^\?/, ""));
+  if (p.get("error") || p.get("error_code")) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("bad").hidden = false;
+    if (p.get("error_code") === "otp_expired") document.getElementById("why").textContent = "The link has expired or was already used. Sign in to the app to get a new one.";
+  }
+  // Nothing in the URL is needed here, so drop it.
+  history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>

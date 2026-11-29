@@ -9,6 +9,12 @@ object AppConfig {
     const val SUPABASE_URL = "https://tqccgyfxxbafcuwyxtgz.supabase.co"
     const val SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1uWfRtJo2p5gZM5uL1m6mg_wF2LXa2I"
 
+    /** The public web app. Auth e-mail links come back here, whatever platform the account was made on. */
+    const val WEB_URL = "https://examelon.app"
+
+    /** Where the link in the confirmation e-mail lands: a static page in the web build (`confirmed.html`). */
+    const val EMAIL_CONFIRMED_URL = "$WEB_URL/confirmed"
+
     /** The deployed backend. */
     private const val PRODUCTION_API = "https://api.examelon.app"
 
