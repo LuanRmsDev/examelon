@@ -102,5 +102,24 @@ jobs:
           name: examelon-web
           path: composeApp/build/dist/wasmJs/productionExecutable/
 
-      # TODO (release): deploy the folder above to static hosting
-      # (GitHub Pages, Cloudflare Pages, Firebase Hosting, ...).
+  deploy-web:
+    # Publishes the web build to Cloudflare Pages (examelon.app). Skipped until the two settings below exist.
+    needs: web
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: examelon-web
+          path: site
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$PAGES_PROJECT" ]; then
+            echo "::notice::Cloudflare Pages is not configured; skipping the web deploy."; exit 0
+          fi
+          npx --yes wrangler@4 pages deploy site --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true

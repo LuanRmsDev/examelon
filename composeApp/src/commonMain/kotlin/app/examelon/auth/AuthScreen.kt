@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import app.examelon.AppConfig
 import app.examelon.shared.auth.CredentialsError
 import app.examelon.shared.auth.MIN_PASSWORD_LENGTH
 import app.examelon.shared.auth.validateCredentials
@@ -93,7 +94,7 @@ fun AuthScreen() {
         scope.launch {
             try {
                 if (isSignUp) {
-                    supabase.auth.signUpWith(Email) {
+                    supabase.auth.signUpWith(Email, redirectUrl = AppConfig.EMAIL_CONFIRMED_URL) {
                         this.email = address
                         this.password = password
                     }
