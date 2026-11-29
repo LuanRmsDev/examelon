@@ -61,24 +61,24 @@ private class IosPlayer : AudioPlayer {
     override var isPlaying by mutableStateOf(false)
         private set
 
-    override fun play(url: String) {
+    override fun play(url: String, onCompleted: () -> Unit) {
         stop()
         isPlaying = true
         // From the device when the clip was heard or prefetched, otherwise fetched now (a clip is tens of KB), and streamed if that fails.
         loading = scope.launch {
             val local = IosAudioCache.get(url)
-            start(if (local != null) NSURL.fileURLWithPath(local) else NSURL.URLWithString(url))
+            start(if (local != null) NSURL.fileURLWithPath(local) else NSURL.URLWithString(url), onCompleted)
         }
     }
 
-    private fun start(nsUrl: NSURL?) {
+    private fun start(nsUrl: NSURL?, onCompleted: () -> Unit) {
         if (nsUrl == null) { isPlaying = false; return }
         configureSession()
         val p = AVPlayer(uRL = nsUrl)
         player = p
         observer = NSNotificationCenter.defaultCenter.addObserverForName(
             AVPlayerItemDidPlayToEndTimeNotification, p.currentItem, NSOperationQueue.mainQueue,
-        ) { if (player === p) { isPlaying = false } }
+        ) { if (player === p) { isPlaying = false; onCompleted() } }
         p.play()
     }
 

@@ -20,7 +20,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 private external fun jsPrefetch(url: String)
 
 @JsFun("(url, onEnd) => window.examelonAudio.play(url, onEnd)")
-private external fun jsPlay(url: String, onEnd: () -> Unit)
+private external fun jsPlay(url: String, onEnd: (Boolean) -> Unit)
 
 @JsFun("() => window.examelonAudio.stopPlayback()")
 private external fun jsStopPlayback()
@@ -40,10 +40,14 @@ private class WebPlayer : AudioPlayer {
         private set
     private var generation = 0
 
-    override fun play(url: String) {
+    override fun play(url: String, onCompleted: () -> Unit) {
         val mine = ++generation
         isPlaying = true
-        jsPlay(url) { if (mine == generation) isPlaying = false }
+        jsPlay(url) { completed ->
+            if (mine != generation) return@jsPlay
+            isPlaying = false
+            if (completed) onCompleted()
+        }
     }
 
     override fun prefetch(url: String) = jsPrefetch(url)

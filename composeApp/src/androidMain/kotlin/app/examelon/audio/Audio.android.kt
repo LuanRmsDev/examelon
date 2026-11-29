@@ -35,21 +35,21 @@ private class AndroidPlayer(private val cache: AndroidAudioCache) : AudioPlayer 
     override var isPlaying by mutableStateOf(false)
         private set
 
-    override fun play(url: String) {
+    override fun play(url: String, onCompleted: () -> Unit) {
         stop()
         isPlaying = true
         // From the device when the clip was heard or prefetched, otherwise fetched now (a clip is tens of KB), and streamed if that fails.
-        loading = scope.launch { start(url, cache.get(url)?.path ?: url) }
+        loading = scope.launch { start(cache.get(url)?.path ?: url, onCompleted) }
     }
 
-    private fun start(url: String, source: String) {
+    private fun start(source: String, onCompleted: () -> Unit) {
         val mp = MediaPlayer()
         player = mp
         fun finished() { if (player === mp) { release(); isPlaying = false } }
         try {
             mp.setDataSource(source)
             mp.setOnPreparedListener { it.start() }
-            mp.setOnCompletionListener { finished() }
+            mp.setOnCompletionListener { val mine = player === mp; finished(); if (mine) onCompleted() }
             mp.setOnErrorListener { _, _, _ -> finished(); true }
             mp.prepareAsync()
         } catch (e: Exception) {

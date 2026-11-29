@@ -22,6 +22,8 @@ import org.jetbrains.compose.resources.Font
 class ExamelonType(
     val displayXl: TextStyle,
     val displayL: TextStyle,
+    val scoreXl: TextStyle,
+    val scoreM: TextStyle,
     val heading1: TextStyle,
     val heading2: TextStyle,
     val heading3: TextStyle,
@@ -46,6 +48,9 @@ fun rememberExamelonType(): ExamelonType {
         ExamelonType(
             displayXl = style(display, FontWeight.Bold, 44, 48, (-0.02).em),
             displayL = style(display, FontWeight.Bold, 34, 40, (-0.015).em),
+            // Scores and timers use tabular numerals so digits don't jitter (tokens: score-xl, score-m).
+            scoreXl = style(display, FontWeight.Bold, 64, 64, (-0.03).em).copy(fontFeatureSettings = "tnum"),
+            scoreM = style(display, FontWeight.Bold, 28, 32, (-0.01).em).copy(fontFeatureSettings = "tnum"),
             heading1 = style(display, FontWeight.Bold, 26, 32, (-0.01).em),
             heading2 = style(display, FontWeight.SemiBold, 20, 26),
             heading3 = style(text, FontWeight.SemiBold, 17, 22),
