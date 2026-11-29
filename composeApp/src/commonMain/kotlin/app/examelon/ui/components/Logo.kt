@@ -1,6 +1,8 @@
 package app.examelon.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -77,4 +79,11 @@ fun ExamelonLogo(height: Dp, modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+@Preview
+@Composable
+private fun LogoPreview() = ThemesSideBySide {
+    ExamelonLogo(height = 36.dp)
+    ExamelonMark(Modifier.height(48.dp))
 }
