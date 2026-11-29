@@ -113,7 +113,7 @@ The web build is published to Cloudflare as a **Worker with static assets** (no 
 
 1. Cloudflare → My Profile → API Tokens → Create token from the *Edit Cloudflare Workers* template, limited to your account.
 2. GitHub → Settings → Environments → `production`: secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (dashboard sidebar or the URL) and variable `CLOUDFLARE_WORKER_NAME` = `examelon-web`. Until all three exist the job skips itself.
-3. Run the App workflow once (Actions → App → Run workflow) so the Worker `examelon-web` exists. Do **not** create it from the dashboard's "Create Worker" wizard.
+3. Run the WebApp workflow once (Actions → WebApp → Run workflow) so the Worker `examelon-web` exists. Do **not** create it from the dashboard's "Create Worker" wizard.
 4. Cloudflare → Workers & Pages → `examelon-web` → Settings → Domains & Routes → Add → Custom domain: `examelon.app`, then `www.examelon.app`. Then Rules → Redirect Rules: `www.examelon.app/*` to `https://examelon.app/${1}`, status 301.
 5. Set `CORS_ORIGINS=https://examelon.app` and redeploy the backend, or the web app cannot call the API.
 

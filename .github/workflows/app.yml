@@ -1,4 +1,4 @@
-name: App
+name: WebApp
 
 # Runs only when client code (or code it depends on) changes.
 on:
