@@ -32,6 +32,12 @@ if [ "$dry" = "--dry-run" ]; then
   echo "$body" | python3 -c 'import json,sys; [print(k, len(str(v))) for k,v in json.load(sys.stdin).items()]'
   exit 0
 fi
-curl -fsS -X PATCH "https://api.supabase.com/v1/projects/$ref/config/auth" \
+resp="$(mktemp)"
+code="$(curl -sS -X PATCH "https://api.supabase.com/v1/projects/$ref/config/auth" \
   -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-  --data "$body" -o /dev/null -w "HTTP %{http_code}\n"
+  --data "$body" -o "$resp" -w "%{http_code}")"
+echo "HTTP $code"
+# Show what Supabase said unless it was a success (the success body is the whole auth config).
+[ "${code:0:1}" = "2" ] || cat "$resp"; echo
+rm -f "$resp"
+[ "${code:0:1}" = "2" ]
