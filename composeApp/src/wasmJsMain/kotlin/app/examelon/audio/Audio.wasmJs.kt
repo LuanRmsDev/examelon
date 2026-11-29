@@ -16,6 +16,9 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 
 // The browser work (HTMLAudioElement, getUserMedia, resampling to 16 kHz, WAV encoding) lives in
 // resources/examelon-audio.js, loaded by index.html.
+@JsFun("(url) => window.examelonAudio.prefetch(url)")
+private external fun jsPrefetch(url: String)
+
 @JsFun("(url, onEnd) => window.examelonAudio.play(url, onEnd)")
 private external fun jsPlay(url: String, onEnd: () -> Unit)
 
@@ -43,6 +46,8 @@ private class WebPlayer : AudioPlayer {
         jsPlay(url) { if (mine == generation) isPlaying = false }
     }
 
+    override fun prefetch(url: String) = jsPrefetch(url)
+
     override fun stop() {
         generation++
         isPlaying = false
@@ -61,6 +66,18 @@ private class WebRecorder : AudioRecorder {
 
     override fun cancel() = jsCancelRecording()
 }
+
+/** The browser keeps the audio in its own HTTP cache, which we cannot measure or empty from here. */
+private object BrowserAudioCache : AudioCache {
+    override fun prefetch(url: String) = jsPrefetch(url)
+    override val needsSpace = false
+    override suspend fun sizeBytes() = 0L
+    override suspend fun freeSpace() {}
+    override fun notNow() {}
+}
+
+@Composable
+actual fun rememberAudioCache(): AudioCache = BrowserAudioCache
 
 @Composable
 actual fun rememberAudioPlayer(): AudioPlayer {

@@ -28,19 +28,26 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private class AndroidPlayer : AudioPlayer {
+private class AndroidPlayer(private val cache: AndroidAudioCache) : AudioPlayer {
     private var player: MediaPlayer? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var loading: Job? = null
     override var isPlaying by mutableStateOf(false)
         private set
 
     override fun play(url: String) {
         stop()
         isPlaying = true
+        // From the device when the clip was heard or prefetched, otherwise fetched now (a clip is tens of KB), and streamed if that fails.
+        loading = scope.launch { start(url, cache.get(url)?.path ?: url) }
+    }
+
+    private fun start(url: String, source: String) {
         val mp = MediaPlayer()
         player = mp
         fun finished() { if (player === mp) { release(); isPlaying = false } }
         try {
-            mp.setDataSource(url)
+            mp.setDataSource(source)
             mp.setOnPreparedListener { it.start() }
             mp.setOnCompletionListener { finished() }
             mp.setOnErrorListener { _, _, _ -> finished(); true }
@@ -51,9 +58,13 @@ private class AndroidPlayer : AudioPlayer {
     }
 
     override fun stop() {
+        loading?.cancel()
+        loading = null
         release()
         isPlaying = false
     }
+
+    override fun prefetch(url: String) = cache.prefetch(url)
 
     private fun release() {
         player?.let { runCatching { it.release() } }
@@ -120,9 +131,22 @@ private class AndroidRecorder(
     }
 }
 
+private var sharedCache: AndroidAudioCache? = null
+
+/** One cache per process, so the player, prefetching and Settings all see the same files. */
+private fun audioCache(context: android.content.Context): AndroidAudioCache =
+    sharedCache ?: synchronized(AndroidAudioCache::class) { sharedCache ?: AndroidAudioCache(context.applicationContext).also { sharedCache = it } }
+
+@Composable
+actual fun rememberAudioCache(): AudioCache {
+    val context = LocalContext.current
+    return remember(context) { audioCache(context) }
+}
+
 @Composable
 actual fun rememberAudioPlayer(): AudioPlayer {
-    val player = remember { AndroidPlayer() }
+    val context = LocalContext.current
+    val player = remember(context) { AndroidPlayer(audioCache(context)) }
     DisposableEffect(player) { onDispose { player.stop() } }
     return player
 }

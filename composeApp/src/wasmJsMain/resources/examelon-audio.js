@@ -14,6 +14,11 @@ window.examelonAudio = (() => {
     a.play().catch(done);
   }
 
+  // Warms the browser's HTTP cache (the CDN marks clips as cacheable for a long time), so the next play needs no download.
+  function prefetch(url) {
+    try { fetch(url, { mode: 'no-cors' }).catch(() => {}); } catch (e) { /* offline: playback will try again */ }
+  }
+
   function stopPlayback() {
     if (audio) { const a = audio; audio = null; a.pause(); a.src = ''; }
   }
@@ -105,5 +110,5 @@ window.examelonAudio = (() => {
     return btoa(bin);
   }
 
-  return { play, stopPlayback, startRecording, stopRecording, cancelRecording };
+  return { play, prefetch, stopPlayback, startRecording, stopRecording, cancelRecording };
 })();

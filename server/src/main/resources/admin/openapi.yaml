@@ -53,6 +53,7 @@ paths:
     get:
       tags: [Listen & repeat]
       summary: Accents and lengths available, with clip counts
+      description: Cacheable for 5 minutes (`Cache-Control: public, max-age=300`).
       responses:
         '200':
           description: Filter options
@@ -63,9 +64,16 @@ paths:
   /v1/listen-repeat/clips:
     get:
       tags: [Listen & repeat]
-      summary: Clips for a practice session, in a fresh random order
-      description: Ids, durations and audio URLs only. The transcript is withheld until the learner answers.
+      summary: A small batch of clips for a practice session
+      description: |
+        Ids, durations and audio URLs only. The transcript is withheld until the learner answers.
+
+        Served in batches to keep requests small. Call once without `seed` to start a random order (the answer carries its `seed`),
+        then call again with that `seed` and `offset = nextOffset` until `nextOffset` is null.
       parameters:
+        - { name: limit, in: query, description: Clips per batch (1 to 50), schema: { type: integer, default: 10, minimum: 1, maximum: 50 } }
+        - { name: offset, in: query, description: Where this batch starts in the order, schema: { type: integer, default: 0, minimum: 0 } }
+        - { name: seed, in: query, description: Fixes the random order. Omit to start a new one, schema: { type: integer, format: int64 } }
         - name: accent
           in: query
           description: Repeat to allow several accents
@@ -508,6 +516,9 @@ components:
       required: [clips]
       properties:
         clips: { type: array, items: { $ref: '#/components/schemas/ClipSummary' } }
+        seed: { type: integer, format: int64, description: Send it back to continue the same random order }
+        total: { type: integer, description: Clips matching the filters in all }
+        nextOffset: { type: integer, nullable: true, description: Offset of the next batch, null on the last one }
     AccentOption:
       type: object
       properties:

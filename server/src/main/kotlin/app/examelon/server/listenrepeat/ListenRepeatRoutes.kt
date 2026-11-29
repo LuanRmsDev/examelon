@@ -3,7 +3,6 @@ package app.examelon.server.listenrepeat
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
-import app.examelon.shared.api.ClipListResponse
 import app.examelon.shared.scoring.RepeatScoring
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
@@ -33,14 +32,20 @@ private const val MIN_WAV_BYTES = 1_000
  *
  * - `GET  /filters`          the accents and lengths available, with clip counts.
  * - `GET  /clips`            the clip order for a session (ids and durations only, no transcripts).
- *                            Optional repeated `accent=` and `length=short|medium|long` narrow it down.
+ *                            Optional repeated `accent=` and `length=short|medium|long` narrow it down. Served in small batches:
+ *                            `limit` (default 10, at most 50), `offset` and `seed`. The first call omits `seed` and the answer
+ *                            carries one; later calls send it back with `offset = nextOffset` to continue the same random order.
  * - `GET  /clips/{id}/audio` redirects to the audio on the CDN (served from the classpath when no CDN is configured).
  *                            The summaries carry `audioUrl`, so apps normally skip this. Public: `<audio>` cannot send a token.
  * - `POST /clips/{id}/attempt` a WAV recording (16 kHz mono) in, the score out. Requires sign-in.
  */
 fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
     route("/listen-repeat") {
-        get("/filters") { call.respond(catalog.filterOptions) }
+        get("/filters") {
+            // Rarely changes: let apps and the CDN keep it for a few minutes.
+            call.response.header("Cache-Control", "public, max-age=300")
+            call.respond(catalog.filterOptions)
+        }
 
         get("/clips") {
             val accents = call.request.queryParameters.getAll("accent").orEmpty().toSet()
@@ -48,7 +53,11 @@ fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
                 .map { name -> ClipLength.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }
                     ?: return@get call.respond(HttpStatusCode.BadRequest, ApiError("Unknown length '$name'")) }
                 .toSet()
-            call.respond(ClipListResponse(catalog.shuffledSummaries(accents, lengths)))
+            val q = call.request.queryParameters
+            val limit = (q["limit"]?.toIntOrNull() ?: ClipCatalog.DEFAULT_PAGE).coerceIn(1, ClipCatalog.MAX_PAGE)
+            val offset = (q["offset"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            val seed = q["seed"]?.toLongOrNull() ?: kotlin.random.Random.nextLong()
+            call.respond(catalog.page(accents, lengths, seed, offset, limit))
         }
 
         get("/clips/{id}/audio") {

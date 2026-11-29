@@ -2,6 +2,7 @@ package app.examelon.server.listenrepeat
 
 import app.examelon.shared.api.AccentOption
 import app.examelon.shared.api.ClipLength
+import app.examelon.shared.api.ClipListResponse
 import app.examelon.shared.api.ClipSummary
 import app.examelon.shared.api.FilterOptions
 import app.examelon.shared.api.LengthOption
@@ -76,12 +77,25 @@ class ClipCatalog(
         return "$base/${clip.audioKey ?: ListenRepeatKeys.audio(id)}"
     }
 
-    /** Clips matching the filters (an empty filter means "any"), in a fresh random order. */
-    fun shuffledSummaries(accents: Set<String> = emptySet(), lengths: Set<ClipLength> = emptySet()): List<ClipSummary> =
-        snapshot.clips.filter { (accents.isEmpty() || it.accent in accents) && (lengths.isEmpty() || it.length in lengths) }
-            .shuffled().map { ClipSummary(it.id, it.durationMs, audioUrl(it.id)) }
+    /**
+     * One batch of a practice session. The order depends only on [seed] and the filtered clips, so asking again
+     * with the same seed and the next offset continues where the last batch ended, without the server keeping state.
+     * (A catalog change in between can shift the order slightly; the app tolerates a repeat or a skip.)
+     */
+    fun page(accents: Set<String>, lengths: Set<ClipLength>, seed: Long, offset: Int, limit: Int): ClipListResponse {
+        val matching = snapshot.clips.filter { (accents.isEmpty() || it.accent in accents) && (lengths.isEmpty() || it.length in lengths) }
+            .sortedBy { it.id }.shuffled(java.util.Random(seed))
+        val from = offset.coerceIn(0, matching.size)
+        val to = (from + limit).coerceAtMost(matching.size)
+        return ClipListResponse(
+            clips = matching.subList(from, to).map { ClipSummary(it.id, it.durationMs, audioUrl(it.id)) },
+            seed = seed, total = matching.size, nextOffset = to.takeIf { it < matching.size },
+        )
+    }
 
     companion object {
+        const val DEFAULT_PAGE = 10
+        const val MAX_PAGE = 50
         private const val ROOT = ListenRepeatKeys.PREFIX
 
         fun fromResources(): ClipCatalog {
