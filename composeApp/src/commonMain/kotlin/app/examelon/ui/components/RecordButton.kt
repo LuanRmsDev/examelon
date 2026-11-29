@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -35,11 +36,13 @@ import app.examelon.ui.theme.Space
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Row
 
-enum class RecordState { Ready, Recording, Done }
+enum class RecordState { Ready, Recording, Done, Checking }
 
 /**
  * Round record button (72dp). Ready: speaking icon on `brand`, "Tap to answer". Recording: `danger` with a halo,
- * stop square and "0:23 / 0:45". Done: quiet button, "Record again". [reduceMotion] swaps the pulse for a still halo.
+ * stop square and "0:23 / 0:45". Done: quiet button, "Record again". Checking: a spinner while the answer is scored.
+ * With [enabled] false the button is locked: `surface-sunken` with `ink-subtle`, and [caption] says why ("Listen first").
+ * [reduceMotion] swaps the pulse for a still halo.
  */
 @Composable
 fun RecordButton(
@@ -59,9 +62,20 @@ fun RecordButton(
         val t = rememberInfiniteTransition()
         t.animateFloat(0f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse)).value
     } else 0f
-    val fill = when (state) { RecordState.Ready -> c.brand; RecordState.Recording -> c.danger; RecordState.Done -> c.surface }
-    val content = when (state) { RecordState.Ready -> c.onBrand; RecordState.Recording -> c.onDanger; RecordState.Done -> c.ink }
-    val label = when (state) { RecordState.Ready -> "Start recording"; RecordState.Recording -> "Stop recording"; RecordState.Done -> "Record again" }
+    val locked = !enabled && state != RecordState.Checking
+    val fill = when {
+        locked -> c.surfaceSunken
+        state == RecordState.Ready || state == RecordState.Checking -> c.brand
+        state == RecordState.Recording -> c.danger
+        else -> c.surface
+    }
+    val content = when {
+        locked -> c.inkSubtle
+        state == RecordState.Ready || state == RecordState.Checking -> c.onBrand
+        state == RecordState.Recording -> c.onDanger
+        else -> c.ink
+    }
+    val label = when (state) { RecordState.Ready -> "Start recording"; RecordState.Recording -> "Stop recording"; RecordState.Done -> "Record again"; RecordState.Checking -> "Checking your answer" }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         Box(
             Modifier
@@ -69,18 +83,19 @@ fun RecordButton(
                 .focusRing(focused, c.focusRing, 36.dp)
                 .then(
                     if (state == RecordState.Recording) Modifier.drawHalo(c.dangerSoft, 6.dp + 3.dp * pulse)
-                    else if (state == RecordState.Ready) Modifier.shadow(6.dp, CircleShape, ambientColor = c.shadowKey.copy(alpha = 0.1f), spotColor = c.shadowKey.copy(alpha = 0.1f))
+                    else if (state == RecordState.Ready && !locked) Modifier.shadow(6.dp, CircleShape, ambientColor = c.shadowKey.copy(alpha = 0.1f), spotColor = c.shadowKey.copy(alpha = 0.1f))
                     else Modifier,
                 )
                 .background(fill, CircleShape)
-                .then(if (state == RecordState.Done) Modifier.border(1.dp, c.borderStrong, CircleShape) else Modifier)
-                .alpha(if (enabled) 1f else 0.5f)
+                .then(if (state == RecordState.Done && !locked) Modifier.border(1.dp, c.borderStrong, CircleShape) else Modifier)
                 .clickable(interactionSource = source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
         ) {
             if (state == RecordState.Recording) {
                 Box(Modifier.size(22.dp).background(content, RoundedCornerShape(Radius.sm)))
+            } else if (state == RecordState.Checking) {
+                CircularProgressIndicator(Modifier.size(28.dp), color = content, strokeWidth = 3.dp)
             } else {
                 ExIconView(ExIcons.Speaking, content, size = 32.dp)
             }
@@ -89,6 +104,7 @@ fun RecordButton(
             RecordState.Ready -> "Tap to answer"
             RecordState.Recording -> "$elapsed / $allowed"
             RecordState.Done -> "Record again"
+            RecordState.Checking -> "Checking…"
         }
         Text(
             text,
@@ -108,5 +124,9 @@ private fun RecordButtonPreview() = ThemesSideBySide {
             RecordButton(RecordState.Ready, {})
             RecordButton(RecordState.Recording, {}, elapsed = "0:23", reduceMotion = true)
             RecordButton(RecordState.Done, {})
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
+            RecordButton(RecordState.Ready, {}, enabled = false, caption = "Listen first")
+            RecordButton(RecordState.Checking, {}, enabled = false)
         }
 }

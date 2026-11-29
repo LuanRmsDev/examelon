@@ -6,7 +6,8 @@ import androidx.compose.runtime.Composable
 interface AudioPlayer {
     /** True from the moment [play] is called until the clip ends or [stop] is called. */
     val isPlaying: Boolean
-    fun play(url: String)
+    /** Plays the clip. [onCompleted] runs only when it plays to the end, not when it is stopped, replaced or fails. */
+    fun play(url: String, onCompleted: () -> Unit = {})
     fun stop()
 
     /** Warms the [AudioCache] for a clip the learner is about to reach. */

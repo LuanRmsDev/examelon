@@ -64,6 +64,21 @@ import app.examelon.shared.api.Rating
 import app.examelon.shared.api.WordResult
 import app.examelon.shared.api.WordStatus
 import app.examelon.ui.components.ExamTag
+import app.examelon.ui.components.AlertMark
+import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.ListenButton
+import app.examelon.ui.components.ListenState
+import app.examelon.ui.components.RecordButton
+import app.examelon.ui.components.RecordState
+import app.examelon.ui.components.SkillChip
+import app.examelon.ui.components.SkillKind
+import app.examelon.ui.components.WordChip
+import app.examelon.ui.components.WordFeedback
+import app.examelon.ui.theme.SizeTap
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.theme.Examelon
@@ -85,7 +100,7 @@ fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
         // Wide windows get the filters as a permanent side panel; phones get a bottom sheet.
         val wide = maxWidth >= WideWidth
         Column(
-            Modifier.widthIn(max = if (wide) 1000.dp else 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(Space.s6),
+            Modifier.widthIn(max = if (wide) 1000.dp else 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
             verticalArrangement = Arrangement.spacedBy(Space.s6),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -97,6 +112,10 @@ fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                 Text("Listen & repeat", style = Examelon.type.heading1, color = c.ink)
                 Text("Listen, then say exactly what you heard.", style = Examelon.type.body, color = c.inkMuted)
+                Row(Modifier.padding(top = Space.s2), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                    SkillChip(SkillKind.Listening)
+                    SkillChip(SkillKind.Speaking)
+                }
             }
             if (wide) {
                 var panelOpen by remember { mutableStateOf(false) }
@@ -157,11 +176,7 @@ private val WideWidth = 840.dp
 private fun FilterSidebar(controller: ListenRepeatController, modifier: Modifier = Modifier, onHide: () -> Unit) {
     val options = controller.options ?: return
     val c = Examelon.colors
-    val shape = RoundedCornerShape(Radius.lg)
-    Column(
-        modifier.background(c.surface, shape).border(1.dp, c.border, shape).padding(Space.s5),
-        verticalArrangement = Arrangement.spacedBy(Space.s4),
-    ) {
+    ExCard(modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Filters", style = Examelon.type.heading3, color = c.ink)
             QuietAction("Hide", onHide)
@@ -183,18 +198,14 @@ private fun FilterSummaryCard(controller: ListenRepeatController, action: String
         0 -> "Any length"
         else -> controller.lengths.sorted().joinToString(", ") { it.name.lowercase().replaceFirstChar(Char::uppercase) }
     }
-    Row(
-        Modifier.fillMaxWidth()
-            .background(c.surface, RoundedCornerShape(Radius.lg)).border(1.dp, c.border, RoundedCornerShape(Radius.lg))
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = Space.s5, vertical = Space.s3),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Space.s3),
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text("Filters", style = Examelon.type.bodyStrong, color = c.ink)
-            Text("$accentSummary \u00B7 $lengthSummary", style = Examelon.type.caption, color = c.inkMuted)
+    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), padding = Space.s4, spacing = 0.dp) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
+            Column(Modifier.weight(1f)) {
+                Text("Filters", style = Examelon.type.bodyStrong, color = c.ink)
+                Text("$accentSummary \u00B7 $lengthSummary", style = Examelon.type.caption, color = c.inkMuted)
+            }
+            Text(action, style = Examelon.type.label, color = c.brand)
         }
-        Text(action, style = Examelon.type.label, color = c.brand)
     }
 }
 
@@ -247,22 +258,25 @@ private fun FilterChoices(controller: ListenRepeatController, options: FilterOpt
     }
 }
 
-/** A toggle. The check mark and fill both show it is on, so color is never the only signal. */
+/** A filter toggle. Selected is `brand-soft` with a `brand` outline and a check, so color is never the only signal. */
 @Composable
 internal fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val c = Examelon.colors
     val shape = RoundedCornerShape(Radius.md)
     Box(
         Modifier
-            .defaultMinSize(minHeight = 40.dp)
-            .background(if (selected) c.brand else c.surface, shape)
-            .border(1.dp, if (selected) c.brand else c.borderStrong, shape)
-            .alpha(if (enabled) 1f else 0.5f)
+            .defaultMinSize(minHeight = SizeTap)
+            .background(if (selected) c.brandSoft else c.surface, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.brand else c.borderStrong, shape)
             .selectable(selected = selected, enabled = enabled, role = Role.Checkbox, onClick = onClick)
             .padding(horizontal = Space.s3, vertical = Space.s2),
         contentAlignment = Alignment.Center,
     ) {
-        Text(if (selected) "\u2713 $text" else text, style = Examelon.type.label, color = if (selected) c.onBrand else c.ink)
+        Text(
+            if (selected) "\u2713 $text" else text,
+            style = Examelon.type.label,
+            color = if (!enabled) c.inkSubtle else if (selected) c.onBrandSoft else c.ink,
+        )
     }
 }
 
@@ -271,56 +285,53 @@ private fun Practice(controller: ListenRepeatController) {
     val c = Examelon.colors
     val busy = controller.step == Step.SCORING
     val recording = controller.step == Step.RECORDING
+    val listened = controller.hasListened
+    val playing = controller.player.isPlaying
 
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s8)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s10), verticalAlignment = Alignment.Top) {
-            RoundAction(
-                label = if (controller.player.isPlaying) "Stop" else if (controller.hasListened) "Listen again" else "Listen",
-                description = if (controller.player.isPlaying) "Stop the audio" else "Play the audio",
-                size = 88.dp,
-                fill = c.brand,
-                content = c.onBrand,
-                enabled = !recording && !busy,
-                onClick = controller::play,
-            ) { color -> if (controller.player.isPlaying) StopIcon(color) else PlayIcon(color) }
-
-            RoundAction(
-                label = when {
-                    recording -> "${formatTime(controller.elapsedMs)} / ${formatTime(MAX_RECORDING_MS)}"
-                    busy -> "Checking…"
-                    controller.step == Step.RESULT -> "Record again"
-                    else -> "Tap to answer"
-                },
-                description = if (recording) "Stop recording" else "Start recording",
-                size = 88.dp,
-                fill = if (recording) c.danger else c.brand,
-                content = if (recording) c.onDanger else c.onBrand,
-                halo = if (recording) c.dangerSoft else null,
-                labelColor = if (recording) c.danger else c.inkMuted,
-                enabled = !busy && (recording || controller.hasListened),
-                loading = busy,
-                onClick = { if (recording) controller.stopRecording() else controller.startRecording() },
-            ) { color -> if (recording) StopIcon(color) else MicIcon(color) }
-        }
-
-        if (!controller.hasListened && controller.step == Step.READY) {
-            Text("Press Listen first.", style = Examelon.type.caption, color = c.inkSubtle)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
+        ExCard {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top) {
+                ListenButton(
+                    state = if (playing) ListenState.Playing else if (listened) ListenState.Done else ListenState.Ready,
+                    onClick = controller::play,
+                    enabled = !recording && !busy,
+                )
+                RecordButton(
+                    state = when {
+                        busy -> RecordState.Checking
+                        recording -> RecordState.Recording
+                        controller.step == Step.RESULT -> RecordState.Done
+                        else -> RecordState.Ready
+                    },
+                    onClick = { if (recording) controller.stopRecording() else controller.startRecording() },
+                    elapsed = formatTime(controller.elapsedMs),
+                    allowed = formatTime(MAX_RECORDING_MS),
+                    // Recording opens when the whole clip has played; stopping it early does not count.
+                    enabled = !busy && (recording || listened),
+                    caption = if (!listened && !recording && !busy) "Listen first" else null,
+                )
+            }
+            if (!listened && controller.step == Step.READY) {
+                Text("Play the whole clip to unlock your answer.", style = Examelon.type.caption, color = c.inkMuted, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            }
         }
         controller.message?.let { Message(it) }
         controller.result?.let { Feedback(it) }
 
-        PrimaryButton(
-            text = if (controller.step == Step.RESULT) "Next" else "Skip",
-            onClick = controller::next,
-            enabled = !busy,
-        )
+        if (controller.step == Step.RESULT) PrimaryButton("Next clip", controller::next)
+        else ExButton("Skip clip", controller::next, enabled = !busy)
     }
 }
 
+/** A problem to fix, with the same icon and word treatment as field errors, so it does not rely on color. */
 @Composable
 private fun Message(text: String) {
     val c = Examelon.colors
-    Box(Modifier.fillMaxWidth().background(c.dangerSoft, RoundedCornerShape(Radius.md)).padding(Space.s4)) {
+    Row(
+        Modifier.fillMaxWidth().background(c.dangerSoft, RoundedCornerShape(Radius.md)).padding(Space.s4).semantics { liveRegion = LiveRegionMode.Polite },
+        horizontalArrangement = Arrangement.spacedBy(Space.s2),
+    ) {
+        AlertMark(c.danger, Modifier.padding(top = 3.dp))
         Text(text, style = Examelon.type.body, color = c.ink)
     }
 }
@@ -329,17 +340,14 @@ private fun Message(text: String) {
 private fun Feedback(r: AttemptResponse) {
     val c = Examelon.colors
     val (headline, tone) = when (r.rating) {
-        Rating.EXCELLENT -> "Excellent!" to c.success
+        Rating.EXCELLENT -> "Excellent" to c.success
         Rating.GOOD -> "Good job" to c.success
-        Rating.ALMOST -> "Almost there" to c.inkMuted
+        Rating.ALMOST -> "Almost there" to c.warning
         Rating.RETRY -> "Try again" to c.danger
     }
-    Column(
-        Modifier.fillMaxWidth().background(c.surface, RoundedCornerShape(Radius.lg)).border(1.dp, c.border, RoundedCornerShape(Radius.lg)).padding(Space.s5),
-        verticalArrangement = Arrangement.spacedBy(Space.s4),
-    ) {
+    ExCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, padding = Space.s5) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
-            Text("${r.score}", style = Examelon.type.displayL, color = tone)
+            Text("${r.score}", style = Examelon.type.scoreXl, color = tone)
             Text("/ 100", style = Examelon.type.body, color = c.inkSubtle, modifier = Modifier.padding(bottom = Space.s2))
             Box(Modifier.weight(1f))
             ExamTag("${r.accent} accent")
@@ -347,7 +355,7 @@ private fun Feedback(r: AttemptResponse) {
         Text(headline, style = Examelon.type.heading2, color = c.ink)
         WordChips(r.words)
         Text(
-            if (r.transcript.isBlank()) "We didn't hear any words." else "We heard: “${r.transcript}”",
+            if (r.transcript.isBlank()) "We didn't hear any words." else "We heard: \u201C${r.transcript}\u201D",
             style = Examelon.type.body, color = c.inkMuted,
         )
         if (r.extraWords > 0) {
@@ -357,97 +365,22 @@ private fun Feedback(r: AttemptResponse) {
     }
 }
 
-/** The original sentence, word by word. Status is shown with fill and text style, not color alone. */
+/** The original sentence, word by word. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WordChips(words: List<WordResult>) {
-    val c = Examelon.colors
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         words.forEach { w ->
-            val fill = when (w.status) {
-                WordStatus.CORRECT -> c.successSoft
-                WordStatus.CLOSE -> c.brandSoft
-                WordStatus.WRONG, WordStatus.MISSED -> c.dangerSoft
+            val feedback = when (w.status) {
+                WordStatus.CORRECT -> WordFeedback.Correct
+                WordStatus.CLOSE -> WordFeedback.Close
+                WordStatus.WRONG -> WordFeedback.Wrong
+                WordStatus.MISSED -> WordFeedback.Missed
             }
-            val description = when (w.status) {
-                WordStatus.CORRECT -> "${w.word}, correct"
-                WordStatus.CLOSE -> "${w.word}, close, you said ${w.heard}"
-                WordStatus.WRONG -> "${w.word}, wrong, you said ${w.heard}"
-                WordStatus.MISSED -> "${w.word}, missed"
-            }
-            Column(Modifier.semantics { contentDescription = description }, horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    w.word,
-                    style = if (w.status == WordStatus.CORRECT) Examelon.type.body else Examelon.type.bodyStrong,
-                    color = c.ink,
-                    textDecoration = if (w.status == WordStatus.MISSED) TextDecoration.LineThrough else if (w.status == WordStatus.WRONG) TextDecoration.Underline else null,
-                    modifier = Modifier.background(fill, RoundedCornerShape(Radius.sm)).padding(horizontal = Space.s2, vertical = Space.s1),
-                )
-                if (w.heard != null) Text(w.heard!!, style = Examelon.type.caption, color = c.inkSubtle, textAlign = TextAlign.Center)
-            }
+            WordChip(w.word, feedback, heard = w.heard)
         }
     }
 }
 
-private fun formatTime(ms: Int): String = "0:" + (ms / 1000).toString().padStart(2, '0')
-
-/** A round action with a caption underneath. Recording adds a soft halo and swaps to the danger color. */
-@Composable
-private fun RoundAction(
-    label: String,
-    description: String,
-    size: androidx.compose.ui.unit.Dp,
-    fill: Color,
-    content: Color,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    halo: Color? = null,
-    labelColor: Color = Examelon.colors.inkMuted,
-    loading: Boolean = false,
-    icon: @Composable (Color) -> Unit,
-) {
-    val c = Examelon.colors
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s3)) {
-        Box(Modifier.size(size + 16.dp), contentAlignment = Alignment.Center) {
-            if (halo != null) Box(Modifier.size(size + 16.dp).background(halo, CircleShape))
-            Box(
-                Modifier.size(size)
-                    .background(if (enabled || loading) fill else c.surfaceSunken, CircleShape)
-                    .clickable(enabled = enabled && !loading, role = Role.Button, onClick = onClick)
-                    .semantics { contentDescription = description },
-                contentAlignment = Alignment.Center,
-            ) {
-                if (loading) CircularProgressIndicator(Modifier.size(28.dp), color = content, strokeWidth = 3.dp)
-                else icon(if (enabled) content else c.inkSubtle)
-            }
-        }
-        Text(label, style = Examelon.type.label, color = labelColor, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun PlayIcon(color: Color) = Canvas(Modifier.size(32.dp)) {
-    val path = Path().apply {
-        moveTo(size.width * 0.28f, size.height * 0.15f)
-        lineTo(size.width * 0.88f, size.height * 0.5f)
-        lineTo(size.width * 0.28f, size.height * 0.85f)
-        close()
-    }
-    drawPath(path, color)
-}
-
-@Composable
-private fun StopIcon(color: Color) = Canvas(Modifier.size(28.dp)) {
-    drawRoundRect(color, cornerRadius = CornerRadius(4.dp.toPx()))
-}
-
-@Composable
-private fun MicIcon(color: Color) = Canvas(Modifier.size(32.dp)) {
-    val w = size.width
-    val h = size.height
-    val stroke = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)
-    drawRoundRect(color, Offset(w * 0.35f, h * 0.06f), Size(w * 0.30f, h * 0.52f), CornerRadius(w * 0.15f))
-    drawArc(color, 0f, 180f, false, Offset(w * 0.22f, h * 0.22f), Size(w * 0.56f, h * 0.52f), style = stroke)
-    drawLine(color, Offset(w * 0.5f, h * 0.74f), Offset(w * 0.5f, h * 0.92f), stroke.width, StrokeCap.Round)
-    drawLine(color, Offset(w * 0.34f, h * 0.92f), Offset(w * 0.66f, h * 0.92f), stroke.width, StrokeCap.Round)
-}
+/** m:ss, as the design system writes exercise times. */
+private fun formatTime(ms: Int): String = "${ms / 60_000}:" + (ms / 1000 % 60).toString().padStart(2, '0')

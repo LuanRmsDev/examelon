@@ -8,10 +8,11 @@ window.examelonAudio = (() => {
     stopPlayback();
     const a = new Audio(url);
     audio = a;
-    const done = () => { if (audio === a) { audio = null; onEnd(); } };
-    a.addEventListener('ended', done);
-    a.addEventListener('error', done);
-    a.play().catch(done);
+    // onEnd(true) only when the clip played to its end; a failure also ends playback, but is not "listened".
+    const finish = (completed) => () => { if (audio === a) { audio = null; onEnd(completed); } };
+    a.addEventListener('ended', finish(true));
+    a.addEventListener('error', finish(false));
+    a.play().catch(finish(false));
   }
 
   // Warms the browser's HTTP cache (the CDN marks clips as cacheable for a long time), so the next play needs no download.

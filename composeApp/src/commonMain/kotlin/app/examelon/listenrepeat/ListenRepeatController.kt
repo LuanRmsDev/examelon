@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.examelon.audio.AudioPlayer
 import app.examelon.audio.AudioRecorder
+import app.examelon.audio.isSilentWav
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
 import app.examelon.shared.api.ClipSummary
@@ -45,7 +46,7 @@ class ListenRepeatController(
         private set
     var total by mutableIntStateOf(0)
         private set
-    /** True once the learner has played the current clip: recording before listening makes no sense. */
+    /** True once the current clip has played to its end: recording before hearing all of it makes no sense. */
     var hasListened by mutableStateOf(false)
         private set
 
@@ -115,10 +116,13 @@ class ListenRepeatController(
     fun play() {
         val clip = current ?: return
         if (step == Step.RECORDING || step == Step.SCORING) return
-        if (player.isPlaying) player.stop() else {
-            hasListened = true
-            player.play(api.audioUrl(clip))
-        }
+        if (player.isPlaying) player.stop() else playCurrent()
+    }
+
+    /** Plays the current clip. It only counts as heard when it reaches the end, so stopping early keeps recording locked. */
+    private fun playCurrent() {
+        val clip = current ?: return
+        player.play(api.audioUrl(clip)) { if (current?.id == clip.id) hasListened = true }
     }
 
     fun startRecording() {
@@ -151,6 +155,11 @@ class ListenRepeatController(
             try {
                 val wav = recorder.stop()
                 if (wav == null) { fail("We didn't catch any audio. Try again.", clip); return@launch }
+                if (isSilentWav(wav)) {
+                    // Nothing came in: a muted or unplugged microphone, or an emulator whose microphone is off.
+                    fail("We didn't pick up any sound. Check that your microphone is on and not muted, then try again.", clip)
+                    return@launch
+                }
                 result = api.attempt(clip.id, wav)
                 step = Step.RESULT
             } catch (e: ApiException) {
@@ -184,7 +193,7 @@ class ListenRepeatController(
     private fun advance() {
         index++
         showClip()
-        current?.let { hasListened = true; player.play(api.audioUrl(it)) }
+        playCurrent()
     }
 
     /** Asks for the next batch (once at a time) and starts downloading its first clip's audio. */
