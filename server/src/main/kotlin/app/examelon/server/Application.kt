@@ -38,6 +38,7 @@ fun main() {
     val auth = SupabaseAuthConfig.fromEnv()
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
+    auth.sessionCheck = wiring.sessions
     embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin) })
         .start(wait = true)
 }

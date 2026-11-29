@@ -4,7 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import app.examelon.auth.authMessage
+import app.examelon.ui.components.QuietAction
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,7 +46,9 @@ fun ProfileScreen(
     onOpenPracticeSettings: () -> Unit,
     onOpenLegal: (String) -> Unit,
     onLogOut: () -> Unit,
+    onDeleteAccount: suspend () -> Unit = {},
 ) {
+    var confirmDelete by remember { mutableStateOf(false) }
     val accountCard = @Composable { AccountCard(account) }
     val rest = @Composable {
         Column(verticalArrangement = Arrangement.spacedBy(Space.s6)) {
@@ -58,8 +71,10 @@ fun ProfileScreen(
                 ListGroup(listOf("Terms of Service", "Privacy Policy", "Open-source licenses")) { ListRow(it, onClick = { onOpenLegal(it) }) }
             }
             ExButton("Log out", onLogOut)
+            QuietAction("Delete account", onClick = { confirmDelete = true }, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
     }
+    if (confirmDelete) DeleteAccountDialog(account, onDelete = onDeleteAccount, onDismiss = { confirmDelete = false })
     ScreenScaffold("Profile") {
         if (LocalWideLayout.current) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
@@ -71,6 +86,47 @@ fun ProfileScreen(
             rest()
         }
     }
+}
+
+/** Asks twice in effect: says what goes away, then needs the button. A failure keeps the dialog open with the reason. */
+@Composable
+private fun DeleteAccountDialog(account: Account, onDelete: suspend () -> Unit, onDismiss: () -> Unit) {
+    var working by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    AlertDialog(
+        onDismissRequest = { if (!working) onDismiss() },
+        title = { Text("Delete your account?") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+                Text(
+                    "This permanently deletes the account${account.email?.let { " for $it" } ?: ""}, along with your settings and progress. " +
+                        "It can't be undone. You can sign up again later, but you'll start from the beginning.",
+                )
+                error?.let { Text(it, color = Examelon.colors.danger) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = !working,
+                onClick = {
+                    working = true
+                    error = null
+                    scope.launch {
+                        try {
+                            onDelete() // On success the session ends and the app returns to Sign in.
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Throwable) {
+                            error = e.authMessage().takeUnless { it == "Something went wrong. Try again." } ?: "Couldn't delete the account. Try again."
+                            working = false
+                        }
+                    }
+                },
+            ) { Text(if (working) "Deleting…" else "Delete account", color = Examelon.colors.danger) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !working) { Text("Cancel") } },
+    )
 }
 
 @Composable

@@ -14,6 +14,14 @@ import java.util.concurrent.TimeUnit
 const val SUPABASE_AUTH = "supabase"
 
 /**
+ * Whether the login session a token belongs to still exists. A signed token stays valid until it expires (up to an
+ * hour), so without this a deleted or signed-out account could keep calling the API until then.
+ */
+fun interface SessionCheck {
+    fun isActive(sessionId: String): Boolean
+}
+
+/**
  * How the server verifies access tokens issued by Supabase Auth.
  *
  * Tokens are signed with the project's asymmetric signing keys and checked against its public
@@ -24,6 +32,9 @@ class SupabaseAuthConfig(
     val jwkProvider: JwkProvider,
     val audience: String = "authenticated",
 ) {
+    /** When set, a token is also refused once its session is gone. Null checks the signature and expiry only. */
+    @Volatile var sessionCheck: SessionCheck? = null
+
     companion object {
         /** Builds the config from `SUPABASE_URL`, e.g. `https://<project-ref>.supabase.co`. */
         fun fromEnv(): SupabaseAuthConfig {
@@ -55,7 +66,15 @@ fun AuthenticationConfig.supabaseJwt(config: SupabaseAuthConfig) {
         }
         validate { credential ->
             // `sub` is the Supabase user ID; anonymous or service tokens without it are rejected.
-            if (credential.payload.subject.isNullOrBlank()) null else JWTPrincipal(credential.payload)
+            val payload = credential.payload
+            if (payload.subject.isNullOrBlank()) return@validate null
+            // Supabase user tokens carry the id of the session they were issued for (`session_id`).
+            val check = config.sessionCheck
+            if (check != null) {
+                val session = payload.getClaim("session_id").asString()
+                if (session.isNullOrBlank() || !check.isActive(session)) return@validate null
+            }
+            JWTPrincipal(payload)
         }
     }
 }

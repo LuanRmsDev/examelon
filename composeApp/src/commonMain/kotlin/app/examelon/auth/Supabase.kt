@@ -4,6 +4,7 @@ import app.examelon.AppConfig
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.postgrest.Postgrest
 
 /**
  * The app-wide Supabase client. Auth keeps the session on the device and refreshes the
@@ -15,5 +16,6 @@ val supabase: SupabaseClient by lazy {
         supabaseKey = AppConfig.SUPABASE_PUBLISHABLE_KEY,
     ) {
         install(Auth)
+        install(Postgrest)
     }
 }

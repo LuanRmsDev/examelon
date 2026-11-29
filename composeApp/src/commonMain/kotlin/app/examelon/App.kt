@@ -27,6 +27,7 @@ import app.examelon.settings.SettingsScreen
 import app.examelon.settings.ThemeMode
 import app.examelon.settings.UserSettings
 import app.examelon.auth.currentAccount
+import app.examelon.auth.deleteOwnAccount
 import app.examelon.screens.AppShell
 import app.examelon.screens.Goal
 import app.examelon.screens.HomeScreen
@@ -123,6 +124,7 @@ private fun SignedIn(settings: UserSettings) {
                     onOpenPracticeSettings = { flow = Flow.PRACTICE_SETTINGS },
                     onOpenLegal = { unavailable = it },
                     onLogOut = { scope.launch { runCatching { supabase.auth.signOut() } } },
+                    onDeleteAccount = ::deleteOwnAccount,
                 )
             }
         }

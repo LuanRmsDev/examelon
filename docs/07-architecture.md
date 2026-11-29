@@ -52,7 +52,7 @@ flowchart TB
 | Backend | Kotlin with Ktor, one VM behind Caddy (HTTPS) on Oracle Cloud |
 | Database | PostgreSQL on Supabase; schema versioned with Flyway |
 | Object storage | Cloudflare R2 (S3-compatible, no egress fees). Content audio is public through a custom domain and written only by the server. User recordings are not stored: they are scored and discarded. If that changes they need a separate private bucket, signed URLs and consent (NFR-07) |
-| Authentication | Supabase Auth: email and password today, Google and Apple later. The server verifies the access tokens against the project's public signing keys and holds no Supabase secret |
+| Authentication | Supabase Auth: email and password today, Google and Apple later. The server verifies the access tokens against the project's public signing keys and holds no Supabase secret. It also checks that the token's session still exists in `auth.sessions` (one primary-key lookup per request), so a deleted account or a signed-out device stops working at once instead of when the token expires; if the database is unreachable it accepts the token |
 | AI | LLM provider(s), speech-to-text, pronunciation assessment, text-to-speech |
 | Async processing | A job queue for scoring and audio generation |
 | Payments | Google Play Billing, App Store in-app purchase; a card processor for the web |

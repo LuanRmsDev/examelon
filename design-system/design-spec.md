@@ -53,7 +53,8 @@ The sign-in screen is deliberately minimal: the logo, two fields and one button,
 - Logo: the horizontal lockup (chameleon mark and wordmark), 182 × 36 px. The mark is `brand` green and the wordmark is `ink`.
 - Fields: Email and Password, 52 px tall, with the placeholder text inside. Their labels are hidden on screen but read by screen readers.
 - Button: "Sign in", `brand` fill, full width.
-- Not on this screen yet: Forgot password, Continue with Apple or Google, and the Terms and Privacy line.
+- "Forgot password?" is a quiet link under the password field. It swaps the form for one email field and a "Send reset link" button, with a "Back to sign in" link. The reset link opens a web page (`reset-password.html`) with two password fields.
+- Not on this screen yet: Continue with Apple or Google, and the Terms and Privacy line.
 
 ## Home
 
@@ -128,6 +129,7 @@ Profile holds the user’s details, the theme setting, legal links and log out. 
 - Appearance: a three-option selector, System (the default), Light and Dark, each with an icon, and the note "System follows your device setting." In the prototype, choosing Light or Dark switches the whole screen at once.
 - Legal: Terms of Service, Privacy Policy and Open-source licenses.
 - Log out: a secondary button. In the prototype it returns to Sign in.
+- Delete account: a quiet text action under Log out. It opens a dialog that says what goes away and that it can't be undone, with Cancel and a danger-colored "Delete account"; on success the app returns to Sign in.
 
 ## Web
 
@@ -195,6 +197,6 @@ These are the gaps in the design as it stands.
 
 - [ ] Give each list item its next screen: each exam, each practice type, the Your details rows and the legal links.
 - [ ] Link Sign in to Home, and design the screens after "Start placement test" and "Practice speaking".
-- [ ] Decide whether Sign in gets Forgot password, Continue with Apple or Google, and the Terms line.
+- [ ] Decide whether Sign in gets Continue with Apple or Google, and the Terms line. (Forgot password and Delete account are built; they need a proper design pass.)
 - [ ] Link the screens to the component sheets, so one edit updates every screen.
 - [ ] Replace sample data (Maya Santos, levels, dates, target exam) with real content rules.

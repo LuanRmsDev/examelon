@@ -1,6 +1,8 @@
 package app.examelon.server
 
+import app.examelon.server.auth.SessionCheck
 import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.JdbcSessionCheck
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.storage.asciiSafe
@@ -57,8 +59,14 @@ class ApplicationTest {
         )
     }
 
-    private fun ApplicationTestBuilder.app(transcriber: Transcriber? = null, clips: ClipCatalog = ClipCatalog.fromResources()) =
-        application { module(SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider), clips = clips, transcriber = transcriber) }
+    private fun ApplicationTestBuilder.app(
+        transcriber: Transcriber? = null,
+        clips: ClipCatalog = ClipCatalog.fromResources(),
+        sessions: SessionCheck? = null,
+    ) = application {
+        val auth = SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider).also { it.sessionCheck = sessions }
+        module(auth, clips = clips, transcriber = transcriber)
+    }
 
     /** The catalog the server builds from the clips table, with the audio on the CDN. */
     private fun cdnCatalog(): ClipCatalog {
@@ -81,12 +89,14 @@ class ApplicationTest {
         issuer: String = ISSUER,
         expiresAt: Instant = Instant.now().plusSeconds(3600),
         key: ECPrivateKey = privateKey,
+        session: String? = null,
     ): String = JWT.create()
         .withKeyId(KID)
         .withIssuer(issuer)
         .withAudience(audience)
         .apply { if (subject != null) withSubject(subject) }
         .withClaim("email", "learner@example.com")
+        .apply { if (session != null) withClaim("session_id", session) }
         .withExpiresAt(expiresAt)
         .sign(Algorithm.ECDSA256(publicKey, key))
 
@@ -104,6 +114,35 @@ class ApplicationTest {
         val response = client.get("/v1/me") { bearerAuth(token()) }
         assertEquals(HttpStatusCode.OK, response.status)
         assertEquals(MeResponse("user-123", "learner@example.com"), Json.decodeFromString(response.bodyAsText()))
+    }
+
+    @Test
+    fun aTokenStopsWorkingAsSoonAsItsSessionIsGone() = testApplication {
+        val live = mutableSetOf("11111111-1111-1111-1111-111111111111")
+        app(sessions = SessionCheck { it in live })
+        val jwt = token(session = "11111111-1111-1111-1111-111111111111")
+        assertEquals(HttpStatusCode.OK, client.get("/v1/me") { bearerAuth(jwt) }.status)
+        live.clear() // the account was deleted, or the learner signed out
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me") { bearerAuth(jwt) }.status)
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me") { bearerAuth(token()) }.status, "no session_id claim")
+    }
+
+    @Test
+    fun sessionLookupAgainstTheAuthTable() {
+        val db = Database.dataSource("jdbc:h2:mem:${java.util.UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
+        db.connection.use {
+            it.createStatement().use { st ->
+                st.execute("CREATE SCHEMA auth")
+                st.execute("CREATE TABLE auth.sessions (id UUID PRIMARY KEY)")
+                st.execute("INSERT INTO auth.sessions VALUES ('11111111-1111-1111-1111-111111111111')")
+            }
+        }
+        val check = JdbcSessionCheck(db)
+        assertTrue(check.isActive("11111111-1111-1111-1111-111111111111"))
+        assertEquals(false, check.isActive("22222222-2222-2222-2222-222222222222"))
+        assertEquals(false, check.isActive("not-a-uuid"))
+        db.connection.use { it.createStatement().use { st -> st.execute("DELETE FROM auth.sessions") } }
+        assertEquals(false, check.isActive("11111111-1111-1111-1111-111111111111"))
     }
 
     @Test
