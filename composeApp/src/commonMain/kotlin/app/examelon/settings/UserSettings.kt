@@ -11,6 +11,9 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
+/** The Appearance setting: follow the device, or force light or dark. */
+enum class ThemeMode(val label: String) { System("System"), Light("Light"), Dark("Dark") }
+
 /** What the learner chose in Settings. Saved on the device as soon as it changes. */
 class UserSettings(private val store: KeyValueStore) {
     /**
@@ -19,6 +22,17 @@ class UserSettings(private val store: KeyValueStore) {
      */
     var defaultAccents by mutableStateOf(load())
         private set
+
+    /** Appearance. System, until the learner chooses. */
+    var themeMode by mutableStateOf(loadTheme())
+        private set
+
+    fun chooseTheme(mode: ThemeMode) {
+        themeMode = mode
+        store.putString(THEME_KEY, mode.name)
+    }
+
+    private fun loadTheme(): ThemeMode = ThemeMode.entries.firstOrNull { it.name == store.getString(THEME_KEY) } ?: ThemeMode.System
 
     fun toggleAccent(name: String) = save(if (name in defaultAccents) defaultAccents - name else defaultAccents + name)
 
@@ -38,6 +52,7 @@ class UserSettings(private val store: KeyValueStore) {
         /** American and British English, as the catalog names them. */
         val RECOMMENDED_ACCENTS = setOf("United States", "England")
 
+        private const val THEME_KEY = "settings.theme"
         private const val KEY = "settings.default_accents"
         private val json = Json
         private val serializer = ListSerializer(String.serializer())

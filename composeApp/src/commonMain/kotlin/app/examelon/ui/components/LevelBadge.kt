@@ -105,6 +105,27 @@ private fun Modifier.drawWithRoundedOutline(color: Color, effect: PathEffect, wi
         )
     }
 
+/** Level badge colored from the CEFR ramp by its code (A1 to C2). [large] is the overall level on result and home cards. */
+@Composable
+fun LevelBadge(level: String, modifier: Modifier = Modifier, large: Boolean = false) {
+    val c = Examelon.colors
+    val (fill, on) = when (level) {
+        "A1" -> c.levelA1 to c.onLevelA1
+        "A2" -> c.levelA2 to c.onLevelA2
+        "B1" -> c.levelB1 to c.onLevelB1
+        "B2" -> c.levelB2 to c.onLevelB2
+        "C1" -> c.levelC1 to c.onLevelC1
+        else -> c.levelC2 to c.onLevelC2
+    }
+    if (!large) return LevelBadge(level, fill, on, modifier)
+    Box(
+        modifier.defaultMinSize(minWidth = 64.dp).height(48.dp).background(fill, CircleShape).padding(horizontal = Space.s5),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(level, style = Examelon.type.heading1, color = on)
+    }
+}
+
 @Preview
 @Composable
 private fun LevelBadgePreview() = ThemesSideBySide {
