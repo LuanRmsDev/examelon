@@ -37,12 +37,14 @@ const val IMMUTABLE = "public, max-age=31536000, immutable"
  * One-off migration: uploads the bundled clips (`resources/listen-repeat`) to R2 and records each one in the
  * `clips` table. Safe to run again: objects are overwritten with the same content and rows are updated.
  *
- * Needs the `R2_*` write settings and `DATABASE_*`. `--dry-run` only lists what would be uploaded.
+ * Needs the `R2_*` write settings and `DATABASE_*`. `--dry-run` only lists what would be uploaded. `--dir FOLDER` loads another set of clips.
  * How to run it on a server: docs/engineering/environment-setup.md, "Load the catalog".
  */
 fun main(args: Array<String>) {
     val dryRun = "--dry-run" in args
-    val catalog = ClipCatalog.fromResources()
+    // `--dir FOLDER` loads clips from a folder (clips.json and audio/<id>.mp3) instead of the 200 bundled in the jar.
+    val folder = args.indexOf("--dir").takeIf { it >= 0 }?.let { args.getOrNull(it + 1) }
+    val catalog = if (folder != null) ClipCatalog.fromDirectory(java.io.File(folder)) else ClipCatalog.fromResources()
     val db = if (dryRun) null else Database.fromEnv()
     if (!dryRun && db == null) {
         System.err.println("Missing environment variables: DATABASE_URL (and DATABASE_USER, DATABASE_PASSWORD)")
