@@ -9,12 +9,21 @@ object AppConfig {
     const val SUPABASE_URL = "https://tqccgyfxxbafcuwyxtgz.supabase.co"
     const val SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1uWfRtJo2p5gZM5uL1m6mg_wF2LXa2I"
 
+    /** The deployed backend. */
+    private const val PRODUCTION_API = "https://api.examelon.app"
+
     /**
-     * The Examelon backend. Defaults to a server on the development machine (`./gradlew :server:run`):
+     * Set to true to use a server on the development machine (`./gradlew :server:run`) instead of production:
      * `localhost` for web and the iOS simulator, `10.0.2.2` (the host) for the Android emulator.
-     * A physical device needs your computer's LAN address here instead.
+     * A physical device needs your computer's LAN address in [localApiHost] instead.
      */
-    val apiBaseUrl: String get() = "http://${localApiHost()}:8080"
+    private const val USE_LOCAL_API = false
+
+    /**
+     * The Examelon backend. Native apps reach production directly. A web build is only allowed by the server's
+     * `CORS_ORIGINS`, so the deployed web app works, while `localhost:3000` needs that origin added or [USE_LOCAL_API].
+     */
+    val apiBaseUrl: String get() = if (USE_LOCAL_API) "http://${localApiHost()}:8080" else PRODUCTION_API
 }
 
 /** Where the dev backend is reachable from this platform. */

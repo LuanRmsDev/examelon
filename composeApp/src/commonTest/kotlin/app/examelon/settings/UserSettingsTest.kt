@@ -33,4 +33,12 @@ class UserSettingsTest {
     @Test
     fun aDamagedSavedValueIsIgnored() =
         assertEquals(UserSettings.RECOMMENDED_ACCENTS, UserSettings(MemoryStore(mutableMapOf("settings.default_accents" to "{oops"))).defaultAccents)
+
+    @Test
+    fun themeFollowsTheDeviceUntilChosenAndThenSticks() {
+        val store = MemoryStore()
+        assertEquals(ThemeMode.System, UserSettings(store).themeMode)
+        UserSettings(store).chooseTheme(ThemeMode.Dark)
+        assertEquals(ThemeMode.Dark, UserSettings(store).themeMode)
+    }
 }

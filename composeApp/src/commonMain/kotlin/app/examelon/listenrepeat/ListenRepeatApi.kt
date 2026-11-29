@@ -28,6 +28,11 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.put
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.client.network.sockets.SocketTimeoutException
+import kotlinx.coroutines.CancellationException
 import kotlin.time.Clock
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -47,7 +52,15 @@ class ListenRepeatApi(
     private val accessToken: suspend () -> String? = { supabase.auth.currentAccessTokenOrNull() },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
-    private val http = HttpClient { install(ContentNegotiation) { json(json) } }
+    private val http = HttpClient {
+        install(ContentNegotiation) { json(json) }
+        // Scoring runs speech recognition on the server, which can take well over the 10 seconds some engines allow by default.
+        install(HttpTimeout) {
+            connectTimeoutMillis = 15_000
+            socketTimeoutMillis = 60_000
+            requestTimeoutMillis = 75_000
+        }
+    }
 
     /** The CDN URL the server gave for the clip, or the server's own audio endpoint when it has none. */
     fun audioUrl(clip: ClipSummary) = clip.audioUrl ?: "$baseUrl/v1/listen-repeat/clips/${clip.id}/audio"
@@ -127,8 +140,18 @@ class ListenRepeatApi(
     private suspend fun call(request: suspend () -> HttpResponse): HttpResponse {
         val response = try {
             request()
-        } catch (e: Exception) {
-            throw ApiException("Can't reach the Examelon server. Check your connection and that the backend is running.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: HttpRequestTimeoutException) {
+            throw ApiException("This is taking longer than expected. Try again in a moment.")
+        } catch (e: ConnectTimeoutException) {
+            throw ApiException("This is taking longer than expected. Try again in a moment.")
+        } catch (e: SocketTimeoutException) {
+            throw ApiException("This is taking longer than expected. Try again in a moment.")
+        } catch (e: Throwable) {
+            // Throwable, not Exception: on the web Ktor reports a blocked or failed fetch as a kotlin.Error (JsError).
+            println("Examelon API request failed: $e")
+            throw ApiException("Can't reach the Examelon server. Check your connection and try again.")
         }
         if (!response.status.isSuccess()) {
             val message = runCatching { json.parseToJsonElement(response.bodyAsText()).jsonObject["error"]?.jsonPrimitive?.content }.getOrNull()

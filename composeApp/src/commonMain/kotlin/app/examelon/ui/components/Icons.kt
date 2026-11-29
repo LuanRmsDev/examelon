@@ -40,9 +40,13 @@ object ExIcons {
     val LevelUp = ExIcon(listOf("M4 19h16", "M6 15l4-4 3 3 5-6", "M14 8h4v4"))
 
     // General interface icons, Lucide-style at 2px stroke (design-system README: Iconography).
-    val Home = ExIcon(listOf("M3 10.5L12 3l9 7.5", "M5 9.5V20a1 1 0 0 0 1 1h3.5v-6h5v6H18a1 1 0 0 0 1-1V9.5"))
-    val Practice = ExIcon(listOf("M6.5 6.5v11", "M17.5 6.5v11", "M3.5 9v6", "M20.5 9v6", "M6.5 12h11"))
-    val Profile = ExIcon(listOf("M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21"), circles = listOf(Triple(12f, 7.5f, 4f)))
+    val Home = ExIcon(listOf("M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z"))
+    val Practice = ExIcon(listOf("M6.5 6.5v11", "M17.5 6.5v11", "M3.5 9.5v5", "M20.5 9.5v5", "M6.5 12h11"))
+    val Profile = ExIcon(listOf("M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"), circles = listOf(Triple(12f, 8f, 4f)))
+    val Chevron = ExIcon(listOf("M9 6l6 6-6 6"))
+    val Monitor = ExIcon(listOf("M12 16v4", "M8 20h8"), rects = listOf(floatArrayOf(3f, 4f, 18f, 12f, 2f)))
+    val Sun = ExIcon(listOf("M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"), circles = listOf(Triple(12f, 12f, 4f)))
+    val Moon = ExIcon(listOf("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"))
     val Check = ExIcon(listOf("M5 12.5l4.5 4.5L19 7.5"))
     val Close = ExIcon(listOf("M6 6l12 12", "M18 6L6 18"))
 }
@@ -65,7 +69,8 @@ fun ExIconView(icon: ExIcon, tint: Color, modifier: Modifier = Modifier, size: D
 private fun IconsPreview() = ThemesSideBySide {
     val all = listOf(
         ExIcons.Listening, ExIcons.Speaking, ExIcons.Reading, ExIcons.Writing, ExIcons.Grammar, ExIcons.Vocabulary,
-        ExIcons.ExamTimer, ExIcons.LevelUp, ExIcons.Home, ExIcons.Practice, ExIcons.Profile, ExIcons.Check, ExIcons.Close,
+        ExIcons.ExamTimer, ExIcons.LevelUp, ExIcons.Home, ExIcons.Practice, ExIcons.Profile, ExIcons.Chevron,
+        ExIcons.Monitor, ExIcons.Sun, ExIcons.Moon, ExIcons.Check, ExIcons.Close,
     )
     all.chunked(5).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { row.forEach { ExIconView(it, Examelon.colors.ink, size = 32.dp) } }
