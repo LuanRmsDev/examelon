@@ -57,7 +57,9 @@ Order matters: each step uses what the previous one produced. Keep a scratch lis
 6. Authentication → URL Configuration: **Site URL** `https://examelon.app`; **Redirect URLs** `https://examelon.app/**` and `http://localhost:3000/**`. Left at the default, confirmation links point at `localhost:3000`. The app also passes the redirect explicitly (`AppConfig.EMAIL_CONFIRMED_URL`), but the allowlist must contain it or Supabase falls back to the Site URL. A dev project uses its own values.
 7. Authentication → SMTP Settings: turn on custom SMTP, see [Auth emails](#auth-emails). The built-in sender is limited to a few mails an hour.
 8. Authentication → Emails → Templates: paste the files in `deploy/auth-emails/` (see its README).
-9. Collect: Project URL, Publishable key, database password, and from *Connect → Session pooler* the host and the `postgres.<ref>` user.
+9. Account deletion needs nothing to configure: migration `V5__delete_own_account.sql` (applied by the server's Flyway on the next deploy) creates the `public.delete_own_account()` function the app calls, executable only by signed-in users. It uses Supabase's default exposure of the `public` schema; if you removed it from *API → Exposed schemas*, put it back.
+10. Password reset: the e-mail link opens `https://examelon.app/reset-password`, covered by the `https://examelon.app/**` redirect above. Keep the *Reset password* template (`deploy/auth-emails/recovery.html`) pushed.
+11. Collect: Project URL, Publishable key, database password, and from *Connect → Session pooler* the host and the `postgres.<ref>` user.
 
 Use the **session pooler** (port 5432). The direct host is IPv6-only and the VM has no IPv6; the transaction pooler (6543) breaks Flyway.
 

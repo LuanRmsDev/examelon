@@ -75,6 +75,8 @@ fun AuthScreen() {
     val focus = LocalFocusManager.current
 
     var isSignUp by remember { mutableStateOf(false) }
+    // The "Forgot password?" step: only an email field, and a link is sent to it.
+    var isForgot by remember { mutableStateOf(false) }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var fieldErrors by remember { mutableStateOf(emptyList<CredentialsError>()) }
@@ -87,13 +89,17 @@ fun AuthScreen() {
         if (loading) return
         error = null
         notice = null
-        fieldErrors = validateCredentials(email, password, isSignUp)
+        fieldErrors = validateCredentials(email, if (isForgot) "-" else password, isSignUp && !isForgot)
         if (fieldErrors.isNotEmpty()) return
         val address = email.trim()
         loading = true
         scope.launch {
             try {
-                if (isSignUp) {
+                if (isForgot) {
+                    supabase.auth.resetPasswordForEmail(address, redirectUrl = AppConfig.PASSWORD_RESET_URL)
+                    // Same answer whether or not the address has an account, so this can't be used to find out who does.
+                    notice = "If $address has an Examelon account, we sent a link to reset the password. It works for an hour."
+                } else if (isSignUp) {
                     supabase.auth.signUpWith(Email, redirectUrl = AppConfig.EMAIL_CONFIRMED_URL) {
                         this.email = address
                         this.password = password
@@ -135,6 +141,10 @@ fun AuthScreen() {
                 Spacer(Modifier.height(Space.s8))
 
                 val emailError = fieldErrors.firstOrNull { it == CredentialsError.EmailMissing || it == CredentialsError.EmailInvalid }
+                if (isForgot) {
+                    Text("Reset your password", style = Examelon.type.heading2, color = c.ink)
+                    Text("Enter the email you signed up with and we'll send you a link to choose a new password.", style = Examelon.type.body, color = c.inkMuted)
+                }
                 ExTextField(
                     value = email,
                     onValueChange = { email = it },
@@ -142,36 +152,46 @@ fun AuthScreen() {
                     labelInside = true,
                     error = emailError?.message(),
                     enabled = !loading,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-                    keyboardActions = KeyboardActions(onNext = { focus.moveFocus(FocusDirection.Down) }),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = if (isForgot) ImeAction.Done else ImeAction.Next),
+                    keyboardActions = KeyboardActions(onNext = { focus.moveFocus(FocusDirection.Down) }, onDone = { submit() }),
                 )
 
-                val passwordError = fieldErrors.firstOrNull { it == CredentialsError.PasswordMissing || it == CredentialsError.PasswordTooShort }
-                ExTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = "Password",
-                    labelInside = true,
-                    error = passwordError?.message(),
-                    enabled = !loading,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { submit() }),
-                )
+                if (!isForgot) {
+                    val passwordError = fieldErrors.firstOrNull { it == CredentialsError.PasswordMissing || it == CredentialsError.PasswordTooShort }
+                    ExTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = "Password",
+                        labelInside = true,
+                        error = passwordError?.message(),
+                        enabled = !loading,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { submit() }),
+                    )
 
-                if (isSignUp && passwordError == null) {
-                    Text("Use at least $MIN_PASSWORD_LENGTH characters.", style = Examelon.type.caption, color = c.inkSubtle)
+                    if (isSignUp && passwordError == null) {
+                        Text("Use at least $MIN_PASSWORD_LENGTH characters.", style = Examelon.type.caption, color = c.inkSubtle)
+                    }
+                    if (!isSignUp) {
+                        QuietAction(
+                            text = "Forgot password?",
+                            onClick = { fieldErrors = emptyList(); error = null; notice = null; isForgot = true },
+                            enabled = !loading,
+                            modifier = Modifier.align(Alignment.End),
+                        )
+                    }
                 }
 
                 Banner(error, isError = true)
                 Banner(notice, isError = false)
 
                 Spacer(Modifier.height(Space.s1))
-                PrimaryButton(text = if (isSignUp) "Create account" else "Sign in", onClick = ::submit, loading = loading)
+                PrimaryButton(text = if (isForgot) "Send reset link" else if (isSignUp) "Create account" else "Sign in", onClick = ::submit, loading = loading)
                 QuietAction(
-                    text = if (isSignUp) "Have an account? Sign in" else "New to Examelon? Create account",
+                    text = if (isForgot) "Back to sign in" else if (isSignUp) "Have an account? Sign in" else "New to Examelon? Create account",
                     onClick = {
-                        isSignUp = !isSignUp
+                        if (isForgot) isForgot = false else isSignUp = !isSignUp
                         fieldErrors = emptyList()
                         error = null
                         notice = null

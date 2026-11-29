@@ -15,6 +15,9 @@ object AppConfig {
     /** Where the link in the confirmation e-mail lands: a static page in the web build (`confirmed.html`). */
     const val EMAIL_CONFIRMED_URL = "$WEB_URL/confirmed"
 
+    /** Where the link in the password-reset e-mail lands: a static page in the web build (`reset-password.html`). */
+    const val PASSWORD_RESET_URL = "$WEB_URL/reset-password"
+
     /** The deployed backend. */
     private const val PRODUCTION_API = "https://api.examelon.app"
 
