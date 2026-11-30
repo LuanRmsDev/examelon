@@ -1,25 +1,21 @@
 package app.examelon.server
 
+import app.examelon.server.admin.AdminDeps
+import app.examelon.server.admin.adminRoutes
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.supabaseJwt
-import app.examelon.shared.api.HealthResponse
-import app.examelon.shared.api.MeResponse
+import app.examelon.server.db.ListeningRepository
+import app.examelon.server.listening.listeningRoutes
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.listenrepeat.WhisperCliTranscriber
 import app.examelon.server.listenrepeat.listenRepeatRoutes
-import app.examelon.server.admin.AdminDeps
-import app.examelon.server.admin.adminRoutes
+import app.examelon.shared.api.HealthResponse
+import app.examelon.shared.api.MeResponse
 import io.ktor.http.HttpHeaders
-import io.ktor.server.application.log
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.minutes
 import io.ktor.http.HttpMethod
-import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
@@ -28,10 +24,15 @@ import io.ktor.server.auth.authenticate
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.response.respond
 import io.ktor.server.routing.get
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.minutes
 
 fun main() {
     val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
@@ -39,7 +40,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -48,6 +49,10 @@ fun Application.module(
     clips: ClipCatalog = ClipCatalog.fromResources(),
     transcriber: Transcriber? = null,
     admin: AdminDeps? = null,
+    /** Listening practice tests; null when there is no database (local development without one). */
+    listening: ListeningRepository? = null,
+    /** Where the recordings are served from; needed with [listening]. */
+    cdnBaseUrl: String? = null,
     /** This server's own public origin, e.g. `https://api.examelon.app` (`PUBLIC_ORIGIN`). */
     selfOrigin: String? = System.getenv("PUBLIC_ORIGIN"),
     /** Other origins allowed to call the API from a browser, comma separated (`CORS_ORIGINS`). */
@@ -86,6 +91,7 @@ fun Application.module(
         }
         route("/v1") {
             listenRepeatRoutes(clips, transcriber)
+            if (listening != null) listeningRoutes(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" })
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser
