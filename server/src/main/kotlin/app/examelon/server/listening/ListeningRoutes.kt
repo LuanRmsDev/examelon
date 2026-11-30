@@ -37,7 +37,7 @@ private const val MAX_ANSWER_LENGTH = 500
 /**
  * Listening practice tests.
  *
- * - `GET  /listening/tests?exam=`        the published tests, optionally for one exam code.
+ * - `GET  /listening/tests?exam=`        the published tests; `exam` (repeatable) narrows them to those exam codes.
  * - `GET  /listening/tests/{id}`         a test with its parts and questions. **No answer keys, explanations or transcripts.**
  * - `POST /listening/questions/{id}/check` (signed in) the answer to one question in, the review out: practice mode feedback.
  * - `POST /listening/tests/{id}/submit`  (signed in) every answer in, the score and the full review out. The attempt is saved.
@@ -49,8 +49,8 @@ fun Route.listeningRoutes(repository: ListeningRepository, cdnBaseUrl: String) {
     route("/listening") {
         get("/tests") {
             call.response.header("Cache-Control", "public, max-age=300")
-            val exam = call.request.queryParameters["exam"]?.takeIf { it.isNotBlank() }
-            val tests = withContext(Dispatchers.IO) { repository.publishedTests(exam).map { summary(it, repository) } }
+            val exams = call.request.queryParameters.getAll("exam").orEmpty().filter { it.isNotBlank() }
+            val tests = withContext(Dispatchers.IO) { repository.publishedTests(exams).map { summary(it, repository) } }
             call.respond(ListeningTestList(tests))
         }
 

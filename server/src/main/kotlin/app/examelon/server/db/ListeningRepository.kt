@@ -58,7 +58,7 @@ class StoredTest(
 class AnswerRecord(val questionId: String, val answer: List<String>, val earned: Double, val max: Double)
 
 interface ListeningRepository {
-    fun publishedTests(exam: String?): List<StoredTest>
+    fun publishedTests(exams: Collection<String> = emptyList()): List<StoredTest>
     fun test(id: String): StoredTest?
     fun passages(ids: Collection<String>): List<StoredPassage>
     fun questionsOf(passageIds: Collection<String>): List<StoredQuestion>
@@ -78,11 +78,11 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
     private val json = Json { ignoreUnknownKeys = true }
     private val strings = ListSerializer(String.serializer())
 
-    override fun publishedTests(exam: String?): List<StoredTest> = dataSource.connection.use { conn ->
+    override fun publishedTests(exams: Collection<String>): List<StoredTest> = dataSource.connection.use { conn ->
         val sql = "SELECT $TEST_COLUMNS FROM listening_tests WHERE status = 'published'" +
-            (if (exam != null) " AND exam = ?" else "") + " ORDER BY exam, kind DESC, id"
+            (if (exams.isNotEmpty()) " AND exam IN (${exams.joinToString { "?" }})" else "") + " ORDER BY exam, kind DESC, id"
         conn.prepareStatement(sql).use { st ->
-            if (exam != null) st.setString(1, exam)
+            exams.forEachIndexed { i, e -> st.setString(i + 1, e) }
             st.executeQuery().use { rs -> buildList { while (rs.next()) add(test(rs)) } }
         }
     }

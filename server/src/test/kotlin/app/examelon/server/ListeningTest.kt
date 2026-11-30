@@ -129,6 +129,9 @@ class ListeningTest {
         assertEquals(4, all.tests.single().questionCount)
         assertTrue(json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=toeic_lr").bodyAsText()).tests.isEmpty())
         assertEquals(HttpStatusCode.NotFound, client.get("/v1/listening/tests/t2").status, "a draft is not served")
+        // Several exam codes at once: IELTS Academic and General Training share a Listening section.
+        val either = json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=ielts_general&exam=ielts_academic").bodyAsText())
+        assertEquals(listOf("t1"), either.tests.map { it.id })
     }
 
     @Test
