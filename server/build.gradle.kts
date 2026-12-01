@@ -57,3 +57,13 @@ tasks.register<JavaExec>("migrateAudio") {
     // -Pdir=/path/to/folder loads that folder's clips.json and audio/ instead of the bundled 200
     project.findProperty("dir")?.let { args("--dir", it.toString()) }
 }
+
+// Loads a folder of listening content (listening.json + audio/) into R2 and the database. See tools/listening.
+tasks.register<JavaExec>("loadListening") {
+    group = "application"
+    description = "Uploads listening recordings to Cloudflare R2 and records the tests in the database"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("app.examelon.server.storage.LoadListeningKt")
+    if (project.hasProperty("dryRun")) args("--dry-run")
+    project.findProperty("dir")?.let { args("--dir", it.toString()) }
+}

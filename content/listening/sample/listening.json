@@ -1,0 +1,181 @@
+{
+  "passages": [
+    {
+      "id": "ls-ielts-accommodation",
+      "taskType": "listen_comprehension",
+      "title": "Booking a student room",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": ["accommodation", "university"],
+      "transcript": [
+        {"speaker": "Clerk", "text": "Good morning, student accommodation office. How can I help you?"},
+        {"speaker": "Student", "text": "Hello, I'd like to book a room for the autumn term. My surname is Patel."},
+        {"speaker": "Clerk", "text": "Certainly, Mr Patel. We have a single room in Hartley House, on the second floor, room twenty-four. You can move in on the fourteenth of September."},
+        {"speaker": "Student", "text": "That's perfect. Does the rent include anything?"},
+        {"speaker": "Clerk", "text": "Yes, the rent covers internet and heating. Laundry is not included, but there is a launderette across the road."},
+        {"speaker": "Student", "text": "And is there a deposit?"},
+        {"speaker": "Clerk", "text": "There is. It is two hundred pounds, and you pay it when you collect the key."}
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-accommodation-1", "engine": "MULTIPLE_CHOICE",
+          "prompt": "When can the student move in?",
+          "options": [{"id": "a", "text": "4 September"}, {"id": "b", "text": "14 September"}, {"id": "c", "text": "24 September"}],
+          "key": {"correct": ["b"]},
+          "explanation": "The clerk says the student can move in on the fourteenth of September. Twenty-four is the room number.",
+          "evidenceLines": [2, 2]
+        },
+        {
+          "id": "ls-ielts-accommodation-2", "engine": "MULTIPLE_CHOICE", "selectCount": 2,
+          "prompt": "Which TWO things does the rent include?",
+          "options": [{"id": "a", "text": "Internet"}, {"id": "b", "text": "Laundry"}, {"id": "c", "text": "Heating"}, {"id": "d", "text": "Parking"}],
+          "key": {"correct": ["a", "c"]},
+          "explanation": "The rent covers internet and heating. The clerk says laundry is not included, and parking is never mentioned.",
+          "evidenceLines": [4, 4]
+        },
+        {
+          "id": "ls-ielts-accommodation-3", "engine": "FILL_BLANKS",
+          "prompt": "Complete the booking form. Write ONE word or number for each answer.",
+          "slotLabels": ["Surname", "Room number", "Deposit (pounds)"],
+          "key": {"slots": [["Patel"], ["24", "twenty-four", "twenty four"], ["200", "two hundred"]]},
+          "maxScore": 3,
+          "explanation": "The student gives the surname Patel, the clerk offers room twenty-four, and the deposit is two hundred pounds.",
+          "evidenceLines": [1, 6]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-1",
+      "taskType": "choose_response",
+      "title": "Question and response 1",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": ["workplace"],
+      "transcript": [{"text": "Could you send me the sales report by this afternoon?"}],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-1-1", "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [{"id": "a", "text": "Sure, I'll email it before lunch."}, {"id": "b", "text": "It was very successful."}, {"id": "c", "text": "The report is on page ten."}],
+          "key": {"correct": ["a"]},
+          "explanation": "A agrees to the request and gives a time. B and C answer a different question.",
+          "evidenceLines": [0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-2",
+      "taskType": "choose_response",
+      "title": "Question and response 2",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": ["workplace"],
+      "transcript": [{"text": "Where is the staff meeting being held today?"}],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-2-1", "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [{"id": "a", "text": "At two o'clock."}, {"id": "b", "text": "In the main conference room."}, {"id": "c", "text": "Yes, I met him yesterday."}],
+          "key": {"correct": ["b"]},
+          "explanation": "The question asks where, so only a place answers it. A gives a time and C does not fit the question.",
+          "evidenceLines": [0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-conversation-1",
+      "taskType": "listen_comprehension",
+      "title": "A delayed delivery",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": ["workplace", "logistics"],
+      "transcript": [
+        {"speaker": "Woman", "text": "Hi Tom, the printer toner we ordered still hasn't arrived."},
+        {"speaker": "Man", "text": "I know. The supplier says there was a delay at the warehouse, so it should come on Thursday instead of today."},
+        {"speaker": "Woman", "text": "Thursday is too late. We need to print the conference handouts on Wednesday."},
+        {"speaker": "Man", "text": "Then I'll borrow a few cartridges from the second floor. I'll bring them to your desk this afternoon."}
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-conversation-1-1", "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the problem?",
+          "options": [{"id": "a", "text": "A printer is broken."}, {"id": "b", "text": "An order is late."}, {"id": "c", "text": "A meeting was cancelled."}],
+          "key": {"correct": ["b"]},
+          "explanation": "The woman says the toner has not arrived and the man explains the supplier's delay.",
+          "evidenceLines": [0, 1]
+        },
+        {
+          "id": "ls-toeic-conversation-1-2", "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the man do this afternoon?",
+          "options": [{"id": "a", "text": "Call the supplier"}, {"id": "b", "text": "Print the handouts"}, {"id": "c", "text": "Bring cartridges to the woman"}],
+          "key": {"correct": ["c"]},
+          "explanation": "He offers to borrow cartridges from the second floor and bring them to her desk this afternoon.",
+          "evidenceLines": [3, 3]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-1",
+      "taskType": "dictation",
+      "title": "Type what you hear 1",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": ["daily life"],
+      "transcript": [{"text": "The library closes early on Friday evenings."}],
+      "questions": [
+        {
+          "id": "ls-det-dictation-1-1", "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {"slots": [["The library closes early on Friday evenings."]]},
+          "explanation": "Listen for the verb closes and the plural evenings. Spelling and capital letters do not change your score.",
+          "evidenceLines": [0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-2",
+      "taskType": "dictation",
+      "title": "Type what you hear 2",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": ["travel"],
+      "transcript": [{"text": "Passengers are advised to arrive at the station thirty minutes before departure."}],
+      "questions": [
+        {
+          "id": "ls-det-dictation-2-1", "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {"slots": [["Passengers are advised to arrive at the station thirty minutes before departure."]]},
+          "explanation": "Notice are advised to, followed by the infinitive arrive, and the number thirty.",
+          "evidenceLines": [0, 0]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "ielts-listening-sample-1", "exam": "ielts_academic", "kind": "mini", "timeLimitSec": 420,
+      "title": "IELTS Listening, sample part 1: a conversation",
+      "formatVersion": "2026-11",
+      "parts": [{"passageId": "ls-ielts-accommodation", "title": "Part 1", "instructions": "You will hear a conversation once. Answer the questions as you listen.", "replayLimit": 1}]
+    },
+    {
+      "id": "toeic-listening-sample-1", "exam": "toeic_lr", "kind": "mini", "timeLimitSec": 300,
+      "title": "TOEIC Listening, sample: responses and a conversation",
+      "formatVersion": "2026-11",
+      "parts": [
+        {"passageId": "ls-toeic-qr-1", "title": "Question and response", "instructions": "Choose the best response to the question. You will hear it once.", "replayLimit": 1},
+        {"passageId": "ls-toeic-qr-2", "title": "Question and response", "instructions": "Choose the best response to the question. You will hear it once.", "replayLimit": 1},
+        {"passageId": "ls-toeic-conversation-1", "title": "Conversation", "instructions": "You will hear a conversation once. Answer the questions.", "replayLimit": 1}
+      ]
+    },
+    {
+      "id": "det-listening-sample-1", "exam": "det", "kind": "mini", "timeLimitSec": 240,
+      "title": "Duolingo English Test, sample: listen and type",
+      "formatVersion": "2026-11",
+      "parts": [
+        {"passageId": "ls-det-dictation-1", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3},
+        {"passageId": "ls-det-dictation-2", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3}
+      ]
+    }
+  ]
+}

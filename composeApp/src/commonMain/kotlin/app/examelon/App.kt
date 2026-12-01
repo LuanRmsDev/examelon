@@ -23,6 +23,9 @@ import app.examelon.auth.AuthScreen
 import app.examelon.auth.supabase
 import app.examelon.ui.components.ExamelonMark
 import app.examelon.listenrepeat.ListenRepeatScreen
+import app.examelon.listening.ListeningScreen
+import app.examelon.listening.listeningExamCodes
+import app.examelon.ui.components.SkillKind
 import app.examelon.settings.SettingsScreen
 import app.examelon.settings.ThemeMode
 import app.examelon.settings.UserSettings
@@ -81,6 +84,8 @@ private enum class Flow { LISTEN_REPEAT, PRACTICE_SETTINGS }
 private fun SignedIn(settings: UserSettings) {
     var tab by remember { mutableStateOf(Tab.Home) }
     var flow by remember { mutableStateOf<Flow?>(null) }
+    // Listening tests: which exams to list (empty: all) and the screen's title. Null when closed.
+    var listening by remember { mutableStateOf<Pair<List<String>, String>?>(null) }
     // Things the design doesn't give a next screen yet (see design-spec "Open items"): say so instead of doing nothing.
     var unavailable by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -95,6 +100,10 @@ private fun SignedIn(settings: UserSettings) {
         )
     }
 
+    listening?.let { (exams, title) ->
+        ListeningScreen(exams, title, onBack = { listening = null })
+        return
+    }
     when (flow) {
         Flow.LISTEN_REPEAT -> ListenRepeatScreen(settings, onBack = { flow = null })
         Flow.PRACTICE_SETTINGS -> SettingsScreen(settings, onBack = { flow = null })
@@ -109,12 +118,22 @@ private fun SignedIn(settings: UserSettings) {
                         onStartPlacement = { unavailable = "The placement test" },
                         onOpenTests = { tab = Tab.Tests },
                         onOpenPractice = { tab = Tab.Practice },
-                        onPracticeSkill = { unavailable = "Practice for ${it.label.lowercase()}" },
+                        onPracticeSkill = {
+                            if (it == SkillKind.Listening) listening = emptyList<String>() to "Listening"
+                            else unavailable = "Practice for ${it.label.lowercase()}"
+                        },
                     )
                 }
-                Tab.Tests -> TestsScreen(targetExam = null, onOpenExam = { unavailable = "The $it mock test" })
+                Tab.Tests -> TestsScreen(targetExam = null, onOpenExam = { name ->
+                    val codes = listeningExamCodes(name)
+                    if (codes != null) listening = codes to "$name · Listening" else unavailable = "The $name mock test"
+                })
                 Tab.Practice -> PracticeScreen(onOpen = {
-                    if (it.id == LISTEN_AND_SPEAK) flow = Flow.LISTEN_REPEAT else unavailable = "${it.name} practice"
+                    when (it.id) {
+                        LISTEN_AND_SPEAK -> flow = Flow.LISTEN_REPEAT
+                        SkillKind.Listening.name -> listening = emptyList<String>() to "Listening"
+                        else -> unavailable = "${it.name} practice"
+                    }
                 })
                 Tab.Profile -> ProfileScreen(
                     account = account,
