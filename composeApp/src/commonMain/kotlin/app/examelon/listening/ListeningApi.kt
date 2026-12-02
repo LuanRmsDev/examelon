@@ -55,10 +55,16 @@ class ListeningApi(
         }
     }
 
-    override suspend fun tests(exams: List<String>): ListeningTestList =
-        call { http.get("$baseUrl/v1/listening/tests") { exams.forEach { parameter("exam", it) } } }.body()
+    // Every listening call needs a signed-in learner: the tests are not served to visitors.
+    override suspend fun tests(exams: List<String>): ListeningTestList {
+        val token = token()
+        return call { http.get("$baseUrl/v1/listening/tests") { bearerAuth(token); exams.forEach { parameter("exam", it) } } }.body()
+    }
 
-    override suspend fun test(id: String): ListeningTest = call { http.get("$baseUrl/v1/listening/tests/$id") }.body()
+    override suspend fun test(id: String): ListeningTest {
+        val token = token()
+        return call { http.get("$baseUrl/v1/listening/tests/$id") { bearerAuth(token) } }.body()
+    }
 
     override suspend fun check(questionId: String, answer: List<String>): QuestionReview {
         val token = token()

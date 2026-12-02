@@ -11,6 +11,8 @@ import app.examelon.server.admin.GoTrue
 import app.examelon.server.admin.GoTrueFactor
 import app.examelon.server.admin.GoTrueSession
 import app.examelon.server.admin.ListenRepeatAdmin
+import app.examelon.server.admin.ListeningAdmin
+import app.examelon.server.db.JdbcListeningRepository
 import app.examelon.server.admin.SystemDto
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.db.Database
@@ -51,8 +53,6 @@ import io.ktor.http.contentType
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -143,7 +143,7 @@ class AdminTest {
             .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
             .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
 
-    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository)
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository)
 
     private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter()): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
@@ -160,16 +160,17 @@ class AdminTest {
         val audit = JdbcAuditLog(db)
         val gotrue = FakeGoTrue(::sign)
         val sessions = AdminSessions(clock)
+        val listening = JdbcListeningRepository(db)
         val deps = AdminDeps(
             config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
-            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), audit = audit,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN,
         )
-        return World(gotrue, store, catalog, deps, repo)
+        return World(gotrue, store, catalog, deps, repo, listening)
     }
 
-    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps) }
+    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, cdnBaseUrl = CDN) }
 
     private fun ApplicationTestBuilder.browser(): HttpClient = createClient {
         install(HttpCookies)
@@ -189,6 +190,9 @@ class AdminTest {
         val verified = post("/admin/api/mfa/verify") { contentType(ContentType.Application.Json); setBody("""{"factorId":"$factorId","code":"$GOOD_CODE"}""") }
         assertEquals(HttpStatusCode.OK, verified.status, verified.bodyAsText())
     }
+
+    /** A learner signed in to the app (no second factor: that is only for the dashboard). */
+    private fun learnerToken() = sign("learner-1", "learner@example.com", "aal1", "sess-learner")
 
     private fun mp3(id: String) = ClipCatalog.fromResources().audio(id)!!
 
@@ -651,6 +655,139 @@ class AdminTest {
         val w = world(); w.gotrue.addUser(ADMIN_EMAIL, "pw")
         val server = io.ktor.server.engine.embeddedServer(io.ktor.server.netty.Netty, port = port) { module(auth, w.catalog, null, w.deps, selfOrigin = System.getenv("ADMIN_HARNESS_SELF"), corsOrigins = "https://app.example.com") }.start(wait = false)
         try { while (!stop.exists()) Thread.sleep(200) } finally { server.stop(0, 0) }
+    }
+
+    // ───────────── listening content ─────────────
+
+    private fun bundleJson(audio: String = "a.m4a", durationMs: Int = 2000, explanation: String = "Because.") =
+        """{"passages":[{"id":"p1","taskType":"listen_comprehension","title":"T","accent":"UK","cefrLevel":"B1",
+        "transcript":[{"text":"Hello there.","speaker":"A","startMs":0,"endMs":1500}],"audio":"$audio","durationMs":$durationMs,
+        "questions":[{"id":"q1","engine":"MULTIPLE_CHOICE","prompt":"?","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],
+        "key":{"correct":["a"]},"explanation":"$explanation","evidence":{"startMs":0,"endMs":1500}}]}],
+        "tests":[{"id":"t1","exam":"det","title":"Test","kind":"mini","parts":[{"passageId":"p1","title":"Part 1"}]}]}"""
+
+    /** Looks like an MP4 audio file to the checks: an "ftyp" box after the size. */
+    private fun m4a(seed: Int) = ByteArray(2000) { (it + seed).toByte() }.also { "ftypM4A ".encodeToByteArray().copyInto(it, 4) }
+
+    private suspend fun HttpClient.importBundle(bundle: String, files: Map<String, ByteArray>, status: String? = null): HttpResponse =
+        submitFormWithBinaryData("/admin/api/listening/import", formData {
+            status?.let { append("status", it) }
+            append("bundle", bundle.encodeToByteArray(), Headers.build { append(HttpHeaders.ContentType, "application/json"); append(HttpHeaders.ContentDisposition, "filename=\"listening.json\"") })
+            files.forEach { (name, bytes) ->
+                append("audio", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mp4"); append(HttpHeaders.ContentDisposition, "filename=\"$name\"") })
+            }
+        })
+
+    private suspend fun HttpClient.setStatus(kind: String, id: String, status: String): HttpResponse =
+        request("/admin/api/listening/$kind/$id/status") {
+            method = HttpMethod.Patch; contentType(ContentType.Application.Json); setBody("""{"status":"$status"}""")
+        }
+
+    @Test
+    fun listeningContentNeedsAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/listening/tests").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1))).status)
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") })
+    }
+
+    @Test
+    fun anImportedBundleStaysHiddenUntilItIsPublished() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val res = c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)))
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        val summary = json.parseToJsonElement(res.bodyAsText()).jsonObject
+        assertEquals("draft", summary["status"]!!.jsonPrimitive.content)
+        assertEquals(1, summary["passages"]!!.jsonPrimitive.int)
+        assertEquals(1, summary["questions"]!!.jsonPrimitive.int)
+
+        val key = w.store.objects.keys.single { it.startsWith("listening/audio/p1-") }
+        assertTrue(key.endsWith(".m4a"))
+        assertEquals("audio/mp4", w.store.objects.getValue(key).contentType)
+        assertEquals("public, max-age=31536000, immutable", w.store.objects.getValue(key).cacheControl)
+
+        assertEquals("""{"tests":[]}""", client.get("/v1/listening/tests") { header(HttpHeaders.Authorization, "Bearer " + learnerToken()) }.bodyAsText(), "a draft is not served to learners")
+        val listed = json.parseToJsonElement(c.get("/admin/api/listening/tests").bodyAsText()).jsonArray.single().jsonObject
+        assertEquals(listOf("t1", "draft", "1"), listOf("id", "status", "questions").map { listed[it]!!.jsonPrimitive.content })
+
+        // A test cannot go live before its recording does.
+        val early = c.setStatus("tests", "t1", "published")
+        assertEquals(HttpStatusCode.Conflict, early.status)
+        assertTrue(early.bodyAsText().contains("Publish the recording p1 first"))
+        assertEquals(HttpStatusCode.OK, c.setStatus("passages", "p1", "published").status)
+        assertEquals(HttpStatusCode.OK, c.setStatus("tests", "t1", "published").status)
+
+        val served = client.get("/v1/listening/tests/t1") { header(HttpHeaders.Authorization, "Bearer " + learnerToken()) }.bodyAsText()
+        assertTrue(served.contains("$CDN/$key"), served)
+        assertFalse(served.contains("explanation", ignoreCase = true), "still no answers before answering")
+
+        // And a recording that live tests use cannot be pulled from under them.
+        assertEquals(HttpStatusCode.Conflict, c.setStatus("passages", "p1", "retired").status)
+        assertEquals(HttpStatusCode.OK, c.setStatus("tests", "t1", "retired").status)
+        assertEquals(HttpStatusCode.OK, c.setStatus("passages", "p1", "retired").status)
+        assertEquals("""{"tests":[]}""", client.get("/v1/listening/tests") { header(HttpHeaders.Authorization, "Bearer " + learnerToken()) }.bodyAsText())
+        assertEquals(HttpStatusCode.BadRequest, c.setStatus("tests", "t1", "live").status)
+        assertEquals(HttpStatusCode.NotFound, c.setStatus("tests", "nope", "draft").status)
+    }
+
+    @Test
+    fun anImportCanPublishRightAway() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.Created, c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)), status = "published").status)
+        assertTrue(client.get("/v1/listening/tests") { header(HttpHeaders.Authorization, "Bearer " + learnerToken()) }.bodyAsText().contains("\"id\":\"t1\""))
+    }
+
+    @Test
+    fun aBadImportStoresNothingAndSaysWhy() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        suspend fun refused(bundle: String, files: Map<String, ByteArray>, expected: String, status: String? = null) {
+            val res = c.importBundle(bundle, files, status)
+            assertEquals(HttpStatusCode.BadRequest, res.status, res.bodyAsText())
+            assertTrue(res.bodyAsText().contains(expected), "${res.bodyAsText()} should mention $expected")
+        }
+        refused(bundleJson(explanation = ""), mapOf("a.m4a" to m4a(1)), "no explanation")
+        refused(bundleJson(), emptyMap(), "was not uploaded")
+        refused(bundleJson(), mapOf("a.m4a" to ByteArray(2000)), "not a valid M4A")
+        refused(bundleJson(), mapOf("a.m4a" to ByteArray(10)), "too small")
+        refused(bundleJson(audio = "a.exe"), mapOf("a.exe" to m4a(1)), "must be")
+        refused(bundleJson(), mapOf("a.m4a" to m4a(1)), "status must be", status = "live")
+        refused("not json", emptyMap(), "not valid")
+        refused(bundleJson().replace("\"id\":\"p1\"", "\"id\":\"P 1\""), mapOf("a.m4a" to m4a(1)), "must be lowercase")
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") }, "nothing was uploaded")
+        assertEquals(emptyList(), w.listening.allTests())
+        assertEquals(emptyList(), w.listening.allPassages())
+    }
+
+    @Test
+    fun anMp3IsCheckedAgainstItsRealLength() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val clip = mp3("lr-001")
+        val real = Mp3.durationMs(clip)!!
+        val tooLong = c.importBundle(bundleJson(audio = "a.mp3", durationMs = real + 5_000), mapOf("a.mp3" to clip))
+        assertEquals(HttpStatusCode.BadRequest, tooLong.status)
+        assertTrue(tooLong.bodyAsText().contains("plays for $real ms"))
+        // The transcript timing has to fit, so give the line room inside the real length.
+        val fits = bundleJson(audio = "a.mp3", durationMs = real).replace("\"endMs\":1500", "\"endMs\":${real - 100}")
+        assertEquals(HttpStatusCode.Created, c.importBundle(fits, mapOf("a.mp3" to clip)).status)
+        assertEquals("audio/mpeg", w.store.objects.entries.single { it.key.startsWith("listening/audio/p1-") }.value.contentType)
+    }
+
+    @Test
+    fun importingAgainReplacesTheRecordingUnderANewNameAndRemovesTheOldOne() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)))
+        val first = w.store.objects.keys.single { it.startsWith("listening/audio/p1-") }
+        assertEquals(HttpStatusCode.Created, c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(2))).status)
+        val second = w.store.objects.keys.single { it.startsWith("listening/audio/p1-") }
+        assertTrue(first != second, "a changed recording gets a new name, because the old one is cached for a year")
+        assertEquals(1, w.listening.allPassages().size, "same id: updated, not duplicated")
+        assertEquals(second, w.listening.passage("p1")!!.audioKey)
     }
 
     private fun b64(n: BigInteger): String {

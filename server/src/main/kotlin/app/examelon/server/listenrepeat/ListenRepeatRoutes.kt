@@ -1,6 +1,8 @@
 package app.examelon.server.listenrepeat
 
+import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SUPABASE_AUTH
+import app.examelon.server.auth.limited
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
 import app.examelon.shared.scoring.RepeatScoring
@@ -39,7 +41,7 @@ private const val MIN_WAV_BYTES = 1_000
  *                            The summaries carry `audioUrl`, so apps normally skip this. Public: `<audio>` cannot send a token.
  * - `POST /clips/{id}/attempt` a WAV recording (16 kHz mono) in, the score out. Requires sign-in.
  */
-fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
+fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?, limits: RateLimits = RateLimits()) {
     route("/listen-repeat") {
         get("/filters") {
             // Rarely changes: let apps and the CDN keep it for a few minutes.
@@ -70,6 +72,7 @@ fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
 
         authenticate(SUPABASE_AUTH) {
             post("/clips/{id}/attempt") {
+                if (call.limited(limits.attempts)) return@post
                 val clip = catalog[call.parameters["id"].orEmpty()]
                     ?: return@post call.respond(HttpStatusCode.NotFound, ApiError("Unknown clip"))
                 if (transcriber == null) {
@@ -82,11 +85,18 @@ fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?) {
                 if (wav.size !in MIN_WAV_BYTES..MAX_WAV_BYTES || !wav.isWav()) {
                     return@post call.respond(HttpStatusCode.BadRequest, ApiError("Send a short 16 kHz mono WAV recording."))
                 }
+                // Each analysis is a whole Whisper process on a one-CPU server: when it is busy, say so rather than pile up.
+                if (!limits.scoringSlots.tryAcquire()) {
+                    call.response.header("Retry-After", "5")
+                    return@post call.respond(HttpStatusCode.ServiceUnavailable, ApiError("We're busy analyzing other recordings. Try again in a few seconds."))
+                }
                 val heard = try {
                     withContext(Dispatchers.IO) { transcriber.transcribe(wav) }
                 } catch (e: TranscriptionException) {
                     call.application.environment.log.error("Transcription failed", e)
                     return@post call.respond(HttpStatusCode.BadGateway, ApiError("Could not analyze your recording. Try again."))
+                } finally {
+                    limits.scoringSlots.release()
                 }
                 val result = RepeatScoring.score(clip.text, heard)
                 call.respond(

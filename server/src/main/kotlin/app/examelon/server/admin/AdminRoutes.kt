@@ -32,7 +32,6 @@ import io.ktor.utils.io.readRemaining
 import kotlinx.io.readByteArray
 import org.slf4j.LoggerFactory
 import java.time.Clock
-import java.time.Instant
 
 /** Everything the dashboard routes need. Built once at startup; null means the dashboard is switched off. */
 class AdminDeps(
@@ -42,6 +41,8 @@ class AdminDeps(
     val sessions: AdminSessions,
     val loginLimiter: AttemptLimiter,
     val listenRepeat: ListenRepeatAdmin,
+    /** The listening tests part of the dashboard; null leaves its routes out. */
+    val listening: ListeningAdmin? = null,
     val audit: AuditLog,
     val system: () -> SystemDto,
     val publicBaseUrl: String,
@@ -221,6 +222,35 @@ private fun Route.dataRoutes(d: AdminDeps) {
             val q = call.request.queryParameters
             val page = d.audit.list(q["page"]?.toIntOrNull() ?: 1, q["pageSize"]?.toIntOrNull() ?: 50, q["action"]?.take(64))
             call.respond(AuditPageDto(page.items.map { AuditEntryDto(it.id, it.at.toString(), it.actor, it.action, it.target, it.detail, it.ip) }, page.total, page.page, page.pageSize))
+        }
+    }
+
+    d.listening?.let { la ->
+        route("/listening") {
+            get("/tests") { call.admin(d) { call.respond(la.tests()) } }
+            get("/passages") { call.admin(d) { call.respond(la.passages()) } }
+
+            post("/import") {
+                call.admin(d) { who ->
+                    val form = call.readBundleForm()
+                    val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Choose listening.json")
+                    call.respond(HttpStatusCode.Created, la.import(who.email, call.clientIp(), bundle, form.audio, form.status))
+                }
+            }
+
+            patch("/tests/{id}/status") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(la.setTestStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+
+            patch("/passages/{id}/status") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(la.setPassageStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                }
+            }
         }
     }
 
@@ -406,4 +436,46 @@ private suspend fun ApplicationCall.readForm(): Form {
         throw AdminException(HttpStatusCode.PayloadTooLarge, "The upload is too large. Audio files can be up to 2 MB")
     }
     return Form(fields, file, fileName)
+}
+
+private fun ApplicationCall.contentId(): String = (parameters["id"] ?: "").also {
+    if (!app.examelon.server.listening.ListeningBundle.ID.matches(it)) throw AdminException(HttpStatusCode.BadRequest, "Invalid id")
+}
+
+private class BundleForm(val bundle: String?, val audio: Map<String, ByteArray>, val status: String)
+
+/** `bundle` is listening.json, each `audio` part is a recording, and `status` (optional) is where new content starts. */
+private suspend fun ApplicationCall.readBundleForm(): BundleForm {
+    var bundle: String? = null
+    val audio = mutableMapOf<String, ByteArray>()
+    var status = "draft"
+    var total = 0L
+    try {
+        // A ceiling for the parser; the checks below enforce the real limits as each part is read.
+        receiveMultipart(formFieldLimit = ListeningAdmin.MAX_BUNDLE_BYTES + ListeningAdmin.MAX_FILES * ListeningAdmin.MAX_AUDIO_BYTES.toLong()).forEachPart { part ->
+            when (part) {
+                is PartData.FormItem -> if (part.name == "status") status = part.value.trim()
+                is PartData.FileItem -> when (part.name) {
+                    "bundle" -> {
+                        val bytes = part.provider().readRemaining(ListeningAdmin.MAX_BUNDLE_BYTES + 1L).readByteArray()
+                        if (bytes.size > ListeningAdmin.MAX_BUNDLE_BYTES) throw AdminException(HttpStatusCode.PayloadTooLarge, "listening.json is too large")
+                        bundle = bytes.decodeToString()
+                    }
+                    "audio" -> {
+                        val name = part.originalFileName.orEmpty()
+                        if (audio.size >= ListeningAdmin.MAX_FILES) throw AdminException(HttpStatusCode.PayloadTooLarge, "At most ${ListeningAdmin.MAX_FILES} audio files per import")
+                        val bytes = part.provider().readRemaining(ListeningAdmin.MAX_AUDIO_BYTES + 1L).readByteArray()
+                        total += bytes.size
+                        if (total > ListeningAdmin.MAX_TOTAL_AUDIO_BYTES) throw AdminException(HttpStatusCode.PayloadTooLarge, "The audio files add up to more than ${ListeningAdmin.MAX_TOTAL_AUDIO_BYTES / 1_000_000} MB. Import fewer recordings at a time")
+                        audio[name] = bytes
+                    }
+                }
+                else -> {}
+            }
+            part.dispose()
+        }
+    } catch (e: java.io.IOException) {
+        throw AdminException(HttpStatusCode.PayloadTooLarge, "The upload is too large")
+    }
+    return BundleForm(bundle, audio, status)
 }

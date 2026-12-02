@@ -1,6 +1,8 @@
 package app.examelon.server.listening
 
+import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SUPABASE_AUTH
+import app.examelon.server.auth.limited
 import app.examelon.server.auth.authUser
 import app.examelon.server.db.AnswerRecord
 import app.examelon.server.db.ListeningRepository
@@ -37,35 +39,39 @@ private const val MAX_ANSWER_LENGTH = 500
 /**
  * Listening practice tests.
  *
+ * Everything needs a signed-in learner: the question bank is the product's content, so it is not served to visitors.
+ *
  * - `GET  /listening/tests?exam=`        the published tests; `exam` (repeatable) narrows them to those exam codes.
  * - `GET  /listening/tests/{id}`         a test with its parts and questions. **No answer keys, explanations or transcripts.**
- * - `POST /listening/questions/{id}/check` (signed in) the answer to one question in, the review out: practice mode feedback.
- * - `POST /listening/tests/{id}/submit`  (signed in) every answer in, the score and the full review out. The attempt is saved.
+ * - `POST /listening/questions/{id}/check` the answer to one question in, the review out: practice mode feedback.
+ * - `POST /listening/tests/{id}/submit`  every answer in, the score and the full review out. The attempt is saved.
  *
  * Scoring always happens here with the shared scorer; the app's own result is never trusted.
  */
-fun Route.listeningRoutes(repository: ListeningRepository, cdnBaseUrl: String) {
+fun Route.listeningRoutes(repository: ListeningRepository, cdnBaseUrl: String, limits: RateLimits = RateLimits()) {
     val audioBase = cdnBaseUrl.trimEnd('/')
     route("/listening") {
-        get("/tests") {
-            call.response.header("Cache-Control", "public, max-age=300")
-            val exams = call.request.queryParameters.getAll("exam").orEmpty().filter { it.isNotBlank() }
-            val tests = withContext(Dispatchers.IO) { repository.publishedTests(exams).map { summary(it, repository) } }
-            call.respond(ListeningTestList(tests))
-        }
-
-        get("/tests/{id}") {
-            val stored = withContext(Dispatchers.IO) { repository.test(call.parameters["id"].orEmpty()) }
-                ?.takeIf { it.status == "published" }
-                ?: return@get call.respond(HttpStatusCode.NotFound, ApiError("Unknown test"))
-            val test = withContext(Dispatchers.IO) { assemble(stored, repository, audioBase) }
-                ?: return@get call.respond(HttpStatusCode.InternalServerError, ApiError("This test is incomplete"))
-            call.respond(test)
-        }
-
         authenticate(SUPABASE_AUTH) {
+            get("/tests") {
+                call.response.header("Cache-Control", "private, max-age=300")
+                val exams = call.request.queryParameters.getAll("exam").orEmpty().filter { it.isNotBlank() }
+                val tests = withContext(Dispatchers.IO) { repository.publishedTests(exams).map { summary(it, repository) } }
+                call.respond(ListeningTestList(tests))
+            }
+
+            get("/tests/{id}") {
+                val stored = withContext(Dispatchers.IO) { repository.test(call.parameters["id"].orEmpty()) }
+                    ?.takeIf { it.status == "published" }
+                    ?: return@get call.respond(HttpStatusCode.NotFound, ApiError("Unknown test"))
+                val test = withContext(Dispatchers.IO) { assemble(stored, repository, audioBase) }
+                    ?: return@get call.respond(HttpStatusCode.InternalServerError, ApiError("This test is incomplete"))
+                call.respond(test)
+            }
+
             post("/questions/{id}/check") {
-                val question = withContext(Dispatchers.IO) { repository.question(call.parameters["id"].orEmpty()) }
+                if (call.limited(limits.checks)) return@post
+                // Only questions of live tests: a draft's key must not be one guess of an id away.
+                val question = withContext(Dispatchers.IO) { repository.question(call.parameters["id"].orEmpty())?.takeIf { isLive(it, repository) } }
                     ?: return@post call.respond(HttpStatusCode.NotFound, ApiError("Unknown question"))
                 val answer = call.receive<CheckRequest>().answer
                 if (!validAnswer(answer)) return@post call.respond(HttpStatusCode.BadRequest, ApiError("Invalid answer"))
@@ -73,6 +79,7 @@ fun Route.listeningRoutes(repository: ListeningRepository, cdnBaseUrl: String) {
             }
 
             post("/tests/{id}/submit") {
+                if (call.limited(limits.submits)) return@post
                 val stored = withContext(Dispatchers.IO) { repository.test(call.parameters["id"].orEmpty()) }
                     ?.takeIf { it.status == "published" }
                     ?: return@post call.respond(HttpStatusCode.NotFound, ApiError("Unknown test"))
@@ -114,6 +121,11 @@ fun Route.listeningRoutes(repository: ListeningRepository, cdnBaseUrl: String) {
         }
     }
 }
+
+/** A question is live when its recording is published and a published test uses it. */
+private fun isLive(q: StoredQuestion, repository: ListeningRepository): Boolean =
+    repository.passage(q.passageId)?.status == "published" &&
+        repository.publishedTests().any { test -> test.parts.any { it.passageId == q.passageId } }
 
 private fun validAnswer(answer: List<String>) =
     answer.size <= MAX_ANSWER_SLOTS && answer.all { it.length <= MAX_ANSWER_LENGTH }

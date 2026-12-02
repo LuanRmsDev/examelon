@@ -1,5 +1,7 @@
 package app.examelon.server
 
+import app.examelon.server.auth.RateLimiter
+import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SessionCheck
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.db.JdbcSessionCheck
@@ -63,9 +65,10 @@ class ApplicationTest {
         transcriber: Transcriber? = null,
         clips: ClipCatalog = ClipCatalog.fromResources(),
         sessions: SessionCheck? = null,
+        limits: RateLimits = RateLimits(),
     ) = application {
         val auth = SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider).also { it.sessionCheck = sessions }
-        module(auth, clips = clips, transcriber = transcriber)
+        module(auth, clips = clips, transcriber = transcriber, limits = limits)
     }
 
     /** The catalog the server builds from the clips table, with the audio on the CDN. */
@@ -90,6 +93,7 @@ class ApplicationTest {
         expiresAt: Instant = Instant.now().plusSeconds(3600),
         key: ECPrivateKey = privateKey,
         session: String? = null,
+        anonymous: Boolean = false,
     ): String = JWT.create()
         .withKeyId(KID)
         .withIssuer(issuer)
@@ -97,6 +101,7 @@ class ApplicationTest {
         .apply { if (subject != null) withSubject(subject) }
         .withClaim("email", "learner@example.com")
         .apply { if (session != null) withClaim("session_id", session) }
+        .apply { if (anonymous) withClaim("is_anonymous", true) }
         .withExpiresAt(expiresAt)
         .sign(Algorithm.ECDSA256(publicKey, key))
 
@@ -321,6 +326,38 @@ class ApplicationTest {
         assertEquals(HttpStatusCode.NotFound, status("nope", fakeWav()))
         assertEquals(HttpStatusCode.BadRequest, status("lr-001", ByteArray(5_000)))
         assertEquals(HttpStatusCode.BadRequest, status("lr-001", fakeWav(2_000_000)))
+    }
+
+    @Test
+    fun anonymousSignInsAreNotLearners() = testApplication {
+        app()
+        assertEquals(HttpStatusCode.OK, client.get("/v1/me") { bearerAuth(token()) }.status)
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me") { bearerAuth(token(anonymous = true)) }.status)
+    }
+
+    @Test
+    fun aLearnerCannotRunSpeechRecognitionWithoutLimit() = testApplication {
+        val text = ClipCatalog.fromResources()["lr-001"]!!.text
+        app(Transcriber { text }, limits = RateLimits(attempts = RateLimiter(2, java.time.Duration.ofMinutes(1))))
+        suspend fun attempt(user: String) =
+            client.post("/v1/listen-repeat/clips/lr-001/attempt") { bearerAuth(token(subject = user)); setBody(fakeWav()) }
+        assertEquals(HttpStatusCode.OK, attempt("a").status)
+        assertEquals(HttpStatusCode.OK, attempt("a").status)
+        val over = attempt("a")
+        assertEquals(HttpStatusCode.TooManyRequests, over.status)
+        assertTrue((over.headers["Retry-After"]?.toLongOrNull() ?: 0) > 0)
+        assertEquals(HttpStatusCode.OK, attempt("b").status, "the limit is per account")
+    }
+
+    @Test
+    fun whenEveryAnalysisSlotIsBusyTheServerSaysSoInsteadOfPilingUp() = testApplication {
+        val slots = java.util.concurrent.Semaphore(1).also { it.acquire() } // someone else is being analysed
+        app(Transcriber { "hello" }, limits = RateLimits(scoringSlots = slots))
+        val busy = client.post("/v1/listen-repeat/clips/lr-001/attempt") { bearerAuth(token()); setBody(fakeWav()) }
+        assertEquals(HttpStatusCode.ServiceUnavailable, busy.status)
+        slots.release()
+        assertEquals(HttpStatusCode.OK, client.post("/v1/listen-repeat/clips/lr-001/attempt") { bearerAuth(token()); setBody(fakeWav()) }.status)
+        assertEquals(1, slots.availablePermits(), "the slot is given back after each analysis")
     }
 
     @Test

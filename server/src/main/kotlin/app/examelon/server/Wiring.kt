@@ -8,6 +8,7 @@ import app.examelon.server.admin.AttemptLimiter
 import app.examelon.server.admin.CheckDto
 import app.examelon.server.admin.HttpGoTrue
 import app.examelon.server.admin.ListenRepeatAdmin
+import app.examelon.server.admin.ListeningAdmin
 import app.examelon.server.admin.SystemDto
 import app.examelon.server.auth.SessionCheck
 import app.examelon.server.auth.SupabaseAuthConfig
@@ -55,10 +56,11 @@ class Wiring(
             requireNotNull(cdn) { "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" }
             Database.migrate(db)
             val catalog = ClipCatalog.fromRepository(JdbcClipRepository(db), cdn)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn), JdbcSessionCheck(db), JdbcListeningRepository(db), cdn)
+            val listening = JdbcListeningRepository(db)
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening), JdbcSessionCheck(db), listening, cdn)
         }
 
-        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String): AdminDeps? {
+        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository): AdminDeps? {
             val emails = env("ADMIN_EMAILS") ?: return null.also { log.info("ADMIN_EMAILS is not set: the admin dashboard is off") }
             val missing = buildList {
                 if (env("SUPABASE_ANON_KEY") == null) add("SUPABASE_ANON_KEY")
@@ -110,6 +112,7 @@ class Wiring(
                 sessions = sessions,
                 loginLimiter = AttemptLimiter(),
                 listenRepeat = ListenRepeatAdmin(repository, audit, store, catalog, cdn),
+                listening = ListeningAdmin(listening, audit, store, cdn),
                 audit = audit,
                 system = system,
                 publicBaseUrl = cdn,
