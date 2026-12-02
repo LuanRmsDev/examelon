@@ -1,5 +1,7 @@
 package app.examelon.server
 
+import app.examelon.server.auth.RateLimiter
+import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.db.Database
 import app.examelon.server.db.JdbcListeningRepository
@@ -26,6 +28,7 @@ import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -124,13 +127,13 @@ class ListeningTest {
         seed()
         repository.saveTest(StoredTest("t2", "toeic_lr", "Draft", "mini", null, null, listOf(StoredPart("p1", "x")), "draft"))
         val client = app()
-        val all = json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests").bodyAsText())
+        val all = json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests") { bearerAuth(token()) }.bodyAsText())
         assertEquals(listOf("t1"), all.tests.map { it.id })
         assertEquals(4, all.tests.single().questionCount)
-        assertTrue(json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=toeic_lr").bodyAsText()).tests.isEmpty())
-        assertEquals(HttpStatusCode.NotFound, client.get("/v1/listening/tests/t2").status, "a draft is not served")
+        assertTrue(json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=toeic_lr") { bearerAuth(token()) }.bodyAsText()).tests.isEmpty())
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/listening/tests/t2") { bearerAuth(token()) }.status, "a draft is not served")
         // Several exam codes at once: IELTS Academic and General Training share a Listening section.
-        val either = json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=ielts_general&exam=ielts_academic").bodyAsText())
+        val either = json.decodeFromString<ListeningTestList>(client.get("/v1/listening/tests?exam=ielts_general&exam=ielts_academic") { bearerAuth(token()) }.bodyAsText())
         assertEquals(listOf("t1"), either.tests.map { it.id })
     }
 
@@ -139,17 +142,27 @@ class ListeningTest {
         seed()
         val client = app()
         for (path in listOf("/v1/listening/tests", "/v1/listening/tests/t1")) {
-            val body = client.get(path).bodyAsText()
+            val body = client.get(path) { bearerAuth(token()) }.bodyAsText()
             for (secret in listOf("SECRET", "answer_key", "\"key\"", "\"correct\"", "explanation", "evidence", "transcript")) {
                 assertFalse(body.contains(secret, ignoreCase = true), "$path leaks $secret")
             }
         }
-        val test = json.decodeFromString<ListeningTest>(client.get("/v1/listening/tests/t1").bodyAsText())
+        val test = json.decodeFromString<ListeningTest>(client.get("/v1/listening/tests/t1") { bearerAuth(token()) }.bodyAsText())
         assertEquals(listOf("p1", "p2"), test.parts.map { it.passageId })
         assertEquals("https://cdn.example.com/listening/audio/p1.mp3", test.parts[0].audioUrl)
         assertEquals(listOf("q1", "q2", "q3"), test.parts[0].questions.map { it.id })
         assertEquals(1, test.parts[1].replayLimit)
         assertEquals(2, test.parts[0].questions[1].selectCount)
+    }
+
+    @Test
+    fun theQuestionBankIsNotServedToVisitors() = testApplication {
+        seed()
+        val client = app()
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/listening/tests").status)
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/listening/tests/t1").status)
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/listening/tests") { header("Authorization", "Bearer nonsense") }.status)
+        assertEquals(HttpStatusCode.OK, client.get("/v1/listening/tests") { bearerAuth(token()) }.status)
     }
 
     @Test
@@ -176,6 +189,46 @@ class ListeningTest {
             bearerAuth(token()); contentType(ContentType.Application.Json); setBody(json.encodeToString(CheckRequest(listOf("a"))))
         }
         assertEquals(HttpStatusCode.NotFound, unknown.status)
+    }
+
+    @Test
+    fun theKeyOfAQuestionThatIsNotLiveIsNotServed() = testApplication {
+        seed()
+        // A draft test with its own recording, and a retired recording.
+        repository.savePassage(passage("p3", "Draft").let { StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript, it.audioKey, it.durationMs, "draft") })
+        repository.saveQuestion(question("q9", "p3", 1, ListeningEngine.MULTIPLE_CHOICE, AnswerKey(correct = listOf("a")), options = listOf(ChoiceOption("a", "A"), ChoiceOption("b", "B"))))
+        repository.saveTest(StoredTest("t3", "det", "Draft", "mini", null, null, listOf(StoredPart("p3", "x")), "draft"))
+        val client = app()
+        suspend fun check(id: String) = client.post("/v1/listening/questions/$id/check") {
+            bearerAuth(token()); contentType(ContentType.Application.Json); setBody(json.encodeToString(CheckRequest(listOf("a"))))
+        }
+        assertEquals(HttpStatusCode.OK, check("q1").status)
+        assertEquals(HttpStatusCode.NotFound, check("q9").status, "a draft's key is not one guess away")
+        repository.setTestStatus("t1", "retired")
+        assertEquals(HttpStatusCode.NotFound, check("q1").status, "nor is a retired test's")
+    }
+
+    @Test
+    fun checkingAndSubmittingAreLimitedPerLearner() = testApplication {
+        seed()
+        application {
+            module(
+                SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider), listening = repository, cdnBaseUrl = "https://cdn.example.com/",
+                limits = RateLimits(checks = RateLimiter(2, java.time.Duration.ofMinutes(1)), submits = RateLimiter(1, java.time.Duration.ofHours(1))),
+            )
+        }
+        suspend fun check(user: String) = client.post("/v1/listening/questions/q1/check") {
+            bearerAuth(token(user)); contentType(ContentType.Application.Json); setBody(json.encodeToString(CheckRequest(listOf("a"))))
+        }.status
+        suspend fun submit(user: String) = client.post("/v1/listening/tests/t1/submit") {
+            bearerAuth(token(user)); contentType(ContentType.Application.Json); setBody(json.encodeToString(SubmitRequest("practice", emptyList())))
+        }.status
+        assertEquals(HttpStatusCode.OK, check("a")); assertEquals(HttpStatusCode.OK, check("a"))
+        assertEquals(HttpStatusCode.TooManyRequests, check("a"))
+        assertEquals(HttpStatusCode.OK, check("b"))
+        assertEquals(HttpStatusCode.OK, submit("a"))
+        assertEquals(HttpStatusCode.TooManyRequests, submit("a"))
+        assertEquals(HttpStatusCode.OK, submit("b"))
     }
 
     @Test
@@ -246,7 +299,7 @@ class ListeningTest {
     @Test
     fun withoutADatabaseThereAreNoListeningRoutes() = testApplication {
         val client = app(withListening = false)
-        assertEquals(HttpStatusCode.NotFound, client.get("/v1/listening/tests").status)
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/listening/tests") { bearerAuth(token()) }.status)
     }
 
     @Test

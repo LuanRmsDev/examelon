@@ -7,6 +7,14 @@
 		-Server
 	}
 
+	# Importing listening content sends a folder of recordings (up to 50 MB of audio in all).
+	handle /admin/api/listening/import {
+		request_body {
+			max_size 60MB
+		}
+		reverse_proxy api:8080
+	}
+
 	# The admin dashboard uploads audio files (up to 2 MB each).
 	handle /admin/api/* {
 		request_body {

@@ -14,6 +14,19 @@ Running an environment that already exists: the admin dashboard, routine tasks a
 
 **Admins:** add or remove an address in `ADMIN_EMAILS` and redeploy; a removed admin loses access on their next request. A new admin also needs a confirmed Supabase user.
 
+## Listening tests
+
+Listening content is added through the admin API, not by running a loader with storage keys. Open `/admin/docs` while signed in to the dashboard, then in the **Admin listening** group:
+
+1. **Import a folder:** `POST /admin/api/listening/import`. Attach `listening.json` as `bundle` and each recording as an `audio` part (how the folder is made: `tools/listening/README.md`). It is checked as a whole and stores nothing if anything is wrong; the answer lists what to fix. New content is a **draft**.
+2. **Publish:** `PATCH /admin/api/listening/passages/{id}/status` for each recording, then `PATCH /admin/api/listening/tests/{id}/status` with `{"status":"published"}`. A test cannot be published before its recordings.
+3. **Check:** `curl https://api.<domain>/v1/listening/tests` lists the published tests.
+4. **Take something down:** retire the test first, then its recordings. Retiring is reversible; nothing is deleted.
+
+Importing an id again updates it. A changed recording is stored under a new file name (files are cached for a year) and the old file is removed. Every step is in the audit log.
+
+`./gradlew :server:loadListening` does the same from a development machine, and needs the `R2_*` and `DATABASE_*` settings.
+
 ## Operations
 
 | Task | How |

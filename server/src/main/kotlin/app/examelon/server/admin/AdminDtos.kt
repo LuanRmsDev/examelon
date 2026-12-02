@@ -85,3 +85,32 @@ data class SystemDto(
     val activeSessions: Int,
     val mfaRequired: Boolean,
 )
+
+@Serializable
+data class ListeningTestDto(
+    val id: String,
+    val exam: String,
+    val title: String,
+    val kind: String,
+    val status: String,
+    val timeLimitSec: Int?,
+    val parts: Int,
+    val questions: Int,
+)
+
+@Serializable
+data class ListeningPassageDto(
+    val id: String,
+    val title: String,
+    val taskType: String,
+    val accent: String,
+    val cefrLevel: String,
+    val status: String,
+    val durationMs: Int,
+    val questions: Int,
+    val audioUrl: String,
+)
+
+@Serializable data class ListeningImportResult(val status: String, val passages: Int, val questions: Int, val tests: Int, val audioBytes: Long)
+@Serializable data class StatusRequest(val status: String)
+@Serializable data class StatusResponse(val id: String, val status: String)

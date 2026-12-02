@@ -68,6 +68,8 @@ fun AuthenticationConfig.supabaseJwt(config: SupabaseAuthConfig) {
             // `sub` is the Supabase user ID; anonymous or service tokens without it are rejected.
             val payload = credential.payload
             if (payload.subject.isNullOrBlank()) return@validate null
+            // Anonymous sign-ins get the same audience as real accounts. Examelon has no anonymous users.
+            if (payload.getClaim("is_anonymous").asBoolean() == true) return@validate null
             // Supabase user tokens carry the id of the session they were issued for (`session_id`).
             val check = config.sessionCheck
             if (check != null) {

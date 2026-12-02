@@ -23,6 +23,8 @@ tags:
     description: Dashboard data and system status
   - name: Admin clips
     description: Manage listen & repeat clips
+  - name: Admin listening
+    description: Import, publish and retire listening tests
 
 paths:
   /health:
@@ -53,7 +55,7 @@ paths:
     get:
       tags: [Listen & repeat]
       summary: Accents and lengths available, with clip counts
-      description: Cacheable for 5 minutes (`Cache-Control: public, max-age=300`).
+      description: 'Cacheable for 5 minutes (`Cache-Control: public, max-age=300`).'
       responses:
         '200':
           description: Filter options
@@ -449,6 +451,120 @@ paths:
                   clips: { type: integer }
         '401': { $ref: '#/components/responses/Error' }
 
+  /admin/api/listening/tests:
+    get:
+      tags: [Admin listening]
+      summary: Every listening test, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: The tests
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ListeningTestDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/passages:
+    get:
+      tags: [Admin listening]
+      summary: Every recording, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: The recordings
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ListeningPassageDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/import:
+    post:
+      tags: [Admin listening]
+      summary: Import a folder of listening content
+      description: |
+        The same content `:server:loadListening` reads: `listening.json` (recordings with their questions, and tests) plus the audio files it names.
+        See `tools/listening/README.md` for how the folder is made.
+
+        The whole import is checked first and **nothing is stored if anything is wrong**: every recording needs its audio, transcript, timings, and every
+        question a key, an explanation and an evidence span. Audio is `.mp3` (its real length is checked) or `.m4a`, up to 8 MB each, at most 40 files and 50 MB in all.
+        Tests may only use recordings that are in the same import. New content starts as a `draft`, which learners cannot see.
+        Importing an id again updates it; a changed recording is stored under a new name and the old file is deleted.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle, audio]
+              properties:
+                bundle: { type: string, format: binary, description: The listening.json file }
+                audio:
+                  type: array
+                  description: One part per recording; the file name must match the `audio` field in listening.json
+                  items: { type: string, format: binary }
+                status: { type: string, enum: [draft, in_review, published, retired], default: draft }
+            encoding:
+              audio: { style: form, explode: true }
+      responses:
+        '201':
+          description: Imported
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListeningImportResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/tests/{id}/status:
+    patch:
+      tags: [Admin listening]
+      summary: Publish or retire a test
+      description: Learners see published tests only. A test can be published only when all its recordings are.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/passages/{id}/status:
+    patch:
+      tags: [Admin listening]
+      summary: Publish or retire a recording
+      description: A recording that a published test uses cannot be unpublished; retire the test first.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -467,6 +583,12 @@ components:
       in: path
       required: true
       description: Clip id, e.g. lr-001
+      schema: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+    ContentId:
+      name: id
+      in: path
+      required: true
+      description: Test or recording id, e.g. ielts-listening-sample-1
       schema: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
     AdminHeader:
       name: X-Examelon-Admin
@@ -580,6 +702,47 @@ components:
       properties:
         email: { type: string }
         expiresAt: { type: integer, format: int64, description: Unix seconds }
+    ListeningTestDto:
+      type: object
+      properties:
+        id: { type: string }
+        exam: { type: string, description: Exam code, e.g. ielts_academic }
+        title: { type: string }
+        kind: { type: string, enum: [full, mini] }
+        status: { type: string, enum: [draft, in_review, published, retired] }
+        timeLimitSec: { type: integer, nullable: true }
+        parts: { type: integer }
+        questions: { type: integer }
+    ListeningPassageDto:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        taskType: { type: string }
+        accent: { type: string }
+        cefrLevel: { type: string }
+        status: { type: string, enum: [draft, in_review, published, retired] }
+        durationMs: { type: integer }
+        questions: { type: integer }
+        audioUrl: { type: string }
+    ListeningImportResult:
+      type: object
+      properties:
+        status: { type: string }
+        passages: { type: integer }
+        questions: { type: integer }
+        tests: { type: integer }
+        audioBytes: { type: integer, format: int64 }
+    StatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [draft, in_review, published, retired] }
+    StatusResponse:
+      type: object
+      properties:
+        id: { type: string }
+        status: { type: string }
     ClipDto:
       type: object
       properties:

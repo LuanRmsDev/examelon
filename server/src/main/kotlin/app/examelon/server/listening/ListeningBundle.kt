@@ -19,6 +19,8 @@ import kotlinx.serialization.json.Json
 @Serializable
 class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleTest>) {
     companion object {
+        val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+        const val MAX_PASSAGES = 100
         private val json = Json { ignoreUnknownKeys = false }
         fun parse(text: String): ListeningBundle = json.decodeFromString(serializer(), text)
     }
@@ -29,6 +31,10 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
      */
     fun problems(built: Boolean): List<String> = buildList {
         val ids = passages.map { it.id }
+        // Ids end up in URLs, object names and the audit log: keep them plain.
+        (ids + passages.flatMap { p -> p.questions.map { it.id } } + tests.map { it.id }).filterNot { ID.matches(it) }
+            .forEach { add("The id \"${it.take(40)}\" must be lowercase letters, digits and hyphens, up to 64 characters") }
+        if (passages.size > MAX_PASSAGES) add("A bundle can hold at most $MAX_PASSAGES recordings")
         ids.groupBy { it }.filter { it.value.size > 1 }.keys.forEach { add("Passage id $it is used twice") }
         val questionIds = passages.flatMap { p -> p.questions.map { it.id } }
         questionIds.groupBy { it }.filter { it.value.size > 1 }.keys.forEach { add("Question id $it is used twice") }
@@ -75,8 +81,8 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         }
     }
 
-    fun storedPassages(audioKey: (BundlePassage) -> String): List<StoredPassage> = passages.map {
-        StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript.map { l -> TranscriptSegment(l.startMs, l.endMs, l.text, l.speaker) }, audioKey(it), it.durationMs, "published")
+    fun storedPassages(status: String = "published", audioKey: (BundlePassage) -> String): List<StoredPassage> = passages.map {
+        StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript.map { l -> TranscriptSegment(l.startMs, l.endMs, l.text, l.speaker) }, audioKey(it), it.durationMs, status)
     }
 
     fun storedQuestions(): List<StoredQuestion> = passages.flatMap { p ->
@@ -85,8 +91,8 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         }
     }
 
-    fun storedTests(): List<StoredTest> = tests.map {
-        StoredTest(it.id, it.exam, it.title, it.kind, it.timeLimitSec, it.formatVersion, it.parts, "published")
+    fun storedTests(status: String = "published"): List<StoredTest> = tests.map {
+        StoredTest(it.id, it.exam, it.title, it.kind, it.timeLimitSec, it.formatVersion, it.parts, status)
     }
 }
 

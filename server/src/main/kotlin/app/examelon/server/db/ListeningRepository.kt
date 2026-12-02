@@ -59,6 +59,14 @@ class AnswerRecord(val questionId: String, val answer: List<String>, val earned:
 
 interface ListeningRepository {
     fun publishedTests(exams: Collection<String> = emptyList()): List<StoredTest>
+
+    /** Every test and every recording whatever its status, for the dashboard. */
+    fun allTests(): List<StoredTest>
+    fun allPassages(): List<StoredPassage>
+
+    /** Returns false when there is no such row. */
+    fun setTestStatus(id: String, status: String): Boolean
+    fun setPassageStatus(id: String, status: String): Boolean
     fun test(id: String): StoredTest?
     fun passages(ids: Collection<String>): List<StoredPassage>
     fun questionsOf(passageIds: Collection<String>): List<StoredQuestion>
@@ -84,6 +92,28 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
         conn.prepareStatement(sql).use { st ->
             exams.forEachIndexed { i, e -> st.setString(i + 1, e) }
             st.executeQuery().use { rs -> buildList { while (rs.next()) add(test(rs)) } }
+        }
+    }
+
+    override fun allTests(): List<StoredTest> = dataSource.connection.use { conn ->
+        conn.prepareStatement("SELECT $TEST_COLUMNS FROM listening_tests ORDER BY exam, kind DESC, id").use { st ->
+            st.executeQuery().use { rs -> buildList { while (rs.next()) add(test(rs)) } }
+        }
+    }
+
+    override fun allPassages(): List<StoredPassage> = dataSource.connection.use { conn ->
+        conn.prepareStatement("SELECT $PASSAGE_COLUMNS FROM listening_passages ORDER BY id").use { st ->
+            st.executeQuery().use { rs -> buildList { while (rs.next()) add(passage(rs)) } }
+        }
+    }
+
+    override fun setTestStatus(id: String, status: String) = setStatus("listening_tests", id, status)
+    override fun setPassageStatus(id: String, status: String) = setStatus("listening_passages", id, status)
+
+    private fun setStatus(table: String, id: String, status: String): Boolean = dataSource.connection.use { conn ->
+        conn.prepareStatement("UPDATE $table SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?").use { st ->
+            st.setString(1, status); st.setString(2, id)
+            st.executeUpdate() > 0
         }
     }
 

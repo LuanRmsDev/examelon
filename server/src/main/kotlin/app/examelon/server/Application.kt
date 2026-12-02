@@ -3,6 +3,7 @@ package app.examelon.server
 import app.examelon.server.admin.AdminDeps
 import app.examelon.server.admin.adminRoutes
 import app.examelon.server.auth.SUPABASE_AUTH
+import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.supabaseJwt
@@ -53,6 +54,8 @@ fun Application.module(
     listening: ListeningRepository? = null,
     /** Where the recordings are served from; needed with [listening]. */
     cdnBaseUrl: String? = null,
+    /** Per-account limits on the endpoints that cost something. */
+    limits: RateLimits = RateLimits(),
     /** This server's own public origin, e.g. `https://api.examelon.app` (`PUBLIC_ORIGIN`). */
     selfOrigin: String? = System.getenv("PUBLIC_ORIGIN"),
     /** Other origins allowed to call the API from a browser, comma separated (`CORS_ORIGINS`). */
@@ -90,8 +93,8 @@ fun Application.module(
             call.respond(HealthResponse(status = "ok", version = "0.1.0"))
         }
         route("/v1") {
-            listenRepeatRoutes(clips, transcriber)
-            if (listening != null) listeningRoutes(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" })
+            listenRepeatRoutes(clips, transcriber, limits)
+            if (listening != null) listeningRoutes(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser
