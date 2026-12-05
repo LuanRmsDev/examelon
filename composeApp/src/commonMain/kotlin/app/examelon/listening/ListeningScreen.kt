@@ -23,11 +23,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.examelon.AppContainer
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.shared.api.ListeningEngine
 import app.examelon.shared.api.ListeningPart
@@ -62,15 +64,31 @@ import app.examelon.ui.theme.Space
  */
 @Composable
 fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit) {
-    val scope = rememberCoroutineScope()
     val player = rememberAudioPlayer()
-    val controller = remember(exams) { ListeningController(scope, ListeningApi(), player, exams) }
-    LaunchedEffect(controller) { controller.load() }
-    DisposableEffect(controller) { onDispose { controller.dispose() } }
+    val viewModel = viewModel(key = "listening:${exams.joinToString()}") { ListeningViewModel(AppContainer.listeningBackend, exams) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel) {
+        viewModel.onIntent(ListeningIntent.Open)
+        viewModel.effects.collect {
+            when (it) {
+                is ListeningEffect.PlayAudio -> player.play(it.url)
+                ListeningEffect.StopAudio -> player.stop()
+            }
+        }
+    }
+    DisposableEffect(player) { onDispose { player.stop() } }
+    ListeningContent(
+        state = state, title = title, playing = player.isPlaying, onIntent = viewModel::onIntent,
+        onBack = { viewModel.onIntent(ListeningIntent.Close); onBack() },
+    )
+}
 
+/** The screen itself: draws [state] and reports what the learner does as intents. Previewable and testable. */
+@Composable
+fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onIntent: (ListeningIntent) -> Unit, onBack: () -> Unit) {
     val c = Examelon.colors
-    val session = controller.session
-    val inExam = session != null && session.mode == TestMode.EXAM && controller.stage in setOf(Stage.RUNNING, Stage.SUBMITTING)
+    val session = state.session
+    val inExam = session != null && session.mode == TestMode.EXAM && state.stage in setOf(Stage.RUNNING, Stage.SUBMITTING)
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxSize()) {
             if (inExam && session != null) {
@@ -88,19 +106,19 @@ fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit) {
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
                 verticalArrangement = Arrangement.spacedBy(Space.s6),
             ) {
-                when (controller.stage) {
+                when (state.stage) {
                     Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> {
-                        TopBar(onBack = if (controller.stage == Stage.LOADING) onBack else null)
+                        TopBar(onBack = if (state.stage == Stage.LOADING) onBack else null)
                         Box(Modifier.fillMaxWidth().padding(Space.s10), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = c.brand) }
                     }
                     Stage.LIST_FAILED -> {
                         TopBar(onBack)
-                        Message(controller.message ?: "Couldn't load the tests.")
-                        PrimaryButton("Try again", controller::load)
+                        Message(state.message ?: "Couldn't load the tests.")
+                        PrimaryButton("Try again", { onIntent(ListeningIntent.Reload) })
                     }
-                    Stage.LIST -> TestList(controller, title, onBack)
-                    Stage.RUNNING -> if (session != null) Running(controller, session)
-                    Stage.RESULT -> controller.result?.let { Result(controller, it) }
+                    Stage.LIST -> TestList(state, title, onBack, onIntent)
+                    Stage.RUNNING -> if (session != null) Running(state, session, playing, onIntent)
+                    Stage.RESULT -> state.result?.let { Result(state, it, onIntent) }
                 }
             }
         }
@@ -121,7 +139,7 @@ private fun Message(text: String) = Text(text, style = Examelon.type.body, color
 // ───────────────────────────── the list of tests ─────────────────────────────
 
 @Composable
-private fun TestList(controller: ListeningController, title: String, onBack: () -> Unit) {
+private fun TestList(state: ListeningState, title: String, onBack: () -> Unit, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
     TopBar(onBack)
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
@@ -130,18 +148,18 @@ private fun TestList(controller: ListeningController, title: String, onBack: () 
         Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) }
     }
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        SegmentedControl(listOf("Practice", "Exam mode"), controller.mode.ordinal, { controller.mode = TestMode.entries[it] })
+        SegmentedControl(listOf("Practice", "Exam mode"), state.mode.ordinal, { onIntent(ListeningIntent.ChangeMode(TestMode.entries[it])) })
         Text(
-            if (controller.mode == TestMode.PRACTICE) "Replay as often as you like and check each answer as you go."
+            if (state.mode == TestMode.PRACTICE) "Replay as often as you like and check each answer as you go."
             else "Timed, with the exam’s replay limits and no feedback until you finish.",
             style = Examelon.type.caption, color = c.inkMuted,
         )
     }
-    controller.message?.let { Message(it) }
-    if (controller.tests.isEmpty()) {
+    state.message?.let { Message(it) }
+    if (state.tests.isEmpty()) {
         Message("No listening tests for this exam yet. More are on the way.")
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) { controller.tests.forEach { TestCard(it) { controller.start(it) } } }
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) { state.tests.forEach { TestCard(it) { onIntent(ListeningIntent.Start(it)) } } }
     }
 }
 
@@ -161,19 +179,18 @@ private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
 // ───────────────────────────── answering ─────────────────────────────
 
 @Composable
-private fun Running(controller: ListeningController, session: ListeningSession) {
+private fun Running(state: ListeningState, session: ListeningSession, playing: Boolean, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
     val part = session.part
     val practice = session.mode == TestMode.PRACTICE
     if (practice) {
-        TopBar(controller::leaveTest, "Part ${session.partIndex + 1} of ${session.test.parts.size}")
+        TopBar({ onIntent(ListeningIntent.LeaveTest) }, "Part ${session.partIndex + 1} of ${session.test.parts.size}")
         Text(session.test.summary.title, style = Examelon.type.heading2, color = c.ink)
     }
     ExCard(spacing = Space.s3) {
         Text(part.title, style = Examelon.type.heading3, color = c.ink)
         if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-            val playing = controller.player.isPlaying
             val canStart = playing || session.canPlay(part)
             ListenButton(
                 state = when {
@@ -181,7 +198,7 @@ private fun Running(controller: ListeningController, session: ListeningSession) 
                     session.playsOf(part) > 0 -> ListenState.Done
                     else -> ListenState.Ready
                 },
-                onClick = controller::togglePlay,
+                onClick = { onIntent(ListeningIntent.TogglePlay(playing)) },
                 enabled = canStart,
             )
             session.playsLeft(part)?.let {
@@ -193,34 +210,34 @@ private fun Running(controller: ListeningController, session: ListeningSession) 
         }
     }
     part.questions.forEach { q ->
-        QuestionBlock(q, session, controller.feedback[q.id], enabled = !session.expired)
+        QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
         if (practice) {
-            if (controller.feedback[q.id] == null) {
+            if (state.feedback[q.id] == null) {
                 ExButton(
-                    if (controller.checking == q.id) "Checking…" else "Check answer", { controller.check(q) },
-                    enabled = session.isAnswered(q) && controller.checking == null,
+                    if (state.checking == q.id) "Checking…" else "Check answer", { onIntent(ListeningIntent.Check(q)) },
+                    enabled = session.isAnswered(q) && state.checking == null,
                 )
             } else {
-                Explanation(controller.feedback.getValue(q.id), null)
+                Explanation(state.feedback.getValue(q.id), null)
             }
         }
     }
-    controller.message?.let { Message(it) }
+    state.message?.let { Message(it) }
     if (session.expired) Message("Time is up. Send your answers to see your score.")
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         when {
-            session.expired -> PrimaryButton("Send answers", controller::submit)
-            session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", controller::submit)
-            else -> ExButton("Next part", controller::next, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
+            session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
+            session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })
+            else -> ExButton("Next part", { onIntent(ListeningIntent.NextPart) }, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
         }
-        if (practice && session.partIndex > 0) QuietAction("Previous part", controller::back)
+        if (practice && session.partIndex > 0) QuietAction("Previous part", { onIntent(ListeningIntent.PreviousPart) })
     }
 }
 
 private fun optionKey(id: String) = id.uppercase()
 
 @Composable
-private fun QuestionBlock(q: ListeningQuestion, session: ListeningSession, review: QuestionReview?, enabled: Boolean) {
+private fun QuestionBlock(q: ListeningQuestion, session: ListeningSession, review: QuestionReview?, enabled: Boolean, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
     val locked = review != null || !enabled
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
@@ -232,13 +249,13 @@ private fun QuestionBlock(q: ListeningQuestion, session: ListeningSession, revie
         when (q.engine) {
             ListeningEngine.MULTIPLE_CHOICE, ListeningEngine.TRUE_FALSE_NG ->
                 q.options.forEach { o ->
-                    AnswerOption(optionKey(o.id), o.text, optionState(o.id, o.id in answer, review?.key?.correct), { session.choose(q, o.id) }, enabled = !locked)
+                    AnswerOption(optionKey(o.id), o.text, optionState(o.id, o.id in answer, review?.key?.correct), { onIntent(ListeningIntent.Choose(q, o.id)) }, enabled = !locked)
                 }
             ListeningEngine.FILL_BLANKS, ListeningEngine.DICTATION ->
                 repeat(q.slotCount) { i ->
                     ExTextField(
                         value = answer.getOrNull(i).orEmpty(),
-                        onValueChange = { session.setSlot(q, i, it) },
+                        onValueChange = { onIntent(ListeningIntent.SetSlot(q, i, it)) },
                         label = q.slotLabels.getOrNull(i) ?: "Your answer",
                         enabled = !locked,
                     )
@@ -250,7 +267,7 @@ private fun QuestionBlock(q: ListeningQuestion, session: ListeningSession, revie
                         AnswerOption(
                             optionKey(o.id), o.text,
                             optionState(o.id, answer.getOrNull(i) == o.id, review?.key?.slots?.getOrNull(i)),
-                            { session.setSlot(q, i, o.id) }, enabled = !locked,
+                            { onIntent(ListeningIntent.SetSlot(q, i, o.id)) }, enabled = !locked,
                         )
                     }
                 }
@@ -297,10 +314,10 @@ private fun lineText(s: TranscriptSegment) = if (s.speaker != null) "${s.speaker
 // ───────────────────────────── the result ─────────────────────────────
 
 @Composable
-private fun Result(controller: ListeningController, result: ListeningResult) {
+private fun Result(state: ListeningState, result: ListeningResult, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
-    val session = controller.session
-    TopBar(controller::leaveTest)
+    val session = state.session
+    TopBar({ onIntent(ListeningIntent.LeaveTest) })
     ExCard(spacing = Space.s2) {
         Text("Your score", style = Examelon.type.label, color = c.brand)
         Text("${result.percent}%", style = Examelon.type.displayL, color = c.ink)
@@ -324,8 +341,8 @@ private fun Result(controller: ListeningController, result: ListeningResult) {
         Transcript(part, transcripts[part.passageId].orEmpty())
     }
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        PrimaryButton("Try again", controller::again)
-        ExButton("Back to tests", controller::leaveTest)
+        PrimaryButton("Try again", { onIntent(ListeningIntent.Again) })
+        ExButton("Back to tests", { onIntent(ListeningIntent.LeaveTest) })
     }
 }
 

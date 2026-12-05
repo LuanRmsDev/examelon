@@ -23,9 +23,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.examelon.listenrepeat.ApiException
+import app.examelon.core.ApiException
 import app.examelon.listenrepeat.FilterChip
-import app.examelon.listenrepeat.ListenRepeatApi
+import app.examelon.AppContainer
 import app.examelon.shared.api.FilterOptions
 import app.examelon.storage.rememberKeyValueStore
 import app.examelon.ui.components.QuietAction
@@ -37,7 +37,7 @@ import app.examelon.ui.theme.Space
 fun SettingsScreen(settings: UserSettings, onBack: () -> Unit) {
     val c = Examelon.colors
     val store = rememberKeyValueStore()
-    val api = remember(store) { ListenRepeatApi(store) }
+    val api = remember(store) { AppContainer.listenRepeatBackend(store) }
 
     var options by remember { mutableStateOf<FilterOptions?>(null) }
     var failed by remember { mutableStateOf(false) }

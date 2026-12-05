@@ -2,7 +2,7 @@ package app.examelon.listening
 
 import app.examelon.AppConfig
 import app.examelon.auth.supabase
-import app.examelon.listenrepeat.ApiException
+import app.examelon.core.ApiException
 import app.examelon.shared.api.CheckRequest
 import app.examelon.shared.api.ListeningResult
 import app.examelon.shared.api.ListeningTest

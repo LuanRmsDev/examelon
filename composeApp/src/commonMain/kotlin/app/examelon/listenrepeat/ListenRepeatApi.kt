@@ -1,6 +1,7 @@
 package app.examelon.listenrepeat
 
 import app.examelon.AppConfig
+import app.examelon.core.ApiException
 import app.examelon.auth.supabase
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
@@ -37,20 +38,26 @@ import kotlin.time.Clock
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-/** A failure with a message that is safe to show to the learner. */
-class ApiException(message: String) : Exception(message)
-
 /** Clips asked for at a time. Small on purpose: every batch is a request the server pays for. */
 const val BATCH_SIZE = 10
 private const val FILTERS_KEY = "cache.filters"
 private const val FILTERS_TTL_MS = 60 * 60 * 1000L
+
+/** What the Listen & repeat screens need from the server. A fake stands in for it in tests. */
+interface ListenRepeatBackend {
+    /** The audio URL of a clip: the CDN address the server gave, or the server's own endpoint. */
+    fun audioUrl(clip: ClipSummary): String
+    suspend fun filterOptions(): FilterOptions
+    suspend fun clips(accents: Set<String> = emptySet(), lengths: Set<ClipLength> = emptySet(), seed: Long? = null, offset: Int = 0, limit: Int = BATCH_SIZE): ClipListResponse
+    suspend fun attempt(clipId: String, wav: ByteArray): AttemptResponse
+}
 
 class ListenRepeatApi(
     /** Where answers are kept between launches. Null caches nothing. */
     private val store: KeyValueStore? = null,
     private val baseUrl: String = AppConfig.apiBaseUrl,
     private val accessToken: suspend () -> String? = { supabase.auth.currentAccessTokenOrNull() },
-) {
+) : ListenRepeatBackend {
     private val json = Json { ignoreUnknownKeys = true }
     private val http = HttpClient {
         install(ContentNegotiation) { json(json) }
@@ -63,13 +70,13 @@ class ListenRepeatApi(
     }
 
     /** The CDN URL the server gave for the clip, or the server's own audio endpoint when it has none. */
-    fun audioUrl(clip: ClipSummary) = clip.audioUrl ?: "$baseUrl/v1/listen-repeat/clips/${clip.id}/audio"
+    override fun audioUrl(clip: ClipSummary) = clip.audioUrl ?: "$baseUrl/v1/listen-repeat/clips/${clip.id}/audio"
 
     /**
      * The accents and lengths on offer. Fresh for an hour; when the server cannot be reached the last answer is used
      * however old it is, so Settings and the filters still work offline.
      */
-    suspend fun filterOptions(): FilterOptions {
+    override suspend fun filterOptions(): FilterOptions {
         cached<FilterOptions>(FILTERS_KEY, maxAgeMs = FILTERS_TTL_MS)?.let { return it }
         return try {
             call { http.get("$baseUrl/v1/listen-repeat/filters") }.body<FilterOptions>().also { remember(FILTERS_KEY, it) }
@@ -83,12 +90,12 @@ class ListenRepeatApi(
      * its seed; send that seed back with `offset = nextOffset` for the following batch.
      * Without a connection the last first batch for the same filters is shown instead, so practice can start offline.
      */
-    suspend fun clips(
-        accents: Set<String> = emptySet(),
-        lengths: Set<ClipLength> = emptySet(),
-        seed: Long? = null,
-        offset: Int = 0,
-        limit: Int = BATCH_SIZE,
+    override suspend fun clips(
+        accents: Set<String>,
+        lengths: Set<ClipLength>,
+        seed: Long?,
+        offset: Int,
+        limit: Int,
     ): ClipListResponse {
         val key = "cache.clips." + accents.sorted().joinToString("|") + "." + lengths.map { it.name }.sorted().joinToString("|")
         return try {
@@ -126,7 +133,7 @@ class ListenRepeatApi(
         }
     }
 
-    suspend fun attempt(clipId: String, wav: ByteArray): AttemptResponse {
+    override suspend fun attempt(clipId: String, wav: ByteArray): AttemptResponse {
         val token = accessToken() ?: throw ApiException("Your session has expired. Sign in again.")
         return call {
             http.post("$baseUrl/v1/listen-repeat/clips/$clipId/attempt") {
