@@ -1,6 +1,6 @@
 # Built by CI for linux/arm64 (the VM is Ampere ARM) with the jar from the build job in this folder.
 # Stage 1 compiles whisper.cpp (speech recognition) and downloads its model.
-FROM ubuntu:24.04 AS whisper
+FROM ubuntu:25.10 AS whisper
 ARG WHISPER_VERSION=v1.7.4
 ARG WHISPER_MODEL=ggml-base.en.bin
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake git curl ca-certificates \
