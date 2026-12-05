@@ -1,0 +1,96 @@
+# Backend architecture and security rules
+
+Ktor server, PostgreSQL (Supabase) with Flyway, Cloudflare R2, Supabase Auth for identity. Run and deploy: `../README.md` and `../docs/engineering/`. Read this before adding an endpoint, a table or an upload.
+
+## Pattern: layered, ports and adapters, package by feature
+
+This is the standard shape for a service this size: thin HTTP layer, a service layer holding the rules, repositories behind interfaces, and adapters for everything outside the process. It matches `../docs/07-architecture.md` (ports and adapters for AI providers).
+
+```
+HTTP request
+   ▼
+routes/      Ktor only: authenticate, parse, validate shape and size, call a service, map the result to a DTO and a status.
+   ▼          No SQL, no scoring, no business decisions.
+service/     The rules: what is allowed, in what order, in which transaction. Plain Kotlin, no `io.ktor` imports.
+   ▼
+ports        Interfaces the service needs (`ListeningRepository`, `ObjectStore`, `Transcriber`, `GoTrue`), named in business terms.
+   ▼
+adapters     JDBC (`db/`), R2 (`storage/`), Supabase Auth HTTP (`admin/GoTrue`), whisper.cpp (`listenrepeat/Transcriber`).
+```
+
+Dependency rule: arrows only point down. A route never imports a JDBC class; a service never imports Ktor; an adapter never imports a route. Tests replace any port with a fake.
+
+### Layout (target)
+
+```
+app/examelon/server/
+  Application.kt, Wiring.kt          startup, plugins, manual constructor wiring (no framework needed at this size)
+  platform/                          cross-cutting: auth/, ratelimit/, errors (StatusPages), security headers, config
+  <feature>/                         listening/, listenrepeat/, admin/
+      <Feature>Routes.kt             HTTP
+      <Feature>Service.kt            rules
+      <Feature>Repository.kt         port (interface) + the types it returns
+  db/                                JDBC implementations of the ports, Database.kt
+  storage/                           R2 and audio file helpers
+```
+
+### Rules
+
+1. **Routes stay thin.** If a route function needs more than parse → one service call → respond, move the rest into a service. (The listening routes break this today: see deviations.)
+2. **API types come from `shared/`.** Never serialize a database row or an internal class to the client. Changes to a DTO are additive only: apps in the wild are older than the server.
+3. **One error model.** Services throw a small set of domain exceptions (not found, invalid, conflict, forbidden). One `StatusPages` handler turns them into `ApiError(error)` JSON with the right status. Unknown exceptions are logged with a request id and answered as a fixed `500` message, never with exception text.
+4. **Validate at the edge, enforce in the service.** The route checks size and shape; the service checks the business rule. Never trust a client for a score, a price, a role, or a user id.
+5. **Configuration is environment variables, read once in `Wiring`/`main`, failing fast with a clear message when required settings are missing.** Features that need optional settings switch off visibly (see the admin dashboard), they do not half-start.
+6. **Blocking work does not run on the request thread.** JDBC, S3 and whisper run in `Dispatchers.IO` (or a bounded semaphore like `scoringSlots`).
+7. **Logs carry no secrets, tokens, passwords, answer keys or recordings, and no more personal data than needed** (user id, not e-mail, outside the admin audit log).
+8. **Tests:** a route test with `testApplication` and fakes for every endpoint (auth required, validation, happy path, rate limit), repository tests on H2, services as plain unit tests. A new endpoint without a "401 without a token" test is not done.
+
+## Security rules (checked on every change)
+
+Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before opening a pull request.
+
+**Authentication and authorization**
+- Every route is inside `authenticate(SUPABASE_AUTH)` or is explicitly listed as public in `../docs/engineering/security-review.md`. Default is closed.
+- Authorization is object-level: the user id comes from the verified token (`call.authUser`), **never** from a path, query or body. A query that reads or writes a learner's data filters by that id.
+- Token checks stay strict: signature against the project's public keys, issuer, audience, not anonymous, session still alive. The one deliberate exception (accept the token when the database is unreachable, `JdbcSessionCheck`) is recorded in the security review; do not copy the pattern.
+- Admin endpoints require password **and** TOTP (`aal2`), an e-mail from `ADMIN_EMAILS`, a live session, same-origin plus the `X-Examelon-Admin` header on writes, and an audit log entry for every change. Adding an admin route means using `call.admin(d) { }` and `audit.record`.
+
+**Input**
+- SQL is always parameterized (`PreparedStatement` with `?`). Table, column and `ORDER BY` names in a query come from constants or an enum in the code, never from a request.
+- Every body, list and string has a maximum size in code (the proxy limit in `deploy/Caddyfile` is a second line, not the first). Reject over-limit before reading the whole body.
+- Uploads: check size, check the real format by its bytes (not the file name or the `Content-Type` header), generate the storage key on the server from ids and a hash (never from the client's file name), and store with a fixed content type.
+- IDs from the client are matched against a strict pattern before use (`^[a-z0-9][a-z0-9-]{0,63}$`).
+
+**Abuse and cost**
+- Anything that costs CPU, money or writes rows has a per-account rate limit (`RateLimits`) and, if heavy, a concurrency limit. A public endpoint with no limit needs a reason written in the review document.
+- Exam answers are scored on the server; the server never sends an answer key before the learner has answered.
+
+**Data**
+- Every table in `public` gets `ENABLE ROW LEVEL SECURITY` with no policies in a Postgres migration (`db/migration-postgres/`), in the same version as the table. Supabase exposes `public` through its REST API to the publishable key that ships in every app; RLS is what keeps the tables closed. The server connects as the table owner and bypasses RLS.
+- A `SECURITY DEFINER` function sets `search_path = ''`, uses fully qualified names, checks `auth.uid()`, and is `REVOKE`d from `PUBLIC` and `anon` before it is granted to `authenticated`.
+- Personal data of a learner is deleted by `delete_own_account` in the same transaction; a new table with a user id adds its delete there.
+- Migrations are forward-only and never edited after they have run in production.
+
+**Transport and browser**
+- TLS ends at Caddy; the API container is only `expose`d on the Docker network, never published.
+- The API sends `X-Content-Type-Options: nosniff` and HSTS (Caddy). The admin pages also send a strict CSP, `frame-ancestors 'none'`, `no-store` (`AdminSecurityHeaders`). Do not loosen the CSP for convenience; `'unsafe-inline'` exists only on `/admin/docs` for Swagger UI.
+- CORS lists exact origins from `CORS_ORIGINS`. Localhost origins are accepted only when no `PUBLIC_ORIGIN` is configured (development).
+- Admin cookies: `HttpOnly`, `Secure`, `SameSite=Strict`, path `/admin`.
+
+**Secrets and supply chain**
+- Secrets live in the GitHub `production` environment and `.env` on the server; never in the repository, a log, an error message or an image layer. `AppConfig` in the client holds only public values.
+- The server holds **no** Supabase secret/service key. Keep it that way.
+- Dependabot is enabled (`../.github/dependabot.yml`); security updates are merged promptly.
+- The container runs as a non-root user.
+
+**Admin dashboard front end** (`src/main/resources/admin/`): plain HTML, CSS and JavaScript. Text is inserted with `textContent` only, never `innerHTML`; no inline scripts or styles (the CSP forbids them); all calls go through the one `fetch` wrapper that adds the CSRF header; nothing is stored in `localStorage` except the theme.
+
+## Known deviations and open items
+
+Tracked with severity in `../docs/engineering/security-review.md`. Architecture deviations:
+
+1. `listening/ListeningRoutes.kt` holds business logic (assembling a test, scoring a submission, deciding what is live, saving the attempt). Extract a `ListeningService`; routes then only translate HTTP.
+2. `ApiError` is defined in `listenrepeat/` and imported by every feature; move it to `platform/`.
+3. `admin/AdminRoutes.kt` (about 480 lines) mixes session handling, CSRF, multipart parsing and routes. Split into `AdminAuthRoutes`, `AdminDataRoutes` and a `MultipartForms` helper.
+4. Services for list-and-repeat and the admin (`ListenRepeatAdmin`, `ListeningAdmin`) already exist and are the model to follow, but they live in `admin/`; they belong to their feature's package.
+5. No request id on logs or errors yet (Ktor `CallId` plugin).
