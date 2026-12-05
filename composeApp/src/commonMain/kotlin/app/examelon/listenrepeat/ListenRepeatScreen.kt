@@ -1,6 +1,5 @@
 package app.examelon.listenrepeat
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,23 +34,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
+import app.examelon.AppContainer
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.audio.rememberAudioRecorder
 import app.examelon.shared.api.AttemptResponse
@@ -78,7 +69,6 @@ import app.examelon.ui.components.WordFeedback
 import app.examelon.ui.theme.SizeTap
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.theme.Examelon
@@ -87,14 +77,33 @@ import app.examelon.ui.theme.Space
 
 @Composable
 fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
-    val scope = rememberCoroutineScope()
     val store = rememberKeyValueStore()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
-    val controller = remember { ListenRepeatController(scope, ListenRepeatApi(store), player, recorder, settings.defaultAccents) }
-    LaunchedEffect(controller) { controller.load() }
-    DisposableEffect(controller) { onDispose { controller.dispose() } }
+    val defaultAccents = settings.defaultAccents
+    val viewModel = viewModel(key = "listen-repeat") { ListenRepeatViewModel(AppContainer.listenRepeatBackend(store), defaultAccents) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel) {
+        viewModel.onIntent(ListenRepeatIntent.Open)
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                is ListenRepeatEffect.PlayAudio -> player.play(effect.url) { viewModel.onIntent(ListenRepeatIntent.ClipFinished(effect.clipId)) }
+                ListenRepeatEffect.StopAudio -> player.stop()
+                is ListenRepeatEffect.Prefetch -> player.prefetch(effect.url)
+                ListenRepeatEffect.StartRecorder -> launch { viewModel.onIntent(ListenRepeatIntent.RecorderStarted(recorder.start())) }
+                ListenRepeatEffect.StopRecorder -> launch { viewModel.onIntent(ListenRepeatIntent.RecorderStopped(recorder.stop())) }
+                ListenRepeatEffect.CancelRecorder -> recorder.cancel()
+            }
+        }
+    }
+    // The screen going away (rotation included) takes the speaker and the microphone with it.
+    DisposableEffect(player, recorder) { onDispose { player.stop(); recorder.cancel() } }
+    ListenRepeatContent(state, playing = player.isPlaying, onIntent = viewModel::onIntent, onBack = { viewModel.onIntent(ListenRepeatIntent.Close); onBack() })
+}
 
+/** The screen itself: draws [state] and reports what the learner does as intents. Previewable and testable. */
+@Composable
+fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (ListenRepeatIntent) -> Unit, onBack: () -> Unit) {
     val c = Examelon.colors
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         // Wide windows get the filters as a permanent side panel; phones get a bottom sheet.
@@ -105,8 +114,8 @@ fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 QuietAction("Back", onBack)
-                if (controller.total > 0) {
-                    Text("Clip ${controller.number} of ${controller.total}", style = Examelon.type.label, color = c.inkMuted)
+                if (state.total > 0) {
+                    Text("Clip ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
@@ -120,7 +129,7 @@ fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
             if (wide) {
                 var panelOpen by remember { mutableStateOf(false) }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s8), verticalAlignment = Alignment.Top) {
-                    if (panelOpen) FilterSidebar(controller, Modifier.width(300.dp), onHide = { panelOpen = false })
+                    if (panelOpen) FilterSidebar(state, onIntent, Modifier.width(300.dp), onHide = { panelOpen = false })
                     Column(
                         Modifier.weight(1f),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -128,37 +137,37 @@ fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
                     ) {
                         // With the panel hidden, the exercise stays a readable column and the summary reopens it.
                         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-                            if (!panelOpen && controller.options != null) {
-                                FilterSummaryCard(controller, "Show") { panelOpen = true }
+                            if (!panelOpen && state.options != null) {
+                                FilterSummaryCard(state, "Show") { panelOpen = true }
                             }
-                            Exercise(controller)
+                            Exercise(state, playing, onIntent)
                         }
                     }
                 }
             } else {
-                if (controller.step != Step.RECORDING && controller.step != Step.SCORING) FilterPanel(controller)
-                Exercise(controller)
+                if (state.step != Step.RECORDING && state.step != Step.SCORING) FilterPanel(state, onIntent)
+                Exercise(state, playing, onIntent)
             }
         }
     }
 }
 
 @Composable
-private fun Exercise(controller: ListenRepeatController) {
+private fun Exercise(state: ListenRepeatState, playing: Boolean, onIntent: (ListenRepeatIntent) -> Unit) {
     val c = Examelon.colors
-    when (controller.step) {
+    when (state.step) {
         Step.NO_MATCH -> Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             Message("No clips match these filters.")
-            QuietAction("Clear filters", controller::clearFilters)
+            QuietAction("Clear filters", { onIntent(ListenRepeatIntent.ClearFilters) })
         }
         Step.LOADING -> Box(Modifier.fillMaxWidth().padding(Space.s10), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = c.brand)
         }
         Step.LOAD_FAILED -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
-            Message(controller.message ?: "Couldn't load the exercise.")
-            PrimaryButton("Try again", controller::load)
+            Message(state.message ?: "Couldn't load the exercise.")
+            PrimaryButton("Try again", { onIntent(ListenRepeatIntent.Reload) })
         }
-        else -> Practice(controller)
+        else -> Practice(state, playing, onIntent)
     }
 }
 
@@ -173,30 +182,30 @@ private val WideWidth = 840.dp
 
 /** Wide windows: filters always visible beside the exercise, no extra tap needed. */
 @Composable
-private fun FilterSidebar(controller: ListenRepeatController, modifier: Modifier = Modifier, onHide: () -> Unit) {
-    val options = controller.options ?: return
+private fun FilterSidebar(state: ListenRepeatState, onIntent: (ListenRepeatIntent) -> Unit, modifier: Modifier = Modifier, onHide: () -> Unit) {
+    val options = state.options ?: return
     val c = Examelon.colors
     ExCard(modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Filters", style = Examelon.type.heading3, color = c.ink)
             QuietAction("Hide", onHide)
         }
-        FilterChoices(controller, options, enabled = controller.step != Step.RECORDING && controller.step != Step.SCORING)
+        FilterChoices(state, onIntent, options, enabled = state.step != Step.RECORDING && state.step != Step.SCORING)
     }
 }
 
 /** What is selected, as one line, and a button to change it. */
 @Composable
-private fun FilterSummaryCard(controller: ListenRepeatController, action: String, onClick: () -> Unit) {
+private fun FilterSummaryCard(state: ListenRepeatState, action: String, onClick: () -> Unit) {
     val c = Examelon.colors
-    val accentSummary = when (controller.accents.size) {
+    val accentSummary = when (state.accents.size) {
         0 -> "All accents"
-        1 -> controller.accents.first()
-        else -> "${controller.accents.size} accents"
+        1 -> state.accents.first()
+        else -> "${state.accents.size} accents"
     }
-    val lengthSummary = when (controller.lengths.size) {
+    val lengthSummary = when (state.lengths.size) {
         0 -> "Any length"
-        else -> controller.lengths.sorted().joinToString(", ") { it.name.lowercase().replaceFirstChar(Char::uppercase) }
+        else -> state.lengths.sorted().joinToString(", ") { it.name.lowercase().replaceFirstChar(Char::uppercase) }
     }
     ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), padding = Space.s4, spacing = 0.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
@@ -212,11 +221,11 @@ private fun FilterSummaryCard(controller: ListenRepeatController, action: String
 /** Phones and narrow windows: a summary card that opens a bottom sheet. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FilterPanel(controller: ListenRepeatController) {
-    val options = controller.options ?: return
+private fun FilterPanel(state: ListenRepeatState, onIntent: (ListenRepeatIntent) -> Unit) {
+    val options = state.options ?: return
     val c = Examelon.colors
     var open by remember { mutableStateOf(false) }
-    FilterSummaryCard(controller, "Edit") { open = true }
+    FilterSummaryCard(state, "Edit") { open = true }
     if (open) {
         ModalBottomSheet(
             onDismissRequest = { open = false },
@@ -228,7 +237,7 @@ private fun FilterPanel(controller: ListenRepeatController) {
                 verticalArrangement = Arrangement.spacedBy(Space.s4),
             ) {
                 Text("Filters", style = Examelon.type.heading2, color = c.ink)
-                FilterChoices(controller, options)
+                FilterChoices(state, onIntent, options)
                 PrimaryButton("Done", { open = false })
             }
         }
@@ -237,23 +246,23 @@ private fun FilterPanel(controller: ListenRepeatController) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FilterChoices(controller: ListenRepeatController, options: FilterOptions, enabled: Boolean = true) {
+private fun FilterChoices(state: ListenRepeatState, onIntent: (ListenRepeatIntent) -> Unit, options: FilterOptions, enabled: Boolean = true) {
     val c = Examelon.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text("Accent", style = Examelon.type.label, color = c.inkMuted)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             options.accents.forEach { a ->
-                FilterChip("${a.name} (${a.count})", a.name in controller.accents, enabled) { controller.toggleAccent(a.name) }
+                FilterChip("${a.name} (${a.count})", a.name in state.accents, enabled) { onIntent(ListenRepeatIntent.ToggleAccent(a.name)) }
             }
         }
         Text("Sentence length", style = Examelon.type.label, color = c.inkMuted)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             options.lengths.forEach { l ->
-                FilterChip("${l.length.label()} (${l.count})", l.length in controller.lengths, enabled) { controller.toggleLength(l.length) }
+                FilterChip("${l.length.label()} (${l.count})", l.length in state.lengths, enabled) { onIntent(ListenRepeatIntent.ToggleLength(l.length)) }
             }
         }
-        if (controller.accents.isNotEmpty() || controller.lengths.isNotEmpty()) {
-            QuietAction("Clear filters", controller::clearFilters, enabled = enabled)
+        if (state.accents.isNotEmpty() || state.lengths.isNotEmpty()) {
+            QuietAction("Clear filters", { onIntent(ListenRepeatIntent.ClearFilters) }, enabled = enabled)
         }
     }
 }
@@ -281,45 +290,44 @@ internal fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onCli
 }
 
 @Composable
-private fun Practice(controller: ListenRepeatController) {
+private fun Practice(state: ListenRepeatState, playing: Boolean, onIntent: (ListenRepeatIntent) -> Unit) {
     val c = Examelon.colors
-    val busy = controller.step == Step.SCORING
-    val recording = controller.step == Step.RECORDING
-    val listened = controller.hasListened
-    val playing = controller.player.isPlaying
+    val busy = state.step == Step.SCORING
+    val recording = state.step == Step.RECORDING
+    val listened = state.hasListened
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
         ExCard {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top) {
                 ListenButton(
                     state = if (playing) ListenState.Playing else if (listened) ListenState.Done else ListenState.Ready,
-                    onClick = controller::play,
+                    onClick = { onIntent(ListenRepeatIntent.TogglePlay(playing)) },
                     enabled = !recording && !busy,
                 )
                 RecordButton(
                     state = when {
                         busy -> RecordState.Checking
                         recording -> RecordState.Recording
-                        controller.step == Step.RESULT -> RecordState.Done
+                        state.step == Step.RESULT -> RecordState.Done
                         else -> RecordState.Ready
                     },
-                    onClick = { if (recording) controller.stopRecording() else controller.startRecording() },
-                    elapsed = formatTime(controller.elapsedMs),
+                    onClick = { onIntent(if (recording) ListenRepeatIntent.StopRecording else ListenRepeatIntent.StartRecording) },
+                    elapsed = formatTime(state.elapsedMs),
                     allowed = formatTime(MAX_RECORDING_MS),
                     // Recording opens when the whole clip has played; stopping it early does not count.
                     enabled = !busy && (recording || listened),
                     caption = if (!listened && !recording && !busy) "Listen first" else null,
                 )
             }
-            if (!listened && controller.step == Step.READY) {
+            if (!listened && state.step == Step.READY) {
                 Text("Play the whole clip to unlock your answer.", style = Examelon.type.caption, color = c.inkMuted, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             }
         }
-        controller.message?.let { Message(it) }
-        controller.result?.let { Feedback(it) }
+        state.message?.let { Message(it) }
+        state.result?.let { Feedback(it) }
 
-        if (controller.step == Step.RESULT) PrimaryButton("Next clip", controller::next)
-        else ExButton("Skip clip", controller::next, enabled = !busy)
+        if (state.step == Step.RESULT) PrimaryButton("Next clip", { onIntent(ListenRepeatIntent.Next) })
+        else ExButton("Skip clip", { onIntent(ListenRepeatIntent.Next) }, enabled = !busy)
     }
 }
 
