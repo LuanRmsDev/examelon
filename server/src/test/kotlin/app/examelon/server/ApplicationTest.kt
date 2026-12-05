@@ -24,6 +24,8 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.http.HttpHeaders
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.ApplicationTestBuilder
@@ -365,6 +367,34 @@ class ApplicationTest {
         app(null)
         val status = client.post("/v1/listen-repeat/clips/lr-001/attempt") { bearerAuth(token()); setBody(fakeWav()) }.status
         assertEquals(HttpStatusCode.ServiceUnavailable, status)
+    }
+
+    @Test
+    fun anOversizedRecordingIsRefusedWithoutBeingAnalysed() = testApplication {
+        var called = false
+        app(Transcriber { called = true; "hello" })
+        val status = client.post("/v1/listen-repeat/clips/lr-001/attempt") { bearerAuth(token()); setBody(fakeWav(5_000_000)) }.status
+        assertEquals(HttpStatusCode.BadRequest, status)
+        assertTrue(!called, "the recording must be refused before the transcriber runs")
+    }
+
+    @Test
+    fun aDeploymentDoesNotAcceptLocalhostEvenWhenCorsOriginsIsForgotten() = testApplication {
+        application {
+            val auth = SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider)
+            module(auth, selfOrigin = "https://api.example.com", corsOrigins = null)
+        }
+        assertEquals(HttpStatusCode.Forbidden, client.get("/health") { header(HttpHeaders.Origin, "http://localhost:3000") }.status)
+        assertEquals(HttpStatusCode.OK, client.get("/health") { header(HttpHeaders.Origin, "https://api.example.com") }.status)
+    }
+
+    @Test
+    fun developmentStillAcceptsLocalhost() = testApplication {
+        application {
+            val auth = SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider)
+            module(auth, selfOrigin = null, corsOrigins = null)
+        }
+        assertEquals(HttpStatusCode.OK, client.get("/health") { header(HttpHeaders.Origin, "http://localhost:3000") }.status)
     }
 
     private fun b64(n: BigInteger): String {

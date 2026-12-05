@@ -52,6 +52,7 @@ apps ◀── audio over HTTPS ── cdn.<domain>  (R2 custom domain, public r
 | [Local development](docs/engineering/local-development.md) | Run the server and the apps on your machine, try scoring, run the tests |
 | [Environment setup](docs/engineering/environment-setup.md) | Build an environment from scratch: every setting and where its value comes from, Supabase, Cloudflare R2, the Oracle VM, GitHub, first deploy, loading the catalog, a dev copy |
 | [Operations](docs/engineering/operations.md) | Use the admin dashboard, deploy, read logs, roll back, rotate keys, fix problems |
+| [Security review](docs/engineering/security-review.md) | See what was checked on the backend, what is fixed, what is open, and what to verify in the dashboards |
 | [Product docs](docs/README.md) | What Examelon is and must do |
 | [Design system](design-system/CLAUDE.md) | Tokens, components, screens, logos and icons the UI is built from |
 | [`deploy/`](deploy) | The production server's Dockerfile, Compose file and Caddyfile (read by CI) |

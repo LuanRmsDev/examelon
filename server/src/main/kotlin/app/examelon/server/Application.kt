@@ -17,7 +17,13 @@ import app.examelon.shared.api.HealthResponse
 import app.examelon.shared.api.MeResponse
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.plugins.BadRequestException
+import io.ktor.server.plugins.statuspages.StatusPages
+import io.ktor.server.plugins.ContentTransformationException
+import kotlinx.coroutines.CancellationException
+import app.examelon.server.listenrepeat.ApiError
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
@@ -71,6 +77,16 @@ fun Application.module(
         }
     }
     install(ContentNegotiation) { json() }
+    install(StatusPages) {
+        // One error shape for the apps, and nothing about the server's insides in it. Details go to the log only.
+        exception<BadRequestException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
+        exception<ContentTransformationException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
+        exception<Throwable> { call, cause ->
+            if (cause is CancellationException) throw cause
+            call.application.environment.log.error("Unhandled error: ${call.request.local.method.value} ${call.request.local.uri}", cause)
+            call.respond(HttpStatusCode.InternalServerError, ApiError("Something went wrong on the server"))
+        }
+    }
     install(CORS) {
         // The web app runs on another origin during development (localhost:3000 -> localhost:8080).
         // Native apps are not subject to CORS. Set CORS_ORIGINS="https://app.example.com,..." for deployments.
@@ -78,9 +94,10 @@ fun Application.module(
         val own = selfOrigin?.trim()?.trimEnd('/')?.takeIf { it.isNotEmpty() }
         // The server's own origin must always pass: browsers send Origin even on same-site module scripts and form
         // posts, and this plugin answers 403 to any origin it does not know, which would lock the admin dashboard out.
+        // Localhost is for development only: a deployment (which has a PUBLIC_ORIGIN) never accepts it, even when CORS_ORIGINS is forgotten.
         allowOrigins { origin ->
             origin == own || origin in origins ||
-                (origins.isEmpty() && (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")))
+                (own == null && origins.isEmpty() && (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")))
         }
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)

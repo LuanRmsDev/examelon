@@ -9,7 +9,7 @@ import app.examelon.shared.scoring.RepeatScoring
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.auth.authenticate
-import io.ktor.server.request.receive
+import io.ktor.server.request.receiveChannel
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondRedirect
 import io.ktor.server.response.respondBytes
@@ -18,8 +18,10 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
+import io.ktor.utils.io.readRemaining
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.io.readByteArray
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -81,7 +83,8 @@ fun Route.listenRepeatRoutes(catalog: ClipCatalog, transcriber: Transcriber?, li
                         ApiError("Speech recognition is not configured on this server (set WHISPER_MODEL)."),
                     )
                 }
-                val wav = call.receive<ByteArray>()
+                // Never read more than the limit, whatever the proxy lets through: one byte over is enough to refuse.
+                val wav = call.receiveChannel().readRemaining(MAX_WAV_BYTES + 1L).readByteArray()
                 if (wav.size !in MIN_WAV_BYTES..MAX_WAV_BYTES || !wav.isWav()) {
                     return@post call.respond(HttpStatusCode.BadRequest, ApiError("Send a short 16 kHz mono WAV recording."))
                 }

@@ -1,0 +1,9 @@
+# Read by Cloudflare static assets (deploy-web in .github/workflows/app.yml). Applies to every page of examelon.app.
+# The session is kept in localStorage, so a script injected into a page could read it: these headers close the usual doors.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  # The app records the learner's voice, so the microphone is allowed for itself and nothing else.
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=()

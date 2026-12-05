@@ -192,6 +192,15 @@ class ListeningTest {
     }
 
     @Test
+    fun aBrokenBodyGetsOurErrorShapeAndNothingAboutTheServer() = testApplication {
+        seed()
+        val client = app()
+        val response = client.post("/v1/listening/questions/q1/check") { bearerAuth(token()); contentType(ContentType.Application.Json); setBody("{not json") }
+        assertEquals(HttpStatusCode.BadRequest, response.status)
+        assertEquals("""{"error":"Invalid request"}""", response.bodyAsText())
+    }
+
+    @Test
     fun theKeyOfAQuestionThatIsNotLiveIsNotServed() = testApplication {
         seed()
         // A draft test with its own recording, and a retired recording.
