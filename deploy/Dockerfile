@@ -15,7 +15,7 @@ RUN cmake -B build -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_B
 RUN mkdir /model && curl -fL -o /model/${WHISPER_MODEL} https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${WHISPER_MODEL}
 
 # Stage 2: the runtime.
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --no-create-home examelon
 COPY --from=whisper /src/build/bin/whisper-cli /usr/local/bin/whisper-cli
