@@ -16,7 +16,7 @@ androidx-navigation = "2.10.0"
 aws-sdk = "2.30.38"
 postgresql = "42.7.5"
 hikari = "6.2.1"
-flyway = "11.3.0"
+flyway = "13.13.0"
 h2 = "2.3.232"
 swagger-ui = "5.36.0"
 
