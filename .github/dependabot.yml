@@ -8,6 +8,9 @@ updates:
     # One pull request for all Gradle dependencies, so they are tested and merged together.
     groups:
       gradle-dependencies: { patterns: ["*"] }
+    # Android Studio supports an Android Gradle plugin version only after its own release: raise it by hand when Studio does.
+    ignore:
+      - dependency-name: "com.android.*"
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

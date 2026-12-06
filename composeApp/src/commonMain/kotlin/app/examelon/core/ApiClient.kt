@@ -36,19 +36,21 @@ class ApiClient(
     val json: Json = ApiJson
 
     /** [auth] false leaves the token off (public endpoints). */
-    suspend fun get(path: String, auth: Boolean = true, build: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
-        execute(HttpMethod.Get, path, auth, build)
+    suspend fun get(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Get, path, auth, configure)
 
-    suspend fun post(path: String, auth: Boolean = true, build: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
-        execute(HttpMethod.Post, path, auth, build)
+    suspend fun post(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Post, path, auth, configure)
 
-    private suspend fun execute(method: HttpMethod, path: String, auth: Boolean, build: HttpRequestBuilder.() -> Unit): HttpResponse {
+    // The block is called `configure`, never `build`: inside a request block `build()` is HttpRequestBuilder's own function,
+    // which would win over the parameter and silently drop the caller's body, headers and query.
+    private suspend fun execute(method: HttpMethod, path: String, auth: Boolean, configure: HttpRequestBuilder.() -> Unit): HttpResponse {
         val token = if (auth) accessToken() ?: throw ApiException("Your session has expired. Sign in again.") else null
         val response = try {
             http.request("$baseUrl$path") {
                 this.method = method
                 token?.let { bearerAuth(it) }
-                build()
+                configure()
             }
         } catch (e: CancellationException) {
             throw e

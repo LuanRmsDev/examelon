@@ -5,10 +5,13 @@ import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.respondError
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.parameter
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.test.runTest
@@ -31,6 +34,23 @@ class ApiClientTest {
         assertEquals("https://api.test/v1/x", seen.single().url.toString())
         assertEquals("Bearer tok", seen.single().headers[HttpHeaders.Authorization])
         assertEquals(HttpMethod.Get, seen.single().method)
+    }
+
+    @Test
+    fun theCallersBodyHeadersAndQueryReachTheServer() = runTest {
+        val (api, seen) = client { respond("ok") }
+        val wav = ByteArray(2000) { it.toByte() }
+        api.post("/v1/attempt") {
+            contentType(io.ktor.http.ContentType.parse("audio/wav"))
+            setBody(wav)
+        }
+        val sent = seen.single()
+        assertEquals("audio/wav", sent.body.contentType.toString())
+        assertEquals(2000L, sent.body.contentLength)
+        assertEquals("Bearer tok", sent.headers[HttpHeaders.Authorization])
+
+        api.get("/v1/tests") { parameter("exam", "ielts"); parameter("exam", "toefl") }
+        assertEquals(listOf("ielts", "toefl"), seen.last().url.parameters.getAll("exam"))
     }
 
     @Test
