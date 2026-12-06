@@ -1,7 +1,11 @@
 package app.examelon.server
 
-import app.examelon.server.admin.AdminDeps
+import io.ktor.server.plugins.callid.CallId
+import io.ktor.server.plugins.callid.callId
 import app.examelon.server.admin.adminRoutes
+import app.examelon.server.listening.listeningRoutes
+import app.examelon.server.listenrepeat.listenRepeatRoutes
+import app.examelon.server.admin.AdminDeps
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SupabaseAuthConfig
@@ -9,7 +13,6 @@ import app.examelon.server.auth.authUser
 import app.examelon.server.auth.supabaseJwt
 import app.examelon.server.db.ListeningRepository
 import app.examelon.server.listening.ListeningService
-import app.examelon.server.listening.listeningRoutes
 import app.examelon.server.platform.InvalidInput
 import app.examelon.server.platform.NotFound
 import app.examelon.server.platform.ServerProblem
@@ -19,7 +22,6 @@ import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.listenrepeat.WhisperCliTranscriber
 import app.examelon.server.listenrepeat.ListenRepeatService
-import app.examelon.server.listenrepeat.listenRepeatRoutes
 import app.examelon.shared.api.HealthResponse
 import app.examelon.shared.api.MeResponse
 import io.ktor.http.HttpHeaders
@@ -85,6 +87,14 @@ fun Application.module(
         }
     }
     install(ContentNegotiation) { json() }
+    install(CallId) {
+        // One id per request, echoed in X-Request-Id so a learner's report can be matched to a log line.
+        // An id sent by a client is kept only when it is short and plain: it ends up in our logs.
+        retrieveFromHeader(HttpHeaders.XRequestId)
+        generate { java.util.UUID.randomUUID().toString() }
+        verify { it.length in 8..64 && it.all { c -> c.isLetterOrDigit() || c == '-' } }
+        replyToHeader(HttpHeaders.XRequestId)
+    }
     install(StatusPages) {
         // One error shape for the apps, and nothing about the server's insides in it. Details go to the log only.
         exception<NotFound> { call, e -> call.respond(HttpStatusCode.NotFound, ApiError(e.message.orEmpty())) }
@@ -102,7 +112,7 @@ fun Application.module(
         exception<ContentTransformationException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
         exception<Throwable> { call, cause ->
             if (cause is CancellationException) throw cause
-            call.application.environment.log.error("Unhandled error: ${call.request.local.method.value} ${call.request.local.uri}", cause)
+            call.application.environment.log.error("Unhandled error [${call.callId}]: ${call.request.local.method.value} ${call.request.local.uri}", cause)
             call.respond(HttpStatusCode.InternalServerError, ApiError("Something went wrong on the server"))
         }
     }
