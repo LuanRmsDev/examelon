@@ -36,7 +36,7 @@ app/examelon/server/
 
 ### Rules
 
-1. **Routes stay thin.** If a route function needs more than parse → one service call → respond, move the rest into a service. (The listening routes break this today: see deviations.)
+1. **Routes stay thin.** If a route function needs more than parse → one service call → respond, move the rest into a service.
 2. **API types come from `shared/`.** Never serialize a database row or an internal class to the client. Changes to a DTO are additive only: apps in the wild are older than the server.
 3. **One error model.** Services throw a small set of domain exceptions (not found, invalid, conflict, forbidden). One `StatusPages` handler turns them into `ApiError(error)` JSON with the right status. Unknown exceptions are logged with a request id and answered as a fixed `500` message, never with exception text.
 4. **Validate at the edge, enforce in the service.** The route checks size and shape; the service checks the business rule. Never trust a client for a score, a price, a role, or a user id.
@@ -89,8 +89,8 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 
 Tracked with severity in `../docs/engineering/security-review.md`. Architecture deviations:
 
-1. ~~`ListeningRoutes` held business logic~~ **Done**: `listening/ListeningService.kt` holds the rules and `ListeningRoutes.kt` only translates HTTP. Copy this split. `listenrepeat/ListenRepeatRoutes.kt` still scores inside the route (it needs a `ListenRepeatService`).
+1. ~~Routes held business logic~~ **Done** for listening and list-and-repeat: `ListeningService` and `ListenRepeatService` hold the rules and the `*Routes.kt` files only translate HTTP. Copy this split.
 2. ~~`ApiError` in `listenrepeat/`~~ **Done**: `platform/Errors.kt` has `ApiError` and the domain exceptions (`NotFound`, `InvalidInput`, `ServerProblem`) that `StatusPages` maps to statuses.
-3. `admin/AdminRoutes.kt` (about 480 lines) mixes session handling, CSRF, multipart parsing and routes. Split into `AdminAuthRoutes`, `AdminDataRoutes` and a `MultipartForms` helper.
-4. Services for list-and-repeat and the admin (`ListenRepeatAdmin`, `ListeningAdmin`) already exist and are the model to follow, but they live in `admin/`; they belong to their feature's package.
-5. No request id on logs or errors yet (Ktor `CallId` plugin).
+3. ~~`admin/AdminRoutes.kt` was one 480-line file~~ **Done**: `AdminRoutes` (pages, headers), `AdminAuthRoutes`, `AdminDataRoutes`, `AdminCall` (cookies, CSRF, the `admin { }` guard) and `MultipartForms`.
+4. ~~Admin services lived in `admin/`~~ **Done**: `ListenRepeatAdmin` is in `listenrepeat/`, `ListeningAdmin` in `listening/`. Still named `*Admin`, not yet behind repository ports of their own.
+5. ~~No request id~~ **Done**: Ktor `CallId` sets `X-Request-Id` on every answer (a client's own id is kept only if short and plain) and the unhandled-error logs carry it. The `ApiError` body does not include it yet.

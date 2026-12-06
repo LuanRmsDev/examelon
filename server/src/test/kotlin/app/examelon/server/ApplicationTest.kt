@@ -116,6 +116,17 @@ class ApplicationTest {
     }
 
     @Test
+    fun everyAnswerCarriesARequestId() = testApplication {
+        app()
+        val generated = client.get("/health").headers["X-Request-Id"]
+        assertTrue(!generated.isNullOrBlank())
+        assertEquals("abc-12345678", client.get("/health") { header("X-Request-Id", "abc-12345678") }.headers["X-Request-Id"])
+        // A client-supplied id with odd characters is not trusted: it would end up in the logs.
+        val replaced = client.get("/health") { header("X-Request-Id", "bad id\t<x>") }.headers["X-Request-Id"]
+        assertTrue(!replaced.isNullOrBlank() && replaced.all { it.isLetterOrDigit() || it == '-' })
+    }
+
+    @Test
     fun meReturnsUserForValidToken() = testApplication {
         app()
         val response = client.get("/v1/me") { bearerAuth(token()) }

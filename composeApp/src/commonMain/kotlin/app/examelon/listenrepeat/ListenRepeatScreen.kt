@@ -1,5 +1,7 @@
 package app.examelon.listenrepeat
 
+import org.koin.core.parameter.parametersOf
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -41,15 +43,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
-import app.examelon.AppContainer
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.audio.rememberAudioRecorder
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
 import app.examelon.shared.api.FilterOptions
-import app.examelon.storage.rememberKeyValueStore
 import app.examelon.shared.api.Rating
 import app.examelon.shared.api.WordResult
 import app.examelon.shared.api.WordStatus
@@ -76,10 +75,9 @@ import app.examelon.ui.theme.Space
 
 @Composable
 fun ListenRepeatScreen(defaultAccents: Set<String>, onBack: () -> Unit) {
-    val store = rememberKeyValueStore()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
-    val viewModel = viewModel(key = "listen-repeat") { ListenRepeatViewModel(AppContainer.listenRepeatBackend(store), defaultAccents) }
+    val viewModel = koinViewModel<ListenRepeatViewModel>(parameters = { parametersOf(defaultAccents) })
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) {
         viewModel.onIntent(ListenRepeatIntent.Open)

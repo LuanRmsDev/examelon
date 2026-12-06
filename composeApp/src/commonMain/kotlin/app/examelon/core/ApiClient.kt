@@ -1,0 +1,85 @@
+package app.examelon.core
+
+import io.ktor.client.HttpClient
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.client.network.sockets.SocketTimeoutException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.request
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpMethod
+import io.ktor.http.isSuccess
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+/** The one JSON configuration of the app: older apps meet newer servers, so unknown fields are ignored. */
+val ApiJson = Json { ignoreUnknownKeys = true }
+
+/**
+ * The app's only HTTP client for the Examelon server. It owns the timeouts, the JSON setup, the bearer token (added here
+ * and nowhere else) and the translation of every failure into an [ApiException] the learner can read.
+ *
+ * @param accessToken the signed-in learner's token, or null when nobody is signed in.
+ */
+class ApiClient(
+    val baseUrl: String,
+    private val accessToken: suspend () -> String?,
+    private val http: HttpClient = defaultHttpClient(),
+) {
+    val json: Json = ApiJson
+
+    /** [auth] false leaves the token off (public endpoints). */
+    suspend fun get(path: String, auth: Boolean = true, build: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Get, path, auth, build)
+
+    suspend fun post(path: String, auth: Boolean = true, build: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Post, path, auth, build)
+
+    private suspend fun execute(method: HttpMethod, path: String, auth: Boolean, build: HttpRequestBuilder.() -> Unit): HttpResponse {
+        val token = if (auth) accessToken() ?: throw ApiException("Your session has expired. Sign in again.") else null
+        val response = try {
+            http.request("$baseUrl$path") {
+                this.method = method
+                token?.let { bearerAuth(it) }
+                build()
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: HttpRequestTimeoutException) {
+            throw ApiException(SLOW)
+        } catch (e: ConnectTimeoutException) {
+            throw ApiException(SLOW)
+        } catch (e: SocketTimeoutException) {
+            throw ApiException(SLOW)
+        } catch (e: Throwable) {
+            // Throwable, not Exception: on the web Ktor reports a blocked or failed fetch as a kotlin.Error (JsError).
+            println("Examelon API request failed: $e")
+            throw ApiException("Can't reach the Examelon server. Check your connection and try again.")
+        }
+        if (!response.status.isSuccess()) {
+            val message = runCatching { json.parseToJsonElement(response.bodyAsText()).jsonObject["error"]?.jsonPrimitive?.content }.getOrNull()
+            throw ApiException(message ?: "Something went wrong (${response.status.value}). Try again.")
+        }
+        return response
+    }
+
+    private companion object {
+        const val SLOW = "This is taking longer than expected. Try again in a moment."
+    }
+}
+
+fun defaultHttpClient(): HttpClient = HttpClient {
+    install(ContentNegotiation) { json(ApiJson) }
+    install(HttpTimeout) {
+        connectTimeoutMillis = 15_000
+        socketTimeoutMillis = 30_000
+        requestTimeoutMillis = 45_000
+    }
+}

@@ -1,0 +1,161 @@
+package app.examelon.navigation
+
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.dialog
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import app.examelon.auth.Account
+import app.examelon.listenrepeat.ListenRepeatScreen
+import app.examelon.listening.ListeningScreen
+import app.examelon.listening.listeningExamCodes
+import app.examelon.screens.AppShell
+import app.examelon.screens.Goal
+import app.examelon.screens.HomeScreen
+import app.examelon.screens.LISTEN_AND_SPEAK
+import app.examelon.screens.PracticeScreen
+import app.examelon.screens.ProfileScreen
+import app.examelon.screens.TestsScreen
+import app.examelon.screens.YourDetails
+import app.examelon.screens.greetingFor
+import app.examelon.settings.SettingsIntent
+import app.examelon.settings.SettingsScreen
+import app.examelon.settings.SettingsState
+import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.SkillKind
+import app.examelon.ui.components.Tab
+import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Space
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
+
+/** What the signed-in app needs from the layers above it. */
+class SignedInActions(
+    val onSettings: (SettingsIntent) -> Unit,
+    val onLogOut: () -> Unit,
+    val onDeleteAccount: suspend () -> Unit,
+)
+
+/**
+ * The signed-in app's navigation: one back stack for the four tabs and the full-screen flows that sit on top of them.
+ * Screens never call the controller; they get lambdas from here, so a screen can be previewed and tested without one.
+ */
+@Composable
+fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions) {
+    val nav = rememberNavController()
+    BindBrowserHistory(nav)
+    NavHost(nav, startDestination = HomeRoute) {
+        tab<HomeRoute>(nav, Tab.Home) {
+            val hour = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour }
+            HomeScreen(
+                greeting = greetingFor(hour, account.firstName),
+                placement = null, // No placement test yet, so Home shows the new-user state.
+                goal = Goal(),
+                onStartPlacement = { nav.comingSoon("The placement test") },
+                onOpenTests = { nav.openTab(Tab.Tests) },
+                onOpenPractice = { nav.openTab(Tab.Practice) },
+                onPracticeSkill = {
+                    if (it == SkillKind.Listening) nav.navigate(ListeningRoute())
+                    else nav.comingSoon("Practice for ${it.label.lowercase()}")
+                },
+            )
+        }
+        tab<TestsRoute>(nav, Tab.Tests) {
+            TestsScreen(targetExam = null, onOpenExam = { name ->
+                val codes = listeningExamCodes(name)
+                if (codes != null) nav.navigate(ListeningRoute(codes, "$name · Listening")) else nav.comingSoon("The $name mock test")
+            })
+        }
+        tab<PracticeRoute>(nav, Tab.Practice) {
+            PracticeScreen(onOpen = {
+                when (it.id) {
+                    LISTEN_AND_SPEAK -> nav.navigate(ListenRepeatRoute)
+                    SkillKind.Listening.name -> nav.navigate(ListeningRoute())
+                    else -> nav.comingSoon("${it.name} practice")
+                }
+            })
+        }
+        tab<ProfileRoute>(nav, Tab.Profile) {
+            ProfileScreen(
+                account = account,
+                details = YourDetails(),
+                themeMode = settings.themeMode,
+                onThemeChange = { actions.onSettings(SettingsIntent.ChooseTheme(it)) },
+                onOpenPracticeSettings = { nav.navigate(PracticeSettingsRoute) },
+                onOpenLegal = { nav.comingSoon(it) },
+                onLogOut = actions.onLogOut,
+                onDeleteAccount = actions.onDeleteAccount,
+            )
+        }
+
+        composable<ListeningRoute> { entry ->
+            val route = entry.toRoute<ListeningRoute>()
+            ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() })
+        }
+        composable<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
+        composable<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
+
+        dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->
+            ComingSoonDialog(entry.toRoute<ComingSoonRoute>().name, onDismiss = { nav.popBackStack() })
+        }
+    }
+}
+
+/** A tab: the shell around the screen, no animation between tabs. */
+private inline fun <reified T : Any> NavGraphBuilder.tab(nav: NavHostController, tab: Tab, crossinline content: @Composable (NavBackStackEntry) -> Unit) {
+    composable<T>(
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+        popEnterTransition = { EnterTransition.None },
+        popExitTransition = { ExitTransition.None },
+    ) { entry ->
+        AppShell(selected = tab, onSelect = nav::openTab) { content(entry) }
+    }
+}
+
+/** Switching tabs keeps one entry per tab and Back returns to Home, as on every tabbed app. */
+private fun NavHostController.openTab(tab: Tab) {
+    navigate(tab.route) {
+        popUpTo(HomeRoute) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+private fun NavHostController.comingSoon(name: String) = navigate(ComingSoonRoute(name))
+
+@Composable
+private fun ComingSoonDialog(name: String, onDismiss: () -> Unit) {
+    val c = Examelon.colors
+    Surface(
+        modifier = Modifier.widthIn(max = 360.dp).padding(Space.s4),
+        shape = RoundedCornerShape(16.dp),
+        color = c.surface,
+    ) {
+        Column(Modifier.padding(Space.s6).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.Start) {
+            Text("Coming soon", style = Examelon.type.heading2, color = c.ink)
+            Text("$name isn’t ready yet.", style = Examelon.type.body, color = c.inkMuted)
+            ExButton("OK", onDismiss)
+        }
+    }
+}

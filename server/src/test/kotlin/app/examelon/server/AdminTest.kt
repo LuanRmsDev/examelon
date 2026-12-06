@@ -10,8 +10,8 @@ import app.examelon.server.admin.Enrollment
 import app.examelon.server.admin.GoTrue
 import app.examelon.server.admin.GoTrueFactor
 import app.examelon.server.admin.GoTrueSession
-import app.examelon.server.admin.ListenRepeatAdmin
-import app.examelon.server.admin.ListeningAdmin
+import app.examelon.server.listenrepeat.ListenRepeatAdmin
+import app.examelon.server.listening.ListeningAdmin
 import app.examelon.server.db.JdbcListeningRepository
 import app.examelon.server.admin.SystemDto
 import app.examelon.server.auth.SupabaseAuthConfig

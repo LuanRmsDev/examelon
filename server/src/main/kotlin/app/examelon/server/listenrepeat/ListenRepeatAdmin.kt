@@ -1,5 +1,12 @@
-package app.examelon.server.admin
+package app.examelon.server.listenrepeat
 
+import app.examelon.server.admin.AdminException
+import app.examelon.server.admin.DeleteResponse
+import app.examelon.server.admin.ClipDto
+import app.examelon.server.admin.CountDto
+import app.examelon.server.admin.FeatureCard
+import app.examelon.server.admin.FeatureSummary
+import app.examelon.server.admin.EditRequest
 import app.examelon.server.db.AuditLog
 import app.examelon.server.db.ClipAdminRepository
 import app.examelon.server.db.ClipQuery
@@ -22,8 +29,6 @@ import java.time.Clock
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicReference
 
-/** A refusal with the HTTP status to answer and a message that is safe to show to the admin. */
-class AdminException(val status: HttpStatusCode, message: String) : Exception(message)
 
 private fun bad(message: String): Nothing = throw AdminException(HttpStatusCode.BadRequest, message)
 private fun conflict(message: String): Nothing = throw AdminException(HttpStatusCode.Conflict, message)

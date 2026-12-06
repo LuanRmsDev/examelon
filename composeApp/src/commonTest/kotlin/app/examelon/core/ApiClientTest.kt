@@ -1,0 +1,70 @@
+package app.examelon.core
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.respondError
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
+
+class ApiClientTest {
+    private fun client(token: String? = "tok", handler: suspend io.ktor.client.engine.mock.MockRequestHandleScope.(io.ktor.client.request.HttpRequestData) -> io.ktor.client.request.HttpResponseData): Pair<ApiClient, MutableList<io.ktor.client.request.HttpRequestData>> {
+        val seen = mutableListOf<io.ktor.client.request.HttpRequestData>()
+        val http = HttpClient(MockEngine { request -> seen += request; handler(request) }) { install(ContentNegotiation) { json(ApiJson) } }
+        return ApiClient("https://api.test", { token }, http) to seen
+    }
+
+    @Test
+    fun addsTheTokenInOnePlaceAndBuildsTheUrlFromTheBase() = runTest {
+        val (api, seen) = client { respond("ok") }
+        assertEquals("ok", api.get("/v1/x").bodyAsText())
+        assertEquals("https://api.test/v1/x", seen.single().url.toString())
+        assertEquals("Bearer tok", seen.single().headers[HttpHeaders.Authorization])
+        assertEquals(HttpMethod.Get, seen.single().method)
+    }
+
+    @Test
+    fun publicCallsCarryNoToken() = runTest {
+        val (api, seen) = client { respond("ok") }
+        api.get("/v1/public", auth = false)
+        assertNull(seen.single().headers[HttpHeaders.Authorization])
+    }
+
+    @Test
+    fun withoutASessionASignedInCallFailsBeforeTheNetwork() = runTest {
+        val (api, seen) = client(token = null) { respond("ok") }
+        val e = assertFailsWith<ApiException> { api.post("/v1/x") }
+        assertEquals("Your session has expired. Sign in again.", e.message)
+        assertEquals(0, seen.size)
+    }
+
+    @Test
+    fun theServersMessageIsWhatTheLearnerSees() = runTest {
+        val (api, _) = client {
+            respond("""{"error":"Unknown test"}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        assertEquals("Unknown test", assertFailsWith<ApiException> { api.get("/v1/x") }.message)
+    }
+
+    @Test
+    fun anErrorWithoutAMessageStillSaysWhatHappened() = runTest {
+        val (api, _) = client { respondError(HttpStatusCode.BadGateway) }
+        assertEquals("Something went wrong (502). Try again.", assertFailsWith<ApiException> { api.get("/v1/x") }.message)
+    }
+
+    @Test
+    fun anUnreachableServerIsReportedInPlainWords() = runTest {
+        val (api, _) = client { throw RuntimeException("boom") }
+        assertEquals("Can't reach the Examelon server. Check your connection and try again.", assertFailsWith<ApiException> { api.get("/v1/x") }.message)
+    }
+}

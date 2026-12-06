@@ -7,8 +7,8 @@ import app.examelon.server.admin.AdminTokenVerifier
 import app.examelon.server.admin.AttemptLimiter
 import app.examelon.server.admin.CheckDto
 import app.examelon.server.admin.HttpGoTrue
-import app.examelon.server.admin.ListenRepeatAdmin
-import app.examelon.server.admin.ListeningAdmin
+import app.examelon.server.listenrepeat.ListenRepeatAdmin
+import app.examelon.server.listening.ListeningAdmin
 import app.examelon.server.admin.SystemDto
 import app.examelon.server.auth.SessionCheck
 import app.examelon.server.auth.SupabaseAuthConfig

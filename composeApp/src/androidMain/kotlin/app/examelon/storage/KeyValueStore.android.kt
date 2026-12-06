@@ -1,9 +1,6 @@
 package app.examelon.storage
 
 import android.content.Context
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 
 private class PreferencesStore(context: Context) : KeyValueStore {
     private val prefs = context.getSharedPreferences("examelon", Context.MODE_PRIVATE)
@@ -12,8 +9,5 @@ private class PreferencesStore(context: Context) : KeyValueStore {
     override fun remove(key: String) = prefs.edit().remove(key).apply()
 }
 
-@Composable
-actual fun rememberKeyValueStore(): KeyValueStore {
-    val context = LocalContext.current.applicationContext
-    return remember(context) { PreferencesStore(context) }
-}
+/** The store for this app; made once, by the `Application`. */
+fun androidKeyValueStore(context: Context): KeyValueStore = PreferencesStore(context.applicationContext)

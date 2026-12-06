@@ -1,0 +1,148 @@
+package app.examelon.server.admin
+
+import app.examelon.server.listenrepeat.NewClip
+import app.examelon.server.db.ClipQuery
+import app.examelon.server.db.ClipSort
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.ApplicationCall
+import io.ktor.server.request.receive
+import io.ktor.server.response.respond
+import io.ktor.server.response.respondBytes
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.delete
+import io.ktor.server.routing.get
+import io.ktor.server.routing.patch
+import io.ktor.server.routing.post
+import io.ktor.server.routing.put
+import io.ktor.server.routing.route
+
+/** The hand-written OpenAPI description of every endpoint, shown by Swagger UI at /admin/docs. */
+private val openApiYaml: ByteArray by lazy {
+    requireNotNull(AdminDeps::class.java.classLoader.getResourceAsStream("admin/openapi.yaml")) { "admin/openapi.yaml is missing" }.use { it.readBytes() }
+}
+
+internal fun Route.dataRoutes(d: AdminDeps) {
+    val lr = d.listenRepeat
+
+    get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
+    get("/features") { call.admin(d) { call.respond(listOf(lr.card())) } }
+    get("/system") { call.admin(d) { call.respond(d.system()) } }
+    get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
+
+    get("/audit") {
+        call.admin(d) {
+            val q = call.request.queryParameters
+            val page = d.audit.list(q["page"]?.toIntOrNull() ?: 1, q["pageSize"]?.toIntOrNull() ?: 50, q["action"]?.take(64))
+            call.respond(AuditPageDto(page.items.map { AuditEntryDto(it.id, it.at.toString(), it.actor, it.action, it.target, it.detail, it.ip) }, page.total, page.page, page.pageSize))
+        }
+    }
+
+    d.listening?.let { la ->
+        route("/listening") {
+            get("/tests") { call.admin(d) { call.respond(la.tests()) } }
+            get("/passages") { call.admin(d) { call.respond(la.passages()) } }
+
+            post("/import") {
+                call.admin(d) { who ->
+                    val form = call.readBundleForm()
+                    val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Choose listening.json")
+                    call.respond(HttpStatusCode.Created, la.import(who.email, call.clientIp(), bundle, form.audio, form.status))
+                }
+            }
+
+            patch("/tests/{id}/status") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(la.setTestStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+
+            patch("/passages/{id}/status") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(la.setPassageStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+        }
+    }
+
+    route("/listen-repeat") {
+        get("/summary") { call.admin(d) { call.respond(lr.summary()) } }
+        get("/accents") { call.admin(d) { call.respond(lr.accents()) } }
+
+        get("/clips") {
+            call.admin(d) {
+                val q = call.request.queryParameters
+                val sort = ClipSort.entries.firstOrNull { it.name.equals(q["sort"], ignoreCase = true) } ?: ClipSort.ID
+                val page = lr.list(
+                    ClipQuery(
+                        text = q["q"]?.take(100), accent = q["accent"]?.take(64), length = q["length"]?.lowercase()?.takeIf { it in setOf("short", "medium", "long") },
+                        active = q["active"]?.let { it == "true" }.takeIf { q["active"] in setOf("true", "false") },
+                        sort = sort, descending = q["dir"] == "desc", page = q["page"]?.toIntOrNull() ?: 1, pageSize = q["pageSize"]?.toIntOrNull() ?: 25,
+                    ),
+                )
+                call.respond(ClipPageDto(page.items, page.total, page.page, page.pageSize))
+            }
+        }
+
+        post("/clips") {
+            call.admin(d) { who ->
+                val form = call.readForm()
+                val audio = form.file ?: throw AdminException(HttpStatusCode.BadRequest, "Choose an MP3 file")
+                val created = lr.create(
+                    who.email, call.clientIp(),
+                    NewClip(audio, form.fileName, form.fields["text"].orEmpty(), form.fields["accent"].orEmpty(), form.fields["license"]?.ifBlank { null },
+                        form.fields["source"]?.ifBlank { null }, form.fields["allowDuplicateText"] == "true"),
+                )
+                call.respond(HttpStatusCode.Created, created)
+            }
+        }
+
+        patch("/clips/{id}") {
+            call.admin(d) { who ->
+                val body = runCatching { call.receive<EditRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                call.respond(lr.edit(who.email, call.clientIp(), call.clipId(), body))
+            }
+        }
+
+        put("/clips/{id}/audio") {
+            call.admin(d) { who ->
+                val audio = call.readForm().file ?: throw AdminException(HttpStatusCode.BadRequest, "Choose an MP3 file")
+                call.respond(lr.replaceAudio(who.email, call.clientIp(), call.clipId(), audio))
+            }
+        }
+
+        post("/clips/active") {
+            call.admin(d) { who ->
+                val body = runCatching { call.receive<BulkActiveRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                body.ids.forEach { requireClipId(it) }
+                call.respond(BulkActiveResponse(lr.setActive(who.email, call.clientIp(), body.ids, body.active)))
+            }
+        }
+
+        delete("/clips/{id}") {
+            call.admin(d) { who ->
+                val id = call.clipId()
+                // Deleting is final, so the id must be typed back in the confirmation header.
+                if (call.request.headers["X-Confirm-Delete"] != id) throw AdminException(HttpStatusCode.PreconditionFailed, "Type the clip id to confirm the deletion")
+                call.respond(lr.delete(who.email, call.clientIp(), id))
+            }
+        }
+
+        post("/refresh") {
+            call.admin(d) { who -> call.respond(mapOf("clips" to lr.refreshCatalog(who.email, call.clientIp()))) }
+        }
+    }
+}
+
+private fun requireClipId(id: String) {
+    if (!Regex("^[a-z0-9][a-z0-9-]{0,63}$").matches(id)) throw AdminException(HttpStatusCode.BadRequest, "Invalid clip id")
+}
+
+private fun ApplicationCall.clipId(): String = (parameters["id"] ?: "").also(::requireClipId)
+
+private fun ApplicationCall.contentId(): String = (parameters["id"] ?: "").also {
+    if (!app.examelon.server.listening.ListeningBundle.ID.matches(it)) throw AdminException(HttpStatusCode.BadRequest, "Invalid id")
+}
+
