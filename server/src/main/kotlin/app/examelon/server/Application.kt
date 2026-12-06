@@ -8,7 +8,11 @@ import app.examelon.server.auth.SupabaseAuthConfig
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.supabaseJwt
 import app.examelon.server.db.ListeningRepository
+import app.examelon.server.listening.ListeningService
 import app.examelon.server.listening.listeningRoutes
+import app.examelon.server.platform.InvalidInput
+import app.examelon.server.platform.NotFound
+import app.examelon.server.platform.ServerProblem
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.listenrepeat.WhisperCliTranscriber
@@ -23,7 +27,7 @@ import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.plugins.ContentTransformationException
 import kotlinx.coroutines.CancellationException
-import app.examelon.server.listenrepeat.ApiError
+import app.examelon.server.platform.ApiError
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
@@ -79,6 +83,9 @@ fun Application.module(
     install(ContentNegotiation) { json() }
     install(StatusPages) {
         // One error shape for the apps, and nothing about the server's insides in it. Details go to the log only.
+        exception<NotFound> { call, e -> call.respond(HttpStatusCode.NotFound, ApiError(e.message.orEmpty())) }
+        exception<InvalidInput> { call, e -> call.respond(HttpStatusCode.BadRequest, ApiError(e.message.orEmpty())) }
+        exception<ServerProblem> { call, e -> call.respond(HttpStatusCode.InternalServerError, ApiError(e.message.orEmpty())) }
         exception<BadRequestException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
         exception<ContentTransformationException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
         exception<Throwable> { call, cause ->
@@ -111,7 +118,7 @@ fun Application.module(
         }
         route("/v1") {
             listenRepeatRoutes(clips, transcriber, limits)
-            if (listening != null) listeningRoutes(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, limits)
+            if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }), limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser
