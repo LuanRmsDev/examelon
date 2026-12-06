@@ -27,7 +27,7 @@ Six lower-severity items were fixed in this change. Four medium/low items remain
 | 11 | Low | **Open.** Container build trusts moving targets: base images by tag, the Whisper model downloaded from Hugging Face `main` with no checksum, `whisper.cpp` cloned by tag. GitHub Actions are pinned by tag, not commit. | Pin image digests, verify the model's SHA-256 in the Dockerfile (needs the real hash from a build you trust), and pin Actions by commit SHA (Dependabot keeps them current). |
 | 12 | Info | Rate limiters and admin sessions are in memory: a restart clears them. Fine for one VM. They must move to a shared store before a second API instance is run. | None now. |
 | 13 | Info | Recordings of unpublished listening content are on the public CDN under `listening/audio/<id>-<8 hex>.mp3`: not guessable, but not secret. Transcripts and keys are only in the database. | Do not upload confidential material before it is published. |
-| 14 | Info | `replaysUsed` and `durationSec` in a submission come from the app and are stored unbounded (only floored at 0). They never affect scoring. | Cap them when convenient. |
+| 14 | Info | `replaysUsed` and `durationSec` in a submission come from the app. They never affect scoring. | **Fixed**: capped to sane bounds in `ListeningService.submit`. |
 
 ## Verified as sound
 

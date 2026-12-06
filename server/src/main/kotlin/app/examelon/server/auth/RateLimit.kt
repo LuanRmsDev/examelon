@@ -1,6 +1,6 @@
 package app.examelon.server.auth
 
-import app.examelon.server.listenrepeat.ApiError
+import app.examelon.server.platform.ApiError
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
