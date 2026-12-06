@@ -1,5 +1,7 @@
 package app.examelon
 
+import app.examelon.auth.AuthRepository
+import app.examelon.auth.SupabaseAuthRepository
 import app.examelon.listening.ListeningApi
 import app.examelon.listening.ListeningBackend
 import app.examelon.listenrepeat.ListenRepeatApi
@@ -11,6 +13,7 @@ import app.examelon.storage.KeyValueStore
  * own (see composeApp/CLAUDE.md, "Dependency injection"). Replace with Koin modules when Koin is added.
  */
 object AppContainer {
+    val authRepository: AuthRepository by lazy { SupabaseAuthRepository() }
     val listeningBackend: ListeningBackend by lazy { ListeningApi() }
 
     private var listenRepeat: ListenRepeatBackend? = null

@@ -81,6 +81,5 @@ These predate this document. Do not copy them. When you touch one of these areas
 
 1. ~~`listening/`, `listenrepeat/`~~ **Migrated** (`*Contract`, `*ViewModel`, `*Screen`, ViewModel tests): the reference implementations to copy. Audio hardware (player, microphone) stays in the Route composable; the ViewModel asks for it with Effects and gets the outcome back as Intents, and a screen recreated mid-recording is reported as interrupted instead of left hanging.
 2. `ListeningApi` and `ListenRepeatApi` each still own an `HttpClient` (one shared client with the token added in one place is the target). `ApiException` lives in `core/`; `AppContainer` builds both backends and `SettingsScreen` uses it.
-3. `settings/UserSettings.kt` and `auth/AuthScreen.kt`: state held in the composable/class with Compose state. Move to ViewModel + MVI.
-4. `App.kt`: navigation as booleans and pairs in `remember`; global `val supabase`. Move to Navigation Compose and DI.
-5. ViewModel tests for `settings` and `auth` when they are migrated (listening and listenrepeat have them).
+3. ~~`settings/`, `auth/`~~ **Migrated** (`SettingsStorage` + `SettingsViewModel` held by the app, `AuthRepository` + `AuthViewModel`, with tests).
+4. `App.kt`: navigation as booleans and pairs in `remember`; global `val supabase` (used by `App.kt`, `Account.kt` and the APIs). Move to Navigation Compose and DI. With item 2, this is what is left on the client.

@@ -48,7 +48,6 @@ import app.examelon.audio.rememberAudioPlayer
 import app.examelon.audio.rememberAudioRecorder
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
-import app.examelon.settings.UserSettings
 import app.examelon.shared.api.FilterOptions
 import app.examelon.storage.rememberKeyValueStore
 import app.examelon.shared.api.Rating
@@ -76,11 +75,10 @@ import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 
 @Composable
-fun ListenRepeatScreen(settings: UserSettings, onBack: () -> Unit) {
+fun ListenRepeatScreen(defaultAccents: Set<String>, onBack: () -> Unit) {
     val store = rememberKeyValueStore()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
-    val defaultAccents = settings.defaultAccents
     val viewModel = viewModel(key = "listen-repeat") { ListenRepeatViewModel(AppContainer.listenRepeatBackend(store), defaultAccents) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) {

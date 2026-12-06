@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,10 +48,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import app.examelon.AppConfig
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.examelon.AppContainer
 import app.examelon.shared.auth.CredentialsError
 import app.examelon.shared.auth.MIN_PASSWORD_LENGTH
-import app.examelon.shared.auth.validateCredentials
 import app.examelon.ui.components.AlertMark
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.ExamelonLogo
@@ -61,71 +61,26 @@ import app.examelon.ui.components.QuietAction
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
-import io.github.jan.supabase.auth.auth
-import io.github.jan.supabase.auth.providers.builtin.Email
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
 
 // TODO: move strings to resources (i18n-ready, decision 3).
 
 /** Email and password sign-in and sign-up: centered logo, two fields, one action. Google and Apple buttons come later. */
 @Composable
 fun AuthScreen() {
+    val viewModel = viewModel { AuthViewModel(AppContainer.authRepository) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    AuthContent(state, viewModel::onIntent)
+}
+
+/** The screen itself: draws [state] and reports what the learner does as intents. */
+@Composable
+fun AuthContent(state: AuthState, onIntent: (AuthIntent) -> Unit) {
     val c = Examelon.colors
     val focus = LocalFocusManager.current
-
-    var isSignUp by remember { mutableStateOf(false) }
-    // The "Forgot password?" step: only an email field, and a link is sent to it.
-    var isForgot by remember { mutableStateOf(false) }
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var fieldErrors by remember { mutableStateOf(emptyList<CredentialsError>()) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var notice by remember { mutableStateOf<String?>(null) }
-    var loading by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-
-    fun submit() {
-        if (loading) return
-        error = null
-        notice = null
-        fieldErrors = validateCredentials(email, if (isForgot) "-" else password, isSignUp && !isForgot)
-        if (fieldErrors.isNotEmpty()) return
-        val address = email.trim()
-        loading = true
-        scope.launch {
-            try {
-                if (isForgot) {
-                    supabase.auth.resetPasswordForEmail(address, redirectUrl = AppConfig.PASSWORD_RESET_URL)
-                    // Same answer whether or not the address has an account, so this can't be used to find out who does.
-                    notice = "If $address has an Examelon account, we sent a link to reset the password. It works for an hour."
-                } else if (isSignUp) {
-                    supabase.auth.signUpWith(Email, redirectUrl = AppConfig.EMAIL_CONFIRMED_URL) {
-                        this.email = address
-                        this.password = password
-                    }
-                    // With email confirmation on, sign-up returns no session until the link is clicked.
-                    if (supabase.auth.currentSessionOrNull() == null) {
-                        notice = "Check your inbox at $address and tap the link to confirm your account. Then sign in."
-                        isSignUp = false
-                        password = ""
-                    }
-                } else {
-                    supabase.auth.signInWith(Email) {
-                        this.email = address
-                        this.password = password
-                    }
-                }
-                // On success the session status changes and App() shows the signed-in screen.
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Throwable) {
-                error = e.authMessage()
-            } finally {
-                loading = false
-            }
-        }
-    }
+    val isForgot = state.mode == AuthMode.FORGOT
+    val isSignUp = state.mode == AuthMode.SIGN_UP
+    val loading = state.loading
+    val submit = { onIntent(AuthIntent.Submit) }
 
     Box(Modifier.fillMaxSize().background(c.canvas)) {
         Column(
@@ -140,14 +95,14 @@ fun AuthScreen() {
                 ExamelonLogo(height = 32.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
                 Spacer(Modifier.height(Space.s8))
 
-                val emailError = fieldErrors.firstOrNull { it == CredentialsError.EmailMissing || it == CredentialsError.EmailInvalid }
+                val emailError = state.fieldErrors.firstOrNull { it == CredentialsError.EmailMissing || it == CredentialsError.EmailInvalid }
                 if (isForgot) {
                     Text("Reset your password", style = Examelon.type.heading2, color = c.ink)
                     Text("Enter the email you signed up with and we'll send you a link to choose a new password.", style = Examelon.type.body, color = c.inkMuted)
                 }
                 ExTextField(
-                    value = email,
-                    onValueChange = { email = it },
+                    value = state.email,
+                    onValueChange = { onIntent(AuthIntent.EmailChanged(it)) },
                     label = "Email",
                     labelInside = true,
                     error = emailError?.message(),
@@ -157,10 +112,10 @@ fun AuthScreen() {
                 )
 
                 if (!isForgot) {
-                    val passwordError = fieldErrors.firstOrNull { it == CredentialsError.PasswordMissing || it == CredentialsError.PasswordTooShort }
+                    val passwordError = state.fieldErrors.firstOrNull { it == CredentialsError.PasswordMissing || it == CredentialsError.PasswordTooShort }
                     ExTextField(
-                        value = password,
-                        onValueChange = { password = it },
+                        value = state.password,
+                        onValueChange = { onIntent(AuthIntent.PasswordChanged(it)) },
                         label = "Password",
                         labelInside = true,
                         error = passwordError?.message(),
@@ -176,26 +131,21 @@ fun AuthScreen() {
                     if (!isSignUp) {
                         QuietAction(
                             text = "Forgot password?",
-                            onClick = { fieldErrors = emptyList(); error = null; notice = null; isForgot = true },
+                            onClick = { onIntent(AuthIntent.ForgotPassword) },
                             enabled = !loading,
                             modifier = Modifier.align(Alignment.End),
                         )
                     }
                 }
 
-                Banner(error, isError = true)
-                Banner(notice, isError = false)
+                Banner(state.error, isError = true)
+                Banner(state.notice, isError = false)
 
                 Spacer(Modifier.height(Space.s1))
-                PrimaryButton(text = if (isForgot) "Send reset link" else if (isSignUp) "Create account" else "Sign in", onClick = ::submit, loading = loading)
+                PrimaryButton(text = if (isForgot) "Send reset link" else if (isSignUp) "Create account" else "Sign in", onClick = submit, loading = loading)
                 QuietAction(
                     text = if (isForgot) "Back to sign in" else if (isSignUp) "Have an account? Sign in" else "New to Examelon? Create account",
-                    onClick = {
-                        if (isForgot) isForgot = false else isSignUp = !isSignUp
-                        fieldErrors = emptyList()
-                        error = null
-                        notice = null
-                    },
+                    onClick = { onIntent(AuthIntent.SwitchMode) },
                     enabled = !loading,
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                 )
