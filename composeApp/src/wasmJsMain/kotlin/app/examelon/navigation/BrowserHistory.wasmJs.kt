@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalWasmJsInterop::class, ExperimentalBrowserHistoryApi::class)
+
 package app.examelon.navigation
 
 import androidx.compose.runtime.Composable
@@ -5,9 +7,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.ExperimentalBrowserHistoryApi
 import androidx.navigation.NavHostController
 import androidx.navigation.bindToBrowserNavigation
+import kotlin.js.ExperimentalWasmJsInterop
 
-@OptIn(ExperimentalBrowserHistoryApi::class)
+@JsFun("() => window.location.hash")
+private external fun currentHash(): String
+
 @Composable
 actual fun BindBrowserHistory(navController: NavHostController) {
-    LaunchedEffect(navController) { navController.bindToBrowserNavigation() }
+    LaunchedEffect(navController) {
+        // The library only restores the page from the address when it writes the address itself (a class name), so with
+        // readable addresses that step is ours: a refresh or a shared link opens the screen the address names.
+        val start = routeForAddress(currentHash())
+        if (start != null && start != HomeRoute) navController.navigate(start)
+        navController.bindToBrowserNavigation { entry -> webAddress(entry.destination) }
+    }
 }

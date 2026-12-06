@@ -48,7 +48,7 @@ MVI is the default. A screen may use plain MVVM (a ViewModel exposing `StateFlow
 
 ### Navigation
 
-JetBrains **Navigation Compose** with type-safe `@Serializable` routes: one back stack for Android, iOS and the browser (on the web `BindBrowserHistory` ties it to the address bar, so Back and refresh work). Routes are declared in `navigation/Routes.kt`, the graph is `navigation/AppNavigation.kt`. Screens never see the controller: the graph gives each one lambdas (`onBack`, `onOpenX`). A ViewModel asks to navigate with an Effect; the Route composable turns it into a lambda call. A tab is a destination wrapped in `AppShell`; "coming soon" is a dialog destination. A new screen is a new route plus one `composable<>` entry, never a boolean in `remember`.
+JetBrains **Navigation Compose** with type-safe `@Serializable` routes: one back stack for Android, iOS and the browser (on the web `BindBrowserHistory` ties it to the address bar, so Back and refresh work; the address is readable, `https://examelon.app/#/listen-repeat`, and comes from `navigation/WebAddress.kt`). Routes are declared in `navigation/Routes.kt`, the graph is `navigation/AppNavigation.kt`. Screens never see the controller: the graph gives each one lambdas (`onBack`, `onOpenX`). A ViewModel asks to navigate with an Effect; the Route composable turns it into a lambda call. A tab is a destination wrapped in `AppShell`; "coming soon" is a dialog destination. A new screen is a new route plus one `composable<>` entry, never a boolean in `remember`, and a line in `WebAddress.kt` (`webAddress` and `routeForAddress`) so the browser shows a name for it; arguments are not in the address.
 
 ### Dependency injection
 

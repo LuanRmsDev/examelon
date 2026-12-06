@@ -89,6 +89,10 @@ jobs:
             25
       - uses: gradle/actions/setup-gradle@v6
 
+      # Runs in headless Chrome: what the address bar shows and what a shared link opens.
+      - name: Browser tests
+        run: ./gradlew :composeApp:wasmJsBrowserTest
+
       - name: Build web app (Wasm)
         run: ./gradlew :composeApp:wasmJsBrowserDistribution
 
