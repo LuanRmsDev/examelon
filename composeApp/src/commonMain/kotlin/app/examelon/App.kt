@@ -23,54 +23,47 @@ import app.examelon.audio.rememberAudioCache
 import app.examelon.auth.AuthScreen
 import app.examelon.auth.SessionState
 import app.examelon.auth.SessionViewModel
-import app.examelon.di.appModule
 import app.examelon.navigation.SignedInActions
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.settings.SettingsViewModel
 import app.examelon.settings.ThemeMode
-import app.examelon.storage.rememberKeyValueStore
 import app.examelon.ui.components.ExamelonMark
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.ExamelonTheme
 import kotlinx.coroutines.launch
-import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
-import org.koin.dsl.koinConfiguration
 
 @Composable
 fun App() {
-    val store = rememberKeyValueStore()
-    KoinApplication(configuration = koinConfiguration { modules(appModule(store)) }) {
-        // One instance for the whole app, so Appearance applies to sign-in too and a change in Settings is there when practice starts.
-        val settingsModel = koinViewModel<SettingsViewModel>()
-        val session = koinViewModel<SessionViewModel>()
-        val settings by settingsModel.state.collectAsStateWithLifecycle()
-        val sessionState by session.state.collectAsStateWithLifecycle()
-        val dark = when (settings.themeMode) {
-            ThemeMode.System -> isSystemInDarkTheme()
-            ThemeMode.Light -> false
-            ThemeMode.Dark -> true
-        }
-        ExamelonTheme(darkTheme = dark) {
-            Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) {
-                when (val s = sessionState) {
-                    SessionState.Initializing -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        ExamelonMark(Modifier.height(48.dp))
-                    }
-                    is SessionState.SignedIn -> {
-                        CacheSpaceDialog()
-                        SignedInNavHost(
-                            account = s.account,
-                            settings = settings,
-                            actions = SignedInActions(
-                                onSettings = settingsModel::onIntent,
-                                onLogOut = session::signOut,
-                                onDeleteAccount = session::deleteAccount,
-                            ),
-                        )
-                    }
-                    SessionState.SignedOut -> AuthScreen()
+    // One instance for the whole app, so Appearance applies to sign-in too and a change in Settings is there when practice starts.
+    val settingsModel = koinViewModel<SettingsViewModel>()
+    val session = koinViewModel<SessionViewModel>()
+    val settings by settingsModel.state.collectAsStateWithLifecycle()
+    val sessionState by session.state.collectAsStateWithLifecycle()
+    val dark = when (settings.themeMode) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+    }
+    ExamelonTheme(darkTheme = dark) {
+        Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) {
+            when (val s = sessionState) {
+                SessionState.Initializing -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    ExamelonMark(Modifier.height(48.dp))
                 }
+                is SessionState.SignedIn -> {
+                    CacheSpaceDialog()
+                    SignedInNavHost(
+                        account = s.account,
+                        settings = settings,
+                        actions = SignedInActions(
+                            onSettings = settingsModel::onIntent,
+                            onLogOut = session::signOut,
+                            onDeleteAccount = session::deleteAccount,
+                        ),
+                    )
+                }
+                SessionState.SignedOut -> AuthScreen()
             }
         }
     }
