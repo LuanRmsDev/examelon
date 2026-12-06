@@ -1,5 +1,7 @@
 package app.examelon.listening
 
+import org.koin.core.parameter.parametersOf
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import app.examelon.AppContainer
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.shared.api.ListeningEngine
 import app.examelon.shared.api.ListeningPart
@@ -65,7 +65,7 @@ import app.examelon.ui.theme.Space
 @Composable
 fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit) {
     val player = rememberAudioPlayer()
-    val viewModel = viewModel(key = "listening:${exams.joinToString()}") { ListeningViewModel(AppContainer.listeningBackend, exams) }
+    val viewModel = koinViewModel<ListeningViewModel>(parameters = { parametersOf(exams) })
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) {
         viewModel.onIntent(ListeningIntent.Open)

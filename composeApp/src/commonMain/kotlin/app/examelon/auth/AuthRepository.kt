@@ -2,6 +2,7 @@ package app.examelon.auth
 
 import app.examelon.AppConfig
 import app.examelon.core.ApiException
+import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.CancellationException
@@ -17,7 +18,7 @@ interface AuthRepository {
 }
 
 /** Supabase Auth. On success the session status changes and `App()` shows the signed-in screen. */
-class SupabaseAuthRepository : AuthRepository {
+class SupabaseAuthRepository(private val supabase: SupabaseClient) : AuthRepository {
     override suspend fun signIn(email: String, password: String) = guarded {
         supabase.auth.signInWith(Email) {
             this.email = email

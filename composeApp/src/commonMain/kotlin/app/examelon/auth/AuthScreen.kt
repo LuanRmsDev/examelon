@@ -1,5 +1,6 @@
 package app.examelon.auth
 
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -31,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -49,8 +49,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import app.examelon.AppContainer
 import app.examelon.shared.auth.CredentialsError
 import app.examelon.shared.auth.MIN_PASSWORD_LENGTH
 import app.examelon.ui.components.AlertMark
@@ -67,7 +65,7 @@ import app.examelon.ui.theme.Space
 /** Email and password sign-in and sign-up: centered logo, two fields, one action. Google and Apple buttons come later. */
 @Composable
 fun AuthScreen() {
-    val viewModel = viewModel { AuthViewModel(AppContainer.authRepository) }
+    val viewModel = koinViewModel<AuthViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     AuthContent(state, viewModel::onIntent)
 }

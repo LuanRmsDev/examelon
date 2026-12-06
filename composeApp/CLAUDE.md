@@ -32,7 +32,7 @@ Each feature is a package (`listening/`, `listenrepeat/`, `settings/`, `auth/`) 
 ### Rules
 
 1. **State is immutable and complete.** One `data class` (or a sealed interface for a pure stage machine). The screen renders from it and nothing else. No second source of truth in `remember`, except purely visual state (focus, scroll, an expanded card).
-2. **No Compose in a ViewModel.** No `mutableStateOf`, `mutableStateMapOf`, `@Composable`, or `androidx.compose.*` imports. Use `StateFlow`. (The current controllers break this; see the migration list.)
+2. **No Compose in a ViewModel.** No `mutableStateOf`, `mutableStateMapOf`, `@Composable`, or `androidx.compose.*` imports. Use `StateFlow`.
 3. **`onIntent` is the only way in.** The screen never calls a ViewModel function directly and never mutates state. State changes happen in the ViewModel, preferably as a pure `reduce(state, change): State` so they can be unit tested.
 4. **One-off events are Effects, not State.** Navigation, a snackbar, opening a URL, a haptic. Send with `Channel(BUFFERED)` and `receiveAsFlow()`. If it must be shown again after rotation, it is State, not an Effect.
 5. **The ViewModel owns async work.** Use `viewModelScope`; hold the `Job` of anything cancellable (timers, loads, recording). It never touches a platform API directly: audio, microphone, storage and clocks come in through interfaces (`AudioPlayer`, `AudioRecorder`, `KeyValueStore`) so tests pass fakes.
@@ -48,11 +48,11 @@ MVI is the default. A screen may use plain MVVM (a ViewModel exposing `StateFlow
 
 ### Navigation
 
-Target: JetBrains **Navigation Compose** with type-safe `@Serializable` routes, one back stack for Android, iOS and the browser (so the browser's Back button and refresh work). Routes are declared in one place (`navigation/`). A ViewModel asks to navigate with an Effect; only the Route composable calls the navigator. Boolean flags in `App.kt` (`flow`, `listening`, `unavailable`) are not navigation and are on the migration list.
+JetBrains **Navigation Compose** with type-safe `@Serializable` routes: one back stack for Android, iOS and the browser (on the web `BindBrowserHistory` ties it to the address bar, so Back and refresh work). Routes are declared in `navigation/Routes.kt`, the graph is `navigation/AppNavigation.kt`. Screens never see the controller: the graph gives each one lambdas (`onBack`, `onOpenX`). A ViewModel asks to navigate with an Effect; the Route composable turns it into a lambda call. A tab is a destination wrapped in `AppShell`; "coming soon" is a dialog destination. A new screen is a new route plus one `composable<>` entry, never a boolean in `remember`.
 
 ### Dependency injection
 
-Target: **Koin** (the multiplatform standard), modules per feature, `koinViewModel()` in the Route composable, constructor injection everywhere. One `HttpClient` for the app (with the Supabase bearer token added in one place, timeouts and JSON configured once). Until Koin is added, use a single `AppContainer` object created in `App()`; do not add more top-level singletons like `val supabase`.
+**Koin**, started in `App()` with `KoinApplication`. The single module is `di/AppModule.kt`: repositories and backends are `single`, ViewModels are `viewModel { }` (screen arguments such as the exam codes come in as `parametersOf`). A Route composable gets its ViewModel with `koinViewModel()`; constructors take interfaces, so tests pass fakes. There is one `ApiClient` (`core/`) for the whole app: it owns the timeouts, the JSON setup and the bearer token, and turns every failure into an `ApiException`. Backends take it as a constructor argument and never build an `HttpClient`. No top-level singletons such as `val supabase`: the Supabase client exists only inside the module, and `auth/` hides it behind `AuthRepository` and `SessionRepository`.
 
 ### Platform code
 
@@ -80,6 +80,8 @@ Same architecture, same ViewModels. What is different:
 These predate this document. Do not copy them. When you touch one of these areas, migrate it in the same change if it is small, or say in the PR that you left it.
 
 1. ~~`listening/`, `listenrepeat/`~~ **Migrated** (`*Contract`, `*ViewModel`, `*Screen`, ViewModel tests): the reference implementations to copy. Audio hardware (player, microphone) stays in the Route composable; the ViewModel asks for it with Effects and gets the outcome back as Intents, and a screen recreated mid-recording is reported as interrupted instead of left hanging.
-2. `ListeningApi` and `ListenRepeatApi` each still own an `HttpClient` (one shared client with the token added in one place is the target). `ApiException` lives in `core/`; `AppContainer` builds both backends and `SettingsScreen` uses it.
-3. ~~`settings/`, `auth/`~~ **Migrated** (`SettingsStorage` + `SettingsViewModel` held by the app, `AuthRepository` + `AuthViewModel`, with tests).
-4. `App.kt`: navigation as booleans and pairs in `remember`; global `val supabase` (used by `App.kt`, `Account.kt` and the APIs). Move to Navigation Compose and DI. With item 2, this is what is left on the client.
+2. ~~Each API owned an `HttpClient`~~ **Migrated**: one `ApiClient` shared by `ListeningApi` and `ListenRepeatApi`, with tests.
+3. ~~`settings/`, `auth/`~~ **Migrated** (`SettingsStorage` + `SettingsViewModel`, `AuthRepository` + `AuthViewModel`, `SessionRepository` + `SessionViewModel`, with tests).
+4. ~~`App.kt` navigation as booleans, global `val supabase`~~ **Migrated** to Navigation Compose and Koin. Nothing is left on this list.
+
+Open questions rather than deviations: Koin lives as long as the composition, so after an Android rotation a new Koin builds new singletons while retained ViewModels keep the old ones (harmless today, nothing holds a closeable resource); move `startKoin` into each platform's entry point if a singleton ever must be unique per process.
