@@ -28,6 +28,7 @@ Six lower-severity items were fixed in this change. Four medium/low items remain
 | 12 | Info | Rate limiters and admin sessions are in memory: a restart clears them. Fine for one VM. They must move to a shared store before a second API instance is run. | None now. |
 | 13 | Info | Recordings of unpublished listening content are on the public CDN under `listening/audio/<id>-<8 hex>.mp3`: not guessable, but not secret. Transcripts and keys are only in the database. | Do not upload confidential material before it is published. |
 | 14 | Info | `replaysUsed` and `durationSec` in a submission come from the app. They never affect scoring. | **Fixed**: capped to sane bounds in `ListeningService.submit`. |
+| 15 | Info | **Import token.** `LISTENING_IMPORT_TOKEN_SHA256` (optional) lets a script load listening content with `Authorization: Bearer`, without the password and authenticator code. Scope: only `POST /admin/api/listening/import` and the two listening status routes; the server keeps a SHA-256 hash and an expiry (default 30 days), compares in constant time, limits failed tries per address (shared with the sign-in limiter), and audits every use as actor `import-token`. A leaked token can publish or retire listening content until it expires, nothing else. | Keep the token in a mode-600 file, set a short `LISTENING_IMPORT_TOKEN_EXPIRES`, delete the secret when not needed. |
 
 ## Verified as sound
 

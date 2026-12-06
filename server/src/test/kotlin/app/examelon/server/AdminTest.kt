@@ -10,6 +10,7 @@ import app.examelon.server.admin.Enrollment
 import app.examelon.server.admin.GoTrue
 import app.examelon.server.admin.GoTrueFactor
 import app.examelon.server.admin.GoTrueSession
+import app.examelon.server.admin.ImportToken
 import app.examelon.server.listenrepeat.ListenRepeatAdmin
 import app.examelon.server.listening.ListeningAdmin
 import app.examelon.server.db.JdbcListeningRepository
@@ -34,6 +35,7 @@ import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.forms.formData
 import io.ktor.client.request.forms.submitFormWithBinaryData
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.patch
@@ -145,7 +147,7 @@ class AdminTest {
 
     private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository)
 
-    private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter()): World {
+    private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter(), importToken: ImportToken? = null): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
         Database.migrate(db)
         val local = ClipCatalog.fromResources()
@@ -165,7 +167,7 @@ class AdminTest {
             config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
             listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
-            publicBaseUrl = CDN,
+            publicBaseUrl = CDN, importToken = importToken,
         )
         return World(gotrue, store, catalog, deps, repo, listening)
     }
@@ -669,14 +671,14 @@ class AdminTest {
     /** Looks like an MP4 audio file to the checks: an "ftyp" box after the size. */
     private fun m4a(seed: Int) = ByteArray(2000) { (it + seed).toByte() }.also { "ftypM4A ".encodeToByteArray().copyInto(it, 4) }
 
-    private suspend fun HttpClient.importBundle(bundle: String, files: Map<String, ByteArray>, status: String? = null): HttpResponse =
+    private suspend fun HttpClient.importBundle(bundle: String, files: Map<String, ByteArray>, status: String? = null, extra: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
         submitFormWithBinaryData("/admin/api/listening/import", formData {
             status?.let { append("status", it) }
             append("bundle", bundle.encodeToByteArray(), Headers.build { append(HttpHeaders.ContentType, "application/json"); append(HttpHeaders.ContentDisposition, "filename=\"listening.json\"") })
             files.forEach { (name, bytes) ->
                 append("audio", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mp4"); append(HttpHeaders.ContentDisposition, "filename=\"$name\"") })
             }
-        })
+        }, block = extra)
 
     private suspend fun HttpClient.setStatus(kind: String, id: String, status: String): HttpResponse =
         request("/admin/api/listening/$kind/$id/status") {
@@ -788,6 +790,52 @@ class AdminTest {
         assertTrue(first != second, "a changed recording gets a new name, because the old one is cached for a year")
         assertEquals(1, w.listening.allPassages().size, "same id: updated, not duplicated")
         assertEquals(second, w.listening.passage("p1")!!.audioKey)
+    }
+
+    private val importSecret = "x".repeat(48)
+    private fun sha256(text: String) = java.security.MessageDigest.getInstance("SHA-256").digest(text.encodeToByteArray()).joinToString("") { "%02x".format(it) }
+    private fun tokenFor(secret: String = importSecret, expires: String? = null) = ImportToken.parse(sha256(secret), expires)
+
+    @Test
+    fun theImportTokenLoadsListeningContentAndNothingElse() = testApplication {
+        val w = world(importToken = tokenFor()); start(w)
+        val c = createClient { }
+        val res = c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)), status = "published") { header(HttpHeaders.Authorization, "Bearer $importSecret") }
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        assertEquals("published", w.listening.passage("p1")!!.status)
+        assertTrue(w.deps.audit.list(1, 10, null).items.any { it.actor == ImportToken.ACTOR && it.action.startsWith("listening") })
+        // Not a key to the rest of the dashboard.
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/features") { header(HttpHeaders.Authorization, "Bearer $importSecret") }.status)
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/audit") { header(HttpHeaders.Authorization, "Bearer $importSecret") }.status)
+    }
+
+    @Test
+    fun aWrongOrExpiredImportTokenIsRefusedAndRepeatedGuessesAreStopped() = testApplication {
+        val w = world(importToken = tokenFor(expires = "2020-01-01")); start(w)
+        val c = createClient { }
+        suspend fun attempt(secret: String) = c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1))) { header(HttpHeaders.Authorization, "Bearer $secret") }.status
+        assertEquals(HttpStatusCode.Unauthorized, attempt(importSecret), "expired")
+        assertEquals(HttpStatusCode.Unauthorized, attempt("y".repeat(48)))
+        assertEquals(HttpStatusCode.Unauthorized, attempt("short"))
+        repeat(3) { attempt("z".repeat(48)) }
+        assertEquals(HttpStatusCode.TooManyRequests, attempt(importSecret))
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") })
+    }
+
+    @Test
+    fun withoutTheSettingABearerTokenOpensNothing() = testApplication {
+        val w = world(); start(w)
+        val res = createClient { }.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1))) { header(HttpHeaders.Authorization, "Bearer $importSecret") }
+        assertTrue(res.status == HttpStatusCode.Unauthorized || res.status == HttpStatusCode.Forbidden, "was ${res.status}")
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") })
+    }
+
+    @Test
+    fun importTokenSettingsMustBeWellFormed() {
+        assertEquals(null, ImportToken.parse(null, null))
+        assertEquals(null, ImportToken.parse("not-a-hash", null))
+        assertEquals(null, ImportToken.parse(sha256("a"), "next tuesday"))
+        assertTrue(ImportToken.parse(sha256("a"), null)!!.expiresAt.isAfter(java.time.Instant.now().plusSeconds(29L * 24 * 3600)))
     }
 
     private fun b64(n: BigInteger): String {

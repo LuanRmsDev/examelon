@@ -489,6 +489,8 @@ paths:
         question a key, an explanation and an evidence span. Audio is `.mp3` (its real length is checked) or `.m4a`, up to 8 MB each, at most 40 files and 50 MB in all.
         Tests may only use recordings that are in the same import. New content starts as a `draft`, which learners cannot see.
         Importing an id again updates it; a changed recording is stored under a new name and the old file is deleted.
+
+        Also accepts `Authorization: Bearer <import token>` (see `tools/listening/README.md`); that token works only on this route and the listening status routes.
       security: [{ adminCookie: [] }]
       parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
       requestBody:
