@@ -519,6 +519,135 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }
 
+  /admin/api/listening/passages:
+    post:
+      tags: [Admin listening]
+      summary: Create one recording (the dashboard's editor)
+      description: |
+        Same checks as the import, for one recording. `bundle` is a `listening.json` holding exactly one passage and no tests (with the line timings and
+        evidence spans in milliseconds); `audio` is its `.mp3` or `.m4a` file (up to 8 MB), named as in the passage's `audio` field. It starts as a `draft`.
+        409 if the id, or any question id, already exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle, audio]
+              properties:
+                bundle: { type: string, format: binary, description: A listening.json with one passage and no tests }
+                audio: { type: string, format: binary }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/passages/{id}:
+    get:
+      tags: [Admin listening]
+      summary: One recording with its transcript, questions, keys and explanations
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The recording, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin listening]
+      summary: Change a recording
+      description: |
+        Same body as creating. The `audio` part is optional: without it the stored file and length stay (use any `audio` name in the passage). A new file is stored
+        under a new name and the old one is deleted. Status is kept. Questions left out are deleted, unless learners have answered them (409).
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle]
+              properties:
+                bundle: { type: string, format: binary }
+                audio: { type: string, format: binary }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin listening]
+      summary: Delete a recording, its questions and its audio file
+      description: Refused (409) while a test uses it or learners have answered its questions. Send the id in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The id again, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/tests:
+    post:
+      tags: [Admin listening]
+      summary: Create a test from existing recordings
+      description: Starts as a `draft`. Every part names an existing recording. 409 if the id exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/tests/{id}:
+    get:
+      tags: [Admin listening]
+      summary: One test with its parts
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The test, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin listening]
+      summary: Change a test
+      description: Status is kept. A published test can only use published recordings.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin listening]
+      summary: Delete a test
+      description: Refused (409) while it is published or if learners have taken it; retire it instead. Send the id in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The id again, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
   /admin/api/listening/tests/{id}/status:
     patch:
       tags: [Admin listening]
@@ -727,6 +856,47 @@ components:
         durationMs: { type: integer }
         questions: { type: integer }
         audioUrl: { type: string }
+    ListeningPassageDetail:
+      type: object
+      description: A recording as `listening.json` describes it, plus its status, audio address and the tests that use it.
+      properties:
+        id: { type: string }
+        taskType: { type: string }
+        title: { type: string }
+        accent: { type: string }
+        cefrLevel: { type: string }
+        topics: { type: array, items: { type: string } }
+        status: { type: string }
+        durationMs: { type: integer }
+        audioUrl: { type: string }
+        transcript: { type: array, items: { type: object, properties: { text: { type: string }, speaker: { type: string }, startMs: { type: integer }, endMs: { type: integer } } } }
+        questions: { type: array, items: { type: object, description: 'A question with its options, key, explanation and evidence span (see listening.json)' } }
+        usedBy: { type: array, items: { type: string } }
+    ListeningTestWrite:
+      type: object
+      required: [exam, title, kind, parts]
+      properties:
+        id: { type: string, description: Needed when creating }
+        exam: { type: string, example: ielts_academic }
+        title: { type: string }
+        kind: { type: string, enum: [mini, full] }
+        timeLimitSec: { type: integer, nullable: true }
+        formatVersion: { type: string, nullable: true }
+        parts:
+          type: array
+          items:
+            type: object
+            required: [passageId, title]
+            properties:
+              passageId: { type: string }
+              title: { type: string }
+              instructions: { type: string }
+              replayLimit: { type: integer, nullable: true, description: Empty means unlimited }
+    ContentDeleted:
+      type: object
+      properties:
+        id: { type: string }
+        audioDeleted: { type: boolean }
     ListeningImportResult:
       type: object
       properties:
