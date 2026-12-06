@@ -53,6 +53,8 @@ jobs:
         with:
           name: examelon-android-debug
           path: androidApp/build/outputs/apk/debug/*.apk
+          # Only the next job (or a quick download) needs it: a long retention fills the free storage quota.
+          retention-days: 3
 
       # TODO (release): add a signing keystore as a secret, build
       # :androidApp:bundleRelease and upload to Google Play (e.g. with fastlane).
@@ -101,6 +103,8 @@ jobs:
         with:
           name: examelon-web
           path: composeApp/build/dist/wasmJs/productionExecutable/
+          # Only the next job (or a quick download) needs it: a long retention fills the free storage quota.
+          retention-days: 1
 
   deploy-web:
     # Publishes the web build to Cloudflare as a static-assets Worker (examelon.app). Skipped until the two settings below exist.
