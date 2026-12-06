@@ -1,6 +1,12 @@
 package app.examelon.server.listening
 
+import app.examelon.server.admin.ContentDeleted
+import app.examelon.server.admin.FeatureCard
 import app.examelon.server.admin.ListeningImportResult
+import app.examelon.server.admin.ListeningPassageDetail
+import app.examelon.server.admin.ListeningTestDetail
+import app.examelon.server.admin.ListeningTestWrite
+import app.examelon.server.db.StoredTest
 import app.examelon.server.admin.ListeningTestDto
 import app.examelon.server.admin.AdminException
 import app.examelon.server.admin.ListeningPassageDto
@@ -33,6 +39,12 @@ class ListeningAdmin(
 ) {
     private val log = LoggerFactory.getLogger(ListeningAdmin::class.java)
 
+    fun card(): FeatureCard {
+        val tests = repository.allTests()
+        return FeatureCard("listening", "Listening", "Practice tests with audio: conversations, short talks and dictation, laid out like each exam's Listening section.",
+            "Listening", tests.size, tests.count { it.status == "published" })
+    }
+
     fun tests(): List<ListeningTestDto> {
         val questions = questionCounts()
         return repository.allTests().map { t ->
@@ -57,13 +69,7 @@ class ListeningAdmin(
      */
     fun import(actor: String, ip: String?, bundleText: String, audio: Map<String, ByteArray>, status: String): ListeningImportResult {
         if (status !in STATUSES) bad("status must be one of ${STATUSES.joinToString()}")
-        val bundle = try {
-            ListeningBundle.parse(bundleText)
-        } catch (e: SerializationException) {
-            bad("listening.json is not valid: ${e.message.orEmpty().lineSequence().first().take(200)}")
-        } catch (e: IllegalArgumentException) {
-            bad("listening.json is not valid: ${e.message.orEmpty().lineSequence().first().take(200)}")
-        }
+        val bundle = parseBundle(bundleText)
         val problems = bundle.problems(built = true).toMutableList()
         val files = mutableMapOf<String, Checked>()
         for (p in bundle.passages) {
@@ -102,6 +108,145 @@ class ListeningAdmin(
         audit.record(actor, "listening.import", "${bundle.passages.size} recordings, ${bundle.tests.size} tests",
             """{"status":"$status","questions":$questions,"bytes":$bytes}""", ip)
         return ListeningImportResult(status, bundle.passages.size, questions, bundle.tests.size, bytes)
+    }
+
+    private fun parseBundle(text: String): ListeningBundle = try {
+        ListeningBundle.parse(text)
+    } catch (e: SerializationException) {
+        bad("The content is not valid: ${e.message.orEmpty().lineSequence().first().take(200)}")
+    } catch (e: IllegalArgumentException) {
+        bad("The content is not valid: ${e.message.orEmpty().lineSequence().first().take(200)}")
+    }
+
+    private fun conflict(message: String): Nothing = throw AdminException(HttpStatusCode.Conflict, message)
+    private fun notFound(what: String): Nothing = throw AdminException(HttpStatusCode.NotFound, "That $what does not exist")
+
+    fun passageDetail(id: String): ListeningPassageDetail {
+        val p = repository.passage(id) ?: notFound("recording")
+        val lines = p.transcript.map { BundleLine(it.text, it.speaker, it.startMs, it.endMs) }
+        val questions = repository.questionsOf(listOf(id)).sortedBy { it.order }.map { q ->
+            val ev = q.evidence
+            val from = ev?.let { e -> lines.indexOfFirst { it.startMs == e.startMs } } ?: -1
+            val to = ev?.let { e -> lines.indexOfLast { it.endMs == e.endMs } } ?: -1
+            BundleQuestion(q.id, q.engine, q.prompt, q.options, q.slotLabels, q.selectCount, q.key, q.explanation, ev,
+                if (from >= 0 && to >= from) listOf(from, to) else null, q.maxScore)
+        }
+        val usedBy = repository.allTests().filter { t -> t.parts.any { it.passageId == id } }.map { it.id }
+        return ListeningPassageDetail(p.id, p.taskType, p.title, p.accent, p.cefrLevel, p.topics, p.status, p.durationMs,
+            "${publicBaseUrl.trimEnd('/')}/${p.audioKey}", lines, questions, usedBy)
+    }
+
+    /**
+     * Creates ([pathId] null) or changes one recording from a one-recording bundle, with the same checks as an import.
+     * When changing, the audio is optional: without it the stored file and length stay. Status is kept (new ones start as a draft).
+     */
+    fun savePassage(actor: String, ip: String?, pathId: String?, bundleText: String, audio: Map<String, ByteArray>): ListeningPassageDetail {
+        val bundle = parseBundle(bundleText)
+        val sent = bundle.passages.singleOrNull()
+        if (sent == null || bundle.tests.isNotEmpty()) bad("Send exactly one recording and no tests")
+        if (pathId != null && sent.id != pathId) bad("The id in the content does not match the address")
+        val existing = repository.passage(sent.id)
+        if (pathId == null && existing != null) conflict("A recording with the id ${sent.id} already exists")
+        if (pathId != null && existing == null) notFound("recording")
+
+        val name = sent.audio
+        val bytes = name?.let { audio[it] }
+        val checked = if (bytes != null) checkAudio(name, bytes, sent.durationMs) else null
+        if (checked?.problem != null) bad("${checked.problem}")
+        if (checked == null && existing == null) bad("Choose the audio file for this recording")
+        // Without a new file the stored one stays, and its length is the one the timings are checked against.
+        val effective = if (checked != null) sent else BundlePassage(sent.id, sent.taskType, sent.title, sent.accent, sent.cefrLevel, sent.topics,
+            sent.transcript, "kept.m4a", existing!!.durationMs, sent.questions)
+        val check = ListeningBundle(listOf(effective), emptyList())
+        val problems = check.problems(built = true)
+        if (problems.isNotEmpty()) bad("Not saved. " + problems.take(8).joinToString("; ") + if (problems.size > 8) "; and ${problems.size - 8} more" else "")
+
+        for (q in sent.questions) {
+            val owner = repository.question(q.id)?.passageId
+            if (owner != null && owner != sent.id) conflict("The question id ${q.id} already belongs to the recording $owner")
+        }
+        val dropped = repository.questionsOf(listOf(sent.id)).map { it.id } - sent.questions.map { it.id }.toSet()
+        val answered = repository.answeredQuestions(dropped)
+        if (answered.isNotEmpty()) conflict("Learners have answered ${answered.joinToString()}; keep ${if (answered.size == 1) "it" else "them"} or retire the recording instead")
+
+        val key = checked?.key(sent.id) ?: existing!!.audioKey
+        val status = existing?.status ?: "draft"
+        var uploaded = false
+        try {
+            if (checked != null) {
+                store.put(ObjectUpload(key, checked.bytes, checked.contentType, IMMUTABLE, mapOf("passage-id" to sent.id, "accent" to asciiSafe(sent.accent))))
+                uploaded = true
+            }
+            check.storedPassages(status) { key }.forEach(repository::savePassage)
+            check.storedQuestions().forEach(repository::saveQuestion)
+            dropped.forEach(repository::deleteQuestion)
+        } catch (e: Exception) {
+            if (uploaded) runCatching { store.delete(key) }
+            log.error("Could not save the recording ${sent.id}", e)
+            throw AdminException(HttpStatusCode.InternalServerError, "The recording could not be saved. Try again")
+        }
+        val old = existing?.audioKey
+        if (old != null && old != key && old.startsWith("listening/audio/")) runCatching { store.delete(old) }
+        audit.record(actor, if (existing == null) "listening.passage.create" else "listening.passage.edit", sent.id,
+            """{"questions":${sent.questions.size},"newAudio":${checked != null}}""", ip)
+        return passageDetail(sent.id)
+    }
+
+    fun deletePassage(actor: String, ip: String?, id: String): ContentDeleted {
+        val p = repository.passage(id) ?: notFound("recording")
+        val using = repository.allTests().filter { t -> t.parts.any { it.passageId == id } }
+        if (using.isNotEmpty()) conflict("These tests use this recording: ${using.joinToString { it.id }}. Remove it from them first")
+        val questions = repository.questionsOf(listOf(id)).map { it.id }
+        if (repository.answeredQuestions(questions).isNotEmpty()) conflict("Learners have answered its questions. Retire the recording instead of deleting it")
+        questions.forEach(repository::deleteQuestion)
+        repository.deletePassage(id)
+        val audioDeleted = runCatching { store.delete(p.audioKey) }.isSuccess
+        audit.record(actor, "listening.passage.delete", id, """{"audioDeleted":$audioDeleted}""", ip)
+        return ContentDeleted(id, audioDeleted)
+    }
+
+    fun testDetail(id: String): ListeningTestDetail {
+        val t = repository.test(id) ?: notFound("test")
+        return ListeningTestDetail(t.id, t.exam, t.title, t.kind, t.status, t.timeLimitSec, t.formatVersion, t.parts)
+    }
+
+    /** Creates ([pathId] null, the id is in [body]) or changes a test. Status is kept; new tests start as a draft. */
+    fun saveTest(actor: String, ip: String?, pathId: String?, body: ListeningTestWrite): ListeningTestDetail {
+        val id = pathId ?: body.id
+        val existing = repository.test(id)
+        if (pathId == null && existing != null) conflict("A test with the id $id already exists")
+        if (pathId != null && existing == null) notFound("test")
+        val problems = buildList {
+            if (!ListeningBundle.ID.matches(id)) add("The id must be lowercase letters, digits and hyphens, up to 64 characters")
+            if (!EXAM_CODE.matches(body.exam)) add("The exam code must be lowercase letters, digits and underscores, like ielts_academic")
+            if (body.title.isBlank() || body.title.length > 120) add("The title is needed, up to 120 characters")
+            if (body.kind != "full" && body.kind != "mini") add("The kind must be full or mini")
+            if (body.timeLimitSec != null && body.timeLimitSec !in 30..14_400) add("The time limit must be between 30 seconds and 4 hours")
+            if (body.formatVersion != null && body.formatVersion.length > 20) add("The format version is too long")
+            if (body.parts.isEmpty() || body.parts.size > 12) add("A test needs between 1 and 12 parts")
+            body.parts.forEach {
+                if (it.title.isBlank() || it.title.length > 80) add("Every part needs a title of up to 80 characters")
+                if (it.instructions.length > 300) add("Instructions are limited to 300 characters")
+                if (it.replayLimit != null && it.replayLimit !in 1..9) add("The replay limit must be between 1 and 9, or empty for unlimited")
+            }
+        }
+        if (problems.isNotEmpty()) bad("Not saved. " + problems.distinct().take(6).joinToString("; "))
+        val passages = repository.passages(body.parts.map { it.passageId }).associateBy { it.id }
+        body.parts.forEach { if (it.passageId !in passages) bad("The recording ${it.passageId} does not exist") }
+        val status = existing?.status ?: "draft"
+        if (status == "published") passages.values.firstOrNull { it.status != "published" }?.let { conflict("This test is published, so every recording in it must be published too (${it.id} is ${it.status})") }
+        repository.saveTest(StoredTest(id, body.exam, body.title.trim(), body.kind, body.timeLimitSec, body.formatVersion, body.parts, status))
+        audit.record(actor, if (existing == null) "listening.test.create" else "listening.test.edit", id, """{"parts":${body.parts.size}}""", ip)
+        return testDetail(id)
+    }
+
+    fun deleteTest(actor: String, ip: String?, id: String): ContentDeleted {
+        val t = repository.test(id) ?: notFound("test")
+        if (t.status == "published") conflict("Retire the test before deleting it")
+        if (repository.testHasAttempts(id)) conflict("Learners have taken this test. Retire it instead of deleting it")
+        repository.deleteTest(id)
+        audit.record(actor, "listening.test.delete", id, null, ip)
+        return ContentDeleted(id)
     }
 
     fun setTestStatus(actor: String, ip: String?, id: String, status: String): StatusResponse {
@@ -163,6 +308,7 @@ class ListeningAdmin(
         /** All the audio of one import. Caddy allows 60 MB for this endpoint, which leaves room for the form's own overhead. */
         const val MAX_TOTAL_AUDIO_BYTES = 50_000_000L
         const val MAX_BUNDLE_BYTES = 1_000_000
+        private val EXAM_CODE = Regex("^[a-z][a-z0-9_]{1,39}$")
         private val FILE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\\.(mp3|m4a)$", RegexOption.IGNORE_CASE)
 
         private fun sha256(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }

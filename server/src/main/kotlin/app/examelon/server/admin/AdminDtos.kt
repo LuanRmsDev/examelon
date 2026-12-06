@@ -114,3 +114,47 @@ data class ListeningPassageDto(
 @Serializable data class ListeningImportResult(val status: String, val passages: Int, val questions: Int, val tests: Int, val audioBytes: Long)
 @Serializable data class StatusRequest(val status: String)
 @Serializable data class StatusResponse(val id: String, val status: String)
+
+/** One recording as the editor shows it: everything in `listening.json` for it, plus its status and where its audio is. */
+@Serializable
+class ListeningPassageDetail(
+    val id: String,
+    val taskType: String,
+    val title: String,
+    val accent: String,
+    val cefrLevel: String,
+    val topics: List<String>,
+    val status: String,
+    val durationMs: Int,
+    val audioUrl: String,
+    val transcript: List<app.examelon.server.listening.BundleLine>,
+    val questions: List<app.examelon.server.listening.BundleQuestion>,
+    /** The tests that use this recording, so the editor can warn before a change. */
+    val usedBy: List<String>,
+)
+
+@Serializable
+class ListeningTestDetail(
+    val id: String,
+    val exam: String,
+    val title: String,
+    val kind: String,
+    val status: String,
+    val timeLimitSec: Int?,
+    val formatVersion: String?,
+    val parts: List<app.examelon.server.db.StoredPart>,
+)
+
+/** What the editor sends to create or change a test. The id comes from the path (or, on creation, from [id]). */
+@Serializable
+class ListeningTestWrite(
+    val id: String = "",
+    val exam: String,
+    val title: String,
+    val kind: String,
+    val timeLimitSec: Int? = null,
+    val formatVersion: String? = null,
+    val parts: List<app.examelon.server.db.StoredPart>,
+)
+
+@Serializable data class ContentDeleted(val id: String, val audioDeleted: Boolean = true)

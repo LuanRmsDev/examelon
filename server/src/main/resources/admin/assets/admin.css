@@ -95,7 +95,19 @@ dialog form { display: grid; gap: 14px; }
 .upcard audio { width: 100%; }
 .upfields { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
 .upfields .wide { grid-column: 1 / -1; }
+
+.stack { display: grid; gap: 12px; }
+.line-head, .line-row { display: grid; grid-template-columns: 28px 110px 1fr 130px 130px 110px; gap: 8px; align-items: start; }
+.line-row .time { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.line-row textarea { min-height: 0; }
+.qcard { border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: grid; gap: 12px; background: var(--surface-sunken); }
+.opt-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; }
+.opt-row input[type="checkbox"] { width: 18px; height: 18px; }
+.actions { display: flex; gap: 6px; }
+.card input[type="file"] { padding: 6px; }
 @media (max-width: 800px) {
+  .line-head { display: none; }
+  .line-row { grid-template-columns: 1fr; }
   .filters, .upcard, .upfields { grid-template-columns: 1fr; }
   .top { flex-wrap: wrap; }
 }

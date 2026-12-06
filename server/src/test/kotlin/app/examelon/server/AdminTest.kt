@@ -454,7 +454,7 @@ class AdminTest {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
-        assertEquals("listen-repeat", cards.single().jsonObject["id"]!!.jsonPrimitive.content)
+        assertEquals(listOf("listen-repeat", "listening"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
         val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
         assertEquals(200, s["total"]!!.jsonPrimitive.int)
         assertEquals(200, s["active"]!!.jsonPrimitive.int)
@@ -790,6 +790,158 @@ class AdminTest {
         assertTrue(first != second, "a changed recording gets a new name, because the old one is cached for a year")
         assertEquals(1, w.listening.allPassages().size, "same id: updated, not duplicated")
         assertEquals(second, w.listening.passage("p1")!!.audioKey)
+    }
+
+    // ───────────── the listening editor ─────────────
+
+    private fun passageJson(id: String = "p9", audio: String = "n.m4a", durationMs: Int = 2000, extraQuestion: Boolean = false, title: String = "New recording") =
+        """{"passages":[{"id":"$id","taskType":"listen_comprehension","title":"$title","accent":"UK","cefrLevel":"B1",
+        "transcript":[{"text":"Hello there.","speaker":"A","startMs":0,"endMs":1500}],"audio":"$audio","durationMs":$durationMs,
+        "questions":[{"id":"$id-1","engine":"MULTIPLE_CHOICE","prompt":"?","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],
+        "key":{"correct":["a"]},"explanation":"Because.","evidence":{"startMs":0,"endMs":1500}}${if (extraQuestion) """,{"id":"$id-2","engine":"TRUE_FALSE_NG","prompt":"??","options":[{"id":"t","text":"True"},{"id":"f","text":"False"}],
+        "key":{"correct":["t"]},"explanation":"Yes.","evidence":{"startMs":0,"endMs":1500}}""" else ""}]}],"tests":[]}"""
+
+    private suspend fun HttpClient.savePassage(method: HttpMethod, path: String, bundle: String, files: Map<String, ByteArray> = emptyMap()): HttpResponse =
+        request(path) {
+            this.method = method
+            setBody(MultiPartFormDataContent(formData {
+                append("bundle", bundle.encodeToByteArray(), Headers.build { append(HttpHeaders.ContentType, "application/json"); append(HttpHeaders.ContentDisposition, "filename=\"p.json\"") })
+                files.forEach { (name, bytes) -> append("audio", bytes, Headers.build { append(HttpHeaders.ContentType, "audio/mp4"); append(HttpHeaders.ContentDisposition, "filename=\"$name\"") }) }
+            }))
+        }
+
+    private fun testJson(id: String = "t9", parts: String = """[{"passageId":"p9","title":"Part 1","replayLimit":1}]""", title: String = "A test") =
+        """{"id":"$id","exam":"det","title":"$title","kind":"mini","timeLimitSec":300,"parts":$parts}"""
+
+    private suspend fun HttpClient.sendJson(method: HttpMethod, path: String, body: String): HttpResponse =
+        request(path) { this.method = method; contentType(ContentType.Application.Json); setBody(body) }
+
+    @Test
+    fun theEditorNeedsAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1))).status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/listening/passages/p9").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson()).status)
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") })
+    }
+
+    @Test
+    fun aNewRecordingNeedsItsAudioAndStartsAsADraft() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.BadRequest, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson()).status, "no audio file")
+        val res = c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        assertEquals("draft", w.listening.passage("p9")!!.status)
+        assertEquals(1, w.store.objects.keys.count { it.startsWith("listening/audio/p9-") })
+        assertEquals(HttpStatusCode.Conflict, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1))).status, "same id again")
+        val detail = c.get("/admin/api/listening/passages/p9").bodyAsText()
+        assertTrue("\"key\"" in detail && "Because." in detail, "the editor sees keys and explanations")
+        assertTrue(w.deps.audit.list(1, 20, null).items.any { it.action == "listening.passage.create" && it.target == "p9" })
+    }
+
+    @Test
+    fun editingWithoutNewAudioKeepsTheFileAndRemovesDroppedQuestions() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val made = c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(extraQuestion = true), mapOf("n.m4a" to m4a(1)))
+        assertEquals(HttpStatusCode.Created, made.status, made.bodyAsText())
+        val key = w.listening.passage("p9")!!.audioKey
+        assertEquals(2, w.listening.questionsOf(listOf("p9")).size)
+        val res = c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/p9", passageJson(title = "Renamed").replace("\"audio\":\"n.m4a\"", "\"audio\":\"keep\""))
+        assertEquals(HttpStatusCode.OK, res.status, res.bodyAsText())
+        assertEquals("Renamed", w.listening.passage("p9")!!.title)
+        assertEquals(key, w.listening.passage("p9")!!.audioKey)
+        assertEquals(1, w.listening.questionsOf(listOf("p9")).size)
+        assertEquals(HttpStatusCode.NotFound, c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/nope", passageJson(id = "nope")).status)
+        assertEquals(HttpStatusCode.BadRequest, c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/p9", passageJson(id = "other")).status, "path and content must agree")
+    }
+
+    @Test
+    fun newAudioGetsANewNameAndTheOldFileGoes() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        val first = w.listening.passage("p9")!!.audioKey
+        assertEquals(HttpStatusCode.OK, c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/p9", passageJson(), mapOf("n.m4a" to m4a(2))).status)
+        val second = w.listening.passage("p9")!!.audioKey
+        assertTrue(first != second && !w.store.objects.containsKey(first) && w.store.objects.containsKey(second))
+    }
+
+    @Test
+    fun theEditorAppliesTheSameQualityGateAsTheImport() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val badLevel = passageJson().replace("\"B1\"", "\"Z9\"")
+        assertEquals(HttpStatusCode.BadRequest, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", badLevel, mapOf("n.m4a" to m4a(1))).status)
+        val noExplanation = passageJson().replace("Because.", "")
+        assertEquals(HttpStatusCode.BadRequest, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", noExplanation, mapOf("n.m4a" to m4a(1))).status)
+        val keyNotAnOption = passageJson().replace("\"correct\":[\"a\"]", "\"correct\":[\"z\"]")
+        assertEquals(HttpStatusCode.BadRequest, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", keyNotAnOption, mapOf("n.m4a" to m4a(1))).status)
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") } && w.listening.passage("p9") == null, "nothing stored when a check fails")
+    }
+
+    @Test
+    fun aQuestionIdCannotBeTakenFromAnotherRecording() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        val clash = passageJson(id = "p8").replace("p8-1", "p9-1")
+        assertEquals(HttpStatusCode.Conflict, c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", clash, mapOf("n.m4a" to m4a(3))).status)
+        assertEquals("p9", w.listening.question("p9-1")!!.passageId)
+    }
+
+    @Test
+    fun aQuestionLearnersAnsweredCannotBeRemoved() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(extraQuestion = true), mapOf("n.m4a" to m4a(1)))
+        c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson())
+        w.listening.saveAttempt("learner-1", "t9", "practice", 0, 10, listOf(app.examelon.server.db.AnswerRecord("p9-2", listOf("t"), 1.0, 1.0)))
+        assertEquals(HttpStatusCode.Conflict, c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/p9", passageJson().replace("\"audio\":\"n.m4a\"", "\"audio\":\"keep\"")).status)
+        assertEquals(2, w.listening.questionsOf(listOf("p9")).size)
+        c.setStatus("tests", "t9", "retired")
+        val deleted = c.request("/admin/api/listening/tests/t9") { method = HttpMethod.Delete; header("X-Confirm-Delete", "t9") }.status
+        assertEquals(HttpStatusCode.Conflict, deleted, "a test with attempts is retired, not deleted")
+    }
+
+    @Test
+    fun testsAreCheckedAndCannotPublishDraftRecordings() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson(parts = """[{"passageId":"missing","title":"P"}]""")).status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson(parts = "[]")).status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson().replace("\"mini\"", "\"huge\"")).status)
+        assertEquals(HttpStatusCode.Created, c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson()).status)
+        assertEquals("draft", w.listening.test("t9")!!.status)
+        assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson()).status, "same id again")
+        assertEquals(HttpStatusCode.Conflict, c.setStatus("tests", "t9", "published").status, "the recording is still a draft")
+        assertEquals(HttpStatusCode.OK, c.setStatus("passages", "p9", "published").status)
+        assertEquals(HttpStatusCode.OK, c.setStatus("tests", "t9", "published").status)
+        assertEquals(HttpStatusCode.OK, c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t9", testJson(title = "Renamed")).status)
+        assertEquals("Renamed", w.listening.test("t9")!!.title)
+        assertEquals("published", w.listening.test("t9")!!.status, "editing keeps the status")
+    }
+
+    @Test
+    fun deletingNeedsTheIdTypedInAndRespectsWhatUsesIt() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson())
+        suspend fun delete(kind: String, id: String, confirm: String? = id) =
+            c.request("/admin/api/listening/$kind/$id") { method = HttpMethod.Delete; confirm?.let { header("X-Confirm-Delete", it) } }.status
+        assertEquals(HttpStatusCode.PreconditionFailed, delete("passages", "p9", confirm = null))
+        assertEquals(HttpStatusCode.Conflict, delete("passages", "p9"), "a test still uses it")
+        c.setStatus("passages", "p9", "published"); c.setStatus("tests", "t9", "published")
+        assertEquals(HttpStatusCode.Conflict, delete("tests", "t9"), "retire a published test first")
+        c.setStatus("tests", "t9", "retired")
+        assertEquals(HttpStatusCode.OK, delete("tests", "t9"))
+        assertEquals(HttpStatusCode.OK, delete("passages", "p9"))
+        assertTrue(w.listening.passage("p9") == null && w.listening.question("p9-1") == null)
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") }, "the audio file is removed too")
     }
 
     private val importSecret = "x".repeat(48)

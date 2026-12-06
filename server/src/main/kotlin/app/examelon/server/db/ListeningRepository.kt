@@ -78,6 +78,13 @@ interface ListeningRepository {
     fun saveQuestion(q: StoredQuestion)
     fun saveTest(t: StoredTest)
 
+    /** The ids among [ids] that a learner has already answered; those rows must stay. */
+    fun answeredQuestions(ids: Collection<String>): Set<String>
+    fun testHasAttempts(id: String): Boolean
+    fun deleteQuestion(id: String)
+    fun deletePassage(id: String)
+    fun deleteTest(id: String)
+
     /** Stores a finished attempt with its answers and returns its id. */
     fun saveAttempt(userId: String, testId: String, mode: String, replaysUsed: Int, durationSec: Int, answers: List<AnswerRecord>): String
 }
@@ -185,6 +192,32 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
             "status" to t.status,
         ),
     )
+
+    override fun answeredQuestions(ids: Collection<String>): Set<String> {
+        if (ids.isEmpty()) return emptySet()
+        return dataSource.connection.use { conn ->
+            conn.prepareStatement("SELECT DISTINCT question_id FROM listening_answers WHERE question_id IN (${ids.joinToString { "?" }})").use { st ->
+                ids.forEachIndexed { i, id -> st.setString(i + 1, id) }
+                st.executeQuery().use { rs -> buildSet { while (rs.next()) add(rs.getString(1)) } }
+            }
+        }
+    }
+
+    override fun testHasAttempts(id: String): Boolean = dataSource.connection.use { conn ->
+        conn.prepareStatement("SELECT 1 FROM listening_attempts WHERE test_id = ? LIMIT 1").use { st ->
+            st.setString(1, id); st.executeQuery().use { it.next() }
+        }
+    }
+
+    override fun deleteQuestion(id: String) = deleteById("listening_questions", id)
+    override fun deletePassage(id: String) = deleteById("listening_passages", id)
+    override fun deleteTest(id: String) = deleteById("listening_tests", id)
+
+    private fun deleteById(table: String, id: String) {
+        dataSource.connection.use { conn ->
+            conn.prepareStatement("DELETE FROM $table WHERE id = ?").use { st -> st.setString(1, id); st.executeUpdate() }
+        }
+    }
 
     override fun saveAttempt(
         userId: String, testId: String, mode: String, replaysUsed: Int, durationSec: Int, answers: List<AnswerRecord>,

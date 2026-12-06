@@ -26,7 +26,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
-    get("/features") { call.admin(d) { call.respond(listOf(lr.card())) } }
+    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card())) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
     get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 
@@ -48,6 +48,52 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                     val form = call.readBundleForm()
                     val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Choose listening.json")
                     call.respond(HttpStatusCode.Created, la.import(actor, call.clientIp(), bundle, form.audio, form.status))
+                }
+            }
+
+            get("/passages/{id}") { call.admin(d) { call.respond(la.passageDetail(call.contentId())) } }
+            post("/passages") {
+                call.admin(d) { who ->
+                    val form = call.readBundleForm()
+                    val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Send the recording")
+                    call.respond(HttpStatusCode.Created, la.savePassage(who.email, call.clientIp(), null, bundle, form.audio))
+                }
+            }
+            put("/passages/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    val form = call.readBundleForm()
+                    val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Send the recording")
+                    call.respond(la.savePassage(who.email, call.clientIp(), id, bundle, form.audio))
+                }
+            }
+            delete("/passages/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    if (call.request.headers["X-Confirm-Delete"] != id) throw AdminException(HttpStatusCode.PreconditionFailed, "Type the id to confirm the deletion")
+                    call.respond(la.deletePassage(who.email, call.clientIp(), id))
+                }
+            }
+
+            get("/tests/{id}") { call.admin(d) { call.respond(la.testDetail(call.contentId())) } }
+            post("/tests") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<ListeningTestWrite>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(HttpStatusCode.Created, la.saveTest(who.email, call.clientIp(), null, body))
+                }
+            }
+            put("/tests/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    val body = runCatching { call.receive<ListeningTestWrite>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(la.saveTest(who.email, call.clientIp(), id, body))
+                }
+            }
+            delete("/tests/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    if (call.request.headers["X-Confirm-Delete"] != id) throw AdminException(HttpStatusCode.PreconditionFailed, "Type the id to confirm the deletion")
+                    call.respond(la.deleteTest(who.email, call.clientIp(), id))
                 }
             }
 

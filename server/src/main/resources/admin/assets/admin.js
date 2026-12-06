@@ -1,5 +1,7 @@
 // Examelon admin dashboard. No framework and no build step. Everything the server sends is put on the page with
 // textContent (never innerHTML), so a transcript or file name can never run as code.
+import { listeningViews } from './listening.js';
+
 const API = '/admin/api';
 const app = document.getElementById('app');
 
@@ -171,11 +173,18 @@ async function logout() {
   signedOut('You signed out.');
 }
 
+let listeningScreens = null;
+
 async function route() {
   if (!me) return;
-  const [section, tab] = location.hash.replace(/^#\/?/, '').split('/');
+  const [section, tab, third] = location.hash.replace(/^#\/?/, '').split('/');
   try {
-    if (section === 'listen-repeat') await viewListenRepeat(tab === 'upload' ? 'upload' : 'clips');
+    if (section === 'listening') {
+      listeningScreens ||= listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, select, route });
+      if (tab === 'passage') await listeningScreens.viewPassageEditor(third === 'new' ? null : third);
+      else if (tab === 'test') await listeningScreens.viewTestEditor(third === 'new' ? null : third);
+      else await listeningScreens.viewListening(tab === 'passages' ? 'passages' : 'tests');
+    } else if (section === 'listen-repeat') await viewListenRepeat(tab === 'upload' ? 'upload' : 'clips');
     else if (section === 'system') await viewSystem();
     else if (section === 'audit') await viewAudit();
     else await viewHub();
@@ -488,7 +497,7 @@ async function viewAudit() {
   shell('audit', h('p', { class: 'muted', text: 'Loading…' }));
   const qs = new URLSearchParams({ page: auditState.page, pageSize: 50, action: auditState.action });
   const data = await api('/audit?' + qs);
-  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh'];
+  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh', 'listening.import', 'listening.passage.create', 'listening.passage.edit', 'listening.passage.delete', 'listening.passage.status', 'listening.test.create', 'listening.test.edit', 'listening.test.delete', 'listening.test.status'];
   const filter = h('select', { 'aria-label': 'Filter by action', onchange: (e) => { auditState.action = e.target.value; auditState.page = 1; route(); } },
     actions.map((a) => h('option', { value: a, selected: a === auditState.action, text: a || 'All actions' })));
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));

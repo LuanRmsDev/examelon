@@ -15,6 +15,14 @@
 		reverse_proxy api:8080
 	}
 
+	# The listening editor saves one recording at a time (one audio file of up to 8 MB).
+	handle /admin/api/listening/passages* {
+		request_body {
+			max_size 10MB
+		}
+		reverse_proxy api:8080
+	}
+
 	# The admin dashboard uploads audio files (up to 2 MB each).
 	handle /admin/api/* {
 		request_body {

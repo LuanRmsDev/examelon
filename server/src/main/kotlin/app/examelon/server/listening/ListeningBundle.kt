@@ -20,6 +20,8 @@ import kotlinx.serialization.json.Json
 class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleTest>) {
     companion object {
         val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+        val TASK_TYPE = Regex("^[a-z][a-z_]{0,39}$")
+        val LEVELS = setOf("A1", "A2", "B1", "B2", "C1", "C2")
         const val MAX_PASSAGES = 100
         private val json = Json { ignoreUnknownKeys = false }
         fun parse(text: String): ListeningBundle = json.decodeFromString(serializer(), text)
@@ -40,6 +42,13 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         questionIds.groupBy { it }.filter { it.value.size > 1 }.keys.forEach { add("Question id $it is used twice") }
         for (p in passages) {
             val at = "Passage ${p.id}"
+            if (p.title.isBlank() || p.title.length > 120) add("$at needs a title of up to 120 characters")
+            if (!TASK_TYPE.matches(p.taskType)) add("$at has an invalid task type (lowercase letters and underscores)")
+            if (p.accent.isBlank() || p.accent.length > 64) add("$at needs an accent of up to 64 characters")
+            if (p.cefrLevel !in LEVELS) add("$at has the level ${p.cefrLevel.take(10)}; use ${LEVELS.joinToString()}")
+            if (p.topics.size > 10 || p.topics.any { it.isBlank() || it.length > 40 }) add("$at has at most 10 topics of up to 40 characters")
+            if (p.transcript.size > 200 || p.transcript.any { it.text.length > 800 || (it.speaker?.length ?: 0) > 40 }) add("$at has too many transcript lines or a line that is too long")
+            if (p.questions.size > 40) add("$at has more than 40 questions")
             if (p.transcript.isEmpty() || p.transcript.any { it.text.isBlank() }) add("$at has no transcript or a blank line")
             if (p.questions.isEmpty()) add("$at has no questions")
             if (built) {
@@ -49,6 +58,8 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
             }
             for (q in p.questions) {
                 val qa = "Question ${q.id}"
+                if (q.prompt.length > 500 || q.explanation.length > 1500 || q.options.size > 10 || q.options.any { it.text.length > 300 || it.id.length > 16 } ||
+                    q.slotLabels.size > 20 || q.key.slots.size > 20 || q.key.slots.any { s -> s.size > 12 || s.any { it.length > 300 } }) add("$qa has a text or a list that is too long")
                 if (q.explanation.isBlank()) add("$qa has no explanation")
                 if (q.prompt.isBlank()) add("$qa has no prompt")
                 val ev = q.evidence
