@@ -1,0 +1,2700 @@
+{
+  "passages": [
+    {
+      "id": "ls-toeic-qr-3",
+      "taskType": "choose_response",
+      "title": "Question and response 3",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Where should I put these boxes?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-3-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Next to the door, please."
+            },
+            {
+              "id": "b",
+              "text": "Yes, they were delivered."
+            },
+            {
+              "id": "c",
+              "text": "About twenty of them."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "A where-question needs a place. 'Next to the door' is a place; the other answers fit 'Were they delivered?' and 'How many?'.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-4",
+      "taskType": "choose_response",
+      "title": "Question and response 4",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "When does the training session start?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-4-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the main conference room."
+            },
+            {
+              "id": "b",
+              "text": "At nine thirty."
+            },
+            {
+              "id": "c",
+              "text": "It's about two hours long."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "A when-question needs a time. A room answers 'where', and a length answers 'how long'.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-5",
+      "taskType": "choose_response",
+      "title": "Question and response 5",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Who is organizing the company picnic?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-5-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "At the lakeside park."
+            },
+            {
+              "id": "b",
+              "text": "Next month, I think."
+            },
+            {
+              "id": "c",
+              "text": "Kenji from accounting."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "A who-question needs a person. The other answers give a place and a time.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-6",
+      "taskType": "choose_response",
+      "title": "Question and response 6",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Why was the flight cancelled?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-6-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because of the storm."
+            },
+            {
+              "id": "b",
+              "text": "I booked it online."
+            },
+            {
+              "id": "c",
+              "text": "To Chicago, I think."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "A why-question needs a reason, often starting with 'because'. The others answer 'how' and 'where to'.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-7",
+      "taskType": "choose_response",
+      "title": "Question and response 7",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "How often do you back up your files?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-7-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the shared drive."
+            },
+            {
+              "id": "b",
+              "text": "Every night."
+            },
+            {
+              "id": "c",
+              "text": "It's a new laptop."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "'How often' asks for a frequency. 'Every night' is one; a drive is a place.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-8",
+      "taskType": "choose_response",
+      "title": "Question and response 8",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Would you like coffee or tea?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-8-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it's hot."
+            },
+            {
+              "id": "b",
+              "text": "The café on the corner."
+            },
+            {
+              "id": "c",
+              "text": "Tea, please."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "An either-or question is answered by choosing one. 'Yes' does not choose.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-9",
+      "taskType": "choose_response",
+      "title": "Question and response 9",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Haven't you finished the budget report yet?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-9-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Almost, I just need Tom's numbers."
+            },
+            {
+              "id": "b",
+              "text": "No, it's under the budget."
+            },
+            {
+              "id": "c",
+              "text": "The report is eight pages long."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The speaker asks about progress. 'Almost' answers it directly; 'budget' in the second answer only sounds related.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-10",
+      "taskType": "choose_response",
+      "title": "Question and response 10",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Could you tell me where the nearest pharmacy is?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-10-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, I feel much better."
+            },
+            {
+              "id": "b",
+              "text": "There's one across from the bank."
+            },
+            {
+              "id": "c",
+              "text": "It opens at eight."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The question asks for a location. 'Across from the bank' gives it.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-11",
+      "taskType": "choose_response",
+      "title": "Question and response 11",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Do you know if the meeting has been moved?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-11-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I moved last year."
+            },
+            {
+              "id": "b",
+              "text": "Please move the chairs."
+            },
+            {
+              "id": "c",
+              "text": "Yes, to Thursday morning."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The answer confirms the change and gives the new time. The others repeat the word 'move' without answering.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-qr-12",
+      "taskType": "choose_response",
+      "title": "Question and response 12",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "What's the best way to get to the airport?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-qr-12-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response to the question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The express train is fastest."
+            },
+            {
+              "id": "b",
+              "text": "The flight leaves at six."
+            },
+            {
+              "id": "c",
+              "text": "I'll bring my passport."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The question asks for a method of travel. The express train is one.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-conversation-2",
+      "taskType": "listen_comprehension",
+      "title": "Changing a hotel booking",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "travel",
+        "hotel"
+      ],
+      "transcript": [
+        {
+          "speaker": "Woman",
+          "text": "Good morning, I'd like to change my reservation. I booked a single room for Friday, but I need it for Saturday instead."
+        },
+        {
+          "speaker": "Man",
+          "text": "Let me check. We're fully booked on Saturday, but I can offer you a double room at the same price."
+        },
+        {
+          "speaker": "Woman",
+          "text": "That would be fine. Does it include breakfast?"
+        },
+        {
+          "speaker": "Man",
+          "text": "Breakfast is served from six thirty to ten in the restaurant on the ground floor, and it costs twelve dollars extra."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Then I'll skip it, thanks. I'll just have coffee at the airport."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-conversation-2-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the woman want to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change a booking"
+            },
+            {
+              "id": "b",
+              "text": "Cancel a trip"
+            },
+            {
+              "id": "c",
+              "text": "Order breakfast"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "She asks to change her reservation from Friday to Saturday.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-2-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the man offer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A cheaper single room"
+            },
+            {
+              "id": "b",
+              "text": "A larger room for the same price"
+            },
+            {
+              "id": "c",
+              "text": "A free breakfast"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "He offers a double room at the same price because Saturday is full.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-2-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the woman do about breakfast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Eat in the hotel restaurant"
+            },
+            {
+              "id": "b",
+              "text": "Pay twelve dollars in advance"
+            },
+            {
+              "id": "c",
+              "text": "Have coffee at the airport"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "She skips breakfast and says she will have coffee at the airport.",
+          "evidenceLines": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-conversation-3",
+      "taskType": "listen_comprehension",
+      "title": "A software update",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "workplace",
+        "technology"
+      ],
+      "transcript": [
+        {
+          "speaker": "Man",
+          "text": "Hello, Priya. Have you seen the email about the new software update?"
+        },
+        {
+          "speaker": "Woman",
+          "text": "I did, but it says everyone has to install it before Monday, and my laptop is quite old."
+        },
+        {
+          "speaker": "Man",
+          "text": "IT can check it for you. If it's too slow, they'll lend you a newer one for the week."
+        },
+        {
+          "speaker": "Woman",
+          "text": "That would be a relief. Where is the IT desk?"
+        },
+        {
+          "speaker": "Man",
+          "text": "It's on the third floor, next to the library. They close at five today, so go soon."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-conversation-3-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What are the speakers mainly discussing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A software update"
+            },
+            {
+              "id": "b",
+              "text": "A new office location"
+            },
+            {
+              "id": "c",
+              "text": "A library renovation"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "They talk about an email on a new software update that everyone must install.",
+          "evidenceLines": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-3-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What might IT give the woman?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A new password"
+            },
+            {
+              "id": "b",
+              "text": "A newer laptop for a week"
+            },
+            {
+              "id": "c",
+              "text": "Extra training"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The man says IT will lend her a newer laptop for the week if hers is too slow.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-3-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why should the woman go soon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The library is closing."
+            },
+            {
+              "id": "b",
+              "text": "Her laptop will stop working."
+            },
+            {
+              "id": "c",
+              "text": "The IT desk closes at five."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "He says the desk closes at five today.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-conversation-4",
+      "taskType": "listen_comprehension",
+      "title": "Choosing a caterer",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "workplace",
+        "events"
+      ],
+      "transcript": [
+        {
+          "speaker": "Woman",
+          "text": "Marcus, have you confirmed the caterer for the retirement party?"
+        },
+        {
+          "speaker": "Man",
+          "text": "Not yet. Two companies sent quotes. One is cheaper, but it can't serve more than forty guests."
+        },
+        {
+          "speaker": "Woman",
+          "text": "We're expecting fifty-five people, so that rules it out."
+        },
+        {
+          "speaker": "Man",
+          "text": "Right. The other one charges eight hundred dollars more, but it also provides tables and chairs."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Then it's the better deal. Please book it today, and I'll tell Mr. Alvarez about the date."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-conversation-4-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why can't they choose the cheaper caterer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its quote arrived late."
+            },
+            {
+              "id": "b",
+              "text": "It can't serve enough guests."
+            },
+            {
+              "id": "c",
+              "text": "It does not provide drinks."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "It serves at most forty guests and they expect fifty-five.",
+          "evidenceLines": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-4-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the second caterer include?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Decorations"
+            },
+            {
+              "id": "b",
+              "text": "Live music"
+            },
+            {
+              "id": "c",
+              "text": "Tables and chairs"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The man says it also provides tables and chairs.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-4-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the man do today?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Book the caterer"
+            },
+            {
+              "id": "b",
+              "text": "Call Mr. Alvarez"
+            },
+            {
+              "id": "c",
+              "text": "Count the guests"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The woman asks him to book the second caterer today; she will tell Mr. Alvarez herself.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-conversation-5",
+      "taskType": "listen_comprehension",
+      "title": "At the library desk",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "library",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "speaker": "Woman",
+          "text": "Excuse me, I'm looking for a book on urban gardening, but I can't find it on the shelf."
+        },
+        {
+          "speaker": "Man",
+          "text": "Let me look. It shows as checked out, but it's due back tomorrow. I can reserve it for you."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Please do. Will you call me when it comes in?"
+        },
+        {
+          "speaker": "Man",
+          "text": "We send a text message. By the way, if you sign up for a library card today, you can also borrow e-books for free."
+        },
+        {
+          "speaker": "Woman",
+          "text": "Oh, I didn't know that. How long does it take to register?"
+        },
+        {
+          "speaker": "Man",
+          "text": "About five minutes. You just need a photo ID and proof of address."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-conversation-5-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why can't the woman find the book?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Someone has borrowed it."
+            },
+            {
+              "id": "b",
+              "text": "It is in another branch."
+            },
+            {
+              "id": "c",
+              "text": "It was lost."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The man says it is checked out and due back tomorrow.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-5-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How will the woman be told the book is back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By phone call"
+            },
+            {
+              "id": "b",
+              "text": "By text message"
+            },
+            {
+              "id": "c",
+              "text": "By email"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "She asks for a call, but he says they send a text message.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ls-toeic-conversation-5-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the woman need to register?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A small fee"
+            },
+            {
+              "id": "b",
+              "text": "Two references"
+            },
+            {
+              "id": "c",
+              "text": "A photo ID and proof of address"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The man names a photo ID and proof of address.",
+          "evidenceLines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-talk-1",
+      "taskType": "listen_comprehension",
+      "title": "A station announcement",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "travel",
+        "transport"
+      ],
+      "transcript": [
+        {
+          "text": "Good afternoon, passengers. This is an announcement for the ten fifteen train to Manchester."
+        },
+        {
+          "text": "Because of repair work on the tracks, the train will leave from platform seven instead of platform two. It will also depart twenty minutes late."
+        },
+        {
+          "text": "Passengers who need to change trains at Birmingham should speak to a staff member at the information desk."
+        },
+        {
+          "text": "We apologize for the inconvenience."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-talk-1-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Where is the announcement being made?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At a train station"
+            },
+            {
+              "id": "b",
+              "text": "At an airport"
+            },
+            {
+              "id": "c",
+              "text": "At a bus terminal"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "It announces a train to Manchester and platforms.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ls-toeic-talk-1-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What has changed about the train?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes to a different city."
+            },
+            {
+              "id": "b",
+              "text": "It leaves from a different platform."
+            },
+            {
+              "id": "c",
+              "text": "It costs less."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "It leaves from platform seven instead of platform two.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-toeic-talk-1-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Who should go to the information desk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Passengers with large bags"
+            },
+            {
+              "id": "b",
+              "text": "Passengers without tickets"
+            },
+            {
+              "id": "c",
+              "text": "Passengers changing trains at Birmingham"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker says passengers changing at Birmingham should see staff there.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-toeic-talk-2",
+      "taskType": "listen_comprehension",
+      "title": "A voicemail reminder",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "health",
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Hello, this is Dana Whitfield from Brightside Dental. I'm calling to remind you about your appointment on Tuesday, March fourth, at two o'clock."
+        },
+        {
+          "text": "Please arrive ten minutes early to fill in a new patient form."
+        },
+        {
+          "text": "If you can't make it, call us at least twenty-four hours ahead, or you may be charged a missed appointment fee. Thank you."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-toeic-talk-2-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why is the speaker calling?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To offer a discount"
+            },
+            {
+              "id": "b",
+              "text": "To remind a patient of an appointment"
+            },
+            {
+              "id": "c",
+              "text": "To ask for payment"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "She says she is calling to remind the listener about an appointment.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ls-toeic-talk-2-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What should the listener do ten minutes early?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pay a fee"
+            },
+            {
+              "id": "b",
+              "text": "Call the office"
+            },
+            {
+              "id": "c",
+              "text": "Complete a form"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "She asks for arrival ten minutes early to fill in a new patient form.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-toeic-talk-2-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What may happen if someone cancels late?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They may be charged a fee."
+            },
+            {
+              "id": "b",
+              "text": "They lose their records."
+            },
+            {
+              "id": "c",
+              "text": "They must change dentist."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "A fee may apply unless the call is at least twenty-four hours ahead.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-3",
+      "taskType": "dictation",
+      "title": "Type what you hear 3",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "She has been working at the hospital for almost ten years."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-3-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "She has been working at the hospital for almost ten years."
+              ]
+            ]
+          },
+          "explanation": "Present perfect continuous: has been working ... for almost ten years. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-4",
+      "taskType": "dictation",
+      "title": "Type what you hear 4",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Could you please turn down the music? I'm trying to study."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-4-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "Could you please turn down the music? I'm trying to study."
+              ]
+            ]
+          },
+          "explanation": "Two sentences: a polite request and a reason. Listen for the contraction I'm. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-5",
+      "taskType": "dictation",
+      "title": "Type what you hear 5",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "The museum is open every day except on public holidays."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-5-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "The museum is open every day except on public holidays."
+              ]
+            ]
+          },
+          "explanation": "Listen for the word except and the plural holidays. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-6",
+      "taskType": "dictation",
+      "title": "Type what you hear 6",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "We were hoping to arrive earlier, but the traffic was terrible."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-6-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "We were hoping to arrive earlier, but the traffic was terrible."
+              ]
+            ]
+          },
+          "explanation": "Past continuous 'were hoping' and the contrast with 'but'. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-7",
+      "taskType": "dictation",
+      "title": "Type what you hear 7",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "He suggested that we should leave before the storm gets worse."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-7-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "He suggested that we should leave before the storm gets worse."
+              ]
+            ]
+          },
+          "explanation": "Listen for suggested ... should leave and the comparative worse. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-8",
+      "taskType": "dictation",
+      "title": "Type what you hear 8",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "The new bus route will connect the station with the university."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-8-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "The new bus route will connect the station with the university."
+              ]
+            ]
+          },
+          "explanation": "The future 'will connect'; station and university are easy to misspell. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-9",
+      "taskType": "dictation",
+      "title": "Type what you hear 9",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Although it was raining, they decided to walk to the market."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-9-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "Although it was raining, they decided to walk to the market."
+              ]
+            ]
+          },
+          "explanation": "'Although' opens the sentence; listen for decided to walk. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-10",
+      "taskType": "dictation",
+      "title": "Type what you hear 10",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Please remember to bring your identification to the interview."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-10-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "Please remember to bring your identification to the interview."
+              ]
+            ]
+          },
+          "explanation": "Remember to + verb; identification is a long word. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-11",
+      "taskType": "dictation",
+      "title": "Type what you hear 11",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "My brother borrowed my bicycle and forgot to return it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-11-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "My brother borrowed my bicycle and forgot to return it."
+              ]
+            ]
+          },
+          "explanation": "Two past tense verbs: borrowed and forgot. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-det-dictation-12",
+      "taskType": "dictation",
+      "title": "Type what you hear 12",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "The company announced that it would open three more stores next year."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-det-dictation-12-1",
+          "engine": "DICTATION",
+          "prompt": "Type the sentence you hear.",
+          "key": {
+            "slots": [
+              [
+                "The company announced that it would open three more stores next year."
+              ]
+            ]
+          },
+          "explanation": "Reported speech: announced that it would open. Spelling and capital letters do not change your score.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-gym",
+      "taskType": "listen_comprehension",
+      "title": "Joining a gym",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "leisure",
+        "membership"
+      ],
+      "transcript": [
+        {
+          "speaker": "Receptionist",
+          "text": "Good morning, Riverside Fitness. How can I help you?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "Hi, I'd like to join the gym. Could you tell me about the membership options?"
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "Of course. There's a monthly plan for thirty-five pounds, or an annual plan that works out at twenty-eight pounds a month. Both include the swimming pool."
+        },
+        {
+          "speaker": "Customer",
+          "text": "I'll take the annual plan, please."
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "Lovely. Can I take your surname?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "It's Brooks. That's B, R, double O, K, S."
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "Thanks. And when would you like to start?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "As soon as possible. Would the third of March be okay?"
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "Yes, that's fine. We also offer a free induction session with a trainer. It's usually on Saturday mornings."
+        },
+        {
+          "speaker": "Customer",
+          "text": "Saturday works for me. Do I need to bring anything?"
+        },
+        {
+          "speaker": "Receptionist",
+          "text": "Just a towel and a form of identification."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-gym-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which plan does the customer choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The monthly plan"
+            },
+            {
+              "id": "b",
+              "text": "The annual plan"
+            },
+            {
+              "id": "c",
+              "text": "A pool-only plan"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "She says 'I'll take the annual plan'.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ls-ielts-gym-2",
+          "engine": "FILL_BLANKS",
+          "prompt": "Complete the membership form. Write ONE WORD or a date for each answer.",
+          "slotLabels": [
+            "Surname",
+            "Start date",
+            "Induction day"
+          ],
+          "key": {
+            "slots": [
+              [
+                "Brooks"
+              ],
+              [
+                "3 March",
+                "3rd March",
+                "March 3",
+                "March 3rd",
+                "third of March",
+                "the third of March"
+              ],
+              [
+                "Saturday",
+                "Saturdays"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The surname is spelled out, the start date is 'the third of March', and the induction is on Saturday mornings.",
+          "evidenceLines": [
+            5,
+            8
+          ]
+        },
+        {
+          "id": "ls-ielts-gym-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What must the customer bring?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A towel and identification"
+            },
+            {
+              "id": "b",
+              "text": "A swimsuit and a towel"
+            },
+            {
+              "id": "c",
+              "text": "A payment card and a photo"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The receptionist says: a towel and a form of identification.",
+          "evidenceLines": [
+            10,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-tour",
+      "taskType": "listen_comprehension",
+      "title": "Booking a walking tour",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "travel",
+        "tourism"
+      ],
+      "transcript": [
+        {
+          "speaker": "Agent",
+          "text": "Harbour Tours, good afternoon."
+        },
+        {
+          "speaker": "Caller",
+          "text": "Hello, I'd like to book a walking tour of the old town for next weekend."
+        },
+        {
+          "speaker": "Agent",
+          "text": "Certainly. We have tours at ten and at two on both Saturday and Sunday. The morning tour lasts two hours and the afternoon one lasts three because it includes a museum visit."
+        },
+        {
+          "speaker": "Caller",
+          "text": "The afternoon sounds better. How many people can come in one group?"
+        },
+        {
+          "speaker": "Agent",
+          "text": "Groups are limited to twelve, so it's best to book early. How many are you?"
+        },
+        {
+          "speaker": "Caller",
+          "text": "Four adults and one child of nine."
+        },
+        {
+          "speaker": "Agent",
+          "text": "Adults are fifteen pounds each and children under twelve go free. So that's sixty pounds in total."
+        },
+        {
+          "speaker": "Caller",
+          "text": "Great. Could I pay when we arrive?"
+        },
+        {
+          "speaker": "Agent",
+          "text": "We ask for a ten-pound deposit now, by card. The rest you can pay at the meeting point, which is outside the Central Library."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-tour-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How long is the afternoon tour?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two hours"
+            },
+            {
+              "id": "b",
+              "text": "Four hours"
+            },
+            {
+              "id": "c",
+              "text": "Three hours"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The agent says the afternoon one lasts three hours because of a museum visit.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-ielts-tour-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Who goes free?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Children under twelve"
+            },
+            {
+              "id": "b",
+              "text": "Students"
+            },
+            {
+              "id": "c",
+              "text": "Adults over sixty"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The agent says children under twelve go free.",
+          "evidenceLines": [
+            6,
+            6
+          ]
+        },
+        {
+          "id": "ls-ielts-tour-3",
+          "engine": "FILL_BLANKS",
+          "prompt": "Complete the notes. Write ONE WORD or a number for each answer.",
+          "slotLabels": [
+            "Maximum group size",
+            "Total cost (pounds)",
+            "Deposit (pounds)",
+            "Meeting point: outside the Central ____"
+          ],
+          "key": {
+            "slots": [
+              [
+                "12",
+                "twelve"
+              ],
+              [
+                "60",
+                "sixty"
+              ],
+              [
+                "10",
+                "ten"
+              ],
+              [
+                "Library"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "Groups are limited to twelve; four adults at fifteen pounds make sixty; the deposit is ten pounds; the meeting point is outside the Central Library.",
+          "evidenceLines": [
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-community-centre",
+      "taskType": "listen_comprehension",
+      "title": "Community centre open day",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "community",
+        "announcements"
+      ],
+      "transcript": [
+        {
+          "text": "Welcome to the Greenfield Community Centre open day. My name is Laura and I'm the manager here. I'd like to tell you about what's changing this year."
+        },
+        {
+          "text": "Firstly, the car park at the back is being rebuilt, so from Monday it will be closed for six weeks. Visitors should use the public car park on Mill Road, which is only a three-minute walk away."
+        },
+        {
+          "text": "Secondly, we are very pleased to announce a new programme of evening classes. Pottery and photography will start in October, and a cooking course will follow in January."
+        },
+        {
+          "text": "Finally, we need volunteers. Many of our activities for older residents depend on people who can give just two hours a week. If you're interested, please speak to Daniel at the front desk after this talk."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-community-centre-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why is the back car park closed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is being rebuilt."
+            },
+            {
+              "id": "b",
+              "text": "It is too small."
+            },
+            {
+              "id": "c",
+              "text": "It is for staff only."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The speaker says the car park is being rebuilt for six weeks.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-ielts-community-centre-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which course starts in January?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pottery"
+            },
+            {
+              "id": "b",
+              "text": "Photography"
+            },
+            {
+              "id": "c",
+              "text": "Cooking"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Pottery and photography start in October; cooking follows in January.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-ielts-community-centre-3",
+          "engine": "FILL_BLANKS",
+          "prompt": "Write ONE WORD for the answer.",
+          "slotLabels": [
+            "The public car park is on ____ Road"
+          ],
+          "key": {
+            "slots": [
+              [
+                "Mill"
+              ]
+            ]
+          },
+          "maxScore": 1,
+          "explanation": "She names the public car park on Mill Road.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-ielts-community-centre-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker ask the listeners to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Donate money"
+            },
+            {
+              "id": "b",
+              "text": "Give a few hours each week as volunteers"
+            },
+            {
+              "id": "c",
+              "text": "Join an evening class"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "She says they need volunteers who can give two hours a week.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-orientation",
+      "taskType": "listen_comprehension",
+      "title": "Orientation for international students",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "university",
+        "orientation"
+      ],
+      "transcript": [
+        {
+          "text": "Hello everyone, and welcome to the orientation session for international students. I'll start with a few practical points."
+        },
+        {
+          "text": "Your student card will be ready for collection from the Welcome Desk on Wednesday. You will need it to enter the library and to borrow books, and it also gives you a discount at the campus café."
+        },
+        {
+          "text": "Next, the bank. Most students open an account at the branch on Queen Street, because it doesn't charge a monthly fee for students. You must take your passport and your letter of acceptance."
+        },
+        {
+          "text": "Last, health. Everyone should register with the university doctor within the first two weeks. The surgery is behind the sports hall and is open from eight thirty until five."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-orientation-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Where can students collect their cards?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At the library"
+            },
+            {
+              "id": "b",
+              "text": "At the Welcome Desk"
+            },
+            {
+              "id": "c",
+              "text": "At the café"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The card is ready for collection from the Welcome Desk.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-ielts-orientation-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why do many students choose the Queen Street branch?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is the closest to campus."
+            },
+            {
+              "id": "b",
+              "text": "It opens late."
+            },
+            {
+              "id": "c",
+              "text": "It has no monthly fee for students."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker says the branch doesn't charge a monthly fee for students.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-ielts-orientation-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What should students do within two weeks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Register with the university doctor"
+            },
+            {
+              "id": "b",
+              "text": "Open a bank account"
+            },
+            {
+              "id": "c",
+              "text": "Collect their student card"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Everyone should register with the university doctor within two weeks.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ls-ielts-orientation-4",
+          "engine": "FILL_BLANKS",
+          "prompt": "Write ONE WORD for the answer.",
+          "slotLabels": [
+            "The surgery is behind the ____ hall"
+          ],
+          "key": {
+            "slots": [
+              [
+                "sports"
+              ]
+            ]
+          },
+          "maxScore": 1,
+          "explanation": "The surgery is behind the sports hall.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-presentation-topic",
+      "taskType": "listen_comprehension",
+      "title": "Choosing a presentation topic",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "university",
+        "study"
+      ],
+      "transcript": [
+        {
+          "speaker": "Maya",
+          "text": "Ben, have you decided on a topic for our environmental science presentation?"
+        },
+        {
+          "speaker": "Ben",
+          "text": "I was thinking about plastic waste in the ocean, but Dr Hughes said it's been done a lot."
+        },
+        {
+          "speaker": "Maya",
+          "text": "True. What about food waste in supermarkets? There's plenty of data, and we could interview the manager of the store near campus."
+        },
+        {
+          "speaker": "Ben",
+          "text": "That's a good idea, but arranging an interview could take weeks. Maybe we should use published reports instead and add one short survey of students."
+        },
+        {
+          "speaker": "Maya",
+          "text": "A survey is easier. We could ask how often people throw away food. I can design the questions tonight."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Fine. I'll look for statistics on waste per household, and then we can meet to put together the slides."
+        },
+        {
+          "speaker": "Maya",
+          "text": "Thursday's difficult for me because of my lab class. Could we meet on Friday morning instead?"
+        },
+        {
+          "speaker": "Ben",
+          "text": "Friday works. Let's say ten o'clock in the library."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-presentation-topic-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why do the students reject the topic of plastic waste?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has been covered a lot already."
+            },
+            {
+              "id": "b",
+              "text": "There is not enough data."
+            },
+            {
+              "id": "c",
+              "text": "It is too difficult to research."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Ben says their tutor told him it's been done a lot.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-ielts-presentation-topic-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why does Ben not want to interview the manager?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The manager is unfriendly."
+            },
+            {
+              "id": "b",
+              "text": "It could take too long to arrange."
+            },
+            {
+              "id": "c",
+              "text": "The store is far away."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "He says arranging an interview could take weeks.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ls-ielts-presentation-topic-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will Maya do tonight?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look for statistics"
+            },
+            {
+              "id": "b",
+              "text": "Make the slides"
+            },
+            {
+              "id": "c",
+              "text": "Write the survey questions"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "She says she will design the questions tonight; Ben will look for statistics.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "ls-ielts-presentation-topic-4",
+          "engine": "FILL_BLANKS",
+          "prompt": "Complete the meeting details. Write ONE WORD or a time.",
+          "slotLabels": [
+            "Day",
+            "Time",
+            "Place"
+          ],
+          "key": {
+            "slots": [
+              [
+                "Friday"
+              ],
+              [
+                "10",
+                "ten",
+                "10am",
+                "10 am",
+                "10 o'clock",
+                "ten o'clock",
+                "10:00"
+              ],
+              [
+                "library",
+                "the library"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "They agree on Friday at ten o'clock in the library, because Maya has a lab class on Thursday.",
+          "evidenceLines": [
+            7,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls-ielts-urban-bees",
+      "taskType": "listen_comprehension",
+      "title": "Urban beekeeping",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [
+        "science",
+        "environment"
+      ],
+      "transcript": [
+        {
+          "text": "Today I'd like to talk about urban beekeeping, which has grown rapidly in many cities over the past fifteen years."
+        },
+        {
+          "text": "It may seem surprising, but bees often do better in cities than in the countryside. Modern farming relies on a single crop over huge areas, so for much of the year there are few flowers. In a city, gardens, parks and balconies provide a much more varied diet."
+        },
+        {
+          "text": "Research in London found that rooftop hives produced, on average, twice as much honey as hives in rural areas. However, this success has a downside. As more hives appear, wild bees, which do not live in hives, have to compete for the same flowers."
+        },
+        {
+          "text": "For this reason, some scientists now recommend limiting the number of hives per square kilometre. They suggest that planting more flowering trees, rather than adding more hives, would help both honey bees and wild bees."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-ielts-urban-bees-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why do bees often do better in cities?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cities are warmer."
+            },
+            {
+              "id": "b",
+              "text": "Cities offer a more varied diet."
+            },
+            {
+              "id": "c",
+              "text": "There are fewer predators."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The lecturer explains farms grow one crop, while gardens and parks give variety.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ls-ielts-urban-bees-2",
+          "engine": "FILL_BLANKS",
+          "prompt": "Write ONE WORD or a number.",
+          "slotLabels": [
+            "Rooftop hives in London produced ____ as much honey as rural hives"
+          ],
+          "key": {
+            "slots": [
+              [
+                "twice",
+                "two times",
+                "2 times",
+                "double"
+              ]
+            ]
+          },
+          "maxScore": 1,
+          "explanation": "She says rooftop hives produced twice as much honey on average.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-ielts-urban-bees-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What problem does the increase in hives cause?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wild bees have to compete for flowers."
+            },
+            {
+              "id": "b",
+              "text": "Honey becomes more expensive."
+            },
+            {
+              "id": "c",
+              "text": "Flowers grow more slowly."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "More hives mean wild bees compete for the same flowers.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "ls-ielts-urban-bees-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What do some scientists recommend, besides limiting hives?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moving hives to farms"
+            },
+            {
+              "id": "b",
+              "text": "Feeding bees sugar"
+            },
+            {
+              "id": "c",
+              "text": "Planting more flowering trees"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "They suggest planting more flowering trees.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "toeic-listening-set-1-responses-a",
+      "exam": "toeic_lr",
+      "title": "TOEIC Listening: question and response, set A",
+      "kind": "mini",
+      "timeLimitSec": 180,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-toeic-qr-3",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-4",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-5",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-6",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-7",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toeic-listening-set-1-responses-b",
+      "exam": "toeic_lr",
+      "title": "TOEIC Listening: question and response, set B",
+      "kind": "mini",
+      "timeLimitSec": 180,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-toeic-qr-8",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-9",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-10",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-11",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-qr-12",
+          "title": "Question and response",
+          "instructions": "Choose the best response to the question. You will hear it once.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toeic-listening-set-1-conversations-a",
+      "exam": "toeic_lr",
+      "title": "TOEIC Listening: conversations, set A",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-toeic-conversation-2",
+          "title": "Conversation",
+          "instructions": "You will hear a conversation once. Answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-conversation-3",
+          "title": "Conversation",
+          "instructions": "You will hear a conversation once. Answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toeic-listening-set-1-conversations-b",
+      "exam": "toeic_lr",
+      "title": "TOEIC Listening: conversations, set B",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-toeic-conversation-4",
+          "title": "Conversation",
+          "instructions": "You will hear a conversation once. Answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-conversation-5",
+          "title": "Conversation",
+          "instructions": "You will hear a conversation once. Answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toeic-listening-set-1-talks-a",
+      "exam": "toeic_lr",
+      "title": "TOEIC Listening: short talks, set A",
+      "kind": "mini",
+      "timeLimitSec": 240,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-toeic-talk-1",
+          "title": "Short talk",
+          "instructions": "You will hear a talk once. Answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-toeic-talk-2",
+          "title": "Short talk",
+          "instructions": "You will hear a talk once. Answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "det-listening-set-1-type-a",
+      "exam": "det",
+      "title": "Duolingo English Test: listen and type, set A",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-det-dictation-3",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-4",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-5",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-6",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-7",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        }
+      ]
+    },
+    {
+      "id": "det-listening-set-1-type-b",
+      "exam": "det",
+      "title": "Duolingo English Test: listen and type, set B",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-det-dictation-8",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-9",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-10",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-11",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        },
+        {
+          "passageId": "ls-det-dictation-12",
+          "title": "Listen and type",
+          "instructions": "Type the sentence you hear. You can listen up to three times.",
+          "replayLimit": 3
+        }
+      ]
+    },
+    {
+      "id": "ielts-listening-set-1-part-1",
+      "exam": "ielts_academic",
+      "title": "IELTS Listening, set 1: two everyday conversations",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-ielts-gym",
+          "title": "Part 1, conversation 1",
+          "instructions": "You will hear a conversation once. Answer the questions as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-ielts-tour",
+          "title": "Part 1, conversation 2",
+          "instructions": "You will hear a conversation once. Answer the questions as you listen.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "ielts-listening-set-1-part-2",
+      "exam": "ielts_academic",
+      "title": "IELTS Listening, set 1: two talks",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-ielts-community-centre",
+          "title": "Part 2, talk 1",
+          "instructions": "You will hear a talk once. Answer the questions as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-ielts-orientation",
+          "title": "Part 2, talk 2",
+          "instructions": "You will hear a talk once. Answer the questions as you listen.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "ielts-listening-set-1-part-3-4",
+      "exam": "ielts_academic",
+      "title": "IELTS Listening, set 1: a discussion and a lecture",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-11",
+      "parts": [
+        {
+          "passageId": "ls-ielts-presentation-topic",
+          "title": "Part 3",
+          "instructions": "You will hear a discussion once. Answer the questions as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "ls-ielts-urban-bees",
+          "title": "Part 4",
+          "instructions": "You will hear a lecture once. Answer the questions as you listen.",
+          "replayLimit": 1
+        }
+      ]
+    }
+  ]
+}
