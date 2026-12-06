@@ -944,6 +944,41 @@ class AdminTest {
         assertTrue(w.store.objects.keys.none { it.startsWith("listening/") }, "the audio file is removed too")
     }
 
+    /** A browser sends `Origin` on its own PUT, PATCH and DELETE too; CORS must not turn the editor's writes into errors. */
+    @Test
+    fun theDashboardsOwnPutPatchAndDeleteReachTheirHandlers() = testApplication {
+        val w = world()
+        application { module(auth, w.catalog, null, w.deps, selfOrigin = "https://api.test", corsOrigins = null) }
+        for ((method, path) in listOf(HttpMethod.Put to "tests/t1", HttpMethod.Patch to "tests/t1/status", HttpMethod.Delete to "tests/t1")) {
+            val res = client.request("/admin/api/listening/$path") {
+                this.method = method
+                header(HttpHeaders.Origin, "https://api.test"); header(HttpHeaders.Host, "api.test"); header("X-Forwarded-Proto", "https"); header("X-Examelon-Admin", "1")
+            }
+            assertEquals(HttpStatusCode.Unauthorized, res.status, "$method with the dashboard's own origin")
+        }
+        val stranger = client.request("/admin/api/listening/tests/t1") { method = HttpMethod.Put; header(HttpHeaders.Origin, "https://evil.example"); header("X-Examelon-Admin", "1") }
+        assertEquals(HttpStatusCode.Forbidden, stranger.status, "another site is still refused")
+    }
+
+    @Test
+    fun editingTheTimeLimitOfAnImportedTestWorks() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.Created, c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)), status = "published").status)
+        // What the editor sends: every field, empty replay limit as null, the format version of the import.
+        val body = """{"id":"t1","exam":"det","title":"Test","kind":"mini","timeLimitSec":420,"formatVersion":"2026-11",
+            "parts":[{"passageId":"p1","title":"Part 1","instructions":"","replayLimit":null}]}"""
+        val res = c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t1", body)
+        assertEquals(HttpStatusCode.OK, res.status, res.bodyAsText())
+        assertEquals(420, w.listening.test("t1")!!.timeLimitSec)
+        val cleared = c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t1", body.replace("\"timeLimitSec\":420", "\"timeLimitSec\":null"))
+        assertEquals(HttpStatusCode.OK, cleared.status, cleared.bodyAsText())
+        assertEquals(null, w.listening.test("t1")!!.timeLimitSec)
+        val tooShort = c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t1", body.replace("420", "10"))
+        assertEquals(HttpStatusCode.BadRequest, tooShort.status)
+        assertTrue("time limit" in tooShort.bodyAsText())
+    }
+
     private val importSecret = "x".repeat(48)
     private fun sha256(text: String) = java.security.MessageDigest.getInstance("SHA-256").digest(text.encodeToByteArray()).joinToString("") { "%02x".format(it) }
     private fun tokenFor(secret: String = importSecret, expires: String? = null) = ImportToken.parse(sha256(secret), expires)

@@ -131,6 +131,11 @@ fun Application.module(
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)
         allowMethod(HttpMethod.Post)
+        // The dashboard's own PUT, PATCH and DELETE carry an Origin header too. Only the trusted origins above reach this check,
+        // and the admin routes still need the session cookie (SameSite=Strict) and the X-Examelon-Admin header, which no other origin may send.
+        allowMethod(HttpMethod.Put)
+        allowMethod(HttpMethod.Patch)
+        allowMethod(HttpMethod.Delete)
     }
     install(Authentication) { supabaseJwt(auth) }
     routing {
