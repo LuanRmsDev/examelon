@@ -3,6 +3,8 @@ package app.examelon.server.db
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import org.flywaydb.core.Flyway
+import org.slf4j.LoggerFactory
+import java.sql.SQLException
 import javax.sql.DataSource
 
 /**
@@ -35,5 +37,23 @@ object Database {
         val postgres = dataSource.connection.use { it.metaData.databaseProductName.equals("PostgreSQL", ignoreCase = true) }
         val locations = if (postgres) arrayOf("classpath:db/migration", "classpath:db/migration-postgres") else arrayOf("classpath:db/migration")
         Flyway.configure().dataSource(dataSource).locations(*locations).load().migrate()
+        if (postgres) closeHistoryTable(dataSource)
+    }
+
+    /**
+     * Supabase exposes every table in `public` to the publishable key that ships in the apps, and Flyway keeps its history
+     * there: close it like the others (row level security on, no policies; Flyway connects as the owner, which bypasses it).
+     *
+     * This cannot be a migration: Flyway holds the history table open while it migrates, so altering it from inside a
+     * migration waits on Flyway's own lock until the statement times out and the server never starts. Here, after Flyway
+     * has let go, it is instant. Running it again is harmless. A failure is logged, not fatal: the API is not worth
+     * taking down for it, but the Security Advisor in Supabase should be checked if the line below ever appears.
+     */
+    private fun closeHistoryTable(dataSource: DataSource) {
+        try {
+            dataSource.connection.use { it.createStatement().use { s -> s.execute("ALTER TABLE IF EXISTS public.flyway_schema_history ENABLE ROW LEVEL SECURITY") } }
+        } catch (e: SQLException) {
+            LoggerFactory.getLogger(Database::class.java).error("Could not enable row level security on flyway_schema_history", e)
+        }
     }
 }
