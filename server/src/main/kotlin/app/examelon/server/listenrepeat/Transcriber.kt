@@ -48,7 +48,7 @@ class WhisperCliTranscriber(
                 throw TranscriptionException("Speech recognition timed out")
             }
             if (process.exitValue() != 0) throw TranscriptionException("whisper-cli exited with ${process.exitValue()}")
-            return clean(output)
+            return collapseRepeats(clean(output))
         } finally {
             Files.deleteIfExists(file)
         }
@@ -77,6 +77,24 @@ class WhisperCliTranscriber(
             }
             require(Files.isReadable(java.nio.file.Path.of(model))) { "WHISPER_MODEL file not found: $model" }
             return WhisperCliTranscriber(System.getenv("WHISPER_CLI")?.takeIf { it.isNotBlank() } ?: "whisper-cli", model)
+        }
+
+        /**
+         * Whisper sometimes says the whole sentence again ("It was used for baseball and football. It was used for baseball
+         * and football."), most often on short clips, however once it was said. When the transcript is nothing but the same
+         * run of words repeated 2 to 4 times (ignoring case and punctuation), keep one. A learner who really says the
+         * sentence twice is scored on one go, which is what the exercise asks for.
+         */
+        internal fun collapseRepeats(text: String): String {
+            val words = text.split(' ').filter { it.isNotEmpty() }
+            val key = words.map { w -> w.lowercase().filter { it.isLetterOrDigit() || it == '\'' } }
+            for (times in 4 downTo 2) {
+                if (words.size % times != 0 || words.size / times < 2) continue
+                val size = words.size / times
+                val first = key.subList(0, size)
+                if ((1 until times).all { key.subList(it * size, (it + 1) * size) == first }) return words.subList(0, size).joinToString(" ")
+            }
+            return text
         }
 
         /** Drops whisper's non-speech markers such as `[BLANK_AUDIO]` or `(music)`. */
