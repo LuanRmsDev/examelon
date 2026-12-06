@@ -72,4 +72,22 @@ class WavAudioTest {
         assertTrue(args.zipWithNext().contains("-t" to "3"))
         assertTrue("-ac" !in WhisperCliTranscriber("whisper-cli", "/m.bin").arguments("/a.wav", null))
     }
+
+    @Test
+    fun aSentenceWhisperSaidTwiceIsKeptOnce() {
+        val once = "It was used for baseball and football."
+        assertEquals(once, WhisperCliTranscriber.collapseRepeats("$once $once"))
+        assertEquals("It was used for baseball and football.", WhisperCliTranscriber.collapseRepeats("It was used for baseball and football. it was used for Baseball and football"))
+        assertEquals("go home", WhisperCliTranscriber.collapseRepeats("go home go home go home"))
+    }
+
+    @Test
+    fun otherTranscriptsAreLeftAlone() {
+        assertEquals("It was used for baseball and football.", WhisperCliTranscriber.collapseRepeats("It was used for baseball and football."))
+        assertEquals("", WhisperCliTranscriber.collapseRepeats(""))
+        // one word said twice is not a repeated sentence, and a different second half is not a repeat
+        assertEquals("no no", WhisperCliTranscriber.collapseRepeats("no no"))
+        assertEquals("the cat sat the dog sat", WhisperCliTranscriber.collapseRepeats("the cat sat the dog sat"))
+        assertEquals("I like it very much I like it", WhisperCliTranscriber.collapseRepeats("I like it very much I like it"))
+    }
 }
