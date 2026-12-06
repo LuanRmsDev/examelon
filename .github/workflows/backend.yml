@@ -51,6 +51,8 @@ jobs:
         with:
           name: examelon-server
           path: server/build/libs/examelon-server.jar
+          # Only the next job (or a quick download) needs it: a long retention fills the free storage quota.
+          retention-days: 1
 
   # Builds the arm64 image (the VM is Ampere ARM), pushes it to GHCR and rolls it out over SSH.
   # Everything it needs lives in the "production" environment (docs/engineering/environment-setup.md, "Settings reference").
