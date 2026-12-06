@@ -5,7 +5,10 @@ plugins {
 
 android {
     namespace = "app.examelon.android"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    // Compose 1.13 and its AndroidX libraries are built against the 37.1 platform; compiling against it does not change targetSdk or minSdk.
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "app.examelon"
