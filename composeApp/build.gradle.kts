@@ -13,7 +13,10 @@ kotlin {
 
     android {
         namespace = "app.examelon.ui"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        // Compose 1.13 and its AndroidX libraries are built against the 37.1 platform.
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         withHostTest {}
         androidResources { enable = true }

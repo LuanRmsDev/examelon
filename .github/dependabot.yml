@@ -5,12 +5,14 @@ updates:
     directory: /
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    # One pull request for all Gradle dependencies, so they are tested and merged together.
     groups:
-      ktor: { patterns: ["io.ktor*"] }
-      kotlin-compose: { patterns: ["org.jetbrains.kotlin*", "org.jetbrains.compose*", "org.jetbrains.androidx*"] }
+      gradle-dependencies: { patterns: ["*"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    groups:
+      github-actions: { patterns: ["*"] }
   - package-ecosystem: docker
     directory: /deploy
     schedule: { interval: weekly }
