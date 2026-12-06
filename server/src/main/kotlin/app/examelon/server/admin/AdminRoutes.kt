@@ -3,7 +3,7 @@ package app.examelon.server.admin
 import app.examelon.server.db.AuditLog
 import app.examelon.server.db.ClipQuery
 import app.examelon.server.db.ClipSort
-import app.examelon.server.listenrepeat.ApiError
+import app.examelon.server.platform.ApiError
 import io.ktor.http.ContentType
 import io.ktor.http.Cookie
 import io.ktor.http.CookieEncoding

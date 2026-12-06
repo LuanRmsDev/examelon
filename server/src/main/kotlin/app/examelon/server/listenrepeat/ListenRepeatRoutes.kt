@@ -3,6 +3,7 @@ package app.examelon.server.listenrepeat
 import app.examelon.server.auth.RateLimits
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.limited
+import app.examelon.server.platform.ApiError
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
 import app.examelon.shared.scoring.RepeatScoring
@@ -22,10 +23,6 @@ import io.ktor.utils.io.readRemaining
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.io.readByteArray
-import kotlinx.serialization.Serializable
-
-@Serializable
-data class ApiError(val error: String)
 
 /** Longest recording we accept: 10 s of 16 kHz 16-bit mono audio is 320 KB. */
 private const val MAX_WAV_BYTES = 1_000_000

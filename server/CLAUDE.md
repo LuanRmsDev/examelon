@@ -80,7 +80,7 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 **Secrets and supply chain**
 - Secrets live in the GitHub `production` environment and `.env` on the server; never in the repository, a log, an error message or an image layer. `AppConfig` in the client holds only public values.
 - The server holds **no** Supabase secret/service key. Keep it that way.
-- Dependabot is enabled (`../.github/dependabot.yml`); security updates are merged promptly.
+- Dependabot version updates are switched off for now (no `.github/dependabot.yml`); update dependencies by hand and review them periodically.
 - The container runs as a non-root user.
 
 **Admin dashboard front end** (`src/main/resources/admin/`): plain HTML, CSS and JavaScript. Text is inserted with `textContent` only, never `innerHTML`; no inline scripts or styles (the CSP forbids them); all calls go through the one `fetch` wrapper that adds the CSRF header; nothing is stored in `localStorage` except the theme.
@@ -89,8 +89,8 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 
 Tracked with severity in `../docs/engineering/security-review.md`. Architecture deviations:
 
-1. `listening/ListeningRoutes.kt` holds business logic (assembling a test, scoring a submission, deciding what is live, saving the attempt). Extract a `ListeningService`; routes then only translate HTTP.
-2. `ApiError` is defined in `listenrepeat/` and imported by every feature; move it to `platform/`.
+1. ~~`ListeningRoutes` held business logic~~ **Done**: `listening/ListeningService.kt` holds the rules and `ListeningRoutes.kt` only translates HTTP. Copy this split. `listenrepeat/ListenRepeatRoutes.kt` still scores inside the route (it needs a `ListenRepeatService`).
+2. ~~`ApiError` in `listenrepeat/`~~ **Done**: `platform/Errors.kt` has `ApiError` and the domain exceptions (`NotFound`, `InvalidInput`, `ServerProblem`) that `StatusPages` maps to statuses.
 3. `admin/AdminRoutes.kt` (about 480 lines) mixes session handling, CSRF, multipart parsing and routes. Split into `AdminAuthRoutes`, `AdminDataRoutes` and a `MultipartForms` helper.
 4. Services for list-and-repeat and the admin (`ListenRepeatAdmin`, `ListeningAdmin`) already exist and are the model to follow, but they live in `admin/`; they belong to their feature's package.
 5. No request id on logs or errors yet (Ktor `CallId` plugin).

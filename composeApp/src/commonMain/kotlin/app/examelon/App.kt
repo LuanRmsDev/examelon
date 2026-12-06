@@ -28,7 +28,13 @@ import app.examelon.listening.listeningExamCodes
 import app.examelon.ui.components.SkillKind
 import app.examelon.settings.SettingsScreen
 import app.examelon.settings.ThemeMode
-import app.examelon.settings.UserSettings
+import app.examelon.settings.SettingsIntent
+import app.examelon.settings.SettingsState
+import app.examelon.settings.SettingsStorage
+import app.examelon.settings.SettingsViewModel
+import app.examelon.storage.rememberKeyValueStore
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import app.examelon.auth.currentAccount
 import app.examelon.auth.deleteOwnAccount
 import app.examelon.screens.AppShell
@@ -45,7 +51,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import app.examelon.settings.rememberUserSettings
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.ExamelonTheme
 import io.github.jan.supabase.auth.auth
@@ -55,7 +60,9 @@ import kotlinx.coroutines.launch
 @Composable
 fun App() {
     // One instance for the whole app, so Appearance applies to sign-in too and a change in Settings is there when practice starts.
-    val settings = rememberUserSettings()
+    val store = rememberKeyValueStore()
+    val settingsModel = viewModel { SettingsViewModel(SettingsStorage(store), AppContainer.listenRepeatBackend(store)) }
+    val settings by settingsModel.state.collectAsStateWithLifecycle()
     val dark = when (settings.themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -68,9 +75,9 @@ fun App() {
                 SessionStatus.Initializing -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     ExamelonMark(Modifier.height(48.dp))
                 }
-                is SessionStatus.Authenticated -> SignedIn(settings)
+                is SessionStatus.Authenticated -> SignedIn(settings, settingsModel::onIntent)
                 // A failed token refresh (e.g. offline) keeps the stored session; Auth retries on its own.
-                is SessionStatus.RefreshFailure -> SignedIn(settings)
+                is SessionStatus.RefreshFailure -> SignedIn(settings, settingsModel::onIntent)
                 is SessionStatus.NotAuthenticated -> AuthScreen()
             }
         }
@@ -81,7 +88,7 @@ fun App() {
 private enum class Flow { LISTEN_REPEAT, PRACTICE_SETTINGS }
 
 @Composable
-private fun SignedIn(settings: UserSettings) {
+private fun SignedIn(settings: SettingsState, onSettings: (SettingsIntent) -> Unit) {
     var tab by remember { mutableStateOf(Tab.Home) }
     var flow by remember { mutableStateOf<Flow?>(null) }
     // Listening tests: which exams to list (empty: all) and the screen's title. Null when closed.
@@ -105,8 +112,8 @@ private fun SignedIn(settings: UserSettings) {
         return
     }
     when (flow) {
-        Flow.LISTEN_REPEAT -> ListenRepeatScreen(settings, onBack = { flow = null })
-        Flow.PRACTICE_SETTINGS -> SettingsScreen(settings, onBack = { flow = null })
+        Flow.LISTEN_REPEAT -> ListenRepeatScreen(settings.defaultAccents, onBack = { flow = null })
+        Flow.PRACTICE_SETTINGS -> SettingsScreen(settings, onSettings, onBack = { flow = null })
         null -> AppShell(selected = tab, onSelect = { tab = it }) {
             when (tab) {
                 Tab.Home -> {
@@ -139,7 +146,7 @@ private fun SignedIn(settings: UserSettings) {
                     account = account,
                     details = YourDetails(),
                     themeMode = settings.themeMode,
-                    onThemeChange = settings::chooseTheme,
+                    onThemeChange = { onSettings(SettingsIntent.ChooseTheme(it)) },
                     onOpenPracticeSettings = { flow = Flow.PRACTICE_SETTINGS },
                     onOpenLegal = { unavailable = it },
                     onLogOut = { scope.launch { runCatching { supabase.auth.signOut() } } },
