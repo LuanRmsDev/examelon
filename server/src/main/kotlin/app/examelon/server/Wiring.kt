@@ -7,6 +7,7 @@ import app.examelon.server.admin.AdminTokenVerifier
 import app.examelon.server.admin.AttemptLimiter
 import app.examelon.server.admin.CheckDto
 import app.examelon.server.admin.HttpGoTrue
+import app.examelon.server.admin.ImportToken
 import app.examelon.server.listenrepeat.ListenRepeatAdmin
 import app.examelon.server.listening.ListeningAdmin
 import app.examelon.server.admin.SystemDto
@@ -104,6 +105,8 @@ class Wiring(
                     mfaRequired = true,
                 )
             }
+            val importToken = ImportToken.parse(env("LISTENING_IMPORT_TOKEN_SHA256"), env("LISTENING_IMPORT_TOKEN_EXPIRES"))
+            if (importToken != null) log.info("The listening import token is on until {}", importToken.expiresAt)
             log.info("The admin dashboard is on for {} admin(s) at /admin", config.adminCount)
             return AdminDeps(
                 config = config,
@@ -114,6 +117,7 @@ class Wiring(
                 listenRepeat = ListenRepeatAdmin(repository, audit, store, catalog, cdn),
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 audit = audit,
+                importToken = importToken,
                 system = system,
                 publicBaseUrl = cdn,
             )

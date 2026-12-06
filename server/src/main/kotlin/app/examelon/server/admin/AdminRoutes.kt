@@ -29,6 +29,8 @@ class AdminDeps(
     /** The listening tests part of the dashboard; null leaves its routes out. */
     val listening: ListeningAdmin? = null,
     val audit: AuditLog,
+    /** Lets a script load listening content (and nothing else); null when not configured. */
+    val importToken: ImportToken? = null,
     val system: () -> SystemDto,
     val publicBaseUrl: String,
     val clock: Clock = Clock.systemUTC(),

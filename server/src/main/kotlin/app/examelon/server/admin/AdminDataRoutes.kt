@@ -44,24 +44,24 @@ internal fun Route.dataRoutes(d: AdminDeps) {
             get("/passages") { call.admin(d) { call.respond(la.passages()) } }
 
             post("/import") {
-                call.admin(d) { who ->
+                call.adminOrImportToken(d) { actor ->
                     val form = call.readBundleForm()
                     val bundle = form.bundle ?: throw AdminException(HttpStatusCode.BadRequest, "Choose listening.json")
-                    call.respond(HttpStatusCode.Created, la.import(who.email, call.clientIp(), bundle, form.audio, form.status))
+                    call.respond(HttpStatusCode.Created, la.import(actor, call.clientIp(), bundle, form.audio, form.status))
                 }
             }
 
             patch("/tests/{id}/status") {
-                call.admin(d) { who ->
+                call.adminOrImportToken(d) { actor ->
                     val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
-                    call.respond(la.setTestStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                    call.respond(la.setTestStatus(actor, call.clientIp(), call.contentId(), body.status))
                 }
             }
 
             patch("/passages/{id}/status") {
-                call.admin(d) { who ->
+                call.adminOrImportToken(d) { actor ->
                     val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
-                    call.respond(la.setPassageStatus(who.email, call.clientIp(), call.contentId(), body.status))
+                    call.respond(la.setPassageStatus(actor, call.clientIp(), call.contentId(), body.status))
                 }
             }
         }
