@@ -21,3 +21,9 @@ class InvalidInput(message: String) : DomainException(message)
 
 /** Our own data is in a state we cannot serve (for example content missing a part). 500, with a fixed safe message. */
 class ServerProblem(message: String) : DomainException(message)
+
+/** We cannot take this on right now (busy, or a feature not configured). 503; [retryAfterSeconds] becomes `Retry-After` when set. */
+class Unavailable(message: String, val retryAfterSeconds: Int? = null) : DomainException(message)
+
+/** A service we depend on failed, and the learner can simply try again. 502. */
+class UpstreamFailure(message: String) : DomainException(message)

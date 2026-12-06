@@ -13,9 +13,12 @@ import app.examelon.server.listening.listeningRoutes
 import app.examelon.server.platform.InvalidInput
 import app.examelon.server.platform.NotFound
 import app.examelon.server.platform.ServerProblem
+import app.examelon.server.platform.Unavailable
+import app.examelon.server.platform.UpstreamFailure
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.listenrepeat.WhisperCliTranscriber
+import app.examelon.server.listenrepeat.ListenRepeatService
 import app.examelon.server.listenrepeat.listenRepeatRoutes
 import app.examelon.shared.api.HealthResponse
 import app.examelon.shared.api.MeResponse
@@ -36,6 +39,7 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.plugins.cors.routing.CORS
+import io.ktor.server.response.header
 import io.ktor.server.response.respond
 import io.ktor.server.routing.get
 import io.ktor.server.routing.route
@@ -86,6 +90,14 @@ fun Application.module(
         exception<NotFound> { call, e -> call.respond(HttpStatusCode.NotFound, ApiError(e.message.orEmpty())) }
         exception<InvalidInput> { call, e -> call.respond(HttpStatusCode.BadRequest, ApiError(e.message.orEmpty())) }
         exception<ServerProblem> { call, e -> call.respond(HttpStatusCode.InternalServerError, ApiError(e.message.orEmpty())) }
+        exception<Unavailable> { call, e ->
+            e.retryAfterSeconds?.let { call.response.header(HttpHeaders.RetryAfter, it.toString()) }
+            call.respond(HttpStatusCode.ServiceUnavailable, ApiError(e.message.orEmpty()))
+        }
+        exception<UpstreamFailure> { call, e ->
+            call.application.environment.log.error("Upstream failure", e.cause ?: e)
+            call.respond(HttpStatusCode.BadGateway, ApiError(e.message.orEmpty()))
+        }
         exception<BadRequestException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
         exception<ContentTransformationException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("Invalid request")) }
         exception<Throwable> { call, cause ->
@@ -117,7 +129,7 @@ fun Application.module(
             call.respond(HealthResponse(status = "ok", version = "0.1.0"))
         }
         route("/v1") {
-            listenRepeatRoutes(clips, transcriber, limits)
+            listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }), limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {

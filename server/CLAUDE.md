@@ -89,7 +89,7 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 
 Tracked with severity in `../docs/engineering/security-review.md`. Architecture deviations:
 
-1. ~~`ListeningRoutes` held business logic~~ **Done**: `listening/ListeningService.kt` holds the rules and `ListeningRoutes.kt` only translates HTTP. Copy this split. `listenrepeat/ListenRepeatRoutes.kt` still scores inside the route (it needs a `ListenRepeatService`).
+1. ~~Routes held business logic~~ **Done** for listening and list-and-repeat: `ListeningService` and `ListenRepeatService` hold the rules and the `*Routes.kt` files only translate HTTP. Copy this split.
 2. ~~`ApiError` in `listenrepeat/`~~ **Done**: `platform/Errors.kt` has `ApiError` and the domain exceptions (`NotFound`, `InvalidInput`, `ServerProblem`) that `StatusPages` maps to statuses.
 3. `admin/AdminRoutes.kt` (about 480 lines) mixes session handling, CSRF, multipart parsing and routes. Split into `AdminAuthRoutes`, `AdminDataRoutes` and a `MultipartForms` helper.
 4. Services for list-and-repeat and the admin (`ListenRepeatAdmin`, `ListeningAdmin`) already exist and are the model to follow, but they live in `admin/`; they belong to their feature's package.
