@@ -80,7 +80,7 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 **Secrets and supply chain**
 - Secrets live in the GitHub `production` environment and `.env` on the server; never in the repository, a log, an error message or an image layer. `AppConfig` in the client holds only public values.
 - The server holds **no** Supabase secret/service key. Keep it that way.
-- Dependabot is enabled (`../.github/dependabot.yml`); security updates are merged promptly.
+- Dependabot version updates are switched off for now (no `.github/dependabot.yml`); update dependencies by hand and review them periodically.
 - The container runs as a non-root user.
 
 **Admin dashboard front end** (`src/main/resources/admin/`): plain HTML, CSS and JavaScript. Text is inserted with `textContent` only, never `innerHTML`; no inline scripts or styles (the CSP forbids them); all calls go through the one `fetch` wrapper that adds the CSRF header; nothing is stored in `localStorage` except the theme.
