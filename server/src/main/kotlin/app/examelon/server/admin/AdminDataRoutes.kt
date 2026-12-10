@@ -7,6 +7,10 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.request.receive
+import io.ktor.server.request.receiveChannel
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
+import app.examelon.server.speaking.PromptFields
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondBytes
 import io.ktor.server.routing.Route
@@ -22,11 +26,13 @@ private val openApiYaml: ByteArray by lazy {
     requireNotNull(AdminDeps::class.java.classLoader.getResourceAsStream("admin/openapi.yaml")) { "admin/openapi.yaml is missing" }.use { it.readBytes() }
 }
 
+private const val MAX_BUNDLE_BYTES = 500_000
+
 internal fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
-    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card())) } }
+    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card())) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
     get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 
@@ -108,6 +114,47 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                 call.adminOrImportToken(d) { actor ->
                     val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
                     call.respond(la.setPassageStatus(actor, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+        }
+    }
+
+    d.speaking?.let { sa ->
+        route("/speaking") {
+            get("/prompts") { call.admin(d) { call.respond(sa.prompts()) } }
+            get("/prompts/{id}") { call.admin(d) { call.respond(sa.prompt(call.contentId())) } }
+            post("/prompts") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<PromptFields>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(HttpStatusCode.Created, sa.save(who.email, call.clientIp(), null, body))
+                }
+            }
+            put("/prompts/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    val body = runCatching { call.receive<PromptFields>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(sa.save(who.email, call.clientIp(), id, body))
+                }
+            }
+            patch("/prompts/{id}/status") {
+                call.adminOrImportToken(d) { actor ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(sa.setStatus(actor, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+            delete("/prompts/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    if (call.request.headers["X-Confirm-Delete"] != id) throw AdminException(HttpStatusCode.PreconditionFailed, "Type the id to confirm the deletion")
+                    call.respond(sa.delete(who.email, call.clientIp(), id))
+                }
+            }
+            post("/import") {
+                call.adminOrImportToken(d) { actor ->
+                    // The bundle is text: read at most a little over the limit, so an oversized body is refused without being held whole.
+                    val text = call.receiveChannel().readRemaining(MAX_BUNDLE_BYTES + 1L).readByteArray()
+                    if (text.size > MAX_BUNDLE_BYTES) throw AdminException(HttpStatusCode.PayloadTooLarge, "speaking.json is too large")
+                    call.respond(HttpStatusCode.Created, sa.import(actor, call.clientIp(), text.decodeToString(), call.request.queryParameters["status"] ?: "draft"))
                 }
             }
         }

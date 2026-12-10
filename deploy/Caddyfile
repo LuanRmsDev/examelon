@@ -31,6 +31,14 @@
 		reverse_proxy api:8080
 	}
 
+	# A Speaking answer is a WAV of up to two minutes (3.84 MB at 16 kHz mono); the server refuses anything over 4,000,000 bytes.
+	handle /v1/speaking/prompts/*/attempt {
+		request_body {
+			max_size 4MB
+		}
+		reverse_proxy api:8080
+	}
+
 	# Everything else is small: a learner's recording is a few hundred KB of WAV.
 	handle {
 		request_body {

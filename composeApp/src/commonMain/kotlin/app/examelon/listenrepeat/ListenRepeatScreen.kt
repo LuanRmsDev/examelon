@@ -329,7 +329,7 @@ private fun Practice(state: ListenRepeatState, playing: Boolean, onIntent: (List
 
 /** A problem to fix, with the same icon and word treatment as field errors, so it does not rely on color. */
 @Composable
-private fun Message(text: String) {
+internal fun Message(text: String) {
     val c = Examelon.colors
     Row(
         Modifier.fillMaxWidth().background(c.dangerSoft, RoundedCornerShape(Radius.md)).padding(Space.s4).semantics { liveRegion = LiveRegionMode.Polite },
@@ -372,7 +372,7 @@ private fun Feedback(r: AttemptResponse) {
 /** The original sentence, word by word. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WordChips(words: List<WordResult>) {
+internal fun WordChips(words: List<WordResult>) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         words.forEach { w ->
             val feedback = when (w.status) {
@@ -387,4 +387,4 @@ private fun WordChips(words: List<WordResult>) {
 }
 
 /** m:ss, as the design system writes exercise times. */
-private fun formatTime(ms: Int): String = "${ms / 60_000}:" + (ms / 1000 % 60).toString().padStart(2, '0')
+internal fun formatTime(ms: Int): String = "${ms / 60_000}:" + (ms / 1000 % 60).toString().padStart(2, '0')

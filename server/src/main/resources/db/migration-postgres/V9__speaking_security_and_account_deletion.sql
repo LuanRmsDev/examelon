@@ -1,0 +1,21 @@
+-- Supabase exposes every public table to the anon key. Row level security on with no policies: only the server
+-- (the database owner, which bypasses RLS) can read or write speaking data.
+ALTER TABLE speaking_prompts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE speaking_attempts ENABLE ROW LEVEL SECURITY;
+
+-- A learner's transcripts are personal data, so deleting the account deletes them in the same transaction.
+-- Same function as V7 plus the speaking attempts.
+CREATE OR REPLACE FUNCTION public.delete_own_account() RETURNS void
+    LANGUAGE plpgsql
+    SECURITY DEFINER
+    SET search_path = ''
+AS $$
+BEGIN
+    IF auth.uid() IS NULL THEN
+        RAISE EXCEPTION 'not signed in' USING ERRCODE = '28000';
+    END IF;
+    DELETE FROM public.listening_attempts WHERE user_id = auth.uid()::text;
+    DELETE FROM public.speaking_attempts WHERE user_id = auth.uid()::text;
+    DELETE FROM auth.users WHERE id = auth.uid();
+END;
+$$;

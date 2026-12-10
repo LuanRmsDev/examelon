@@ -4,6 +4,9 @@ import io.ktor.server.plugins.callid.CallId
 import io.ktor.server.plugins.callid.callId
 import app.examelon.server.admin.adminRoutes
 import app.examelon.server.listening.listeningRoutes
+import app.examelon.server.speaking.SpeakingRepository
+import app.examelon.server.speaking.SpeakingService
+import app.examelon.server.speaking.speakingRoutes
 import app.examelon.server.listenrepeat.listenRepeatRoutes
 import app.examelon.server.admin.AdminDeps
 import app.examelon.server.auth.SUPABASE_AUTH
@@ -57,7 +60,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -68,6 +71,8 @@ fun Application.module(
     admin: AdminDeps? = null,
     /** Listening practice tests; null when there is no database (local development without one). */
     listening: ListeningRepository? = null,
+    /** Speaking practice; null when there is no database (local development without one). */
+    speaking: SpeakingRepository? = null,
     /** Where the recordings are served from; needed with [listening]. */
     cdnBaseUrl: String? = null,
     /** Per-account limits on the endpoints that cost something. */
@@ -145,6 +150,7 @@ fun Application.module(
         }
         route("/v1") {
             listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits)
+            if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots), limits)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }), limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {

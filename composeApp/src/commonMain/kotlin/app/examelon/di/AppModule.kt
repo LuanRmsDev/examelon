@@ -16,6 +16,10 @@ import app.examelon.listenrepeat.ListenRepeatApi
 import app.examelon.listenrepeat.ListenRepeatBackend
 import app.examelon.listenrepeat.ListenRepeatViewModel
 import app.examelon.settings.SettingsStorage
+import app.examelon.speaking.SpeakingApi
+import app.examelon.speaking.SpeakingBackend
+import app.examelon.speaking.SpeakingHistoryViewModel
+import app.examelon.speaking.SpeakingViewModel
 import app.examelon.settings.SettingsViewModel
 import app.examelon.storage.KeyValueStore
 import io.github.jan.supabase.SupabaseClient
@@ -38,11 +42,14 @@ fun appModule(store: KeyValueStore) = module {
     single<SessionRepository> { SupabaseSessionRepository(get()) }
     single<ListeningBackend> { ListeningApi(get()) }
     single<ListenRepeatBackend> { ListenRepeatApi(get(), get()) }
+    single<SpeakingBackend> { SpeakingApi(get()) }
     single { SettingsStorage(get()) }
 
     viewModel { AuthViewModel(get()) }
     viewModel { SessionViewModel(get()) }
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
+    viewModel { SpeakingViewModel(get()) }
+    viewModel { SpeakingHistoryViewModel(get()) }
     viewModel { (defaultAccents: Set<String>) -> ListenRepeatViewModel(get(), defaultAccents) }
 }

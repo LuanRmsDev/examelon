@@ -4,6 +4,7 @@ import app.examelon.core.ApiClient
 import app.examelon.listening.ListeningBackend
 import app.examelon.listenrepeat.ListenRepeatBackend
 import app.examelon.settings.SettingsStorage
+import app.examelon.speaking.SpeakingBackend
 import app.examelon.storage.KeyValueStore
 import org.koin.dsl.koinApplication
 import kotlin.test.Test
@@ -24,6 +25,7 @@ class AppModuleTest {
         val koin = koinApplication { modules(appModule(Memory())) }.koin
         koin.get<ListeningBackend>()
         koin.get<ListenRepeatBackend>()
+        koin.get<SpeakingBackend>()
         koin.get<SettingsStorage>()
         assertSame(koin.get<ApiClient>(), koin.get<ApiClient>())
     }

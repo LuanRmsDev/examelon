@@ -42,6 +42,9 @@ class ApiClient(
     suspend fun post(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
         execute(HttpMethod.Post, path, auth, configure)
 
+    suspend fun delete(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Delete, path, auth, configure)
+
     // The block is called `configure`, never `build`: inside a request block `build()` is HttpRequestBuilder's own function,
     // which would win over the parameter and silently drop the caller's body, headers and query.
     private suspend fun execute(method: HttpMethod, path: String, auth: Boolean, configure: HttpRequestBuilder.() -> Unit): HttpResponse {

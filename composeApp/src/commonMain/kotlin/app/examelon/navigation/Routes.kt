@@ -12,6 +12,8 @@ import kotlinx.serialization.Serializable
 /** Listening tests: which exam codes to list (empty: all) and the screen's title. */
 @Serializable data class ListeningRoute(val exams: List<String> = emptyList(), val title: String = "Listening")
 @Serializable data object ListenRepeatRoute
+@Serializable data object SpeakingRoute
+@Serializable data object SpeakingHistoryRoute
 @Serializable data object PracticeSettingsRoute
 
 /** Something the design gives no next screen yet (design-spec "Open items"): say so instead of doing nothing. */

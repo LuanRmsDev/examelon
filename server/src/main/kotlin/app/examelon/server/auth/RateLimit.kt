@@ -52,6 +52,8 @@ class RateLimiter(
 class RateLimits(
     /** Speech recognition: each attempt runs a Whisper process. */
     val attempts: RateLimiter = RateLimiter(12, Duration.ofMinutes(1)),
+    /** Speaking answers run Whisper on up to two minutes of audio, so fewer per minute than a clip repeat. */
+    val speakingAttempts: RateLimiter = RateLimiter(6, Duration.ofMinutes(1)),
     val checks: RateLimiter = RateLimiter(60, Duration.ofMinutes(1)),
     /** Finished tests are stored, so cap how many a day can add. */
     val submits: RateLimiter = RateLimiter(30, Duration.ofHours(1)),

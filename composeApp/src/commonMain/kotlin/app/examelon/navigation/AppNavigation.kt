@@ -27,6 +27,8 @@ import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
 import app.examelon.listening.ListeningScreen
+import app.examelon.speaking.SpeakingHistoryScreen
+import app.examelon.speaking.SpeakingScreen
 import app.examelon.listening.listeningExamCodes
 import app.examelon.screens.AppShell
 import app.examelon.screens.Goal
@@ -76,6 +78,7 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 onOpenPractice = { nav.openTab(Tab.Practice) },
                 onPracticeSkill = {
                     if (it == SkillKind.Listening) nav.navigate(ListeningRoute())
+                    else if (it == SkillKind.Speaking) nav.navigate(SpeakingRoute)
                     else nav.comingSoon("Practice for ${it.label.lowercase()}")
                 },
             )
@@ -91,6 +94,7 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 when (it.id) {
                     LISTEN_AND_SPEAK -> nav.navigate(ListenRepeatRoute)
                     SkillKind.Listening.name -> nav.navigate(ListeningRoute())
+                    SkillKind.Speaking.name -> nav.navigate(SpeakingRoute)
                     else -> nav.comingSoon("${it.name} practice")
                 }
             })
@@ -113,6 +117,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
             ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() })
         }
         composable<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
+        composable<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
+        composable<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
         composable<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->
