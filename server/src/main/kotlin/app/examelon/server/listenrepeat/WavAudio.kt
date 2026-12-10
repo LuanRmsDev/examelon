@@ -32,6 +32,34 @@ internal class WavAudio(val samples: ShortArray, val sampleRate: Int) {
         return WavAudio(samples.copyOfRange(from, to), sampleRate)
     }
 
+    /**
+     * Silences of at least [minPauseMs] between stretches of speech, as (how many, the longest in ms).
+     * Call it on [trimmed] audio: the quiet before and after the answer is not a pause.
+     */
+    fun pauses(minPauseMs: Int = 700): Pair<Int, Int> {
+        val frame = sampleRate / 50 // 20 ms
+        val frames = samples.size / frame
+        if (frames == 0) return 0 to 0
+        val energy = IntArray(frames) { f ->
+            var peak = 0
+            for (i in f * frame until (f + 1) * frame) peak = max(peak, abs(samples[i].toInt()))
+            peak
+        }
+        val threshold = max(SPEECH_FLOOR, energy.max() / 10)
+        val minFrames = minPauseMs / 20
+        var count = 0
+        var longest = 0
+        var run = 0
+        for (loud in energy.map { it >= threshold }) {
+            if (loud) {
+                if (run >= minFrames) { count++; longest = max(longest, run * 20) }
+                run = 0
+            } else run++
+        }
+        // A silence still running at the end is trailing quiet, not a pause.
+        return count to longest
+    }
+
     fun toWav(): ByteArray {
         val data = samples.size * 2
         val out = ByteArray(44 + data)

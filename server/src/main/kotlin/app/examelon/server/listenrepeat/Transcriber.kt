@@ -43,7 +43,7 @@ class WhisperCliTranscriber(
             }
             // Read before waiting so a full pipe cannot block the process.
             val output = process.inputStream.bufferedReader().readText()
-            if (!process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) {
+            if (!process.waitFor(timeoutFor(audio?.seconds), TimeUnit.SECONDS)) {
                 process.destroyForcibly()
                 throw TranscriptionException("Speech recognition timed out")
             }
@@ -53,6 +53,10 @@ class WhisperCliTranscriber(
             Files.deleteIfExists(file)
         }
     }
+
+    /** Short clips get the base limit; a long answer (Speaking, up to two minutes) gets time in proportion to its length. */
+    private fun timeoutFor(seconds: Double?): Long =
+        if (seconds == null || seconds <= LONG_AUDIO_SECONDS) timeoutSeconds else maxOf(timeoutSeconds, (seconds * 1.5).toLong() + 30)
 
     /** `-nt`: no timestamps, `-np`: print only the result, `-l en`: the exercises are English. */
     internal fun arguments(file: String, seconds: Double?): List<String> = buildList {
@@ -64,6 +68,7 @@ class WhisperCliTranscriber(
 
     companion object {
         private val log = LoggerFactory.getLogger(WhisperCliTranscriber::class.java)
+        private const val LONG_AUDIO_SECONDS = 15.0
 
         /** Whisper's encoder works in 50 frames per second, to at most 1500 (30 s). Keeps 3 s spare and never goes under 256. */
         internal fun audioContext(seconds: Double): Int = (kotlin.math.ceil(seconds * 50).toInt() + 150).coerceIn(256, 1500)

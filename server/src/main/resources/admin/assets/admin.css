@@ -111,3 +111,4 @@ dialog form { display: grid; gap: 14px; }
   .filters, .upcard, .upfields { grid-template-columns: 1fr; }
   .top { flex-wrap: wrap; }
 }
+.small.bad { color: var(--danger); }

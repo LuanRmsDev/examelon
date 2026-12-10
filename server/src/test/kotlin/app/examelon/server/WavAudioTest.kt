@@ -90,4 +90,19 @@ class WavAudioTest {
         assertEquals("the cat sat the dog sat", WhisperCliTranscriber.collapseRepeats("the cat sat the dog sat"))
         assertEquals("I like it very much I like it", WhisperCliTranscriber.collapseRepeats("I like it very much I like it"))
     }
+
+    @Test
+    fun countsLongSilencesInsideSpeechAsPauses() {
+        val audio = WavAudio(tone(1.0) + quiet(1.0) + tone(1.0) + quiet(0.3) + tone(1.0) + quiet(2.5) + tone(0.5), rate)
+        val (count, longest) = audio.pauses(minPauseMs = 700)
+        assertEquals(2, count, "the 0.3 s gap is a breath, not a pause")
+        assertTrue(longest in 2_400..2_600, "longest was $longest")
+    }
+
+    @Test
+    fun theQuietAroundAnAnswerIsNotAPause() {
+        val trimmed = WavAudio(quiet(3.0) + tone(2.0) + quiet(3.0), rate).trimmed()
+        assertEquals(0 to 0, trimmed.pauses())
+        assertEquals(0 to 0, WavAudio(ShortArray(0), rate).pauses())
+    }
 }

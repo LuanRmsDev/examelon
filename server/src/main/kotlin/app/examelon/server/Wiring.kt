@@ -20,6 +20,9 @@ import app.examelon.server.db.JdbcClipAdminRepository
 import app.examelon.server.db.JdbcClipRepository
 import app.examelon.server.db.JdbcListeningRepository
 import app.examelon.server.db.ListeningRepository
+import app.examelon.server.db.JdbcSpeakingRepository
+import app.examelon.server.speaking.SpeakingAdmin
+import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.storage.R2Storage
 import org.slf4j.LoggerFactory
@@ -33,6 +36,7 @@ class Wiring(
     val admin: AdminDeps?,
     val sessions: SessionCheck? = null,
     val listening: ListeningRepository? = null,
+    val speaking: SpeakingRepository? = null,
     val cdnBaseUrl: String? = null,
 ) {
     companion object {
@@ -58,10 +62,11 @@ class Wiring(
             Database.migrate(db)
             val catalog = ClipCatalog.fromRepository(JdbcClipRepository(db), cdn)
             val listening = JdbcListeningRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening), JdbcSessionCheck(db), listening, cdn)
+            val speaking = JdbcSpeakingRepository(db)
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking), JdbcSessionCheck(db), listening, speaking, cdn)
         }
 
-        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository): AdminDeps? {
+        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository): AdminDeps? {
             val emails = env("ADMIN_EMAILS") ?: return null.also { log.info("ADMIN_EMAILS is not set: the admin dashboard is off") }
             val missing = buildList {
                 if (env("SUPABASE_ANON_KEY") == null) add("SUPABASE_ANON_KEY")
@@ -116,6 +121,7 @@ class Wiring(
                 loginLimiter = AttemptLimiter(),
                 listenRepeat = ListenRepeatAdmin(repository, audit, store, catalog, cdn),
                 listening = ListeningAdmin(listening, audit, store, cdn),
+                speaking = SpeakingAdmin(speaking, audit),
                 audit = audit,
                 importToken = importToken,
                 system = system,

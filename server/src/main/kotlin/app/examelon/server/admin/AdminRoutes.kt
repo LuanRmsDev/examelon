@@ -1,6 +1,7 @@
 package app.examelon.server.admin
 
 import app.examelon.server.listening.ListeningAdmin
+import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.listenrepeat.ListenRepeatAdmin
 import app.examelon.server.db.AuditLog
 import app.examelon.server.platform.ApiError
@@ -28,6 +29,8 @@ class AdminDeps(
     val listenRepeat: ListenRepeatAdmin,
     /** The listening tests part of the dashboard; null leaves its routes out. */
     val listening: ListeningAdmin? = null,
+    /** The speaking prompts part of the dashboard; null leaves its routes out. */
+    val speaking: SpeakingAdmin? = null,
     val audit: AuditLog,
     /** Lets a script load listening content (and nothing else); null when not configured. */
     val importToken: ImportToken? = null,

@@ -29,6 +29,20 @@ Importing an id again updates it. A changed recording is stored under a new file
 
 `./gradlew :server:loadListening` does the same from a development machine, and needs the `R2_*` and `DATABASE_*` settings.
 
+## Speaking prompts
+
+Speaking content is text only (`content/speaking/speaking.json`, see its README). Load it from the dashboard (**Speaking → Import speaking.json**) or with the import token:
+
+```sh
+curl -sS -X POST "https://api.<domain>/admin/api/speaking/import" \
+  -H "Authorization: Bearer $IMPORT_TOKEN" -H "Content-Type: application/json" \
+  --data-binary @content/speaking/speaking.json
+```
+
+It is all-or-nothing and idempotent; new prompts are **drafts**. Read each one on the Speaking screen of the dashboard and publish it: learners see only published prompts. Retire instead of deleting once learners have answered. Recordings are never stored; a learner can delete their answers (transcript and scores) from "My answers", and deleting the account removes them too.
+
+Speaking answers need Whisper (`WHISPER_MODEL`, same as Listen & repeat) and run up to two minutes of audio through it: if answers are slow, check the **System** page and give the instance more CPU.
+
 ## Operations
 
 | Task | How |

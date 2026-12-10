@@ -158,3 +158,20 @@ class ListeningTestWrite(
 )
 
 @Serializable data class ContentDeleted(val id: String, val audioDeleted: Boolean = true)
+
+/** One speaking prompt as the dashboard lists and edits it: the learner's fields plus status and how often it was tried. */
+@Serializable
+data class SpeakingPromptAdminDto(
+    val id: String,
+    val task: String,
+    val title: String,
+    val text: String,
+    val level: String,
+    val exams: List<String>,
+    val prepSeconds: Int,
+    val responseSeconds: Int,
+    val status: String,
+    val attempts: Int,
+)
+
+@Serializable data class SpeakingImportResult(val status: String, val created: Int, val updated: Int)

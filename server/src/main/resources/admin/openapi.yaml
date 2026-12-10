@@ -25,6 +25,10 @@ tags:
     description: Manage listen & repeat clips
   - name: Admin listening
     description: Import, publish and retire listening tests
+  - name: Speaking
+    description: Prompts, answers and the learner's own history
+  - name: Admin speaking
+    description: Manage, import, publish and retire speaking prompts
 
 paths:
   /health:
@@ -696,6 +700,179 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
 
+  /v1/speaking/prompts:
+    get:
+      tags: [Speaking]
+      summary: Published speaking prompts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: task, in: query, required: false, schema: { type: string, enum: [read_aloud, speak_topic] } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200': { description: The prompts, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptList' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/prompts/{id}/attempt:
+    post:
+      tags: [Speaking]
+      summary: Send a recording, get measured feedback
+      description: |
+        A 16 kHz mono 16-bit WAV of up to two minutes (4,000,000 bytes at most). The recording is analysed in memory and **not kept**;
+        the transcript and scores are saved to the learner's history. Too little speech is a 400 and is not saved.
+        Rate limited per account; 503 with `Retry-After` when the server is busy.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      requestBody:
+        required: true
+        content:
+          audio/wav:
+            schema: { type: string, format: binary }
+      responses:
+        '200': { description: The feedback, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingFeedback' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/attempts:
+    get:
+      tags: [Speaking]
+      summary: The signed-in learner's own speaking history, newest first
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The history, content: { application/json: { schema: { type: object, properties: { attempts: { type: array, items: { type: object } } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/attempts/{id}:
+    get:
+      tags: [Speaking]
+      summary: One of the learner's own attempts with its full feedback
+      description: Someone else's attempt answers 404, like one that does not exist.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The feedback, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingFeedback' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Speaking]
+      summary: Erase one of the learner's own attempts
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '204': { description: Erased }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts:
+    get:
+      tags: [Admin speaking]
+      summary: Every speaking prompt, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The prompts, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin speaking]
+      summary: Create a prompt
+      description: Starts as a `draft`. The same quality gate as the import. 409 if the id exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SpeakingPromptWrite' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/{id}:
+    get:
+      tags: [Admin speaking]
+      summary: One prompt
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The prompt, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin speaking]
+      summary: Change a prompt
+      description: Status is kept. The id in the body must match the address.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SpeakingPromptWrite' }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin speaking]
+      summary: Delete a prompt
+      description: |
+        Refused while the prompt is published or learners have answered it (retire it instead).
+        Send the prompt id back in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/{id}/status:
+    patch:
+      tags: [Admin speaking]
+      summary: Publish, send to review, retire or return to draft
+      description: 'Publishing checks the quality gate again. Also accepts the import token (an `Authorization: Bearer` header).'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/StatusResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/import:
+    post:
+      tags: [Admin speaking]
+      summary: Import content/speaking/speaking.json
+      description: |
+        The body is the bundle (`{"prompts":[...]}`, up to 500,000 bytes and 200 prompts). The whole bundle is checked first and **nothing is stored if anything is wrong**.
+        New prompts start as `draft` unless `status` says otherwise; importing an id again updates its text and keeps its status.
+        Also accepts `Authorization: Bearer <import token>`; that token works only on the import and status routes.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: status, in: query, required: false, schema: { type: string, enum: [draft, in_review, published, retired], default: draft } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { prompts: { type: array, items: { $ref: '#/components/schemas/SpeakingPromptWrite' } } } }
+      responses:
+        '201': { description: Imported, content: { application/json: { schema: { type: object, properties: { status: { type: string }, created: { type: integer }, updated: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1033,3 +1210,40 @@ components:
         admins: { type: integer }
         activeSessions: { type: integer }
         mfaRequired: { type: boolean }
+    SpeakingPromptWrite:
+      type: object
+      required: [id, task, title, text, level, responseSeconds]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+        task: { type: string, enum: [read_aloud, speak_topic] }
+        title: { type: string, maxLength: 120 }
+        text: { type: string, maxLength: 1000, description: 'Read aloud 8 to 80 words, topic 5 to 60 words' }
+        level: { type: string, enum: [A2, B1, B2, C1, C2] }
+        exams: { type: array, maxItems: 12, items: { type: string, pattern: '^[a-z0-9_]{1,40}$' } }
+        prepSeconds: { type: integer, minimum: 0, maximum: 60 }
+        responseSeconds: { type: integer, minimum: 10, maximum: 120 }
+    SpeakingPromptAdminDto:
+      allOf:
+        - { $ref: '#/components/schemas/SpeakingPromptWrite' }
+        - type: object
+          properties:
+            status: { type: string, enum: [draft, in_review, published, retired] }
+            attempts: { type: integer }
+    SpeakingPromptList:
+      type: object
+      properties:
+        prompts: { type: array, items: { type: object } }
+        total: { type: integer }
+    SpeakingFeedback:
+      type: object
+      description: An estimate from speed, pauses, word variety and amount said (and accuracy for read aloud). No language model is involved yet.
+      properties:
+        attemptId: { type: string }
+        promptId: { type: string }
+        task: { type: string }
+        transcript: { type: string }
+        overall: { type: integer, minimum: 0, maximum: 100 }
+        level: { type: string, description: 'CEFR band, uncalibrated' }
+        criteria: { type: array, items: { type: object, properties: { key: { type: string }, label: { type: string }, score: { type: integer }, note: { type: string } } } }
+        wordsPerMinute: { type: integer }
+        limits: { type: array, items: { type: string } }

@@ -13,6 +13,8 @@ import app.examelon.server.admin.GoTrueSession
 import app.examelon.server.admin.ImportToken
 import app.examelon.server.listenrepeat.ListenRepeatAdmin
 import app.examelon.server.listening.ListeningAdmin
+import app.examelon.server.db.JdbcSpeakingRepository
+import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.db.JdbcListeningRepository
 import app.examelon.server.admin.SystemDto
 import app.examelon.server.auth.SupabaseAuthConfig
@@ -145,7 +147,7 @@ class AdminTest {
             .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
             .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
 
-    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository)
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository)
 
     private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter(), importToken: ImportToken? = null): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
@@ -163,16 +165,17 @@ class AdminTest {
         val gotrue = FakeGoTrue(::sign)
         val sessions = AdminSessions(clock)
         val listening = JdbcListeningRepository(db)
+        val speaking = JdbcSpeakingRepository(db)
         val deps = AdminDeps(
             config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
-            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), audit = audit,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN, importToken = importToken,
         )
-        return World(gotrue, store, catalog, deps, repo, listening)
+        return World(gotrue, store, catalog, deps, repo, listening, speaking)
     }
 
-    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, cdnBaseUrl = CDN) }
+    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, speaking = w.speaking, cdnBaseUrl = CDN) }
 
     private fun ApplicationTestBuilder.browser(): HttpClient = createClient {
         install(HttpCookies)
@@ -454,7 +457,7 @@ class AdminTest {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
-        assertEquals(listOf("listen-repeat", "listening"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
+        assertEquals(listOf("listen-repeat", "listening", "speaking"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
         val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
         assertEquals(200, s["total"]!!.jsonPrimitive.int)
         assertEquals(200, s["active"]!!.jsonPrimitive.int)
@@ -813,8 +816,8 @@ class AdminTest {
     private fun testJson(id: String = "t9", parts: String = """[{"passageId":"p9","title":"Part 1","replayLimit":1}]""", title: String = "A test") =
         """{"id":"$id","exam":"det","title":"$title","kind":"mini","timeLimitSec":300,"parts":$parts}"""
 
-    private suspend fun HttpClient.sendJson(method: HttpMethod, path: String, body: String): HttpResponse =
-        request(path) { this.method = method; contentType(ContentType.Application.Json); setBody(body) }
+    private suspend fun HttpClient.sendJson(method: HttpMethod, path: String, body: String, extra: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        request(path) { this.method = method; contentType(ContentType.Application.Json); setBody(body); extra() }
 
     @Test
     fun theEditorNeedsAnAdminSession() = testApplication {
@@ -977,6 +980,122 @@ class AdminTest {
         val tooShort = c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t1", body.replace("420", "10"))
         assertEquals(HttpStatusCode.BadRequest, tooShort.status)
         assertTrue("time limit" in tooShort.bodyAsText())
+    }
+
+    // ───────────── speaking prompts ─────────────
+
+    private val readText = "The new library opens at nine every morning and closes at six in the evening"
+    private fun promptJson(id: String = "read-1", task: String = "read_aloud", text: String = readText, response: Int = 45) =
+        """{"id":"$id","task":"$task","title":"Library hours","text":"$text","level":"B1","exams":["pte_academic"],"prepSeconds":0,"responseSeconds":$response}"""
+
+    @Test
+    fun speakingContentNeedsAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/speaking/prompts").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson()).status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Post, "/admin/api/speaking/import", "{}").status)
+        // A learner's own token is no key to the dashboard.
+        val learner = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        assertEquals(HttpStatusCode.Unauthorized, learner.get("/admin/api/speaking/prompts") { header(HttpHeaders.Authorization, "Bearer ${learnerToken()}") }.status)
+        assertTrue(w.speaking.allPrompts().isEmpty())
+    }
+
+    @Test
+    fun anAdminCreatesEditsPublishesAndDeletesAPrompt() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertTrue(c.get("/admin/api/features").bodyAsText().contains("\"speaking\""), "a card on the Features hub")
+
+        val created = c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson())
+        assertEquals(HttpStatusCode.Created, created.status, created.bodyAsText())
+        assertEquals("draft", w.speaking.prompt("read-1")!!.status)
+        assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson()).status, "the id is taken")
+
+        val edited = c.sendJson(HttpMethod.Put, "/admin/api/speaking/prompts/read-1", promptJson().replace("Library hours", "Opening times"))
+        assertEquals(HttpStatusCode.OK, edited.status, edited.bodyAsText())
+        assertEquals("Opening times", w.speaking.prompt("read-1")!!.title)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/speaking/prompts/other", promptJson()).status, "the body's id must match the address")
+
+        val published = c.sendJson(HttpMethod.Patch, "/admin/api/speaking/prompts/read-1/status", """{"status":"published"}""")
+        assertEquals(HttpStatusCode.OK, published.status, published.bodyAsText())
+        assertEquals("published", w.speaking.prompt("read-1")!!.status)
+
+        // Published content cannot be deleted; retire first, and the id must be typed back.
+        assertEquals(HttpStatusCode.Conflict, c.delete("/admin/api/speaking/prompts/read-1") { header("X-Confirm-Delete", "read-1") }.status)
+        assertEquals(HttpStatusCode.OK, c.sendJson(HttpMethod.Patch, "/admin/api/speaking/prompts/read-1/status", """{"status":"retired"}""").status)
+        assertEquals(HttpStatusCode.PreconditionFailed, c.delete("/admin/api/speaking/prompts/read-1").status)
+        assertEquals(HttpStatusCode.OK, c.delete("/admin/api/speaking/prompts/read-1") { header("X-Confirm-Delete", "read-1") }.status)
+        assertEquals(null, w.speaking.prompt("read-1"))
+
+        val actions = w.deps.audit.list(1, 20, null).items.map { it.action }
+        for (a in listOf("speaking.prompt.create", "speaking.prompt.edit", "speaking.prompt.status", "speaking.prompt.delete")) assertTrue(a in actions, "audit has $a")
+    }
+
+    @Test
+    fun theEditorCannotSaveWhatTheImportRefuses() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val tooShort = c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson(text = "Too few words here"))
+        assertEquals(HttpStatusCode.BadRequest, tooShort.status)
+        assertTrue("words" in tooShort.bodyAsText())
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson(id = "Bad_ID")).status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson(task = "essay")).status)
+        val thirtyWords = (1..30).joinToString(" ") { "word$it" }
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson(text = thirtyWords, response = 12)).status, "not enough time to read the text")
+        val bundle = """{"prompts":[${promptJson(text = "Too few words here")}]}"""
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", bundle).status)
+        assertTrue(w.speaking.allPrompts().isEmpty())
+    }
+
+    @Test
+    fun importingABundleIsAllOrNothingAndIdempotent() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val good = promptJson("read-1")
+        val topic = promptJson("topic-1", "speak_topic", "Describe a place where you like to spend your free time and explain why.", 45)
+        // One bad prompt in the bundle: nothing is stored.
+        val bad = c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", """{"prompts":[$good,${promptJson("topic-2", "speak_topic", "short")}]}""")
+        assertEquals(HttpStatusCode.BadRequest, bad.status)
+        assertTrue(w.speaking.allPrompts().isEmpty())
+
+        val first = c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", """{"prompts":[$good,$topic]}""")
+        assertEquals(HttpStatusCode.Created, first.status, first.bodyAsText())
+        assertEquals(setOf("draft"), w.speaking.allPrompts().map { it.status }.toSet(), "imported content starts as a draft")
+        w.speaking.setStatus("read-1", "published")
+        val again = c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", """{"prompts":[${good.replace("Library hours", "New title")},$topic]}""")
+        assertEquals(HttpStatusCode.Created, again.status)
+        assertTrue(again.bodyAsText().contains("\"updated\":2"))
+        assertEquals(2, w.speaking.allPrompts().size)
+        assertEquals("New title", w.speaking.prompt("read-1")!!.title)
+        assertEquals("published", w.speaking.prompt("read-1")!!.status, "importing again keeps the status")
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", "not json").status)
+    }
+
+    @Test
+    fun aPromptLearnersHaveAnsweredCannotBeDeleted() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts", promptJson())
+        w.speaking.saveAttempt(
+            "learner-1",
+            app.examelon.shared.api.SpeakingFeedback("a1", "read-1", app.examelon.shared.api.SpeakingTask.READ_ALOUD, "text", 80, "C1", emptyList(), app.examelon.shared.api.SpeechStats(4000, 0, 0), 5, 100),
+            Instant.now(),
+        )
+        val refused = c.delete("/admin/api/speaking/prompts/read-1") { header("X-Confirm-Delete", "read-1") }
+        assertEquals(HttpStatusCode.Conflict, refused.status)
+        assertTrue("Retire" in refused.bodyAsText())
+        assertTrue(c.get("/admin/api/speaking/prompts").bodyAsText().contains("\"attempts\":1"))
+    }
+
+    @Test
+    fun theImportTokenCanLoadSpeakingContent() = testApplication {
+        val w = world(importToken = tokenFor()); start(w)
+        val c = createClient { }
+        val res = c.sendJson(HttpMethod.Post, "/admin/api/speaking/import?status=published", """{"prompts":[${promptJson()}]}""") { header(HttpHeaders.Authorization, "Bearer $importSecret") }
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        assertEquals("published", w.speaking.prompt("read-1")!!.status)
+        assertEquals(HttpStatusCode.Unauthorized, c.get("/admin/api/speaking/prompts") { header(HttpHeaders.Authorization, "Bearer $importSecret") }.status, "only to load content")
     }
 
     private val importSecret = "x".repeat(48)
