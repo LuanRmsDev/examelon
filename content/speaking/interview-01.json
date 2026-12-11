@@ -1,0 +1,2343 @@
+{
+ "prompts": [
+  {
+   "id": "interview-home-001",
+   "task": "interview",
+   "title": "Your hometown",
+   "text": "Where is your hometown, and what do you like most about living there?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-home-002",
+   "task": "interview",
+   "title": "Your home",
+   "text": "Can you describe the place where you live now? What do you like about it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-home-003",
+   "task": "interview",
+   "title": "Favourite room",
+   "text": "Which room in your home do you spend the most time in, and why?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-home-004",
+   "task": "interview",
+   "title": "Neighbours",
+   "text": "Do you get on well with your neighbours? Tell me about them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-home-005",
+   "task": "interview",
+   "title": "Changing your home",
+   "text": "If you could change one thing about your home, what would it be and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-home-006",
+   "task": "interview",
+   "title": "Living alone",
+   "text": "Would you prefer to live alone or with other people? Explain your choice.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-home-007",
+   "task": "interview",
+   "title": "Home in the future",
+   "text": "Do you think you will stay in the same place for many years, or would you like to move?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-home-008",
+   "task": "interview",
+   "title": "Decorating",
+   "text": "How do you like to decorate the place where you live?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-home-009",
+   "task": "interview",
+   "title": "Housing and happiness",
+   "text": "How much does the place where people live affect how happy they are?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-home-010",
+   "task": "interview",
+   "title": "Renting or buying",
+   "text": "In your country, do people prefer to rent or to buy their homes, and why?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-work-001",
+   "task": "interview",
+   "title": "Your job",
+   "text": "What do you do for a living, and what do you enjoy most about it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-work-002",
+   "task": "interview",
+   "title": "Why you chose it",
+   "text": "Why did you choose your job or the subject that you are studying?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-work-003",
+   "task": "interview",
+   "title": "A typical day",
+   "text": "Can you describe a typical day at work or at university?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-work-004",
+   "task": "interview",
+   "title": "Colleagues",
+   "text": "What kind of people do you enjoy working with, and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-work-005",
+   "task": "interview",
+   "title": "Changing careers",
+   "text": "Would you ever consider changing your career? What would you do instead?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-work-006",
+   "task": "interview",
+   "title": "Dream job",
+   "text": "When you were a child, what did you want to be, and has that changed?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-work-007",
+   "task": "interview",
+   "title": "Work and study",
+   "text": "Do you prefer to work in the morning or in the evening?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-work-008",
+   "task": "interview",
+   "title": "Work satisfaction",
+   "text": "What makes a job truly satisfying, in your opinion, apart from the salary?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-work-009",
+   "task": "interview",
+   "title": "Working from home",
+   "text": "How has working from home changed the way people see their jobs?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-work-010",
+   "task": "interview",
+   "title": "Skills",
+   "text": "What skills have you learned at work or study that you use in everyday life?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-study-001",
+   "task": "interview",
+   "title": "Your studies",
+   "text": "What are you studying at the moment, and how do you feel about it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-study-002",
+   "task": "interview",
+   "title": "A favourite subject",
+   "text": "What was your favourite subject at school, and why?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-study-003",
+   "task": "interview",
+   "title": "School days",
+   "text": "What do you remember most about your first school?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-study-004",
+   "task": "interview",
+   "title": "Study habits",
+   "text": "How do you usually prepare for a test or an exam?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-study-005",
+   "task": "interview",
+   "title": "Learning English",
+   "text": "Why did you decide to learn English, and what do you find most difficult?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-study-006",
+   "task": "interview",
+   "title": "A good teacher",
+   "text": "What qualities make someone a good teacher, in your opinion?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-study-007",
+   "task": "interview",
+   "title": "Education system",
+   "text": "What would you change about the education system in your country if you could?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-study-008",
+   "task": "interview",
+   "title": "Online learning",
+   "text": "How effective do you think online learning is compared with traditional classes?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-study-009",
+   "task": "interview",
+   "title": "Group or alone",
+   "text": "Do you like studying alone or with other people? Why?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-study-010",
+   "task": "interview",
+   "title": "Future learning",
+   "text": "Is there anything new you would like to learn in the next few years?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-family-001",
+   "task": "interview",
+   "title": "Your family",
+   "text": "Can you tell me about your family?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-family-002",
+   "task": "interview",
+   "title": "Time together",
+   "text": "How often do you see your relatives, and what do you do together?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-family-003",
+   "task": "interview",
+   "title": "Who you resemble",
+   "text": "Who in your family are you most like, and in what way?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-family-004",
+   "task": "interview",
+   "title": "Family traditions",
+   "text": "Does your family have any special traditions that you enjoy?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-family-005",
+   "task": "interview",
+   "title": "Growing up",
+   "text": "How was your childhood different from the childhood of your parents?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-family-006",
+   "task": "interview",
+   "title": "Family roles",
+   "text": "How have roles in the family changed over the last few generations?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-family-007",
+   "task": "interview",
+   "title": "Caring for the old",
+   "text": "Who should be responsible for looking after elderly people, the family or the state?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-family-008",
+   "task": "interview",
+   "title": "Best friend",
+   "text": "Tell me about your best friend. How did you meet?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-family-009",
+   "task": "interview",
+   "title": "Making friends",
+   "text": "Is it easy for you to make new friends as an adult? Why or why not?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-family-010",
+   "task": "interview",
+   "title": "Staying in touch",
+   "text": "How do you stay in touch with friends who live far away?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-free-001",
+   "task": "interview",
+   "title": "Free time",
+   "text": "What do you like to do in your free time?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-free-002",
+   "task": "interview",
+   "title": "Weekends",
+   "text": "How do you usually spend your weekends?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-free-003",
+   "task": "interview",
+   "title": "A hobby",
+   "text": "Do you have any hobbies? How did you start?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-free-004",
+   "task": "interview",
+   "title": "Trying something new",
+   "text": "Is there a hobby or sport that you would like to try in the future?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-free-005",
+   "task": "interview",
+   "title": "Relaxing",
+   "text": "What do you do to relax after a stressful day?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-free-006",
+   "task": "interview",
+   "title": "Reading",
+   "text": "Do you enjoy reading? What kind of books do you like?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-free-007",
+   "task": "interview",
+   "title": "Music",
+   "text": "What kind of music do you listen to, and when do you listen to it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-free-008",
+   "task": "interview",
+   "title": "Television and films",
+   "text": "How much do you watch television or films, and what do you enjoy?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-free-009",
+   "task": "interview",
+   "title": "Leisure and work",
+   "text": "Do you think people today have enough leisure time? Why or why not?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-free-010",
+   "task": "interview",
+   "title": "Public leisure",
+   "text": "How important is it for a city to provide places for leisure, such as parks and sports centres?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-food-001",
+   "task": "interview",
+   "title": "Favourite food",
+   "text": "What is your favourite food, and who usually cooks it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-food-002",
+   "task": "interview",
+   "title": "Cooking",
+   "text": "Do you enjoy cooking? What can you make well?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-food-003",
+   "task": "interview",
+   "title": "Eating out",
+   "text": "How often do you eat in restaurants, and what do you like to order?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-food-004",
+   "task": "interview",
+   "title": "Healthy eating",
+   "text": "Do you think you eat a healthy diet? What could you improve?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-food-005",
+   "task": "interview",
+   "title": "Local dishes",
+   "text": "What traditional dish from your country would you recommend to a visitor?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-food-006",
+   "task": "interview",
+   "title": "Family meals",
+   "text": "How important are meals with your family or friends to you?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-food-007",
+   "task": "interview",
+   "title": "Changing diets",
+   "text": "Why do you think more people are choosing to eat less meat today?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-food-008",
+   "task": "interview",
+   "title": "Convenience food",
+   "text": "What effect has convenience food had on the way people live?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-food-009",
+   "task": "interview",
+   "title": "Breakfast",
+   "text": "What do you usually have for breakfast, and is it important to you?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-food-010",
+   "task": "interview",
+   "title": "Trying food",
+   "text": "Have you ever tried a food you did not like at first but enjoy now?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-001",
+   "task": "interview",
+   "title": "Holidays",
+   "text": "What kind of holidays do you enjoy most?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-002",
+   "task": "interview",
+   "title": "A recent trip",
+   "text": "Tell me about the last place you visited on holiday.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-003",
+   "task": "interview",
+   "title": "Transport",
+   "text": "How do you usually get around your town or city?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-004",
+   "task": "interview",
+   "title": "Travelling alone",
+   "text": "Would you rather travel alone or with other people? Why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-005",
+   "task": "interview",
+   "title": "Going abroad",
+   "text": "Which foreign country would you most like to visit, and what would you do there?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-006",
+   "task": "interview",
+   "title": "Travel problems",
+   "text": "Have you ever had a problem when travelling? What happened?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-007",
+   "task": "interview",
+   "title": "Effects of tourism",
+   "text": "How does tourism change the places that people visit?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-008",
+   "task": "interview",
+   "title": "Flying less",
+   "text": "Do you think people should fly less to protect the environment? Why?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-009",
+   "task": "interview",
+   "title": "Planning",
+   "text": "How do you usually plan a trip?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-travel-010",
+   "task": "interview",
+   "title": "Souvenirs",
+   "text": "Do you buy souvenirs when you travel? What do you choose?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-001",
+   "task": "interview",
+   "title": "Using a phone",
+   "text": "How often do you use your phone, and what do you use it for?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-002",
+   "task": "interview",
+   "title": "Computers",
+   "text": "How do you use computers or the internet in your daily life?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-003",
+   "task": "interview",
+   "title": "Messages",
+   "text": "Do you prefer to send messages or to make phone calls? Why?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-004",
+   "task": "interview",
+   "title": "Social media",
+   "text": "How do you feel about the amount of time people spend on social media?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-005",
+   "task": "interview",
+   "title": "Learning new technology",
+   "text": "Do you find it easy to learn how to use new technology?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-006",
+   "task": "interview",
+   "title": "Online shopping",
+   "text": "Do you prefer to shop online or in shops? Why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-007",
+   "task": "interview",
+   "title": "Technology and communication",
+   "text": "Has technology improved the way people communicate, or made it worse?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-008",
+   "task": "interview",
+   "title": "Privacy online",
+   "text": "How concerned are you about your personal information on the internet?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-009",
+   "task": "interview",
+   "title": "Favourite app",
+   "text": "What is your favourite app, and why do you like it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-tech-010",
+   "task": "interview",
+   "title": "Devices at night",
+   "text": "Do you think it is a problem to use screens late at night?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-health-001",
+   "task": "interview",
+   "title": "Staying healthy",
+   "text": "What do you do to stay healthy?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-health-002",
+   "task": "interview",
+   "title": "Exercise",
+   "text": "How often do you exercise, and what kind of exercise do you do?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-health-003",
+   "task": "interview",
+   "title": "Sleep",
+   "text": "Do you usually get enough sleep? What helps you sleep well?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-health-004",
+   "task": "interview",
+   "title": "Stress",
+   "text": "What things make you feel stressed, and how do you deal with them?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-health-005",
+   "task": "interview",
+   "title": "Doctors",
+   "text": "How do you feel about going to the doctor or the dentist?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-health-006",
+   "task": "interview",
+   "title": "Sports",
+   "text": "Do you prefer playing sport or watching it? Explain why.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-health-007",
+   "task": "interview",
+   "title": "Mental health",
+   "text": "Why do you think mental health is discussed more openly today than in the past?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-health-008",
+   "task": "interview",
+   "title": "Public health",
+   "text": "What can governments do to encourage people to live healthier lives?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-health-009",
+   "task": "interview",
+   "title": "Walking",
+   "text": "Do you like walking? Where do you like to go?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-health-010",
+   "task": "interview",
+   "title": "Healthy habits",
+   "text": "Which of your habits are the best for your health, and which are the worst?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-001",
+   "task": "interview",
+   "title": "Weather",
+   "text": "What is the weather like in your country in summer and in winter?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-002",
+   "task": "interview",
+   "title": "Favourite season",
+   "text": "Which season do you like best, and what do you do in it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-003",
+   "task": "interview",
+   "title": "Weather and mood",
+   "text": "Does the weather affect the way you feel? How?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-004",
+   "task": "interview",
+   "title": "Bad weather",
+   "text": "What do you do on days when the weather is very bad?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-005",
+   "task": "interview",
+   "title": "Changing climate",
+   "text": "Have you noticed any changes in the weather where you live over the years?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-weather-006",
+   "task": "interview",
+   "title": "Extreme weather",
+   "text": "How should communities prepare for extreme weather events?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-001",
+   "task": "interview",
+   "title": "Where you shop",
+   "text": "Where do you usually buy your clothes?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-002",
+   "task": "interview",
+   "title": "Markets",
+   "text": "Do you like going to markets? What do you buy there?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-003",
+   "task": "interview",
+   "title": "A good bargain",
+   "text": "Have you ever bought something that turned out to be very good value? Tell me about it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-004",
+   "task": "interview",
+   "title": "Shopping habits",
+   "text": "Do you spend money easily or do you prefer to save? Why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-005",
+   "task": "interview",
+   "title": "Consumer culture",
+   "text": "Why do you think people feel they need to buy new things so often?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-006",
+   "task": "interview",
+   "title": "Advertising",
+   "text": "How much do advertisements influence what you buy?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-007",
+   "task": "interview",
+   "title": "Gifts",
+   "text": "What kind of gifts do you like to give to your friends?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-shopping-008",
+   "task": "interview",
+   "title": "Local shops",
+   "text": "Do you think small local shops can compete with big supermarkets?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-city-001",
+   "task": "interview",
+   "title": "Your city",
+   "text": "What are the best places to visit in your city or town?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-city-002",
+   "task": "interview",
+   "title": "A busy place",
+   "text": "Is there a place in your town that is always very busy? What is it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-city-003",
+   "task": "interview",
+   "title": "Public transport",
+   "text": "Is public transport in your area good enough? What could be improved?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-city-004",
+   "task": "interview",
+   "title": "Noise",
+   "text": "Is the place where you live noisy or quiet? How do you feel about it?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-city-005",
+   "task": "interview",
+   "title": "Big city life",
+   "text": "What are the main advantages and disadvantages of living in a large city?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-city-006",
+   "task": "interview",
+   "title": "Rural life",
+   "text": "Why do you think many young people leave villages and move to cities?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-city-007",
+   "task": "interview",
+   "title": "Parks",
+   "text": "Do you often go to parks? What do you do there?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-city-008",
+   "task": "interview",
+   "title": "Safety",
+   "text": "Do you feel safe in the area where you live? Why or why not?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-001",
+   "task": "interview",
+   "title": "Festivals",
+   "text": "What is the most important festival in your country, and how do people celebrate it?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-002",
+   "task": "interview",
+   "title": "Traditions",
+   "text": "Are there any traditions in your country that visitors would find interesting?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-003",
+   "task": "interview",
+   "title": "Museums",
+   "text": "Do you enjoy visiting museums or galleries? What was the last one you saw?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-004",
+   "task": "interview",
+   "title": "Art",
+   "text": "Do you like art? Is there an artist or a style that you particularly enjoy?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-005",
+   "task": "interview",
+   "title": "Learning about history",
+   "text": "Is it important to learn about history? Why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-006",
+   "task": "interview",
+   "title": "Preserving culture",
+   "text": "How can a country protect its culture when so many global influences exist?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-007",
+   "task": "interview",
+   "title": "Language and culture",
+   "text": "How closely connected are a language and the culture of those who speak it?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-008",
+   "task": "interview",
+   "title": "Greetings",
+   "text": "How do people usually greet each other in your country?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-009",
+   "task": "interview",
+   "title": "Manners",
+   "text": "What do you think is considered polite or impolite in your culture?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-culture-010",
+   "task": "interview",
+   "title": "National dress",
+   "text": "Do people in your country wear traditional clothes? When?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-people-001",
+   "task": "interview",
+   "title": "Someone you admire",
+   "text": "Is there someone you admire? Why?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-people-002",
+   "task": "interview",
+   "title": "A teacher",
+   "text": "Can you describe a teacher you remember well?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-people-003",
+   "task": "interview",
+   "title": "Personality",
+   "text": "Would you describe yourself as an outgoing or a quiet person? Give an example.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-people-004",
+   "task": "interview",
+   "title": "Advice",
+   "text": "Who do you usually go to for advice, and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-people-005",
+   "task": "interview",
+   "title": "Public figures",
+   "text": "Do you think famous people are good role models for young people?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-people-006",
+   "task": "interview",
+   "title": "Leadership",
+   "text": "What qualities do you think are most important in a leader?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-people-007",
+   "task": "interview",
+   "title": "Influence",
+   "text": "Who has had the greatest influence on the way you think?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-people-008",
+   "task": "interview",
+   "title": "Punctuality",
+   "text": "Are you usually early, on time or late? How do you feel about waiting for others?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-people-009",
+   "task": "interview",
+   "title": "Small talk",
+   "text": "Do you enjoy talking with strangers? What do you usually talk about?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-people-010",
+   "task": "interview",
+   "title": "Patience",
+   "text": "In what situations do you find it hard to be patient?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-001",
+   "task": "interview",
+   "title": "Recycling",
+   "text": "Do you recycle at home? What do you recycle?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-002",
+   "task": "interview",
+   "title": "Pollution",
+   "text": "Is pollution a problem in your city? What kind?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-003",
+   "task": "interview",
+   "title": "Saving energy",
+   "text": "What do you do at home to save energy or water?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-004",
+   "task": "interview",
+   "title": "Plastic",
+   "text": "Do you try to use less plastic? How?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-005",
+   "task": "interview",
+   "title": "Nature",
+   "text": "Do you enjoy spending time in nature? Where do you go?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-006",
+   "task": "interview",
+   "title": "Individual responsibility",
+   "text": "Do you think ordinary people can really help to solve environmental problems?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-007",
+   "task": "interview",
+   "title": "Wildlife",
+   "text": "Why should we protect animals that are in danger of disappearing?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-008",
+   "task": "interview",
+   "title": "Animals",
+   "text": "Do you like animals? Do you have a pet, or would you like one?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-009",
+   "task": "interview",
+   "title": "Gardens",
+   "text": "Do you like gardens? Do you have one, or would you like to have one?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-environment-010",
+   "task": "interview",
+   "title": "Growth and nature",
+   "text": "Can a country continue to grow economically without harming the environment?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-001",
+   "task": "interview",
+   "title": "Mornings",
+   "text": "Are you a morning person? What is your morning like?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-002",
+   "task": "interview",
+   "title": "Evenings",
+   "text": "What do you usually do in the evenings after work or school?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-003",
+   "task": "interview",
+   "title": "Busy or quiet",
+   "text": "Do you prefer to have a busy life or a quiet life?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-004",
+   "task": "interview",
+   "title": "Routine",
+   "text": "Do you like having a daily routine, or do you prefer something different every day?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-005",
+   "task": "interview",
+   "title": "Time management",
+   "text": "How do you organise your time when you have a lot of things to do?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-006",
+   "task": "interview",
+   "title": "Planning",
+   "text": "Are you the kind of person who plans everything, or do you prefer to be spontaneous?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-007",
+   "task": "interview",
+   "title": "Pace of life",
+   "text": "Do you think life has become too fast in modern society? Why?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-008",
+   "task": "interview",
+   "title": "Clocks",
+   "text": "How important is it for you to wear a watch or check the time?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  }
+ ]
+}

@@ -152,7 +152,7 @@ class SpeakingViewModel(
         val prompt = s.prompt ?: return
         if (s.step != SpeakingStep.READY || starting) return
         update { it.copy(message = null) }
-        if (prompt.task == SpeakingTask.SPEAK_TOPIC && prompt.prepSeconds > 0) {
+        if (!prompt.task.recordsDirectly && prompt.prepSeconds > 0) {
             update { it.copy(step = SpeakingStep.PREPARING, prepRemainingMs = prompt.prepSeconds * 1000) }
             timer?.cancel()
             timer = viewModelScope.launch {

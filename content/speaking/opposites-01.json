@@ -1,0 +1,2313 @@
+{
+ "prompts": [
+  {
+   "id": "opposite-hot",
+   "task": "opposite",
+   "title": "Opposite of hot",
+   "text": "hot",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "cold",
+    "cool"
+   ]
+  },
+  {
+   "id": "opposite-big",
+   "task": "opposite",
+   "title": "Opposite of big",
+   "text": "big",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "small",
+    "little",
+    "tiny"
+   ]
+  },
+  {
+   "id": "opposite-up",
+   "task": "opposite",
+   "title": "Opposite of up",
+   "text": "up",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "down"
+   ]
+  },
+  {
+   "id": "opposite-open",
+   "task": "opposite",
+   "title": "Opposite of open",
+   "text": "open",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "closed",
+    "close",
+    "shut"
+   ]
+  },
+  {
+   "id": "opposite-fast",
+   "task": "opposite",
+   "title": "Opposite of fast",
+   "text": "fast",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "slow"
+   ]
+  },
+  {
+   "id": "opposite-happy",
+   "task": "opposite",
+   "title": "Opposite of happy",
+   "text": "happy",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "sad",
+    "unhappy"
+   ]
+  },
+  {
+   "id": "opposite-old",
+   "task": "opposite",
+   "title": "Opposite of old",
+   "text": "old",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "new",
+    "young"
+   ]
+  },
+  {
+   "id": "opposite-early",
+   "task": "opposite",
+   "title": "Opposite of early",
+   "text": "early",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "late"
+   ]
+  },
+  {
+   "id": "opposite-full",
+   "task": "opposite",
+   "title": "Opposite of full",
+   "text": "full",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "empty"
+   ]
+  },
+  {
+   "id": "opposite-heavy",
+   "task": "opposite",
+   "title": "Opposite of heavy",
+   "text": "heavy",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "light"
+   ]
+  },
+  {
+   "id": "opposite-easy",
+   "task": "opposite",
+   "title": "Opposite of easy",
+   "text": "easy",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "difficult",
+    "hard"
+   ]
+  },
+  {
+   "id": "opposite-rich",
+   "task": "opposite",
+   "title": "Opposite of rich",
+   "text": "rich",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "poor"
+   ]
+  },
+  {
+   "id": "opposite-clean",
+   "task": "opposite",
+   "title": "Opposite of clean",
+   "text": "clean",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "dirty"
+   ]
+  },
+  {
+   "id": "opposite-strong",
+   "task": "opposite",
+   "title": "Opposite of strong",
+   "text": "strong",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "weak"
+   ]
+  },
+  {
+   "id": "opposite-tall",
+   "task": "opposite",
+   "title": "Opposite of tall",
+   "text": "tall",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "short"
+   ]
+  },
+  {
+   "id": "opposite-long",
+   "task": "opposite",
+   "title": "Opposite of long",
+   "text": "long",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "short"
+   ]
+  },
+  {
+   "id": "opposite-wide",
+   "task": "opposite",
+   "title": "Opposite of wide",
+   "text": "wide",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "narrow"
+   ]
+  },
+  {
+   "id": "opposite-thick",
+   "task": "opposite",
+   "title": "Opposite of thick",
+   "text": "thick",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "thin"
+   ]
+  },
+  {
+   "id": "opposite-dark",
+   "task": "opposite",
+   "title": "Opposite of dark",
+   "text": "dark",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "light",
+    "bright"
+   ]
+  },
+  {
+   "id": "opposite-loud",
+   "task": "opposite",
+   "title": "Opposite of loud",
+   "text": "loud",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "quiet",
+    "silent"
+   ]
+  },
+  {
+   "id": "opposite-wet",
+   "task": "opposite",
+   "title": "Opposite of wet",
+   "text": "wet",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "dry"
+   ]
+  },
+  {
+   "id": "opposite-inside",
+   "task": "opposite",
+   "title": "Opposite of inside",
+   "text": "inside",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "outside"
+   ]
+  },
+  {
+   "id": "opposite-in-front-of",
+   "task": "opposite",
+   "title": "Opposite of in front of",
+   "text": "in front of",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "behind"
+   ]
+  },
+  {
+   "id": "opposite-buy",
+   "task": "opposite",
+   "title": "Opposite of buy",
+   "text": "buy",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "sell"
+   ]
+  },
+  {
+   "id": "opposite-come",
+   "task": "opposite",
+   "title": "Opposite of come",
+   "text": "come",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "go"
+   ]
+  },
+  {
+   "id": "opposite-arrive",
+   "task": "opposite",
+   "title": "Opposite of arrive",
+   "text": "arrive",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "leave",
+    "depart"
+   ]
+  },
+  {
+   "id": "opposite-push",
+   "task": "opposite",
+   "title": "Opposite of push",
+   "text": "push",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "pull"
+   ]
+  },
+  {
+   "id": "opposite-love",
+   "task": "opposite",
+   "title": "Opposite of love",
+   "text": "love",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "hate"
+   ]
+  },
+  {
+   "id": "opposite-laugh",
+   "task": "opposite",
+   "title": "Opposite of laugh",
+   "text": "laugh",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "cry"
+   ]
+  },
+  {
+   "id": "opposite-win",
+   "task": "opposite",
+   "title": "Opposite of win",
+   "text": "win",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "lose"
+   ]
+  },
+  {
+   "id": "opposite-always",
+   "task": "opposite",
+   "title": "Opposite of always",
+   "text": "always",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "never"
+   ]
+  },
+  {
+   "id": "opposite-night",
+   "task": "opposite",
+   "title": "Opposite of night",
+   "text": "night",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "day"
+   ]
+  },
+  {
+   "id": "opposite-north",
+   "task": "opposite",
+   "title": "Opposite of north",
+   "text": "north",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "south"
+   ]
+  },
+  {
+   "id": "opposite-east",
+   "task": "opposite",
+   "title": "Opposite of east",
+   "text": "east",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "west"
+   ]
+  },
+  {
+   "id": "opposite-first",
+   "task": "opposite",
+   "title": "Opposite of first",
+   "text": "first",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "last"
+   ]
+  },
+  {
+   "id": "opposite-left",
+   "task": "opposite",
+   "title": "Opposite of left",
+   "text": "left",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "right"
+   ]
+  },
+  {
+   "id": "opposite-cheap",
+   "task": "opposite",
+   "title": "Opposite of cheap",
+   "text": "cheap",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "expensive"
+   ]
+  },
+  {
+   "id": "opposite-safe",
+   "task": "opposite",
+   "title": "Opposite of safe",
+   "text": "safe",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "dangerous"
+   ]
+  },
+  {
+   "id": "opposite-sweet",
+   "task": "opposite",
+   "title": "Opposite of sweet",
+   "text": "sweet",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "sour",
+    "bitter"
+   ]
+  },
+  {
+   "id": "opposite-good",
+   "task": "opposite",
+   "title": "Opposite of good",
+   "text": "good",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "bad"
+   ]
+  },
+  {
+   "id": "opposite-true",
+   "task": "opposite",
+   "title": "Opposite of true",
+   "text": "true",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "false"
+   ]
+  },
+  {
+   "id": "opposite-yes",
+   "task": "opposite",
+   "title": "Opposite of yes",
+   "text": "yes",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "no"
+   ]
+  },
+  {
+   "id": "opposite-before",
+   "task": "opposite",
+   "title": "Opposite of before",
+   "text": "before",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "after"
+   ]
+  },
+  {
+   "id": "opposite-begin",
+   "task": "opposite",
+   "title": "Opposite of begin",
+   "text": "begin",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "end",
+    "finish"
+   ]
+  },
+  {
+   "id": "opposite-remember",
+   "task": "opposite",
+   "title": "Opposite of remember",
+   "text": "remember",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "forget"
+   ]
+  },
+  {
+   "id": "opposite-asleep",
+   "task": "opposite",
+   "title": "Opposite of asleep",
+   "text": "asleep",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "awake"
+   ]
+  },
+  {
+   "id": "opposite-hungry",
+   "task": "opposite",
+   "title": "Opposite of hungry",
+   "text": "hungry",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "full"
+   ]
+  },
+  {
+   "id": "opposite-near",
+   "task": "opposite",
+   "title": "Opposite of near",
+   "text": "near",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "far"
+   ]
+  },
+  {
+   "id": "opposite-above",
+   "task": "opposite",
+   "title": "Opposite of above",
+   "text": "above",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "below",
+    "under"
+   ]
+  },
+  {
+   "id": "opposite-enter",
+   "task": "opposite",
+   "title": "Opposite of enter",
+   "text": "enter",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "exit",
+    "leave"
+   ]
+  },
+  {
+   "id": "opposite-winter",
+   "task": "opposite",
+   "title": "Opposite of winter",
+   "text": "winter",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "summer"
+   ]
+  },
+  {
+   "id": "opposite-smooth",
+   "task": "opposite",
+   "title": "Opposite of smooth",
+   "text": "smooth",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "rough"
+   ]
+  },
+  {
+   "id": "opposite-generous",
+   "task": "opposite",
+   "title": "Opposite of generous",
+   "text": "generous",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "mean",
+    "selfish",
+    "stingy"
+   ]
+  },
+  {
+   "id": "opposite-brave",
+   "task": "opposite",
+   "title": "Opposite of brave",
+   "text": "brave",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "cowardly",
+    "afraid",
+    "scared"
+   ]
+  },
+  {
+   "id": "opposite-polite",
+   "task": "opposite",
+   "title": "Opposite of polite",
+   "text": "polite",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "rude"
+   ]
+  },
+  {
+   "id": "opposite-patient",
+   "task": "opposite",
+   "title": "Opposite of patient",
+   "text": "patient",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "impatient"
+   ]
+  },
+  {
+   "id": "opposite-honest",
+   "task": "opposite",
+   "title": "Opposite of honest",
+   "text": "honest",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "dishonest"
+   ]
+  },
+  {
+   "id": "opposite-careful",
+   "task": "opposite",
+   "title": "Opposite of careful",
+   "text": "careful",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "careless"
+   ]
+  },
+  {
+   "id": "opposite-lazy",
+   "task": "opposite",
+   "title": "Opposite of lazy",
+   "text": "lazy",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "hardworking",
+    "industrious"
+   ]
+  },
+  {
+   "id": "opposite-modern",
+   "task": "opposite",
+   "title": "Opposite of modern",
+   "text": "modern",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "ancient",
+    "old"
+   ]
+  },
+  {
+   "id": "opposite-public",
+   "task": "opposite",
+   "title": "Opposite of public",
+   "text": "public",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "private"
+   ]
+  },
+  {
+   "id": "opposite-increase",
+   "task": "opposite",
+   "title": "Opposite of increase",
+   "text": "increase",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "decrease",
+    "reduce"
+   ]
+  },
+  {
+   "id": "opposite-accept",
+   "task": "opposite",
+   "title": "Opposite of accept",
+   "text": "accept",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "refuse",
+    "reject"
+   ]
+  },
+  {
+   "id": "opposite-agree",
+   "task": "opposite",
+   "title": "Opposite of agree",
+   "text": "agree",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "opposite-allow",
+   "task": "opposite",
+   "title": "Opposite of allow",
+   "text": "allow",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "forbid",
+    "prohibit"
+   ]
+  },
+  {
+   "id": "opposite-borrow",
+   "task": "opposite",
+   "title": "Opposite of borrow",
+   "text": "borrow",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "lend"
+   ]
+  },
+  {
+   "id": "opposite-build",
+   "task": "opposite",
+   "title": "Opposite of build",
+   "text": "build",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "destroy",
+    "demolish"
+   ]
+  },
+  {
+   "id": "opposite-create",
+   "task": "opposite",
+   "title": "Opposite of create",
+   "text": "create",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "destroy"
+   ]
+  },
+  {
+   "id": "opposite-include",
+   "task": "opposite",
+   "title": "Opposite of include",
+   "text": "include",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "exclude"
+   ]
+  },
+  {
+   "id": "opposite-improve",
+   "task": "opposite",
+   "title": "Opposite of improve",
+   "text": "improve",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "worsen"
+   ]
+  },
+  {
+   "id": "opposite-succeed",
+   "task": "opposite",
+   "title": "Opposite of succeed",
+   "text": "succeed",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "fail"
+   ]
+  },
+  {
+   "id": "opposite-victory",
+   "task": "opposite",
+   "title": "Opposite of victory",
+   "text": "victory",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "defeat"
+   ]
+  },
+  {
+   "id": "opposite-future",
+   "task": "opposite",
+   "title": "Opposite of future",
+   "text": "future",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "past"
+   ]
+  },
+  {
+   "id": "opposite-inner",
+   "task": "opposite",
+   "title": "Opposite of inner",
+   "text": "inner",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "outer"
+   ]
+  },
+  {
+   "id": "opposite-major",
+   "task": "opposite",
+   "title": "Opposite of major",
+   "text": "major",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "minor"
+   ]
+  },
+  {
+   "id": "opposite-natural",
+   "task": "opposite",
+   "title": "Opposite of natural",
+   "text": "natural",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "artificial"
+   ]
+  },
+  {
+   "id": "opposite-permanent",
+   "task": "opposite",
+   "title": "Opposite of permanent",
+   "text": "permanent",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "temporary"
+   ]
+  },
+  {
+   "id": "opposite-possible",
+   "task": "opposite",
+   "title": "Opposite of possible",
+   "text": "possible",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "impossible"
+   ]
+  },
+  {
+   "id": "opposite-regular",
+   "task": "opposite",
+   "title": "Opposite of regular",
+   "text": "regular",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "irregular"
+   ]
+  },
+  {
+   "id": "opposite-similar",
+   "task": "opposite",
+   "title": "Opposite of similar",
+   "text": "similar",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "different"
+   ]
+  },
+  {
+   "id": "opposite-simple",
+   "task": "opposite",
+   "title": "Opposite of simple",
+   "text": "simple",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "complicated",
+    "complex"
+   ]
+  },
+  {
+   "id": "opposite-visible",
+   "task": "opposite",
+   "title": "Opposite of visible",
+   "text": "visible",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "invisible"
+   ]
+  },
+  {
+   "id": "opposite-ancient",
+   "task": "opposite",
+   "title": "Opposite of ancient",
+   "text": "ancient",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "modern"
+   ]
+  },
+  {
+   "id": "opposite-guilty",
+   "task": "opposite",
+   "title": "Opposite of guilty",
+   "text": "guilty",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "innocent"
+   ]
+  },
+  {
+   "id": "opposite-praise",
+   "task": "opposite",
+   "title": "Opposite of praise",
+   "text": "praise",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "criticize",
+    "criticise"
+   ]
+  },
+  {
+   "id": "opposite-shrink",
+   "task": "opposite",
+   "title": "Opposite of shrink",
+   "text": "shrink",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "grow",
+    "expand"
+   ]
+  },
+  {
+   "id": "opposite-tighten",
+   "task": "opposite",
+   "title": "Opposite of tighten",
+   "text": "tighten",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "loosen"
+   ]
+  },
+  {
+   "id": "opposite-whisper",
+   "task": "opposite",
+   "title": "Opposite of whisper",
+   "text": "whisper",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "shout",
+    "yell"
+   ]
+  },
+  {
+   "id": "opposite-wake-up",
+   "task": "opposite",
+   "title": "Opposite of wake up",
+   "text": "wake up",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "fall asleep",
+    "go to sleep"
+   ]
+  },
+  {
+   "id": "opposite-tidy",
+   "task": "opposite",
+   "title": "Opposite of tidy",
+   "text": "tidy",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "messy",
+    "untidy"
+   ]
+  },
+  {
+   "id": "opposite-selfish",
+   "task": "opposite",
+   "title": "Opposite of selfish",
+   "text": "selfish",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "generous",
+    "unselfish"
+   ]
+  },
+  {
+   "id": "opposite-sharp",
+   "task": "opposite",
+   "title": "Opposite of sharp",
+   "text": "sharp",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "blunt"
+   ]
+  },
+  {
+   "id": "opposite-shallow",
+   "task": "opposite",
+   "title": "Opposite of shallow",
+   "text": "shallow",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "deep"
+   ]
+  },
+  {
+   "id": "opposite-rural",
+   "task": "opposite",
+   "title": "Opposite of rural",
+   "text": "rural",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "urban"
+   ]
+  },
+  {
+   "id": "opposite-optimist",
+   "task": "opposite",
+   "title": "Opposite of optimist",
+   "text": "optimist",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "pessimist"
+   ]
+  },
+  {
+   "id": "opposite-nervous",
+   "task": "opposite",
+   "title": "Opposite of nervous",
+   "text": "nervous",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "calm",
+    "relaxed"
+   ]
+  },
+  {
+   "id": "opposite-mild",
+   "task": "opposite",
+   "title": "Opposite of mild",
+   "text": "mild",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "severe"
+   ]
+  },
+  {
+   "id": "opposite-loyal",
+   "task": "opposite",
+   "title": "Opposite of loyal",
+   "text": "loyal",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "disloyal"
+   ]
+  },
+  {
+   "id": "opposite-legal",
+   "task": "opposite",
+   "title": "Opposite of legal",
+   "text": "legal",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "illegal"
+   ]
+  },
+  {
+   "id": "opposite-innocent",
+   "task": "opposite",
+   "title": "Opposite of innocent",
+   "text": "innocent",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "guilty"
+   ]
+  },
+  {
+   "id": "opposite-inferior",
+   "task": "opposite",
+   "title": "Opposite of inferior",
+   "text": "inferior",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "superior"
+   ]
+  },
+  {
+   "id": "opposite-ignorant",
+   "task": "opposite",
+   "title": "Opposite of ignorant",
+   "text": "ignorant",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "aware",
+    "informed"
+   ]
+  },
+  {
+   "id": "opposite-fresh",
+   "task": "opposite",
+   "title": "Opposite of fresh",
+   "text": "fresh",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "stale"
+   ]
+  },
+  {
+   "id": "opposite-foreign",
+   "task": "opposite",
+   "title": "Opposite of foreign",
+   "text": "foreign",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "domestic"
+   ]
+  },
+  {
+   "id": "opposite-flexible",
+   "task": "opposite",
+   "title": "Opposite of flexible",
+   "text": "flexible",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "rigid",
+    "stiff"
+   ]
+  },
+  {
+   "id": "opposite-fair",
+   "task": "opposite",
+   "title": "Opposite of fair",
+   "text": "fair",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "unfair"
+   ]
+  },
+  {
+   "id": "opposite-external",
+   "task": "opposite",
+   "title": "Opposite of external",
+   "text": "external",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "internal"
+   ]
+  },
+  {
+   "id": "opposite-entrance",
+   "task": "opposite",
+   "title": "Opposite of entrance",
+   "text": "entrance",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "exit"
+   ]
+  },
+  {
+   "id": "opposite-employer",
+   "task": "opposite",
+   "title": "Opposite of employer",
+   "text": "employer",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "employee"
+   ]
+  },
+  {
+   "id": "opposite-dull",
+   "task": "opposite",
+   "title": "Opposite of dull",
+   "text": "dull",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "exciting",
+    "interesting"
+   ]
+  },
+  {
+   "id": "opposite-direct",
+   "task": "opposite",
+   "title": "Opposite of direct",
+   "text": "direct",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "indirect"
+   ]
+  },
+  {
+   "id": "opposite-cruel",
+   "task": "opposite",
+   "title": "Opposite of cruel",
+   "text": "cruel",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "kind"
+   ]
+  },
+  {
+   "id": "opposite-crowded",
+   "task": "opposite",
+   "title": "Opposite of crowded",
+   "text": "crowded",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "empty",
+    "deserted"
+   ]
+  },
+  {
+   "id": "opposite-cautious",
+   "task": "opposite",
+   "title": "Opposite of cautious",
+   "text": "cautious",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "reckless",
+    "careless"
+   ]
+  },
+  {
+   "id": "opposite-abundant",
+   "task": "opposite",
+   "title": "Opposite of abundant",
+   "text": "abundant",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "scarce",
+    "rare"
+   ]
+  },
+  {
+   "id": "opposite-ascend",
+   "task": "opposite",
+   "title": "Opposite of ascend",
+   "text": "ascend",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "descend"
+   ]
+  },
+  {
+   "id": "opposite-attach",
+   "task": "opposite",
+   "title": "Opposite of attach",
+   "text": "attach",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "detach"
+   ]
+  },
+  {
+   "id": "opposite-beneficial",
+   "task": "opposite",
+   "title": "Opposite of beneficial",
+   "text": "beneficial",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "harmful",
+    "damaging"
+   ]
+  },
+  {
+   "id": "opposite-bold",
+   "task": "opposite",
+   "title": "Opposite of bold",
+   "text": "bold",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "timid",
+    "shy"
+   ]
+  },
+  {
+   "id": "opposite-capable",
+   "task": "opposite",
+   "title": "Opposite of capable",
+   "text": "capable",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "incapable",
+    "unable"
+   ]
+  },
+  {
+   "id": "opposite-casual",
+   "task": "opposite",
+   "title": "Opposite of casual",
+   "text": "casual",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "formal"
+   ]
+  },
+  {
+   "id": "opposite-conceal",
+   "task": "opposite",
+   "title": "Opposite of conceal",
+   "text": "conceal",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "reveal",
+    "show"
+   ]
+  },
+  {
+   "id": "opposite-conserve",
+   "task": "opposite",
+   "title": "Opposite of conserve",
+   "text": "conserve",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "waste"
+   ]
+  },
+  {
+   "id": "opposite-construct",
+   "task": "opposite",
+   "title": "Opposite of construct",
+   "text": "construct",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "demolish",
+    "destroy"
+   ]
+  },
+  {
+   "id": "opposite-decline",
+   "task": "opposite",
+   "title": "Opposite of decline",
+   "text": "decline",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "increase",
+    "rise"
+   ]
+  },
+  {
+   "id": "opposite-deliberate",
+   "task": "opposite",
+   "title": "Opposite of deliberate",
+   "text": "deliberate",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "accidental",
+    "unintentional"
+   ]
+  },
+  {
+   "id": "opposite-demand",
+   "task": "opposite",
+   "title": "Opposite of demand",
+   "text": "demand",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "supply"
+   ]
+  },
+  {
+   "id": "opposite-diminish",
+   "task": "opposite",
+   "title": "Opposite of diminish",
+   "text": "diminish",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "increase",
+    "grow"
+   ]
+  },
+  {
+   "id": "opposite-disperse",
+   "task": "opposite",
+   "title": "Opposite of disperse",
+   "text": "disperse",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "gather",
+    "collect"
+   ]
+  },
+  {
+   "id": "opposite-dominant",
+   "task": "opposite",
+   "title": "Opposite of dominant",
+   "text": "dominant",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "submissive",
+    "subordinate"
+   ]
+  },
+  {
+   "id": "opposite-elementary",
+   "task": "opposite",
+   "title": "Opposite of elementary",
+   "text": "elementary",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "advanced"
+   ]
+  },
+  {
+   "id": "opposite-encourage",
+   "task": "opposite",
+   "title": "Opposite of encourage",
+   "text": "encourage",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "discourage"
+   ]
+  },
+  {
+   "id": "opposite-enlarge",
+   "task": "opposite",
+   "title": "Opposite of enlarge",
+   "text": "enlarge",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "reduce",
+    "shrink"
+   ]
+  },
+  {
+   "id": "opposite-expand",
+   "task": "opposite",
+   "title": "Opposite of expand",
+   "text": "expand",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "contract",
+    "shrink"
+   ]
+  },
+  {
+   "id": "opposite-exterior",
+   "task": "opposite",
+   "title": "Opposite of exterior",
+   "text": "exterior",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "interior"
+   ]
+  },
+  {
+   "id": "opposite-fertile",
+   "task": "opposite",
+   "title": "Opposite of fertile",
+   "text": "fertile",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "barren",
+    "infertile"
+   ]
+  },
+  {
+   "id": "opposite-frequent",
+   "task": "opposite",
+   "title": "Opposite of frequent",
+   "text": "frequent",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "rare",
+    "occasional"
+   ]
+  },
+  {
+   "id": "opposite-genuine",
+   "task": "opposite",
+   "title": "Opposite of genuine",
+   "text": "genuine",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "fake",
+    "false"
+   ]
+  },
+  {
+   "id": "opposite-gradual",
+   "task": "opposite",
+   "title": "Opposite of gradual",
+   "text": "gradual",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "sudden"
+   ]
+  },
+  {
+   "id": "opposite-hostile",
+   "task": "opposite",
+   "title": "Opposite of hostile",
+   "text": "hostile",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "friendly"
+   ]
+  },
+  {
+   "id": "opposite-humble",
+   "task": "opposite",
+   "title": "Opposite of humble",
+   "text": "humble",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "arrogant",
+    "proud"
+   ]
+  },
+  {
+   "id": "opposite-import",
+   "task": "opposite",
+   "title": "Opposite of import",
+   "text": "import",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "export"
+   ]
+  },
+  {
+   "id": "opposite-liberal",
+   "task": "opposite",
+   "title": "Opposite of liberal",
+   "text": "liberal",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "conservative"
+   ]
+  },
+  {
+   "id": "opposite-majority",
+   "task": "opposite",
+   "title": "Opposite of majority",
+   "text": "majority",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "minority"
+   ]
+  },
+  {
+   "id": "opposite-maximum",
+   "task": "opposite",
+   "title": "Opposite of maximum",
+   "text": "maximum",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "minimum"
+   ]
+  },
+  {
+   "id": "opposite-mature",
+   "task": "opposite",
+   "title": "Opposite of mature",
+   "text": "mature",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "immature",
+    "childish"
+   ]
+  },
+  {
+   "id": "opposite-mobile",
+   "task": "opposite",
+   "title": "Opposite of mobile",
+   "text": "mobile",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "stationary",
+    "fixed"
+   ]
+  },
+  {
+   "id": "opposite-narrow",
+   "task": "opposite",
+   "title": "Opposite of narrow",
+   "text": "narrow",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "broad",
+    "wide"
+   ]
+  },
+  {
+   "id": "opposite-negative",
+   "task": "opposite",
+   "title": "Opposite of negative",
+   "text": "negative",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "positive"
+   ]
+  },
+  {
+   "id": "opposite-obvious",
+   "task": "opposite",
+   "title": "Opposite of obvious",
+   "text": "obvious",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 8,
+   "answers": [
+    "obscure",
+    "hidden"
+   ]
+  }
+ ]
+}

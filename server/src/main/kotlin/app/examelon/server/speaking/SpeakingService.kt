@@ -75,7 +75,11 @@ class SpeakingService(
 
         val score = when (prompt.task) {
             SpeakingTask.READ_ALOUD -> SpeakingScoring.scoreReadAloud(prompt.text, heard, stats)
-            SpeakingTask.SPEAK_TOPIC -> SpeakingScoring.scoreTopic(heard, stats, prompt.responseSeconds)
+            SpeakingTask.SPEAK_TOPIC, SpeakingTask.INTERVIEW, SpeakingTask.CUE_CARD, SpeakingTask.SITUATION ->
+                SpeakingScoring.scoreTopic(heard, stats, prompt.responseSeconds)
+            SpeakingTask.SHORT_ANSWER, SpeakingTask.OPPOSITE -> SpeakingScoring.scoreAnswer(prompt.answers, heard, stats)
+            SpeakingTask.SENTENCE_BUILD -> SpeakingScoring.scoreSentenceBuild(prompt.answers, heard, stats)
+            SpeakingTask.RETELL -> SpeakingScoring.scoreRetell(prompt.answers, heard, stats)
         }
         // Too little speech to judge: nothing is scored and nothing is stored.
         if (!score.enoughSpeech) throw InvalidInput(NOT_HEARD)
@@ -85,14 +89,17 @@ class SpeakingService(
             task = prompt.task,
             transcript = heard,
             overall = score.overall,
-            level = score.level,
+            // A right/wrong drill has no CEFR estimate: it carries the prompt's own level, which the app does not show.
+            level = if (score.correct != null) prompt.level else score.level,
             criteria = score.criteria,
             stats = stats,
             wordCount = score.wordCount,
             wordsPerMinute = score.wordsPerMinute,
             words = score.words,
             extraWords = score.extraWords,
-            limits = LIMITS,
+            limits = if (score.correct != null) DRILL_LIMITS else LIMITS,
+            correct = score.correct,
+            answerKey = score.answerKey,
         )
         withContext(Dispatchers.IO) { repository.saveAttempt(userId, feedback, clock.instant()) }
         return feedback
@@ -126,6 +133,10 @@ class SpeakingService(
         const val MAX_PAGE = 50
         const val HISTORY_LIMIT = 100
         const val NOT_HEARD = "We could not hear enough speech to give feedback. Check your microphone and try again."
+        val DRILL_LIMITS = listOf(
+            "The answer is checked against a list of accepted answers. A correct answer worded in a way we did not list may be marked wrong.",
+            "Scores are estimates, not an exam score.",
+        )
         val LIMITS = listOf(
             "This feedback measures speed, pauses, word variety and amount said. It does not check grammar or how well you answered the topic yet.",
             "Scores are estimates, not an exam score.",

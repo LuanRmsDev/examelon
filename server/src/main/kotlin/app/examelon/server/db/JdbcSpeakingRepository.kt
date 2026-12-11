@@ -50,14 +50,14 @@ class JdbcSpeakingRepository(private val dataSource: DataSource) : SpeakingRepos
     override fun savePrompt(p: StoredPrompt) {
         dataSource.connection.use { conn ->
             val updated = conn.prepareStatement(
-                "UPDATE speaking_prompts SET task = ?, title = ?, text = ?, level = ?, exams = ?, prep_seconds = ?, response_seconds = ?, status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                "UPDATE speaking_prompts SET task = ?, title = ?, text = ?, level = ?, exams = ?, prep_seconds = ?, response_seconds = ?, status = ?, answers = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
             ).use { st ->
                 bind(st, p)
                 st.executeUpdate()
             }
             if (updated == 0) {
                 conn.prepareStatement(
-                    "INSERT INTO speaking_prompts (task, title, text, level, exams, prep_seconds, response_seconds, status, id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO speaking_prompts (task, title, text, level, exams, prep_seconds, response_seconds, status, answers, id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 ).use { st -> bind(st, p); st.executeUpdate() }
             }
         }
@@ -67,7 +67,7 @@ class JdbcSpeakingRepository(private val dataSource: DataSource) : SpeakingRepos
     private fun bind(st: java.sql.PreparedStatement, p: StoredPrompt) {
         st.setString(1, p.task.wire); st.setString(2, p.title); st.setString(3, p.text); st.setString(4, p.level)
         st.setString(5, json.encodeToString(strings, p.exams)); st.setInt(6, p.prepSeconds); st.setInt(7, p.responseSeconds)
-        st.setString(8, p.status); st.setString(9, p.id)
+        st.setString(8, p.status); st.setString(9, json.encodeToString(strings, p.answers)); st.setString(10, p.id)
     }
 
     override fun setStatus(id: String, status: String): Boolean = dataSource.connection.use { conn ->
@@ -154,9 +154,10 @@ class JdbcSpeakingRepository(private val dataSource: DataSource) : SpeakingRepos
         prepSeconds = rs.getInt("prep_seconds"),
         responseSeconds = rs.getInt("response_seconds"),
         status = rs.getString("status"),
+        answers = json.decodeFromString(strings, rs.getString("answers")),
     )
 
     private companion object {
-        const val COLUMNS = "id, task, title, text, level, exams, prep_seconds, response_seconds, status"
+        const val COLUMNS = "id, task, title, text, level, exams, prep_seconds, response_seconds, status, answers"
     }
 }

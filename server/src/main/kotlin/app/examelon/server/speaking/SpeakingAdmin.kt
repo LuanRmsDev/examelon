@@ -29,7 +29,7 @@ class SpeakingAdmin(
         val prompts = repository.allPrompts()
         return FeatureCard(
             "speaking", "Speaking",
-            "Read aloud and speak-on-a-topic prompts. Learners record an answer and get measured feedback on speed, pauses and words.",
+            "Prompts for nine task types (read aloud, topics, interviews, cue cards, situations, short answers, opposites, sentence build, re-tell). Learners record an answer and get measured feedback.",
             "Speaking", prompts.size, prompts.count { it.status == "published" },
         )
     }
@@ -123,13 +123,13 @@ class SpeakingAdmin(
 
     private fun stored(f: PromptFields, status: String) = StoredPrompt(
         f.id, requireNotNull(SpeakingTask.fromWire(f.task)), f.title.trim(), f.text.trim(), f.level,
-        f.exams.distinct(), f.prepSeconds, f.responseSeconds, status,
+        f.exams.distinct(), f.prepSeconds, f.responseSeconds, status, f.answers.map { it.trim() },
     )
 
-    private fun fields(p: StoredPrompt) = PromptFields(p.id, p.task.wire, p.title, p.text, p.level, p.exams, p.prepSeconds, p.responseSeconds)
+    private fun fields(p: StoredPrompt) = PromptFields(p.id, p.task.wire, p.title, p.text, p.level, p.exams, p.prepSeconds, p.responseSeconds, p.answers)
 
     private fun dto(p: StoredPrompt, attempts: Int) =
-        SpeakingPromptAdminDto(p.id, p.task.wire, p.title, p.text, p.level, p.exams, p.prepSeconds, p.responseSeconds, p.status, attempts)
+        SpeakingPromptAdminDto(p.id, p.task.wire, p.title, p.text, p.level, p.exams, p.prepSeconds, p.responseSeconds, p.status, attempts, p.answers)
 
     companion object {
         val STATUSES = listOf("draft", "in_review", "published", "retired")

@@ -1,0 +1,1104 @@
+{
+ "prompts": [
+  {
+   "id": "cue-card-people-001",
+   "task": "cue_card",
+   "title": "A person you admire",
+   "text": "Describe a person you admire. You should say who this person is, how you know them, what they are like, and explain why you admire them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-002",
+   "task": "cue_card",
+   "title": "A good friend",
+   "text": "Describe a good friend of yours. You should say how you met, what you do together, what this friend is like, and explain why the friendship is important to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-003",
+   "task": "cue_card",
+   "title": "A helpful person",
+   "text": "Describe a person who helped you when you needed it. You should say who the person was, what the problem was, how they helped, and explain how you felt afterwards.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-004",
+   "task": "cue_card",
+   "title": "A teacher",
+   "text": "Describe a teacher who influenced you. You should say who the teacher was, what they taught, what made them special, and explain how they changed the way you learn.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-005",
+   "task": "cue_card",
+   "title": "A leader",
+   "text": "Describe a leader whose decisions you respect. You should say who the leader is, what they have done, how they behave towards others, and explain why you think they are effective.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-006",
+   "task": "cue_card",
+   "title": "A neighbour",
+   "text": "Describe a neighbour you know well. You should say who this person is, how long you have known them, what they are like, and explain whether you like having them as a neighbour.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-007",
+   "task": "cue_card",
+   "title": "A family member",
+   "text": "Describe a member of your family you spend a lot of time with. You should say who it is, what you do together, what you talk about, and explain why you enjoy their company.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-people-008",
+   "task": "cue_card",
+   "title": "A creative person",
+   "text": "Describe a creative person you know or have heard about. You should say who they are, what they create, how you know about them, and explain why you find their work interesting.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-001",
+   "task": "cue_card",
+   "title": "A place you like",
+   "text": "Describe a place in your town that you enjoy visiting. You should say where it is, what you can see or do there, who you go with, and explain why you like it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-002",
+   "task": "cue_card",
+   "title": "A holiday",
+   "text": "Describe a holiday you remember well. You should say where you went, who you went with, what you did, and explain why you remember it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-003",
+   "task": "cue_card",
+   "title": "A quiet place",
+   "text": "Describe a quiet place where you go to relax. You should say where it is, how often you go, what you do there, and explain why it makes you feel calm.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-004",
+   "task": "cue_card",
+   "title": "A historic place",
+   "text": "Describe a historic building or place you have visited. You should say where it is, what it looks like, what you learned there, and explain why you think it is important.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-005",
+   "task": "cue_card",
+   "title": "A city you would live in",
+   "text": "Describe a city, other than your own, that you would like to live in. You should say where it is, what you know about it, what life there might be like, and explain why it attracts you.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-006",
+   "task": "cue_card",
+   "title": "A restaurant",
+   "text": "Describe a restaurant you like. You should say where it is, what kind of food it serves, who you go with, and explain why you like to eat there.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-007",
+   "task": "cue_card",
+   "title": "A natural place",
+   "text": "Describe a beautiful natural place you have visited. You should say where it is, how you got there, what you saw, and explain how the place made you feel.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-places-008",
+   "task": "cue_card",
+   "title": "A place for studying",
+   "text": "Describe a place where you like to study or work. You should say where it is, what it looks like, when you go there, and explain why it helps you concentrate.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-001",
+   "task": "cue_card",
+   "title": "A useful object",
+   "text": "Describe an object you use every day. You should say what it is, how long you have had it, what you use it for, and explain why it is important to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-002",
+   "task": "cue_card",
+   "title": "A gift",
+   "text": "Describe a gift you gave or received. You should say what it was, who gave it, why it was given, and explain how you felt about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-003",
+   "task": "cue_card",
+   "title": "Something old",
+   "text": "Describe an old object that is special to you. You should say what it is, where it came from, how long you have had it, and explain why you keep it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-004",
+   "task": "cue_card",
+   "title": "A piece of technology",
+   "text": "Describe a piece of technology you could not live without. You should say what it is, how you use it, when you got it, and explain why it is so important to you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-005",
+   "task": "cue_card",
+   "title": "An item you want to buy",
+   "text": "Describe something expensive that you would like to buy in the future. You should say what it is, why you want it, how you could afford it, and explain whether you think it would be a good investment.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-006",
+   "task": "cue_card",
+   "title": "A book",
+   "text": "Describe a book you have read and enjoyed. You should say what it was, what it was about, why you read it, and explain why you would recommend it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-007",
+   "task": "cue_card",
+   "title": "A photograph",
+   "text": "Describe a photograph that means a lot to you. You should say who took it, what it shows, when it was taken, and explain why it is important to you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-objects-008",
+   "task": "cue_card",
+   "title": "Clothes",
+   "text": "Describe a piece of clothing you like to wear. You should say what it looks like, when you wear it, where you got it, and explain why you like it so much.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-001",
+   "task": "cue_card",
+   "title": "A party",
+   "text": "Describe a party or celebration you enjoyed. You should say when it was, who was there, what happened, and explain why you enjoyed it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-002",
+   "task": "cue_card",
+   "title": "A happy day",
+   "text": "Describe a day when you felt very happy. You should say what happened, who you were with, where you were, and explain why you felt so happy.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-003",
+   "task": "cue_card",
+   "title": "A difficult time",
+   "text": "Describe a difficult time in your life. You should say what the situation was, how you dealt with it, who helped you, and explain what you learned from it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-004",
+   "task": "cue_card",
+   "title": "A journey",
+   "text": "Describe an interesting journey you have taken. You should say where you went, how you travelled, what happened on the way, and explain why it was memorable.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-005",
+   "task": "cue_card",
+   "title": "A decision",
+   "text": "Describe an important decision you made. You should say what the decision was, what options you had, how you made the choice, and explain whether you still think it was right.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-006",
+   "task": "cue_card",
+   "title": "A sporting event",
+   "text": "Describe a sports match or event you watched or took part in. You should say what it was, where it took place, what happened, and explain how you felt about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-007",
+   "task": "cue_card",
+   "title": "A wedding",
+   "text": "Describe a wedding or family celebration that you attended. You should say whose it was, what happened, what you ate and did, and explain what made it special.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-008",
+   "task": "cue_card",
+   "title": "A surprise",
+   "text": "Describe a time when something happened that you did not expect. You should say what it was, when it happened, how you reacted, and explain what the consequences were.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-events-009",
+   "task": "cue_card",
+   "title": "A risk",
+   "text": "Describe a time when you took a risk. You should say what the risk was, why you took it, what happened as a result, and explain whether you would do the same again.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-001",
+   "task": "cue_card",
+   "title": "A hobby",
+   "text": "Describe a hobby you enjoy. You should say what it is, how you started, how often you do it, and explain why you enjoy it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-002",
+   "task": "cue_card",
+   "title": "A sport",
+   "text": "Describe a sport you like to play or watch. You should say what the sport is, where you do it, who you do it with, and explain why you like it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-003",
+   "task": "cue_card",
+   "title": "Learning a skill",
+   "text": "Describe a skill you learned that was difficult at first. You should say what it was, how you learned it, what problems you had, and explain how you feel about it now.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-004",
+   "task": "cue_card",
+   "title": "Volunteering",
+   "text": "Describe a time when you did something to help your community. You should say what you did, who you worked with, why you did it, and explain what you gained from the experience.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-005",
+   "task": "cue_card",
+   "title": "Teamwork",
+   "text": "Describe a time when you worked successfully in a team. You should say what the goal was, who was in the team, what your role was, and explain why the team succeeded.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-006",
+   "task": "cue_card",
+   "title": "Cooking",
+   "text": "Describe a meal you cooked for other people. You should say what you cooked, who you cooked for, how it turned out, and explain how you felt about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-007",
+   "task": "cue_card",
+   "title": "A class",
+   "text": "Describe a class or course you have taken. You should say what it was about, where it took place, what you did, and explain what you learned from it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-activities-008",
+   "task": "cue_card",
+   "title": "Exercise",
+   "text": "Describe a time when you started doing exercise regularly. You should say what you did, why you started, how long you continued, and explain how it affected your life.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-001",
+   "task": "cue_card",
+   "title": "A film",
+   "text": "Describe a film you enjoyed watching. You should say what it was, who was in it, what it was about, and explain why you liked it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-002",
+   "task": "cue_card",
+   "title": "A song",
+   "text": "Describe a song that you like. You should say what it is called, who sings it, when you listen to it, and explain why you like it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-003",
+   "task": "cue_card",
+   "title": "A television programme",
+   "text": "Describe a television programme that you find interesting. You should say what it is, what it is about, who presents or acts in it, and explain why you recommend it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-004",
+   "task": "cue_card",
+   "title": "A website",
+   "text": "Describe a website you often use. You should say what it is, what you use it for, how often you visit it, and explain why it is useful.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-005",
+   "task": "cue_card",
+   "title": "Something you learned online",
+   "text": "Describe something you learned by watching or reading online. You should say what you learned, where you found it, how you used the knowledge, and explain why this method of learning worked for you.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-006",
+   "task": "cue_card",
+   "title": "News",
+   "text": "Describe a piece of news you read or heard that interested you. You should say what the news was, where you saw it, why it caught your attention, and explain how it affected you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-007",
+   "task": "cue_card",
+   "title": "An advertisement",
+   "text": "Describe an advertisement that you remember. You should say what it was for, where you saw it, what happened in it, and explain why it stayed in your mind.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-media-008",
+   "task": "cue_card",
+   "title": "A debate",
+   "text": "Describe a discussion or debate that you found interesting. You should say what the topic was, who took part, what views were expressed, and explain whether it changed your opinion.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-001",
+   "task": "cue_card",
+   "title": "Your job",
+   "text": "Describe a job you would like to do in the future. You should say what the job is, what the work involves, what skills you need, and explain why it appeals to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-002",
+   "task": "cue_card",
+   "title": "A boss or manager",
+   "text": "Describe a manager or boss you admired. You should say who they were, how they treated people, what they did well, and explain what you learned from them.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-003",
+   "task": "cue_card",
+   "title": "A project",
+   "text": "Describe a project at work or school that you are proud of. You should say what it was, what you did, who helped you, and explain why you are proud of it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-004",
+   "task": "cue_card",
+   "title": "A difficult task",
+   "text": "Describe a difficult task you had to complete. You should say what the task was, why it was difficult, how you managed it, and explain what the result was.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-005",
+   "task": "cue_card",
+   "title": "A busy day",
+   "text": "Describe a very busy day that you had. You should say what you had to do, how long it lasted, how you felt, and explain how you managed to finish everything.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-work-006",
+   "task": "cue_card",
+   "title": "A skill for the future",
+   "text": "Describe a skill that you think will be useful in your future career. You should say what the skill is, how you might learn it, when you would use it, and explain why it matters.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-nature-001",
+   "task": "cue_card",
+   "title": "An animal",
+   "text": "Describe an animal you like. You should say what it looks like, where it lives, what it eats, and explain why you like it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-nature-002",
+   "task": "cue_card",
+   "title": "A garden",
+   "text": "Describe a garden or park that you like. You should say where it is, what it looks like, what people do there, and explain why you enjoy it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-nature-003",
+   "task": "cue_card",
+   "title": "Weather",
+   "text": "Describe a day when the weather was unusual. You should say what the weather was like, where you were, what you did, and explain how it affected your plans.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-nature-004",
+   "task": "cue_card",
+   "title": "A tree or plant",
+   "text": "Describe a tree or a plant that is important to you or to your community. You should say what it is, where it grows, how it is used, and explain why it matters.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-nature-005",
+   "task": "cue_card",
+   "title": "A wildlife experience",
+   "text": "Describe an occasion when you saw wild animals in their natural surroundings. You should say where you were, what you saw, how you felt, and explain what it taught you about nature.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-health-001",
+   "task": "cue_card",
+   "title": "Staying fit",
+   "text": "Describe a healthy habit that you have. You should say what it is, how long you have had it, how it helps you, and explain why you started it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-health-002",
+   "task": "cue_card",
+   "title": "A time you were ill",
+   "text": "Describe a time when you were ill. You should say what was wrong, how long it lasted, who looked after you, and explain how it changed your attitude to health.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-health-003",
+   "task": "cue_card",
+   "title": "A doctor",
+   "text": "Describe a visit to a doctor or hospital. You should say why you went, what happened, how you were treated, and explain how you felt afterwards.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-health-004",
+   "task": "cue_card",
+   "title": "Relaxing",
+   "text": "Describe an activity that helps you to relax when you are under pressure. You should say what it is, when you do it, how it helps, and explain why it works for you.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-education-001",
+   "task": "cue_card",
+   "title": "A school",
+   "text": "Describe the school you went to as a child. You should say where it was, what it looked like, what you did there, and explain what you liked or disliked about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-education-002",
+   "task": "cue_card",
+   "title": "A subject",
+   "text": "Describe a subject you enjoyed studying. You should say what it was, who taught it, what you learned, and explain why you enjoyed it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-education-003",
+   "task": "cue_card",
+   "title": "An exam",
+   "text": "Describe an exam or test you took. You should say what it was for, how you prepared, how you felt, and explain what the result was.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-education-004",
+   "task": "cue_card",
+   "title": "A language",
+   "text": "Describe a foreign language you would like to learn. You should say what the language is, why you want to learn it, how you could learn it, and explain how it might help you.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-education-005",
+   "task": "cue_card",
+   "title": "A teacher you liked",
+   "text": "Describe a lesson that you remember well. You should say what the lesson was, who taught it, what you did, and explain why it stays in your memory.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 100,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-001",
+   "task": "cue_card",
+   "title": "A law",
+   "text": "Describe a law or rule that you think is important. You should say what it is, who it affects, how it is enforced, and explain why you think it is needed.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-002",
+   "task": "cue_card",
+   "title": "A tradition",
+   "text": "Describe a tradition in your country that you like. You should say what it is, when it happens, what people do, and explain why it is important.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-003",
+   "task": "cue_card",
+   "title": "A change",
+   "text": "Describe a change in your community that you think was beneficial. You should say what changed, when it happened, who was responsible, and explain how it improved life for people.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-004",
+   "task": "cue_card",
+   "title": "A public facility",
+   "text": "Describe a public facility, such as a library or a sports centre, that you use. You should say where it is, what it offers, how often you use it, and explain why it is valuable to the community.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-005",
+   "task": "cue_card",
+   "title": "A charity",
+   "text": "Describe a charity or organisation that you think does good work. You should say what it does, how you know about it, who benefits from it, and explain why you respect it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  },
+  {
+   "id": "cue-card-society-006",
+   "task": "cue_card",
+   "title": "A time you helped",
+   "text": "Describe a time when you gave advice to someone. You should say who it was, what the problem was, what you suggested, and explain whether the person followed your advice.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 60,
+   "responseSeconds": 120,
+   "answers": []
+  }
+ ]
+}

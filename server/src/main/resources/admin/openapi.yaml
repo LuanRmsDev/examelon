@@ -706,7 +706,7 @@ paths:
       summary: Published speaking prompts
       security: [{ bearerAuth: [] }]
       parameters:
-        - { name: task, in: query, required: false, schema: { type: string, enum: [read_aloud, speak_topic] } }
+        - { name: task, in: query, required: false, schema: { type: string, enum: [read_aloud, speak_topic, interview, cue_card, situation, short_answer, opposite, sentence_build, retell] } }
         - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
         - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
         - { name: seed, in: query, required: false, description: Fixes the random order. Omit to start a new one; the answer carries it with nextOffset, schema: { type: integer, format: int64 } }
@@ -1232,13 +1232,18 @@ components:
       required: [id, task, title, text, level, responseSeconds]
       properties:
         id: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
-        task: { type: string, enum: [read_aloud, speak_topic] }
+        task: { type: string, enum: [read_aloud, speak_topic, interview, cue_card, situation, short_answer, opposite, sentence_build, retell] }
         title: { type: string, maxLength: 120 }
-        text: { type: string, maxLength: 1000, description: 'Read aloud 8 to 80 words, topic 5 to 60 words' }
+        text: { type: string, maxLength: 1000, description: 'The word range depends on the task (read aloud 8 to 80, topic 5 to 60, interview 5 to 40, cue card 20 to 80, situation 15 to 70, short answer 3 to 25, opposite 1 to 3, sentence build 4 to 25 with parts separated by " / ", re-tell 25 to 80)' }
         level: { type: string, enum: [A2, B1, B2, C1, C2] }
         exams: { type: array, maxItems: 12, items: { type: string, pattern: '^[a-z0-9_]{1,40}$' } }
         prepSeconds: { type: integer, minimum: 0, maximum: 60 }
-        responseSeconds: { type: integer, minimum: 10, maximum: 120 }
+        responseSeconds: { type: integer, minimum: 5, maximum: 120 }
+        answers:
+          type: array
+          maxItems: 8
+          items: { type: string, maxLength: 200 }
+          description: 'The answer key, by task. Short answer and opposite: accepted answers. Sentence build: model sentences. Re-tell: key ideas written "what it says :: keyword|another". Never sent to learners before they answer.'
     SpeakingPromptAdminDto:
       allOf:
         - { $ref: '#/components/schemas/SpeakingPromptWrite' }

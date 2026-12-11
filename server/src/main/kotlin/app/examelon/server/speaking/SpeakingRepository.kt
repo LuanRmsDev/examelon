@@ -14,6 +14,8 @@ class StoredPrompt(
     val prepSeconds: Int,
     val responseSeconds: Int,
     val status: String,
+    /** The answer key: never sent to a learner before they answer. Empty for tasks that have none. */
+    val answers: List<String> = emptyList(),
 )
 
 class StoredSpeakingAttempt(

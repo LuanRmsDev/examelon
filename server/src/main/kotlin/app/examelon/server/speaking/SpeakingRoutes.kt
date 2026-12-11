@@ -20,7 +20,7 @@ import kotlinx.io.readByteArray
 /**
  * Speaking practice: HTTP only. The rules are in [SpeakingService]. Everything needs a signed-in learner.
  *
- * - `GET    /speaking/prompts?task=&limit=&offset=&seed=` a batch of published prompts in a random order (`task` is `read_aloud` or `speak_topic`);
+ * - `GET    /speaking/prompts?task=&limit=&offset=&seed=` a batch of published prompts in a random order (`task` is one of the `SpeakingTask` wire names);
  *                                                        the answer carries the `seed` and `nextOffset` to continue the same order.
  * - `POST   /speaking/prompts/{id}/attempt`          a 16 kHz mono WAV in (up to two minutes), the feedback out. The recording is not kept.
  * - `GET    /speaking/attempts`                      the learner's own history, newest first.

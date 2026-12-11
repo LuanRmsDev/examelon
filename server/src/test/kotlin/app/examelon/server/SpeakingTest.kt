@@ -281,4 +281,80 @@ class SpeakingTest {
         val bytes = n.toByteArray().let { if (it.size > 32) it.copyOfRange(it.size - 32, it.size) else it }
         return Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32 - bytes.size) + bytes)
     }
+
+    private fun keyed(id: String, task: SpeakingTask, text: String, answers: List<String>) =
+        StoredPrompt(id, task, "Title $id", text, "B2", listOf("svar"), 0, 30, "published", answers)
+
+    /** One app whose "recognised speech" the test changes between attempts. */
+    private fun ApplicationTestBuilder.speaker(heard: () -> String) = app(transcriber = Transcriber { heard() })
+
+    @Test
+    fun aShortAnswerIsCheckedAgainstTheKeyAndTheKeyIsNotSentBeforeAnswering() = testApplication {
+        repository.savePrompt(keyed("sa-1", SpeakingTask.SHORT_ANSWER, "How many days are there in a week?", listOf("seven", "7")))
+        var heard = ""
+        val client = speaker { heard }
+        val listed = client.get("/v1/speaking/prompts?task=short_answer") { bearerAuth(token()) }.bodyAsText()
+        assertTrue("How many days" in listed)
+        assertFalse("seven" in listed, "the accepted answers must not be in the list")
+        assertFalse("answers" in listed)
+
+        heard = "It is seven."
+        val right = feedback(client.attempt("sa-1").bodyAsText())
+        assertEquals(true, right.correct)
+        assertEquals(100, right.overall)
+        assertEquals(listOf("seven", "7"), right.answerKey)
+        assertEquals("B2", right.level, "a drill carries the prompt's own level, not an estimate")
+
+        heard = "Maybe eight days."
+        val wrong = feedback(client.attempt("sa-1").bodyAsText())
+        assertEquals(false, wrong.correct)
+        assertEquals(0, wrong.overall)
+        assertTrue(wrong.limits.any { "accepted answers" in it })
+    }
+
+    @Test
+    fun anOppositeIsAnAnswerKeyTaskToo() = testApplication {
+        repository.savePrompt(keyed("op-1", SpeakingTask.OPPOSITE, "hot", listOf("cold", "cool")))
+        var heard = "cold"
+        val client = speaker { heard }
+        assertEquals(true, feedback(client.attempt("op-1").bodyAsText()).correct)
+        heard = "hot"
+        assertEquals(false, feedback(client.attempt("op-1").bodyAsText()).correct)
+    }
+
+    @Test
+    fun aBuiltSentenceIsScoredLikeReadingTheModelSentence() = testApplication {
+        val model = "She goes to work by bus every day"
+        repository.savePrompt(keyed("sb-1", SpeakingTask.SENTENCE_BUILD, "to work / every day / she goes / by bus", listOf(model)))
+        val client = speaker { model }
+        val listed = client.get("/v1/speaking/prompts?task=sentence_build") { bearerAuth(token()) }.bodyAsText()
+        assertFalse(model in listed, "the model sentence is the answer key")
+        val result = feedback(client.attempt("sb-1").bodyAsText())
+        assertTrue(result.overall >= 70, "was ${result.overall}")
+        assertEquals(listOf(model), result.answerKey)
+        assertTrue(result.words.isNotEmpty())
+    }
+
+    @Test
+    fun aRetellIsScoredByKeyIdeasAndNamesTheMissedOnes() = testApplication {
+        val ideas = listOf("The market is on Saturday :: saturday", "It sells fresh bread :: bread|bakery", "It closes at noon :: noon|twelve")
+        repository.savePrompt(keyed("rt-1", SpeakingTask.RETELL, "The market is open every Saturday morning. It sells fresh bread and vegetables and it closes at noon.", ideas))
+        val client = speaker { "There is a market on Saturday where people go every week" }
+        val result = feedback(client.attempt("rt-1").bodyAsText())
+        assertEquals(33, result.criteria.first { it.key == "content" }.score)
+        assertEquals(listOf("It sells fresh bread", "It closes at noon"), result.answerKey)
+    }
+
+    @Test
+    fun interviewCueCardAndSituationAreScoredLikeATopic() = testApplication {
+        val tasks = listOf(SpeakingTask.INTERVIEW to "iv-1", SpeakingTask.CUE_CARD to "cc-1", SpeakingTask.SITUATION to "st-1")
+        tasks.forEach { (task, id) -> repository.savePrompt(keyed(id, task, "Tell me about the town where you grew up and what you liked about it.", emptyList())) }
+        val client = speaker { "I grew up in a small town near the sea and I liked the quiet streets and friendly people" }
+        tasks.forEach { (task, id) ->
+            val result = feedback(client.attempt(id).bodyAsText())
+            assertEquals(setOf("fluency", "vocabulary", "amount"), result.criteria.map { it.key }.toSet(), "for $task")
+            assertEquals(null, result.correct)
+            assertTrue(result.answerKey.isEmpty())
+        }
+    }
 }

@@ -1,14 +1,29 @@
 // Speaking prompts in the admin dashboard: the list, the editor and the import of speaking.json.
 // Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
-const TASKS = [['read_aloud', 'Read aloud'], ['speak_topic', 'Speak on a topic']];
+const TASKS = [['read_aloud', 'Read aloud'], ['speak_topic', 'Speak on a topic'], ['interview', 'Interview question'], ['cue_card', 'Cue card (long turn)'],
+  ['situation', 'Situation (role play)'], ['short_answer', 'Short answer'], ['opposite', 'Opposites'], ['sentence_build', 'Sentence build'], ['retell', 'Re-tell']];
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2'];
 const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['det', 'Duolingo English Test'], ['toefl_ibt', 'TOEFL iBT'],
-  ['pte_academic', 'PTE Academic'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
+  ['pte_academic', 'PTE Academic'], ['toeic_speaking', 'TOEIC Speaking'], ['toeic_lr', 'TOEIC'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
   ['cambridge_c2_proficiency', 'Cambridge C2 Proficiency'], ['svar', 'SVAR Spoken English']];
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 // The same limits as the server's quality gate (SpeakingContent); the server has the last word.
-const WORDS = { read_aloud: [8, 80], speak_topic: [5, 60] };
+const RULES = {
+  read_aloud: { words: [8, 80], answers: [0, 0], prep: [0, 60], resp: [10, 120], start: [0, 45], text: 'The passage the learner reads aloud.' },
+  speak_topic: { words: [5, 60], answers: [0, 0], prep: [0, 60], resp: [10, 120], start: [15, 45], text: 'The question the learner talks about.' },
+  interview: { words: [5, 40], answers: [0, 0], prep: [0, 10], resp: [15, 60], start: [0, 30], text: 'One interview question (IELTS part 1, TOEFL interview).' },
+  cue_card: { words: [20, 80], answers: [0, 0], prep: [30, 60], resp: [60, 120], start: [60, 120], text: 'The topic and what the learner should say about it (IELTS part 2, long turn).' },
+  situation: { words: [15, 70], answers: [0, 0], prep: [10, 60], resp: [20, 90], start: [30, 60], text: 'A situation the learner responds to, such as a problem to solve or a request to make.' },
+  short_answer: { words: [3, 25], answers: [1, 8], prep: [0, 0], resp: [5, 30], start: [0, 10], text: 'A short question with a clear answer.',
+    answersHint: 'One accepted answer per line (add the digit form too, such as 7).' },
+  opposite: { words: [1, 3], answers: [1, 8], prep: [0, 0], resp: [5, 20], start: [0, 8], text: 'The word the learner reverses.',
+    answersHint: 'One accepted opposite per line.' },
+  sentence_build: { words: [4, 25], answers: [1, 4], prep: [0, 0], resp: [10, 40], start: [0, 20], text: 'The sentence parts in a scrambled order, separated by " / ".',
+    answersHint: 'One correct sentence per line. It must use exactly the words of the parts.' },
+  retell: { words: [25, 80], answers: [3, 8], prep: [15, 60], resp: [20, 90], start: [20, 45], text: 'The text the learner reads, then retells. It disappears after the preparation time.',
+    answersHint: 'One key idea per line, written: what it says :: keyword|another keyword' },
+};
 const wordCount = (text) => (text.toLowerCase().match(/[\p{L}\p{N}']+/gu) || []).length;
 
 export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
@@ -129,10 +144,10 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
     shell('features',
       h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Speaking'),
       h('div', { class: 'row between' },
-        h('div', {}, h('h1', { text: 'Speaking' }), h('p', { class: 'muted', text: 'Prompts for Read aloud and Speak on a topic. Learners only see published prompts.' })),
+        h('div', {}, h('h1', { text: 'Speaking' }), h('p', { class: 'muted', text: 'Prompts for nine task types. Learners only see published prompts.' })),
         h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/speaking/prompt/new', text: 'New prompt' }))),
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(prompts.length, 'Prompts'), tile(published.length, 'Published'),
-        tile(published.filter((p) => p.task === 'read_aloud').length, 'Read aloud live'), tile(published.filter((p) => p.task === 'speak_topic').length, 'Topics live'),
+        tile(published.filter((p) => p.task === 'read_aloud').length, 'Read aloud live'), tile(published.filter((p) => p.task !== 'read_aloud').length, 'Other tasks live'),
         tile(prompts.reduce((n, p) => n + p.attempts, 0), 'Answers'))),
       h('div', { class: 'row' }, taskFilter, levelFilter, statusFilter, search),
       body);
@@ -142,21 +157,37 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
     const old = id ? await api('/speaking/prompts/' + id) : null;
     const st = old ? { ...old, exams: old.exams.slice() }
-      : { id: '', task: 'read_aloud', title: '', text: '', level: 'B1', exams: [], prepSeconds: 0, responseSeconds: 45 };
+      : { id: '', task: 'read_aloud', title: '', text: '', level: 'B1', exams: [], prepSeconds: 0, responseSeconds: 45, answers: [] };
+    st.answers = (st.answers || []).slice();
     const error = h('div', { class: 'error', role: 'alert', hidden: true });
 
     const counter = h('span', { class: 'small muted' });
+    const textHint = h('span', { class: 'small muted' });
+    const answersHint = h('span', { class: 'small muted' });
+    const answers = h('textarea', { rows: '4', value: st.answers.join('\n'), oninput: (e) => { st.answers = e.target.value.split('\n'); } });
+    const answersBox = h('label', {}, 'Answer key (never shown to learners before they answer)', answers, answersHint);
     const preview = h('p', { class: 'sentence' });
     function refresh() {
-      const [min, max] = WORDS[st.task];
+      const [min, max] = RULES[st.task].words;
       const n = wordCount(st.text);
+      textHint.textContent = RULES[st.task].text;
+      answersBox.hidden = RULES[st.task].answers[1] === 0;
+      answersHint.textContent = RULES[st.task].answersHint || '';
       counter.textContent = `${n} words (${min} to ${max} needed)`;
       counter.className = 'small ' + (n >= min && n <= max ? 'muted' : 'bad');
       preview.textContent = st.text.trim() || 'The text appears here as the learner sees it.';
     }
 
     const task = select('Task', TASKS, st.task);
-    task.addEventListener('change', () => { st.task = task.value; if (st.task === 'read_aloud') st.prepSeconds = 0; refresh(); });
+    const prep = h('input', { type: 'number', min: '0', max: '60', value: String(st.prepSeconds), oninput: (e) => { st.prepSeconds = e.target.value; } });
+    const resp = h('input', { type: 'number', min: '5', max: '120', value: String(st.responseSeconds), required: true, oninput: (e) => { st.responseSeconds = e.target.value; } });
+    task.addEventListener('change', () => {
+      st.task = task.value;
+      // A new task type brings its usual times; the author can still change them.
+      [st.prepSeconds, st.responseSeconds] = RULES[st.task].start;
+      prep.value = String(st.prepSeconds); resp.value = String(st.responseSeconds);
+      refresh();
+    });
     const level = select('Level', LEVELS.map((l) => [l, l]), st.level);
     level.addEventListener('change', () => { st.level = level.value; });
     const text = h('textarea', { rows: '5', maxlength: '1000', required: true, value: st.text, oninput: (e) => { st.text = e.target.value; refresh(); } });
@@ -168,11 +199,12 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
       e.preventDefault(); error.hidden = true; save.disabled = true;
       try {
         if (!ID.test(st.id)) throw new Error('The id must be lowercase letters, digits and hyphens.');
-        const [min, max] = WORDS[st.task];
+        const [min, max] = RULES[st.task].words;
         const n = wordCount(st.text);
         if (n < min || n > max) throw new Error(`The text needs ${min} to ${max} words (it has ${n}).`);
+        const keys = RULES[st.task].answers[1] === 0 ? [] : st.answers.map((a) => a.trim()).filter(Boolean);
         const body = { id: st.id, task: st.task, title: st.title.trim(), text: st.text.trim(), level: st.level, exams: st.exams,
-          prepSeconds: Number(st.prepSeconds), responseSeconds: Number(st.responseSeconds) };
+          prepSeconds: Number(st.prepSeconds), responseSeconds: Number(st.responseSeconds), answers: keys };
         await api(old ? '/speaking/prompts/' + st.id : '/speaking/prompts', { method: old ? 'PUT' : 'POST', json: body });
         toast(st.id + (old ? ' saved' : ' created as a draft'));
         location.hash = '#/speaking';
@@ -183,10 +215,9 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
           field('Id', h('input', { value: st.id, maxlength: '64', required: true, readonly: !!old, placeholder: 'read-library-hours', oninput: (e) => { st.id = e.target.value.trim(); } }), old ? 'The id cannot change.' : 'Lowercase letters, digits and hyphens.'),
           field('Title', h('input', { value: st.title, maxlength: '120', required: true, oninput: (e) => { st.title = e.target.value; } })),
           field('Task', task), field('Level', level),
-          field('Preparation (seconds)', h('input', { type: 'number', min: '0', max: '60', value: String(st.prepSeconds), oninput: (e) => { st.prepSeconds = e.target.value; } }), 'Time to read the question before recording. 0 for read aloud.'),
-          field('Time to answer (seconds)', h('input', { type: 'number', min: '10', max: '120', value: String(st.responseSeconds), required: true, oninput: (e) => { st.responseSeconds = e.target.value; } }),
-            'Read aloud needs at least half a second per word.')),
-        field('Text', text, 'Read aloud: the passage the learner reads. Topic: the question they talk about.'), counter),
+          field('Preparation (seconds)', prep, 'Time before recording. For a re-tell: how long the text stays on screen. Each task type has its own range.'),
+          field('Time to answer (seconds)', resp, 'Read aloud needs at least half a second per word.')),
+        h('label', {}, 'Text', text, textHint), counter, answersBox),
       h('section', { class: 'card' }, h('h2', { text: 'Exams where this task type appears' }), h('div', { class: 'stack' }, examBoxes)),
       h('section', { class: 'card' }, h('h2', { text: 'Preview' }), h('p', { class: 'small muted', text: 'What the learner sees. Read it through for typos before publishing: a typo changes the score.' }), preview),
       error, h('div', { class: 'row' }, save, h('a', { class: 'btn', href: '#/speaking', text: 'Cancel' })));

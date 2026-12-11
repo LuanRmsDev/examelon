@@ -96,4 +96,60 @@ class SpeakingScoringTest {
             SpeakingScoring.scoreTopic(goodTalk, calm, 30),
         )
     }
+
+    private val short = SpeechStats(durationMs = 3_000, pauseCount = 0, longestPauseMs = 0)
+
+    @Test fun `a short answer is right when an accepted answer is in the transcript as whole words`() {
+        val right = SpeakingScoring.scoreAnswer(listOf("seven", "7"), "It is seven.", short)
+        assertEquals(true, right.correct)
+        assertEquals(100, right.overall)
+        assertEquals(listOf("seven", "7"), right.answerKey)
+        assertEquals(false, SpeakingScoring.scoreAnswer(listOf("seven", "7"), "I think eight", short).correct)
+        assertEquals(0, SpeakingScoring.scoreAnswer(listOf("seven"), "eight", short).overall)
+    }
+
+    @Test fun `an answer inside a longer word does not count`() {
+        assertEquals(false, SpeakingScoring.scoreAnswer(listOf("pen"), "I will happen to know", short).correct)
+        assertEquals(true, SpeakingScoring.scoreAnswer(listOf("a pen", "pen"), "a Pen!", short).correct)
+    }
+
+    @Test fun `silence is not an answer`() {
+        assertFalse(SpeakingScoring.scoreAnswer(listOf("cold"), "", short).enoughSpeech)
+        assertFalse(SpeakingScoring.scoreAnswer(listOf("cold"), "  ... ", short).enoughSpeech)
+    }
+
+    @Test fun `a built sentence is matched with the closest model`() {
+        val said = "She goes to work by bus every day"
+        val sentence = SpeechStats(durationMs = 4_000, pauseCount = 0, longestPauseMs = 0)
+        val score = SpeakingScoring.scoreSentenceBuild(listOf("Every day she goes to work by bus", "She goes to work by bus every day"), said, sentence)
+        assertTrue(score.overall >= 90, "was ${score.overall}")
+        assertEquals(listOf("She goes to work by bus every day"), score.answerKey)
+        val wrong = SpeakingScoring.scoreSentenceBuild(listOf("She goes to work by bus every day"), "bus every day she work goes to by", sentence)
+        assertTrue(wrong.overall < score.overall)
+    }
+
+    private val ideas = listOf(
+        "The festival is in July :: july",
+        "It is held in the old town :: old town|old city",
+        "Entry is free :: free|no charge",
+    )
+
+    @Test fun `a re-tell is scored by the key ideas covered`() {
+        val full = SpeakingScoring.scoreRetell(ideas, "The festival takes place in July in the old town and entry is free for everyone", SpeechStats(8_000, 0, 0))
+        assertEquals(100, criterion(full, "content"))
+        assertTrue(full.answerKey.isEmpty())
+        val partial = SpeakingScoring.scoreRetell(ideas, "There is a big festival in July every single year", SpeechStats(8_000, 0, 0))
+        assertEquals(33, criterion(partial, "content"))
+        assertEquals(listOf("It is held in the old town", "Entry is free"), partial.answerKey)
+        assertTrue(partial.overall < full.overall)
+    }
+
+    @Test fun `a re-tell with almost no words is not judged`() {
+        assertFalse(SpeakingScoring.scoreRetell(ideas, "festival july", short).enoughSpeech)
+    }
+
+    @Test fun `ideas without keywords fall back to their own words`() {
+        assertEquals("plain idea" to listOf("plain idea"), SpeakingScoring.parseIdea("plain idea"))
+        assertEquals("a" to listOf("b", "c"), SpeakingScoring.parseIdea("a :: b | c"))
+    }
 }

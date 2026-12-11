@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.examelon.listenrepeat.Message
 import app.examelon.shared.api.SpeakingAttemptSummary
-import app.examelon.shared.api.SpeakingTask
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
 import app.examelon.ui.components.QuietAction
@@ -69,9 +68,9 @@ private fun Attempt(a: SpeakingAttemptSummary, onDelete: (String) -> Unit) {
     ExCard(spacing = Space.s2) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalAlignment = Alignment.CenterVertically) {
             Text(a.title, style = Examelon.type.bodyStrong, color = c.ink, modifier = Modifier.weight(1f))
-            ExamTag(if (a.task == SpeakingTask.READ_ALOUD) "Read aloud" else "Topic")
+            ExamTag(a.task.info().title)
         }
-        Text("${a.overall} / 100 · estimated ${a.level} · ${a.createdAt.take(10)}", style = Examelon.type.label, color = c.inkMuted)
+        Text((if (a.task.isDrill) "${a.overall} / 100" else "${a.overall} / 100 · estimated ${a.level}") + " · ${a.createdAt.take(10)}", style = Examelon.type.label, color = c.inkMuted)
         if (a.transcript.isNotBlank()) Text("“${a.transcript}”", style = Examelon.type.body, color = c.inkMuted, maxLines = 4)
         QuietAction("Delete", { onDelete(a.id) })
     }

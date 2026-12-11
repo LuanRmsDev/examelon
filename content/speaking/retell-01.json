@@ -1,0 +1,829 @@
+{
+ "prompts": [
+  {
+   "id": "retell-town-01",
+   "task": "retell",
+   "title": "The Saturday market",
+   "text": "The market in our town is open every Saturday morning from eight until noon. It sells fresh bread, vegetables and flowers, and many of the stalls belong to local farmers. Most people go early because the best products sell out quickly, and there is also a small cafe where visitors can have coffee.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "The market is on Saturday mornings :: saturday|saturdays",
+    "Farmers from the area sell their products :: farmer|farmers|local",
+    "Fresh bread, vegetables and flowers are sold :: bread|vegetables|flowers|fresh",
+    "The best things sell out early :: early|sell out|sold out|quickly",
+    "There is a cafe :: cafe|coffee"
+   ]
+  },
+  {
+   "id": "retell-town-02",
+   "task": "retell",
+   "title": "The new library",
+   "text": "The town opened a new library last month. It has a large reading room, a children's section and free computers for anyone who needs them. The library is open until eight in the evening on weekdays, and it also offers free English classes on Tuesday afternoons for people who have recently moved to the town.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "A library opened last month :: library|opened|last month",
+    "It has a children's section and free computers :: children|computers|computer",
+    "It stays open until eight on weekdays :: eight|weekdays|evening",
+    "There are free English classes :: english|classes|class",
+    "The classes are on Tuesday afternoons :: tuesday|afternoon"
+   ]
+  },
+  {
+   "id": "retell-town-03",
+   "task": "retell",
+   "title": "Bus changes",
+   "text": "From next Monday, the number twelve bus will take a new route through the town centre. It will stop outside the hospital and the main market, but it will no longer pass the old school. The council says the change will save ten minutes on every trip, and tickets will stay the same price.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "The number twelve bus has a new route :: twelve|12|new route|route",
+    "It starts next Monday :: monday|next week",
+    "It will stop at the hospital and the market :: hospital|market",
+    "It will not pass the old school :: school",
+    "The journey will be ten minutes shorter :: ten minutes|10 minutes|shorter|save",
+    "Tickets will cost the same :: same price|same|price"
+   ]
+  },
+  {
+   "id": "retell-town-04",
+   "task": "retell",
+   "title": "Cycling scheme",
+   "text": "The city has launched a bike sharing scheme with two thousand bicycles at three hundred stations. Users pay a small fee through a mobile app and can leave the bike at any station. Officials hope the scheme will reduce traffic in the centre, although some residents are worried that cyclists will crowd the narrow streets.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 50,
+   "answers": [
+    "The city launched a bike sharing scheme :: bike|bicycle|bikes|bicycles|sharing",
+    "There are two thousand bikes and three hundred stations :: two thousand|2000|three hundred|300|stations",
+    "People pay through a mobile app :: app|mobile|phone|fee",
+    "The bike can be left at any station :: any station|station|leave",
+    "It aims to reduce traffic :: traffic|reduce",
+    "Some residents worry about crowded streets :: worried|worry|crowd|narrow|residents"
+   ]
+  },
+  {
+   "id": "retell-town-05",
+   "task": "retell",
+   "title": "Street festival",
+   "text": "Each June, the old quarter of the city holds a street festival that lasts three days. Musicians perform on every corner, restaurants set up tables in the street, and craftspeople sell handmade jewellery and pottery. Because so many visitors attend, the police close the main roads, and the organisers ask residents to leave their cars at home.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 50,
+   "answers": [
+    "It takes place every June in the old quarter :: june|old quarter|old town",
+    "It lasts three days :: three days|3 days",
+    "Musicians play on the corners :: musicians|music|musician",
+    "Restaurants put tables in the street :: restaurants|tables",
+    "Craftspeople sell jewellery and pottery :: jewellery|jewelry|pottery|craft|handmade",
+    "Roads are closed and residents are asked to leave cars at home :: roads|cars|police|close|closed"
+   ]
+  },
+  {
+   "id": "retell-work-01",
+   "task": "retell",
+   "title": "The new manager",
+   "text": "Our company has a new manager called Helen. She worked in a bank for ten years before joining us last week. Helen wants to hold a short meeting every Monday morning, and she has asked everyone to send her their ideas for improving the office. She will also open a small kitchen for staff on the second floor.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 40,
+   "answers": [
+    "The new manager is called Helen :: helen|new manager|manager",
+    "She used to work in a bank :: bank",
+    "She started last week :: last week|week",
+    "There will be a meeting every Monday :: monday|meeting",
+    "Staff should send ideas for improving the office :: ideas|improving|improve",
+    "A staff kitchen will open upstairs :: kitchen|second floor|upstairs"
+   ]
+  },
+  {
+   "id": "retell-work-02",
+   "task": "retell",
+   "title": "Working hours",
+   "text": "The company is changing its working hours from next month. Employees will start between eight and ten in the morning and finish eight hours later. Everybody must be in the office between ten and three for meetings. The managers hope that the new system will help staff who have to take their children to school.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "The working hours are changing next month :: next month|month|changing|change",
+    "People can start between eight and ten :: eight|ten|start",
+    "They work eight hours :: eight hours|8 hours",
+    "Everyone must be present between ten and three :: ten|three|meetings|between",
+    "It helps parents with children :: children|parents|school"
+   ]
+  },
+  {
+   "id": "retell-work-03",
+   "task": "retell",
+   "title": "Four day week",
+   "text": "A small software company has introduced a four day working week without reducing salaries. After six months, managers report that productivity has not fallen, sick days have decreased and more staff say that they are satisfied with their jobs. However, the company admits that the system is harder to apply in departments that deal with customers daily.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 50,
+   "answers": [
+    "The company introduced a four day week :: four day|four days|4 day|4 days",
+    "Salaries stayed the same :: salary|salaries|same|pay",
+    "Productivity did not fall :: productivity|fall",
+    "Fewer sick days were taken :: sick|ill|decreased|fewer",
+    "Staff are more satisfied :: satisfied|happier|happy|satisfaction",
+    "It is harder in customer departments :: customer|customers|harder|difficult"
+   ]
+  },
+  {
+   "id": "retell-work-04",
+   "task": "retell",
+   "title": "The job interview",
+   "text": "Before an interview, experts recommend that you find out as much as possible about the company. You should prepare answers to common questions, such as why you want the job and what your strengths are. On the day, arrive ten minutes early, dress neatly, and prepare a few questions to ask the interviewer.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 50,
+   "answers": [
+    "Research the company beforehand :: research|find out|company|learn about",
+    "Prepare answers to common questions :: prepare|answers|questions",
+    "Be ready to explain why you want the job and your strengths :: strengths|why you want|reasons",
+    "Arrive ten minutes early :: ten minutes|early",
+    "Dress neatly :: dress|neatly|smart|clothes",
+    "Have questions for the interviewer :: ask|questions|interviewer"
+   ]
+  },
+  {
+   "id": "retell-work-05",
+   "task": "retell",
+   "title": "Remote teams",
+   "text": "Managing a team that works remotely requires a different approach. Instead of observing people at their desks, managers must define clear goals and trust employees to achieve them. Regular, short meetings help to maintain a sense of belonging, but too many can reduce the time available for real work. Companies are therefore experimenting with written updates instead of live calls.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60,
+   "answers": [
+    "Remote teams need a different management approach :: remote|different|approach",
+    "Managers must set clear goals :: goals|goal|clear",
+    "They need to trust employees :: trust",
+    "Short regular meetings keep a sense of belonging :: belonging|regular|short meetings",
+    "Too many meetings reduce working time :: too many|reduce|time",
+    "Companies try written updates instead of calls :: written|updates|instead of"
+   ]
+  },
+  {
+   "id": "retell-study-01",
+   "task": "retell",
+   "title": "A study tip",
+   "text": "Many students believe that studying for several hours without a break is the best method. However, research shows that short study sessions of about forty minutes, followed by a ten minute rest, help people to remember more. It is also important to sleep well the night before a test, because sleep helps the brain to store information.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 40,
+   "answers": [
+    "Many students study for hours without a break :: hours|break|without",
+    "Short sessions are better :: short|forty minutes|40 minutes|sessions",
+    "A ten minute rest follows each session :: ten minute|10 minute|rest",
+    "This helps people remember more :: remember|memory",
+    "Sleep is important before a test :: sleep|night before",
+    "Sleep helps the brain store information :: brain|store|information"
+   ]
+  },
+  {
+   "id": "retell-study-02",
+   "task": "retell",
+   "title": "The language course",
+   "text": "The language school offers a new evening course for adults who want to learn Italian. The classes take place on Wednesdays from six to eight, and there are twelve places. The course lasts ten weeks and costs two hundred euros. Students receive a book and have to take a small test at the end.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "The course is for learning Italian :: italian",
+    "It is held on Wednesday evenings :: wednesday|evening",
+    "It runs from six to eight :: six|eight|6|8",
+    "There are twelve places :: twelve|12|places",
+    "It lasts ten weeks :: ten weeks|10 weeks",
+    "It costs two hundred euros :: two hundred|200|euros"
+   ]
+  },
+  {
+   "id": "retell-study-03",
+   "task": "retell",
+   "title": "University life",
+   "text": "Starting university can be a big change. Many students leave home for the first time and must learn to manage their money, cook for themselves and organise their studies without close supervision. Universities now offer advice services and student groups, which help newcomers to make friends and to deal with the pressure of their first term.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 50,
+   "answers": [
+    "Starting university is a big change :: change|big",
+    "Many students leave home for the first time :: home|first time|leave",
+    "They must manage money, cook and organise studies :: money|cook|organise|organize",
+    "There is less supervision than at school :: supervision|without|alone|independent",
+    "Universities offer advice services and student groups :: advice|groups|services",
+    "These help newcomers make friends and cope with pressure :: friends|pressure|newcomers|cope"
+   ]
+  },
+  {
+   "id": "retell-study-04",
+   "task": "retell",
+   "title": "Memory and sleep",
+   "text": "Neuroscientists have found that sleep plays an active role in forming memories. During deep sleep, the brain replays the experiences of the day and transfers important information from short term to long term storage. Students who study late into the night and sleep little therefore risk forgetting much of what they have learned.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 60,
+   "answers": [
+    "Sleep plays an active part in forming memories :: sleep|memory|memories|active",
+    "The brain replays the day's experiences during deep sleep :: replay|replays|deep sleep|experiences",
+    "Information moves from short term to long term storage :: short term|long term|storage|transfer",
+    "Students who sleep little risk forgetting :: forget|forgetting|risk|little"
+   ]
+  },
+  {
+   "id": "retell-health-01",
+   "task": "retell",
+   "title": "A healthy breakfast",
+   "text": "Doctors say that breakfast helps people to concentrate during the morning. A good breakfast includes fruit, bread or cereal, and a source of protein such as eggs or yoghurt. It is better to avoid sugary drinks and cakes, because they give you a quick burst of energy that disappears quickly.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 40,
+   "answers": [
+    "Breakfast helps concentration :: concentrate|concentration|breakfast",
+    "A good breakfast has fruit and bread or cereal :: fruit|bread|cereal",
+    "It should include protein such as eggs or yoghurt :: protein|eggs|yoghurt|yogurt",
+    "Sugary drinks and cakes should be avoided :: sugary|sugar|cakes|avoid",
+    "They give a short burst of energy :: energy|quick|burst"
+   ]
+  },
+  {
+   "id": "retell-health-02",
+   "task": "retell",
+   "title": "At the dentist",
+   "text": "Visiting the dentist twice a year is the best way to keep your teeth healthy. The dentist checks for problems and cleans your teeth carefully. You should also brush them twice a day, use dental floss and try not to eat too many sweets. Children should visit the dentist regularly from the age of three.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "Visit the dentist twice a year :: twice|two times|year",
+    "The dentist checks and cleans your teeth :: checks|cleans|clean",
+    "Brush teeth twice a day :: brush|twice a day",
+    "Use dental floss :: floss",
+    "Avoid too many sweets :: sweets|sugar",
+    "Children should start from age three :: three|children"
+   ]
+  },
+  {
+   "id": "retell-health-03",
+   "task": "retell",
+   "title": "Walking benefits",
+   "text": "Walking for thirty minutes a day can improve your health in several ways. It strengthens the heart, helps to control weight and reduces the risk of diabetes. Walking outdoors is also good for mental health, because fresh air and natural light make people feel calmer. The best thing about it is that it costs nothing.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 50,
+   "answers": [
+    "Thirty minutes of walking a day helps :: thirty|30|minutes",
+    "It strengthens the heart :: heart",
+    "It helps control weight :: weight",
+    "It reduces the risk of diabetes :: diabetes",
+    "Being outdoors benefits mental health :: mental|calmer|calm|outdoors|fresh air",
+    "It is free :: free|costs nothing|nothing"
+   ]
+  },
+  {
+   "id": "retell-health-04",
+   "task": "retell",
+   "title": "Healthy sleep",
+   "text": "Adults generally need between seven and nine hours of sleep each night. To sleep better, experts recommend going to bed at the same time every day, avoiding caffeine in the afternoon and switching off screens an hour before bedtime. A cool, dark and quiet bedroom also makes it easier to fall asleep.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 50,
+   "answers": [
+    "Adults need seven to nine hours of sleep :: seven|nine|hours|adults",
+    "Go to bed at the same time every day :: same time|regular|every day",
+    "Avoid caffeine in the afternoon :: caffeine|coffee|afternoon",
+    "Switch off screens before bed :: screens|screen|phone",
+    "The bedroom should be cool, dark and quiet :: cool|dark|quiet|bedroom"
+   ]
+  },
+  {
+   "id": "retell-health-05",
+   "task": "retell",
+   "title": "Preventive medicine",
+   "text": "Health systems around the world are shifting their focus from treating illness to preventing it. Screening programmes can detect diseases at an early stage, when treatment is simpler and more successful. Governments also invest in campaigns that promote exercise and healthy eating, since it is far cheaper to prevent a condition than to cure it.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 60,
+   "answers": [
+    "Health systems are moving towards prevention :: prevent|prevention|preventing|focus",
+    "Screening detects diseases early :: screening|detect|early",
+    "Early treatment is simpler and more successful :: simpler|successful|treatment",
+    "Campaigns promote exercise and healthy eating :: campaigns|exercise|eating",
+    "Prevention is cheaper than cure :: cheaper|cure|cost"
+   ]
+  },
+  {
+   "id": "retell-travel-01",
+   "task": "retell",
+   "title": "A weekend in Prague",
+   "text": "Last month we spent a weekend in Prague. We arrived on Friday evening and stayed in a small hotel near the old square. On Saturday we visited the castle and walked across the famous bridge, and in the evening we ate traditional food in a restaurant by the river. On Sunday we took a train home.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 40,
+   "answers": [
+    "They spent a weekend in Prague :: prague|weekend",
+    "They stayed in a hotel near the old square :: hotel|square",
+    "They visited the castle and the bridge :: castle|bridge",
+    "They ate traditional food by the river :: traditional|restaurant|river|food",
+    "They returned by train on Sunday :: train|sunday"
+   ]
+  },
+  {
+   "id": "retell-travel-02",
+   "task": "retell",
+   "title": "The airport",
+   "text": "When you arrive at the airport, first go to the check in desk to leave your suitcase and get your boarding pass. Then you go through security, where you must put your bag and your coat on a belt. After that, you wait at the gate until your flight is announced.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 40,
+   "answers": [
+    "First go to the check in desk :: check in|check-in|desk",
+    "Leave the suitcase and get a boarding pass :: suitcase|boarding pass|luggage",
+    "Go through security :: security",
+    "Put the bag and coat on a belt :: belt|bag|coat",
+    "Wait at the gate until the flight is announced :: gate|announced|wait"
+   ]
+  },
+  {
+   "id": "retell-travel-03",
+   "task": "retell",
+   "title": "The night train",
+   "text": "The night train from Vienna to Venice leaves at nine in the evening and arrives the next morning at eight. Passengers can choose between seats, bunk beds and private cabins with a washbasin. The journey is slower than flying, but many travellers like it because they save the cost of a hotel and see the mountains at sunrise.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 19,
+   "responseSeconds": 50,
+   "answers": [
+    "The train goes from Vienna to Venice :: vienna|venice",
+    "It leaves at nine and arrives at eight in the morning :: nine|eight|night|morning",
+    "Passengers can choose seats, beds or cabins :: seats|beds|cabins|bunk|private",
+    "It is slower than flying :: slower|flying|plane",
+    "Travellers save the cost of a hotel :: hotel|save|cost",
+    "They see the mountains at sunrise :: mountains|sunrise"
+   ]
+  },
+  {
+   "id": "retell-travel-04",
+   "task": "retell",
+   "title": "Volunteer holidays",
+   "text": "More and more people spend their holidays working as volunteers. They may help to build schools, teach children or protect wildlife in other countries. Volunteers usually pay for their travel and accommodation, but many say that the experience is more rewarding than a traditional beach holiday.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 50,
+   "answers": [
+    "More people volunteer on holiday :: volunteer|volunteers|volunteering|more and more",
+    "They build schools, teach or protect wildlife :: build|teach|wildlife|schools|protect",
+    "The work is in other countries :: countries|abroad|other",
+    "Volunteers pay for travel and accommodation :: pay|travel|accommodation",
+    "Many find it more rewarding than a beach holiday :: rewarding|beach"
+   ]
+  },
+  {
+   "id": "retell-travel-05",
+   "task": "retell",
+   "title": "Overtourism",
+   "text": "Some of the most popular destinations are struggling with overtourism. When millions of visitors arrive in a small historic centre, local residents are pushed out by rising rents and noise. Authorities are therefore introducing limits on the number of tourists, charging entrance fees and encouraging people to visit less well known places.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 60,
+   "answers": [
+    "Popular places suffer from overtourism :: overtourism|too many|popular",
+    "Millions of visitors arrive in small historic centres :: millions|visitors|historic",
+    "Residents are affected by high rents and noise :: rents|rent|noise|residents",
+    "Authorities limit the number of tourists :: limit|limits|number",
+    "They charge entrance fees :: fees|fee|charge|charging",
+    "They encourage visits to lesser known places :: less well known|lesser known|less known|other places"
+   ]
+  },
+  {
+   "id": "retell-tech-01",
+   "task": "retell",
+   "title": "New phone rules",
+   "text": "The school has introduced a new rule about mobile phones. Students must keep their phones switched off in their bags during lessons. They can use them only at lunchtime in the school yard. The headteacher says that students concentrate better, and teachers say that the classes are quieter.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 16,
+   "responseSeconds": 40,
+   "answers": [
+    "The school made a new rule about phones :: rule|phones|phone",
+    "Phones must be off and in bags during lessons :: switched off|off|bags|lessons",
+    "They can be used only at lunchtime :: lunchtime|lunch",
+    "Use is allowed in the yard :: yard",
+    "Students concentrate better :: concentrate|better",
+    "Classes are quieter :: quieter|quiet"
+   ]
+  },
+  {
+   "id": "retell-tech-02",
+   "task": "retell",
+   "title": "Online safety",
+   "text": "To stay safe online, you should use a different password for each account and change it regularly. Never give your bank details to anyone who contacts you by email, even if the message appears to come from your bank. If an offer seems too good to be true, it probably is.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 50,
+   "answers": [
+    "Use a different password for each account :: different|password|passwords",
+    "Change passwords regularly :: change|regularly",
+    "Never share bank details by email :: bank|details|email",
+    "Messages may only appear to come from your bank :: appears|appear|pretend|fake",
+    "An offer that seems too good is probably false :: too good|true|offer"
+   ]
+  },
+  {
+   "id": "retell-tech-03",
+   "task": "retell",
+   "title": "Electric cars",
+   "text": "Electric cars are becoming more popular because they are cheaper to run and do not produce exhaust fumes. Buyers are, however, concerned about the high price and the lack of charging stations. Governments are offering financial support and building thousands of new chargers to encourage drivers to switch.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 16,
+   "responseSeconds": 50,
+   "answers": [
+    "Electric cars are becoming more popular :: popular|electric",
+    "They are cheaper to run :: cheaper|run|cost",
+    "They produce no exhaust fumes :: fumes|exhaust|pollution|emissions",
+    "Buyers worry about high prices :: price|prices|expensive",
+    "There are few charging stations :: charging|stations|chargers",
+    "Governments give support and build chargers :: governments|support|build|building"
+   ]
+  },
+  {
+   "id": "retell-tech-04",
+   "task": "retell",
+   "title": "Artificial intelligence at work",
+   "text": "Artificial intelligence is changing the way many professionals work. It can summarise documents in seconds and detect patterns in huge sets of data, but it also makes mistakes with great confidence. Organisations are therefore advised to treat its output as a draft, and to make sure that a person remains responsible for the final decision.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 60,
+   "answers": [
+    "AI is changing how professionals work :: changing|work|professionals",
+    "It can summarise documents quickly :: summarise|summarize|documents|seconds",
+    "It finds patterns in large data :: patterns|data",
+    "It can make mistakes confidently :: mistakes|confidence|confidently",
+    "Its output should be treated as a draft :: draft|output",
+    "A person should remain responsible :: person|responsible|human|decision"
+   ]
+  },
+  {
+   "id": "retell-nature-01",
+   "task": "retell",
+   "title": "Saving water",
+   "text": "Water is precious, and we can all use less of it. Taking a short shower instead of a bath can save many litres. You should turn off the tap while you brush your teeth, and fix any dripping taps quickly. In the garden, water the plants in the evening so that less water evaporates.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "Water is precious :: precious|water",
+    "A short shower saves water compared with a bath :: shower|bath",
+    "Turn off the tap while brushing teeth :: tap|brush|teeth",
+    "Fix dripping taps :: dripping|fix|repair",
+    "Water the garden in the evening :: garden|evening|plants"
+   ]
+  },
+  {
+   "id": "retell-nature-02",
+   "task": "retell",
+   "title": "Bird watching",
+   "text": "Bird watching is a quiet hobby that many people enjoy. All you need is a pair of binoculars and a book to help you identify the birds. The best time to see them is early in the morning, and a good place to start is a park or a lake near your home.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "Bird watching is a quiet hobby :: quiet|hobby|bird",
+    "You need binoculars :: binoculars",
+    "A book helps to identify the birds :: book|identify",
+    "The best time is early morning :: early|morning",
+    "Start in a park or at a lake :: park|lake"
+   ]
+  },
+  {
+   "id": "retell-nature-03",
+   "task": "retell",
+   "title": "The honey bee",
+   "text": "Honey bees do far more than produce honey. By carrying pollen from flower to flower, they help many crops to grow, including apples, almonds and tomatoes. In recent years, however, bee populations have declined because of pesticides, loss of habitat and disease, which worries farmers and scientists alike.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 16,
+   "responseSeconds": 50,
+   "answers": [
+    "Bees do more than make honey :: honey|more than",
+    "They carry pollen between flowers :: pollen|flower|flowers",
+    "They help crops such as apples and tomatoes :: crops|apples|almonds|tomatoes",
+    "Bee numbers have fallen :: declined|fallen|fewer|decline|populations",
+    "The causes include pesticides, lost habitats and disease :: pesticides|habitat|disease",
+    "Farmers and scientists are worried :: worried|worries|farmers|scientists"
+   ]
+  },
+  {
+   "id": "retell-nature-04",
+   "task": "retell",
+   "title": "Recycling glass",
+   "text": "Glass can be recycled again and again without losing its quality. Used bottles are collected, crushed and melted to make new glass, which saves energy and raw materials. In many countries, people are asked to sort bottles by colour, because mixing colours spoils the new product.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 50,
+   "answers": [
+    "Glass can be recycled endlessly :: again and again|endlessly|recycled|recycle",
+    "Quality is not lost :: quality|losing|lose",
+    "Bottles are collected, crushed and melted :: collected|crushed|melted|melt",
+    "It saves energy and raw materials :: energy|raw materials|materials",
+    "People sort bottles by colour :: colour|color|sort",
+    "Mixed colours spoil the product :: mixing|mixed|spoils|spoil"
+   ]
+  },
+  {
+   "id": "retell-nature-05",
+   "task": "retell",
+   "title": "Ocean plastic",
+   "text": "Each year, millions of tonnes of plastic enter the oceans, where it breaks into tiny fragments that marine animals mistake for food. These microplastics have now been found in fish, in table salt and even in human blood. Researchers are still uncertain about the long term health effects, but many call for a drastic reduction in single use packaging.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60,
+   "answers": [
+    "Millions of tonnes of plastic enter the oceans :: millions|tonnes|plastic|oceans",
+    "It breaks into tiny fragments :: fragments|tiny|microplastics|pieces",
+    "Marine animals mistake it for food :: mistake|food|animals",
+    "It has been found in fish, salt and human blood :: fish|salt|blood",
+    "Health effects are not yet clear :: uncertain|unclear|not sure|health effects|effects",
+    "Experts want less single use packaging :: single use|packaging|reduction|reduce"
+   ]
+  },
+  {
+   "id": "retell-society-01",
+   "task": "retell",
+   "title": "Neighbourhood help",
+   "text": "A group of volunteers in our area helps older people with their shopping. Every Thursday, they collect lists, buy the food and deliver it to people's homes. They also stay for a short chat, because many of the people live alone and enjoy the company. New volunteers are always welcome.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 40,
+   "answers": [
+    "Volunteers help older people :: volunteers|older|elderly",
+    "They do the shopping :: shopping|food",
+    "They work on Thursdays :: thursday",
+    "They deliver to people's homes :: deliver|homes",
+    "They stay for a chat :: chat|talk|company",
+    "New volunteers are welcome :: new|welcome"
+   ]
+  },
+  {
+   "id": "retell-society-02",
+   "task": "retell",
+   "title": "Public libraries",
+   "text": "Public libraries have changed considerably in the last twenty years. Besides lending books, many now offer free internet access, workshops for jobseekers and quiet rooms for students. Librarians say that this broader role has actually increased the number of visitors, particularly among young people and recent immigrants.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 16,
+   "responseSeconds": 50,
+   "answers": [
+    "Libraries have changed in twenty years :: twenty|changed|20",
+    "They lend books :: books|lending|lend",
+    "They offer free internet :: internet",
+    "They give workshops for jobseekers :: workshops|jobseekers|job",
+    "They provide quiet rooms for students :: quiet|students|rooms",
+    "More young people and immigrants visit :: young|immigrants|visitors"
+   ]
+  },
+  {
+   "id": "retell-society-03",
+   "task": "retell",
+   "title": "Voting age",
+   "text": "A proposal to lower the voting age to sixteen has divided opinion. Supporters argue that young people pay taxes, are affected by political decisions and are well informed through the internet. Opponents believe that sixteen year olds lack life experience and may simply copy the views of their parents.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 16,
+   "responseSeconds": 50,
+   "answers": [
+    "A proposal would lower the voting age to sixteen :: sixteen|16|voting age|lower",
+    "Opinion is divided :: divided|opinion",
+    "Supporters say young people pay taxes :: taxes|tax",
+    "They say young people are affected by decisions and informed :: affected|informed|internet|decisions",
+    "Opponents say they lack experience :: experience|lack",
+    "They may copy their parents :: copy|parents"
+   ]
+  },
+  {
+   "id": "retell-society-04",
+   "task": "retell",
+   "title": "Ageing populations",
+   "text": "Many developed countries are experiencing a rapid ageing of their populations. Fewer young workers must support a growing number of retired people, which puts pressure on pensions and healthcare. Governments are considering raising the retirement age, encouraging immigration and promoting higher birth rates, although none of these measures is without controversy.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 17,
+   "responseSeconds": 60,
+   "answers": [
+    "Populations in rich countries are ageing :: ageing|aging|older|elderly",
+    "Fewer workers support more retired people :: fewer|workers|retired",
+    "Pensions and healthcare are under pressure :: pensions|healthcare|pressure",
+    "Governments consider raising the retirement age :: retirement|raising|age",
+    "They consider immigration and higher birth rates :: immigration|birth rates|birth",
+    "These measures are controversial :: controversy|controversial|disagree"
+   ]
+  },
+  {
+   "id": "retell-food-01",
+   "task": "retell",
+   "title": "Making pancakes",
+   "text": "To make pancakes, mix one cup of flour with two eggs and one cup of milk. Stir until the mixture is smooth, then leave it for ten minutes. Heat a little oil in a pan, pour in some mixture and cook each side for about a minute. Serve them with sugar and lemon.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 40,
+   "answers": [
+    "Mix flour, eggs and milk :: flour|eggs|milk",
+    "Stir until smooth :: smooth|stir",
+    "Leave the mixture for ten minutes :: ten minutes|leave|rest",
+    "Heat oil in a pan :: oil|pan",
+    "Cook each side for about a minute :: minute|side|cook",
+    "Serve with sugar and lemon :: sugar|lemon"
+   ]
+  },
+  {
+   "id": "retell-food-02",
+   "task": "retell",
+   "title": "Street food",
+   "text": "Street food is an important part of the culture of many cities. Vendors sell freshly cooked dishes at low prices, and customers can see exactly how the food is prepared. Health inspectors visit the stalls regularly, and the most popular vendors are often those who have worked in the same spot for decades.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 18,
+   "responseSeconds": 50,
+   "answers": [
+    "Street food is part of city culture :: culture|city|cities",
+    "Vendors sell fresh cooked food cheaply :: fresh|cooked|cheap|low prices|prices",
+    "Customers see how it is made :: see|prepared|watch",
+    "Health inspectors visit the stalls :: inspectors|inspector|health",
+    "The best vendors often stay for decades :: decades|same spot|years|popular"
+   ]
+  },
+  {
+   "id": "retell-food-03",
+   "task": "retell",
+   "title": "Food waste",
+   "text": "Roughly a third of all food produced in the world is never eaten. In rich countries, much of it is thrown away by households and shops because of strict date labels and cosmetic standards, whereas in poorer countries it is lost during storage and transport. Reducing waste would save money and cut greenhouse gas emissions at the same time.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60,
+   "answers": [
+    "About a third of food is wasted :: third|wasted|never eaten",
+    "In rich countries households and shops throw food away :: households|shops|rich|thrown",
+    "Strict labels and appearance standards cause waste :: labels|standards|appearance|cosmetic",
+    "In poorer countries food is lost in storage and transport :: storage|transport|poorer",
+    "Cutting waste saves money :: money|save",
+    "It also cuts greenhouse gas emissions :: greenhouse|emissions|gas"
+   ]
+  }
+ ]
+}

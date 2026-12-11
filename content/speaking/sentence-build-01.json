@@ -1,0 +1,1744 @@
+{
+ "prompts": [
+  {
+   "id": "sentence-build-001",
+   "task": "sentence_build",
+   "title": "Sentence build 1",
+   "text": "to work / by bus / She goes / every day.",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "She goes to work by bus every day."
+   ]
+  },
+  {
+   "id": "sentence-build-002",
+   "task": "sentence_build",
+   "title": "Sentence build 2",
+   "text": "on Saturdays. / plays football / My brother",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "My brother plays football on Saturdays."
+   ]
+  },
+  {
+   "id": "sentence-build-003",
+   "task": "sentence_build",
+   "title": "Sentence build 3",
+   "text": "at seven / We have / dinner / every evening.",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "We have dinner at seven every evening."
+   ]
+  },
+  {
+   "id": "sentence-build-004",
+   "task": "sentence_build",
+   "title": "Sentence build 4",
+   "text": "in the garden. / The children / are playing",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "The children are playing in the garden."
+   ]
+  },
+  {
+   "id": "sentence-build-005",
+   "task": "sentence_build",
+   "title": "Sentence build 5",
+   "text": "in the morning. / He always / drinks coffee",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "He always drinks coffee in the morning."
+   ]
+  },
+  {
+   "id": "sentence-build-006",
+   "task": "sentence_build",
+   "title": "Sentence build 6",
+   "text": "please. / I would like / a cup of tea",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "I would like a cup of tea please."
+   ]
+  },
+  {
+   "id": "sentence-build-007",
+   "task": "sentence_build",
+   "title": "Sentence build 7",
+   "text": "for the train. / They are / waiting",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "They are waiting for the train."
+   ]
+  },
+  {
+   "id": "sentence-build-008",
+   "task": "sentence_build",
+   "title": "Sentence build 8",
+   "text": "delicious soup. / cooks / My mother",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 16,
+   "answers": [
+    "My mother cooks delicious soup."
+   ]
+  },
+  {
+   "id": "sentence-build-009",
+   "task": "sentence_build",
+   "title": "Sentence build 9",
+   "text": "near my house. / There is / a big park",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "There is a big park near my house."
+   ]
+  },
+  {
+   "id": "sentence-build-010",
+   "task": "sentence_build",
+   "title": "Sentence build 10",
+   "text": "before bed. / a book / She reads",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "She reads a book before bed."
+   ]
+  },
+  {
+   "id": "sentence-build-011",
+   "task": "sentence_build",
+   "title": "Sentence build 11",
+   "text": "opens / at nine o'clock. / The shop",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "The shop opens at nine o'clock."
+   ]
+  },
+  {
+   "id": "sentence-build-012",
+   "task": "sentence_build",
+   "title": "Sentence build 12",
+   "text": "to the beach / tomorrow. / We are going",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "We are going to the beach tomorrow."
+   ]
+  },
+  {
+   "id": "sentence-build-013",
+   "task": "sentence_build",
+   "title": "Sentence build 13",
+   "text": "please? / the window / Can you / open",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "Can you open the window please?"
+   ]
+  },
+  {
+   "id": "sentence-build-014",
+   "task": "sentence_build",
+   "title": "Sentence build 14",
+   "text": "was late / this morning. / The bus",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "The bus was late this morning."
+   ]
+  },
+  {
+   "id": "sentence-build-015",
+   "task": "sentence_build",
+   "title": "Sentence build 15",
+   "text": "in a small town. / I live / with my parents",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "I live with my parents in a small town."
+   ]
+  },
+  {
+   "id": "sentence-build-016",
+   "task": "sentence_build",
+   "title": "Sentence build 16",
+   "text": "a blue jacket / in winter. / He wears",
+   "level": "A2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "He wears a blue jacket in winter."
+   ]
+  },
+  {
+   "id": "sentence-build-017",
+   "task": "sentence_build",
+   "title": "Sentence build 17",
+   "text": "we walked / After lunch, / for an hour. / along the river",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "After lunch, we walked along the river for an hour."
+   ]
+  },
+  {
+   "id": "sentence-build-018",
+   "task": "sentence_build",
+   "title": "Sentence build 18",
+   "text": "at home. / we will stay / If it rains / tomorrow,",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "If it rains tomorrow, we will stay at home."
+   ]
+  },
+  {
+   "id": "sentence-build-019",
+   "task": "sentence_build",
+   "title": "Sentence build 19",
+   "text": "Spanish / My sister / for two years. / has been learning",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "My sister has been learning Spanish for two years."
+   ]
+  },
+  {
+   "id": "sentence-build-020",
+   "task": "sentence_build",
+   "title": "Sentence build 20",
+   "text": "The museum / on Mondays / and public holidays. / is closed",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The museum is closed on Mondays and public holidays."
+   ]
+  },
+  {
+   "id": "sentence-build-021",
+   "task": "sentence_build",
+   "title": "Sentence build 21",
+   "text": "that she / her keys. / She told me / had lost",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "She told me that she had lost her keys."
+   ]
+  },
+  {
+   "id": "sentence-build-022",
+   "task": "sentence_build",
+   "title": "Sentence build 22",
+   "text": "I have never / with such beautiful beaches. / to a country / been",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "I have never been to a country with such beautiful beaches."
+   ]
+  },
+  {
+   "id": "sentence-build-023",
+   "task": "sentence_build",
+   "title": "Sentence build 23",
+   "text": "He was / fell asleep / so tired / that he / on the sofa.",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "He was so tired that he fell asleep on the sofa."
+   ]
+  },
+  {
+   "id": "sentence-build-024",
+   "task": "sentence_build",
+   "title": "Sentence build 24",
+   "text": "where / Could you / tell me / the nearest bank is?",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Could you tell me where the nearest bank is?"
+   ]
+  },
+  {
+   "id": "sentence-build-025",
+   "task": "sentence_build",
+   "title": "Sentence build 25",
+   "text": "last night / we watched / was really funny. / The film",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The film we watched last night was really funny."
+   ]
+  },
+  {
+   "id": "sentence-build-026",
+   "task": "sentence_build",
+   "title": "Sentence build 26",
+   "text": "to go swimming. / it was cold, / they decided / Although",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Although it was cold, they decided to go swimming."
+   ]
+  },
+  {
+   "id": "sentence-build-027",
+   "task": "sentence_build",
+   "title": "Sentence build 27",
+   "text": "spend / our holidays / in the mountains. / We usually",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "We usually spend our holidays in the mountains."
+   ]
+  },
+  {
+   "id": "sentence-build-028",
+   "task": "sentence_build",
+   "title": "Sentence build 28",
+   "text": "My neighbour / bought / a new car. / has just",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "My neighbour has just bought a new car."
+   ]
+  },
+  {
+   "id": "sentence-build-029",
+   "task": "sentence_build",
+   "title": "Sentence build 29",
+   "text": "more at night. / and sleep / You should / drink more water",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "You should drink more water and sleep more at night."
+   ]
+  },
+  {
+   "id": "sentence-build-030",
+   "task": "sentence_build",
+   "title": "Sentence build 30",
+   "text": "before Friday. / asked us / The teacher / the exercise / to finish",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The teacher asked us to finish the exercise before Friday."
+   ]
+  },
+  {
+   "id": "sentence-build-031",
+   "task": "sentence_build",
+   "title": "Sentence build 31",
+   "text": "they were / since / children. / lived here / They have",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "They have lived here since they were children."
+   ]
+  },
+  {
+   "id": "sentence-build-032",
+   "task": "sentence_build",
+   "title": "Sentence build 32",
+   "text": "next week. / looking forward / you again / I am / to seeing",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "I am looking forward to seeing you again next week."
+   ]
+  },
+  {
+   "id": "sentence-build-033",
+   "task": "sentence_build",
+   "title": "Sentence build 33",
+   "text": "on the corner / serves / in town. / the best pizza / The restaurant",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The restaurant on the corner serves the best pizza in town."
+   ]
+  },
+  {
+   "id": "sentence-build-034",
+   "task": "sentence_build",
+   "title": "Sentence build 34",
+   "text": "the tallest / in our class. / girl / She is",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "She is the tallest girl in our class."
+   ]
+  },
+  {
+   "id": "sentence-build-035",
+   "task": "sentence_build",
+   "title": "Sentence build 35",
+   "text": "so we / walk home. / the bus, / We missed / had to",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "We missed the bus, so we had to walk home."
+   ]
+  },
+  {
+   "id": "sentence-build-036",
+   "task": "sentence_build",
+   "title": "Sentence build 36",
+   "text": "stories / every night. / tell us / used to / My grandfather",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "My grandfather used to tell us stories every night."
+   ]
+  },
+  {
+   "id": "sentence-build-037",
+   "task": "sentence_build",
+   "title": "Sentence build 37",
+   "text": "to turn off / Please remember / the lights / when you leave.",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Please remember to turn off the lights when you leave."
+   ]
+  },
+  {
+   "id": "sentence-build-038",
+   "task": "sentence_build",
+   "title": "Sentence build 38",
+   "text": "He didn't / go to work / he was ill. / because",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "He didn't go to work because he was ill."
+   ]
+  },
+  {
+   "id": "sentence-build-039",
+   "task": "sentence_build",
+   "title": "Sentence build 39",
+   "text": "advised him / to rest / The doctor / for a week.",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The doctor advised him to rest for a week."
+   ]
+  },
+  {
+   "id": "sentence-build-040",
+   "task": "sentence_build",
+   "title": "Sentence build 40",
+   "text": "at the hotel. / as soon as / I'll call you / I arrive",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "I'll call you as soon as I arrive at the hotel."
+   ]
+  },
+  {
+   "id": "sentence-build-041",
+   "task": "sentence_build",
+   "title": "Sentence build 41",
+   "text": "in the city / There are / many tourists / during the summer.",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "There are many tourists in the city during the summer."
+   ]
+  },
+  {
+   "id": "sentence-build-042",
+   "task": "sentence_build",
+   "title": "Sentence build 42",
+   "text": "with her manager / She has / at three o'clock. / a meeting",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "She has a meeting with her manager at three o'clock."
+   ]
+  },
+  {
+   "id": "sentence-build-043",
+   "task": "sentence_build",
+   "title": "Sentence build 43",
+   "text": "I was born. / where / the house / This is",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "This is the house where I was born."
+   ]
+  },
+  {
+   "id": "sentence-build-044",
+   "task": "sentence_build",
+   "title": "Sentence build 44",
+   "text": "outside / for ten minutes. / They asked us / to wait",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "They asked us to wait outside for ten minutes."
+   ]
+  },
+  {
+   "id": "sentence-build-045",
+   "task": "sentence_build",
+   "title": "Sentence build 45",
+   "text": "next month / in the town centre. / The new library / will open",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The new library will open next month in the town centre."
+   ]
+  },
+  {
+   "id": "sentence-build-046",
+   "task": "sentence_build",
+   "title": "Sentence build 46",
+   "text": "find / anywhere. / I can't / my phone",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 17,
+   "answers": [
+    "I can't find my phone anywhere."
+   ]
+  },
+  {
+   "id": "sentence-build-047",
+   "task": "sentence_build",
+   "title": "Sentence build 47",
+   "text": "helping me / these boxes? / Would you mind / carry",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "Would you mind helping me carry these boxes?"
+   ]
+  },
+  {
+   "id": "sentence-build-048",
+   "task": "sentence_build",
+   "title": "Sentence build 48",
+   "text": "for the meeting. / He apologised / for being late",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "He apologised for being late for the meeting."
+   ]
+  },
+  {
+   "id": "sentence-build-049",
+   "task": "sentence_build",
+   "title": "Sentence build 49",
+   "text": "learn to play / I would / If I had / the piano. / more time,",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "If I had more time, I would learn to play the piano."
+   ]
+  },
+  {
+   "id": "sentence-build-050",
+   "task": "sentence_build",
+   "title": "Sentence build 50",
+   "text": "sold out / for the concert / in two hours. / The tickets",
+   "level": "B1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The tickets for the concert sold out in two hours."
+   ]
+  },
+  {
+   "id": "sentence-build-051",
+   "task": "sentence_build",
+   "title": "Sentence build 51",
+   "text": "as planned. / Despite / the match / the heavy rain, / was played",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Despite the heavy rain, the match was played as planned."
+   ]
+  },
+  {
+   "id": "sentence-build-052",
+   "task": "sentence_build",
+   "title": "Sentence build 52",
+   "text": "three new offices / to open / has decided / The company / next year.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The company has decided to open three new offices next year."
+   ]
+  },
+  {
+   "id": "sentence-build-053",
+   "task": "sentence_build",
+   "title": "Sentence build 53",
+   "text": "the race, / broke the record. / did she win / Not only / but she also",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 28,
+   "answers": [
+    "Not only did she win the race, but she also broke the record."
+   ]
+  },
+  {
+   "id": "sentence-build-054",
+   "task": "sentence_build",
+   "title": "Sentence build 54",
+   "text": "the film / had already started. / By the time / we arrived,",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "By the time we arrived, the film had already started."
+   ]
+  },
+  {
+   "id": "sentence-build-055",
+   "task": "sentence_build",
+   "title": "Sentence build 55",
+   "text": "The more / you will speak. / you practise, / the better",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The more you practise, the better you will speak."
+   ]
+  },
+  {
+   "id": "sentence-build-056",
+   "task": "sentence_build",
+   "title": "Sentence build 56",
+   "text": "should leave / He suggested / that we / earlier / to avoid the traffic.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "He suggested that we should leave earlier to avoid the traffic."
+   ]
+  },
+  {
+   "id": "sentence-build-057",
+   "task": "sentence_build",
+   "title": "Sentence build 57",
+   "text": "was written / by a team / of experienced researchers. / The report",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The report was written by a team of experienced researchers."
+   ]
+  },
+  {
+   "id": "sentence-build-058",
+   "task": "sentence_build",
+   "title": "Sentence build 58",
+   "text": "I would have / immediately. / Had I known / called you / about the problem,",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Had I known about the problem, I would have called you immediately."
+   ]
+  },
+  {
+   "id": "sentence-build-059",
+   "task": "sentence_build",
+   "title": "Sentence build 59",
+   "text": "surgeons / to be / She is thought / one of the best / in the country.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 28,
+   "answers": [
+    "She is thought to be one of the best surgeons in the country."
+   ]
+  },
+  {
+   "id": "sentence-build-060",
+   "task": "sentence_build",
+   "title": "Sentence build 60",
+   "text": "Scientists / of frog / a new species / have discovered / in the rainforest.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "Scientists have discovered a new species of frog in the rainforest."
+   ]
+  },
+  {
+   "id": "sentence-build-061",
+   "task": "sentence_build",
+   "title": "Sentence build 61",
+   "text": "the safety rules. / It is essential / follow / that all employees",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "It is essential that all employees follow the safety rules."
+   ]
+  },
+  {
+   "id": "sentence-build-062",
+   "task": "sentence_build",
+   "title": "Sentence build 62",
+   "text": "has written / who lives / in Canada, / The author, / twelve novels.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The author, who lives in Canada, has written twelve novels."
+   ]
+  },
+  {
+   "id": "sentence-build-063",
+   "task": "sentence_build",
+   "title": "Sentence build 63",
+   "text": "Rather than / to the station. / to walk / he preferred / take a taxi,",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Rather than take a taxi, he preferred to walk to the station."
+   ]
+  },
+  {
+   "id": "sentence-build-064",
+   "task": "sentence_build",
+   "title": "Sentence build 64",
+   "text": "You must / your phone / during the examination. / not use",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "You must not use your phone during the examination."
+   ]
+  },
+  {
+   "id": "sentence-build-065",
+   "task": "sentence_build",
+   "title": "Sentence build 65",
+   "text": "of homework. / complained / Several / about the amount / of the students",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Several of the students complained about the amount of homework."
+   ]
+  },
+  {
+   "id": "sentence-build-066",
+   "task": "sentence_build",
+   "title": "Sentence build 66",
+   "text": "because / too expensive. / it was / was rejected / The proposal",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The proposal was rejected because it was too expensive."
+   ]
+  },
+  {
+   "id": "sentence-build-067",
+   "task": "sentence_build",
+   "title": "Sentence build 67",
+   "text": "appreciate it / if you / could reply / by Friday. / We would",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "We would appreciate it if you could reply by Friday."
+   ]
+  },
+  {
+   "id": "sentence-build-068",
+   "task": "sentence_build",
+   "title": "Sentence build 68",
+   "text": "handmade pottery. / for its / traditional / is famous / The village",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The village is famous for its traditional handmade pottery."
+   ]
+  },
+  {
+   "id": "sentence-build-069",
+   "task": "sentence_build",
+   "title": "Sentence build 69",
+   "text": "realise / Few people / is wasted at home. / how much / energy",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Few people realise how much energy is wasted at home."
+   ]
+  },
+  {
+   "id": "sentence-build-070",
+   "task": "sentence_build",
+   "title": "Sentence build 70",
+   "text": "are published, / the results / As soon as / we will / inform you.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "As soon as the results are published, we will inform you."
+   ]
+  },
+  {
+   "id": "sentence-build-071",
+   "task": "sentence_build",
+   "title": "Sentence build 71",
+   "text": "to introduce / The government / on pollution. / stricter rules / is planning",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The government is planning to introduce stricter rules on pollution."
+   ]
+  },
+  {
+   "id": "sentence-build-072",
+   "task": "sentence_build",
+   "title": "Sentence build 72",
+   "text": "a serious mistake. / that he / had made / He admitted",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "He admitted that he had made a serious mistake."
+   ]
+  },
+  {
+   "id": "sentence-build-073",
+   "task": "sentence_build",
+   "title": "Sentence build 73",
+   "text": "about it, / The more / I thought / the less / sense it made.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The more I thought about it, the less sense it made."
+   ]
+  },
+  {
+   "id": "sentence-build-074",
+   "task": "sentence_build",
+   "title": "Sentence build 74",
+   "text": "I feel / Whenever / my hometown, / nostalgic. / I visit",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "Whenever I visit my hometown, I feel nostalgic."
+   ]
+  },
+  {
+   "id": "sentence-build-075",
+   "task": "sentence_build",
+   "title": "Sentence build 75",
+   "text": "will be / in the field. / led by / The workshop / an expert",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The workshop will be led by an expert in the field."
+   ]
+  },
+  {
+   "id": "sentence-build-076",
+   "task": "sentence_build",
+   "title": "Sentence build 76",
+   "text": "have risen / few months. / Prices / sharply / over the past",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Prices have risen sharply over the past few months."
+   ]
+  },
+  {
+   "id": "sentence-build-077",
+   "task": "sentence_build",
+   "title": "Sentence build 77",
+   "text": "She was / the conference / due to illness. / to attend / unable",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "She was unable to attend the conference due to illness."
+   ]
+  },
+  {
+   "id": "sentence-build-078",
+   "task": "sentence_build",
+   "title": "Sentence build 78",
+   "text": "negotiating / a new / currently / They are / trade agreement.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "They are currently negotiating a new trade agreement."
+   ]
+  },
+  {
+   "id": "sentence-build-079",
+   "task": "sentence_build",
+   "title": "Sentence build 79",
+   "text": "about / complains / ever / his workload. / He hardly",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "He hardly ever complains about his workload."
+   ]
+  },
+  {
+   "id": "sentence-build-080",
+   "task": "sentence_build",
+   "title": "Sentence build 80",
+   "text": "when / I regret / not taking / that job / it was offered.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "I regret not taking that job when it was offered."
+   ]
+  },
+  {
+   "id": "sentence-build-081",
+   "task": "sentence_build",
+   "title": "Sentence build 81",
+   "text": "The bridge / repaired, / is being / traffic is delayed. / so",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "The bridge is being repaired, so traffic is delayed."
+   ]
+  },
+  {
+   "id": "sentence-build-082",
+   "task": "sentence_build",
+   "title": "Sentence build 82",
+   "text": "whenever / they are unsure. / to ask questions / are encouraged / Students",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Students are encouraged to ask questions whenever they are unsure."
+   ]
+  },
+  {
+   "id": "sentence-build-083",
+   "task": "sentence_build",
+   "title": "Sentence build 83",
+   "text": "after / reached / lengthy discussion. / a decision / The committee",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "The committee reached a decision after lengthy discussion."
+   ]
+  },
+  {
+   "id": "sentence-build-084",
+   "task": "sentence_build",
+   "title": "Sentence build 84",
+   "text": "that / It was / beautiful day / we stayed outside / until sunset. / such a",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "It was such a beautiful day that we stayed outside until sunset."
+   ]
+  },
+  {
+   "id": "sentence-build-085",
+   "task": "sentence_build",
+   "title": "Sentence build 85",
+   "text": "The exhibition / in its first month. / over fifty thousand / attracted / visitors",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The exhibition attracted over fifty thousand visitors in its first month."
+   ]
+  },
+  {
+   "id": "sentence-build-086",
+   "task": "sentence_build",
+   "title": "Sentence build 86",
+   "text": "the manager / knew about the change. / nor / Neither / the staff",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Neither the manager nor the staff knew about the change."
+   ]
+  },
+  {
+   "id": "sentence-build-087",
+   "task": "sentence_build",
+   "title": "Sentence build 87",
+   "text": "for the meal / although / She insisted / on paying / we objected.",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "She insisted on paying for the meal although we objected."
+   ]
+  },
+  {
+   "id": "sentence-build-088",
+   "task": "sentence_build",
+   "title": "Sentence build 88",
+   "text": "Considering / did remarkably well. / the team / time we had, / how little",
+   "level": "B2",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "Considering how little time we had, the team did remarkably well."
+   ]
+  },
+  {
+   "id": "sentence-build-089",
+   "task": "sentence_build",
+   "title": "Sentence build 89",
+   "text": "emergency measures / worsen, / will be introduced. / Should / the situation",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Should the situation worsen, emergency measures will be introduced."
+   ]
+  },
+  {
+   "id": "sentence-build-090",
+   "task": "sentence_build",
+   "title": "Sentence build 90",
+   "text": "that the decision / Little did / would change / they realise / their lives forever.",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Little did they realise that the decision would change their lives forever."
+   ]
+  },
+  {
+   "id": "sentence-build-091",
+   "task": "sentence_build",
+   "title": "Sentence build 91",
+   "text": "which / The findings, / last week, / were published / long held assumptions. / challenge",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The findings, which were published last week, challenge long held assumptions."
+   ]
+  },
+  {
+   "id": "sentence-build-092",
+   "task": "sentence_build",
+   "title": "Sentence build 92",
+   "text": "the cause. / Only after / did the scientists / years of research / understand",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "Only after years of research did the scientists understand the cause."
+   ]
+  },
+  {
+   "id": "sentence-build-093",
+   "task": "sentence_build",
+   "title": "Sentence build 93",
+   "text": "the project / collapsed. / for your help, / Were it not / would have",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "Were it not for your help, the project would have collapsed."
+   ]
+  },
+  {
+   "id": "sentence-build-094",
+   "task": "sentence_build",
+   "title": "Sentence build 94",
+   "text": "contributes / It is widely / to mental wellbeing. / that regular exercise / acknowledged",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "It is widely acknowledged that regular exercise contributes to mental wellbeing."
+   ]
+  },
+  {
+   "id": "sentence-build-095",
+   "task": "sentence_build",
+   "title": "Sentence build 95",
+   "text": "The negotiators / struggled / to reconcile / conflicting interests. / their",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 20,
+   "answers": [
+    "The negotiators struggled to reconcile their conflicting interests."
+   ]
+  },
+  {
+   "id": "sentence-build-096",
+   "task": "sentence_build",
+   "title": "Sentence build 96",
+   "text": "all the options, / opted for / the board / considered / a cautious approach. / Having",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Having considered all the options, the board opted for a cautious approach."
+   ]
+  },
+  {
+   "id": "sentence-build-097",
+   "task": "sentence_build",
+   "title": "Sentence build 97",
+   "text": "than / No sooner / sat down / the lights went out. / had we",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "No sooner had we sat down than the lights went out."
+   ]
+  },
+  {
+   "id": "sentence-build-098",
+   "task": "sentence_build",
+   "title": "Sentence build 98",
+   "text": "to which / influences / a matter of debate. / technology / behaviour / remains / The extent",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "The extent to which technology influences behaviour remains a matter of debate."
+   ]
+  },
+  {
+   "id": "sentence-build-099",
+   "task": "sentence_build",
+   "title": "Sentence build 99",
+   "text": "received / Rarely / has / such enthusiastic reviews. / a debut novel",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Rarely has a debut novel received such enthusiastic reviews."
+   ]
+  },
+  {
+   "id": "sentence-build-100",
+   "task": "sentence_build",
+   "title": "Sentence build 100",
+   "text": "Contrary / visible from space. / to popular belief, / is not / the great wall",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Contrary to popular belief, the great wall is not visible from space."
+   ]
+  },
+  {
+   "id": "sentence-build-101",
+   "task": "sentence_build",
+   "title": "Sentence build 101",
+   "text": "the failure / Far from / a setback, / to be / an opportunity. / being / proved",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Far from being a setback, the failure proved to be an opportunity."
+   ]
+  },
+  {
+   "id": "sentence-build-102",
+   "task": "sentence_build",
+   "title": "Sentence build 102",
+   "text": "for failing / with environmental regulations. / The firm / to comply / was fined",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The firm was fined for failing to comply with environmental regulations."
+   ]
+  },
+  {
+   "id": "sentence-build-103",
+   "task": "sentence_build",
+   "title": "Sentence build 103",
+   "text": "reached an agreement. / that / the negotiators / It was / not until / midnight",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "It was not until midnight that the negotiators reached an agreement."
+   ]
+  },
+  {
+   "id": "sentence-build-104",
+   "task": "sentence_build",
+   "title": "Sentence build 104",
+   "text": "The scheme / to provide / for low income families. / aims / affordable housing",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The scheme aims to provide affordable housing for low income families."
+   ]
+  },
+  {
+   "id": "sentence-build-105",
+   "task": "sentence_build",
+   "title": "Sentence build 105",
+   "text": "Whatever / the outcome / next year. / of the vote, / the policy / will be reviewed",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 28,
+   "answers": [
+    "Whatever the outcome of the vote, the policy will be reviewed next year."
+   ]
+  },
+  {
+   "id": "sentence-build-106",
+   "task": "sentence_build",
+   "title": "Sentence build 106",
+   "text": "unmistakable. / are reliable, / Insofar as / the trend / seems / the data",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "Insofar as the data are reliable, the trend seems unmistakable."
+   ]
+  },
+  {
+   "id": "sentence-build-107",
+   "task": "sentence_build",
+   "title": "Sentence build 107",
+   "text": "researchers / such compelling evidence. / encountered / Seldom / have",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 19,
+   "answers": [
+    "Seldom have researchers encountered such compelling evidence."
+   ]
+  },
+  {
+   "id": "sentence-build-108",
+   "task": "sentence_build",
+   "title": "Sentence build 108",
+   "text": "is under / to resign / pressure / the scandal. / following / The minister",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "The minister is under pressure to resign following the scandal."
+   ]
+  },
+  {
+   "id": "sentence-build-109",
+   "task": "sentence_build",
+   "title": "Sentence build 109",
+   "text": "until / did / the late nineteenth century / women / gain access / Not / to higher education.",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 28,
+   "answers": [
+    "Not until the late nineteenth century did women gain access to higher education."
+   ]
+  },
+  {
+   "id": "sentence-build-110",
+   "task": "sentence_build",
+   "title": "Sentence build 110",
+   "text": "ended / months / The treaty, / the conflict. / of / signed / tense negotiations, / after",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "The treaty, signed after months of tense negotiations, ended the conflict."
+   ]
+  },
+  {
+   "id": "sentence-build-111",
+   "task": "sentence_build",
+   "title": "Sentence build 111",
+   "text": "What matters / you finish / most is / not how fast / but how well.",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "What matters most is not how fast you finish but how well."
+   ]
+  },
+  {
+   "id": "sentence-build-112",
+   "task": "sentence_build",
+   "title": "Sentence build 112",
+   "text": "remains / demand / profits / steady, / that / double. / should / On the assumption",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 24,
+   "answers": [
+    "On the assumption that demand remains steady, profits should double."
+   ]
+  },
+  {
+   "id": "sentence-build-113",
+   "task": "sentence_build",
+   "title": "Sentence build 113",
+   "text": "to be / was / believed / a forgery, / authenticated / long / last year. / The painting,",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "The painting, long believed to be a forgery, was authenticated last year."
+   ]
+  },
+  {
+   "id": "sentence-build-114",
+   "task": "sentence_build",
+   "title": "Sentence build 114",
+   "text": "unanimously. / to our / accepted / Much / was / the / proposal / surprise,",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 22,
+   "answers": [
+    "Much to our surprise, the proposal was accepted unanimously."
+   ]
+  },
+  {
+   "id": "sentence-build-115",
+   "task": "sentence_build",
+   "title": "Sentence build 115",
+   "text": "you will / on time, / the form / you submit / Provided that / be eligible.",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 27,
+   "answers": [
+    "Provided that you submit the form on time, you will be eligible."
+   ]
+  },
+  {
+   "id": "sentence-build-116",
+   "task": "sentence_build",
+   "title": "Sentence build 116",
+   "text": "to work, / Were more people / to cycle / would fall / considerably. / congestion",
+   "level": "C1",
+   "exams": [
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 25,
+   "answers": [
+    "Were more people to cycle to work, congestion would fall considerably."
+   ]
+  }
+ ]
+}

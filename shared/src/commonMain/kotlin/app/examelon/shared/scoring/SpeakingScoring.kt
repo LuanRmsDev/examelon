@@ -17,6 +17,10 @@ data class SpeakingScore(
     val extraWords: Int = 0,
     /** False when too little was said to judge: nothing should be stored or shown as a score. */
     val enoughSpeech: Boolean = true,
+    /** Quick tasks: right or wrong. Null where it does not apply. */
+    val correct: Boolean? = null,
+    /** What to show after the answer: accepted answers, the model sentence or the missed ideas. */
+    val answerKey: List<String> = emptyList(),
 )
 
 /**
@@ -55,6 +59,60 @@ object SpeakingScoring {
         val criteria = listOf(accuracy, fluency)
         val overall = weighted(criteria, mapOf("accuracy" to 0.7, "fluency" to 0.3))
         return SpeakingScore(overall, levelFor(overall), criteria, said.size, wpm, repeat.words, repeat.extraWords)
+    }
+
+    /**
+     * A one-word or short answer (short question, opposite). Right when the transcript holds one of the [accepted]
+     * answers as whole words in order, so "it is a pen" matches "pen" and "happen" does not match "hap".
+     */
+    fun scoreAnswer(accepted: List<String>, transcript: String, stats: SpeechStats): SpeakingScore {
+        val words = wordsOf(transcript)
+        if (words.isEmpty()) return notEnough(0, stats)
+        val right = accepted.any { containsPhrase(words, wordsOf(it)) }
+        val score = if (right) 100 else 0
+        val note = if (right) "That is a correct answer" else "That was not one of the accepted answers"
+        val criteria = listOf(SpeakingCriterion("accuracy", "Correct answer", score, note))
+        return SpeakingScore(score, levelFor(score), criteria, words.size, wordsPerMinute(words.size, stats.durationMs), correct = right, answerKey = accepted.take(4))
+    }
+
+    /** Put the parts in order and say the sentence: the closest of the [references] counts. */
+    fun scoreSentenceBuild(references: List<String>, transcript: String, stats: SpeechStats): SpeakingScore {
+        val best = references.maxByOrNull { RepeatScoring.score(it, transcript).score } ?: return notEnough(0, stats)
+        return scoreReadAloud(best, transcript, stats).let { it.copy(answerKey = listOf(best)) }
+    }
+
+    /**
+     * Re-tell what was read. Each of the [ideas] is written as `what it says :: keyword|another keyword`; it counts as
+     * covered when one of its keywords is in the transcript. Fluency and word variety are scored as for a topic.
+     */
+    fun scoreRetell(ideas: List<String>, transcript: String, stats: SpeechStats): SpeakingScore {
+        val words = wordsOf(transcript)
+        if (words.size < MIN_TOPIC_WORDS) return notEnough(words.size, stats)
+        val parsed = ideas.map(::parseIdea)
+        val covered = parsed.map { (_, keywords) -> keywords.any { containsPhrase(words, wordsOf(it)) } }
+        val coveredCount = covered.count { it }
+        val content = SpeakingCriterion(
+            "content", "Key ideas", (coveredCount * 100.0 / parsed.size.coerceAtLeast(1)).roundToInt(),
+            "You covered $coveredCount of ${parsed.size} key ideas",
+        )
+        val wpm = wordsPerMinute(words.size, stats.durationMs)
+        val criteria = listOf(content, fluencyCriterion(wpm, stats), vocabularyCriterion(words))
+        val overall = weighted(criteria, mapOf("content" to 0.5, "fluency" to 0.3, "vocabulary" to 0.2))
+        val missed = parsed.filterIndexed { i, _ -> !covered[i] }.map { it.first }
+        return SpeakingScore(overall, levelFor(overall), criteria, words.size, wpm, answerKey = missed)
+    }
+
+    /** Splits `what it says :: keyword|another` into the text and its keywords. */
+    fun parseIdea(idea: String): Pair<String, List<String>> {
+        val at = idea.indexOf("::")
+        if (at < 0) return idea.trim() to listOf(idea.trim())
+        return idea.substring(0, at).trim() to idea.substring(at + 2).split('|').map { it.trim() }.filter { it.isNotEmpty() }
+    }
+
+    /** True when [phrase] appears in [words] as consecutive whole words. */
+    fun containsPhrase(words: List<String>, phrase: List<String>): Boolean {
+        if (phrase.isEmpty() || phrase.size > words.size) return false
+        return (0..words.size - phrase.size).any { start -> phrase.indices.all { words[start + it] == phrase[it] } }
     }
 
     /** Words per minute over the whole recording, pauses included (the usual "speaking rate"). */
