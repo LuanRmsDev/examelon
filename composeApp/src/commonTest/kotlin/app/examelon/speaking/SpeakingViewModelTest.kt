@@ -139,6 +139,50 @@ class SpeakingViewModelTest {
         assertEquals(listOf<SpeakingEffect>(SpeakingEffect.StartRecorder), effects)
     }
 
+    private fun prompt(id: String, task: SpeakingTask, prep: Int) = SpeakingPrompt(id, task, "T", "Some text to say.", "B1", emptyList(), prep, 10)
+
+    @Test fun everyTaskThatNeedsPreparationPreparesAndTheQuickOnesRecordAtOnce() = runTest(dispatcher) {
+        val preparing = listOf(SpeakingTask.SPEAK_TOPIC, SpeakingTask.INTERVIEW, SpeakingTask.CUE_CARD, SpeakingTask.SITUATION, SpeakingTask.RETELL)
+        val direct = listOf(SpeakingTask.READ_ALOUD, SpeakingTask.SHORT_ANSWER, SpeakingTask.OPPOSITE, SpeakingTask.SENTENCE_BUILD)
+        for (task in preparing + direct) {
+            val backend = FakeBackend(mapOf(task to listOf(prompt("p-${task.wire}", task, prep = 6))))
+            val vm = vm(backend); screen(vm)
+            vm.onIntent(SpeakingIntent.ChooseTask(task)); runCurrent()
+            vm.onIntent(SpeakingIntent.Begin); runCurrent()
+            val expected = if (task in preparing) SpeakingStep.PREPARING else SpeakingStep.RECORDING
+            assertEquals(expected, vm.state.value.step, "for $task")
+        }
+    }
+
+    @Test fun theAnswerKeyOfAQuickTaskArrivesWithTheFeedback() = runTest(dispatcher) {
+        val drill = prompt("op-1", SpeakingTask.OPPOSITE, prep = 0)
+        val backend = object : SpeakingBackend by FakeBackend(mapOf(SpeakingTask.OPPOSITE to listOf(drill))) {
+            override suspend fun attempt(promptId: String, wav: ByteArray) =
+                SpeakingFeedback("a-1", promptId, SpeakingTask.OPPOSITE, "hot", 0, "B1", emptyList(), SpeechStats(2000, 0, 0), 1, 30, correct = false, answerKey = listOf("cold"))
+        }
+        val vm = SpeakingViewModel(backend).also { it.onIntent(SpeakingIntent.Open); runCurrent() }; screen(vm)
+        vm.onIntent(SpeakingIntent.ChooseTask(SpeakingTask.OPPOSITE)); runCurrent()
+        vm.onIntent(SpeakingIntent.Begin); runCurrent()
+        vm.onIntent(SpeakingIntent.StopRecording); runCurrent()
+        assertEquals(SpeakingStep.RESULT, vm.state.value.step)
+        assertEquals(false, vm.state.value.feedback?.correct)
+        assertEquals(listOf("cold"), vm.state.value.feedback?.answerKey)
+        assertTrue(SpeakingTask.OPPOSITE.isDrill)
+        assertTrue(SpeakingTask.RETELL.hidesTextWhileAnswering)
+    }
+
+    @Test fun aSentenceBuildShowsItsPartsInTheWrittenOrder() {
+        val p = SpeakingPrompt("sb", SpeakingTask.SENTENCE_BUILD, "T", "to work / every day / she goes / by bus", "B1", emptyList(), 0, 20)
+        assertEquals(listOf("to work", "every day", "she goes", "by bus"), p.parts())
+    }
+
+    @Test fun everyTaskHasATitleAndExams() {
+        SpeakingTask.entries.forEach {
+            assertTrue(it.info().title.isNotBlank() && it.info().exams.isNotEmpty(), "for $it")
+        }
+        assertEquals(SpeakingTask.entries.toSet(), taskGroups.flatMap { it.second }.toSet(), "every task is offered on the choose screen")
+    }
+
     @Test fun preparationCanBeSkipped() = runTest(dispatcher) {
         val vm = vm(); screen(vm)
         vm.onIntent(SpeakingIntent.ChooseTask(SpeakingTask.SPEAK_TOPIC)); runCurrent()

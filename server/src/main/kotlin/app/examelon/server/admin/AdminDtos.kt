@@ -172,6 +172,7 @@ data class SpeakingPromptAdminDto(
     val responseSeconds: Int,
     val status: String,
     val attempts: Int,
+    val answers: List<String> = emptyList(),
 )
 
 @Serializable data class SpeakingImportResult(val status: String, val created: Int, val updated: Int)

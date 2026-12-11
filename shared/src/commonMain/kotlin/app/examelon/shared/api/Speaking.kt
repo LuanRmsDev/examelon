@@ -3,18 +3,35 @@ package app.examelon.shared.api
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** The Speaking task types in the first slice (`docs/06`: `read_aloud` and `speak_free_topic`). */
+/**
+ * The Speaking task types. Each one mirrors a task that real exams use (the exams are tagged on every prompt):
+ * read aloud (PTE, Duolingo, SVAR), speak on a topic, interview (IELTS part 1, TOEFL), cue card (IELTS part 2,
+ * Cambridge long turn), situation (TOEIC, Cambridge), short answer (PTE, SVAR), opposites (SVAR), sentence build
+ * (SVAR) and re-tell (PTE, SVAR).
+ */
 @Serializable
 enum class SpeakingTask(val wire: String) {
     @SerialName("read_aloud") READ_ALOUD("read_aloud"),
-    @SerialName("speak_topic") SPEAK_TOPIC("speak_topic");
+    @SerialName("speak_topic") SPEAK_TOPIC("speak_topic"),
+    @SerialName("interview") INTERVIEW("interview"),
+    @SerialName("cue_card") CUE_CARD("cue_card"),
+    @SerialName("situation") SITUATION("situation"),
+    @SerialName("short_answer") SHORT_ANSWER("short_answer"),
+    @SerialName("opposite") OPPOSITE("opposite"),
+    @SerialName("sentence_build") SENTENCE_BUILD("sentence_build"),
+    @SerialName("retell") RETELL("retell");
 
     companion object {
         fun fromWire(value: String?): SpeakingTask? = entries.firstOrNull { it.wire == value }
     }
 }
 
-/** What the learner is asked to do. Read aloud shows the text to read; a topic shows the question to talk about. */
+/**
+ * What the learner is asked to do. [text] is what is shown: the passage to read, the question, the word to reverse, the
+ * sentence parts (separated by " / ") or the text to remember. The answer key (accepted answers, model sentence, key
+ * ideas) stays on the server until the learner has answered. For a re-tell, [prepSeconds] is how long the text stays
+ * on screen before it disappears.
+ */
 @Serializable
 data class SpeakingPrompt(
     val id: String,
@@ -78,6 +95,10 @@ data class SpeakingFeedback(
     val extraWords: Int = 0,
     /** What this feedback cannot tell yet, so the screen can say it plainly. */
     val limits: List<String> = emptyList(),
+    /** Quick tasks: whether the answer was right. Null where "right" does not apply. */
+    val correct: Boolean? = null,
+    /** Shown only now that the learner has answered: the accepted answers, the model sentence or the ideas that were missed. */
+    val answerKey: List<String> = emptyList(),
 )
 
 @Serializable

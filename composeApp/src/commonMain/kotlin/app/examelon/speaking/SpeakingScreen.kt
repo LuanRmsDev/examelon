@@ -88,7 +88,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                 Text("Speaking", style = Examelon.type.heading1, color = c.ink)
-                Text("Record an answer and see how you sounded.", style = Examelon.type.body, color = c.inkMuted)
+                Text("Record an answer and see how you did.", style = Examelon.type.body, color = c.inkMuted)
                 Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Speaking) }
             }
             when (state.step) {
@@ -110,16 +110,23 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
 
 @Composable
 private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
-    TaskCard("Read aloud", "Read a short text out loud. We compare what we hear with the text.", SpeakingTask.READ_ALOUD, onIntent)
-    TaskCard("Speak on a topic", "Answer a question in your own words. You get time to prepare first.", SpeakingTask.SPEAK_TOPIC, onIntent)
+    val c = Examelon.colors
+    taskGroups.forEach { (heading, tasks) ->
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+            Text(heading, style = Examelon.type.heading2, color = c.ink)
+            tasks.forEach { TaskCard(it, onIntent) }
+        }
+    }
 }
 
 @Composable
-private fun TaskCard(title: String, description: String, task: SpeakingTask, onIntent: (SpeakingIntent) -> Unit) {
+private fun TaskCard(task: SpeakingTask, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
+    val info = task.info()
     ExCard(Modifier.clickable(role = Role.Button, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }), spacing = Space.s2) {
-        Text(title, style = Examelon.type.heading3, color = c.ink)
-        Text(description, style = Examelon.type.body, color = c.inkMuted)
+        Text(info.title, style = Examelon.type.heading3, color = c.ink)
+        Text(info.description, style = Examelon.type.body, color = c.inkMuted)
+        PreparesFor(examLabels(info.exams))
     }
 }
 
@@ -129,10 +136,10 @@ private fun Practice(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit) {
     val prompt = state.prompt ?: return
     val step = state.step
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-        if (step != SpeakingStep.RESULT) PromptCard(prompt)
+        if (step != SpeakingStep.RESULT) PromptCard(prompt, hideText = prompt.task.hidesTextWhileAnswering && (step == SpeakingStep.RECORDING || step == SpeakingStep.SCORING))
         when (step) {
             SpeakingStep.READY -> {
-                if (prompt.task == SpeakingTask.READ_ALOUD) {
+                if (prompt.task.recordsDirectly) {
                     RecordButtonRow(RecordState.Ready, state, prompt) { onIntent(SpeakingIntent.Begin) }
                 } else {
                     PrimaryButton(if (prompt.prepSeconds > 0) "Start preparing" else "Start recording", { onIntent(SpeakingIntent.Begin) })
@@ -141,9 +148,9 @@ private fun Practice(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit) {
             }
             SpeakingStep.PREPARING -> {
                 ExCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-                    Text("Prepare your answer", style = Examelon.type.heading3, color = c.ink)
+                    Text(if (prompt.task.hidesTextWhileAnswering) "Read and remember" else "Prepare your answer", style = Examelon.type.heading3, color = c.ink)
                     Text(formatTime(state.prepRemainingMs), style = Examelon.type.scoreXl, color = c.brand)
-                    Text("Recording starts by itself when the time is up.", style = Examelon.type.caption, color = c.inkMuted)
+                    Text(if (prompt.task.hidesTextWhileAnswering) "The text disappears and recording starts when the time is up." else "Recording starts by itself when the time is up.", style = Examelon.type.caption, color = c.inkMuted)
                 }
                 PrimaryButton("Record now", { onIntent(SpeakingIntent.SkipPreparation) })
             }
@@ -179,32 +186,44 @@ private fun RecordButtonRow(recordState: RecordState, state: SpeakingState, prom
 
 private fun timingLine(prompt: SpeakingPrompt): String {
     val answer = formatTime(prompt.responseSeconds * 1000)
-    return if (prompt.prepSeconds > 0) "${prompt.prepSeconds} seconds to prepare, then up to $answer to answer." else "You have up to $answer."
-}
-
-@Composable
-private fun PromptCard(prompt: SpeakingPrompt) {
-    val c = Examelon.colors
-    ExCard {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (prompt.task == SpeakingTask.READ_ALOUD) "Read this aloud" else "Answer this question", style = Examelon.type.label, color = c.inkMuted, modifier = Modifier.weight(1f))
-            ExamTag(prompt.level)
-        }
-        Text(prompt.text, style = Examelon.type.heading3, color = c.ink)
-        PreparesFor(examLabels(prompt.exams))
+    return when {
+        prompt.task.hidesTextWhileAnswering -> "${prompt.prepSeconds} seconds to read, then the text disappears and you have up to $answer to retell it."
+        prompt.prepSeconds > 0 -> "${prompt.prepSeconds} seconds to prepare, then up to $answer to answer."
+        else -> "You have up to $answer."
     }
 }
 
+@Composable
+private fun PromptCard(prompt: SpeakingPrompt, hideText: Boolean) {
+    val c = Examelon.colors
+    ExCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalAlignment = Alignment.CenterVertically) {
+            Text(prompt.task.info().instruction, style = Examelon.type.label, color = c.inkMuted, modifier = Modifier.weight(1f))
+            ExamTag(prompt.level)
+        }
+        when {
+            hideText -> Text("Tell it in your own words, with as many details as you remember.", style = Examelon.type.body, color = c.inkMuted)
+            prompt.task == SpeakingTask.SENTENCE_BUILD -> Text(prompt.parts().joinToString("   /   "), style = Examelon.type.heading3, color = c.ink)
+            else -> Text(prompt.text, style = Examelon.type.heading3, color = c.ink)
+        }
+        PreparesFor(examLabels(prompt.exams))
+    }
+}
 
 @Composable
 private fun Feedback(f: SpeakingFeedback) {
     val c = Examelon.colors
     ExCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, padding = Space.s5) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
-            Text("${f.overall}", style = Examelon.type.scoreXl, color = c.skillSpeaking)
-            Text("/ 100", style = Examelon.type.body, color = c.inkSubtle, modifier = Modifier.padding(bottom = Space.s2))
-            Box(Modifier.weight(1f))
-            ExamTag("Estimated ${f.level}")
+            if (f.correct != null) {
+                Text(if (f.correct == true) "Correct" else "Not quite", style = Examelon.type.scoreXl, color = if (f.correct == true) c.success else c.danger)
+                Box(Modifier.weight(1f))
+            } else {
+                Text("${f.overall}", style = Examelon.type.scoreXl, color = c.skillSpeaking)
+                Text("/ 100", style = Examelon.type.body, color = c.inkSubtle, modifier = Modifier.padding(bottom = Space.s2))
+                Box(Modifier.weight(1f))
+                ExamTag("Estimated ${f.level}")
+            }
         }
         f.criteria.forEach { criterion ->
             Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
@@ -217,6 +236,7 @@ private fun Feedback(f: SpeakingFeedback) {
             }
         }
         if (f.words.isNotEmpty()) WordChips(f.words)
+        AnswerKey(f)
         Text(
             if (f.transcript.isBlank()) "We didn't hear any words." else "We heard: “${f.transcript}”",
             style = Examelon.type.body, color = c.inkMuted,
@@ -224,5 +244,22 @@ private fun Feedback(f: SpeakingFeedback) {
         if (f.extraWords > 0) Text("${f.extraWords} extra ${if (f.extraWords == 1) "word" else "words"} not in the text.", style = Examelon.type.caption, color = c.inkSubtle)
         Text("${f.wordCount} words, ${f.wordsPerMinute} per minute, ${f.stats.pauseCount} long ${if (f.stats.pauseCount == 1) "pause" else "pauses"}.", style = Examelon.type.caption, color = c.inkSubtle)
         f.limits.forEach { Text(it, style = Examelon.type.caption, color = c.inkSubtle) }
+    }
+}
+
+/** What was expected, shown only now that the learner has answered. */
+@Composable
+private fun AnswerKey(f: SpeakingFeedback) {
+    if (f.answerKey.isEmpty()) return
+    val c = Examelon.colors
+    val heading = when (f.task) {
+        SpeakingTask.SHORT_ANSWER, SpeakingTask.OPPOSITE -> if (f.answerKey.size == 1) "Accepted answer" else "Accepted answers"
+        SpeakingTask.SENTENCE_BUILD -> "The sentence"
+        SpeakingTask.RETELL -> "Ideas you did not mention"
+        else -> return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+        Text(heading, style = Examelon.type.label, color = c.inkMuted)
+        f.answerKey.forEach { Text(it, style = Examelon.type.body, color = c.ink) }
     }
 }
