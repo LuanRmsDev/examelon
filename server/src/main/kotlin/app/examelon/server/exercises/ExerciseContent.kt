@@ -18,6 +18,9 @@ class ItemFields(
     val slotLabels: List<String> = emptyList(),
     val selectCount: Int = 1,
     val maxScore: Int = 1,
+    /** Written responses: the length asked for. */
+    val minWords: Int = 0,
+    val maxWords: Int = 0,
     /** Choice and ordering: [AnswerKey.correct]. Typed and matching: [AnswerKey.slots]. Ordering alternatives: [AnswerKey.slots]. */
     val key: AnswerKey,
     val explanation: String,
@@ -97,6 +100,7 @@ object ExerciseContent {
         if (q.prompt.isBlank() || q.prompt.length > MAX_PROMPT) bad("the prompt needs 1 to $MAX_PROMPT characters")
         if (q.explanation.isBlank() || q.explanation.length > MAX_EXPLANATION) bad("the explanation needs 1 to $MAX_EXPLANATION characters")
         if (q.maxScore !in 1..10) bad("maxScore must be 1 to 10")
+        if (q.engine != ExerciseEngine.WRITTEN_RESPONSE && (q.minWords != 0 || q.maxWords != 0)) bad("only a written response has a word range")
         val ids = q.options.map { it.id }
         if (ids.toSet().size != ids.size) bad("the option ids must be unique")
         if (q.options.any { it.id.isBlank() || it.id.length > 16 || it.text.isBlank() || it.text.length > 300 }) bad("every option needs an id (up to 16 characters) and text (up to 300)")
@@ -128,6 +132,14 @@ object ExerciseContent {
                 if (q.options.size !in 2..12) bad("a matching item needs 2 to 12 options")
                 if (slots.size !in 2..12 || q.slotLabels.size != slots.size) bad("a matching item needs 2 to 12 labelled slots")
                 if (slots.any { it.size != 1 || it.single() !in ids }) bad("each slot must have one right option")
+            }
+            ExerciseEngine.WRITTEN_RESPONSE -> {
+                if (q.options.isNotEmpty()) bad("a written response has no options")
+                if (q.minWords !in 5..800 || q.maxWords !in q.minWords..1000) bad("the word range must be 5 to 800 words at least and a maximum not below it (up to 1000)")
+                if (q.key.slots.isEmpty() || q.key.slots.size > 8) bad("a written response needs 1 to 8 content points")
+                if (q.key.slots.any { it.isEmpty() || it.size > 12 || it.any { w -> w.isBlank() || w.length > 60 } }) bad("every content point needs 1 to 12 words of up to 60 characters")
+                if (q.key.correct.size != 1 || q.key.correct.single().isBlank() || q.key.correct.single().length > 2500) bad("the key needs one model answer of up to 2500 characters")
+                if (q.maxScore != 10) bad("a written response is worth 10 points")
             }
             ExerciseEngine.ORDERING -> {
                 if (q.options.size !in 3..12) bad("an ordering item needs 3 to 12 pieces")

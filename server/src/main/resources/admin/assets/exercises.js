@@ -1,7 +1,7 @@
-// Exercise sets (grammar, vocabulary, reading) in the admin dashboard: the list, the editor and the import of
+// Exercise sets (grammar, vocabulary, reading, writing) in the admin dashboard: the list, the editor and the import of
 // content/exercises JSON files. Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
-const SKILLS = [['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['reading', 'Reading']];
+const SKILLS = [['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['reading', 'Reading'], ['writing', 'Writing']];
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2'];
 const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['det', 'Duolingo English Test'], ['toefl_ibt', 'TOEFL iBT'],
   ['pte_academic', 'PTE Academic'], ['toeic_speaking', 'TOEIC Speaking'], ['toeic_lr', 'TOEIC'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
@@ -12,7 +12,7 @@ const TOPIC = /^[a-z0-9_]{1,40}$/;
 export function exercisesViews({ h, api, shell, toast, dialog, select, route }) {
   const label = (list, value) => (list.find(([v]) => v === value) || [value, value])[1];
   const field = (text, input, hint) => h('label', {}, text, input, hint ? h('span', { class: 'small muted', text: hint }) : null);
-  const crumbs = (...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/exercises', text: 'Grammar, vocabulary & reading' }), parts.map((p) => [' / ', p]));
+  const crumbs = (...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/exercises', text: 'Grammar, vocabulary, reading & writing' }), parts.map((p) => [' / ', p]));
 
   function statusSelect(item) {
     return h('select', { 'aria-label': 'Status of ' + item.id, onchange: async (e) => {
@@ -124,9 +124,9 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
     const search = h('input', { type: 'search', placeholder: 'Search id, title or topic', 'aria-label': 'Search sets', oninput: (e) => { filter.q = e.target.value.trim().toLowerCase(); filter.page = 1; draw(); } });
     draw();
     shell('features',
-      h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Grammar, vocabulary & reading'),
+      h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Grammar, vocabulary, reading & writing'),
       h('div', { class: 'row between' },
-        h('div', {}, h('h1', { text: 'Grammar, vocabulary & reading' }), h('p', { class: 'muted', text: 'Sets of questions. Learners only see published sets.' })),
+        h('div', {}, h('h1', { text: 'Grammar, vocabulary, reading & writing' }), h('p', { class: 'muted', text: 'Sets of questions. Learners only see published sets.' })),
         h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/exercises/set/new', text: 'New set' }))),
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(sets.length, 'Sets'), tile(published.length, 'Published'),
         tile(sets.reduce((n, s) => n + s.itemCount, 0), 'Items'), tile(published.reduce((n, s) => n + s.itemCount, 0), 'Items live'),
@@ -164,7 +164,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
         let items;
         try { items = JSON.parse(itemsBox.value); } catch { throw new Error('The items are not valid JSON.'); }
         const body = { id: st.id, skill: st.skill, title: st.title.trim(), topic: st.topic, level: st.level, exams: st.exams, instructions: st.instructions || '',
-          passage: st.skill === 'reading' ? (st.passage || '').trim() : null, timeLimitSec: st.timeLimitSec === '' || st.timeLimitSec == null ? null : Number(st.timeLimitSec), items };
+          passage: st.skill === 'reading' || st.skill === 'writing' ? (st.passage || '').trim() : null, timeLimitSec: st.timeLimitSec === '' || st.timeLimitSec == null ? null : Number(st.timeLimitSec), items };
         await api(old ? '/exercises/sets/' + st.id : '/exercises/sets', { method: old ? 'PUT' : 'POST', json: body });
         toast(st.id + (old ? ' saved' : ' created as a draft'));
         location.hash = '#/exercises';
@@ -178,7 +178,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
           field('Topic', h('input', { value: st.topic, maxlength: '40', required: true, placeholder: 'tenses', oninput: (e) => { st.topic = e.target.value.trim(); } }), 'A code: lowercase letters, digits, underscores.'),
           field('Time limit (seconds)', h('input', { type: 'number', min: '30', max: '7200', value: st.timeLimitSec == null ? '' : String(st.timeLimitSec), oninput: (e) => { st.timeLimitSec = e.target.value; } }), 'Optional.')),
         field('Instructions', h('input', { value: st.instructions || '', maxlength: '400', oninput: (e) => { st.instructions = e.target.value; } })),
-        field('Passage (reading sets only)', passage, 'The text the questions are about.')),
+        field('Passage (reading) or the text to answer (writing)', passage, 'The text the questions are about.')),
       h('section', { class: 'card' }, h('h2', { text: 'Exams this set prepares for' }), h('div', { class: 'stack' }, examBoxes)),
       h('section', { class: 'card' }, h('h2', { text: 'Items' }),
         h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING. The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),

@@ -1,6 +1,6 @@
 # Exercise content (grammar and vocabulary)
 
-The `*.json` files here are the source of truth for the exercise sets: `grammar-NN.json` and `vocabulary-NN.json` and `reading-NN.json` (a passage per set; 25 sets a file). A set is about ten questions on one topic at one level, tagged with the exams whose tests have tasks like it. It is plain text, written for Examelon (not copied from an exam or a book), and kept in git. There is nothing to upload to R2: sets have no audio.
+The `*.json` files here are the source of truth for the exercise sets: `grammar-NN.json` and `vocabulary-NN.json` , `reading-NN.json` (a passage per set; 25 sets a file) and `writing-NN.json` (one written task per set; a `WRITTEN_RESPONSE` item with `minWords`, `maxWords`, content points in `key.slots` and a model answer in `key.correct`). A set is about ten questions on one topic at one level, tagged with the exams whose tests have tasks like it. It is plain text, written for Examelon (not copied from an exam or a book), and kept in git. There is nothing to upload to R2: sets have no audio.
 
 Each question has an `engine` (`MULTIPLE_CHOICE`, `FILL_BLANKS`, `ORDERING`; `TRUE_FALSE_NG` and `MATCHING` are used by Reading), its `key` and an `explanation`. The key and explanation are **never sent to the app before the learner submits**. Typed gaps list every accepted answer; ordering lists the right order of the piece ids (more accepted orders can go in `key.slots`).
 
@@ -12,7 +12,7 @@ Review the content before you publish: a wrong key hurts a learner who trusts it
 
 Imports are all-or-nothing and idempotent: importing again updates a set and keeps its status. New sets start as **drafts**.
 
-- **From the dashboard:** Features → Grammar, vocabulary & reading → Import JSON files (you can pick several).
+- **From the dashboard:** Features → Grammar, vocabulary, reading & writing → Import JSON files (you can pick several).
 - **From a script**, with the import token (the same `LISTENING_IMPORT_TOKEN_SHA256` setting as the other features):
 
 ```sh

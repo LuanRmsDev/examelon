@@ -17,6 +17,7 @@ object ExerciseScoring {
             ExerciseEngine.FILL_BLANKS -> ListeningScoring.score(ListeningEngine.FILL_BLANKS, key, answer, maxScore)
             ExerciseEngine.MATCHING -> ListeningScoring.score(ListeningEngine.MATCHING, key, answer, maxScore)
             ExerciseEngine.ORDERING -> ordering(key, answer, maxScore)
+            ExerciseEngine.WRITTEN_RESPONSE -> throw IllegalArgumentException("A written response is assessed with WritingScoring")
         }
 
     /** The accepted orders: the main one in [AnswerKey.correct], the others in [AnswerKey.slots] (one list each). */

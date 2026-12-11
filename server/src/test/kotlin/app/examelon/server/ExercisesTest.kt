@@ -155,6 +155,28 @@ class ExercisesTest {
     }
 
     @Test
+    fun aWrittenResponseIsAssessedByRulesAndTheKeyStaysHiddenUntilSubmit() = testApplication {
+        val essay = ItemFields(
+            "q1", ExerciseEngine.WRITTEN_RESPONSE, "Write about traffic.", minWords = 20, maxWords = 80, maxScore = 10,
+            key = AnswerKey(correct = listOf("A model answer."), slots = listOf(listOf("traffic", "cars"), listOf("pollution"))), explanation = "Tip.",
+        )
+        admin.save("a", null, null, SetFields("w1", "writing", "Traffic", "opinion_essay", "B2", listOf("ielts_academic"), items = listOf(essay)))
+        admin.setStatusBulk("a", null, listOf("w1"), "published")
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
+        val shown = client.get("/v1/exercises/sets/w1") { bearerAuth(token()) }.bodyAsText()
+        assertTrue("A model answer" !in shown && "pollution" !in shown, "the key must not be sent before submit")
+        val text = "Traffic is a problem in big cities. However, cars cause pollution, for example in the centre. Therefore, buses and trains should be cheaper because many people need them every day."
+        val request = ExerciseSubmit("practice", listOf(AnswerSubmission("q1", listOf(text))), 300)
+        val response = client.post("/v1/exercises/sets/w1/submit") { bearerAuth(token()); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(json.encodeToString(request)) }
+        val review = json.decodeFromString<ExerciseResult>(response.bodyAsText()).items.single()
+        assertTrue(review.earned >= 8.0, "earned ${review.earned}")
+        assertTrue(review.feedback.any { "covered every point" in it })
+        assertEquals(listOf("A model answer."), review.key.correct)
+        val empty = client.post("/v1/exercises/sets/w1/submit") { bearerAuth(token()); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(json.encodeToString(ExerciseSubmit("practice", emptyList()))) }
+        assertEquals(0.0, json.decodeFromString<ExerciseResult>(empty.bodyAsText()).items.single().earned)
+    }
+
+    @Test
     fun submitRefusesAnswersForOtherItemsAndDuplicates() = testApplication {
         load()
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }

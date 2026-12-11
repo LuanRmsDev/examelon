@@ -43,6 +43,7 @@ object ExerciseAnswers {
             answer.mapNotNull { id -> item.options.firstOrNull { it.id == id }?.text }.joinToString(", ")
         ExerciseEngine.ORDERING -> answer.mapNotNull { id -> item.options.firstOrNull { it.id == id }?.text }.joinToString(" ")
         ExerciseEngine.FILL_BLANKS -> answer.filter { it.isNotBlank() }.joinToString(" · ")
+        ExerciseEngine.WRITTEN_RESPONSE -> answer.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING ->
             answer.mapIndexedNotNull { i, id -> item.options.firstOrNull { it.id == id }?.let { "${item.slotLabels.getOrNull(i).orEmpty()} → ${it.text}" } }.joinToString("; ")
     }
@@ -52,6 +53,7 @@ object ExerciseAnswers {
         ExerciseEngine.MULTIPLE_CHOICE, ExerciseEngine.TRUE_FALSE_NG -> describe(item, key.correct)
         ExerciseEngine.ORDERING -> describe(item, key.correct)
         ExerciseEngine.FILL_BLANKS -> key.slots.joinToString(" · ") { it.firstOrNull().orEmpty() }
+        ExerciseEngine.WRITTEN_RESPONSE -> key.correct.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING -> describe(item, key.slots.map { it.firstOrNull().orEmpty() })
     }
 }
