@@ -1,5 +1,8 @@
 package app.examelon.navigation
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -135,20 +138,20 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
             )
         }
 
-        composable<ListeningRoute> { entry ->
+        flow<ListeningRoute> { entry ->
             val route = entry.toRoute<ListeningRoute>()
             ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() })
         }
-        composable<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
-        composable<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
-        composable<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
-        composable<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
-        composable<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
-        composable<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
-        composable<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
-        composable<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
-        composable<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
-        composable<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
+        flow<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
+        flow<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
+        flow<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
+        flow<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
+        flow<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
+        flow<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
+        flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
+        flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
+        flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
+        flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->
             ComingSoonDialog(entry.toRoute<ComingSoonRoute>().name, onDismiss = { nav.popBackStack() })
@@ -160,6 +163,14 @@ private const val SlideMillis = 300
 
 private fun NavBackStackEntry.isTab() = destination.hasRoute<HomeRoute>() || destination.hasRoute<TestsRoute>() ||
     destination.hasRoute<PracticeRoute>() || destination.hasRoute<ProfileRoute>()
+
+/**
+ * A full-screen flow on top of the tabs. It paints the canvas itself: without an opaque background the screen underneath shows
+ * through while this one slides, and the two texts overlap.
+ */
+private inline fun <reified T : Any> NavGraphBuilder.flow(crossinline content: @Composable (NavBackStackEntry) -> Unit) {
+    composable<T> { entry -> Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) { content(entry) } }
+}
 
 /** A tab: the shell around the screen, no animation between tabs. */
 private inline fun <reified T : Any> NavGraphBuilder.tab(nav: NavHostController, tab: Tab, crossinline content: @Composable (NavBackStackEntry) -> Unit) {
