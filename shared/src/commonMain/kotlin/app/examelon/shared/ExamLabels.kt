@@ -23,3 +23,6 @@ fun examLabel(code: String): String = labels[code] ?: code.replace('_', ' ').upp
  */
 fun examLabels(codes: List<String>): List<String> =
     codes.map { if (it == "ielts_academic" || it == "ielts_general") "IELTS" else examLabel(it) }.distinct()
+
+/** Exams with a "listen and repeat what you heard" task: TOEFL iBT, PTE Academic (Repeat Sentence) and SVAR. */
+val LISTEN_REPEAT_EXAMS = listOf("toefl_ibt", "pte_academic", "svar")

@@ -16,6 +16,9 @@ import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 
@@ -31,6 +34,24 @@ fun ExamTag(text: String, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Text(text, style = Examelon.type.caption.copy(fontWeight = FontWeight.SemiBold), color = c.inkMuted)
+    }
+}
+
+/**
+ * "Prepares for" and the exams a practice task helps with, as tags. A few are shown and the rest counted, so it stays
+ * tidy on a phone. Shows nothing for an empty list.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PreparesFor(exams: List<String>, modifier: Modifier = Modifier, maxShown: Int = 4) {
+    if (exams.isEmpty()) return
+    val shown = exams.take(maxShown)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+        Text("Prepares for", style = Examelon.type.caption, color = Examelon.colors.inkMuted)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s1), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+            shown.forEach { ExamTag(it) }
+            if (exams.size > shown.size) ExamTag("+${exams.size - shown.size}")
+        }
     }
 }
 
