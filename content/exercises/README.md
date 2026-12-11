@@ -12,7 +12,7 @@ Review the content before you publish: a wrong key hurts a learner who trusts it
 
 Imports are all-or-nothing and idempotent: importing again updates a set and keeps its status. New sets start as **drafts**.
 
-- **From the dashboard:** Features → Grammar, vocabulary, reading & writing → Import JSON files (you can pick several).
+- **From the dashboard:** Features → Grammar, Vocabulary, Reading or Writing → Import JSON files (you can pick several).
 - **From a script**, with the import token (the same `LISTENING_IMPORT_TOKEN_SHA256` setting as the other features):
 
 ```sh

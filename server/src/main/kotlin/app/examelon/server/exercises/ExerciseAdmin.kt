@@ -22,13 +22,18 @@ private fun notFound(): Nothing = throw AdminException(HttpStatusCode.NotFound, 
  * Nothing is visible to learners until a set is published.
  */
 class ExerciseAdmin(private val repository: ExerciseRepository, private val audit: AuditLog) {
-    fun card(): FeatureCard {
+    /** One card for each skill: each feature is managed on its own screen. */
+    fun cards(): List<FeatureCard> {
         val rows = repository.allRows()
-        return FeatureCard(
-            "exercises", "Grammar, vocabulary, reading & writing",
-            "Sets of questions on one topic or one text: multiple choice, typed gaps, matching, true/false/not given and word order. Scored by the app and the server.",
-            "Grammar", rows.size, rows.count { it.status == "published" },
-        )
+        return listOf(
+            Triple(ExerciseSkill.GRAMMAR, "Grammar", "Short sets on one grammar topic: multiple choice, typed gaps and word order. Scored by the app and the server."),
+            Triple(ExerciseSkill.VOCABULARY, "Vocabulary", "Words, phrases and collocations: multiple choice, typed answers and word formation."),
+            Triple(ExerciseSkill.READING, "Reading", "Passages with questions: multiple choice, true/false/not given, matching headings, gap fill, cloze and sentence order."),
+            Triple(ExerciseSkill.WRITING, "Writing", "Writing tasks for every exam: essays, letters, summaries, table descriptions. Rule-based feedback and a model answer."),
+        ).map { (skill, name, description) ->
+            val mine = rows.filter { it.skill == skill }
+            FeatureCard(skill.wire, name, description, name, mine.size, mine.count { it.status == "published" })
+        }
     }
 
     fun sets(): List<ExerciseSetRowDto> {

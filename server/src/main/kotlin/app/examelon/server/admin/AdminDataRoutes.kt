@@ -34,7 +34,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
-    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card(), d.exercises?.card())) } }
+    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card()) + d.exercises?.cards().orEmpty()) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
     get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 

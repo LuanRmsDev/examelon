@@ -12,7 +12,7 @@ const TOPIC = /^[a-z0-9_]{1,40}$/;
 export function exercisesViews({ h, api, shell, toast, dialog, select, route }) {
   const label = (list, value) => (list.find(([v]) => v === value) || [value, value])[1];
   const field = (text, input, hint) => h('label', {}, text, input, hint ? h('span', { class: 'small muted', text: hint }) : null);
-  const crumbs = (...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/exercises', text: 'Grammar, vocabulary, reading & writing' }), parts.map((p) => [' / ', p]));
+  const crumbs = (skill, ...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/' + skill, text: label(SKILLS, skill) }), parts.map((p) => [' / ', p]));
 
   function statusSelect(item) {
     return h('select', { 'aria-label': 'Status of ' + item.id, onchange: async (e) => {
@@ -65,15 +65,15 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
 
   const PAGE_SIZE = 50;
 
-  async function viewExercises() {
+  async function viewExercises(skill) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
-    const sets = await api('/exercises/sets');
-    const filter = { skill: '', level: '', status: '', q: '', page: 1 };
+    const sets = (await api('/exercises/sets')).filter((s) => s.skill === skill);
+    const filter = { level: '', status: '', q: '', page: 1 };
     const body = h('section', { class: 'card' });
     const tile = (value, text) => h('div', { class: 'tile' }, h('b', { text: value }), h('span', { text }));
     const published = sets.filter((s) => s.status === 'published');
 
-    const matches = () => sets.filter((s) => (!filter.skill || s.skill === filter.skill) && (!filter.level || s.level === filter.level)
+    const matches = () => sets.filter((s) => (!filter.level || s.level === filter.level)
       && (!filter.status || s.status === filter.status) && (!filter.q || (s.id + ' ' + s.title + ' ' + s.topic).toLowerCase().includes(filter.q)));
 
     async function bulk(ids, status) {
@@ -91,13 +91,12 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
       filter.page = Math.min(filter.page, pages);
       const shown = all.slice((filter.page - 1) * PAGE_SIZE, filter.page * PAGE_SIZE);
       const rows = shown.map((s) => h('tr', { class: s.status === 'published' ? '' : 'off' },
-        h('td', { class: 'mono', text: s.id }), h('td', { class: 'sentence', text: s.title }), h('td', { text: label(SKILLS, s.skill) }),
-        h('td', { text: s.topic }), h('td', { text: s.level }), h('td', { text: s.itemCount }), h('td', { text: s.attempts }),
+        h('td', { class: 'mono', text: s.id }), h('td', { class: 'sentence', text: s.title }), h('td', { text: s.topic }), h('td', { text: s.level }), h('td', { text: s.itemCount }), h('td', { text: s.attempts }),
         h('td', {}, statusSelect(s)),
         h('td', { class: 'actions' },
-          h('a', { class: 'btn small', href: '#/exercises/set/' + s.id, text: 'Open' }),
+          h('a', { class: 'btn small', href: '#/' + skill + '/set/' + s.id, text: 'Open' }),
           h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete(s) }))));
-      const head = ['Id', 'Title', 'Skill', 'Topic', 'Level', 'Items', 'Attempts', 'Status', ''];
+      const head = ['Id', 'Title', 'Topic', 'Level', 'Items', 'Attempts', 'Status', ''];
       const drafts = all.filter((s) => s.status === 'draft' || s.status === 'in_review');
       const bar = h('div', { class: 'row between' },
         h('span', { class: 'muted small', text: all.length + ' sets match · page ' + filter.page + ' of ' + pages }),
@@ -115,8 +114,6 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
           text: sets.length ? 'No sets match.' : 'No sets yet. Import the files in content/exercises, or create one.' }))))));
     }
 
-    const skillFilter = select('Skill', [['', 'All skills'], ...SKILLS], '');
-    skillFilter.addEventListener('change', () => { filter.skill = skillFilter.value; filter.page = 1; draw(); });
     const levelFilter = select('Level', [['', 'All levels'], ...LEVELS.map((l) => [l, l])], '');
     levelFilter.addEventListener('change', () => { filter.level = levelFilter.value; filter.page = 1; draw(); });
     const statusFilter = select('Status', [['', 'Any status'], ...STATUSES], '');
@@ -124,14 +121,14 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
     const search = h('input', { type: 'search', placeholder: 'Search id, title or topic', 'aria-label': 'Search sets', oninput: (e) => { filter.q = e.target.value.trim().toLowerCase(); filter.page = 1; draw(); } });
     draw();
     shell('features',
-      h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Grammar, vocabulary, reading & writing'),
+      h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ' + label(SKILLS, skill)),
       h('div', { class: 'row between' },
-        h('div', {}, h('h1', { text: 'Grammar, vocabulary, reading & writing' }), h('p', { class: 'muted', text: 'Sets of questions. Learners only see published sets.' })),
-        h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/exercises/set/new', text: 'New set' }))),
+        h('div', {}, h('h1', { text: label(SKILLS, skill) }), h('p', { class: 'muted', text: skill === 'writing' ? 'Writing tasks. Learners only see published tasks.' : 'Sets of questions. Learners only see published sets.' })),
+        h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/' + skill + '/set/new', text: skill === 'writing' ? 'New task' : 'New set' }))),
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(sets.length, 'Sets'), tile(published.length, 'Published'),
         tile(sets.reduce((n, s) => n + s.itemCount, 0), 'Items'), tile(published.reduce((n, s) => n + s.itemCount, 0), 'Items live'),
         tile(sets.reduce((n, s) => n + s.attempts, 0), 'Attempts'))),
-      h('div', { class: 'row' }, skillFilter, levelFilter, statusFilter, search),
+      h('div', { class: 'row' }, levelFilter, statusFilter, search),
       body);
   }
 
@@ -141,11 +138,11 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
     key: { correct: ['b'] }, explanation: 'With she, the verb takes -es.',
   }];
 
-  async function viewSetEditor(id) {
+  async function viewSetEditor(section, id) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
     const old = id ? await api('/exercises/sets/' + id) : null;
     const st = old ? { ...old, exams: old.exams.slice() }
-      : { id: '', skill: 'grammar', title: '', topic: '', level: 'B1', exams: [], instructions: '', passage: '', timeLimitSec: '', items: NEW_ITEMS, status: 'draft' };
+      : { id: '', skill: section, title: '', topic: '', level: 'B1', exams: [], instructions: '', passage: '', timeLimitSec: '', items: NEW_ITEMS, status: 'draft' };
     const error = h('div', { class: 'error', role: 'alert', hidden: true });
     const itemsBox = h('textarea', { rows: '24', spellcheck: 'false', class: 'mono', 'aria-label': 'Items as JSON', value: JSON.stringify(st.items, null, 2) });
     const passage = h('textarea', { rows: '8', value: st.passage || '', oninput: (e) => { st.passage = e.target.value; } });
@@ -167,7 +164,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
           passage: st.skill === 'reading' || st.skill === 'writing' ? (st.passage || '').trim() : null, timeLimitSec: st.timeLimitSec === '' || st.timeLimitSec == null ? null : Number(st.timeLimitSec), items };
         await api(old ? '/exercises/sets/' + st.id : '/exercises/sets', { method: old ? 'PUT' : 'POST', json: body });
         toast(st.id + (old ? ' saved' : ' created as a draft'));
-        location.hash = '#/exercises';
+        location.hash = '#/' + st.skill;
       } catch (err) { error.textContent = err.message; error.hidden = false; save.disabled = false; }
     } },
       h('section', { class: 'card' }, h('h2', { text: 'The set' }),
@@ -181,10 +178,10 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
         field('Passage (reading) or the text to answer (writing)', passage, 'The text the questions are about.')),
       h('section', { class: 'card' }, h('h2', { text: 'Exams this set prepares for' }), h('div', { class: 'stack' }, examBoxes)),
       h('section', { class: 'card' }, h('h2', { text: 'Items' }),
-        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING. The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
+        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE (minWords, maxWords, content points in key.slots, model answer in key.correct). The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
         itemsBox),
-      error, h('div', { class: 'row' }, save, h('a', { class: 'btn', href: '#/exercises', text: 'Cancel' })));
-    shell('features', crumbs(old ? 'Edit ' + old.id : 'New set'),
+      error, h('div', { class: 'row' }, save, h('a', { class: 'btn', href: '#/' + section, text: 'Cancel' })));
+    shell('features', crumbs(section, old ? 'Edit ' + old.id : 'New set'),
       h('div', {}, h('h1', { text: old ? 'Edit set' : 'New set' }),
         old ? h('p', { class: 'muted' }, 'Status: ' + label(STATUSES, old.status) + ' · change the status from the list.')
           : h('p', { class: 'muted', text: 'It starts as a draft. Read it through, then publish it from the list.' })),

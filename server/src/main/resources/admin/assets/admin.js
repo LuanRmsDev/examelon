@@ -192,10 +192,10 @@ async function route() {
       speakingScreens ||= speakingViews({ h, api, shell, toast, dialog, select, route });
       if (tab === 'prompt') await speakingScreens.viewPromptEditor(third === 'new' ? null : third);
       else await speakingScreens.viewSpeaking();
-    } else if (section === 'exercises') {
+    } else if (['grammar', 'vocabulary', 'reading', 'writing'].includes(section)) {
       exercisesScreens ||= exercisesViews({ h, api, shell, toast, dialog, select, route });
-      if (tab === 'set') await exercisesScreens.viewSetEditor(third === 'new' ? null : third);
-      else await exercisesScreens.viewExercises();
+      if (tab === 'set') await exercisesScreens.viewSetEditor(section, third === 'new' ? null : third);
+      else await exercisesScreens.viewExercises(section);
     } else if (section === 'listen-repeat') await viewListenRepeat(tab === 'upload' ? 'upload' : 'clips');
     else if (section === 'system') await viewSystem();
     else if (section === 'audit') await viewAudit();
