@@ -142,7 +142,7 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
 
       body.replaceChildren(bar, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
         h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted',
-          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/*.json, or create one.' })))))), h('div', { class: 'row' }, pager()));
+          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/*.json, or create one.' }))))), h('div', { class: 'row' }, pager()));
     }
 
     const taskFilter = select('Task', [['', 'All tasks'], ...TASKS], '');
