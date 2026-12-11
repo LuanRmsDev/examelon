@@ -123,7 +123,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
 
       body.replaceChildren(bar, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
         h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted',
-          text: sets.length ? 'No sets match.' : 'No sets yet. Import the files in content/exercises, or create one.' })))))), h('div', { class: 'row' }, pager()));
+          text: sets.length ? 'No sets match.' : 'No sets yet. Import the files in content/exercises, or create one.' }))))), h('div', { class: 'row' }, pager()));
     }
 
     const levelFilter = select('Level', [['', 'All levels'], ...LEVELS.map((l) => [l, l])], '');
