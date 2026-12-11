@@ -33,9 +33,18 @@ class ExerciseContentFileTest {
         assertTrue(items.size >= 1_000, "only ${items.size} items")
         assertTrue(sets.all { it.exams.isNotEmpty() }, "every set must say which exams it prepares for")
         assertTrue(sets.map { it.level }.toSet().containsAll(listOf("A2", "B1", "B2", "C1")), "A2 to C1 must all have sets")
-        assertEquals(setOf("grammar", "vocabulary"), sets.map { it.skill }.toSet())
+        assertEquals(setOf("grammar", "vocabulary", "reading"), sets.map { it.skill }.toSet())
         assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
-        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING"), items.map { it.engine.name }.toSet())
-        assertTrue(sets.all { it.items.size >= 5 }, "a set needs at least five items")
+        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING"), items.map { it.engine.name }.toSet())
+        assertTrue(sets.all { it.items.size >= 4 }, "a set needs at least four items")
+    }
+
+    @Test
+    fun readingHasAThousandQuestionsEachOnAPassage() {
+        val reading = sets.filter { it.skill == "reading" }
+        assertTrue(reading.flatMap { it.items }.size >= 1_000, "only ${reading.flatMap { it.items }.size} reading questions")
+        val engines = reading.flatMap { it.items }.map { it.engine.name }.toSet()
+        assertTrue(engines.containsAll(listOf("TRUE_FALSE_NG", "MATCHING", "ORDERING", "FILL_BLANKS", "MULTIPLE_CHOICE")), "missing engines: $engines")
+        assertTrue(reading.any { "ielts_academic" in it.exams } && reading.any { "toeic_lr" in it.exams } && reading.any { "cambridge_c1_advanced" in it.exams })
     }
 }

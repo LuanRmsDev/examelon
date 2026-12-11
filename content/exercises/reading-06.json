@@ -1,0 +1,3953 @@
+{
+ "sets": [
+  {
+   "id": "read-work-product-recall",
+   "skill": "reading",
+   "title": "Safety notice",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Brightway Appliances is recalling the model K9 kettle sold between January and March after reports that the lid can overheat. No injuries have been reported, but customers are advised to stop using the kettle immediately. Customers can return the kettle to the shop where they bought it for a full refund or a free replacement with a redesigned lid. Proof of purchase is not required. For more information, call the helpline on 0800 555 0199, open from 8 a.m. to 8 p.m.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the kettle being recalled?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The lid can overheat."
+      },
+      {
+       "id": "b",
+       "text": "The handle breaks."
+      },
+      {
+       "id": "c",
+       "text": "It is too noisy."
+      },
+      {
+       "id": "d",
+       "text": "It leaks."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The lid may overheat."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Several people have been injured.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "No injuries have been reported."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Customers need a receipt to return the kettle.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Proof of purchase is not required."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What can customers choose?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A repair visit"
+      },
+      {
+       "id": "b",
+       "text": "A discount"
+      },
+      {
+       "id": "c",
+       "text": "A refund or a replacement"
+      },
+      {
+       "id": "d",
+       "text": "A voucher"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A full refund or free replacement."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The helpline opens at 8 ___.",
+     "key": {
+      "slots": [
+       [
+        "a.m."
+       ]
+      ]
+     },
+     "explanation": "Open from 8 a.m."
+    }
+   ]
+  },
+  {
+   "id": "read-work-training-course",
+   "skill": "reading",
+   "title": "Training announcement",
+   "topic": "workplace_documents",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "All new employees are invited to a half-day training session on workplace safety. The session will take place in Meeting Room 3 on Thursday 12 September from 9 a.m. to 1 p.m. Coffee and sandwiches will be provided. Attendance is compulsory, and employees who cannot attend must contact Training Coordinator Paula Reyes before Monday to arrange another date. Participants will receive a certificate at the end of the session.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who must attend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "New employees"
+      },
+      {
+       "id": "b",
+       "text": "Only supervisors"
+      },
+      {
+       "id": "c",
+       "text": "All managers"
+      },
+      {
+       "id": "d",
+       "text": "Visitors"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "New employees are invited and attendance is compulsory."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who should be contacted if someone cannot attend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The receptionist"
+      },
+      {
+       "id": "b",
+       "text": "A manager"
+      },
+      {
+       "id": "c",
+       "text": "The cook"
+      },
+      {
+       "id": "d",
+       "text": "Paula Reyes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The training coordinator."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Lunch is provided.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Coffee and sandwiches are provided."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Participants receive a certificate.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "At the end of the session."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The session is in Meeting Room ___.",
+     "key": {
+      "slots": [
+       [
+        "3",
+        "three"
+       ]
+      ]
+     },
+     "explanation": "Meeting Room 3."
+    }
+   ]
+  },
+  {
+   "id": "read-work-customer-survey",
+   "skill": "reading",
+   "title": "Customer feedback summary",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Our recent survey of 500 customers shows that 82% are satisfied with the quality of our products, up from 75% last year. However, only 54% are happy with delivery times, and complaints about late deliveries have doubled. Customers who contacted our helpline rated the staff highly, with an average score of 4.6 out of 5. Based on these findings, we recommend improving the delivery process as the first priority, and we propose to hire two more drivers by the end of the year.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the company's first priority?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Closing the helpline"
+      },
+      {
+       "id": "b",
+       "text": "Raising prices"
+      },
+      {
+       "id": "c",
+       "text": "Improving delivery"
+      },
+      {
+       "id": "d",
+       "text": "Changing products"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Delivery is the first priority."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Satisfaction with product quality has increased.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "From 75% to 82%."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Complaints about late delivery have halved.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They have doubled."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The helpline staff scored an average of 4.6 out of ___.",
+     "key": {
+      "slots": [
+       [
+        "5",
+        "five"
+       ]
+      ]
+     },
+     "explanation": "The scale is out of 5."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the company propose?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To end the survey"
+      },
+      {
+       "id": "b",
+       "text": "To hire two more drivers"
+      },
+      {
+       "id": "c",
+       "text": "To close warehouses"
+      },
+      {
+       "id": "d",
+       "text": "To lower prices"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It plans two drivers."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The survey included 5,000 customers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It included 500."
+    }
+   ]
+  },
+  {
+   "id": "read-work-relocation",
+   "skill": "reading",
+   "title": "Office relocation letter",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current address. Our telephone numbers and email addresses will stay the same. During the move on 30 and 31 October, the office will be closed, but we will check emails twice a day. Parking is available behind the new building, and the nearest station is two blocks away. We look forward to welcoming you.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When will the office move?",
+     "options": [
+      {
+       "id": "a",
+       "text": "On 30 October"
+      },
+      {
+       "id": "b",
+       "text": "On 2 November"
+      },
+      {
+       "id": "c",
+       "text": "On 31 October"
+      },
+      {
+       "id": "d",
+       "text": "In December"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The new office opens on 2 November."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What stays the same?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The address"
+      },
+      {
+       "id": "b",
+       "text": "The opening hours"
+      },
+      {
+       "id": "c",
+       "text": "The staff"
+      },
+      {
+       "id": "d",
+       "text": "Phone numbers and emails"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Phone and email stay the same."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The new office is far from the old one.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is five minutes away."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The office is open on 30 October.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is closed on 30 and 31 October."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Parking is behind the new ___.",
+     "key": {
+      "slots": [
+       [
+        "building"
+       ]
+      ]
+     },
+     "explanation": "Parking is behind the building."
+    }
+   ]
+  },
+  {
+   "id": "read-work-contract-terms",
+   "skill": "reading",
+   "title": "Employment contract extract",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The employee will work 38 hours a week, normally Monday to Friday. The first three months are a probationary period, during which either party may end the contract with one week's notice. After probation, the notice period is one month. The employee is entitled to twenty-five days of paid holiday each year, in addition to public holidays. Any inventions made during working hours belong to the company. The employee must not work for a competitor for six months after leaving.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long is the probationary period?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Six months"
+      },
+      {
+       "id": "b",
+       "text": "One week"
+      },
+      {
+       "id": "c",
+       "text": "One month"
+      },
+      {
+       "id": "d",
+       "text": "Three months"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The first three months."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the notice period after probation?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One month"
+      },
+      {
+       "id": "b",
+       "text": "One week"
+      },
+      {
+       "id": "c",
+       "text": "Three months"
+      },
+      {
+       "id": "d",
+       "text": "Six months"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "One month."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Employees get twenty-five days of holiday plus public holidays.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Inventions made at work belong to the employee.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They belong to the company."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The employee must not work for a competitor for six ___ after leaving.",
+     "key": {
+      "slots": [
+       [
+        "months"
+       ]
+      ]
+     },
+     "explanation": "Six months."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How many hours does the employee work a week?",
+     "options": [
+      {
+       "id": "a",
+       "text": "25"
+      },
+      {
+       "id": "b",
+       "text": "38"
+      },
+      {
+       "id": "c",
+       "text": "40"
+      },
+      {
+       "id": "d",
+       "text": "35"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "38 hours."
+    }
+   ]
+  },
+  {
+   "id": "read-work-newsletter-award",
+   "skill": "reading",
+   "title": "Company newsletter",
+   "topic": "workplace_documents",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Congratulations to our customer service team, who won the regional Service Excellence Award last week. The award recognises teams that achieve the highest customer satisfaction scores, and ours reached 96%. The team will receive a trophy and a day out, paid for by the company. Team leader Hannah Moore said she was proud of everyone and thanked customers for their feedback. The trophy will be displayed in the main reception from Monday.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the team win?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A holiday"
+      },
+      {
+       "id": "b",
+       "text": "A service award"
+      },
+      {
+       "id": "c",
+       "text": "A sales prize"
+      },
+      {
+       "id": "d",
+       "text": "A new office"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The Service Excellence Award."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The team's satisfaction score was 96%.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where will the trophy be displayed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At the customer's office"
+      },
+      {
+       "id": "b",
+       "text": "In the warehouse"
+      },
+      {
+       "id": "c",
+       "text": "In the main reception"
+      },
+      {
+       "id": "d",
+       "text": "In the canteen"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "In reception from Monday."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The team leader is Hannah ___.",
+     "key": {
+      "slots": [
+       [
+        "Moore"
+       ]
+      ]
+     },
+     "explanation": "Team leader Hannah Moore."
+    }
+   ]
+  },
+  {
+   "id": "read-work-flextime",
+   "skill": "reading",
+   "title": "Flexible working scheme",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Starting in January, employees may choose to start work between 7 and 10 a.m. and finish eight hours later, provided that everyone is present during core hours from 10 a.m. to 3 p.m. Employees may also work from home up to two days a week, with their manager's agreement. The trial will run for six months, after which the company will review productivity and employee satisfaction. Anyone who has concerns should contact Human Resources.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are the core hours?",
+     "options": [
+      {
+       "id": "a",
+       "text": "3 p.m. to 6 p.m."
+      },
+      {
+       "id": "b",
+       "text": "9 a.m. to 5 p.m."
+      },
+      {
+       "id": "c",
+       "text": "10 a.m. to 3 p.m."
+      },
+      {
+       "id": "d",
+       "text": "7 a.m. to 10 a.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Everyone must be present then."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long is the trial?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Three months"
+      },
+      {
+       "id": "b",
+       "text": "One year"
+      },
+      {
+       "id": "c",
+       "text": "Six months"
+      },
+      {
+       "id": "d",
+       "text": "One month"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The trial runs for six months."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Employees may work from home five days a week.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Up to two days."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Home working needs the manager's agreement.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "After the trial the company will review ___ and satisfaction.",
+     "key": {
+      "slots": [
+       [
+        "productivity"
+       ]
+      ]
+     },
+     "explanation": "Productivity and satisfaction."
+    }
+   ]
+  },
+  {
+   "id": "read-news-bike-lanes",
+   "skill": "reading",
+   "title": "New bike lanes",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The city council has approved plans to build forty kilometres of new bike lanes over the next three years. The project, which will cost twelve million euros, aims to persuade more people to cycle to work and school. Currently, only six per cent of journeys in the city are made by bicycle, compared with twenty-five per cent in neighbouring Aarhus. Some shop owners have objected, saying that removing parking spaces will reduce their customers. The council says that studies in other cities show that cyclists shop more often and spend as much as drivers.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the aim of the project?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To reduce taxes"
+      },
+      {
+       "id": "b",
+       "text": "To build more car parks"
+      },
+      {
+       "id": "c",
+       "text": "To close shops"
+      },
+      {
+       "id": "d",
+       "text": "To get more people to cycle"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "It aims to persuade more people to cycle."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The project will take three years.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Over the next three years."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Six per cent of journeys are by bicycle at present.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All shop owners support the plan.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Some have objected."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The project will cost twelve million ___.",
+     "key": {
+      "slots": [
+       [
+        "euros"
+       ]
+      ]
+     },
+     "explanation": "Twelve million euros."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the council say about cyclists?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They spend as much as drivers."
+      },
+      {
+       "id": "b",
+       "text": "They are rich."
+      },
+      {
+       "id": "c",
+       "text": "They cause accidents."
+      },
+      {
+       "id": "d",
+       "text": "They never shop."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Studies show they spend as much."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The council has already built the lanes.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Plans have only been approved."
+    }
+   ]
+  },
+  {
+   "id": "read-news-robot-teacher",
+   "skill": "reading",
+   "title": "Robots in the classroom",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A primary school in Leeds has begun using a small robot to help children who struggle with reading. The robot listens as pupils read aloud and gently corrects their mistakes, never showing impatience. Teachers report that shy children are more willing to read to the robot than to an adult or classmate. Nevertheless, the head teacher stresses that the robot is an assistant, not a replacement: it cannot judge understanding or encourage creativity. The pilot scheme will run for a year, after which the school will measure reading scores before deciding whether to buy more robots.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do shy children like the robot?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It tells jokes."
+      },
+      {
+       "id": "b",
+       "text": "It is bigger than them."
+      },
+      {
+       "id": "c",
+       "text": "They feel less judged."
+      },
+      {
+       "id": "d",
+       "text": "It gives prizes."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "They are more willing to read to it."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The robot is replacing teachers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The head teacher says it is an assistant."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The scheme is a pilot lasting a year.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The robot can encourage creativity.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It cannot."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The school will measure reading ___ after the scheme.",
+     "key": {
+      "slots": [
+       [
+        "scores"
+       ]
+      ]
+     },
+     "explanation": "Reading scores."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the school decide after the pilot?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Whether to open a library"
+      },
+      {
+       "id": "b",
+       "text": "Whether to buy more robots"
+      },
+      {
+       "id": "c",
+       "text": "Whether to close"
+      },
+      {
+       "id": "d",
+       "text": "Whether to change teachers"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Based on reading scores."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The school is in London.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is in Leeds."
+    }
+   ]
+  },
+  {
+   "id": "read-news-lost-dog",
+   "skill": "reading",
+   "title": "Dog returns after two years",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A dog that went missing two years ago has been reunited with its owners after a vet scanned its microchip. Bella, a brown terrier, disappeared from a garden in Bath in 2021. She was found last week wandering near a motorway, thin but healthy, about two hundred kilometres from home. The owners, the Hendersons, said they had almost given up hope. Animal charities are using the story to remind pet owners to keep their contact details up to date, as microchips are useless if the information is out of date.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How was Bella identified?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By her bark"
+      },
+      {
+       "id": "b",
+       "text": "By her collar"
+      },
+      {
+       "id": "c",
+       "text": "By a photograph"
+      },
+      {
+       "id": "d",
+       "text": "By her microchip"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A vet scanned her microchip."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bella was found near a motorway.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bella was in very bad health.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "She was thin but healthy."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Bella disappeared from a garden in ___.",
+     "key": {
+      "slots": [
+       [
+        "Bath"
+       ]
+      ]
+     },
+     "explanation": "The garden was in Bath."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do animal charities advise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Buy more dogs"
+      },
+      {
+       "id": "b",
+       "text": "Use collars"
+      },
+      {
+       "id": "c",
+       "text": "Avoid motorways"
+      },
+      {
+       "id": "d",
+       "text": "Keep contact details up to date"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Microchip information must be current."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The owners never lost hope.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They had almost given up hope."
+    }
+   ]
+  },
+  {
+   "id": "read-news-cafe-closes",
+   "skill": "reading",
+   "title": "Famous café closes",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "After sixty years, the Corner Café on High Street will close its doors at the end of the month. The owner, Rita Moss, 72, says she is ready to retire. The café, known for its homemade apple pie, has been a meeting place for generations of local families. Regular customers have been leaving flowers and cards, and a petition to save it has collected nearly two thousand signatures. However, Ms Moss says her decision is final, and the building will be sold to a developer who plans to open a bank.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the café closing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It lost money."
+      },
+      {
+       "id": "b",
+       "text": "The street is closing."
+      },
+      {
+       "id": "c",
+       "text": "It was damaged."
+      },
+      {
+       "id": "d",
+       "text": "The owner wants to retire."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Ms Moss is ready to retire."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The café is famous for its pizza.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is known for its apple pie."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A petition has been signed by nearly 2,000 people.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen to the building?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It will be demolished."
+      },
+      {
+       "id": "b",
+       "text": "It will be sold."
+      },
+      {
+       "id": "c",
+       "text": "It will be a museum."
+      },
+      {
+       "id": "d",
+       "text": "It will become a school."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It will be sold to a developer."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The café is on High ___.",
+     "key": {
+      "slots": [
+       [
+        "Street"
+       ]
+      ]
+     },
+     "explanation": "High Street."
+    }
+   ]
+  },
+  {
+   "id": "read-feature-marathon",
+   "skill": "reading",
+   "title": "Training for a first marathon",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Every year, thousands of people decide to run their first marathon, and many of them make the same mistake: they train too hard too soon. Coaches recommend a gradual plan of at least sixteen weeks, increasing weekly distance by no more than ten per cent. Rest days are just as important as running days, since muscles become stronger during recovery. Runners are also advised to practise eating and drinking during long runs, because what works at home may upset the stomach on race day. Above all, newcomers should aim to finish rather than to chase a fast time.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What common mistake do first-time runners make?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Training too hard too soon"
+      },
+      {
+       "id": "b",
+       "text": "Resting too much"
+      },
+      {
+       "id": "c",
+       "text": "Running too slowly"
+      },
+      {
+       "id": "d",
+       "text": "Eating too much"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The first sentence states it."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Coaches advise increasing distance by no more than ten per cent a week.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Rest days are a waste of time.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are just as important."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "A plan should last at least sixteen ___.",
+     "key": {
+      "slots": [
+       [
+        "weeks"
+       ]
+      ]
+     },
+     "explanation": "At least sixteen weeks."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the best goal for newcomers?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To win"
+      },
+      {
+       "id": "b",
+       "text": "To finish"
+      },
+      {
+       "id": "c",
+       "text": "To run fastest"
+      },
+      {
+       "id": "d",
+       "text": "To set a record"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Aim to finish."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The writer recommends trying new food on race day.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Practise eating during long runs beforehand."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Most marathon runners are over forty.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "read-news-heatwave",
+   "skill": "reading",
+   "title": "Heatwave brings warnings",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Health officials have issued a red alert as temperatures are expected to reach forty degrees this week, the highest ever recorded in the region. Elderly people, young children and those with heart conditions are most at risk and are advised to stay indoors between noon and 5 p.m. Schools will close early, and outdoor events have been cancelled. Hospitals are preparing for an increase in patients suffering from heat exhaustion. Meanwhile, farmers warn that the lack of rain could reduce this year's harvest by up to a fifth.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is most at risk?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Only farmers"
+      },
+      {
+       "id": "b",
+       "text": "Students"
+      },
+      {
+       "id": "c",
+       "text": "Workers outdoors"
+      },
+      {
+       "id": "d",
+       "text": "The elderly, young children and people with heart conditions"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The text names three groups."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The temperature will be the highest ever recorded there.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Schools will stay open all day.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They will close early."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "People should stay indoors between noon and ___ p.m.",
+     "key": {
+      "slots": [
+       [
+        "5",
+        "five"
+       ]
+      ]
+     },
+     "explanation": "Noon to 5 p.m."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What may happen to the harvest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It will stop"
+      },
+      {
+       "id": "b",
+       "text": "It could fall by a fifth"
+      },
+      {
+       "id": "c",
+       "text": "It will double"
+      },
+      {
+       "id": "d",
+       "text": "It will be unchanged"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "By up to a fifth."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hospitals expect fewer patients.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They expect more."
+    }
+   ]
+  },
+  {
+   "id": "read-feature-remote-work",
+   "skill": "reading",
+   "title": "The rise of remote work",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Before 2020, only about five per cent of employees in Europe regularly worked from home. Today the figure is closer to twenty-five per cent, and many companies have kept flexible policies. Supporters point to saved commuting time, lower office costs and greater freedom for workers. Critics, however, warn of isolation, blurred boundaries between work and private life, and fewer chances for junior staff to learn from colleagues. Some employers have settled on a hybrid model, with two or three days in the office. Surveys suggest that most employees prefer this arrangement to a full return or full remote work.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do most employees prefer?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Full-time office work"
+      },
+      {
+       "id": "b",
+       "text": "A hybrid model"
+      },
+      {
+       "id": "c",
+       "text": "Full remote work"
+      },
+      {
+       "id": "d",
+       "text": "Part-time work"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Surveys suggest hybrid is preferred."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Remote working has not changed since 2020.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It rose from 5% to about 25%."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Critics say junior staff may learn less.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They have fewer chances to learn."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Supporters mention saved ___ time.",
+     "key": {
+      "slots": [
+       [
+        "commuting"
+       ]
+      ]
+     },
+     "explanation": "Saved commuting time."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"hybrid\" mean here?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Some days at home, some in the office"
+      },
+      {
+       "id": "b",
+       "text": "Only weekends"
+      },
+      {
+       "id": "c",
+       "text": "All days at home"
+      },
+      {
+       "id": "d",
+       "text": "Only evenings"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Two or three days in the office."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text gives the exact number of remote workers in Spain.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No national figures are given."
+    }
+   ]
+  },
+  {
+   "id": "read-news-museum-theft",
+   "skill": "reading",
+   "title": "Museum reopens after theft",
+   "topic": "news_and_features",
+   "level": "C1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The Hallström Museum reopened yesterday, three months after the theft of a seventeenth-century portrait which the police believe was taken to order for a private collector. The painting has not been recovered, and the museum has since installed a new alarm system and doubled its night staff. Director Ingrid Falk acknowledged that security had been inadequate, though she insisted that the museum must remain open and welcoming. Visitors, who were allowed in free on the first day, were generally sympathetic, though several complained that the empty wall where the portrait had hung felt like a wound.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the director admit?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The museum is poor."
+      },
+      {
+       "id": "b",
+       "text": "Security had been inadequate."
+      },
+      {
+       "id": "c",
+       "text": "The theft was an accident."
+      },
+      {
+       "id": "d",
+       "text": "The painting was a copy."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She acknowledged inadequate security."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The painting has been recovered.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It has not been recovered."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Visitors paid on the first day.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Entry was free."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The police think the thief worked for a collector.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Taken to order for a private collector."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The museum has doubled its night ___.",
+     "key": {
+      "slots": [
+       [
+        "staff"
+       ]
+      ]
+     },
+     "explanation": "Doubled its night staff."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did several visitors feel about the empty wall?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It looked like a wound"
+      },
+      {
+       "id": "b",
+       "text": "It was beautiful"
+      },
+      {
+       "id": "c",
+       "text": "It was irrelevant"
+      },
+      {
+       "id": "d",
+       "text": "It was funny"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They compared it to a wound."
+    }
+   ]
+  },
+  {
+   "id": "read-feature-street-food",
+   "skill": "reading",
+   "title": "Street food around the world",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "From Mexican tacos to Thai noodles, street food feeds an estimated two and a half billion people every day. It is popular because it is cheap, quick and often cooked in front of the customer. For many families in developing countries, it is also a vital source of income, especially for women. Yet food safety is a concern, since stalls may lack running water or refrigeration. Governments in several Asian cities have responded with training courses and licensing schemes, aiming to protect customers without destroying the informal businesses that give street food its character.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is street food popular?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is only vegetarian."
+      },
+      {
+       "id": "b",
+       "text": "It is always healthy."
+      },
+      {
+       "id": "c",
+       "text": "It is only for tourists."
+      },
+      {
+       "id": "d",
+       "text": "It is cheap and quick."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Cheap, quick and cooked in front of customers."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Street food feeds billions every day.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "About 2.5 billion."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Food safety is not a concern.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is a concern."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Cities have introduced training courses and ___ schemes.",
+     "key": {
+      "slots": [
+       [
+        "licensing"
+       ]
+      ]
+     },
+     "explanation": "Training and licensing."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do governments want to avoid?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cheaper prices"
+      },
+      {
+       "id": "b",
+       "text": "Selling more food"
+      },
+      {
+       "id": "c",
+       "text": "Training"
+      },
+      {
+       "id": "d",
+       "text": "Destroying informal businesses"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They want to protect customers without that."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Street food is more popular in Asia than in Africa.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No comparison is given."
+    }
+   ]
+  },
+  {
+   "id": "read-news-local-election",
+   "skill": "reading",
+   "title": "Voters choose a new mayor",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Residents of Millbrook voted yesterday to elect a new mayor after the retirement of Tom Hale, who held the post for twelve years. Turnout was 58%, higher than in the last election. Sandra Kowalski won with 46% of the votes, and she promised to focus on improving public transport and building affordable homes. Her main rival, Peter Lang, congratulated her but said he would continue to campaign for a new sports centre. Ms Kowalski will take office on 1 January.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who won the election?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Nobody"
+      },
+      {
+       "id": "b",
+       "text": "Peter Lang"
+      },
+      {
+       "id": "c",
+       "text": "Tom Hale"
+      },
+      {
+       "id": "d",
+       "text": "Sandra Kowalski"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She won with 46%."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Tom Hale was mayor for twelve years.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The turnout was lower than in the last election.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It was higher."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Ms Kowalski will take office on 1 ___.",
+     "key": {
+      "slots": [
+       [
+        "January"
+       ]
+      ]
+     },
+     "explanation": "On 1 January."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the winner promise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Better transport and affordable homes"
+      },
+      {
+       "id": "b",
+       "text": "Lower taxes"
+      },
+      {
+       "id": "c",
+       "text": "More parking"
+      },
+      {
+       "id": "d",
+       "text": "A sports centre"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Public transport and affordable homes."
+    }
+   ]
+  },
+  {
+   "id": "read-feature-tea-history",
+   "skill": "reading",
+   "title": "A short history of tea",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Tea was first drunk in China more than two thousand years ago, originally as a medicine. It reached Europe in the seventeenth century, when Dutch traders began importing it, and it became fashionable in Britain after Catherine of Braganza introduced the habit to the royal court. High taxes encouraged smuggling, and in 1773 a protest against a tea tax in Boston became one of the sparks of the American Revolution. By the nineteenth century, large plantations in India and Sri Lanka had made tea cheap enough for ordinary households.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How was tea first used in China?",
+     "options": [
+      {
+       "id": "a",
+       "text": "As money"
+      },
+      {
+       "id": "b",
+       "text": "As food"
+      },
+      {
+       "id": "c",
+       "text": "As medicine"
+      },
+      {
+       "id": "d",
+       "text": "As perfume"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Originally as a medicine."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Dutch traders brought tea to Europe.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Tea was never taxed.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "High taxes encouraged smuggling."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Plantations in India and Sri Lanka made tea ___.",
+     "key": {
+      "slots": [
+       [
+        "cheap"
+       ]
+      ]
+     },
+     "explanation": "Tea became cheap."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happened in Boston in 1773?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A protest against a tea tax"
+      },
+      {
+       "id": "b",
+       "text": "A shipwreck"
+      },
+      {
+       "id": "c",
+       "text": "A tea festival"
+      },
+      {
+       "id": "d",
+       "text": "A tea factory opened"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The protest was a spark of the revolution."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Tea reached Britain before it reached the Netherlands.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "The order is not stated."
+    }
+   ]
+  },
+  {
+   "id": "read-news-space-tourism",
+   "skill": "reading",
+   "title": "Space tourism takes off",
+   "topic": "news_and_features",
+   "level": "C1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A decade ago, the idea of ordinary people paying to travel to space seemed fanciful. Today, several private firms offer short suborbital flights costing hundreds of thousands of dollars, and a few billionaires have bought seats on longer trips to orbit. Supporters claim that tourism will fund technology that makes space travel cheaper for everyone, much as early aviation did. Critics respond that the flights emit large amounts of carbon per passenger and serve only the very wealthy. The debate, they say, is less about science than about who should benefit from humanity's shared frontier.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do critics say about the flights?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are too short."
+      },
+      {
+       "id": "b",
+       "text": "They are unsafe."
+      },
+      {
+       "id": "c",
+       "text": "They are boring."
+      },
+      {
+       "id": "d",
+       "text": "They pollute and serve only the rich."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Large emissions and only the wealthy."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Suborbital flights are cheap.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They cost hundreds of thousands of dollars."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Supporters compare space tourism to early aviation.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The debate is about who should ___ from space.",
+     "key": {
+      "slots": [
+       [
+        "benefit"
+       ]
+      ]
+     },
+     "explanation": "Who should benefit."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do supporters expect?",
+     "options": [
+      {
+       "id": "a",
+       "text": "No more flights"
+      },
+      {
+       "id": "b",
+       "text": "Cheaper space travel in future"
+      },
+      {
+       "id": "c",
+       "text": "Free tickets"
+      },
+      {
+       "id": "d",
+       "text": "Moon cities"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Tourism will fund technology."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text names the company with the most customers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not named."
+    }
+   ]
+  },
+  {
+   "id": "read-news-library-closure",
+   "skill": "reading",
+   "title": "Village library saved",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The village library in Oakham, which was due to close in March, has been saved by a group of volunteers. Forty residents have agreed to run it in shifts so that it can stay open five days a week. The council will continue to pay for heating and electricity, while the volunteers will organise events such as reading groups for children. Library manager Jo Weston said that without the community's support the building would have been sold. The library will reopen next week with a party for everyone.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who saved the library?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A company"
+      },
+      {
+       "id": "b",
+       "text": "Volunteers"
+      },
+      {
+       "id": "c",
+       "text": "The council alone"
+      },
+      {
+       "id": "d",
+       "text": "The government"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A group of volunteers."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The library will be open seven days a week.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Five days a week."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The council still pays for heating.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Heating and electricity."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Forty ___ will run the library in shifts.",
+     "key": {
+      "slots": [
+       [
+        "residents"
+       ]
+      ]
+     },
+     "explanation": "Forty residents agreed."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen next week?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A closure"
+      },
+      {
+       "id": "b",
+       "text": "A sale"
+      },
+      {
+       "id": "c",
+       "text": "A reopening party"
+      },
+      {
+       "id": "d",
+       "text": "A strike"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "It reopens with a party."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-weekend",
+   "skill": "reading",
+   "title": "A weekend away",
+   "topic": "text_completion",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Last weekend we (1) ___ to the coast by train. The journey (2) ___ two hours, so we arrived before lunch. We (3) ___ at a small hotel near the beach. In the afternoon, the weather was sunny, (4) ___ we went swimming. In the evening we ate fish in a restaurant and (5) ___ a long walk by the sea.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "going"
+      },
+      {
+       "id": "b",
+       "text": "went"
+      },
+      {
+       "id": "c",
+       "text": "goes"
+      },
+      {
+       "id": "d",
+       "text": "go"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Past simple of go."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "take"
+      },
+      {
+       "id": "b",
+       "text": "took"
+      },
+      {
+       "id": "c",
+       "text": "taking"
+      },
+      {
+       "id": "d",
+       "text": "takes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The journey took two hours."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "stay"
+      },
+      {
+       "id": "b",
+       "text": "stays"
+      },
+      {
+       "id": "c",
+       "text": "staying"
+      },
+      {
+       "id": "d",
+       "text": "stayed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Past simple."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "but"
+      },
+      {
+       "id": "b",
+       "text": "so"
+      },
+      {
+       "id": "c",
+       "text": "because"
+      },
+      {
+       "id": "d",
+       "text": "or"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Result: sunny, so we swam."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "made"
+      },
+      {
+       "id": "b",
+       "text": "put"
+      },
+      {
+       "id": "c",
+       "text": "did"
+      },
+      {
+       "id": "d",
+       "text": "had"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Have a walk."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-new-job",
+   "skill": "reading",
+   "title": "A new job",
+   "topic": "text_completion",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Maria started a new job last month. She works (1) ___ a hospital in the city centre. Every morning she (2) ___ up at six and takes the bus (3) ___ work. She likes her colleagues, but the work is very (4) ___. In the evening she is often too tired (5) ___ cook, so she buys food on the way home.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "in"
+      },
+      {
+       "id": "b",
+       "text": "at on"
+      },
+      {
+       "id": "c",
+       "text": "to"
+      },
+      {
+       "id": "d",
+       "text": "by"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Work in a hospital."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "get"
+      },
+      {
+       "id": "b",
+       "text": "got"
+      },
+      {
+       "id": "c",
+       "text": "gets"
+      },
+      {
+       "id": "d",
+       "text": "getting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Present simple, she."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "on"
+      },
+      {
+       "id": "b",
+       "text": "to"
+      },
+      {
+       "id": "c",
+       "text": "at"
+      },
+      {
+       "id": "d",
+       "text": "in"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Go to work."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "tiring"
+      },
+      {
+       "id": "b",
+       "text": "tire"
+      },
+      {
+       "id": "c",
+       "text": "tires"
+      },
+      {
+       "id": "d",
+       "text": "tired of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "An adjective for the work."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "by"
+      },
+      {
+       "id": "b",
+       "text": "to"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "at"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Too tired to cook."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-city-visit",
+   "skill": "reading",
+   "title": "Visiting a new city",
+   "topic": "text_completion",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "When you visit a new city, it is a good idea to (1) ___ a map or download one to your phone. Most cities have tourist information offices, (2) ___ you can ask for free advice. If you want to save money, look (3) ___ day tickets for public transport. Walking is often the best way to see the sights, (4) ___ you should wear comfortable shoes. Finally, try local food: it is usually cheaper and more interesting (5) ___ the tourist restaurants.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "get"
+      },
+      {
+       "id": "b",
+       "text": "take on"
+      },
+      {
+       "id": "c",
+       "text": "keep up"
+      },
+      {
+       "id": "d",
+       "text": "put"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Get a map."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "where"
+      },
+      {
+       "id": "b",
+       "text": "what"
+      },
+      {
+       "id": "c",
+       "text": "whose"
+      },
+      {
+       "id": "d",
+       "text": "who"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A place where you can ask."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "to"
+      },
+      {
+       "id": "b",
+       "text": "at"
+      },
+      {
+       "id": "c",
+       "text": "with"
+      },
+      {
+       "id": "d",
+       "text": "for"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Look for day tickets."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "unless"
+      },
+      {
+       "id": "b",
+       "text": "but"
+      },
+      {
+       "id": "c",
+       "text": "although"
+      },
+      {
+       "id": "d",
+       "text": "so"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Contrast: but you should wear comfortable shoes."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "from"
+      },
+      {
+       "id": "b",
+       "text": "than"
+      },
+      {
+       "id": "c",
+       "text": "as"
+      },
+      {
+       "id": "d",
+       "text": "that"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Comparative: more interesting than."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-office-email",
+   "skill": "reading",
+   "title": "Office email (TOEIC style)",
+   "topic": "text_completion",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Mr Ruiz, thank you for your enquiry (1) ___ our conference rooms. The large room, (2) ___ holds up to eighty people, is available on 14 May. The price (3) ___ projector, screen and refreshments. We would be happy to arrange a visit if you (4) ___ like to see the room. Please let us know (5) ___ Friday, as other companies are also interested.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "about"
+      },
+      {
+       "id": "b",
+       "text": "on to"
+      },
+      {
+       "id": "c",
+       "text": "of"
+      },
+      {
+       "id": "d",
+       "text": "at"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Enquiry about something."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "who"
+      },
+      {
+       "id": "b",
+       "text": "where"
+      },
+      {
+       "id": "c",
+       "text": "whose"
+      },
+      {
+       "id": "d",
+       "text": "which"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A non-defining clause for a thing."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "includes"
+      },
+      {
+       "id": "b",
+       "text": "included to"
+      },
+      {
+       "id": "c",
+       "text": "includes of"
+      },
+      {
+       "id": "d",
+       "text": "including"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Present simple verb."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "did"
+      },
+      {
+       "id": "b",
+       "text": "would"
+      },
+      {
+       "id": "c",
+       "text": "will"
+      },
+      {
+       "id": "d",
+       "text": "have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Polite: if you would like."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "until to"
+      },
+      {
+       "id": "b",
+       "text": "at"
+      },
+      {
+       "id": "c",
+       "text": "on to"
+      },
+      {
+       "id": "d",
+       "text": "by"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "By Friday is a deadline."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-recycling-article",
+   "skill": "reading",
+   "title": "Recycling habits",
+   "topic": "text_completion",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Recycling has become part of everyday life in many countries, yet a surprising amount of waste still ends up (1) ___ the wrong bin. One reason (2) ___ that the rules vary from town to town. Experts say that clearer labels would (3) ___ a big difference. In some places, people (4) ___ fined if they put the wrong items in their bins. Although this may seem harsh, it has (5) ___ to a sharp rise in recycling rates.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "at"
+      },
+      {
+       "id": "b",
+       "text": "by"
+      },
+      {
+       "id": "c",
+       "text": "in"
+      },
+      {
+       "id": "d",
+       "text": "on"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "End up in a bin."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "are"
+      },
+      {
+       "id": "b",
+       "text": "has been"
+      },
+      {
+       "id": "c",
+       "text": "is"
+      },
+      {
+       "id": "d",
+       "text": "was being"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "One reason is."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "give"
+      },
+      {
+       "id": "b",
+       "text": "make"
+      },
+      {
+       "id": "c",
+       "text": "do"
+      },
+      {
+       "id": "d",
+       "text": "take"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Make a difference."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "were being"
+      },
+      {
+       "id": "b",
+       "text": "are"
+      },
+      {
+       "id": "c",
+       "text": "get to"
+      },
+      {
+       "id": "d",
+       "text": "have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Passive: are fined."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "resulted"
+      },
+      {
+       "id": "b",
+       "text": "caused"
+      },
+      {
+       "id": "c",
+       "text": "brought of"
+      },
+      {
+       "id": "d",
+       "text": "led"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Lead to."
+    }
+   ]
+  }
+ ]
+}

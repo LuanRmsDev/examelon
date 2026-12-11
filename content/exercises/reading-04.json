@@ -1,0 +1,3918 @@
+{
+ "sets": [
+  {
+   "id": "read-acad-microscope",
+   "skill": "reading",
+   "title": "The microscope and discovery",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "When Antonie van Leeuwenhoek, a Dutch cloth merchant, ground his own lenses in the 1670s, he did not set out to found a science. He wanted to examine the quality of thread. What he saw in a drop of pond water, however, astonished him: tiny living creatures, which he called \"animalcules\". The Royal Society in London was initially sceptical, but after its own members confirmed his observations, microscopy transformed biology. Two centuries later, it would help to establish that diseases are caused by microorganisms, overturning long-held beliefs.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did Leeuwenhoek use lenses?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To sell"
+      },
+      {
+       "id": "b",
+       "text": "To study germs"
+      },
+      {
+       "id": "c",
+       "text": "To examine thread"
+      },
+      {
+       "id": "d",
+       "text": "To teach"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Leeuwenhoek was a doctor.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "A cloth merchant."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Royal Society confirmed his observations.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "He called the creatures ___.",
+     "key": {
+      "slots": [
+       [
+        "animalcules"
+       ]
+      ]
+     },
+     "explanation": "Animalcules."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did microscopy later help to prove?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Thread is strong"
+      },
+      {
+       "id": "b",
+       "text": "Water is clean"
+      },
+      {
+       "id": "c",
+       "text": "The sun is a star"
+      },
+      {
+       "id": "d",
+       "text": "Diseases are caused by microorganisms"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Leeuwenhoek was English.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Dutch."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-lost-letter",
+   "skill": "reading",
+   "title": "The letter",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The envelope had been sitting behind the radiator for years, and when Clara finally pulled it out, the stamp was a currency that no longer existed. She hesitated. The handwriting was her grandmother's, and the address was her own, though she had moved away long before the letter could have arrived. Inside was a single sheet, folded in three. \"I never told you,\" it began, \"why I left the village.\" Clara sat on the floor, forgetting the boxes that still needed packing, and began to read.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who wrote the letter?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Clara's grandmother"
+      },
+      {
+       "id": "b",
+       "text": "A neighbour"
+      },
+      {
+       "id": "c",
+       "text": "A friend"
+      },
+      {
+       "id": "d",
+       "text": "Clara"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Her handwriting."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The letter had been delivered to Clara long ago.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It could not have arrived."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The stamp was from a currency that no longer exists.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The letter was found behind the ___.",
+     "key": {
+      "slots": [
+       [
+        "radiator"
+       ]
+      ]
+     },
+     "explanation": "Behind the radiator."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Clara do at the end?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Calls a friend"
+      },
+      {
+       "id": "b",
+       "text": "Leaves"
+      },
+      {
+       "id": "c",
+       "text": "She starts reading"
+      },
+      {
+       "id": "d",
+       "text": "Throws it away"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She sits and begins to read."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the mood of the passage?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bored"
+      },
+      {
+       "id": "b",
+       "text": "Mysterious"
+      },
+      {
+       "id": "c",
+       "text": "Angry"
+      },
+      {
+       "id": "d",
+       "text": "Funny"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A hidden secret."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-opinion-gap-year",
+   "skill": "reading",
+   "title": "The value of a gap year",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Many students now take a year off between school and university, and views on this are sharply divided. Some argue that travel and work experience make students more mature and more focused when they finally begin their studies. Others fear that a year away breaks the habit of learning and that some students never return. Having met both kinds, I am inclined to say that the outcome depends on the plan: those who set clear goals, such as learning a language or earning money for fees, nearly always benefit, whereas those who simply drift rarely do.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer think determines the outcome?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Age"
+      },
+      {
+       "id": "b",
+       "text": "Money"
+      },
+      {
+       "id": "c",
+       "text": "Having a clear plan"
+      },
+      {
+       "id": "d",
+       "text": "The country visited"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The writer thinks all gap years are wasted.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Depends on the plan."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Some fear students may not return to study.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Those who set clear goals nearly always ___.",
+     "key": {
+      "slots": [
+       [
+        "benefit"
+       ]
+      ]
+     },
+     "explanation": "Benefit."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"drift\" mean?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Study"
+      },
+      {
+       "id": "b",
+       "text": "Travel fast"
+      },
+      {
+       "id": "c",
+       "text": "Move without purpose"
+      },
+      {
+       "id": "d",
+       "text": "Work hard"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Without goals."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-r-storm",
+   "skill": "reading",
+   "title": "After the storm",
+   "topic": "narrative_and_opinion",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "By morning the village had assumed the faintly sheepish air of a place that has survived something and does not yet know what to make of it. Branches littered the lanes; the church clock, stopped at ten past three, would remain so until the repairer came. Nobody talked of the storm directly. Instead, neighbours who had barely exchanged a word in years stood at their gates comparing the damage with elaborate understatement, as though the real subject were something else entirely, a closeness that no one wished to name.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the village's mood the morning after?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Angry"
+      },
+      {
+       "id": "b",
+       "text": "Cheerful"
+      },
+      {
+       "id": "c",
+       "text": "Panicked"
+      },
+      {
+       "id": "d",
+       "text": "Quietly relieved and awkward"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Sheepish."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The church clock was working.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It had stopped at ten past three."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Neighbours compared damage.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"understatement\" suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They lied"
+      },
+      {
+       "id": "b",
+       "text": "They downplayed it"
+      },
+      {
+       "id": "c",
+       "text": "They shouted"
+      },
+      {
+       "id": "d",
+       "text": "They laughed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Elaborate understatement."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Branches littered the ___.",
+     "key": {
+      "slots": [
+       [
+        "lanes"
+       ]
+      ]
+     },
+     "explanation": "The lanes."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the \"real subject\" the writer hints at?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A feeling of closeness"
+      },
+      {
+       "id": "b",
+       "text": "Politics"
+      },
+      {
+       "id": "c",
+       "text": "The weather"
+      },
+      {
+       "id": "d",
+       "text": "The repair costs"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A closeness that no one wished to name."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-r-exam",
+   "skill": "reading",
+   "title": "The exam hall",
+   "topic": "narrative_and_opinion",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The silence in the hall was of the particular kind that only large numbers of people trying not to make noise can produce. Imran turned the paper over and felt, to his considerable surprise, nothing at all. Weeks of dread had apparently exhausted themselves in advance. He read the first question twice, then a third time, and slowly understood that he knew the answer. A few rows ahead, someone began writing at once, a rapid scratching that, in other circumstances, would have unsettled him.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did Imran feel when he turned the paper over?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Terrified"
+      },
+      {
+       "id": "b",
+       "text": "Angry"
+      },
+      {
+       "id": "c",
+       "text": "Calm to his surprise"
+      },
+      {
+       "id": "d",
+       "text": "Excited"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He felt nothing at all."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Imran had not worried before the exam.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Weeks of dread."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "He knew the answer to the first question.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "He slowly understood it."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Someone ahead began ___ at once.",
+     "key": {
+      "slots": [
+       [
+        "writing"
+       ]
+      ]
+     },
+     "explanation": "Writing."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the final sentence suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He is jealous."
+      },
+      {
+       "id": "b",
+       "text": "Other people's speed no longer bothers him."
+      },
+      {
+       "id": "c",
+       "text": "He wants to leave."
+      },
+      {
+       "id": "d",
+       "text": "He is angry."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "In other circumstances it would have unsettled him."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Imran wrote the answer immediately.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not stated."
+    }
+   ]
+  },
+  {
+   "id": "read-order-b1-more",
+   "skill": "reading",
+   "title": "Order the sentences: more paragraphs",
+   "topic": "sentence_order",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "She was so happy that she almost cried."
+      },
+      {
+       "id": "p2",
+       "text": "When she arrived, the table was ready."
+      },
+      {
+       "id": "p3",
+       "text": "Jack wanted to surprise his mother."
+      },
+      {
+       "id": "p4",
+       "text": "Then he cooked her favourite meal."
+      },
+      {
+       "id": "p5",
+       "text": "He bought flowers on the way home."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p5",
+       "p4",
+       "p2",
+       "p1"
+      ]
+     },
+     "explanation": "A story in time order."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "It takes place every Saturday morning."
+      },
+      {
+       "id": "p2",
+       "text": "By lunchtime, most things are sold."
+      },
+      {
+       "id": "p3",
+       "text": "Our town has a weekly market."
+      },
+      {
+       "id": "p4",
+       "text": "There are also stalls with clothes and toys."
+      },
+      {
+       "id": "p5",
+       "text": "Farmers sell fresh vegetables and cheese."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p5",
+       "p4",
+       "p2"
+      ]
+     },
+     "explanation": "A description from general to specific."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Open the document you want to print."
+      },
+      {
+       "id": "p2",
+       "text": "First, check that the printer has paper."
+      },
+      {
+       "id": "p3",
+       "text": "Click on the print button."
+      },
+      {
+       "id": "p4",
+       "text": "Finally, collect the pages from the tray."
+      },
+      {
+       "id": "p5",
+       "text": "Then connect it to the computer."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p1",
+       "p3",
+       "p4"
+      ]
+     },
+     "explanation": "Instructions in order."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "It is flexible and often cheaper than classes."
+      },
+      {
+       "id": "p2",
+       "text": "However, students must be good at organising their time."
+      },
+      {
+       "id": "p3",
+       "text": "Online learning has become more popular."
+      },
+      {
+       "id": "p4",
+       "text": "Some also miss meeting other people."
+      },
+      {
+       "id": "p5",
+       "text": "A mixture of online and face-to-face study may be best."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p2",
+       "p4",
+       "p5"
+      ]
+     },
+     "explanation": "Topic, advantage, disadvantage, further problem, conclusion."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The council has promised better insulation next year."
+      },
+      {
+       "id": "p2",
+       "text": "Many pipes froze and burst."
+      },
+      {
+       "id": "p3",
+       "text": "Last winter was very cold in our region."
+      },
+      {
+       "id": "p4",
+       "text": "Some families were without water for days."
+      },
+      {
+       "id": "p5",
+       "text": "Plumbers were extremely busy for weeks."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p5",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "Problem, effect, consequence, response."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Now we perform at festivals every summer."
+      },
+      {
+       "id": "p2",
+       "text": "I joined a choir last year."
+      },
+      {
+       "id": "p3",
+       "text": "Soon I made friends with the other members."
+      },
+      {
+       "id": "p4",
+       "text": "At first I was shy about singing in front of others."
+      },
+      {
+       "id": "p5",
+       "text": "I would recommend it to anyone."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p1",
+       "p5"
+      ]
+     },
+     "explanation": "Personal story in time order."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Its founders still own a part of it."
+      },
+      {
+       "id": "p2",
+       "text": "It began by selling books online."
+      },
+      {
+       "id": "p3",
+       "text": "The company was founded in 1998 by two students."
+      },
+      {
+       "id": "p4",
+       "text": "Within five years it had added music and films."
+      },
+      {
+       "id": "p5",
+       "text": "Today it is one of the largest retailers in the world."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p4",
+       "p5",
+       "p1"
+      ]
+     },
+     "explanation": "History in time order."
+    }
+   ]
+  },
+  {
+   "id": "read-order-b2-more",
+   "skill": "reading",
+   "title": "Order the sentences: argument paragraphs",
+   "topic": "sentence_order",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Many people believe that money brings happiness."
+      },
+      {
+       "id": "p2",
+       "text": "Relationships and health have a far greater effect."
+      },
+      {
+       "id": "p3",
+       "text": "Research suggests that this is true only up to a point."
+      },
+      {
+       "id": "p4",
+       "text": "Once basic needs are met, extra income makes little difference."
+      },
+      {
+       "id": "p5",
+       "text": "Governments should therefore consider well-being as well as growth."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p4",
+       "p2",
+       "p5"
+      ]
+     },
+     "explanation": "Belief, qualification, detail, alternative, conclusion."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "They provide free internet access and a quiet place to study."
+      },
+      {
+       "id": "p2",
+       "text": "Councils say that they cannot afford to keep them open."
+      },
+      {
+       "id": "p3",
+       "text": "Yet libraries offer much more than books."
+      },
+      {
+       "id": "p4",
+       "text": "Public libraries are under threat in many towns."
+      },
+      {
+       "id": "p5",
+       "text": "Closing them would hurt the people who need them most."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p2",
+       "p3",
+       "p1",
+       "p5"
+      ]
+     },
+     "explanation": "Problem, reason, contrast, examples, conclusion."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Students often complain that exams create stress."
+      },
+      {
+       "id": "p2",
+       "text": "Early results suggest that pupils enjoy learning more."
+      },
+      {
+       "id": "p3",
+       "text": "This may lead to anxiety and poor sleep."
+      },
+      {
+       "id": "p4",
+       "text": "Some schools have therefore replaced tests with projects."
+      },
+      {
+       "id": "p5",
+       "text": "In some countries, pupils sit tests every week."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p5",
+       "p3",
+       "p4",
+       "p2"
+      ]
+     },
+     "explanation": "Complaint, example, effect, response, result."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Accidents involving pedestrians have also increased."
+      },
+      {
+       "id": "p2",
+       "text": "They are cheap, convenient and produce no exhaust fumes."
+      },
+      {
+       "id": "p3",
+       "text": "Many cities now require riders to park in marked areas."
+      },
+      {
+       "id": "p4",
+       "text": "However, they are often left lying on pavements."
+      },
+      {
+       "id": "p5",
+       "text": "The popularity of electric scooters has grown quickly in cities."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p2",
+       "p4",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "Topic, advantages, problem, further problem, response."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Some have also reintroduced animals into the wild."
+      },
+      {
+       "id": "p2",
+       "text": "Zoos have long been controversial."
+      },
+      {
+       "id": "p3",
+       "text": "Supporters point out that modern zoos protect endangered species."
+      },
+      {
+       "id": "p4",
+       "text": "The debate is likely to continue."
+      },
+      {
+       "id": "p5",
+       "text": "Critics argue that wild animals should not be kept in cages."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p3",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "Issue, criticism, defence, evidence, conclusion."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The way we shop for food is changing."
+      },
+      {
+       "id": "p2",
+       "text": "Supermarkets now offer home delivery."
+      },
+      {
+       "id": "p3",
+       "text": "Local shops, however, struggle to compete."
+      },
+      {
+       "id": "p4",
+       "text": "Many customers appreciate the time it saves."
+      },
+      {
+       "id": "p5",
+       "text": "Some have responded by creating their own websites."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p4",
+       "p3",
+       "p5"
+      ]
+     },
+     "explanation": "Change, example, benefit, problem, response."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Before its arrival, homes were lit by candles and lamps."
+      },
+      {
+       "id": "p2",
+       "text": "Rural areas, however, had to wait much longer."
+      },
+      {
+       "id": "p3",
+       "text": "Factories relied on water or steam power."
+      },
+      {
+       "id": "p4",
+       "text": "Few inventions have changed daily life as much as electricity."
+      },
+      {
+       "id": "p5",
+       "text": "By 1930, most cities had an electricity supply."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p3",
+       "p5",
+       "p2"
+      ]
+     },
+     "explanation": "Claim, before, before, change, contrast."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-parking-fines",
+   "skill": "reading",
+   "title": "Car park rules",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "This car park is for customers only. Parking is free for two hours, and then it costs two euros an hour. You must put your ticket on the front window. The car park closes at midnight, and cars left inside after that time will be moved. We are not responsible for valuables left in cars.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long is parking free?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Two hours"
+      },
+      {
+       "id": "b",
+       "text": "All day"
+      },
+      {
+       "id": "c",
+       "text": "Three hours"
+      },
+      {
+       "id": "d",
+       "text": "One hour"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Anyone can park here.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Customers only."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The car park closes at midnight.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "You must put your ticket on the front ___.",
+     "key": {
+      "slots": [
+       [
+        "window"
+       ]
+      ]
+     },
+     "explanation": "Front window."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happens to cars left after midnight?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are moved."
+      },
+      {
+       "id": "b",
+       "text": "They are sold."
+      },
+      {
+       "id": "c",
+       "text": "They are locked in."
+      },
+      {
+       "id": "d",
+       "text": "They are free."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Stated."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-hostel",
+   "skill": "reading",
+   "title": "Youth hostel",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Welcome to Seaview Hostel. Rooms have four or six beds, and bed sheets are included. The kitchen is open from 7 a.m. to 10 p.m., and you can cook your own food. Please wash your plates after use. Quiet time is from 11 p.m. to 7 a.m. Reception closes at midnight, so please tell us if you will arrive late.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When is quiet time?",
+     "options": [
+      {
+       "id": "a",
+       "text": "11 p.m. to 7 a.m."
+      },
+      {
+       "id": "b",
+       "text": "Midnight to 6 a.m."
+      },
+      {
+       "id": "c",
+       "text": "All day"
+      },
+      {
+       "id": "d",
+       "text": "10 p.m. to 8 a.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Guests can cook in the kitchen.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Sheets cost extra.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are included."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Reception closes at ___.",
+     "key": {
+      "slots": [
+       [
+        "midnight"
+       ]
+      ]
+     },
+     "explanation": "Midnight."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should guests do if they arrive late?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Tell the hostel"
+      },
+      {
+       "id": "b",
+       "text": "Sleep outside"
+      },
+      {
+       "id": "c",
+       "text": "Knock loudly"
+      },
+      {
+       "id": "d",
+       "text": "Call the police"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Stated."
+    }
+   ]
+  },
+  {
+   "id": "read-email-group-trip",
+   "skill": "reading",
+   "title": "Organising a trip",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Hi everyone, I'm organising a day trip to the mountains on Saturday 11 May. The coach will leave from the town square at 7.30 a.m. and return at about 8 p.m. The price is twenty-five euros, which covers transport and a guide, but not lunch. Please bring walking shoes and a waterproof jacket, as the weather can change quickly. If you would like to come, send me your name and the money by Friday 3 May. Places are limited to forty. Thanks, Pablo",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the price include?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Insurance"
+      },
+      {
+       "id": "b",
+       "text": "Transport and a guide"
+      },
+      {
+       "id": "c",
+       "text": "Equipment"
+      },
+      {
+       "id": "d",
+       "text": "Lunch"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The coach leaves at 7.30 p.m.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "7.30 a.m."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Participants must pay by 3 May.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The trip is limited to ___ people.",
+     "key": {
+      "slots": [
+       [
+        "forty",
+        "40"
+       ]
+      ]
+     },
+     "explanation": "Places are limited to forty."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why should people bring a waterproof jacket?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is a uniform."
+      },
+      {
+       "id": "b",
+       "text": "It is required by law."
+      },
+      {
+       "id": "c",
+       "text": "The weather can change quickly."
+      },
+      {
+       "id": "d",
+       "text": "It will rain for certain."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated."
+    }
+   ]
+  },
+  {
+   "id": "read-news-lighthouse-sale",
+   "skill": "reading",
+   "title": "Lighthouse for sale",
+   "topic": "news_and_features",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A lighthouse on the northern coast, which was decommissioned in 2005, has been put up for sale for 350,000 euros. The tower, built in 1871, is 28 metres tall and includes two keepers' cottages. Estate agents say that interest has been high, but warn that the building needs major repairs and that planning rules strictly limit any changes. Previous owners have used it as a guesthouse, but a local historical society hopes to buy it and open it to visitors. A fundraising campaign has so far collected 40,000 euros.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do estate agents warn?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is haunted"
+      },
+      {
+       "id": "b",
+       "text": "Prices will fall"
+      },
+      {
+       "id": "c",
+       "text": "Repairs and limits on changes"
+      },
+      {
+       "id": "d",
+       "text": "It is too small"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The lighthouse is still in use.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Decommissioned in 2005."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A local society wants to buy it.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The tower is ___ metres tall.",
+     "key": {
+      "slots": [
+       [
+        "28",
+        "twenty-eight"
+       ]
+      ]
+     },
+     "explanation": "28 metres."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much has the campaign collected?",
+     "options": [
+      {
+       "id": "a",
+       "text": "28,000 euros"
+      },
+      {
+       "id": "b",
+       "text": "4,000 euros"
+      },
+      {
+       "id": "c",
+       "text": "40,000 euros"
+      },
+      {
+       "id": "d",
+       "text": "350,000 euros"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The lighthouse has been used as a guesthouse.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-holiday-b2",
+   "skill": "reading",
+   "title": "Holiday plans",
+   "topic": "text_completion",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "This summer we have decided to (1) ___ a different kind of holiday. Instead of lying on a beach, we plan (2) ___ cycle along the coast for ten days. We have already booked small hotels, and we have been training (3) ___ several months to get fit. Friends have warned us that the hills can be (4) ___ tiring, but we are looking forward to the challenge. If it (5) ___ too hard, we will take a train for part of the route.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "go"
+      },
+      {
+       "id": "b",
+       "text": "do up"
+      },
+      {
+       "id": "c",
+       "text": "try"
+      },
+      {
+       "id": "d",
+       "text": "make"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Try a different holiday."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "on"
+      },
+      {
+       "id": "b",
+       "text": "to"
+      },
+      {
+       "id": "c",
+       "text": "of"
+      },
+      {
+       "id": "d",
+       "text": "for"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Plan to cycle."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "from"
+      },
+      {
+       "id": "b",
+       "text": "since"
+      },
+      {
+       "id": "c",
+       "text": "during"
+      },
+      {
+       "id": "d",
+       "text": "for"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "For several months."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "extremity"
+      },
+      {
+       "id": "b",
+       "text": "extremes"
+      },
+      {
+       "id": "c",
+       "text": "extreme"
+      },
+      {
+       "id": "d",
+       "text": "extremely"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "An adverb before the adjective."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "proves"
+      },
+      {
+       "id": "b",
+       "text": "is proving"
+      },
+      {
+       "id": "c",
+       "text": "will prove"
+      },
+      {
+       "id": "d",
+       "text": "proved"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "First conditional: present simple."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-museum-c1",
+   "skill": "reading",
+   "title": "A museum guide",
+   "topic": "text_completion",
+   "level": "C1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The museum's most famous exhibit, a bronze statue discovered by farmers in 1927, (1) ___ to be over two thousand years old. Experts (2) ___ that it was made by a Greek sculptor, although the evidence is not conclusive. The statue was (3) ___ damaged when it was found, and restoration took nearly a decade. It is now displayed in a case designed to protect it (4) ___ changes in temperature. Visitors are asked not to use flash photography, which can (5) ___ the surface.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "believes"
+      },
+      {
+       "id": "b",
+       "text": "is believed"
+      },
+      {
+       "id": "c",
+       "text": "has believing"
+      },
+      {
+       "id": "d",
+       "text": "believing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Passive: is believed to be."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "thought of"
+      },
+      {
+       "id": "b",
+       "text": "think"
+      },
+      {
+       "id": "c",
+       "text": "thinking"
+      },
+      {
+       "id": "d",
+       "text": "think of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Experts think that."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "badly"
+      },
+      {
+       "id": "b",
+       "text": "bad"
+      },
+      {
+       "id": "c",
+       "text": "worse"
+      },
+      {
+       "id": "d",
+       "text": "badness"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "An adverb: badly damaged."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "for"
+      },
+      {
+       "id": "b",
+       "text": "from"
+      },
+      {
+       "id": "c",
+       "text": "at"
+      },
+      {
+       "id": "d",
+       "text": "on"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Protect from."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "injure"
+      },
+      {
+       "id": "b",
+       "text": "ruin up"
+      },
+      {
+       "id": "c",
+       "text": "harm"
+      },
+      {
+       "id": "d",
+       "text": "hurt of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Flash can harm the surface."
+    }
+   ]
+  },
+  {
+   "id": "read-email-meeting-moved",
+   "skill": "reading",
+   "title": "Meeting moved",
+   "topic": "emails_and_letters",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Hi Tom, I'm sorry, but I can't come to the meeting on Tuesday because I have to visit a client in Leeds. Can we meet on Wednesday at 10 a.m. instead? If that is not possible, I'm free on Thursday afternoon. Please tell me which day is better for you. Thanks, Anna",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why can't Anna come on Tuesday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She has a class."
+      },
+      {
+       "id": "b",
+       "text": "She is ill."
+      },
+      {
+       "id": "c",
+       "text": "She is visiting a client."
+      },
+      {
+       "id": "d",
+       "text": "She is on holiday."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She has to visit a client in Leeds."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Anna suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Friday at noon"
+      },
+      {
+       "id": "b",
+       "text": "Wednesday at 10 a.m."
+      },
+      {
+       "id": "c",
+       "text": "Tuesday evening"
+      },
+      {
+       "id": "d",
+       "text": "Thursday morning"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She suggests Wednesday at 10 a.m."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Anna is free on Thursday afternoon.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "She says so."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Anna asks Tom which ___ is better.",
+     "key": {
+      "slots": [
+       [
+        "day"
+       ]
+      ]
+     },
+     "explanation": "She asks which day is better."
+    }
+   ]
+  },
+  {
+   "id": "read-email-order-delay",
+   "skill": "reading",
+   "title": "Delayed order",
+   "topic": "emails_and_letters",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Mr Silva, thank you for your order of the grey sofa. Unfortunately, the sofa is out of stock, and the new delivery will arrive on 12 March. We can deliver it to your home on 14 March. If you prefer, we can give you your money back. Please reply to this email to tell us what you would like. Best wishes, Lena, Customer Service",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is there a delay?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The sofa is out of stock."
+      },
+      {
+       "id": "b",
+       "text": "The address is wrong."
+      },
+      {
+       "id": "c",
+       "text": "The payment failed."
+      },
+      {
+       "id": "d",
+       "text": "The shop is closed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The text says it is out of stock."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When can the sofa be delivered?",
+     "options": [
+      {
+       "id": "a",
+       "text": "12 March"
+      },
+      {
+       "id": "b",
+       "text": "20 March"
+      },
+      {
+       "id": "c",
+       "text": "14 March"
+      },
+      {
+       "id": "d",
+       "text": "1 March"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Delivery is on 14 March."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Mr Silva can get his money back.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "A refund is offered."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Mr Silva must phone the shop.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "He should reply to the email."
+    }
+   ]
+  },
+  {
+   "id": "read-email-invite-party",
+   "skill": "reading",
+   "title": "Party invitation",
+   "topic": "emails_and_letters",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Hello everyone! I'm having a birthday party at my flat on Saturday 22 June at 7 p.m. There will be pizza, music and a cake. Please come if you can, and bring a friend. My flat is number 8, on the second floor. Tell me by Wednesday if you are coming, so I know how much food to buy. Love, Sofia",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When is the party?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Saturday at 7 p.m."
+      },
+      {
+       "id": "b",
+       "text": "Wednesday at 7 p.m."
+      },
+      {
+       "id": "c",
+       "text": "Sunday afternoon"
+      },
+      {
+       "id": "d",
+       "text": "Friday night"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It is on Saturday 22 June at 7 p.m."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should guests do by Wednesday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Buy a present"
+      },
+      {
+       "id": "b",
+       "text": "Pay Sofia"
+      },
+      {
+       "id": "c",
+       "text": "Bring food"
+      },
+      {
+       "id": "d",
+       "text": "Say if they are coming"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Sofia needs to know the numbers."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Guests can bring a friend.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Sofia says so."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Sofia lives on the second ___.",
+     "key": {
+      "slots": [
+       [
+        "floor"
+       ]
+      ]
+     },
+     "explanation": "The flat is on the second floor."
+    }
+   ]
+  },
+  {
+   "id": "read-letter-complaint-hotel",
+   "skill": "reading",
+   "title": "Letter of complaint",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Sir or Madam, I stayed at your hotel from 3 to 7 August. Unfortunately, my stay was not as pleasant as I had hoped. The air conditioning in my room did not work, and although I told reception on the first day, no one repaired it until the last evening. In addition, the breakfast was often cold. I would like a partial refund for the inconvenience. I look forward to hearing from you. Yours faithfully, J. Moreno",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What was the main problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The air conditioning was broken."
+      },
+      {
+       "id": "b",
+       "text": "The room was too small."
+      },
+      {
+       "id": "c",
+       "text": "The beds were uncomfortable."
+      },
+      {
+       "id": "d",
+       "text": "The hotel was noisy."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The air conditioning did not work."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer want?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An apology only"
+      },
+      {
+       "id": "b",
+       "text": "A new room"
+      },
+      {
+       "id": "c",
+       "text": "A free night"
+      },
+      {
+       "id": "d",
+       "text": "A partial refund"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The writer asks for a partial refund."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The problem was fixed on the first day.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It was repaired on the last evening."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The writer was happy with breakfast.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The breakfast was often cold."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The writer stayed from 3 to 7 ___.",
+     "key": {
+      "slots": [
+       [
+        "August"
+       ]
+      ]
+     },
+     "explanation": "The stay was in August."
+    }
+   ]
+  },
+  {
+   "id": "read-email-job-application",
+   "skill": "reading",
+   "title": "Job application",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Ms Clarke, I am writing to apply for the position of office assistant advertised on your website. I have two years' experience in a busy dental clinic, where I organised appointments and answered the phone. I am organised, reliable and good with people. I am available for an interview at any time and can start work in September. Please find my CV attached. Yours sincerely, David Ortiz",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What job is David applying for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Receptionist at a hotel"
+      },
+      {
+       "id": "b",
+       "text": "Manager"
+      },
+      {
+       "id": "c",
+       "text": "Office assistant"
+      },
+      {
+       "id": "d",
+       "text": "Dentist"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He applies for office assistant."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where did David see the advert?",
+     "options": [
+      {
+       "id": "a",
+       "text": "In a newspaper"
+      },
+      {
+       "id": "b",
+       "text": "At a school"
+      },
+      {
+       "id": "c",
+       "text": "On the website"
+      },
+      {
+       "id": "d",
+       "text": "On the radio"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The advertisement was on the website."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "David has no work experience.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "He has two years' experience."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "David can start in September.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "He says so."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is attached to the email?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A reference"
+      },
+      {
+       "id": "b",
+       "text": "His CV"
+      },
+      {
+       "id": "c",
+       "text": "A certificate"
+      },
+      {
+       "id": "d",
+       "text": "A photo"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "He attached his CV."
+    }
+   ]
+  },
+  {
+   "id": "read-email-supplier-price",
+   "skill": "reading",
+   "title": "Price change",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear customers, we are writing to inform you that from 1 July the price of our standard paper will rise by four per cent because of higher production costs. Orders placed before 30 June will be charged at the current price. We value your business and will keep other prices unchanged until the end of the year. If you wish to order a larger quantity at the current price, please contact your account manager this week.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the reason for the price rise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Higher production costs"
+      },
+      {
+       "id": "b",
+       "text": "A mistake"
+      },
+      {
+       "id": "c",
+       "text": "Lower demand"
+      },
+      {
+       "id": "d",
+       "text": "A new product"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Production costs have risen."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which orders keep the old price?",
+     "options": [
+      {
+       "id": "a",
+       "text": "All orders"
+      },
+      {
+       "id": "b",
+       "text": "Orders after 1 July"
+      },
+      {
+       "id": "c",
+       "text": "Orders placed before 30 June"
+      },
+      {
+       "id": "d",
+       "text": "Orders for other items"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Early orders keep the current price."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All prices will rise on 1 July.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Only standard paper rises."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Customers should contact their account ___.",
+     "key": {
+      "slots": [
+       [
+        "manager"
+       ]
+      ]
+     },
+     "explanation": "They contact the account manager."
+    }
+   ]
+  },
+  {
+   "id": "read-letter-friend-moving",
+   "skill": "reading",
+   "title": "A letter to a friend",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Katie, I hope you're well. I have some news: we're moving to Manchester in August because Paul has a new job there. I'm excited but also a bit nervous, as I won't know anyone. The new flat is bigger and has a garden, which the children will love. You must come and visit us in the autumn. I'll send you the address when we have it. Write soon! Love, Beth",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is Beth moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She is studying there."
+      },
+      {
+       "id": "b",
+       "text": "She wants a bigger town."
+      },
+      {
+       "id": "c",
+       "text": "Her husband has a new job."
+      },
+      {
+       "id": "d",
+       "text": "She likes the weather."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Paul has a new job there."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How does Beth feel?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Angry"
+      },
+      {
+       "id": "b",
+       "text": "Excited and nervous"
+      },
+      {
+       "id": "c",
+       "text": "Sad only"
+      },
+      {
+       "id": "d",
+       "text": "Bored"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She is excited but a bit nervous."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The new flat has a garden.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The text says so."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Beth has already sent the new address.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "She will send it later."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Beth wants Katie to visit in the ___.",
+     "key": {
+      "slots": [
+       [
+        "autumn"
+       ]
+      ]
+     },
+     "explanation": "She asks her to visit in the autumn."
+    }
+   ]
+  },
+  {
+   "id": "read-email-conference-registration",
+   "skill": "reading",
+   "title": "Conference registration",
+   "topic": "emails_and_letters",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Thank you for registering for the Digital Marketing Summit, which takes place on 18 and 19 October at the Grand Plaza Hotel. Your ticket gives you access to all talks and workshops, although places in the workshops are allocated on a first-come basis. To reserve a place, log in to your account by 5 October. Lunch is provided on both days, and the evening reception on the 18th is open to all delegates. Cancellations made before 1 October will be fully refunded.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How are workshop places given?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By company"
+      },
+      {
+       "id": "b",
+       "text": "By lottery"
+      },
+      {
+       "id": "c",
+       "text": "By price"
+      },
+      {
+       "id": "d",
+       "text": "First come, first served"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Allocated on a first-come basis."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happens if a delegate cancels on 30 September?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They lose the ticket."
+      },
+      {
+       "id": "b",
+       "text": "They get half back."
+      },
+      {
+       "id": "c",
+       "text": "They get a full refund."
+      },
+      {
+       "id": "d",
+       "text": "They pay a fee."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Before 1 October is fully refunded."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Lunch is provided on both days.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The text says so."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The evening reception is only for speakers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is open to all delegates."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must delegates do by 5 October to attend a workshop?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Call the hotel"
+      },
+      {
+       "id": "b",
+       "text": "Reserve a place in their account"
+      },
+      {
+       "id": "c",
+       "text": "Pay again"
+      },
+      {
+       "id": "d",
+       "text": "Send a form"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They must reserve in their account."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The summit takes place at the Grand ___ Hotel.",
+     "key": {
+      "slots": [
+       [
+        "Plaza"
+       ]
+      ]
+     },
+     "explanation": "The venue is the Grand Plaza Hotel."
+    }
+   ]
+  },
+  {
+   "id": "read-email-complaint-reply",
+   "skill": "reading",
+   "title": "Reply to a complaint",
+   "topic": "emails_and_letters",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Mr Wallace, thank you for contacting us about the faulty washing machine you bought on 3 May. We are sorry to hear that it stopped working after only two weeks. As the machine is still under guarantee, we will arrange for an engineer to visit you between 9 a.m. and 1 p.m. on Thursday. If the machine cannot be repaired, we will replace it. We apologise for the inconvenience. Yours sincerely, Customer Care",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the company do first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ask for a photo"
+      },
+      {
+       "id": "b",
+       "text": "Send a new machine"
+      },
+      {
+       "id": "c",
+       "text": "Give a refund"
+      },
+      {
+       "id": "d",
+       "text": "Send an engineer"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "An engineer will visit."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When will the machine be replaced?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Immediately"
+      },
+      {
+       "id": "b",
+       "text": "After a month"
+      },
+      {
+       "id": "c",
+       "text": "If it cannot be repaired"
+      },
+      {
+       "id": "d",
+       "text": "Never"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Replacement is the second option."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The washing machine worked for two months.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It stopped after two weeks."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The guarantee has ended.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is still under guarantee."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The engineer will come on ___.",
+     "key": {
+      "slots": [
+       [
+        "Thursday"
+       ]
+      ]
+     },
+     "explanation": "The visit is on Thursday."
+    }
+   ]
+  },
+  {
+   "id": "read-email-internal-announce",
+   "skill": "reading",
+   "title": "Staff announcement",
+   "topic": "emails_and_letters",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear colleagues, I am pleased to announce that Priya Nair will join us as head of finance on 1 September, replacing Henry Coates, who is retiring after twenty-two years with the company. Priya brings extensive experience from the banking sector and will be introduced to the team at the staff meeting on 2 September. Henry's farewell lunch will take place on Friday 29 August; if you would like to attend, please let Sarah know by Monday. Best regards, Jon Ellis, Managing Director",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is Henry leaving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He is retiring."
+      },
+      {
+       "id": "b",
+       "text": "He was promoted."
+      },
+      {
+       "id": "c",
+       "text": "He is moving abroad."
+      },
+      {
+       "id": "d",
+       "text": "He joined a bank."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He is retiring after twenty-two years."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where does Priya come from?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The banking sector"
+      },
+      {
+       "id": "b",
+       "text": "The government"
+      },
+      {
+       "id": "c",
+       "text": "A hospital"
+      },
+      {
+       "id": "d",
+       "text": "A school"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She has banking experience."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Priya will be introduced at a staff meeting.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "On 2 September."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The farewell lunch is on Monday.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is on Friday 29 August."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Staff who want to attend the lunch should tell ___.",
+     "key": {
+      "slots": [
+       [
+        "Sarah"
+       ]
+      ]
+     },
+     "explanation": "They should tell Sarah."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who wrote the email?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Priya"
+      },
+      {
+       "id": "b",
+       "text": "The managing director"
+      },
+      {
+       "id": "c",
+       "text": "Henry"
+      },
+      {
+       "id": "d",
+       "text": "Sarah"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It is signed Jon Ellis."
+    }
+   ]
+  },
+  {
+   "id": "read-letter-reference-request",
+   "skill": "reading",
+   "title": "Asking for a reference",
+   "topic": "emails_and_letters",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Professor Hughes, I hope you are well. I am applying for a master's degree in environmental science at the University of Bristol, and the application requires an academic reference. As you supervised my final-year project and know my work well, I wondered whether you would be willing to write one for me. The deadline is 15 March, and the university will contact you directly by email. I would be happy to send you my CV or a summary of my project if that would help. Thank you very much for considering my request.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the writer contacting Professor Hughes?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To ask for a reference"
+      },
+      {
+       "id": "b",
+       "text": "To invite him"
+      },
+      {
+       "id": "c",
+       "text": "To ask for a job"
+      },
+      {
+       "id": "d",
+       "text": "To complain"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The writer needs an academic reference."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who will contact the professor?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A company"
+      },
+      {
+       "id": "b",
+       "text": "A newspaper"
+      },
+      {
+       "id": "c",
+       "text": "The university"
+      },
+      {
+       "id": "d",
+       "text": "The writer's family"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The university will email him directly."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The deadline is in March.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "It is 15 March."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The writer will send the reference.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The professor writes it and the university contacts him."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The writer wants to study environmental ___.",
+     "key": {
+      "slots": [
+       [
+        "science"
+       ]
+      ]
+     },
+     "explanation": "The master's is in environmental science."
+    }
+   ]
+  },
+  {
+   "id": "read-email-flight-change",
+   "skill": "reading",
+   "title": "Flight change",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear passenger, your flight BA204 to Madrid on 6 June has been moved from 9.15 a.m. to 11.40 a.m. because of a problem with the aircraft. You do not need to do anything, as your seat remains the same. If the new time is not suitable, you can change to another date free of charge or ask for a full refund within thirty days. We are very sorry for the inconvenience and thank you for your patience.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why was the flight moved?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A problem with the aircraft"
+      },
+      {
+       "id": "b",
+       "text": "Bad weather"
+      },
+      {
+       "id": "c",
+       "text": "A lack of passengers"
+      },
+      {
+       "id": "d",
+       "text": "A strike"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The reason is an aircraft problem."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the new departure time?",
+     "options": [
+      {
+       "id": "a",
+       "text": "9.15 a.m."
+      },
+      {
+       "id": "b",
+       "text": "11.40 a.m."
+      },
+      {
+       "id": "c",
+       "text": "11.15 a.m."
+      },
+      {
+       "id": "d",
+       "text": "9.40 a.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The flight now leaves at 11.40."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Passengers must choose a new seat.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The seat remains the same."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Passengers can ask for a refund.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Within thirty days."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The flight goes to ___.",
+     "key": {
+      "slots": [
+       [
+        "Madrid"
+       ]
+      ]
+     },
+     "explanation": "The destination is Madrid."
+    }
+   ]
+  }
+ ]
+}
