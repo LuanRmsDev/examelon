@@ -2,6 +2,8 @@ package app.examelon.speaking
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -36,6 +38,7 @@ import app.examelon.shared.api.SpeakingPrompt
 import app.examelon.shared.api.SpeakingTask
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import app.examelon.shared.examLabels
 import app.examelon.ui.components.ExamTag
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
@@ -189,8 +192,24 @@ private fun PromptCard(prompt: SpeakingPrompt) {
             ExamTag(prompt.level)
         }
         Text(prompt.text, style = Examelon.type.heading3, color = c.ink)
+        ExamTags(prompt.exams)
     }
 }
+
+/** The exams that have a task like this one. A few are shown, the rest are counted, so the card stays tidy on a phone. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExamTags(codes: List<String>) {
+    val labels = examLabels(codes)
+    if (labels.isEmpty()) return
+    val shown = labels.take(MAX_EXAM_TAGS)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s1), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+        shown.forEach { ExamTag(it) }
+        if (labels.size > shown.size) ExamTag("+${labels.size - shown.size}")
+    }
+}
+
+private const val MAX_EXAM_TAGS = 4
 
 @Composable
 private fun Feedback(f: SpeakingFeedback) {

@@ -9,8 +9,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -24,8 +26,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -39,8 +43,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -54,8 +60,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -69,8 +77,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -84,8 +94,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -99,8 +111,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -114,8 +128,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -129,8 +145,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -144,8 +162,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -159,6 +179,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -174,6 +195,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -189,6 +211,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -204,6 +227,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -219,6 +243,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -234,6 +259,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -249,6 +275,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -264,8 +291,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -279,8 +308,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -294,8 +325,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -309,8 +342,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -324,8 +359,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -339,8 +376,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -354,8 +393,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -369,8 +410,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -384,8 +427,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -399,8 +444,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -414,8 +461,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -429,8 +478,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -444,6 +495,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -459,6 +511,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -474,6 +527,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -489,6 +543,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -504,6 +559,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -519,6 +575,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -534,6 +591,7 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
     "svar"
    ],
@@ -549,8 +607,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -564,8 +624,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -579,8 +641,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -594,8 +658,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -609,8 +675,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -624,8 +692,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -639,8 +709,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_b2_first"
    ],
    "prepSeconds": 20,
    "responseSeconds": 60
@@ -654,8 +726,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -669,8 +743,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -684,8 +760,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -699,8 +777,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -714,8 +794,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75
@@ -729,8 +811,10 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
+    "toefl_ibt",
     "det",
-    "svar"
+    "svar",
+    "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
    "responseSeconds": 75

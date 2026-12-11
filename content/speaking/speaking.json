@@ -1,564 +1,617 @@
 {
-  "prompts": [
-    {
-      "id": "read-library-hours",
-      "task": "read_aloud",
-      "title": "Library opening hours",
-      "text": "The new city library opens at nine every morning and closes at six in the evening. On Saturdays it stays open until noon, and it is closed on Sundays and public holidays.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-train-delay",
-      "task": "read_aloud",
-      "title": "A delayed train",
-      "text": "Passengers travelling to the north are advised that the eight fifteen train has been delayed by twenty minutes because of a signal problem. We apologise for any inconvenience this may cause.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-gym-membership",
-      "task": "read_aloud",
-      "title": "Gym membership",
-      "text": "Members can use the gym, the swimming pool and the sauna at any time. Guests are welcome, but they must be signed in at the front desk and accompanied by a member throughout their visit.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 32
-    },
-    {
-      "id": "read-weather-report",
-      "task": "read_aloud",
-      "title": "Weather report",
-      "text": "Tomorrow will begin cloudy with light rain in the west. By the afternoon the clouds will break, and the sun will appear across most of the country, with temperatures reaching about eighteen degrees.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-recycling",
-      "task": "read_aloud",
-      "title": "Recycling rules",
-      "text": "Please separate your rubbish before putting it outside. Paper and cardboard go in the blue container, glass goes in the green one, and food waste must be placed in the small brown bin.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-museum-tour",
-      "task": "read_aloud",
-      "title": "Museum tour",
-      "text": "Welcome to the museum of science and industry. Our guided tour lasts about ninety minutes and covers three floors. Visitors are kindly asked to keep their voices low and to avoid touching the exhibits.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 32
-    },
-    {
-      "id": "read-job-notice",
-      "task": "read_aloud",
-      "title": "Job announcement",
-      "text": "We are looking for an organised and enthusiastic person to join our customer service team. Previous experience is helpful but not essential, as full training will be provided during the first month.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-flight-announcement",
-      "task": "read_aloud",
-      "title": "Boarding announcement",
-      "text": "Ladies and gentlemen, flight two four seven to Lisbon is now ready for boarding at gate twelve. Passengers with young children or those needing assistance are invited to board first.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-university-welcome",
-      "task": "read_aloud",
-      "title": "University welcome",
-      "text": "Welcome to your first week at university. Over the next few days you will meet your tutors, collect your student card and learn how to use the online library, which is available day and night.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 32
-    },
-    {
-      "id": "read-health-advice",
-      "task": "read_aloud",
-      "title": "Health advice",
-      "text": "Doctors recommend that adults do at least thirty minutes of moderate exercise on most days of the week. Walking briskly, cycling or swimming can all reduce the risk of heart disease and improve sleep.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 32
-    },
-    {
-      "id": "read-remote-work",
-      "task": "read_aloud",
-      "title": "Working remotely",
-      "text": "Working from home offers flexibility, but it also requires discipline. Many employees find that a fixed routine, a quiet space and regular breaks help them stay focused and avoid feeling isolated.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-city-planning",
-      "task": "read_aloud",
-      "title": "City planning",
-      "text": "The council has announced plans to turn the old market square into a pedestrian area with trees, benches and a small stage for concerts. Construction is expected to begin next spring and to last about a year.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 33
-    },
-    {
-      "id": "read-climate-report",
-      "task": "read_aloud",
-      "title": "Climate report",
-      "text": "According to the latest report, global temperatures have risen faster over the past decade than in any comparable period. Scientists emphasise that reducing emissions now would significantly limit the most damaging consequences.",
-      "level": "C1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-economy-news",
-      "task": "read_aloud",
-      "title": "Economic news",
-      "text": "Inflation slowed slightly last month, which encouraged investors, although economists warned that rising energy costs and an unpredictable labour market could still undermine the fragile recovery.",
-      "level": "C1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-technology-ethics",
-      "task": "read_aloud",
-      "title": "Technology and ethics",
-      "text": "As artificial intelligence becomes more capable, society must decide who is responsible when automated systems make mistakes. Clear regulation and transparent design are essential if public trust is to be maintained.",
-      "level": "C1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-conference-opening",
-      "task": "read_aloud",
-      "title": "Conference opening",
-      "text": "It is a great pleasure to open this year's conference. Over the next three days, researchers from twenty countries will present findings that challenge long-held assumptions about how people learn languages.",
-      "level": "C1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "read-biodiversity",
-      "task": "read_aloud",
-      "title": "Biodiversity",
-      "text": "The disappearance of a single species can have consequences that extend far beyond the animal itself. Ecosystems depend on delicate relationships, and when one link weakens, the entire network may begin to unravel.",
-      "level": "C1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-short-instructions",
-      "task": "read_aloud",
-      "title": "Short instructions",
-      "text": "Before you begin the test, please switch off your phone and place it inside your bag. You may use a pencil and a bottle of water, but nothing else is allowed on the desk.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 32
-    },
-    {
-      "id": "read-hotel-checkin",
-      "task": "read_aloud",
-      "title": "Hotel check-in",
-      "text": "Check-in starts at two in the afternoon, and check-out is at eleven. Breakfast is served between seven and ten in the dining room, and the wireless password is printed on your room card.",
-      "level": "B1",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 31
-    },
-    {
-      "id": "read-community-garden",
-      "task": "read_aloud",
-      "title": "Community garden",
-      "text": "Our community garden is run entirely by volunteers. Anyone in the neighbourhood is welcome to help plant vegetables, water the flower beds or simply enjoy a quiet afternoon among the trees.",
-      "level": "B2",
-      "exams": [
-        "pte_academic",
-        "svar"
-      ],
-      "prepSeconds": 0,
-      "responseSeconds": 30
-    },
-    {
-      "id": "topic-free-time",
-      "task": "speak_topic",
-      "title": "Your free time",
-      "text": "Describe what you like to do in your free time and explain why you enjoy it.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-favourite-place",
-      "task": "speak_topic",
-      "title": "A favourite place",
-      "text": "Describe a place in your town or city that you like and explain why it is special to you.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-memorable-trip",
-      "task": "speak_topic",
-      "title": "A memorable trip",
-      "text": "Talk about a trip that you remember well. Where did you go, who was with you and what made it memorable?",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-good-teacher",
-      "task": "speak_topic",
-      "title": "A good teacher",
-      "text": "Describe a teacher who helped you and explain what made this person different from others.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-daily-routine",
-      "task": "speak_topic",
-      "title": "A typical day",
-      "text": "Describe a typical weekday in your life and say which part of the day you enjoy most.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-learning-english",
-      "task": "speak_topic",
-      "title": "Learning English",
-      "text": "Explain why you are learning English and what you find most difficult about it.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-meal-with-friends",
-      "task": "speak_topic",
-      "title": "A meal with friends",
-      "text": "Describe a meal that you shared with friends or family and explain why it was a good experience.",
-      "level": "B1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 15,
-      "responseSeconds": 45
-    },
-    {
-      "id": "topic-public-transport",
-      "task": "speak_topic",
-      "title": "Public transport",
-      "text": "Do you think cities should invest more in public transport than in roads? Give reasons for your opinion.",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-social-media",
-      "task": "speak_topic",
-      "title": "Social media",
-      "text": "Some people say social media brings us closer, while others think it makes us lonelier. What is your view?",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-working-from-home",
-      "task": "speak_topic",
-      "title": "Working from home",
-      "text": "Would you prefer to work from home or in an office? Explain the advantages and disadvantages of each.",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-technology-change",
-      "task": "speak_topic",
-      "title": "Technology and change",
-      "text": "Describe a piece of technology that has changed the way you live or work and explain how.",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-learn-new-skill",
-      "task": "speak_topic",
-      "title": "Learning a skill",
-      "text": "Talk about a skill you would like to learn in the future and explain how you would go about learning it.",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-city-or-countryside",
-      "task": "speak_topic",
-      "title": "City or countryside",
-      "text": "Is it better to live in a big city or in the countryside? Compare the two and give your opinion.",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-advice-younger-self",
-      "task": "speak_topic",
-      "title": "Advice to your younger self",
-      "text": "If you could give advice to yourself ten years ago, what would you say and why?",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-importance-of-sleep",
-      "task": "speak_topic",
-      "title": "The importance of sleep",
-      "text": "Why do many people not get enough sleep, and what could be done to help them?",
-      "level": "B2",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 20,
-      "responseSeconds": 60
-    },
-    {
-      "id": "topic-public-spending",
-      "task": "speak_topic",
-      "title": "Public spending",
-      "text": "Governments have limited budgets. Should they spend more on the arts or on healthcare? Justify your position.",
-      "level": "C1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 30,
-      "responseSeconds": 75
-    },
-    {
-      "id": "topic-tourism-impact",
-      "task": "speak_topic",
-      "title": "The impact of tourism",
-      "text": "Tourism brings money to many regions, but it can also damage local communities and the environment. How should this balance be managed?",
-      "level": "C1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 30,
-      "responseSeconds": 75
-    },
-    {
-      "id": "topic-future-of-education",
-      "task": "speak_topic",
-      "title": "The future of education",
-      "text": "How do you think education will change over the next twenty years, and will those changes be mostly positive?",
-      "level": "C1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 30,
-      "responseSeconds": 75
-    },
-    {
-      "id": "topic-ai-at-work",
-      "task": "speak_topic",
-      "title": "Artificial intelligence at work",
-      "text": "To what extent should companies rely on artificial intelligence to make decisions that affect their employees?",
-      "level": "C1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 30,
-      "responseSeconds": 75
-    },
-    {
-      "id": "topic-cultural-differences",
-      "task": "speak_topic",
-      "title": "Cultural differences",
-      "text": "Describe a situation in which a cultural difference caused a misunderstanding, and explain what you learned from it.",
-      "level": "C1",
-      "exams": [
-        "ielts_academic",
-        "ielts_general",
-        "det",
-        "svar"
-      ],
-      "prepSeconds": 30,
-      "responseSeconds": 75
-    }
-  ]
+ "prompts": [
+  {
+   "id": "read-library-hours",
+   "task": "read_aloud",
+   "title": "Library opening hours",
+   "text": "The new city library opens at nine every morning and closes at six in the evening. On Saturdays it stays open until noon, and it is closed on Sundays and public holidays.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-train-delay",
+   "task": "read_aloud",
+   "title": "A delayed train",
+   "text": "Passengers travelling to the north are advised that the eight fifteen train has been delayed by twenty minutes because of a signal problem. We apologise for any inconvenience this may cause.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-gym-membership",
+   "task": "read_aloud",
+   "title": "Gym membership",
+   "text": "Members can use the gym, the swimming pool and the sauna at any time. Guests are welcome, but they must be signed in at the front desk and accompanied by a member throughout their visit.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-weather-report",
+   "task": "read_aloud",
+   "title": "Weather report",
+   "text": "Tomorrow will begin cloudy with light rain in the west. By the afternoon the clouds will break, and the sun will appear across most of the country, with temperatures reaching about eighteen degrees.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-recycling",
+   "task": "read_aloud",
+   "title": "Recycling rules",
+   "text": "Please separate your rubbish before putting it outside. Paper and cardboard go in the blue container, glass goes in the green one, and food waste must be placed in the small brown bin.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-museum-tour",
+   "task": "read_aloud",
+   "title": "Museum tour",
+   "text": "Welcome to the museum of science and industry. Our guided tour lasts about ninety minutes and covers three floors. Visitors are kindly asked to keep their voices low and to avoid touching the exhibits.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-job-notice",
+   "task": "read_aloud",
+   "title": "Job announcement",
+   "text": "We are looking for an organised and enthusiastic person to join our customer service team. Previous experience is helpful but not essential, as full training will be provided during the first month.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-flight-announcement",
+   "task": "read_aloud",
+   "title": "Boarding announcement",
+   "text": "Ladies and gentlemen, flight two four seven to Lisbon is now ready for boarding at gate twelve. Passengers with young children or those needing assistance are invited to board first.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-university-welcome",
+   "task": "read_aloud",
+   "title": "University welcome",
+   "text": "Welcome to your first week at university. Over the next few days you will meet your tutors, collect your student card and learn how to use the online library, which is available day and night.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-health-advice",
+   "task": "read_aloud",
+   "title": "Health advice",
+   "text": "Doctors recommend that adults do at least thirty minutes of moderate exercise on most days of the week. Walking briskly, cycling or swimming can all reduce the risk of heart disease and improve sleep.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-remote-work",
+   "task": "read_aloud",
+   "title": "Working remotely",
+   "text": "Working from home offers flexibility, but it also requires discipline. Many employees find that a fixed routine, a quiet space and regular breaks help them stay focused and avoid feeling isolated.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-planning",
+   "task": "read_aloud",
+   "title": "City planning",
+   "text": "The council has announced plans to turn the old market square into a pedestrian area with trees, benches and a small stage for concerts. Construction is expected to begin next spring and to last about a year.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-climate-report",
+   "task": "read_aloud",
+   "title": "Climate report",
+   "text": "According to the latest report, global temperatures have risen faster over the past decade than in any comparable period. Scientists emphasise that reducing emissions now would significantly limit the most damaging consequences.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-economy-news",
+   "task": "read_aloud",
+   "title": "Economic news",
+   "text": "Inflation slowed slightly last month, which encouraged investors, although economists warned that rising energy costs and an unpredictable labour market could still undermine the fragile recovery.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-ethics",
+   "task": "read_aloud",
+   "title": "Technology and ethics",
+   "text": "As artificial intelligence becomes more capable, society must decide who is responsible when automated systems make mistakes. Clear regulation and transparent design are essential if public trust is to be maintained.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-conference-opening",
+   "task": "read_aloud",
+   "title": "Conference opening",
+   "text": "It is a great pleasure to open this year's conference. Over the next three days, researchers from twenty countries will present findings that challenge long-held assumptions about how people learn languages.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-biodiversity",
+   "task": "read_aloud",
+   "title": "Biodiversity",
+   "text": "The disappearance of a single species can have consequences that extend far beyond the animal itself. Ecosystems depend on delicate relationships, and when one link weakens, the entire network may begin to unravel.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-short-instructions",
+   "task": "read_aloud",
+   "title": "Short instructions",
+   "text": "Before you begin the test, please switch off your phone and place it inside your bag. You may use a pencil and a bottle of water, but nothing else is allowed on the desk.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-hotel-checkin",
+   "task": "read_aloud",
+   "title": "Hotel check-in",
+   "text": "Check-in starts at two in the afternoon, and check-out is at eleven. Breakfast is served between seven and ten in the dining room, and the wireless password is printed on your room card.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-community-garden",
+   "task": "read_aloud",
+   "title": "Community garden",
+   "text": "Our community garden is run entirely by volunteers. Anyone in the neighbourhood is welcome to help plant vegetables, water the flower beds or simply enjoy a quiet afternoon among the trees.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "topic-free-time",
+   "task": "speak_topic",
+   "title": "Your free time",
+   "text": "Describe what you like to do in your free time and explain why you enjoy it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-favourite-place",
+   "task": "speak_topic",
+   "title": "A favourite place",
+   "text": "Describe a place in your town or city that you like and explain why it is special to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memorable-trip",
+   "task": "speak_topic",
+   "title": "A memorable trip",
+   "text": "Talk about a trip that you remember well. Where did you go, who was with you and what made it memorable?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-good-teacher",
+   "task": "speak_topic",
+   "title": "A good teacher",
+   "text": "Describe a teacher who helped you and explain what made this person different from others.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-daily-routine",
+   "task": "speak_topic",
+   "title": "A typical day",
+   "text": "Describe a typical weekday in your life and say which part of the day you enjoy most.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-learning-english",
+   "task": "speak_topic",
+   "title": "Learning English",
+   "text": "Explain why you are learning English and what you find most difficult about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-meal-with-friends",
+   "task": "speak_topic",
+   "title": "A meal with friends",
+   "text": "Describe a meal that you shared with friends or family and explain why it was a good experience.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-public-transport",
+   "task": "speak_topic",
+   "title": "Public transport",
+   "text": "Do you think cities should invest more in public transport than in roads? Give reasons for your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-social-media",
+   "task": "speak_topic",
+   "title": "Social media",
+   "text": "Some people say social media brings us closer, while others think it makes us lonelier. What is your view?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-working-from-home",
+   "task": "speak_topic",
+   "title": "Working from home",
+   "text": "Would you prefer to work from home or in an office? Explain the advantages and disadvantages of each.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-change",
+   "task": "speak_topic",
+   "title": "Technology and change",
+   "text": "Describe a piece of technology that has changed the way you live or work and explain how.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-learn-new-skill",
+   "task": "speak_topic",
+   "title": "Learning a skill",
+   "text": "Talk about a skill you would like to learn in the future and explain how you would go about learning it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-or-countryside",
+   "task": "speak_topic",
+   "title": "City or countryside",
+   "text": "Is it better to live in a big city or in the countryside? Compare the two and give your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-advice-younger-self",
+   "task": "speak_topic",
+   "title": "Advice to your younger self",
+   "text": "If you could give advice to yourself ten years ago, what would you say and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-importance-of-sleep",
+   "task": "speak_topic",
+   "title": "The importance of sleep",
+   "text": "Why do many people not get enough sleep, and what could be done to help them?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-public-spending",
+   "task": "speak_topic",
+   "title": "Public spending",
+   "text": "Governments have limited budgets. Should they spend more on the arts or on healthcare? Justify your position.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-tourism-impact",
+   "task": "speak_topic",
+   "title": "The impact of tourism",
+   "text": "Tourism brings money to many regions, but it can also damage local communities and the environment. How should this balance be managed?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-of-education",
+   "task": "speak_topic",
+   "title": "The future of education",
+   "text": "How do you think education will change over the next twenty years, and will those changes be mostly positive?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-ai-at-work",
+   "task": "speak_topic",
+   "title": "Artificial intelligence at work",
+   "text": "To what extent should companies rely on artificial intelligence to make decisions that affect their employees?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-cultural-differences",
+   "task": "speak_topic",
+   "title": "Cultural differences",
+   "text": "Describe a situation in which a cultural difference caused a misunderstanding, and explain what you learned from it.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "svar",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  }
+ ]
 }
