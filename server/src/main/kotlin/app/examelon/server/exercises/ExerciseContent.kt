@@ -21,6 +21,8 @@ class ItemFields(
     /** Written responses: the length asked for. */
     val minWords: Int = 0,
     val maxWords: Int = 0,
+    /** Listening & writing: the Listen & repeat clip whose audio the learner hears. */
+    val audioClipId: String? = null,
     /** Choice and ordering: [AnswerKey.correct]. Typed and matching: [AnswerKey.slots]. Ordering alternatives: [AnswerKey.slots]. */
     val key: AnswerKey,
     val explanation: String,
@@ -61,6 +63,7 @@ class ExerciseBundle(val sets: List<SetFields>) {
 /** The one quality gate: import, editor and publishing all call this, so none can save what another refuses. */
 object ExerciseContent {
     val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
+    val CLIP_ID = Regex("^[a-z0-9][a-z0-9-]{0,39}$")
     val ITEM_ID = Regex("^[a-z0-9][a-z0-9-]{0,15}$")
     val TOPIC = Regex("^[a-z0-9_]{1,40}$")
     val EXAM_CODE = Regex("^[a-z0-9_]{1,40}$")
@@ -86,7 +89,11 @@ object ExerciseContent {
         if (s.instructions.length > 400) bad("the instructions are too long")
         if (s.timeLimitSec != null && s.timeLimitSec !in 30..7200) bad("the time limit must be 30 to 7200 seconds")
         val passage = s.passage?.trim()
-        if (ExerciseSkill.fromWire(s.skill) == ExerciseSkill.READING && passage.isNullOrEmpty()) bad("a reading set needs a passage")
+        val skill = ExerciseSkill.fromWire(s.skill)
+        if ((skill == ExerciseSkill.READING || skill == ExerciseSkill.READ_WRITE) && passage.isNullOrEmpty()) bad("a reading set needs a passage")
+        if (skill == ExerciseSkill.READ_WRITE && s.items.any { it.engine != ExerciseEngine.WRITTEN_RESPONSE }) bad("a reading and writing set has written responses only")
+        if (skill == ExerciseSkill.LISTEN_WRITE && s.items.any { it.audioClipId == null }) bad("every listening and writing item needs an audio clip")
+        if (skill != ExerciseSkill.LISTEN_WRITE && s.items.any { it.audioClipId != null }) bad("only listening and writing items have audio")
         if (passage != null && passage.split(Regex("\\s+")).size > MAX_PASSAGE_WORDS) bad("the passage has more than $MAX_PASSAGE_WORDS words")
         if (s.items.isEmpty() || s.items.size > MAX_ITEMS) bad("a set needs 1 to $MAX_ITEMS items")
         s.items.groupBy { it.id }.filter { it.value.size > 1 }.keys.forEach { bad("the item id $it is used twice") }
@@ -100,6 +107,7 @@ object ExerciseContent {
         if (q.prompt.isBlank() || q.prompt.length > MAX_PROMPT) bad("the prompt needs 1 to $MAX_PROMPT characters")
         if (q.explanation.isBlank() || q.explanation.length > MAX_EXPLANATION) bad("the explanation needs 1 to $MAX_EXPLANATION characters")
         if (q.maxScore !in 1..10) bad("maxScore must be 1 to 10")
+        if (q.audioClipId != null && !CLIP_ID.matches(q.audioClipId)) bad("the audio clip id is not valid")
         if (q.engine != ExerciseEngine.WRITTEN_RESPONSE && (q.minWords != 0 || q.maxWords != 0)) bad("only a written response has a word range")
         val ids = q.options.map { it.id }
         if (ids.toSet().size != ids.size) bad("the option ids must be unique")
@@ -132,6 +140,12 @@ object ExerciseContent {
                 if (q.options.size !in 2..12) bad("a matching item needs 2 to 12 options")
                 if (slots.size !in 2..12 || q.slotLabels.size != slots.size) bad("a matching item needs 2 to 12 labelled slots")
                 if (slots.any { it.size != 1 || it.single() !in ids }) bad("each slot must have one right option")
+            }
+            ExerciseEngine.DICTATION -> {
+                if (q.options.isNotEmpty()) bad("a dictation has no options")
+                if (q.audioClipId == null) bad("a dictation needs an audio clip")
+                if (q.key.correct.size != 1 || q.key.correct.single().isBlank() || q.key.correct.single().length > 400) bad("the key needs the sentence heard, up to 400 characters")
+                if (q.key.slots.any { it.size != 1 || it.single().isBlank() || it.single().length > 400 }) bad("each other accepted text is one sentence up to 400 characters")
             }
             ExerciseEngine.WRITTEN_RESPONSE -> {
                 if (q.options.isNotEmpty()) bad("a written response has no options")

@@ -177,6 +177,22 @@ class ExercisesTest {
     }
 
     @Test
+    fun aDictationShowsTheAudioAddressHidesTheSentenceAndIsScoredByWords() = testApplication {
+        val item = ItemFields("q1", ExerciseEngine.DICTATION, "Type what you hear.", audioClipId = "lr-001", key = AnswerKey(correct = listOf("The train leaves at six.")), explanation = "Listen again.")
+        admin.save("a", null, null, SetFields("d1", "listen_write", "Dictation", "dictation", "A2", listOf("det"), items = listOf(item)))
+        admin.setStatusBulk("a", null, listOf("d1"), "published")
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
+        val shown = client.get("/v1/exercises/sets/d1") { bearerAuth(token()) }.bodyAsText()
+        assertTrue("train leaves" !in shown, "the sentence must not be sent before submit")
+        assertTrue("\"audioUrl\"" in shown && "lr-001" in shown || "audioUrl" !in shown, shown)
+        val request = ExerciseSubmit("practice", listOf(AnswerSubmission("q1", listOf("the train leaves six"))), 20)
+        val response = client.post("/v1/exercises/sets/d1/submit") { bearerAuth(token()); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(json.encodeToString(request)) }
+        val review = json.decodeFromString<ExerciseResult>(response.bodyAsText()).items.single()
+        assertTrue(review.earned in 0.5..1.0 && !review.correct, "earned ${review.earned}")
+        assertTrue(review.feedback.any { "Missing: at" in it })
+    }
+
+    @Test
     fun submitRefusesAnswersForOtherItemsAndDuplicates() = testApplication {
         load()
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }

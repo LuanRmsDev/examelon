@@ -38,7 +38,11 @@ class ExerciseApi(private val api: ApiClient) : ExerciseBackend {
             parameter("limit", limit)
         }.body()
 
-    override suspend fun set(id: String): ExerciseSet = api.get("/v1/exercises/sets/$id").body()
+    override suspend fun set(id: String): ExerciseSet =
+        api.get("/v1/exercises/sets/$id").body<ExerciseSet>().let { s ->
+            // A path on the API (no CDN configured) becomes a full address for the player.
+            s.copy(items = s.items.map { q -> q.audioUrl?.takeIf { it.startsWith("/") }?.let { q.copy(audioUrl = api.baseUrl + it) } ?: q })
+        }
 
     override suspend fun submit(setId: String, request: ExerciseSubmit): ExerciseResult =
         api.post("/v1/exercises/sets/$setId/submit") {

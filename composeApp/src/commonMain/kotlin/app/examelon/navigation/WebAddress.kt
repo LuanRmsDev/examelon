@@ -20,6 +20,8 @@ fun webAddress(destination: NavDestination): String = when {
     destination.isRoute<VocabularyRoute>() -> "#/vocabulary"
     destination.isRoute<ReadingRoute>() -> "#/reading"
     destination.isRoute<WritingRoute>() -> "#/writing"
+    destination.isRoute<ListenWriteRoute>() -> "#/listening-writing"
+    destination.isRoute<ReadWriteRoute>() -> "#/reading-writing"
     destination.isRoute<SpeakingHistoryRoute>() -> "#/speaking-history"
     destination.isRoute<PracticeSettingsRoute>() -> "#/practice-settings"
     destination.isRoute<ComingSoonRoute>() -> "#/coming-soon"
@@ -49,6 +51,8 @@ fun routeForAddress(hash: String): Any? = when (hash.removePrefix("#").trim('/')
     "vocabulary" -> VocabularyRoute
     "reading" -> ReadingRoute
     "writing" -> WritingRoute
+    "listening-writing" -> ListenWriteRoute
+    "reading-writing" -> ReadWriteRoute
     "speaking-history" -> SpeakingHistoryRoute
     "practice-settings" -> PracticeSettingsRoute
     else -> null

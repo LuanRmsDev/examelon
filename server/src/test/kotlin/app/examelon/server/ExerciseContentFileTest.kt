@@ -23,7 +23,7 @@ class ExerciseContentFileTest {
     @Test
     fun idsAndPromptsAreUnique() {
         assertEquals(emptyList(), sets.groupBy { it.id }.filter { it.value.size > 1 }.keys.toList(), "duplicate set ids")
-        val prompts = sets.flatMap { s -> s.items.map { s.id to (it.prompt + it.options.joinToString { o -> o.text }).lowercase().filter { c -> c.isLetterOrDigit() } } }
+        val prompts = sets.flatMap { s -> s.items.map { s.id to (it.engine.name + it.audioClipId.orEmpty() + it.prompt + it.options.joinToString { o -> o.text }).lowercase().filter { c -> c.isLetterOrDigit() } } }
         assertEquals(emptyList(), prompts.groupBy { it.second }.filter { it.value.size > 1 }.values.map { v -> v.map { it.first } }, "the same question twice")
     }
 
@@ -33,10 +33,10 @@ class ExerciseContentFileTest {
         assertTrue(items.size >= 1_000, "only ${items.size} items")
         assertTrue(sets.all { it.exams.isNotEmpty() }, "every set must say which exams it prepares for")
         assertTrue(sets.map { it.level }.toSet().containsAll(listOf("A2", "B1", "B2", "C1")), "A2 to C1 must all have sets")
-        assertEquals(setOf("grammar", "vocabulary", "reading", "writing"), sets.map { it.skill }.toSet())
+        assertEquals(setOf("grammar", "vocabulary", "reading", "writing", "listen_write", "read_write"), sets.map { it.skill }.toSet())
         assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
-        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE"), items.map { it.engine.name }.toSet())
-        assertTrue(sets.filter { it.skill != "writing" }.all { it.items.size >= 4 }, "a set needs at least four items")
+        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE", "DICTATION"), items.map { it.engine.name }.toSet())
+        assertTrue(sets.filter { it.skill != "writing" && it.skill != "read_write" }.all { it.items.size >= 4 }, "a set needs at least four items")
     }
 
     @Test
@@ -56,5 +56,22 @@ class ExerciseContentFileTest {
         assertTrue(writing.map { it.topic }.toSet().size >= 14, "too few task types")
         val exams = writing.flatMap { it.exams }.toSet()
         assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")
+    }
+
+    @Test
+    fun listeningAndWritingAndReadingAndWritingHaveAThousandItemsEachForManyExams() {
+        val lw = sets.filter { it.skill == "listen_write" }
+        val rw = sets.filter { it.skill == "read_write" }
+        assertTrue(lw.sumOf { it.items.size } >= 1_000 && rw.sumOf { it.items.size } >= 1_000, "listen_write ${lw.sumOf { it.items.size }}, read_write ${rw.sumOf { it.items.size }}")
+        assertTrue(lw.all { s -> s.items.all { it.audioClipId != null } })
+        assertEquals(setOf("DICTATION", "FILL_BLANKS", "ORDERING", "MULTIPLE_CHOICE"), lw.flatMap { it.items }.map { it.engine.name }.toSet())
+        assertTrue(lw.map { it.topic }.toSet().size >= 5 && rw.map { it.topic }.toSet().size >= 10, "task types")
+        for (group in listOf(lw, rw)) {
+            val exams = group.flatMap { it.exams }.toSet()
+            assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")
+        }
+        assertTrue(rw.all { !it.passage.isNullOrBlank() })
+        // The clips themselves live in the production catalog: the import checks that each exists.
+        assertTrue(lw.flatMap { it.items }.all { Regex("lr-\\d{3,5}").matches(it.audioClipId.orEmpty()) }, "audio clip ids look like lr-123")
     }
 }

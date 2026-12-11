@@ -155,7 +155,7 @@ fun Application.module(
         }
         route("/v1") {
             listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits)
-            if (exercises != null) exerciseRoutes(ExerciseService(exercises), limits)
+            if (exercises != null) exerciseRoutes(ExerciseService(exercises, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }), limits)
             if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots), limits)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }), limits)
             authenticate(SUPABASE_AUTH) {

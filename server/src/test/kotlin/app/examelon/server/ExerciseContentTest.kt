@@ -90,4 +90,21 @@ class ExerciseContentTest {
         assertTrue(problems(set(written(points = emptyList()), skill = "writing")).any { "content points" in it })
         assertTrue(problems(set(choice().let { ItemFields(it.id, it.engine, it.prompt, it.options, minWords = 10, key = it.key, explanation = it.explanation) })).any { "word range" in it })
     }
+
+    private fun dictation(clip: String? = "lr-001", correct: String = "The train leaves at six.") = ItemFields(
+        "q1", ExerciseEngine.DICTATION, "Type what you hear.", audioClipId = clip, key = AnswerKey(correct = listOf(correct)), explanation = "Listen again.",
+    )
+
+    @Test fun aDictationNeedsAClipAndTheSentence() {
+        assertEquals(emptyList(), problems(set(dictation(), skill = "listen_write")))
+        assertTrue(problems(set(dictation(clip = null), skill = "listen_write")).any { "audio clip" in it })
+        assertTrue(problems(set(dictation(correct = " "), skill = "listen_write")).any { "sentence heard" in it })
+    }
+
+    @Test fun onlyListeningAndWritingHasAudioAndReadingAndWritingNeedsAPassage() {
+        assertTrue(problems(set(dictation(), skill = "grammar")).any { "only listening and writing" in it })
+        assertTrue(problems(set(written(), skill = "read_write")).any { "needs a passage" in it })
+        assertEquals(emptyList(), problems(set(written(), skill = "read_write", passage = "A short text to read and write about.")))
+        assertTrue(problems(set(choice(), skill = "read_write", passage = "Text")).any { "written responses only" in it })
+    }
 }

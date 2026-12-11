@@ -21,7 +21,15 @@ private fun notFound(): Nothing = throw AdminException(HttpStatusCode.NotFound, 
  * (the JSON files in `content/exercises`). Every way in goes through [ExerciseContent.problems] and every change is audited.
  * Nothing is visible to learners until a set is published.
  */
-class ExerciseAdmin(private val repository: ExerciseRepository, private val audit: AuditLog) {
+class ExerciseAdmin(
+    private val repository: ExerciseRepository,
+    private val audit: AuditLog,
+    /** Whether a Listen & repeat clip exists, so a set cannot point at audio that is not there. */
+    private val clipExists: (String) -> Boolean = { true },
+) {
+    private fun problemsOf(set: SetFields): List<String> = ExerciseContent.problems(set) +
+        set.items.mapNotNull { q -> q.audioClipId?.takeIf { !clipExists(it) }?.let { "Set ${set.id.take(40)}, item ${q.id.take(16)}: the audio clip ${it.take(40)} does not exist" } }
+
     /** One card for each skill: each feature is managed on its own screen. */
     fun cards(): List<FeatureCard> {
         val rows = repository.allRows()
@@ -29,10 +37,12 @@ class ExerciseAdmin(private val repository: ExerciseRepository, private val audi
             Triple(ExerciseSkill.GRAMMAR, "Grammar", "Short sets on one grammar topic: multiple choice, typed gaps and word order. Scored by the app and the server."),
             Triple(ExerciseSkill.VOCABULARY, "Vocabulary", "Words, phrases and collocations: multiple choice, typed answers and word formation."),
             Triple(ExerciseSkill.READING, "Reading", "Passages with questions: multiple choice, true/false/not given, matching headings, gap fill, cloze and sentence order."),
+            Triple(ExerciseSkill.LISTEN_WRITE, "Listening & writing", "Listen, then write: dictation, missing words, word order, which sentence did you hear, correct the text. Uses the Listen & repeat clips."),
+            Triple(ExerciseSkill.READ_WRITE, "Reading & writing", "Read a text, then write: summaries, replies to emails, letters to the editor, reports, two-view essays and graph emails."),
             Triple(ExerciseSkill.WRITING, "Writing", "Writing tasks for every exam: essays, letters, summaries, table descriptions. Rule-based feedback and a model answer."),
         ).map { (skill, name, description) ->
             val mine = rows.filter { it.skill == skill }
-            FeatureCard(skill.wire, name, description, name, mine.size, mine.count { it.status == "published" })
+            FeatureCard(skill.wire, name, description, name.substringBefore(" "), mine.size, mine.count { it.status == "published" })
         }
     }
 
@@ -101,7 +111,7 @@ class ExerciseAdmin(private val repository: ExerciseRepository, private val audi
         } catch (e: IllegalArgumentException) {
             bad("The bundle is not valid")
         }
-        val problems = bundle.problems()
+        val problems = bundle.problems() + bundle.sets.flatMap { s -> s.items.mapNotNull { q -> q.audioClipId?.takeIf { !clipExists(it) }?.let { "Set ${s.id.take(40)}, item ${q.id.take(16)}: the audio clip ${it.take(40)} does not exist" } } }
         if (problems.isNotEmpty()) bad("Nothing was imported. " + problems.take(6).joinToString("; ") + if (problems.size > 6) "; and ${problems.size - 6} more" else "")
         var created = 0
         var updated = 0
@@ -115,7 +125,7 @@ class ExerciseAdmin(private val repository: ExerciseRepository, private val audi
     }
 
     private fun checkFields(body: SetFields) {
-        val problems = ExerciseContent.problems(body)
+        val problems = problemsOf(body)
         if (problems.isNotEmpty()) bad("Not saved. " + problems.distinct().take(6).joinToString("; "))
     }
 

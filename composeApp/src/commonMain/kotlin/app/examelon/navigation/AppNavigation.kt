@@ -105,6 +105,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                     SkillKind.Vocabulary.name -> nav.navigate(VocabularyRoute)
                     SkillKind.Reading.name -> nav.navigate(ReadingRoute)
                     SkillKind.Writing.name -> nav.navigate(WritingRoute)
+                    "ListeningWriting" -> nav.navigate(ListenWriteRoute)
+                    "ReadingWriting" -> nav.navigate(ReadWriteRoute)
                     else -> nav.comingSoon("${it.name} practice")
                 }
             })
@@ -129,6 +131,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
         composable<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
         composable<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
         composable<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
+        composable<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
+        composable<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
         composable<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
         composable<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
         composable<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
