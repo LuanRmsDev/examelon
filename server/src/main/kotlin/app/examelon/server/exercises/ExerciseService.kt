@@ -72,7 +72,10 @@ class ExerciseService(
         )
     }
 
-    /** Scores every answer, stores the attempt for [userId] and returns the score with the full review. */
+    /**
+     * Scores every answer and returns the score with the full review. A practice attempt is **not stored**: nothing of what the
+     * learner answered is kept (the answers only live in this request). Only an exam attempt is saved for [userId].
+     */
     fun submit(userId: String, setId: String, request: ExerciseSubmit): ExerciseResult {
         val s = published(setId)
         if (request.mode != "practice" && request.mode != "exam") throw InvalidInput("mode must be practice or exam")
@@ -101,10 +104,12 @@ class ExerciseService(
         val earned = reviews.sumOf { it.earned }
         val max = reviews.sumOf { it.max }
         val attemptId = UUID.randomUUID().toString()
-        repository.saveAttempt(
-            attemptId, userId, s.id, request.mode, earned, max, request.durationSec.coerceIn(0, MAX_DURATION_SEC),
-            Json.encodeToString(ListSerializer(app.examelon.shared.api.AnswerSubmission.serializer()), request.answers), now(),
-        )
+        if (request.mode == "exam") {
+            repository.saveAttempt(
+                attemptId, userId, s.id, request.mode, earned, max, request.durationSec.coerceIn(0, MAX_DURATION_SEC),
+                Json.encodeToString(ListSerializer(app.examelon.shared.api.AnswerSubmission.serializer()), request.answers), now(),
+            )
+        }
         return ExerciseResult(attemptId, s.id, earned, max, if (max > 0) (100 * earned / max).roundToInt() else 0, reviews)
     }
 

@@ -46,7 +46,7 @@ More than 1,000 original questions in 113 sets, 25 topics (15 grammar, 10 vocabu
 
 ## Not in this slice
 
-- Progress and history screens (PRG-01…04). The attempts are stored and `GET /v1/exercises/history` returns them; the screen comes with the progress dashboard.
+- Progress and history screens (PRG-01…04). **Decision (2026-12-11): a practice attempt is not stored at all** (no answers, no score); only an exam attempt is, and `GET /v1/exercises/history` returns those. Progress for practice needs a new decision first (what to keep, and the privacy text).
 - Spaced repetition and flashcards (GRV-05, 06), personalised items from mistakes (GRV-04).
 - Exam mode with a timer.
 - An English definition on tap (RDG-07).
