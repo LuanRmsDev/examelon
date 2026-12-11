@@ -26,7 +26,7 @@ const RULES = {
 };
 const wordCount = (text) => (text.toLowerCase().match(/[\p{L}\p{N}']+/gu) || []).length;
 
-export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
+export function speakingViews({ h, api, shell, toast, dialog, select, route, runWithProgress }) {
   const label = (list, value) => (list.find(([v]) => v === value) || [value, value])[1];
   const field = (text, input, hint) => h('label', {}, text, input, hint ? h('span', { class: 'small muted', text: hint }) : null);
   const crumbs = (...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/speaking', text: 'Speaking' }), parts.map((p) => [' / ', p]));
@@ -95,11 +95,10 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
       && (!filter.status || p.status === filter.status) && (!filter.q || (p.id + ' ' + p.title + ' ' + p.text).toLowerCase().includes(filter.q)));
 
     async function bulk(ids, status) {
-      try {
-        // The server takes at most 500 ids a call.
-        for (let i = 0; i < ids.length; i += 500) await api('/speaking/prompts/status', { method: 'POST', json: { ids: ids.slice(i, i + 500), status } });
-        toast(ids.length + ' prompts are now ' + label(STATUSES, status).toLowerCase());
-      } catch (err) { toast(err.message, true); }
+      const word = label(STATUSES, status).toLowerCase();
+      const r = await runWithProgress('Setting ' + ids.length.toLocaleString() + ' prompts to ' + word, ids,
+        (batch) => api('/speaking/prompts/status', { method: 'POST', json: { ids: batch, status } }));
+      toast(r.failure ? r.failure : r.done.toLocaleString() + ' prompts are now ' + word, !!r.failure);
       route();
     }
 

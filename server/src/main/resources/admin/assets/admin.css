@@ -112,3 +112,5 @@ dialog form { display: grid; gap: 14px; }
   .top { flex-wrap: wrap; }
 }
 .small.bad { color: var(--danger); }
+
+progress { width: 100%; height: 14px; accent-color: var(--brand, #1f6feb); }
