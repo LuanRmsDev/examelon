@@ -1,0 +1,1954 @@
+{
+ "prompts": [
+  {
+   "id": "read-environment-10",
+   "task": "read_aloud",
+   "title": "Endangered species",
+   "text": "The mountain gorilla was once on the edge of extinction, but protection programmes have slowly increased its numbers. Conservationists stress that the species remains vulnerable and depends on continued support from local communities.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-environment-11",
+   "task": "read_aloud",
+   "title": "Carbon footprint",
+   "text": "Your carbon footprint is the amount of greenhouse gas produced by your daily activities. Flying less, eating less meat and choosing public transport are among the most effective ways to reduce it.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-environment-12",
+   "task": "read_aloud",
+   "title": "Urban green spaces",
+   "text": "Parks and gardens do more than make a city look attractive. They cool the air during heatwaves, absorb rainwater and give residents a place to relax, which benefits both physical and mental health.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-environment-13",
+   "task": "read_aloud",
+   "title": "Drought warning",
+   "text": "After three dry winters, the reservoirs are at their lowest level in forty years. Residents are asked to avoid watering lawns or washing cars until the situation improves.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-14",
+   "task": "read_aloud",
+   "title": "Eco friendly school",
+   "text": "Our school has installed solar panels on the roof and separated its waste into five categories. Students also run a vegetable garden, and the food they grow is used in the canteen.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-environment-15",
+   "task": "read_aloud",
+   "title": "Climate adaptation",
+   "text": "Even if emissions fall rapidly, some change is already unavoidable, so communities must adapt. Coastal cities are building sea walls and restoring wetlands, while farmers are experimenting with crops that tolerate heat and drought.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-environment-16",
+   "task": "read_aloud",
+   "title": "Deforestation",
+   "text": "Large areas of tropical forest are cleared each year for agriculture and timber. Besides destroying habitats, deforestation releases stored carbon, thereby accelerating the very warming that threatens the remaining trees.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-17",
+   "task": "read_aloud",
+   "title": "Environmental policy",
+   "text": "Effective environmental policy requires a delicate balance between protecting nature and sustaining economic activity. Critics of strict regulation warn of lost jobs, whereas supporters insist that the costs of inaction would be far higher.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-environment-18",
+   "task": "read_aloud",
+   "title": "Coral reefs",
+   "text": "Rising ocean temperatures cause corals to expel the algae that nourish them, a process known as bleaching. Unless warming slows, scientists fear that most of the world's reefs could disappear within a few decades.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-environment-19",
+   "task": "read_aloud",
+   "title": "Circular economy",
+   "text": "A circular economy aims to keep materials in use for as long as possible, through repair, reuse and recycling. Instead of discarding products, manufacturers would design them so that their components can be recovered and renewed.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-environment-20",
+   "task": "read_aloud",
+   "title": "Biodiversity loss",
+   "text": "The accelerating loss of biodiversity threatens services that humans take for granted, such as pollination and clean water. Protecting wild habitats is therefore not a luxury but an essential investment in our own survival.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-city-01",
+   "task": "read_aloud",
+   "title": "Moving house",
+   "text": "We are moving to a new flat next month. It has two bedrooms, a small balcony and a view of the park, and it is only five minutes from the metro.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-02",
+   "task": "read_aloud",
+   "title": "Noise rules",
+   "text": "Please remember that quiet hours in the building are from ten at night until seven in the morning. If you plan a party, kindly tell your neighbours in advance.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-03",
+   "task": "read_aloud",
+   "title": "Rent payment",
+   "text": "Rent must be paid by the fifth day of each month. You can transfer the money to our bank account or leave a cheque in the box at the main entrance.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-04",
+   "task": "read_aloud",
+   "title": "New library branch",
+   "text": "A new branch of the library will open next to the town hall on Monday. It has a children's corner, free computers and a quiet room for studying.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-05",
+   "task": "read_aloud",
+   "title": "Parking permits",
+   "text": "Residents can buy a parking permit at the town hall for fifty euros a year. Please bring your identity card and the registration document of your car.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-06",
+   "task": "read_aloud",
+   "title": "Street market",
+   "text": "The street market is held every Thursday on Mill Road. You can buy fresh vegetables, clothes and flowers, and many stalls close at about two in the afternoon.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-07",
+   "task": "read_aloud",
+   "title": "Local bus",
+   "text": "The local bus stops outside the post office and goes to the hospital, the school and the station. Tickets can be bought from the driver, but you need the exact money.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-08",
+   "task": "read_aloud",
+   "title": "Housing costs",
+   "text": "In many cities, housing costs have risen much faster than wages, forcing young people to share flats or to live with their parents for longer than they would like.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-09",
+   "task": "read_aloud",
+   "title": "Public parks",
+   "text": "The council plans to renovate the central park by adding a playground, a cafe and new lighting. Residents are invited to give their opinions at a public meeting next Thursday evening.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-10",
+   "task": "read_aloud",
+   "title": "Traffic congestion",
+   "text": "Traffic congestion costs the city millions every year in lost time and wasted fuel. Officials are considering a charge for cars entering the centre, together with cheaper tickets for public transport.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-11",
+   "task": "read_aloud",
+   "title": "Neighbourhood watch",
+   "text": "The neighbourhood watch group asks residents to report anything unusual, such as unfamiliar vehicles or broken street lights. Working together has already reduced burglaries in our area by almost a third.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-12",
+   "task": "read_aloud",
+   "title": "Historic centre",
+   "text": "The historic centre is protected by strict rules, so owners cannot change the outside of their buildings without permission. Although this limits their freedom, it preserves the character that attracts so many visitors.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-city-13",
+   "task": "read_aloud",
+   "title": "Rooftop gardens",
+   "text": "An increasing number of apartment blocks now have gardens on their roofs. Besides providing fresh vegetables for residents, they keep the buildings cooler in summer and encourage bees and butterflies.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-14",
+   "task": "read_aloud",
+   "title": "Cycle lanes",
+   "text": "Since the new cycle lanes were completed, the number of people riding to work has doubled. Shopkeepers, who had feared losing customers, report that their sales have actually increased.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-15",
+   "task": "read_aloud",
+   "title": "Urban sprawl",
+   "text": "Urban sprawl consumes farmland, increases dependence on cars and stretches public services across ever greater distances. Planners increasingly advocate denser, mixed use neighbourhoods in which people can live, work and shop within walking distance.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-city-16",
+   "task": "read_aloud",
+   "title": "Gentrification",
+   "text": "Gentrification can revive a neglected district with new investment and businesses, but it often drives up rents and forces long standing residents to leave. Cities must decide how to share the benefits of renewal more fairly.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-city-17",
+   "task": "read_aloud",
+   "title": "Smart cities",
+   "text": "Smart city projects use sensors and data to manage traffic, lighting and waste more efficiently. Privacy advocates caution that the same technology could enable continuous surveillance unless strong safeguards are enforced.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-18",
+   "task": "read_aloud",
+   "title": "Homelessness",
+   "text": "Homelessness is rarely caused by a single factor. Unemployment, illness, family breakdown and the cost of housing combine in ways that can overwhelm even people who previously lived stable lives.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-city-19",
+   "task": "read_aloud",
+   "title": "Public transport funding",
+   "text": "High quality public transport requires sustained investment, yet fares seldom cover the cost. Governments justify subsidies by pointing to the wider benefits, including cleaner air, fewer accidents and greater access to employment.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-city-20",
+   "task": "read_aloud",
+   "title": "Architecture and wellbeing",
+   "text": "Architects increasingly acknowledge that the design of buildings affects the mood of the people inside them. Natural light, quiet spaces and views of greenery have been shown to reduce stress and improve concentration.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-culture-01",
+   "task": "read_aloud",
+   "title": "Museum opening",
+   "text": "The museum is open from nine to five, Tuesday to Sunday. Entrance is free for children under twelve, and there is a guided tour in English every afternoon at three.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-02",
+   "task": "read_aloud",
+   "title": "Concert tickets",
+   "text": "Tickets for the summer concert are now on sale. You can buy them online or at the box office, and the price includes a free drink at the interval.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-03",
+   "task": "read_aloud",
+   "title": "Film night",
+   "text": "This Friday we will show an old comedy in the school hall. The film starts at eight, and there will be popcorn and lemonade for everyone who comes.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-04",
+   "task": "read_aloud",
+   "title": "Art class",
+   "text": "Our art class meets on Tuesday evenings. No experience is necessary, and all the materials, such as paint and paper, are included in the price of the course.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-05",
+   "task": "read_aloud",
+   "title": "Local festival",
+   "text": "The town festival begins on Saturday with a parade through the main street. There will be music, dancing and food stalls in the square until late in the evening.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-06",
+   "task": "read_aloud",
+   "title": "Book club",
+   "text": "The book club meets on the first Monday of every month to talk about a novel. This month we are reading a mystery set in a small Scottish village.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-07",
+   "task": "read_aloud",
+   "title": "Theatre rules",
+   "text": "Please switch off your mobile phone before the performance begins. Latecomers will have to wait until the interval, and photographs are not permitted at any time.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-08",
+   "task": "read_aloud",
+   "title": "Exhibition review",
+   "text": "The exhibition brings together fifty paintings from private collections, many of which have never been shown in public before. Visitors will particularly enjoy the room devoted to the artist's early landscapes.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-09",
+   "task": "read_aloud",
+   "title": "Traditional dance",
+   "text": "The folk dance has been performed at harvest time for more than three hundred years. Young people in the village are now learning the steps, which ensures that the tradition will not disappear.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-culture-10",
+   "task": "read_aloud",
+   "title": "Street art",
+   "text": "Once regarded as vandalism, street art is now celebrated in many cities. Some owners even invite artists to decorate their walls, because a colourful mural can attract visitors and improve a neglected neighbourhood.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-culture-11",
+   "task": "read_aloud",
+   "title": "Literary festival",
+   "text": "This year's literary festival will welcome writers from twelve countries. Besides readings and interviews, there will be workshops for young authors and a market selling second hand and rare books.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-12",
+   "task": "read_aloud",
+   "title": "Music education",
+   "text": "Learning to play an instrument improves concentration and memory, and it can build confidence. For that reason, the council has decided to offer free lessons to children in every primary school.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-13",
+   "task": "read_aloud",
+   "title": "Cultural exchange",
+   "text": "The cultural exchange programme brings musicians and dancers from different countries to perform together. Audiences discover that, although traditions differ, the joy of sharing a rhythm is understood everywhere.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-14",
+   "task": "read_aloud",
+   "title": "Museum audio guide",
+   "text": "The audio guide lasts about one hour and explains the most important works in each room. You can pause it whenever you like, and it is also available in six languages.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-15",
+   "task": "read_aloud",
+   "title": "Preserving heritage",
+   "text": "Preserving cultural heritage involves difficult choices about what to protect and who should pay. Ancient monuments attract tourists, but excessive visitor numbers may damage the very sites that they have come to admire.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-culture-16",
+   "task": "read_aloud",
+   "title": "Film and society",
+   "text": "Cinema does more than entertain: it shapes the way societies imagine themselves. A single successful film can alter public attitudes towards a historical event or encourage audiences to visit the place where it was shot.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-culture-17",
+   "task": "read_aloud",
+   "title": "Translation",
+   "text": "Translating literature requires far more than substituting words. The translator must recreate rhythm, humour and cultural references, deciding in each sentence how much to preserve and how much to adapt for a new audience.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-culture-18",
+   "task": "read_aloud",
+   "title": "Public funding of the arts",
+   "text": "Supporters of public funding argue that the arts enrich society in ways that markets cannot measure, whereas critics believe that taxpayers should not subsidise tastes that most people do not share.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-culture-19",
+   "task": "read_aloud",
+   "title": "Oral traditions",
+   "text": "Many communities pass on their history through stories, songs and proverbs rather than written texts. As younger generations migrate to cities, researchers are racing to record these traditions before the last storytellers are gone.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-culture-20",
+   "task": "read_aloud",
+   "title": "Authenticity in art",
+   "text": "The notion of authenticity has become increasingly contested in the art world. Digital reproduction allows anyone to copy a masterpiece perfectly, which forces us to ask what, exactly, gives an original its special value.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-01",
+   "task": "read_aloud",
+   "title": "Planets",
+   "text": "There are eight planets in our solar system. Mercury is the closest to the sun, and Neptune is the farthest, so it is very cold and takes many years to travel around the sun.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-02",
+   "task": "read_aloud",
+   "title": "Water cycle",
+   "text": "The sun heats the water in the sea and turns it into vapour. The vapour rises, forms clouds and finally falls to the ground again as rain or snow.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-03",
+   "task": "read_aloud",
+   "title": "Science fair",
+   "text": "The school science fair will take place on the twentieth of May. Students can present an experiment alone or in a pair, and the best project will win a trip to the planetarium.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-science-04",
+   "task": "read_aloud",
+   "title": "Lab safety",
+   "text": "In the laboratory, always wear your safety glasses and tie back long hair. Never taste anything, and tell your teacher at once if something spills or breaks.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-05",
+   "task": "read_aloud",
+   "title": "Magnets",
+   "text": "A magnet has two ends, called poles. The opposite poles attract each other, but two poles that are the same push each other away, which you can feel with your hands.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-06",
+   "task": "read_aloud",
+   "title": "Dinosaurs",
+   "text": "Dinosaurs lived on Earth millions of years ago. Scientists learn about them from fossils, which are the bones and footprints that have turned into stone over a very long time.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-07",
+   "task": "read_aloud",
+   "title": "Weather balloon",
+   "text": "Every day, a small balloon with a measuring instrument is sent into the sky. It records the temperature and the wind, and the information helps meteorologists to predict the weather.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-08",
+   "task": "read_aloud",
+   "title": "Discovery of penicillin",
+   "text": "Penicillin was discovered by accident, when a scientist noticed that a mould had killed the bacteria in one of his dishes. This observation led to the first modern antibiotic and saved millions of lives.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-09",
+   "task": "read_aloud",
+   "title": "Space exploration",
+   "text": "Space missions cost a great deal of money, but they also produce technologies that we use on Earth, from medical scanners to water filters. Supporters say that curiosity itself is worth the investment.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-science-10",
+   "task": "read_aloud",
+   "title": "Genetic research",
+   "text": "Genetic research allows doctors to identify diseases that run in families before symptoms appear. It also raises ethical questions about who should have access to this private information and how it should be used.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-11",
+   "task": "read_aloud",
+   "title": "Climate data",
+   "text": "Scientists collect climate data from satellites, ocean buoys and ice samples drilled from glaciers. By comparing these records, they can reconstruct temperatures from hundreds of thousands of years ago.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-12",
+   "task": "read_aloud",
+   "title": "Volcano monitoring",
+   "text": "Volcanologists measure small earthquakes, gas emissions and changes in the shape of the mountain. Together, these signs can warn people days or even weeks before an eruption occurs.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-13",
+   "task": "read_aloud",
+   "title": "Peer review",
+   "text": "Before a scientific article is published, other experts examine it for mistakes and weak arguments. This process, known as peer review, is not perfect, but it helps to maintain the quality of research.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-science-14",
+   "task": "read_aloud",
+   "title": "Robotics lab",
+   "text": "In the robotics laboratory, students design machines that can climb stairs and carry objects. The goal is to create helpers for elderly people who find daily tasks increasingly difficult.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-science-15",
+   "task": "read_aloud",
+   "title": "Scientific method",
+   "text": "The strength of the scientific method lies in its willingness to be proved wrong. A hypothesis that cannot, even in principle, be tested against evidence may be interesting, but it does not belong to science.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-16",
+   "task": "read_aloud",
+   "title": "Black holes",
+   "text": "A black hole is a region of space where gravity is so intense that nothing, not even light, can escape. Although they cannot be seen directly, astronomers detect them through their effects on nearby stars and gas.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-science-17",
+   "task": "read_aloud",
+   "title": "Gene editing",
+   "text": "Gene editing techniques have made it possible to alter the DNA of living organisms with remarkable precision. The prospect of eliminating inherited diseases is exciting, yet the possibility of modifying human embryos provokes profound moral disagreement.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-science-18",
+   "task": "read_aloud",
+   "title": "Reproducibility crisis",
+   "text": "In recent years, researchers have discovered that many published studies cannot be reproduced by other laboratories. This reproducibility crisis has encouraged journals to demand more transparent data and to publish negative results as well.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-19",
+   "task": "read_aloud",
+   "title": "Neuroscience",
+   "text": "Advances in brain imaging have revealed how different regions cooperate when we remember, decide or feel. Nevertheless, neuroscientists caution against simplistic claims, since the relationship between brain activity and conscious experience remains deeply mysterious.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-science-20",
+   "task": "read_aloud",
+   "title": "Renewable fuels",
+   "text": "Hydrogen produced with renewable electricity could power industries that are difficult to electrify, such as steel production and shipping. The challenge is to manufacture it at a price that can compete with fossil fuels.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-01",
+   "task": "read_aloud",
+   "title": "Opening an account",
+   "text": "To open a bank account, please bring your passport and a document that shows your address. The process takes about thirty minutes, and you will receive your card in the post.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-02",
+   "task": "read_aloud",
+   "title": "Saving money",
+   "text": "It is a good idea to save a small part of your salary every month. Even a little money can help you when there is an emergency or when you want to buy something special.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-03",
+   "task": "read_aloud",
+   "title": "Credit card",
+   "text": "Your credit card bill will arrive at the end of the month. If you pay the full amount before the due date, you will not have to pay any interest.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-04",
+   "task": "read_aloud",
+   "title": "Cash machine",
+   "text": "Please insert your card and enter your four digit code. Choose the amount that you need, wait for the money, and do not forget to take your card and receipt.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-05",
+   "task": "read_aloud",
+   "title": "Household budget",
+   "text": "Write down all your income and your expenses for one month. When you see where your money goes, it is easier to decide what you can spend and what you should save.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-finance-06",
+   "task": "read_aloud",
+   "title": "Exchange rate",
+   "text": "The exchange rate changes every day, so the amount you receive may be different from yesterday. You can check today's rate on the screen above the counter.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-07",
+   "task": "read_aloud",
+   "title": "Shop discount",
+   "text": "If you pay in cash, we can offer a five percent discount on all purchases over fifty pounds. Please ask at the till and show your membership card.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-08",
+   "task": "read_aloud",
+   "title": "Interest rates",
+   "text": "When interest rates rise, loans become more expensive and savings earn more. Central banks adjust them to control inflation, but sudden changes can place a heavy burden on families with mortgages.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-09",
+   "task": "read_aloud",
+   "title": "Investing early",
+   "text": "Starting to invest early gives your money more time to grow. Even modest monthly contributions can become a significant sum over several decades, provided that you are patient and do not panic during market falls.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-10",
+   "task": "read_aloud",
+   "title": "Online banking",
+   "text": "Online banking allows you to pay bills and transfer money at any hour. For your security, the bank will never ask for your password by email or telephone, so ignore any message that does.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-11",
+   "task": "read_aloud",
+   "title": "Student loans",
+   "text": "Many graduates begin their careers with substantial debt. Repayments usually depend on income, so people with lower salaries pay less, and any remaining balance is cancelled after thirty years.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-12",
+   "task": "read_aloud",
+   "title": "Insurance policy",
+   "text": "Before you sign an insurance policy, read the section about exclusions carefully. It explains the situations in which the company will not pay, and it is often the most important part of the contract.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-13",
+   "task": "read_aloud",
+   "title": "Small business loan",
+   "text": "The bank offers small business loans to entrepreneurs with a clear plan and some savings of their own. Applicants must present a forecast showing how they intend to repay the money over five years.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-14",
+   "task": "read_aloud",
+   "title": "Tax return",
+   "text": "You must submit your tax return before the end of January. Keep all your receipts and payslips, because the authorities may ask to see them if they have questions about the figures.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-finance-15",
+   "task": "read_aloud",
+   "title": "Inflation",
+   "text": "Inflation erodes the purchasing power of money, which hurts savers and people on fixed incomes most severely. Central banks therefore try to keep it low and stable, although the tools at their disposal are blunt and slow to act.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-finance-16",
+   "task": "read_aloud",
+   "title": "Stock markets",
+   "text": "Stock markets reflect not only the performance of companies but also the mood of investors. Prices can rise or fall sharply on rumours, which is why experienced advisers recommend focusing on long term fundamentals rather than daily movements.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-finance-17",
+   "task": "read_aloud",
+   "title": "Financial literacy",
+   "text": "Surveys show that many adults cannot calculate compound interest or explain how a mortgage works. Educators argue that financial literacy should be taught in schools, so that young people can avoid costly mistakes later in life.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-finance-18",
+   "task": "read_aloud",
+   "title": "Cryptocurrency",
+   "text": "Cryptocurrencies attract enthusiasts who value independence from banks, as well as speculators hoping for rapid profit. Regulators, concerned about fraud and volatility, are debating how to protect consumers without stifling innovation.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-finance-19",
+   "task": "read_aloud",
+   "title": "Income inequality",
+   "text": "Economists disagree about the causes of growing income inequality, citing globalisation, technology and changes in taxation. What is generally accepted is that extreme disparities can weaken social cohesion and reduce opportunities for the least advantaged.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-finance-20",
+   "task": "read_aloud",
+   "title": "Pension reform",
+   "text": "With people living longer and fewer workers supporting each retiree, governments are reconsidering pension systems. Proposals include raising the retirement age, increasing contributions or encouraging private savings, each of which provokes fierce political resistance.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-sport-01",
+   "task": "read_aloud",
+   "title": "Football match",
+   "text": "The football match starts at three o'clock on Saturday. The stadium gates open two hours earlier, and fans are asked to arrive early because the queues can be long.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-02",
+   "task": "read_aloud",
+   "title": "Swimming lessons",
+   "text": "Swimming lessons for beginners start next week. Children must bring a towel, a swimming cap and a bottle of water, and parents can watch from the gallery.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-03",
+   "task": "read_aloud",
+   "title": "Running club",
+   "text": "Our running club meets every Sunday morning at the park entrance. We run about five kilometres together at an easy pace, and then we have coffee at the cafe.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-04",
+   "task": "read_aloud",
+   "title": "Sports day",
+   "text": "The school sports day will be held on Friday afternoon if the weather is good. Pupils will take part in races, jumping and a team game, and parents are welcome.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-05",
+   "task": "read_aloud",
+   "title": "Tennis court booking",
+   "text": "You can book a tennis court for one hour at a time. Please arrive five minutes early, and remember that the lights cost two extra euros after six o'clock.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-06",
+   "task": "read_aloud",
+   "title": "Marathon",
+   "text": "Thousands of runners will take part in the city marathon on Sunday. Several streets will be closed from seven until two, so please use the bridge if you need to cross town.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-sport-07",
+   "task": "read_aloud",
+   "title": "Team captain",
+   "text": "Our team captain is always the first to arrive and the last to leave. She helps new players, listens to everyone's ideas and never gets angry when we lose.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-08",
+   "task": "read_aloud",
+   "title": "Training schedule",
+   "text": "The training schedule for the coming season has been published. Players are expected to attend three sessions a week, and anyone who is injured must report to the physiotherapist before returning to the pitch.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-sport-09",
+   "task": "read_aloud",
+   "title": "Olympic preparation",
+   "text": "Athletes preparing for the Games often train for years with very little public attention. Their success depends not only on talent but also on discipline, good coaching and the support of their families.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-sport-10",
+   "task": "read_aloud",
+   "title": "Fair play",
+   "text": "Fair play means respecting your opponents, the referee and the rules, even when you are losing. Many clubs now teach these values to young players before they teach them any tactics.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-11",
+   "task": "read_aloud",
+   "title": "Extreme sports",
+   "text": "Extreme sports such as climbing and surfing attract people who seek adventure and challenge. Participants insist that careful preparation and the right equipment make these activities much safer than they appear.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-12",
+   "task": "read_aloud",
+   "title": "Stadium safety",
+   "text": "After the recent incident, the club has installed new barriers and increased the number of stewards. Supporters are reminded that smoke flares and glass bottles are strictly forbidden inside the stadium.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-sport-13",
+   "task": "read_aloud",
+   "title": "Women's football",
+   "text": "Women's football has grown rapidly in recent years, with record crowds and television audiences. Players nevertheless continue to campaign for salaries and facilities that are comparable to those enjoyed by their male colleagues.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-sport-14",
+   "task": "read_aloud",
+   "title": "Injury recovery",
+   "text": "Recovering from a serious injury requires patience as well as physical treatment. Many athletes say that the hardest part is not the pain but the doubt about whether they will ever perform at the same level again.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-sport-15",
+   "task": "read_aloud",
+   "title": "Doping",
+   "text": "The use of banned substances undermines the principle that competitors should win through effort and talent. Anti doping agencies are in a constant race with chemists who develop new drugs that existing tests cannot detect.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-sport-16",
+   "task": "read_aloud",
+   "title": "Sport and politics",
+   "text": "Although officials insist that sport should be independent of politics, major tournaments inevitably become stages for national pride and protest. Athletes who speak out risk punishment, yet many believe that silence is also a political choice.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-sport-17",
+   "task": "read_aloud",
+   "title": "Professional salaries",
+   "text": "The enormous salaries paid to leading footballers provoke both admiration and resentment. Defenders of the system argue that clubs earn the money through television rights and merchandise, whereas critics see it as a distortion of priorities.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-sport-18",
+   "task": "read_aloud",
+   "title": "Youth coaching",
+   "text": "Coaches who push young athletes to specialise too early may achieve rapid results but at a high cost. Evidence suggests that children who play a variety of sports are less likely to suffer injuries and to lose interest.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-sport-19",
+   "task": "read_aloud",
+   "title": "Technology in sport",
+   "text": "Video review and wearable sensors have made officiating and training more precise. Traditionalists complain that constant interruptions spoil the flow of the game, while others welcome any tool that reduces unjust decisions.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-sport-20",
+   "task": "read_aloud",
+   "title": "Hosting the Games",
+   "text": "Cities competing to host the Games are discovering that the promised economic benefits often fail to materialise. Many taxpayers are left paying for stadiums that stand empty long after the closing ceremony.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-01",
+   "task": "read_aloud",
+   "title": "Phone queue",
+   "text": "Thank you for calling customer service. All our agents are busy at the moment, so please stay on the line, and your call will be answered as soon as possible.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-02",
+   "task": "read_aloud",
+   "title": "Store closing",
+   "text": "Attention shoppers, the store will close in fifteen minutes. Please bring your purchases to the checkout now, and thank you for shopping with us today.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-03",
+   "task": "read_aloud",
+   "title": "Appointment reminder",
+   "text": "This is a reminder that you have an appointment tomorrow at four in the afternoon. If you need to change the time, please call us before noon today.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-04",
+   "task": "read_aloud",
+   "title": "Parcel collection",
+   "text": "Your parcel is ready for collection at the post office on Green Street. Please bring this message and a photo identity card, and collect it within seven days.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-05",
+   "task": "read_aloud",
+   "title": "Bank hours",
+   "text": "Our branch is open from nine to four on weekdays and from ten to one on Saturdays. For urgent problems with your card, you can call our telephone line at any time.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-06",
+   "task": "read_aloud",
+   "title": "Waiting room",
+   "text": "Please take a number and wait until it appears on the screen. If you have an appointment, tell the receptionist when you arrive so that she can find your file.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-07",
+   "task": "read_aloud",
+   "title": "Lost property",
+   "text": "If you have lost something on the train, please contact the lost property office. Describe the item, say where you were sitting, and leave your telephone number.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-08",
+   "task": "read_aloud",
+   "title": "Service interruption",
+   "text": "We are experiencing a temporary interruption to our internet service in the northern districts. Our engineers are working to repair the fault, and we expect normal service to resume by early evening.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-09",
+   "task": "read_aloud",
+   "title": "Complaint procedure",
+   "text": "If you are not satisfied with our reply, you may ask for your complaint to be reviewed by a senior manager. We will respond in writing within ten working days of receiving your request.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-service-10",
+   "task": "read_aloud",
+   "title": "Cancelling a contract",
+   "text": "To cancel your contract, you must give us thirty days' notice in writing. Any equipment that we have provided must be returned undamaged, otherwise a charge will be added to your final bill.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-11",
+   "task": "read_aloud",
+   "title": "Security check",
+   "text": "For your protection, we will ask a few questions to confirm your identity before discussing your account. Please have your account number and the postcode of your registered address ready.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-12",
+   "task": "read_aloud",
+   "title": "Technical support",
+   "text": "Our technical support team is available around the clock. Before contacting us, please restart your device and check the cables, as this simple step resolves a surprising number of problems.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-13",
+   "task": "read_aloud",
+   "title": "Refund policy",
+   "text": "Refunds are normally issued to the original method of payment within five working days. If you paid by bank transfer, however, the money may take a little longer to appear in your account.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-14",
+   "task": "read_aloud",
+   "title": "Delivery slot",
+   "text": "You can choose a convenient delivery slot when you place your order. The driver will phone you thirty minutes before arriving, so please make sure that someone is available to receive the goods.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-service-15",
+   "task": "read_aloud",
+   "title": "Service quality",
+   "text": "Companies that handle complaints promptly and courteously often end up with more loyal customers than those that never had a problem at all. A sincere apology, followed by real action, can restore trust remarkably quickly.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-service-16",
+   "task": "read_aloud",
+   "title": "Automated systems",
+   "text": "Automated telephone systems save companies money, but many customers find them frustrating when their problem does not fit the available options. The most successful firms allow callers to reach a human being without unnecessary delay.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-service-17",
+   "task": "read_aloud",
+   "title": "Data protection notice",
+   "text": "We process your personal data only for the purposes described in our privacy policy, and we never sell it to third parties. You may request a copy of your information or ask us to delete it at any time.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-service-18",
+   "task": "read_aloud",
+   "title": "Accessibility",
+   "text": "Organisations have a legal duty to ensure that their services are accessible to people with disabilities. Beyond avoiding penalties, accessible design usually makes products easier for everybody to use.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-service-19",
+   "task": "read_aloud",
+   "title": "Terms and conditions",
+   "text": "Few customers read the terms and conditions before clicking accept, even though they may contain clauses that limit the company's liability. Consumer groups are urging firms to present such information in plain and concise language.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-service-20",
+   "task": "read_aloud",
+   "title": "Outsourcing",
+   "text": "Outsourcing customer support to other countries can reduce costs considerably. However, if staff are poorly trained or unfamiliar with the product, savings may be cancelled out by the damage to the company's reputation.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-01",
+   "task": "read_aloud",
+   "title": "Ancient Rome",
+   "text": "Rome was once the capital of a great empire. The Romans built roads, bridges and cities across Europe, and some of their buildings, such as the Colosseum, can still be visited today.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-02",
+   "task": "read_aloud",
+   "title": "The printing press",
+   "text": "Before the printing press, books were copied by hand, so they were rare and expensive. After it was invented, books became cheaper, and many more people learned to read.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-03",
+   "task": "read_aloud",
+   "title": "Old castle",
+   "text": "The castle on the hill was built almost nine hundred years ago to protect the town. Today it is a museum, and visitors can walk along the walls and climb the tallest tower.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-04",
+   "task": "read_aloud",
+   "title": "First flight",
+   "text": "In nineteen oh three, two brothers made the first flight in a machine with an engine. The plane stayed in the air for only twelve seconds, but it changed the world.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-05",
+   "task": "read_aloud",
+   "title": "Local history",
+   "text": "Our town began as a small fishing village. When the railway arrived in the nineteenth century, it grew quickly, and new factories and houses were built near the river.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-06",
+   "task": "read_aloud",
+   "title": "Museum of the past",
+   "text": "In this room you can see tools, clothes and photographs from a hundred years ago. Please do not touch the objects, but feel free to ask the guide any questions.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-07",
+   "task": "read_aloud",
+   "title": "Great explorer",
+   "text": "The explorer spent three years travelling across the desert with only a few friends and a small group of camels. When he returned home, he wrote a famous book about his journey.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-08",
+   "task": "read_aloud",
+   "title": "Industrial Revolution",
+   "text": "The Industrial Revolution transformed the way people lived and worked. Machines replaced hand labour, cities expanded rapidly, and families that had farmed for generations moved to factories in search of wages.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-09",
+   "task": "read_aloud",
+   "title": "Ancient Egypt",
+   "text": "The ancient Egyptians built pyramids as tombs for their kings, using thousands of workers and enormous blocks of stone. Scholars are still debating exactly how the largest structures were constructed so accurately.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-10",
+   "task": "read_aloud",
+   "title": "Fall of a wall",
+   "text": "When the wall dividing the city was opened in nineteen eighty nine, crowds gathered to celebrate. Families who had been separated for decades were finally able to meet again.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-11",
+   "task": "read_aloud",
+   "title": "Silk Road",
+   "text": "The Silk Road was a network of trade routes linking China with the Mediterranean. Merchants carried not only silk and spices but also ideas, religions and inventions across thousands of kilometres.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-12",
+   "task": "read_aloud",
+   "title": "Women's suffrage",
+   "text": "After many years of campaigning, women finally won the right to vote in many countries early in the twentieth century. The struggle required courage, since protesters were often arrested and ridiculed.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-13",
+   "task": "read_aloud",
+   "title": "Archaeological find",
+   "text": "Archaeologists working near the river have uncovered the remains of a Roman villa, including a floor decorated with colourful tiles. The site will remain closed to the public while experts study it.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-14",
+   "task": "read_aloud",
+   "title": "Medieval trade",
+   "text": "In the Middle Ages, towns grew wealthy by trading wool, wine and metal. Guilds of craftsmen controlled the quality of goods and protected their members, and their halls still stand in many old city centres.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-history-15",
+   "task": "read_aloud",
+   "title": "Learning from history",
+   "text": "Historians warn against drawing simple lessons from the past, since circumstances never repeat themselves exactly. Nevertheless, studying earlier crises can help us recognise patterns and avoid the more obvious mistakes.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-history-16",
+   "task": "read_aloud",
+   "title": "Colonial legacy",
+   "text": "The legacy of colonial rule continues to shape the borders, economies and languages of many countries. Debates about how to remember that period, and whether to return stolen artefacts, remain emotional and unresolved.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-history-17",
+   "task": "read_aloud",
+   "title": "Printing and ideas",
+   "text": "The spread of printing in the fifteenth century enabled ideas to travel faster than any authority could control. Reformers, scientists and political thinkers all benefited from a technology that made knowledge cheap and difficult to suppress.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-history-18",
+   "task": "read_aloud",
+   "title": "Historical sources",
+   "text": "A responsible historian never relies on a single source. Letters, official records and personal diaries each reveal part of the story, and discrepancies between them often tell us as much as the points on which they agree.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-history-19",
+   "task": "read_aloud",
+   "title": "Migration through time",
+   "text": "Human migration is not a modern phenomenon but a constant feature of history. People have always moved in search of safety, land or opportunity, and the societies that received them were invariably changed as a result.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  }
+ ]
+}

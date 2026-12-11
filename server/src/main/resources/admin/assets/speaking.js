@@ -44,32 +44,56 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
   }
 
   function importButton() {
-    const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'Choose speaking.json' });
+    const file = h('input', { type: 'file', accept: '.json,application/json', multiple: true, hidden: true, 'aria-label': 'Choose speaking JSON files' });
     file.addEventListener('change', async () => {
-      const chosen = file.files[0];
-      if (!chosen) return;
+      let created = 0; let updated = 0;
       try {
-        if (chosen.size > 400000) throw new Error('That file is too large for speaking.json');
-        const bundle = JSON.parse(await chosen.text());
-        const r = await api('/speaking/import', { method: 'POST', json: bundle });
-        toast(`Imported: ${r.created} new, ${r.updated} updated. New prompts are drafts`);
+        // One file at a time: each is checked as a whole and stored all or nothing.
+        for (const chosen of file.files) {
+          if (chosen.size > 400000) throw new Error(chosen.name + ' is too large (400 KB at most)');
+          const bundle = JSON.parse(await chosen.text());
+          const r = await api('/speaking/import', { method: 'POST', json: bundle });
+          created += r.created; updated += r.updated;
+        }
+        if (file.files.length) toast(`Imported: ${created} new, ${updated} updated. New prompts are drafts`);
         route();
-      } catch (err) { toast(err instanceof SyntaxError ? 'That file is not valid JSON' : err.message, true); }
+      } catch (err) {
+        toast(err instanceof SyntaxError ? 'A file is not valid JSON' : err.message, true);
+        if (created + updated) route();
+      }
       file.value = '';
     });
-    return h('span', {}, file, h('button', { class: 'btn', type: 'button', text: 'Import speaking.json', onclick: () => file.click() }));
+    return h('span', {}, file, h('button', { class: 'btn', type: 'button', text: 'Import JSON files', onclick: () => file.click() }));
   }
+
+  const PAGE_SIZE = 50;
 
   async function viewSpeaking() {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
     const prompts = await api('/speaking/prompts');
-    const filter = { task: '' };
+    const filter = { task: '', level: '', status: '', q: '', page: 1 };
     const body = h('section', { class: 'card' });
     const tile = (value, text) => h('div', { class: 'tile' }, h('b', { text: value }), h('span', { text }));
     const published = prompts.filter((p) => p.status === 'published');
 
+    const matches = () => prompts.filter((p) => (!filter.task || p.task === filter.task) && (!filter.level || p.level === filter.level)
+      && (!filter.status || p.status === filter.status) && (!filter.q || (p.id + ' ' + p.title + ' ' + p.text).toLowerCase().includes(filter.q)));
+
+    async function bulk(ids, status) {
+      try {
+        // The server takes at most 500 ids a call.
+        for (let i = 0; i < ids.length; i += 500) await api('/speaking/prompts/status', { method: 'POST', json: { ids: ids.slice(i, i + 500), status } });
+        toast(ids.length + ' prompts are now ' + label(STATUSES, status).toLowerCase());
+      } catch (err) { toast(err.message, true); }
+      route();
+    }
+
     function draw() {
-      const rows = prompts.filter((p) => !filter.task || p.task === filter.task).map((p) => h('tr', { class: p.status === 'published' ? '' : 'off' },
+      const all = matches();
+      const pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+      filter.page = Math.min(filter.page, pages);
+      const shown = all.slice((filter.page - 1) * PAGE_SIZE, filter.page * PAGE_SIZE);
+      const rows = shown.map((p) => h('tr', { class: p.status === 'published' ? '' : 'off' },
         h('td', { class: 'mono', text: p.id }), h('td', { class: 'sentence', text: p.title }), h('td', { text: label(TASKS, p.task) }),
         h('td', { text: p.level }), h('td', { text: p.attempts }),
         h('td', {}, statusSelect(p)),
@@ -77,13 +101,30 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
           h('a', { class: 'btn small', href: '#/speaking/prompt/' + p.id, text: 'Open' }),
           h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete(p) }))));
       const head = ['Id', 'Title', 'Task', 'Level', 'Answers', 'Status', ''];
-      body.replaceChildren(h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
+      const drafts = all.filter((p) => p.status === 'draft' || p.status === 'in_review');
+      const bar = h('div', { class: 'row between' },
+        h('span', { class: 'muted small', text: all.length + ' prompts match · page ' + filter.page + ' of ' + pages }),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn small', text: 'Previous', disabled: filter.page <= 1, onclick: () => { filter.page--; draw(); } }),
+          h('button', { class: 'btn small', text: 'Next', disabled: filter.page >= pages, onclick: () => { filter.page++; draw(); } }),
+          h('button', { class: 'btn small', text: 'Publish the ' + drafts.length + ' drafts that match', disabled: drafts.length === 0, onclick: () => {
+            const d = dialog('Publish ' + drafts.length + ' prompts?', h('p', { text: 'Learners will see them straight away. Only do this for prompts you have read. You can retire them again from the list.' }),
+              h('div', { class: 'row' },
+                h('button', { class: 'btn primary', type: 'button', text: 'Publish', onclick: () => { d.close(); bulk(drafts.map((p) => p.id), 'published'); } }),
+                h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
+          } })));
+      body.replaceChildren(bar, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
         h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted',
-          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/speaking.json, or create one.' }))))));
+          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/*.json, or create one.' }))))));
     }
 
     const taskFilter = select('Task', [['', 'All tasks'], ...TASKS], '');
-    taskFilter.addEventListener('change', () => { filter.task = taskFilter.value; draw(); });
+    taskFilter.addEventListener('change', () => { filter.task = taskFilter.value; filter.page = 1; draw(); });
+    const levelFilter = select('Level', [['', 'All levels'], ...LEVELS.map((l) => [l, l])], '');
+    levelFilter.addEventListener('change', () => { filter.level = levelFilter.value; filter.page = 1; draw(); });
+    const statusFilter = select('Status', [['', 'Any status'], ...STATUSES], '');
+    statusFilter.addEventListener('change', () => { filter.status = statusFilter.value; filter.page = 1; draw(); });
+    const search = h('input', { type: 'search', placeholder: 'Search id, title or text', 'aria-label': 'Search prompts', oninput: (e) => { filter.q = e.target.value.trim().toLowerCase(); filter.page = 1; draw(); } });
     draw();
     shell('features',
       h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Speaking'),
@@ -93,7 +134,7 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(prompts.length, 'Prompts'), tile(published.length, 'Published'),
         tile(published.filter((p) => p.task === 'read_aloud').length, 'Read aloud live'), tile(published.filter((p) => p.task === 'speak_topic').length, 'Topics live'),
         tile(prompts.reduce((n, p) => n + p.attempts, 0), 'Answers'))),
-      h('div', { class: 'row' }, taskFilter),
+      h('div', { class: 'row' }, taskFilter, levelFilter, statusFilter, search),
       body);
   }
 

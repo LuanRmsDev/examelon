@@ -1,0 +1,407 @@
+{
+ "prompts": [
+  {
+   "id": "read-social-10",
+   "task": "read_aloud",
+   "title": "Immigration",
+   "text": "Immigrants contribute to the economy and enrich the culture of the countries that receive them, yet they often face prejudice and difficulty in finding suitable work. Language classes can ease their integration significantly.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-social-11",
+   "task": "read_aloud",
+   "title": "Gender equality",
+   "text": "In many professions, women still earn less than men for doing the same work. Campaigners urge employers to publish salary information, so that unfair differences can be identified and corrected.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-12",
+   "task": "read_aloud",
+   "title": "Public libraries",
+   "text": "Public libraries offer far more than books. They provide free internet access, quiet places to study and classes for all ages, which makes them especially valuable to people with limited incomes.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-13",
+   "task": "read_aloud",
+   "title": "Charity run",
+   "text": "The annual charity run raised more than fifty thousand euros for the children's hospital. Participants ranged from experienced athletes to families pushing prams, and many wore costumes to make people smile.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-14",
+   "task": "read_aloud",
+   "title": "Digital skills",
+   "text": "Older citizens are sometimes excluded from services that have moved online. Community classes teach them how to use email, banking and video calls, which helps them to stay independent and in touch with relatives.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-social-15",
+   "task": "read_aloud",
+   "title": "Social mobility",
+   "text": "In societies where social mobility is low, a person's prospects depend largely on the circumstances of their birth. Education, fair hiring practices and affordable housing are widely regarded as essential tools for changing this.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-social-16",
+   "task": "read_aloud",
+   "title": "Freedom of speech",
+   "text": "The right to express unpopular opinions is a cornerstone of democratic life, yet it is rarely absolute. Societies continue to argue about where to draw the line between robust debate and speech that causes real harm.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-social-17",
+   "task": "read_aloud",
+   "title": "Refugee integration",
+   "text": "Successful integration of refugees depends on a combination of language training, recognition of qualifications and a welcoming attitude in local communities. Where these elements are missing, isolation and mistrust can take root.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-social-18",
+   "task": "read_aloud",
+   "title": "Misinformation",
+   "text": "False information spreads faster than corrections, particularly when it appeals to strong emotions. Teaching people to check sources and to pause before sharing may be a more durable remedy than attempting to censor every falsehood.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-social-19",
+   "task": "read_aloud",
+   "title": "Prison reform",
+   "text": "Evidence from several countries indicates that education and job training in prison reduce reoffending. Despite this, many voters favour harsher sentences, and politicians hesitate to propose measures that may appear lenient.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-20",
+   "task": "read_aloud",
+   "title": "Global inequality",
+   "text": "The gap between the richest and poorest nations remains vast, even though extreme poverty has declined. Whether aid, trade or domestic reform offers the best route to prosperity is a question that continues to divide economists.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-story-01",
+   "task": "read_aloud",
+   "title": "My first job",
+   "text": "My first job was in a small bakery near my house. I started at five in the morning, and I learned how to make bread, but I always felt tired by lunch.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-story-02",
+   "task": "read_aloud",
+   "title": "A rainy day",
+   "text": "Yesterday it rained all day, so I stayed at home and cooked soup. In the evening, my friend called, and we talked for an hour about our plans for the summer.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-03",
+   "task": "read_aloud",
+   "title": "Learning to swim",
+   "text": "When I was ten, I was afraid of water. My uncle taught me to swim in a lake, and after two weeks I could swim across it without stopping.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-04",
+   "task": "read_aloud",
+   "title": "Lost in the city",
+   "text": "Last week I got lost in a big city. I did not have a map, so I asked a kind woman for help, and she walked with me to the station.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-05",
+   "task": "read_aloud",
+   "title": "A surprise visit",
+   "text": "On Saturday morning someone knocked at the door. It was my brother, who lives abroad, and he had come home for my birthday without telling anyone.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-06",
+   "task": "read_aloud",
+   "title": "My best friend",
+   "text": "My best friend and I met at school when we were seven. We live in different cities now, but we call each other every Sunday and visit twice a year.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-07",
+   "task": "read_aloud",
+   "title": "A good decision",
+   "text": "Last year I decided to join a gym. At first it was difficult to wake up early, but now I feel stronger, and I have also made some new friends.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-story-08",
+   "task": "read_aloud",
+   "title": "Moving abroad",
+   "text": "When I moved to another country, everything seemed unfamiliar, from the food to the way people greeted each other. Over time, however, I learned to appreciate the differences and began to feel at home.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-09",
+   "task": "read_aloud",
+   "title": "A difficult choice",
+   "text": "I had to decide between a well paid job in a big company and a position at a small charity. After many sleepless nights, I chose the charity, and I have never regretted it.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-10",
+   "task": "read_aloud",
+   "title": "Childhood memory",
+   "text": "One of my earliest memories is of my grandfather teaching me to fish. We sat for hours without speaking, and I did not realise until much later how much that quiet time meant to me.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-11",
+   "task": "read_aloud",
+   "title": "Overcoming fear",
+   "text": "I used to dread speaking in public, and my voice would shake whenever I stood up. By practising in front of friends and joining a debating club, I gradually learned to enjoy it.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-story-12",
+   "task": "read_aloud",
+   "title": "An unexpected friendship",
+   "text": "I never imagined that my elderly neighbour and I would become close friends. She taught me how to grow tomatoes, and I helped her with her computer, and we shared many stories over tea.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-13",
+   "task": "read_aloud",
+   "title": "A memorable journey",
+   "text": "The train broke down in the middle of the countryside, and we had to wait for hours. Strangers began sharing food and playing cards, and it turned out to be the most enjoyable journey of my life.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-story-14",
+   "task": "read_aloud",
+   "title": "Learning from failure",
+   "text": "When my first business failed, I felt ashamed and did not tell anyone for months. Eventually I realised that the experience had taught me more than any course, and I started again with more confidence.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-15",
+   "task": "read_aloud",
+   "title": "A turning point",
+   "text": "Looking back, the year I spent volunteering abroad was a turning point. It challenged my assumptions about success, and I returned with a clearer sense of what I wanted from my work and my relationships.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-16",
+   "task": "read_aloud",
+   "title": "Language and identity",
+   "text": "Speaking a second language has changed how I think. I find that I express myself differently in each one, almost as if I were a slightly different person, more humorous in one and more cautious in the other.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-story-17",
+   "task": "read_aloud",
+   "title": "Returning home",
+   "text": "After ten years abroad, I returned to the town where I grew up and found it both familiar and strange. The streets were the same, but I had changed, and so I saw everything with different eyes.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-story-18",
+   "task": "read_aloud",
+   "title": "A mentor's advice",
+   "text": "My first manager once told me that competence is not enough, and that people remember how you treat them far longer than what you achieve. I have tried to follow that advice ever since.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-story-19",
+   "task": "read_aloud",
+   "title": "Facing criticism",
+   "text": "For years I took criticism personally and became defensive. It was only when I began to treat feedback as information, rather than judgement, that I started to improve and to enjoy my work.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-story-20",
+   "task": "read_aloud",
+   "title": "The value of patience",
+   "text": "Learning the violin as an adult taught me an unexpected lesson about patience. Progress was so slow that I almost gave up, yet small improvements accumulated until one day I realised that I could play a piece I loved.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  }
+ ]
+}

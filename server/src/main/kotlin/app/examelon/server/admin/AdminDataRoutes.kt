@@ -136,6 +136,13 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                     call.respond(sa.save(who.email, call.clientIp(), id, body))
                 }
             }
+            post("/prompts/status") {
+                call.adminOrImportToken(d) { actor ->
+                    val body = runCatching { call.receive<SpeakingBulkStatus>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    body.ids.forEach { if (!app.examelon.server.speaking.SpeakingContent.ID.matches(it)) throw AdminException(HttpStatusCode.BadRequest, "Invalid id") }
+                    call.respond(sa.setStatusBulk(actor, call.clientIp(), body.ids, body.status))
+                }
+            }
             patch("/prompts/{id}/status") {
                 call.adminOrImportToken(d) { actor ->
                     val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")

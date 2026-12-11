@@ -44,6 +44,7 @@ import kotlin.math.sin
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -116,12 +117,38 @@ class SpeakingTest {
         seed()
         val client = app()
         val all = json.decodeFromString<SpeakingPromptList>(client.get("/v1/speaking/prompts") { bearerAuth(token()) }.bodyAsText())
-        assertEquals(listOf("read-1", "topic-1"), all.prompts.map { it.id })
+        assertEquals(setOf("read-1", "topic-1"), all.prompts.map { it.id }.toSet())
         assertEquals(2, all.total)
         val topics = json.decodeFromString<SpeakingPromptList>(client.get("/v1/speaking/prompts?task=speak_topic") { bearerAuth(token()) }.bodyAsText())
         assertEquals(listOf("topic-1"), topics.prompts.map { it.id })
         assertFalse(client.get("/v1/speaking/prompts") { bearerAuth(token()) }.bodyAsText().contains("SECRET"))
         assertEquals(HttpStatusCode.BadRequest, client.get("/v1/speaking/prompts?task=nonsense") { bearerAuth(token()) }.status)
+    }
+
+    @Test
+    fun promptsComeInARandomOrderThatTheSeedFixesAndPagesThrough() = testApplication {
+        for (i in 1..30) repository.savePrompt(prompt("read-%02d".format(i), SpeakingTask.READ_ALOUD, reading, "published"))
+        repository.savePrompt(prompt("read-draft", SpeakingTask.READ_ALOUD, reading, "draft"))
+        val client = app()
+        suspend fun page(query: String) = json.decodeFromString<SpeakingPromptList>(client.get("/v1/speaking/prompts?task=read_aloud&$query") { bearerAuth(token()) }.bodyAsText())
+
+        val first = page("limit=10&seed=7")
+        assertEquals(30, first.total)
+        assertEquals(7, first.seed)
+        assertEquals(10, first.nextOffset)
+        assertEquals(first, page("limit=10&seed=7"), "the same seed gives the same order")
+        assertTrue(first.prompts.map { it.id } != first.prompts.map { it.id }.sorted(), "not in id order")
+        assertTrue(first.prompts.map { it.id } != page("limit=10&seed=8").prompts.map { it.id }, "another seed, another order")
+
+        val second = page("limit=10&seed=7&offset=10")
+        val third = page("limit=10&seed=7&offset=20")
+        assertEquals(null, third.nextOffset, "the last batch has no next")
+        val everything = (first.prompts + second.prompts + third.prompts).map { it.id }
+        assertEquals(30, everything.toSet().size, "no prompt twice, none missed")
+        assertFalse("read-draft" in everything)
+
+        val fresh = page("limit=10")
+        assertNotEquals(0L, fresh.seed, "without a seed the server starts a new order and tells the app which")
     }
 
     @Test

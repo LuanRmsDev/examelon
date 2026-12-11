@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 import java.time.Clock
 import java.util.UUID
 import java.util.concurrent.Semaphore
+import kotlin.random.Random
 
 /**
  * The rules of Speaking practice: which prompts a learner gets, what a recording must look like, how it is scored and
@@ -35,10 +36,21 @@ class SpeakingService(
     private val clock: Clock = Clock.systemUTC(),
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) {
-    suspend fun prompts(taskName: String?, limit: Int, offset: Int): SpeakingPromptList {
+    /**
+     * One batch of the published prompts in a random order that [seed] fixes, so a learner does not meet the same
+     * prompts first every time. Ask again with the same seed and `offset = nextOffset` to continue that order.
+     */
+    suspend fun prompts(taskName: String?, limit: Int, offset: Int, seed: Long): SpeakingPromptList {
         val task = taskName?.takeIf { it.isNotBlank() }?.let { SpeakingTask.fromWire(it) ?: throw InvalidInput("Unknown task") }
-        val page = withContext(Dispatchers.IO) { repository.published(task, limit.coerceIn(1, MAX_PAGE), offset.coerceAtLeast(0)) }
-        return SpeakingPromptList(page.items.map(::toDto), page.total)
+        val size = limit.coerceIn(1, MAX_PAGE)
+        val start = offset.coerceAtLeast(0)
+        return withContext(Dispatchers.IO) {
+            val order = repository.publishedIds(task).shuffled(Random(seed))
+            val ids = order.drop(start).take(size)
+            val byId = repository.publishedByIds(ids).associateBy { it.id }
+            val next = (start + size).takeIf { it < order.size }
+            SpeakingPromptList(ids.mapNotNull { byId[it] }.map(::toDto), order.size, seed, next)
+        }
     }
 
     suspend fun attempt(userId: String, promptId: String, wav: ByteArray): SpeakingFeedback {

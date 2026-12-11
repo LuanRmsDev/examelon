@@ -19,6 +19,9 @@ import kotlinx.coroutines.launch
 
 private const val TICK_MS = 100
 
+/** When this few prompts are left in the batch, the next batch is requested. */
+private const val PREFETCH_AHEAD = 3
+
 /**
  * Drives one Speaking session: choose a task, read the prompt, prepare (topics), record, see the feedback, go on.
  * Survives rotation. The microphone belongs to the screen, so recording is an effect it carries out and reports back
@@ -26,8 +29,8 @@ private const val TICK_MS = 100
  */
 class SpeakingViewModel(
     private val backend: SpeakingBackend,
-    /** The order prompts are shown in. Replaced in tests. */
-    private val shuffle: (List<SpeakingPrompt>) -> List<SpeakingPrompt> = { it.shuffled() },
+    /** How many prompts come in one request. */
+    private val batchSize: Int = BATCH_SIZE,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SpeakingState())
     val state: StateFlow<SpeakingState> = _state.asStateFlow()
@@ -37,6 +40,10 @@ class SpeakingViewModel(
 
     private var prompts: List<SpeakingPrompt> = emptyList()
     private var index = 0
+    /** Which random order this session follows, and where the next batch starts (null: that was the last one). */
+    private var seed: Long? = null
+    private var nextOffset: Int? = null
+    private var moreJob: Job? = null
     private var timer: Job? = null
     private var loadJob: Job? = null
     private var scoreJob: Job? = null
@@ -78,7 +85,7 @@ class SpeakingViewModel(
     private fun close() {
         stopAll()
         send(SpeakingEffect.CancelRecorder)
-        prompts = emptyList(); index = 0
+        prompts = emptyList(); index = 0; seed = null; nextOffset = null
         _state.value = SpeakingState()
     }
 
@@ -86,23 +93,27 @@ class SpeakingViewModel(
         if (_state.value.step == SpeakingStep.SCORING) return
         stopAll()
         send(SpeakingEffect.CancelRecorder)
-        prompts = emptyList(); index = 0
+        prompts = emptyList(); index = 0; seed = null; nextOffset = null
         _state.value = SpeakingState()
     }
 
     private fun stopAll() {
-        timer?.cancel(); loadJob?.cancel(); scoreJob?.cancel()
+        timer?.cancel(); loadJob?.cancel(); moreJob?.cancel(); scoreJob?.cancel()
         starting = false
     }
 
     private fun load(task: SpeakingTask) {
         loadJob?.cancel()
+        moreJob?.cancel()
         update { it.copy(task = task, step = SpeakingStep.LOADING, message = null, prompt = null, feedback = null) }
         loadJob = viewModelScope.launch {
             try {
-                prompts = shuffle(backend.prompts(task))
+                val first = backend.prompts(task, limit = batchSize)
+                prompts = first.prompts
+                seed = first.seed
+                nextOffset = first.nextOffset
                 index = 0
-                update { it.copy(total = prompts.size) }
+                update { it.copy(total = first.total) }
                 if (prompts.isEmpty()) update { it.copy(step = SpeakingStep.NO_PROMPTS) } else show()
             } catch (e: ApiException) {
                 update { it.copy(message = e.message, step = SpeakingStep.LOAD_FAILED) }
@@ -111,7 +122,29 @@ class SpeakingViewModel(
     }
 
     private fun show() {
-        update { it.copy(prompt = prompts[index], number = index + 1, total = prompts.size, step = SpeakingStep.READY, feedback = null, message = null, elapsedMs = 0, prepRemainingMs = 0) }
+        update { it.copy(prompt = prompts[index], number = index + 1, step = SpeakingStep.READY, feedback = null, message = null, elapsedMs = 0, prepRemainingMs = 0) }
+        // Keep a few prompts ahead, so the next one is there when the learner gets to it.
+        if (nextOffset != null && prompts.size - index <= PREFETCH_AHEAD) fetchMore()
+    }
+
+    /** Asks for the next batch of the same random order (one request at a time). A failure is retried on the next "Next". */
+    private fun fetchMore(): Job {
+        moreJob?.takeIf { it.isActive }?.let { return it }
+        val task = _state.value.task
+        val offset = nextOffset
+        if (task == null || offset == null) return Job().also { it.complete() }
+        val job = viewModelScope.launch {
+            try {
+                val page = backend.prompts(task, seed, offset, batchSize)
+                prompts = prompts + page.prompts
+                nextOffset = page.nextOffset
+                update { it.copy(total = page.total) }
+            } catch (e: ApiException) {
+                // Offline or a hiccup: the next tap on "Next" tries again.
+            }
+        }
+        moreJob = job
+        return job
     }
 
     private fun begin() {
@@ -191,13 +224,23 @@ class SpeakingViewModel(
         if (step == SpeakingStep.RESULT || step == SpeakingStep.READY) show()
     }
 
-    /** The next prompt in the order; after the last one the order starts over. */
+    /** The next prompt in the order. After the very last one of all, a new random order starts. */
     private fun next() {
         val step = _state.value.step
         if (step == SpeakingStep.SCORING || prompts.isEmpty()) return
         if (step == SpeakingStep.RECORDING || step == SpeakingStep.PREPARING) { timer?.cancel(); starting = false; send(SpeakingEffect.CancelRecorder) }
-        index = (index + 1) % prompts.size
-        show()
+        when {
+            index + 1 < prompts.size -> { index++; show() }
+            nextOffset != null -> {
+                // The learner got ahead of the download: wait for the batch instead of starting over.
+                update { it.copy(step = SpeakingStep.LOADING) }
+                loadJob = viewModelScope.launch {
+                    fetchMore().join()
+                    if (index + 1 < prompts.size) { index++; show() } else _state.value.task?.let(::load)
+                }
+            }
+            else -> _state.value.task?.let(::load)
+        }
     }
 
     override fun onCleared() {

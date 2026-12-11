@@ -31,7 +31,12 @@ data class SpeakingPrompt(
 @Serializable
 data class SpeakingPromptList(
     val prompts: List<SpeakingPrompt>,
+    /** How many published prompts match in all. */
     val total: Int = prompts.size,
+    /** The random order these prompts come from. Send it back with `offset = nextOffset` to continue the same order. */
+    val seed: Long = 0,
+    /** Where the next batch starts; null on the last one. */
+    val nextOffset: Int? = null,
 )
 
 /** One measured criterion, 0–100 on the internal scale, with the plain fact it is based on. */

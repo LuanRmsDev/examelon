@@ -1,0 +1,2254 @@
+{
+ "prompts": [
+  {
+   "id": "topic-travel-01",
+   "task": "speak_topic",
+   "title": "A place you visited",
+   "text": "Describe a place you visited on holiday. Say where it was, who you went with and what you did there.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-02",
+   "task": "speak_topic",
+   "title": "Travelling by train",
+   "text": "Do you prefer travelling by train or by car? Give two or three reasons for your answer.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-03",
+   "task": "speak_topic",
+   "title": "Packing for a trip",
+   "text": "Talk about what you always put in your suitcase when you travel and explain why those things are important to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-04",
+   "task": "speak_topic",
+   "title": "A holiday at home",
+   "text": "Some people prefer to spend their holidays at home. Describe what you could do in your own town to have a good holiday.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-05",
+   "task": "speak_topic",
+   "title": "Asking for directions",
+   "text": "Imagine a tourist asks you how to get to the main station from where you are. Explain the way as clearly as you can.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-06",
+   "task": "speak_topic",
+   "title": "Travelling alone",
+   "text": "Would you like to travel alone or with a group of friends? Explain what you think is good and bad about each choice.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-07",
+   "task": "speak_topic",
+   "title": "The best season",
+   "text": "Which season do you think is the best for travelling in your country? Describe the weather and the things visitors can do.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-travel-08",
+   "task": "speak_topic",
+   "title": "Travelling by plane",
+   "text": "Many people choose to fly even for short distances. What are the advantages and disadvantages of this, and should flights be made more expensive?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-09",
+   "task": "speak_topic",
+   "title": "A journey that went wrong",
+   "text": "Tell the story of a journey in which something did not go as planned. Explain how you solved the problem and what you learned.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-10",
+   "task": "speak_topic",
+   "title": "Learning from other cultures",
+   "text": "How can travelling to other countries change the way people think? Give examples from your own experience or from people you know.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-11",
+   "task": "speak_topic",
+   "title": "Planning a trip",
+   "text": "Describe how you usually plan a trip, from choosing a destination to booking transport. Do you prefer to plan everything or to be spontaneous?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-12",
+   "task": "speak_topic",
+   "title": "Guided tours or independent travel",
+   "text": "Compare joining a guided tour with exploring a place by yourself. Which one would you recommend to a first time visitor, and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-13",
+   "task": "speak_topic",
+   "title": "Souvenirs",
+   "text": "Why do people buy souvenirs when they travel? Describe a souvenir that is important to you and say what it reminds you of.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-14",
+   "task": "speak_topic",
+   "title": "Business travel",
+   "text": "Some companies are replacing business trips with video meetings. Do you think this is a good change? Consider the effects on costs and relationships.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-travel-15",
+   "task": "speak_topic",
+   "title": "Mass tourism",
+   "text": "Popular destinations are sometimes overwhelmed by visitors. Discuss who should be responsible for solving this problem and which measures might be most effective.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-travel-16",
+   "task": "speak_topic",
+   "title": "Travel and the environment",
+   "text": "Is it possible to enjoy international travel while taking environmental responsibility seriously? Evaluate the options available to individuals and to governments.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-travel-17",
+   "task": "speak_topic",
+   "title": "Authentic experiences",
+   "text": "Travellers often say they want authentic experiences, yet tourism tends to change the places it touches. To what extent can the two goals be reconciled?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-travel-18",
+   "task": "speak_topic",
+   "title": "Travel as education",
+   "text": "Some argue that a year of travel after school is more educational than a year at university. Present your view and consider the strongest argument against it.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-travel-19",
+   "task": "speak_topic",
+   "title": "Borders and freedom",
+   "text": "In an age of global communication, should people be able to move freely between countries? Discuss the possible benefits and risks of such a policy.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-travel-20",
+   "task": "speak_topic",
+   "title": "The future of transport",
+   "text": "How do you imagine travel will change over the next fifty years? Discuss developments in technology, cost and attitudes that might transform the way we move.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-01",
+   "task": "speak_topic",
+   "title": "Your ideal job",
+   "text": "Describe the kind of job you would like to have in the future. Explain why it appeals to you and what skills you need for it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-02",
+   "task": "speak_topic",
+   "title": "A typical working day",
+   "text": "Talk about a normal working or studying day in your life. Say what you do in the morning, in the afternoon and in the evening.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-03",
+   "task": "speak_topic",
+   "title": "Working with others",
+   "text": "Do you prefer to work alone or in a team? Give reasons and describe an occasion when you worked well with other people.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-04",
+   "task": "speak_topic",
+   "title": "A job you would hate",
+   "text": "Describe a job that you would not like to do. Explain what makes it unattractive to you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-05",
+   "task": "speak_topic",
+   "title": "Your first day",
+   "text": "Talk about your first day at a new job or school. Say how you felt and what happened.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-06",
+   "task": "speak_topic",
+   "title": "Colleagues",
+   "text": "What makes a good colleague? Describe the qualities that you value most in the people you work with.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-07",
+   "task": "speak_topic",
+   "title": "Part time work",
+   "text": "Some students have part time jobs while they study. Do you think this is a good idea? Explain your opinion.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-work-08",
+   "task": "speak_topic",
+   "title": "Work life balance",
+   "text": "How important is it to keep a balance between work and private life? Describe what you do to maintain it, or what you would like to change.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-09",
+   "task": "speak_topic",
+   "title": "Working from home",
+   "text": "Many people now work from home at least part of the week. Discuss what this means for productivity, family life and the way cities develop.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-10",
+   "task": "speak_topic",
+   "title": "Choosing a career",
+   "text": "What should people consider when choosing a career: money, interest, security or something else? Explain which factors matter most to you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-11",
+   "task": "speak_topic",
+   "title": "A difficult boss",
+   "text": "Describe a situation in which you had to deal with a difficult manager or teacher. What did you do, and would you act differently now?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-12",
+   "task": "speak_topic",
+   "title": "Changing jobs",
+   "text": "Some people stay in the same job for decades, while others change every few years. Which approach do you think is better, and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-13",
+   "task": "speak_topic",
+   "title": "Skills for the future",
+   "text": "Which skills will be most valuable for workers in the next ten years? Explain how people can acquire them.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-14",
+   "task": "speak_topic",
+   "title": "Unpaid work",
+   "text": "Housework and caring for relatives are rarely paid, though they are essential. Should society give this work more recognition? Explain your view.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-work-15",
+   "task": "speak_topic",
+   "title": "Job satisfaction",
+   "text": "What contributes more to job satisfaction: salary or a sense of purpose? Discuss how employers might create conditions in which employees feel that their work matters.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-16",
+   "task": "speak_topic",
+   "title": "Retirement age",
+   "text": "As life expectancy increases, should people be expected to work until they are older? Consider the effects on individuals, employers and younger generations.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-17",
+   "task": "speak_topic",
+   "title": "Gig economy",
+   "text": "Platforms that offer flexible short term work give freedom to some and insecurity to others. Evaluate whether stronger protection for such workers is justified.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-18",
+   "task": "speak_topic",
+   "title": "Equal pay",
+   "text": "Despite laws requiring equal pay, differences persist between men and women. Analyse the reasons and suggest what could be done to close the gap.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-19",
+   "task": "speak_topic",
+   "title": "Automation anxiety",
+   "text": "Many workers fear that machines will take their jobs. Discuss whether this anxiety is justified and what governments and companies should do in response.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-work-20",
+   "task": "speak_topic",
+   "title": "Ambition and ethics",
+   "text": "Is it acceptable to prioritise career success over other commitments? Discuss the situations in which ambition becomes harmful and how to recognise them.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-01",
+   "task": "speak_topic",
+   "title": "Your school",
+   "text": "Describe the school or university you attended. Say what you liked about it and what you would change.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-02",
+   "task": "speak_topic",
+   "title": "A favourite subject",
+   "text": "Talk about the subject you enjoyed most at school. Explain why it was interesting and whether you still use it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-03",
+   "task": "speak_topic",
+   "title": "How you study",
+   "text": "Describe the way you study for an important test. Do you work alone, with friends, early in the morning or late at night?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-04",
+   "task": "speak_topic",
+   "title": "A good teacher",
+   "text": "What makes someone a good teacher? Give examples from teachers you have had.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-05",
+   "task": "speak_topic",
+   "title": "Learning a skill",
+   "text": "Talk about a skill that you have learned recently. Explain how you learned it and what you found difficult.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-06",
+   "task": "speak_topic",
+   "title": "Homework",
+   "text": "Do you think students should have a lot of homework? Give your opinion and explain what you think is a sensible amount.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-07",
+   "task": "speak_topic",
+   "title": "Learning online",
+   "text": "Have you ever studied using a computer or a phone? Say what you liked and did not like about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-study-08",
+   "task": "speak_topic",
+   "title": "Memorising or understanding",
+   "text": "Is it better for students to memorise facts or to understand ideas? Explain your view and give examples from your own education.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-09",
+   "task": "speak_topic",
+   "title": "Studying abroad",
+   "text": "What are the benefits and difficulties of studying in a foreign country? Would you consider doing so, and where would you go?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-10",
+   "task": "speak_topic",
+   "title": "Exams",
+   "text": "Exams are the traditional way to measure what students have learned. Describe their advantages and suggest other methods that could be used instead.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-11",
+   "task": "speak_topic",
+   "title": "Motivation",
+   "text": "What do you do when you lose motivation to study? Describe a time when you felt like giving up and say how you continued.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-12",
+   "task": "speak_topic",
+   "title": "University for everyone",
+   "text": "Should university education be free for everyone who wants it? Discuss who would benefit and who might pay the price.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-13",
+   "task": "speak_topic",
+   "title": "Learning languages",
+   "text": "Describe the methods that you have used to learn English or another language. Which ones were the most successful, and why?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-14",
+   "task": "speak_topic",
+   "title": "Technology in classrooms",
+   "text": "Tablets and interactive screens are now common in schools. Discuss whether they improve learning or distract students from it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-study-15",
+   "task": "speak_topic",
+   "title": "Purpose of education",
+   "text": "Is the main purpose of education to prepare people for work, or to develop their minds and characters? Discuss with reference to your own experience.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-16",
+   "task": "speak_topic",
+   "title": "Standardised testing",
+   "text": "Some educators believe that standardised tests narrow what is taught, while others argue that they ensure fairness. Evaluate both positions and give your conclusion.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-17",
+   "task": "speak_topic",
+   "title": "Early specialisation",
+   "text": "Should students choose a specialism early, or should they study a broad range of subjects for as long as possible? Weigh the benefits against the risks.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-18",
+   "task": "speak_topic",
+   "title": "Academic pressure",
+   "text": "Pressure to achieve high grades can damage young people's wellbeing. Discuss the causes of this pressure and what schools and families can do about it.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-19",
+   "task": "speak_topic",
+   "title": "Role of failure",
+   "text": "Many successful people say that failure taught them more than success. Discuss how education systems could help students learn from mistakes rather than fear them.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-study-20",
+   "task": "speak_topic",
+   "title": "Lifelong learning",
+   "text": "With technology changing so quickly, should adults expect to return to education repeatedly throughout their lives? Discuss how societies and employers can support this.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-01",
+   "task": "speak_topic",
+   "title": "Staying healthy",
+   "text": "Describe what you do to stay healthy. Talk about your food, your sleep and any exercise that you do.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-02",
+   "task": "speak_topic",
+   "title": "A visit to the doctor",
+   "text": "Talk about a time when you went to the doctor or the hospital. Say what was wrong and how you felt afterwards.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-03",
+   "task": "speak_topic",
+   "title": "Your favourite sport",
+   "text": "Which sport or physical activity do you enjoy most? Describe it and explain why it is good for you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-04",
+   "task": "speak_topic",
+   "title": "Sleep",
+   "text": "How many hours do you usually sleep, and do you feel rested? Explain what helps you sleep well or what keeps you awake.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-05",
+   "task": "speak_topic",
+   "title": "Healthy food",
+   "text": "Do you think people in your country eat healthily? Describe typical meals and say what could be improved.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-06",
+   "task": "speak_topic",
+   "title": "Dealing with illness",
+   "text": "What do you do when you have a cold? Describe the things that help you feel better and how you take care of yourself.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-07",
+   "task": "speak_topic",
+   "title": "Walking",
+   "text": "Many doctors recommend walking every day. Do you walk much, and where do you like to go?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-health-08",
+   "task": "speak_topic",
+   "title": "Fitness trends",
+   "text": "New fitness trends appear every year, from yoga to high intensity workouts. Describe one that you have tried or would like to try and say whether you think it works.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-09",
+   "task": "speak_topic",
+   "title": "Stress",
+   "text": "What causes stress in your life, and how do you cope with it? Describe a strategy that has helped you stay calm under pressure.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-10",
+   "task": "speak_topic",
+   "title": "Healthcare costs",
+   "text": "Should medical care be free for everyone, or should people pay for part of it? Explain which system you think is fairer.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-11",
+   "task": "speak_topic",
+   "title": "Fast food",
+   "text": "Fast food is cheap and convenient but often unhealthy. Discuss why so many people eat it and what could encourage them to choose something better.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-12",
+   "task": "speak_topic",
+   "title": "Alternative medicine",
+   "text": "Some people trust herbal remedies and treatments that doctors do not recommend. Describe your opinion of alternative medicine and say why it is so popular.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-13",
+   "task": "speak_topic",
+   "title": "Sports for children",
+   "text": "How important is it for children to take part in sport at school? Discuss the physical and social benefits, and any possible problems.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-14",
+   "task": "speak_topic",
+   "title": "Quitting a habit",
+   "text": "Describe a bad habit that you or someone you know has tried to give up. Explain what made it difficult and what finally helped.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-health-15",
+   "task": "speak_topic",
+   "title": "Responsibility for health",
+   "text": "To what extent should individuals be responsible for their own health, and to what extent should governments regulate things like sugar, tobacco and alcohol?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-16",
+   "task": "speak_topic",
+   "title": "Mental health awareness",
+   "text": "Attitudes to mental illness have changed in recent years, but stigma remains. Discuss what could be done to encourage people to seek help early.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-17",
+   "task": "speak_topic",
+   "title": "Ageing society",
+   "text": "As populations grow older, healthcare systems face increasing demands. Evaluate possible ways of funding care for the elderly while maintaining quality.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-18",
+   "task": "speak_topic",
+   "title": "Medical technology",
+   "text": "Wearable devices can monitor heart rate, sleep and activity continuously. Discuss whether this improves health or simply creates anxiety and new privacy risks.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-19",
+   "task": "speak_topic",
+   "title": "Pandemic lessons",
+   "text": "What lessons should societies learn from the experience of a global pandemic? Consider communication, preparation and cooperation between countries.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-health-20",
+   "task": "speak_topic",
+   "title": "Animal testing",
+   "text": "Medical research has long depended on experiments with animals. Discuss whether this can be justified and whether realistic alternatives exist.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-01",
+   "task": "speak_topic",
+   "title": "Your favourite meal",
+   "text": "Describe your favourite meal. Say what it is, who cooks it and when you usually eat it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-02",
+   "task": "speak_topic",
+   "title": "Cooking at home",
+   "text": "Do you enjoy cooking? Talk about a dish that you can make and explain how you learned to prepare it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-03",
+   "task": "speak_topic",
+   "title": "Eating out",
+   "text": "How often do you eat in restaurants? Describe a restaurant that you like and explain what makes it special.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-04",
+   "task": "speak_topic",
+   "title": "Traditional food",
+   "text": "Describe a traditional dish from your country. Say what it contains and when people usually eat it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-05",
+   "task": "speak_topic",
+   "title": "Breakfast",
+   "text": "What do you normally have for breakfast? Do you think breakfast is the most important meal of the day?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-06",
+   "task": "speak_topic",
+   "title": "Trying new food",
+   "text": "Have you ever tried a food that you did not like at first? Describe it and say whether your opinion changed.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-07",
+   "task": "speak_topic",
+   "title": "Shopping for food",
+   "text": "Where do you buy your food, in a supermarket, in a market or online? Explain why you prefer that place.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-food-08",
+   "task": "speak_topic",
+   "title": "Food and culture",
+   "text": "Why is food so important in family celebrations and festivals? Describe an occasion when a special meal brought people together.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-09",
+   "task": "speak_topic",
+   "title": "Vegetarian diets",
+   "text": "More people are choosing to eat less meat or none at all. Discuss their reasons and say whether you think this trend will continue.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-10",
+   "task": "speak_topic",
+   "title": "Cooking shows",
+   "text": "Television programmes about cooking are hugely popular, even though many viewers rarely cook. Why do you think people enjoy watching them?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-11",
+   "task": "speak_topic",
+   "title": "Eating alone",
+   "text": "In many places, people eat alone more often than they used to. Do you think shared meals are important? Explain what might be lost.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-12",
+   "task": "speak_topic",
+   "title": "Imported food",
+   "text": "Supermarkets offer fruit and vegetables from all over the world throughout the year. Discuss the advantages and the costs of this variety.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-13",
+   "task": "speak_topic",
+   "title": "Healthy school meals",
+   "text": "Should schools be responsible for providing healthy lunches, or is that the task of parents? Give reasons for your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-14",
+   "task": "speak_topic",
+   "title": "Restaurant experience",
+   "text": "Describe the best or the worst meal that you have had in a restaurant. What made it so memorable?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-food-15",
+   "task": "speak_topic",
+   "title": "Feeding the world",
+   "text": "By the middle of the century, there will be many more people to feed. Discuss the most promising ways of producing enough food without damaging the planet.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-16",
+   "task": "speak_topic",
+   "title": "Food labelling",
+   "text": "Should food manufacturers be required to show clear warnings about sugar, salt and fat? Consider the effect on consumers and on the industry.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-17",
+   "task": "speak_topic",
+   "title": "Farming methods",
+   "text": "Industrial farming produces cheap food but raises concerns about animals and the environment. Compare it with organic methods and give your own view.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-18",
+   "task": "speak_topic",
+   "title": "Food and identity",
+   "text": "Traditional cooking often expresses a community's identity. How can this heritage survive when people are increasingly eating the same global brands?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-19",
+   "task": "speak_topic",
+   "title": "Eating ethically",
+   "text": "Consumers are increasingly asked to consider how their food was produced. Is it realistic to expect individuals to make ethical choices, or must change come from regulation?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-food-20",
+   "task": "speak_topic",
+   "title": "Wasting food",
+   "text": "A large proportion of the food produced is never eaten. Analyse the causes of this waste and suggest realistic solutions for supermarkets and households.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-01",
+   "task": "speak_topic",
+   "title": "Your last purchase",
+   "text": "Talk about the last thing you bought that you really liked. Say what it was, where you bought it and why you wanted it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-02",
+   "task": "speak_topic",
+   "title": "Online or in a shop",
+   "text": "Do you prefer shopping online or in a real shop? Give your reasons.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-03",
+   "task": "speak_topic",
+   "title": "A present",
+   "text": "Describe a present that you gave to someone. Say what it was and how the person reacted.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-04",
+   "task": "speak_topic",
+   "title": "Clothes",
+   "text": "How important are clothes to you? Describe your style and say where you usually buy what you wear.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-05",
+   "task": "speak_topic",
+   "title": "Bargains",
+   "text": "Do you enjoy looking for bargains and sales? Talk about a time when you found something very cheap.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-06",
+   "task": "speak_topic",
+   "title": "A shopping centre",
+   "text": "Describe a shopping centre that you know. Say what shops it has and whether you like going there.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-07",
+   "task": "speak_topic",
+   "title": "Saving or spending",
+   "text": "Are you a person who saves money or spends it quickly? Give examples from your daily life.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-shopping-08",
+   "task": "speak_topic",
+   "title": "Impulse buying",
+   "text": "Why do people buy things that they do not need? Describe a time when you bought something on impulse and explain how you felt afterwards.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-09",
+   "task": "speak_topic",
+   "title": "Advertising",
+   "text": "Advertisements try to persuade us to buy things. Describe an advertisement that you remember and say whether it was effective.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-10",
+   "task": "speak_topic",
+   "title": "Local shops",
+   "text": "Small local shops are disappearing in many towns. Discuss whether this matters and what customers or authorities could do to support them.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-11",
+   "task": "speak_topic",
+   "title": "Product reviews",
+   "text": "Many people read reviews before buying something online. How much do you trust them, and what makes a review reliable?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-12",
+   "task": "speak_topic",
+   "title": "Second hand goods",
+   "text": "Buying second hand clothes and furniture is becoming more popular. Explain the reasons for this and say whether you would consider it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-13",
+   "task": "speak_topic",
+   "title": "Customer service",
+   "text": "Describe an occasion when you received very good or very poor service in a shop. What happened, and how did you react?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-14",
+   "task": "speak_topic",
+   "title": "Brand names",
+   "text": "Why are some people willing to pay more for a famous brand? Explain whether you think it is worth the extra cost.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-shopping-15",
+   "task": "speak_topic",
+   "title": "Consumer culture",
+   "text": "Modern societies encourage people to keep buying new things. Discuss the effects of this culture on individuals and on the environment.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-16",
+   "task": "speak_topic",
+   "title": "Minimalism",
+   "text": "Some people deliberately own as few possessions as possible. Evaluate whether such a lifestyle can bring more satisfaction than owning many things.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-17",
+   "task": "speak_topic",
+   "title": "Ethical consumption",
+   "text": "Is it fair to expect shoppers to pay more for products made under good working conditions? Discuss who should carry the responsibility for change.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-18",
+   "task": "speak_topic",
+   "title": "Online marketplaces",
+   "text": "Global online marketplaces have made it easy to buy almost anything. Consider how this affects local economies, working conditions and the quality of what we purchase.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-19",
+   "task": "speak_topic",
+   "title": "Throwaway society",
+   "text": "Cheap products are often replaced instead of repaired. Analyse why this happens and what would be needed to make repair a normal option again.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-shopping-20",
+   "task": "speak_topic",
+   "title": "Targeted advertising",
+   "text": "Advertisers use personal data to show us products we are likely to want. Discuss whether this is helpful to consumers or an invasion of privacy.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-01",
+   "task": "speak_topic",
+   "title": "Your phone",
+   "text": "Talk about how you use your phone every day. Say which apps are the most useful for you and why.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-02",
+   "task": "speak_topic",
+   "title": "A useful invention",
+   "text": "Which invention do you think has made life easier? Describe it and explain how people used to manage without it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-03",
+   "task": "speak_topic",
+   "title": "Computers at home",
+   "text": "Do you have a computer at home? Say what you use it for and whether you could live without it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-04",
+   "task": "speak_topic",
+   "title": "Social media",
+   "text": "Do you use social media? Describe the websites or apps you like and explain how often you visit them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-05",
+   "task": "speak_topic",
+   "title": "Learning technology",
+   "text": "Describe a time when you had to learn to use a new machine or program. Was it easy or difficult?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-06",
+   "task": "speak_topic",
+   "title": "Video games",
+   "text": "Do you enjoy playing video games? Talk about the ones you like and say whether they are good or bad for young people.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-07",
+   "task": "speak_topic",
+   "title": "Technology and children",
+   "text": "At what age should children have their own phone or tablet? Give your opinion and explain it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-technology-08",
+   "task": "speak_topic",
+   "title": "Internet and friendship",
+   "text": "Has the internet made it easier or harder to maintain friendships? Give examples from your own life or from people around you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-09",
+   "task": "speak_topic",
+   "title": "Online shopping and banking",
+   "text": "More and more services have moved online. Discuss the benefits and the dangers, particularly for people who are not confident with technology.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-10",
+   "task": "speak_topic",
+   "title": "Screen time",
+   "text": "Many people spend several hours a day looking at screens. Describe how this affects your life and what you do to limit it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-11",
+   "task": "speak_topic",
+   "title": "Smart homes",
+   "text": "Devices in the home can now be controlled by voice or by phone. Would you like to live in a smart home? Explain the advantages and risks.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-12",
+   "task": "speak_topic",
+   "title": "Fake news",
+   "text": "It is easy to spread false stories online. Discuss why people believe them and what individuals can do to check whether information is true.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-13",
+   "task": "speak_topic",
+   "title": "Robots in daily life",
+   "text": "Imagine that robots could do all the housework. Describe how your life would change, and explain whether you would welcome this.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-14",
+   "task": "speak_topic",
+   "title": "Technology and memory",
+   "text": "We now store phone numbers, dates and directions in devices instead of in our heads. Do you think this is a problem? Explain your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-technology-15",
+   "task": "speak_topic",
+   "title": "Artificial intelligence",
+   "text": "As artificial intelligence becomes more capable, which decisions, if any, should always remain with human beings? Justify your position with examples.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-16",
+   "task": "speak_topic",
+   "title": "Privacy versus convenience",
+   "text": "Many people give up personal information in exchange for free services. Discuss whether this exchange is fair and whether regulation is necessary.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-17",
+   "task": "speak_topic",
+   "title": "Technology and inequality",
+   "text": "Does technology reduce inequality by spreading knowledge, or does it increase it by rewarding those who already have advantages? Present both sides.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-18",
+   "task": "speak_topic",
+   "title": "Digital detox",
+   "text": "Some people take deliberate breaks from all digital devices. Evaluate the benefits of this practice and whether it is realistic for most people.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-19",
+   "task": "speak_topic",
+   "title": "Responsibility of platforms",
+   "text": "Should companies that run social networks be held responsible for what users publish? Discuss the difficulties of balancing safety and freedom of expression.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-technology-20",
+   "task": "speak_topic",
+   "title": "Space and technology",
+   "text": "Governments and private firms are investing heavily in space exploration. Is this a sensible use of resources when many problems on Earth remain unsolved?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-01",
+   "task": "speak_topic",
+   "title": "Your local environment",
+   "text": "Describe the area where you live. Is it clean, green and quiet, or is it polluted and noisy? Explain what you would improve.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-02",
+   "task": "speak_topic",
+   "title": "Recycling",
+   "text": "Do you recycle at home? Describe what you separate and say whether it is easy or difficult in your area.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-03",
+   "task": "speak_topic",
+   "title": "Saving energy",
+   "text": "What can people do in their homes to save energy? Describe the things that you do yourself.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-04",
+   "task": "speak_topic",
+   "title": "Favourite animal",
+   "text": "Talk about an animal that you like and explain why. Say whether you think it needs protection.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-05",
+   "task": "speak_topic",
+   "title": "Weather and mood",
+   "text": "Does the weather affect the way you feel? Describe the kind of weather you prefer and why.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-06",
+   "task": "speak_topic",
+   "title": "Nature",
+   "text": "Do you like spending time in nature? Describe a place in the countryside, in the mountains or by the sea that you enjoy visiting.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-07",
+   "task": "speak_topic",
+   "title": "Plastic bags",
+   "text": "Many shops now charge for plastic bags. Do you think this is a good idea? Explain your opinion.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-environment-08",
+   "task": "speak_topic",
+   "title": "Individual action",
+   "text": "Can ordinary people really make a difference to environmental problems, or is the responsibility mainly with governments and companies? Give reasons.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-09",
+   "task": "speak_topic",
+   "title": "Climate change",
+   "text": "How has climate change affected your region, or how might it do so in the future? Describe the effects that concern you most.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-10",
+   "task": "speak_topic",
+   "title": "Public transport",
+   "text": "What could be done to persuade more people to leave their cars at home and use public transport? Suggest practical measures.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  }
+ ]
+}

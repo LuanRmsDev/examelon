@@ -175,3 +175,6 @@ data class SpeakingPromptAdminDto(
 )
 
 @Serializable data class SpeakingImportResult(val status: String, val created: Int, val updated: Int)
+
+@Serializable data class SpeakingBulkStatus(val ids: List<String>, val status: String)
+@Serializable data class SpeakingBulkResult(val status: String, val changed: Int)

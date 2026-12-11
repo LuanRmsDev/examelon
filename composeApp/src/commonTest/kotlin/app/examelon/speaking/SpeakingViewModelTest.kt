@@ -5,6 +5,7 @@ import app.examelon.core.ApiException
 import app.examelon.shared.api.SpeakingAttemptSummary
 import app.examelon.shared.api.SpeakingFeedback
 import app.examelon.shared.api.SpeakingPrompt
+import app.examelon.shared.api.SpeakingPromptList
 import app.examelon.shared.api.SpeakingTask
 import app.examelon.shared.api.SpeechStats
 import kotlinx.coroutines.Dispatchers
@@ -39,9 +40,12 @@ class SpeakingViewModelTest {
         var promptsFail = false
         var attemptFail: String? = null
         val sent = mutableListOf<String>()
-        override suspend fun prompts(task: SpeakingTask): List<SpeakingPrompt> {
+        val requests = mutableListOf<Triple<Long?, Int, Int>>()
+        override suspend fun prompts(task: SpeakingTask, seed: Long?, offset: Int, limit: Int): SpeakingPromptList {
+            requests += Triple(seed, offset, limit)
             if (promptsFail) throw ApiException("offline")
-            return prompts[task].orEmpty()
+            val all = prompts[task].orEmpty()
+            return SpeakingPromptList(all.drop(offset).take(limit), all.size, seed ?: 7, (offset + limit).takeIf { it < all.size })
         }
         override suspend fun attempt(promptId: String, wav: ByteArray): SpeakingFeedback {
             attemptFail?.let { throw ApiException(it) }
@@ -56,8 +60,8 @@ class SpeakingViewModelTest {
     private fun sound() = pcm16ToWav(ByteArray(3200) { if (it % 2 == 1) 0x20 else 0 })
     private fun silence() = pcm16ToWav(ByteArray(3200))
 
-    private fun TestScope.vm(backend: FakeBackend = FakeBackend(mapOf(SpeakingTask.READ_ALOUD to listOf(read), SpeakingTask.SPEAK_TOPIC to listOf(topic)))) =
-        SpeakingViewModel(backend, shuffle = { it }).also { it.onIntent(SpeakingIntent.Open); runCurrent() }
+    private fun TestScope.vm(backend: FakeBackend = FakeBackend(mapOf(SpeakingTask.READ_ALOUD to listOf(read), SpeakingTask.SPEAK_TOPIC to listOf(topic))), batch: Int = 10) =
+        SpeakingViewModel(backend, batchSize = batch).also { it.onIntent(SpeakingIntent.Open); runCurrent() }
 
     /** Plays the part of the screen: collects the effects and answers the recorder like real hardware would. */
     private fun TestScope.screen(vm: SpeakingViewModel, micAllowed: Boolean = true, recording: ByteArray? = sound()): MutableList<SpeakingEffect> {
@@ -192,8 +196,36 @@ class SpeakingViewModelTest {
         vm.onIntent(SpeakingIntent.Next)
         assertEquals("read-2", vm.state.value.prompt?.id)
         assertEquals(2, vm.state.value.number)
-        vm.onIntent(SpeakingIntent.Next)
-        assertEquals("read-1", vm.state.value.prompt?.id, "after the last prompt the order starts over")
+        vm.onIntent(SpeakingIntent.Next); runCurrent()
+        assertEquals("read-1", vm.state.value.prompt?.id, "after the last prompt a new order starts")
+        assertEquals(1, vm.state.value.number)
+    }
+
+    @Test fun morePromptsAreFetchedAsTheLearnerGoesAndInTheSameOrder() = runTest(dispatcher) {
+        val pool = (1..12).map { read.copy(id = "read-$it") }
+        val backend = FakeBackend(mapOf(SpeakingTask.READ_ALOUD to pool))
+        val vm = vm(backend, batch = 5)
+        vm.onIntent(SpeakingIntent.ChooseTask(SpeakingTask.READ_ALOUD)); runCurrent()
+        assertEquals(1, backend.requests.size, "only a small batch to start with")
+        assertEquals(5, backend.requests.single().third)
+        assertEquals(12, vm.state.value.total, "the total is what the database holds, not what was downloaded")
+        val seen = mutableListOf(vm.state.value.prompt!!.id)
+        repeat(11) { vm.onIntent(SpeakingIntent.Next); runCurrent(); seen += vm.state.value.prompt!!.id }
+        assertEquals(pool.map { it.id }, seen, "every prompt once, across batches")
+        assertEquals(listOf(0, 5, 10), backend.requests.map { it.second }, "three requests, never the whole pool at once")
+        assertTrue(backend.requests.drop(1).all { it.first == 7L }, "later requests send the seed back")
+    }
+
+    @Test fun aFailedBatchDoesNotStopThePromptsAlreadyLoaded() = runTest(dispatcher) {
+        val pool = (1..6).map { read.copy(id = "read-$it") }
+        val backend = FakeBackend(mapOf(SpeakingTask.READ_ALOUD to pool))
+        val vm = vm(backend, batch = 3)
+        vm.onIntent(SpeakingIntent.ChooseTask(SpeakingTask.READ_ALOUD)); runCurrent()
+        backend.promptsFail = true
+        vm.onIntent(SpeakingIntent.Next); runCurrent()
+        vm.onIntent(SpeakingIntent.Next); runCurrent()
+        assertEquals("read-3", vm.state.value.prompt?.id, "still practising with what was already downloaded")
+        assertEquals(SpeakingStep.READY, vm.state.value.step)
     }
 
     @Test fun reopeningWhileStillRecordingKeepsTheRecording() = runTest(dispatcher) {

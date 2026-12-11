@@ -6,16 +6,35 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The prompts kept in git must pass the same gate the dashboard applies on import. */
+/** The prompts kept in git must pass the same gate the dashboard applies on import, and fit its limits. */
 class SpeakingContentFileTest {
-    private val file = File("../content/speaking/speaking.json")
+    private val files = File("../content/speaking").listFiles { f -> f.extension == "json" }.orEmpty().sortedBy { it.name }
 
     @Test
-    fun theShippedPromptsPassTheQualityGate() {
-        assertTrue(file.exists(), "content/speaking/speaking.json is missing (tests run from server/)")
-        val bundle = SpeakingBundle.parse(file.readText())
-        assertEquals(emptyList(), bundle.problems())
-        assertTrue(bundle.prompts.count { it.task == "read_aloud" } >= 15)
-        assertTrue(bundle.prompts.count { it.task == "speak_topic" } >= 15)
+    fun everyFilePassesTheQualityGateAndFitsAnImport() {
+        assertTrue(files.isNotEmpty(), "no JSON files in content/speaking (tests run from server/)")
+        for (file in files) {
+            val bytes = file.length()
+            assertTrue(bytes <= 400_000, "${file.name} is $bytes bytes: the dashboard and the server accept at most 400,000 and 500,000")
+            val bundle = SpeakingBundle.parse(file.readText())
+            assertEquals(emptyList(), bundle.problems(), file.name)
+        }
+    }
+
+    @Test
+    fun idsAndTextsAreUniqueAcrossAllFiles() {
+        val prompts = files.flatMap { SpeakingBundle.parse(it.readText()).prompts }
+        assertEquals(emptyList(), prompts.groupBy { it.id }.filter { it.value.size > 1 }.keys.toList(), "duplicate ids")
+        val texts = prompts.groupBy { it.text.lowercase().filter { c -> c.isLetterOrDigit() } }.filter { it.value.size > 1 }.values.map { it.map { p -> p.id } }
+        assertEquals(emptyList(), texts, "the same text under two ids")
+    }
+
+    @Test
+    fun thereAreAtLeastAThousandPromptsAcrossBothTasks() {
+        val prompts = files.flatMap { SpeakingBundle.parse(it.readText()).prompts }
+        assertTrue(prompts.size >= 1000, "only ${prompts.size} prompts")
+        assertTrue(prompts.count { it.task == "read_aloud" } >= 400)
+        assertTrue(prompts.count { it.task == "speak_topic" } >= 400)
+        for (level in listOf("B1", "B2", "C1")) assertTrue(prompts.count { it.level == level } >= 150, "few prompts at $level")
     }
 }

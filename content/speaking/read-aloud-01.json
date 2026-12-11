@@ -1,0 +1,1954 @@
+{
+ "prompts": [
+  {
+   "id": "read-travel-01",
+   "task": "read_aloud",
+   "title": "Gate change",
+   "text": "Attention please. The flight to Madrid has moved to gate fourteen. Boarding will begin in twenty minutes, so please keep your passport and boarding pass ready.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-02",
+   "task": "read_aloud",
+   "title": "Lost luggage desk",
+   "text": "If your suitcase did not arrive, please go to the lost luggage desk near the exit. Bring your ticket and a description of your bag, and we will contact you as soon as it is found.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-travel-03",
+   "task": "read_aloud",
+   "title": "Bus timetable",
+   "text": "From next Monday, the number twelve bus will leave every ten minutes during the morning rush hour. In the evening, buses will run every twenty minutes until midnight.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-04",
+   "task": "read_aloud",
+   "title": "Car rental",
+   "text": "You can collect your car at the rental desk after showing your driving licence and a credit card. Please return it with a full tank, or we will add a fuel charge.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-05",
+   "task": "read_aloud",
+   "title": "Booking a taxi",
+   "text": "To book a taxi, simply call our office and tell us your name and address. A driver will arrive within fifteen minutes, and you can pay by cash or card.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-06",
+   "task": "read_aloud",
+   "title": "Ferry crossing",
+   "text": "The ferry to the island takes about forty minutes. Passengers may wait inside the cabin or enjoy the view from the open deck, but children must stay with an adult.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-07",
+   "task": "read_aloud",
+   "title": "Station announcement",
+   "text": "The next train to the airport will leave from platform three at half past nine. Passengers are reminded to keep their bags with them at all times.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-08",
+   "task": "read_aloud",
+   "title": "Delayed departure",
+   "text": "We regret to inform you that our departure has been delayed because of heavy fog at the airport. We will update you every thirty minutes, and refreshments are available at the information desk.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-09",
+   "task": "read_aloud",
+   "title": "Road closure",
+   "text": "Drivers should be aware that the main road into the city centre will be closed this weekend for repairs. Please follow the yellow signs, which will lead you along a longer but quieter route.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-travel-10",
+   "task": "read_aloud",
+   "title": "Train compensation",
+   "text": "Passengers whose trains were delayed by more than an hour are entitled to a partial refund. Applications must be submitted online within one month, together with a copy of the original ticket.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-11",
+   "task": "read_aloud",
+   "title": "Hiking trail",
+   "text": "The coastal trail is about twelve kilometres long and takes most walkers four hours. Sturdy shoes are strongly recommended, as the path becomes slippery and steep after periods of rain.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-12",
+   "task": "read_aloud",
+   "title": "Travel insurance",
+   "text": "Travel insurance will cover medical costs and cancelled flights, but it will not cover items that you leave unattended. Please read the conditions carefully before signing the agreement.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-13",
+   "task": "read_aloud",
+   "title": "Cycling holiday",
+   "text": "Our cycling holiday takes you through quiet villages and vineyards at a relaxed pace. Each evening a van carries your luggage to the next hotel, so you only need to enjoy the ride.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-14",
+   "task": "read_aloud",
+   "title": "Passport control",
+   "text": "All visitors must complete the arrival form before reaching passport control. Officers may ask about the purpose and length of your stay, so keep your documents easily accessible.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-15",
+   "task": "read_aloud",
+   "title": "Night train",
+   "text": "The night train offers a comfortable alternative to short flights. Passengers can sleep in private cabins and wake up in the heart of another country, without the stress of airport security.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-travel-16",
+   "task": "read_aloud",
+   "title": "Sustainable tourism",
+   "text": "Sustainable tourism seeks to benefit local communities while preserving fragile landscapes. Visitors are encouraged to stay in family-run guesthouses, buy regional products and avoid activities that disturb wildlife or erode ancient paths.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-17",
+   "task": "read_aloud",
+   "title": "Airline regulations",
+   "text": "New regulations oblige airlines to inform passengers promptly of cancellations and to provide meals and accommodation during prolonged delays. Failure to comply may result in substantial fines imposed by the national aviation authority.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-travel-18",
+   "task": "read_aloud",
+   "title": "Overtourism",
+   "text": "The city council has introduced a daily limit on cruise ships in an effort to address overtourism. Residents welcomed the measure, although several shopkeepers warned that it could reduce their income during the summer months.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-travel-19",
+   "task": "read_aloud",
+   "title": "Rail infrastructure",
+   "text": "Although the new high-speed line has shortened the journey between the two capitals by nearly an hour, critics argue that the enormous investment diverted resources from regional services on which many commuters depend.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-travel-20",
+   "task": "read_aloud",
+   "title": "Cultural etiquette",
+   "text": "Travellers who take the trouble to learn a few local customs usually find that doors open more readily. A simple greeting in the local language can transform a formal transaction into a friendly conversation.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-travel-21",
+   "task": "read_aloud",
+   "title": "Remote destinations",
+   "text": "Remote destinations attract adventurous visitors, yet their very isolation makes rescue operations difficult and expensive. Experienced guides therefore insist that every group carries a satellite phone and sufficient supplies for unexpected delays.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-workplace-01",
+   "task": "read_aloud",
+   "title": "Staff meeting",
+   "text": "The weekly staff meeting will be held on Tuesday at ten in the main conference room. Please bring your reports and be ready to share your progress with the team.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-02",
+   "task": "read_aloud",
+   "title": "New colleague",
+   "text": "I would like to introduce our new colleague, who will be joining the sales team this month. Please make her feel welcome and show her where everything is.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-03",
+   "task": "read_aloud",
+   "title": "Office rules",
+   "text": "Please remember to switch off your computer and lights before leaving the office. The last person to leave should also lock the main door and set the alarm.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-04",
+   "task": "read_aloud",
+   "title": "Lunch break",
+   "text": "Employees can take a one hour lunch break between twelve and two. There is a small kitchen on the second floor with a microwave, a fridge and a coffee machine.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-05",
+   "task": "read_aloud",
+   "title": "Holiday request",
+   "text": "To request a holiday, please fill in the online form at least two weeks before your first day off. Your manager will reply within three working days.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-06",
+   "task": "read_aloud",
+   "title": "Phone etiquette",
+   "text": "When you answer the phone, say your name and the name of the company. Speak slowly and clearly, and always ask for the caller's number in case you are cut off.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-07",
+   "task": "read_aloud",
+   "title": "Training day",
+   "text": "On Friday all new employees will attend a training day about safety and customer service. Lunch will be provided, and everyone should arrive at nine in the morning.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-08",
+   "task": "read_aloud",
+   "title": "Project deadline",
+   "text": "The deadline for the final report has been moved forward by one week, so please let me know immediately if this will cause any difficulties for you or your department.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-09",
+   "task": "read_aloud",
+   "title": "Performance review",
+   "text": "During your annual performance review, we will discuss your achievements, the challenges you faced and the goals that you would like to reach during the coming year.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-10",
+   "task": "read_aloud",
+   "title": "Flexible hours",
+   "text": "Under the new policy, employees may choose their starting time between seven and ten, provided that they are present during the core hours and complete a full working day.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-11",
+   "task": "read_aloud",
+   "title": "Customer complaint",
+   "text": "When a customer complains, listen carefully without interrupting, apologise for the inconvenience and explain what you intend to do. Most people simply want to feel that their problem is being taken seriously.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-workplace-12",
+   "task": "read_aloud",
+   "title": "Team building",
+   "text": "Next month the whole department will spend a day outdoors taking part in team building activities. The aim is not competition but to help colleagues from different teams get to know one another.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-workplace-13",
+   "task": "read_aloud",
+   "title": "Job interview",
+   "text": "Thank you for coming in today. I will begin by asking about your previous experience, and afterwards you will have the opportunity to ask any questions you have about the position.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-14",
+   "task": "read_aloud",
+   "title": "Budget cuts",
+   "text": "Because of reductions in the budget, the company will not be hiring temporary staff this summer. Existing employees will be asked to share the additional workload fairly among themselves.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-workplace-15",
+   "task": "read_aloud",
+   "title": "Leadership style",
+   "text": "Effective leaders rarely rely on authority alone. They listen to their teams, delegate responsibility with confidence and accept that mistakes are an inevitable part of learning, provided that people are honest about them.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-workplace-16",
+   "task": "read_aloud",
+   "title": "Workplace diversity",
+   "text": "Research suggests that diverse teams make better decisions, since members with different backgrounds are more likely to question assumptions. However, the benefits appear only when everyone feels able to speak openly without fear of criticism.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-workplace-17",
+   "task": "read_aloud",
+   "title": "Remote management",
+   "text": "Managing a remote team demands clear communication and trust in place of constant supervision. Managers who measure results rather than hours tend to retain talented employees and to avoid the resentment caused by excessive monitoring.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-workplace-18",
+   "task": "read_aloud",
+   "title": "Negotiation skills",
+   "text": "A skilful negotiator prepares thoroughly, identifies the interests that lie behind each position and looks for solutions in which both sides gain something. Aggressive tactics may win a single deal but they rarely build lasting relationships.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-workplace-19",
+   "task": "read_aloud",
+   "title": "Employee wellbeing",
+   "text": "Several large employers now offer counselling and flexible schedules, having recognised that prolonged stress reduces productivity and increases absence. Even so, many workers feel that the culture of constant availability remains largely unchanged.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-workplace-20",
+   "task": "read_aloud",
+   "title": "Automation and jobs",
+   "text": "Automation will inevitably eliminate certain tasks, yet history suggests that new occupations appear as old ones fade. The crucial question is whether workers will be given the opportunity and support to retrain.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-01",
+   "task": "read_aloud",
+   "title": "Enrolment day",
+   "text": "On enrolment day, students should go to the main hall to collect their timetable and student card. Staff will be available to answer questions about courses and accommodation.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-02",
+   "task": "read_aloud",
+   "title": "Library loans",
+   "text": "You can borrow up to six books for three weeks. If you need a book for longer, you can renew it online unless another student is waiting for it.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-03",
+   "task": "read_aloud",
+   "title": "Exam timetable",
+   "text": "The exam timetable is now on the notice board and on the university website. Please check the dates carefully and tell your tutor if two exams are on the same day.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-04",
+   "task": "read_aloud",
+   "title": "Study group",
+   "text": "Our study group meets every Wednesday afternoon in room twenty. New members are always welcome, and we usually bring snacks and share our notes before the exam.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-05",
+   "task": "read_aloud",
+   "title": "Student discounts",
+   "text": "Students can get ten percent off at the campus bookshop and cheaper tickets at the local cinema. Just show your student card at the counter before you pay.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-06",
+   "task": "read_aloud",
+   "title": "Computer room",
+   "text": "The computer room is open from eight in the morning until ten at night. Please do not eat or drink near the machines, and remember to save your work on a memory stick.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-07",
+   "task": "read_aloud",
+   "title": "Accommodation office",
+   "text": "The accommodation office helps students find a room near the university. Please bring your passport and a letter from your department when you come to see us.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-08",
+   "task": "read_aloud",
+   "title": "Essay submission",
+   "text": "All essays must be submitted online before midnight on the due date. Late work will lose five percent of the mark for each day, unless you have received an extension from your tutor.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-09",
+   "task": "read_aloud",
+   "title": "Plagiarism policy",
+   "text": "Copying words or ideas from another writer without acknowledging the source is considered plagiarism. Students who are found guilty may fail the course and, in serious cases, be asked to leave the university.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-10",
+   "task": "read_aloud",
+   "title": "Lecture recording",
+   "text": "From this term, most lectures will be recorded and uploaded to the website. However, attendance is still expected, because discussion in class is an important part of the learning experience.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-11",
+   "task": "read_aloud",
+   "title": "Scholarship offer",
+   "text": "The scholarship covers tuition fees and a monthly allowance for living costs. Applicants must demonstrate strong academic results and write a short statement explaining how the course will help their future career.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-12",
+   "task": "read_aloud",
+   "title": "Research seminar",
+   "text": "Tomorrow's research seminar will explore how social media influences the way young people read the news. Postgraduate students are particularly encouraged to attend and present their own views during the discussion.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-13",
+   "task": "read_aloud",
+   "title": "Course feedback",
+   "text": "At the end of the semester you will be asked to complete an anonymous questionnaire about your course. Your honest comments help us improve the teaching and decide which modules to offer next year.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-campus-14",
+   "task": "read_aloud",
+   "title": "Exchange programme",
+   "text": "The exchange programme allows students to spend one semester at a partner university abroad. Credits earned there count towards your degree, but you must obtain approval for your chosen modules in advance.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-campus-15",
+   "task": "read_aloud",
+   "title": "Academic writing",
+   "text": "Strong academic writing is characterised by a clear argument, precise language and careful use of evidence. Students often underestimate how much revision is required before an essay reaches a standard that persuades a sceptical reader.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-campus-16",
+   "task": "read_aloud",
+   "title": "Critical thinking",
+   "text": "Critical thinking involves more than finding fault with other people's claims. It requires the discipline to examine your own assumptions, to distinguish evidence from opinion and to change your mind when the facts demand it.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-campus-17",
+   "task": "read_aloud",
+   "title": "Funding of universities",
+   "text": "Universities face growing pressure to demonstrate the practical value of their research, even though many of the most significant discoveries emerged from curiosity rather than from any immediate commercial purpose.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-campus-18",
+   "task": "read_aloud",
+   "title": "Interdisciplinary study",
+   "text": "Interdisciplinary programmes bring together students from fields that rarely meet, such as biology and economics. The resulting conversations can be uncomfortable at first, but they often produce questions that neither discipline would have asked alone.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-campus-19",
+   "task": "read_aloud",
+   "title": "Lifelong learning",
+   "text": "As careers lengthen and technologies change, the idea that education ends in early adulthood has become increasingly unrealistic. Many institutions now design flexible courses that allow working people to return to study at any stage.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-campus-20",
+   "task": "read_aloud",
+   "title": "Online degrees",
+   "text": "Online degrees have widened access for people who cannot attend a campus, yet completion rates remain low. Experts suggest that regular contact with tutors and classmates is the most reliable way to keep students motivated.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-health-01",
+   "task": "read_aloud",
+   "title": "Doctor's appointment",
+   "text": "Please arrive ten minutes before your appointment and bring your health card. If you cannot come, call us at least one day earlier so that we can offer your time to someone else.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-02",
+   "task": "read_aloud",
+   "title": "Taking medicine",
+   "text": "Take one tablet with water three times a day, after meals. If you feel dizzy or sick, stop taking the medicine and speak to your doctor as soon as possible.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-03",
+   "task": "read_aloud",
+   "title": "Healthy breakfast",
+   "text": "A healthy breakfast gives you energy for the morning. Try to eat fruit, whole grain bread or yoghurt, and avoid sugary drinks that make you feel hungry again an hour later.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-04",
+   "task": "read_aloud",
+   "title": "Flu season",
+   "text": "Every winter many people catch the flu. To protect yourself, wash your hands often, get plenty of sleep and stay at home if you have a fever.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-05",
+   "task": "read_aloud",
+   "title": "Dentist advice",
+   "text": "Brush your teeth twice a day for two minutes and visit the dentist every six months. Eating less sugar will also help to keep your teeth strong and healthy.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-06",
+   "task": "read_aloud",
+   "title": "Sports centre",
+   "text": "The sports centre offers yoga, swimming and tennis for all ages. Beginners are welcome, and the first lesson is free if you register before the end of the month.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-07",
+   "task": "read_aloud",
+   "title": "First aid",
+   "text": "If someone cuts their finger, wash the wound with clean water and cover it with a bandage. For a deep cut, press firmly and call for medical help immediately.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-08",
+   "task": "read_aloud",
+   "title": "Sleep and health",
+   "text": "Adults need between seven and nine hours of sleep each night. Regularly sleeping less than that can weaken your memory, affect your mood and increase the risk of serious illness.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-09",
+   "task": "read_aloud",
+   "title": "Stress management",
+   "text": "When you feel overwhelmed, try to take a short walk or practise deep breathing for a few minutes. Talking to a friend can also help you see your problems from a calmer perspective.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-10",
+   "task": "read_aloud",
+   "title": "Vaccination campaign",
+   "text": "The health ministry has launched a vaccination campaign for people over sixty. Appointments can be booked by telephone or online, and mobile clinics will visit small villages that are far from hospitals.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-11",
+   "task": "read_aloud",
+   "title": "Balanced diet",
+   "text": "A balanced diet contains vegetables, protein, healthy fats and carbohydrates in sensible amounts. Rather than following extreme diets, most nutritionists advise making small, lasting changes to your daily habits.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-health-12",
+   "task": "read_aloud",
+   "title": "Hospital visiting hours",
+   "text": "Visitors are welcome between two and eight in the afternoon, but no more than two people may stay at a patient's bedside at the same time. Please use the hand gel when entering the ward.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-health-13",
+   "task": "read_aloud",
+   "title": "Back pain",
+   "text": "Many office workers suffer from back pain because they sit for long periods in poor positions. Adjusting your chair, taking regular breaks and stretching during the day can reduce the discomfort considerably.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-14",
+   "task": "read_aloud",
+   "title": "Mental health",
+   "text": "Mental health is just as important as physical health, yet many people hesitate to ask for help. Speaking openly about difficulties helps to remove the stigma and encourages others to seek support.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-15",
+   "task": "read_aloud",
+   "title": "Preventive medicine",
+   "text": "Preventive medicine aims to stop illness before it begins, through screening, vaccination and education. Although it is far cheaper than treating advanced disease, health systems frequently struggle to fund it because the benefits appear only after many years.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-health-16",
+   "task": "read_aloud",
+   "title": "Antibiotic resistance",
+   "text": "The overuse of antibiotics has accelerated the emergence of bacteria that no longer respond to treatment. Doctors warn that, unless prescriptions are controlled more strictly, routine operations could once again become dangerously risky.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-health-17",
+   "task": "read_aloud",
+   "title": "Ageing population",
+   "text": "As life expectancy rises, societies must reconsider how they care for older citizens. Policymakers face the difficult task of financing pensions and medical services while ensuring that elderly people retain their independence and dignity.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-health-18",
+   "task": "read_aloud",
+   "title": "Placebo effect",
+   "text": "The placebo effect demonstrates that expectation can produce genuine physical changes. Researchers continue to debate whether doctors may ethically exploit this phenomenon, given that doing so might require them to withhold the complete truth.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-health-19",
+   "task": "read_aloud",
+   "title": "Sedentary lifestyle",
+   "text": "A sedentary lifestyle has been linked to heart disease, diabetes and depression. Surprisingly, evidence indicates that brief periods of movement scattered throughout the day may be more beneficial than a single intense workout after hours of sitting.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-health-20",
+   "task": "read_aloud",
+   "title": "Medical privacy",
+   "text": "Patients expect their medical records to remain confidential, yet the growing use of digital systems makes data breaches a persistent threat. Hospitals must therefore balance convenience for staff against the obligation to protect sensitive information.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-food-01",
+   "task": "read_aloud",
+   "title": "Table reservation",
+   "text": "Good evening, I would like to reserve a table for four people on Saturday at seven thirty. We would prefer a table near the window, if that is possible.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-02",
+   "task": "read_aloud",
+   "title": "Today's special",
+   "text": "Today's special is grilled fish with rice and vegetables. It comes with a small salad and a drink, and it costs twelve dollars.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-03",
+   "task": "read_aloud",
+   "title": "Allergy information",
+   "text": "Please tell your waiter if you have any food allergies. Our kitchen uses nuts, milk and eggs in many dishes, and we will gladly suggest something safe for you.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-04",
+   "task": "read_aloud",
+   "title": "Making a sandwich",
+   "text": "First, cut two slices of bread. Then spread some butter on each slice, add cheese, tomato and lettuce, and put the slices together before cutting the sandwich in half.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-05",
+   "task": "read_aloud",
+   "title": "Market stall",
+   "text": "These apples are fresh from our farm, and they are sweet and crunchy. If you buy two kilos, I can give you a third kilo for half the price.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-06",
+   "task": "read_aloud",
+   "title": "Coffee order",
+   "text": "I would like a large coffee with milk and no sugar, please. Could I also have a slice of chocolate cake? I will eat it here, not take it away.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-07",
+   "task": "read_aloud",
+   "title": "Cooking pasta",
+   "text": "Boil the water with a little salt and add the pasta. Cook it for about ten minutes, then drain it and mix it with the sauce while it is still hot.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-08",
+   "task": "read_aloud",
+   "title": "Restaurant review",
+   "text": "The restaurant offers a warm atmosphere and attentive service, although the portions are rather small for the price. The dessert menu, however, was easily the highlight of an otherwise ordinary evening.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-09",
+   "task": "read_aloud",
+   "title": "Local cuisine",
+   "text": "Visitors to the region should try the traditional stew, which is cooked slowly with beans, vegetables and smoked meat. It is usually served with fresh bread and a glass of the local red wine.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-food-10",
+   "task": "read_aloud",
+   "title": "Food waste",
+   "text": "Households throw away enormous quantities of food that is still perfectly edible. Planning your meals, storing leftovers carefully and understanding the difference between expiry dates can save money and help the environment.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-food-11",
+   "task": "read_aloud",
+   "title": "Vegetarian options",
+   "text": "An increasing number of restaurants now offer creative vegetarian dishes rather than a single boring option. Many customers who are not vegetarian choose them simply because they are lighter and more interesting.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-food-12",
+   "task": "read_aloud",
+   "title": "Cooking class",
+   "text": "In our cooking class, you will learn to prepare three courses using simple ingredients. At the end of the evening, everyone sits down together to enjoy the meal they have created.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-13",
+   "task": "read_aloud",
+   "title": "Farmers market",
+   "text": "The farmers market takes place every Saturday morning in the town square. Producers sell vegetables, cheese and honey directly to customers, which allows shoppers to ask exactly how their food was grown.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-food-14",
+   "task": "read_aloud",
+   "title": "Street food",
+   "text": "Street food has become a major attraction in many cities, offering affordable meals that reflect local traditions. Health inspectors visit the stalls regularly to ensure that hygiene standards are respected.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-15",
+   "task": "read_aloud",
+   "title": "Food security",
+   "text": "Global food security depends on a fragile network of farmers, traders and transport systems. A single drought or conflict can raise prices dramatically, with the poorest households bearing the heaviest consequences.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-16",
+   "task": "read_aloud",
+   "title": "Processed foods",
+   "text": "Highly processed foods are engineered to be convenient and irresistible, which makes moderation difficult. Nutritionists argue that clearer labelling would help consumers recognise how much sugar and salt they are actually consuming.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-food-17",
+   "task": "read_aloud",
+   "title": "Sustainable fishing",
+   "text": "Overfishing has pushed many species towards collapse, and tighter quotas are widely regarded as unavoidable. Fishing communities, however, fear that restrictions will destroy livelihoods before stocks have time to recover.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-18",
+   "task": "read_aloud",
+   "title": "Culinary heritage",
+   "text": "Traditional recipes carry a community's history, transmitted from one generation to the next. When families cook less at home, there is a danger that this heritage may vanish without ever being properly recorded.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-food-19",
+   "task": "read_aloud",
+   "title": "Lab grown meat",
+   "text": "Meat grown in laboratories promises to reduce the environmental cost of livestock farming. Nevertheless, consumers remain divided, and regulators must decide how such products should be tested, labelled and sold.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-food-20",
+   "task": "read_aloud",
+   "title": "Fair trade",
+   "text": "Fair trade schemes guarantee farmers a minimum price for their crops, which protects them against sudden falls in the market. Sceptics point out, though, that the additional cost paid by consumers does not always reach the producers.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-shopping-01",
+   "task": "read_aloud",
+   "title": "Sale announcement",
+   "text": "Our big summer sale starts tomorrow morning at nine. Everything in the shop is reduced by thirty percent, and the first fifty customers will receive a free bag.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-02",
+   "task": "read_aloud",
+   "title": "Returning an item",
+   "text": "If you want to return an item, please bring it back within fourteen days with the receipt. We can give you your money back or let you choose something else.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-03",
+   "task": "read_aloud",
+   "title": "Checkout",
+   "text": "Please place your items on the belt and have your payment card ready. If you have your own bag, you can use it, and you will save five cents.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-04",
+   "task": "read_aloud",
+   "title": "Clothes shop",
+   "text": "The changing rooms are at the back of the shop, next to the shoes. You may take up to five items inside, and a member of staff will be happy to help you.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-05",
+   "task": "read_aloud",
+   "title": "Online order",
+   "text": "Your order has been sent and should arrive within three working days. You will receive an email with a tracking number so that you can see where your parcel is.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-06",
+   "task": "read_aloud",
+   "title": "Shopping centre",
+   "text": "The shopping centre is open every day from ten to nine. There are over one hundred shops, a food court on the top floor and free parking for the first two hours.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-07",
+   "task": "read_aloud",
+   "title": "Gift advice",
+   "text": "I am looking for a present for my brother, who loves music. He already has a lot of records, so perhaps a pair of good headphones would be a better idea.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-08",
+   "task": "read_aloud",
+   "title": "Product warranty",
+   "text": "This product is covered by a two year warranty against manufacturing faults. The warranty does not apply to damage caused by accidents or misuse, so please keep your receipt in a safe place.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-09",
+   "task": "read_aloud",
+   "title": "Comparing prices",
+   "text": "Before buying an expensive item, it is wise to compare prices in several shops and read reviews from other customers. A slightly higher price can be worth paying if the quality and service are better.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-shopping-10",
+   "task": "read_aloud",
+   "title": "Delivery problem",
+   "text": "I am writing to complain about my recent order. The parcel arrived two weeks late and one of the plates was broken, so I would like a replacement or a full refund.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-11",
+   "task": "read_aloud",
+   "title": "Loyalty card",
+   "text": "With our loyalty card you earn one point for every euro that you spend. When you have collected five hundred points, you can exchange them for a voucher to use in any of our branches.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-shopping-12",
+   "task": "read_aloud",
+   "title": "Second hand shops",
+   "text": "Second hand shops are becoming increasingly fashionable among young people. Buying used clothes is cheaper than buying new ones, and it reduces the waste produced by the fashion industry.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-13",
+   "task": "read_aloud",
+   "title": "Closing down",
+   "text": "After thirty years in the town centre, our family bookshop will close at the end of the month. We would like to thank all our customers for their loyalty and kindness over the years.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-shopping-14",
+   "task": "read_aloud",
+   "title": "Self service tills",
+   "text": "Many supermarkets have replaced cashiers with self service tills, which customers either love or hate. They can be quicker when you only have a few items, but they often need help from a member of staff.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-shopping-15",
+   "task": "read_aloud",
+   "title": "Consumer rights",
+   "text": "Consumers are entitled to goods that match their description and last for a reasonable period. When a retailer refuses to honour these rights, customers can escalate their complaint to an independent ombudsman, free of charge.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-shopping-16",
+   "task": "read_aloud",
+   "title": "Advertising influence",
+   "text": "Advertisers have become adept at exploiting emotions rather than presenting facts, persuading shoppers that a product will transform their lives. Awareness of these techniques is the first step towards making more rational choices.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-17",
+   "task": "read_aloud",
+   "title": "Fast fashion",
+   "text": "Fast fashion encourages customers to treat clothing as disposable, and the environmental consequences are considerable. Campaigners are therefore urging governments to require manufacturers to take responsibility for the full life cycle of garments.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-18",
+   "task": "read_aloud",
+   "title": "High street decline",
+   "text": "The decline of the traditional high street reflects a profound change in how people shop. Local authorities are experimenting with new uses for empty premises, including community centres, workshops and affordable housing.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-shopping-19",
+   "task": "read_aloud",
+   "title": "Subscription traps",
+   "text": "Many consumers sign up for free trials without noticing that payments will begin automatically. Regulators are considering rules that would force companies to make cancellation as simple as the original registration.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-shopping-20",
+   "task": "read_aloud",
+   "title": "Planned obsolescence",
+   "text": "Critics accuse manufacturers of designing products to fail soon after the warranty expires, thereby encouraging customers to buy replacements. A growing right to repair movement demands that spare parts and instructions be made widely available.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-01",
+   "task": "read_aloud",
+   "title": "Password advice",
+   "text": "Choose a password that is long and difficult to guess. Do not use your name or birthday, and never share your password with anyone, even a friend.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-02",
+   "task": "read_aloud",
+   "title": "Software update",
+   "text": "A new version of the app is ready to install. It fixes several small problems and makes the program faster, so please update it when you have a few minutes.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-03",
+   "task": "read_aloud",
+   "title": "Wi-Fi at the cafe",
+   "text": "The wireless password is written on your receipt. If the connection is slow, please move closer to the counter, and remember to log out when you leave.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-04",
+   "task": "read_aloud",
+   "title": "Phone battery",
+   "text": "To make your phone battery last longer, lower the brightness of the screen and close the apps that you are not using. Charging it overnight is also not a good idea.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-05",
+   "task": "read_aloud",
+   "title": "Video call",
+   "text": "Before the video call begins, please check that your camera and microphone are working. If there is background noise, switch off your microphone while other people are speaking.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-06",
+   "task": "read_aloud",
+   "title": "Online safety",
+   "text": "Never click on a link in an email from someone you do not know. It may be a trick to steal your personal information or to put a virus on your computer.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-technology-07",
+   "task": "read_aloud",
+   "title": "Printer problem",
+   "text": "The printer on the second floor is out of paper again. Please take paper from the cupboard next to the stairs, and tell the office if the machine still does not work.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-technology-08",
+   "task": "read_aloud",
+   "title": "Data backup",
+   "text": "Backing up your files regularly protects you against sudden computer failure. Store one copy in the cloud and another on an external drive, and test that you can actually restore them.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-09",
+   "task": "read_aloud",
+   "title": "Smartphone addiction",
+   "text": "Many users check their phones more than a hundred times a day, often without realising it. Turning off unnecessary notifications is one simple way to regain control of your attention.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-10",
+   "task": "read_aloud",
+   "title": "Online privacy",
+   "text": "Websites collect a surprising amount of information about your habits and preferences. Reviewing your privacy settings from time to time lets you decide what you are willing to share.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-11",
+   "task": "read_aloud",
+   "title": "Artificial assistants",
+   "text": "Digital assistants can set reminders, answer questions and control the lights in your home. Nevertheless, they listen continuously, which raises concerns about how the recordings are stored and who is allowed to hear them.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-12",
+   "task": "read_aloud",
+   "title": "Electric cars",
+   "text": "Electric cars are cheaper to run than petrol vehicles and produce no exhaust fumes. The main obstacle for many drivers is the shortage of public charging points outside the big cities.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-13",
+   "task": "read_aloud",
+   "title": "Coding bootcamp",
+   "text": "The bootcamp teaches the fundamentals of programming in twelve intensive weeks. Graduates build a portfolio of real projects, which they can show to employers during the final careers fair.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-14",
+   "task": "read_aloud",
+   "title": "Cloud storage",
+   "text": "Cloud storage allows you to reach your documents from any device with an internet connection. However, you should still protect your account with a strong password and a second form of verification.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-technology-15",
+   "task": "read_aloud",
+   "title": "Digital divide",
+   "text": "Although the internet has transformed education and commerce, millions of people still lack reliable access to it. This digital divide risks widening existing inequalities, since those without a connection are excluded from many essential services.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-16",
+   "task": "read_aloud",
+   "title": "Algorithmic bias",
+   "text": "Algorithms learn from historical data, so they can reproduce the prejudices hidden within it. Developers therefore have a responsibility to test their systems on diverse groups before using them to make decisions about people.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-17",
+   "task": "read_aloud",
+   "title": "Cybersecurity threats",
+   "text": "As organisations migrate their operations online, they become attractive targets for criminals. Experts agree that most successful attacks exploit human error rather than technical weaknesses, which is why staff training matters as much as software.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-18",
+   "task": "read_aloud",
+   "title": "Quantum computing",
+   "text": "Quantum computers promise to solve certain problems that would take conventional machines thousands of years. Yet the technology remains fragile and expensive, and practical applications are likely to emerge only gradually over the coming decades.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-technology-19",
+   "task": "read_aloud",
+   "title": "Social media regulation",
+   "text": "Governments are wrestling with how to curb harmful content without restricting legitimate expression. The difficulty is that platforms operate across borders, whereas laws are written and enforced within national boundaries.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-technology-20",
+   "task": "read_aloud",
+   "title": "Digital footprints",
+   "text": "Everything we post, search for or purchase leaves a trace that may be examined years later. Employers and universities increasingly consult these records, which means that a thoughtless comment can have lasting consequences.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-environment-01",
+   "task": "read_aloud",
+   "title": "Save water",
+   "text": "Please turn off the tap while you brush your teeth. A short shower uses much less water than a bath, and fixing a dripping tap can save many litres every week.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-02",
+   "task": "read_aloud",
+   "title": "Recycling plastic",
+   "text": "Before you put a plastic bottle in the recycling bin, empty it and remove the cap. Clean materials are easier to recycle, and dirty ones are often thrown away.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-03",
+   "task": "read_aloud",
+   "title": "Park cleanup",
+   "text": "This Sunday morning, volunteers will meet at the park gate to clean the lake and the paths. Gloves and bags will be provided, and children can join in with their parents.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-04",
+   "task": "read_aloud",
+   "title": "Planting trees",
+   "text": "Trees give us shade, clean the air and provide a home for birds. This autumn, the town will plant five hundred new trees along the river.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-05",
+   "task": "read_aloud",
+   "title": "Energy saving",
+   "text": "You can save energy at home by using light bulbs that last longer and by turning off devices instead of leaving them on standby. Small changes can reduce your bill.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-06",
+   "task": "read_aloud",
+   "title": "Bike to work",
+   "text": "More and more people in our city travel to work by bicycle. It is healthy, it is cheap, and it helps to reduce the traffic and the pollution in the centre.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-07",
+   "task": "read_aloud",
+   "title": "Rainy season",
+   "text": "During the rainy season, rivers in the north may rise quickly. If you live near the water, please listen to the radio and follow the instructions of the local authorities.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-environment-08",
+   "task": "read_aloud",
+   "title": "Plastic pollution",
+   "text": "Millions of tonnes of plastic reach the oceans every year, harming fish, birds and turtles that mistake it for food. Reducing single use packaging is one of the most effective ways of tackling the problem.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-environment-09",
+   "task": "read_aloud",
+   "title": "Renewable energy",
+   "text": "Wind and solar power now supply a growing share of the country's electricity. Although the weather makes production unpredictable, better batteries are gradually making it easier to store energy for use when it is needed.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  }
+ ]
+}
