@@ -179,3 +179,22 @@ data class SpeakingPromptAdminDto(
 
 @Serializable data class SpeakingBulkStatus(val ids: List<String>, val status: String)
 @Serializable data class SpeakingBulkResult(val status: String, val changed: Int)
+
+@Serializable data class ExerciseImportResult(val status: String, val created: Int, val updated: Int)
+
+@Serializable data class ExerciseBulkStatus(val ids: List<String>, val status: String)
+
+/** A row of the exercise list in the dashboard: no items. */
+@Serializable
+data class ExerciseSetRowDto(
+    val id: String, val skill: String, val title: String, val topic: String, val level: String,
+    val exams: List<String>, val itemCount: Int, val status: String, val attempts: Int,
+)
+
+/** One set for the editor: every field, the items with their keys, and the status. */
+@Serializable
+data class ExerciseSetEditDto(
+    val id: String, val skill: String, val title: String, val topic: String, val level: String,
+    val exams: List<String>, val instructions: String, val passage: String?, val timeLimitSec: Int?,
+    val items: List<app.examelon.server.exercises.ItemFields>, val status: String,
+)

@@ -1,0 +1,4368 @@
+{
+ "sets": [
+  {
+   "id": "read-email-landlord-repair",
+   "skill": "reading",
+   "title": "Repair request",
+   "topic": "emails_and_letters",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Mr Evans, I am writing about the heating in my flat, which has not worked since Monday. It is very cold, especially in the evenings, and I have a small baby. I called your office twice, but nobody answered. Could you please arrange for someone to come and repair it as soon as possible? I am at home all day, so any time is fine. Thank you for your help. Kind regards, Marta Lopes",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The door is broken."
+      },
+      {
+       "id": "b",
+       "text": "The water is dirty."
+      },
+      {
+       "id": "c",
+       "text": "The heating does not work."
+      },
+      {
+       "id": "d",
+       "text": "The flat is noisy."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The heating has stopped."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is it especially bad for Marta?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She works at night."
+      },
+      {
+       "id": "b",
+       "text": "She has a baby."
+      },
+      {
+       "id": "c",
+       "text": "She is ill."
+      },
+      {
+       "id": "d",
+       "text": "She is old."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She has a small baby."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Marta spoke to someone at the office.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Nobody answered her calls."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Marta is at home all ___.",
+     "key": {
+      "slots": [
+       [
+        "day"
+       ]
+      ]
+     },
+     "explanation": "She says she is home all day."
+    }
+   ]
+  },
+  {
+   "id": "read-email-welcome-newcomer",
+   "skill": "reading",
+   "title": "Welcome message",
+   "topic": "emails_and_letters",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Welcome to Sunrise Language School! Your first class is on Monday at 9 a.m. in Room 12. Please arrive fifteen minutes early to take a short test. Bring a pen, a notebook and your passport. The school café is on the ground floor, and lunch is from 12.30 to 1.30 p.m. We look forward to seeing you. Best wishes, The Student Team",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why should students arrive early?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To take a short test"
+      },
+      {
+       "id": "b",
+       "text": "To get books"
+      },
+      {
+       "id": "c",
+       "text": "To buy lunch"
+      },
+      {
+       "id": "d",
+       "text": "To meet friends"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They take a short test."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should students bring?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A pen, a notebook and a passport"
+      },
+      {
+       "id": "b",
+       "text": "A laptop"
+      },
+      {
+       "id": "c",
+       "text": "A dictionary only"
+      },
+      {
+       "id": "d",
+       "text": "Lunch"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The text lists them."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The class is on Tuesday.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is on Monday."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The first class is in Room ___.",
+     "key": {
+      "slots": [
+       [
+        "12",
+        "twelve"
+       ]
+      ]
+     },
+     "explanation": "Room 12."
+    }
+   ]
+  },
+  {
+   "id": "read-email-thanks-interview",
+   "skill": "reading",
+   "title": "After the interview",
+   "topic": "emails_and_letters",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear Ms Tanaka, thank you for taking the time to interview me yesterday for the project coordinator position. I enjoyed learning more about your team and the exciting work you are doing in renewable energy. Our conversation has strengthened my interest in the role, and I believe my experience of managing small teams would be a good match. If you need any further information, please do not hesitate to contact me. I look forward to hearing from you. Sincerely, Omar Haddad",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is Omar writing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To refuse the job"
+      },
+      {
+       "id": "b",
+       "text": "To ask for a salary"
+      },
+      {
+       "id": "c",
+       "text": "To thank the interviewer"
+      },
+      {
+       "id": "d",
+       "text": "To change the date"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He thanks Ms Tanaka for the interview."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What field does the company work in?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Banking"
+      },
+      {
+       "id": "b",
+       "text": "Renewable energy"
+      },
+      {
+       "id": "c",
+       "text": "Education"
+      },
+      {
+       "id": "d",
+       "text": "Travel"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The text mentions renewable energy."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The interview was last week.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It was yesterday."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Omar says he has experience managing teams.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Small teams."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Omar applied for the position of project ___.",
+     "key": {
+      "slots": [
+       [
+        "coordinator"
+       ]
+      ]
+     },
+     "explanation": "The job is project coordinator."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-honeybees",
+   "skill": "reading",
+   "title": "The decline of honeybees",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Honeybees pollinate about a third of the food crops that people eat, so a fall in their numbers worries farmers and scientists alike. Several causes have been suggested: pesticides that damage the bees' sense of direction, a parasite called the varroa mite, and the loss of wild flowers as farmland expands. No single factor explains the decline, and researchers now believe that the causes combine. Some countries have limited the use of certain pesticides, and beekeepers have begun to breed stronger colonies. Still, many experts warn that without wider changes in farming, the problem will continue.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the main idea of the text?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Farmers do not need bees."
+      },
+      {
+       "id": "b",
+       "text": "Several causes together threaten honeybees."
+      },
+      {
+       "id": "c",
+       "text": "One pesticide has killed all bees."
+      },
+      {
+       "id": "d",
+       "text": "Beekeeping is becoming easier."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The text says causes combine."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Honeybees pollinate about a third of food crops.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is stated in the first sentence."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Researchers agree that the varroa mite is the only cause.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "No single factor explains the decline."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Wild flowers are increasing as farmland grows.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are being lost."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text gives the exact number of bees lost in Europe.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No figure is given."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What have beekeepers started to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Stop selling honey"
+      },
+      {
+       "id": "b",
+       "text": "Breed stronger colonies"
+      },
+      {
+       "id": "c",
+       "text": "Import new bees"
+      },
+      {
+       "id": "d",
+       "text": "Plant crops"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They breed stronger colonies."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some countries have limited certain ___.",
+     "key": {
+      "slots": [
+       [
+        "pesticides"
+       ]
+      ]
+     },
+     "explanation": "The text mentions limits on pesticides."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do many experts say about the future?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The problem will continue without wider changes."
+      },
+      {
+       "id": "b",
+       "text": "Bees will adapt quickly."
+      },
+      {
+       "id": "c",
+       "text": "The problem is solved."
+      },
+      {
+       "id": "d",
+       "text": "Farmers will stop using land."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Experts warn it will continue."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-sleep",
+   "skill": "reading",
+   "title": "Why we sleep",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Scientists have long known that sleep is essential, but they have only recently begun to understand why. During sleep, the brain moves information from short-term to long-term memory and clears away waste products that build up during the day. People who sleep fewer than six hours a night perform worse on tests of attention and memory, and they are more likely to develop health problems. Teenagers need more sleep than adults, yet many go to bed late because their body clocks shift during adolescence. Some schools have responded by starting lessons later, and early results suggest that students' grades improve.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the brain do during sleep?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It moves information into long-term memory."
+      },
+      {
+       "id": "b",
+       "text": "It stops working."
+      },
+      {
+       "id": "c",
+       "text": "It grows new bones."
+      },
+      {
+       "id": "d",
+       "text": "It learns new languages."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Information is moved to long-term memory."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "People who sleep less than six hours may have worse memory.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They perform worse on memory tests."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Adults need more sleep than teenagers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Teenagers need more."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All schools now start lessons later.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Some schools have done so."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Early results show that grades fall when lessons start later.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Early results suggest improvement."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do many teenagers go to bed late?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They dislike school."
+      },
+      {
+       "id": "b",
+       "text": "Their body clocks shift."
+      },
+      {
+       "id": "c",
+       "text": "They have more homework."
+      },
+      {
+       "id": "d",
+       "text": "They drink coffee."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Body clocks shift in adolescence."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Sleep clears away waste ___ that build up during the day.",
+     "key": {
+      "slots": [
+       [
+        "products"
+       ]
+      ]
+     },
+     "explanation": "Waste products are cleared."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-urban-trees",
+   "skill": "reading",
+   "title": "Trees in cities",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Planting trees in cities is often presented as a simple way to improve urban life. Trees provide shade, which can lower temperatures by several degrees on hot days, and they absorb pollution from traffic. Residents who live near green spaces also report lower stress. However, trees need space for their roots and regular care, and planting the wrong species can cause problems such as damaged pavements. Planners therefore argue that cities should choose trees carefully and involve local people, who are more likely to protect the trees they helped to plant.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's attitude to city trees?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Positive but realistic"
+      },
+      {
+       "id": "b",
+       "text": "Uninterested"
+      },
+      {
+       "id": "c",
+       "text": "Completely negative"
+      },
+      {
+       "id": "d",
+       "text": "Strongly opposed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The text lists benefits and problems."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Trees can make hot days cooler.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Shade lowers temperatures."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Trees remove all pollution from cities.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They absorb pollution from traffic, not all of it."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Planting any species is safe.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The wrong species can cause problems."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Cities spend more on trees than on roads.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No comparison of spending is given."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Local people are more likely to protect trees they helped to ___.",
+     "key": {
+      "slots": [
+       [
+        "plant"
+       ]
+      ]
+     },
+     "explanation": "The text ends with this idea."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do planners recommend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Avoid planting"
+      },
+      {
+       "id": "b",
+       "text": "Plant only in parks"
+      },
+      {
+       "id": "c",
+       "text": "Use plastic trees"
+      },
+      {
+       "id": "d",
+       "text": "Choose trees carefully and involve residents"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Careful choice and local involvement."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-microplastics",
+   "skill": "reading",
+   "title": "Microplastics",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Microplastics, fragments smaller than five millimetres, have been found in oceans, rivers, soil and even human blood. Some originate from larger items that break down over time; others, such as the tiny beads once used in cosmetics, are manufactured at that size. Because they are so small, they are almost impossible to remove from the environment once released. Research into their effects on health is still at an early stage, and findings so far are inconclusive: laboratory studies show cell damage at high doses, but it is unclear whether the amounts people actually absorb are harmful. Several countries have banned microbeads, though critics point out that these represent only a small share of the problem.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer say about the health effects?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are proven dangerous."
+      },
+      {
+       "id": "b",
+       "text": "They affect only fish."
+      },
+      {
+       "id": "c",
+       "text": "Evidence is not yet conclusive."
+      },
+      {
+       "id": "d",
+       "text": "They are harmless."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Findings are inconclusive."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Microplastics are larger than five millimetres.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are smaller than five millimetres."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All microplastics are made at a tiny size on purpose.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Some come from larger items breaking down."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Microplastics have been found in human blood.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The first sentence says so."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Banning microbeads solved the problem.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Critics say they are only a small share."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Microbeads were once used in ___.",
+     "key": {
+      "slots": [
+       [
+        "cosmetics"
+       ]
+      ]
+     },
+     "explanation": "Beads in cosmetics are mentioned."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why are microplastics hard to remove?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are very small."
+      },
+      {
+       "id": "b",
+       "text": "They are heavy."
+      },
+      {
+       "id": "c",
+       "text": "They are invisible to scientists."
+      },
+      {
+       "id": "d",
+       "text": "They dissolve."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They are almost impossible to remove because of size."
+    },
+    {
+     "id": "q8",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text states which country has the most plastic pollution.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No such information is given."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-memory",
+   "skill": "reading",
+   "title": "Memory and the testing effect",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Students often reread their notes in the belief that familiarity equals learning, yet research suggests that this is among the least effective strategies. The so-called testing effect shows that retrieving information from memory strengthens it far more than studying it again. In one experiment, participants who took a practice test remembered considerably more a week later than those who spent the same time rereading. The benefit holds even when the practice answers are wrong, provided that feedback follows. Paradoxically, the learners who gained most were the ones who felt that the method was harder and less productive.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "According to the text, what is the least effective study method?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Getting feedback"
+      },
+      {
+       "id": "b",
+       "text": "Rereading notes"
+      },
+      {
+       "id": "c",
+       "text": "Studying with friends"
+      },
+      {
+       "id": "d",
+       "text": "Practice tests"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Rereading is called among the least effective."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The testing effect means that tests make memory stronger.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Retrieval strengthens memory."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Practice tests only help if every answer is right.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The benefit holds even when answers are wrong, if feedback follows."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The learners who gained most found the method easy.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They felt it was harder."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Participants who took a test remembered more a ___ later.",
+     "key": {
+      "slots": [
+       [
+        "week"
+       ]
+      ]
+     },
+     "explanation": "The result was a week later."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"paradoxically\" introduce?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A summary"
+      },
+      {
+       "id": "b",
+       "text": "A surprising contradiction"
+      },
+      {
+       "id": "c",
+       "text": "A definition"
+      },
+      {
+       "id": "d",
+       "text": "An example"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It shows the effective method felt less productive."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The experiment included more than a hundred students.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "The number is not given."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-ancient-rome",
+   "skill": "reading",
+   "title": "Roman roads",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The Romans built more than 80,000 kilometres of paved roads, which allowed armies and officials to move quickly across their empire. The roads were constructed in layers: large stones at the bottom, then gravel, and finally flat paving stones set in a curve so that rain ran off. Every few kilometres there were stations where travellers could rest and change horses. Although the roads were built for military reasons, they soon carried merchants, pilgrims and ordinary travellers, helping ideas as well as goods to spread. Many modern European routes still follow the original lines.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did the Romans build the roads?",
+     "options": [
+      {
+       "id": "a",
+       "text": "For races"
+      },
+      {
+       "id": "b",
+       "text": "For tourism"
+      },
+      {
+       "id": "c",
+       "text": "For farming"
+      },
+      {
+       "id": "d",
+       "text": "For military use"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They were built for military reasons."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The roads had several layers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stones, gravel and paving."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The paving stones were flat so that water collected.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They were curved so that rain ran off."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Only soldiers used the roads.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Merchants and ordinary travellers also did."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Travellers could change ___ at the stations.",
+     "key": {
+      "slots": [
+       [
+        "horses"
+       ]
+      ]
+     },
+     "explanation": "The stations let them rest and change horses."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do many modern routes do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Follow the old lines"
+      },
+      {
+       "id": "b",
+       "text": "Avoid cities"
+      },
+      {
+       "id": "c",
+       "text": "Use the same stones"
+      },
+      {
+       "id": "d",
+       "text": "Replace the Roman roads"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They still follow the original lines."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Romans invented the wheel.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-glaciers",
+   "skill": "reading",
+   "title": "Retreating glaciers",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Glaciers store about two-thirds of the world's fresh water, and many of them are shrinking. Satellite images show that Alpine glaciers have lost around half of their volume since 1900. The immediate effect is a rise in sea levels, but there are other consequences: communities that depend on meltwater for drinking and farming may face shortages within decades. At the same time, some regions face the opposite problem, as lakes formed by melting ice can burst and flood valleys. Governments are being urged to prepare for both risks.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the immediate effect of melting glaciers?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A rise in sea levels"
+      },
+      {
+       "id": "b",
+       "text": "Colder summers"
+      },
+      {
+       "id": "c",
+       "text": "Smaller lakes"
+      },
+      {
+       "id": "d",
+       "text": "More snow"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The first effect named is sea level rise."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Glaciers hold most of the world's fresh water.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "About two-thirds."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Alpine glaciers have grown since 1900.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They lost about half their volume."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Meltwater lakes can cause floods.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They can burst and flood valleys."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Satellite ___ show the loss of ice.",
+     "key": {
+      "slots": [
+       [
+        "images"
+       ]
+      ]
+     },
+     "explanation": "Satellite images are cited."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are governments urged to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Prepare for both shortages and floods"
+      },
+      {
+       "id": "b",
+       "text": "Move cities"
+      },
+      {
+       "id": "c",
+       "text": "Build more lakes"
+      },
+      {
+       "id": "d",
+       "text": "Stop all farming"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They should prepare for both risks."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text names the country with the fastest melting glacier.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No such country is named."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-language-learning",
+   "skill": "reading",
+   "title": "Learning languages as an adult",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "It is widely believed that children learn languages more easily than adults, but the evidence is more complicated. Young children do tend to acquire a native-like accent, and they absorb grammar without formal instruction. Adults, however, often progress faster in the early stages because they can use study strategies and already understand how languages work. What adults lack is not ability but time and exposure: a child may hear thousands of hours of speech before speaking fluently, whereas an adult may have only a few hours of lessons each week. Researchers therefore suggest that the key is not age but the quantity and quality of practice.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do researchers conclude?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Practice matters more than age."
+      },
+      {
+       "id": "b",
+       "text": "Adults cannot reach fluency."
+      },
+      {
+       "id": "c",
+       "text": "Accents are unimportant."
+      },
+      {
+       "id": "d",
+       "text": "Only children can learn."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They stress quantity and quality of practice."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Children usually acquire a native-like accent more easily.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Adults are always slower than children at every stage.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Adults often progress faster at first."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Children learn grammar through formal lessons.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They absorb it without formal instruction."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Adults have only a few hours of ___ each week.",
+     "key": {
+      "slots": [
+       [
+        "lessons"
+       ]
+      ]
+     },
+     "explanation": "An adult may have a few hours of lessons."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do adults lack, according to the text?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Intelligence"
+      },
+      {
+       "id": "b",
+       "text": "Interest"
+      },
+      {
+       "id": "c",
+       "text": "Time and exposure"
+      },
+      {
+       "id": "d",
+       "text": "Memory"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "They lack time and exposure."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Adults learn better in the morning.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-coral-reefs",
+   "skill": "reading",
+   "title": "Coral reefs under pressure",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Coral reefs cover less than one per cent of the ocean floor, yet they support about a quarter of all marine species. They also protect coastlines from storms and provide food and jobs for millions of people. Rising sea temperatures cause corals to expel the algae that live in their tissues, turning them white in a process known as bleaching. A bleached coral is not dead, but it is weak, and repeated bleaching can kill it. Conservationists are experimenting with heat-resistant corals and with reducing local pollution, but they agree that cutting greenhouse gas emissions is essential.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is bleaching?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Fish eating coral"
+      },
+      {
+       "id": "b",
+       "text": "Corals losing their algae"
+      },
+      {
+       "id": "c",
+       "text": "Storms breaking reefs"
+      },
+      {
+       "id": "d",
+       "text": "Corals growing too fast"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Corals expel algae and turn white."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Reefs cover a large part of the ocean floor.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They cover less than one per cent."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A bleached coral is always dead.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is weak but not necessarily dead."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Reefs help to protect coasts.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They protect against storms."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Reefs support about a ___ of all marine species.",
+     "key": {
+      "slots": [
+       [
+        "quarter"
+       ]
+      ]
+     },
+     "explanation": "About a quarter of species."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do conservationists agree is essential?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Moving corals"
+      },
+      {
+       "id": "b",
+       "text": "Building walls"
+      },
+      {
+       "id": "c",
+       "text": "Cutting greenhouse gas emissions"
+      },
+      {
+       "id": "d",
+       "text": "Banning fishing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "They agree emission cuts are essential."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Heat-resistant corals have already saved every reef.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are only being tried in experiments."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-printing-press",
+   "skill": "reading",
+   "title": "The printing press and society",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "When Johannes Gutenberg introduced movable type to Europe around 1450, the cost of producing books fell dramatically. Before then, a book had to be copied by hand, which took months and made it a luxury. Within fifty years, millions of books had been printed, and literacy began to spread beyond the church and the nobility. Ideas travelled faster than ever before, helping to fuel the Reformation and the growth of science. Some historians argue that the printing press shaped modern society as profoundly as the internet has shaped ours.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What was the main result of movable type?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Books became rare."
+      },
+      {
+       "id": "b",
+       "text": "Books became cheaper."
+      },
+      {
+       "id": "c",
+       "text": "Scribes became rich."
+      },
+      {
+       "id": "d",
+       "text": "Churches closed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The cost of books fell."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Before printing, books were copied by hand.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Gutenberg introduced movable type around 1550.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Around 1450."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Printing helped ideas spread faster.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The text says so."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Literacy spread beyond the church and the ___.",
+     "key": {
+      "slots": [
+       [
+        "nobility"
+       ]
+      ]
+     },
+     "explanation": "Beyond church and nobility."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What comparison do some historians make?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Printing and film"
+      },
+      {
+       "id": "b",
+       "text": "Printing and trains"
+      },
+      {
+       "id": "c",
+       "text": "Printing and radio"
+      },
+      {
+       "id": "d",
+       "text": "Printing and the internet"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They compare it to the internet."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Gutenberg became very wealthy.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "His wealth is not discussed."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-renewables",
+   "skill": "reading",
+   "title": "Renewable energy and the grid",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "As wind and solar power expand, the main challenge is no longer generating electricity but managing it. Wind turbines produce power only when the wind blows, and solar panels only when the sun shines, so supply does not always match demand. Large batteries can store surplus energy for a few hours, but storing it for weeks is far more difficult and costly. Engineers are therefore exploring alternatives such as hydrogen, which can be produced from surplus electricity and used later, and smarter grids that adjust demand by encouraging households to use power when it is plentiful. None of these solutions is sufficient alone.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the main challenge according to the text?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Finding wind"
+      },
+      {
+       "id": "b",
+       "text": "Managing intermittent supply"
+      },
+      {
+       "id": "c",
+       "text": "Reducing demand to zero"
+      },
+      {
+       "id": "d",
+       "text": "Building turbines"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Supply and demand do not always match."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Batteries can easily store energy for weeks.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Long-term storage is far more difficult and costly."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hydrogen is made from surplus electricity.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "It can be produced from surplus power."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Smart grids encourage households to use power when it is plentiful.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is described."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Solar panels produce power only when the ___ shines.",
+     "key": {
+      "slots": [
+       [
+        "sun"
+       ]
+      ]
+     },
+     "explanation": "When the sun shines."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's conclusion?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hydrogen is the answer."
+      },
+      {
+       "id": "b",
+       "text": "Batteries are the answer."
+      },
+      {
+       "id": "c",
+       "text": "No single solution is enough."
+      },
+      {
+       "id": "d",
+       "text": "Smart grids will replace everything."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "None is sufficient alone."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Solar energy is cheaper than wind in all countries.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No comparison of cost is given."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-psychology-habits",
+   "skill": "reading",
+   "title": "How habits form",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Much of what we do each day is driven by habit rather than conscious decision. Psychologists describe a habit loop in three parts: a cue, a routine and a reward. The cue, such as the smell of coffee, triggers the routine, such as buying a cup, and the reward, a feeling of alertness, reinforces the pattern. Because the loop operates automatically, simply deciding to stop a habit rarely works. A more successful approach is to keep the cue and the reward but replace the routine with a healthier one. Studies also show that habits form more reliably when the new behaviour is attached to an existing routine.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are the three parts of the habit loop?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cue, routine and reward"
+      },
+      {
+       "id": "b",
+       "text": "Sign, signal and sound"
+      },
+      {
+       "id": "c",
+       "text": "Action, reaction and rest"
+      },
+      {
+       "id": "d",
+       "text": "Goal, plan and result"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The loop is cue, routine, reward."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A reward strengthens the habit.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The reward reinforces the pattern."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Deciding to stop a habit is usually enough.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It rarely works."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the text recommend instead?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Removing the reward"
+      },
+      {
+       "id": "b",
+       "text": "Ignoring the cue"
+      },
+      {
+       "id": "c",
+       "text": "Replacing the routine"
+      },
+      {
+       "id": "d",
+       "text": "Waiting for motivation"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Keep cue and reward, change the routine."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "New behaviours form more reliably when attached to an existing ___.",
+     "key": {
+      "slots": [
+       [
+        "routine"
+       ]
+      ]
+     },
+     "explanation": "An existing routine helps."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Smell is the only possible cue.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Coffee smell is an example only."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text says habits take exactly 66 days to form.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No number of days is given."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-volcano",
+   "skill": "reading",
+   "title": "Living near a volcano",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "About 800 million people live within one hundred kilometres of an active volcano. They do so because volcanic soil is exceptionally fertile, and the ash that can be dangerous in an eruption also enriches farmland for decades. In Indonesia, where dozens of volcanoes are active, farmers return to the slopes soon after an eruption. Scientists monitor gas emissions and small earthquakes to give warnings, and some communities practise evacuation drills. Even so, predicting the exact timing of an eruption remains difficult, and people must weigh the risks against the benefits.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do people live near volcanoes?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The soil is very fertile."
+      },
+      {
+       "id": "b",
+       "text": "Houses are cheap."
+      },
+      {
+       "id": "c",
+       "text": "The air is clean."
+      },
+      {
+       "id": "d",
+       "text": "The weather is warm."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Volcanic soil is fertile."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Volcanic ash can improve farmland.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "It enriches farmland."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Scientists can predict eruptions exactly.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Timing remains difficult to predict."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Indonesia has few active volcanoes.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It has dozens."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Scientists monitor gas emissions and small ___.",
+     "key": {
+      "slots": [
+       [
+        "earthquakes"
+       ]
+      ]
+     },
+     "explanation": "Both are monitored."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do communities sometimes practise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mountain climbing"
+      },
+      {
+       "id": "b",
+       "text": "Evacuation drills"
+      },
+      {
+       "id": "c",
+       "text": "Farming lessons"
+      },
+      {
+       "id": "d",
+       "text": "Ash cleaning"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They practise evacuation."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Volcano warnings are always accurate.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Prediction is difficult."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-bilingual",
+   "skill": "reading",
+   "title": "The bilingual brain",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Bilingual people constantly manage two languages, even when only one is in use, and this seems to train the brain's executive functions: the ability to focus, switch between tasks and ignore distractions. Some studies suggest that bilinguals develop symptoms of dementia several years later than monolinguals. However, not all research confirms a cognitive advantage in young adults, and critics argue that earlier positive results may have been influenced by differences in education and background. The most cautious conclusion is that bilingualism is beneficial in later life, while its effects earlier on are uncertain.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the cautious conclusion?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Monolinguals learn faster."
+      },
+      {
+       "id": "b",
+       "text": "Bilingualism helps in later life."
+      },
+      {
+       "id": "c",
+       "text": "Bilinguals are always smarter."
+      },
+      {
+       "id": "d",
+       "text": "Education is irrelevant."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Benefits are clearest later in life."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bilinguals manage two languages even when using one.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Both stay active."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All studies prove a cognitive advantage in young adults.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Not all research confirms it."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Dementia may appear later in bilinguals.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Some studies suggest several years later."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Executive functions include the ability to ignore ___.",
+     "key": {
+      "slots": [
+       [
+        "distractions"
+       ]
+      ]
+     },
+     "explanation": "Focus, switching and ignoring distractions."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bilingual people earn higher salaries.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not mentioned."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do critics doubt earlier results?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Poor equipment"
+      },
+      {
+       "id": "b",
+       "text": "Short studies"
+      },
+      {
+       "id": "c",
+       "text": "Differences in education and background"
+      },
+      {
+       "id": "d",
+       "text": "Too many participants"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Background differences may have influenced them."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-fast-fashion",
+   "skill": "reading",
+   "title": "The cost of fast fashion",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Fast fashion, the rapid production of cheap clothing in response to trends, has transformed how people shop. The average consumer now buys far more garments than two decades ago, but wears each one fewer times. The environmental cost is significant: making a single cotton shirt can require thousands of litres of water, and synthetic fibres release microplastics when washed. Labour conditions in some factories have also drawn criticism. Companies have responded with recycling schemes and sustainable ranges, yet critics regard these as marketing, arguing that the real solution is to produce and buy less.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do critics say about the companies' responses?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are mostly marketing."
+      },
+      {
+       "id": "b",
+       "text": "They are very effective."
+      },
+      {
+       "id": "c",
+       "text": "They are illegal."
+      },
+      {
+       "id": "d",
+       "text": "They are too expensive."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Critics regard them as marketing."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "People now buy fewer clothes than twenty years ago.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They buy far more."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A cotton shirt can need thousands of litres of water.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is stated."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Washing synthetic clothes releases microplastics.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Mentioned."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Critics think the real solution is to produce and buy ___.",
+     "key": {
+      "slots": [
+       [
+        "less"
+       ]
+      ]
+     },
+     "explanation": "Produce and buy less."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All factories have good working conditions.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Some conditions have drawn criticism."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The largest fast fashion brand is based in Spain.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-city-noise",
+   "skill": "reading",
+   "title": "Noise in cities",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Noise is one of the most common but least discussed urban problems. Long exposure to traffic noise has been linked to sleep disturbance, high blood pressure and difficulty concentrating, particularly among children at school. Quiet streets, by contrast, tend to have higher property prices. Cities have begun to respond with lower speed limits, quieter road surfaces and tree barriers that absorb sound. But the simplest remedy may be the most effective: fewer cars. Cities that restricted traffic in their centres reported noise reductions of up to ten decibels.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What may be the most effective remedy?",
+     "options": [
+      {
+       "id": "a",
+       "text": "More shops"
+      },
+      {
+       "id": "b",
+       "text": "Taller buildings"
+      },
+      {
+       "id": "c",
+       "text": "Fewer cars"
+      },
+      {
+       "id": "d",
+       "text": "Louder alarms"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The text says fewer cars."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Noise can affect children's concentration.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Particularly children at school."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Noisy streets usually have higher property prices.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Quiet streets do."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Tree barriers can absorb sound.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They are named."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some cities reduced noise by up to ten ___.",
+     "key": {
+      "slots": [
+       [
+        "decibels"
+       ]
+      ]
+     },
+     "explanation": "Up to ten decibels."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do quiet road surfaces do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Reduce noise from traffic"
+      },
+      {
+       "id": "b",
+       "text": "Cost nothing"
+      },
+      {
+       "id": "c",
+       "text": "Make cars faster"
+      },
+      {
+       "id": "d",
+       "text": "Increase speed limits"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They are among responses to noise."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text names the noisiest city in the world.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No city is named."
+    }
+   ]
+  },
+  {
+   "id": "read-work-memo-dresscode",
+   "skill": "reading",
+   "title": "Memo: dress code",
+   "topic": "workplace_documents",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "To: All staff. From: Human Resources. Date: 3 June. Subject: Summer dress code. From 1 July until 31 August, staff who do not meet clients may wear smart casual clothes instead of formal business wear. Jeans, sandals and sports clothes are still not permitted. Employees who meet clients should continue to wear business clothes. Please speak to your line manager if you are unsure. Thank you for your cooperation.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the memo about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A new office location"
+      },
+      {
+       "id": "b",
+       "text": "A change of manager"
+      },
+      {
+       "id": "c",
+       "text": "A temporary change to the dress code"
+      },
+      {
+       "id": "d",
+       "text": "A holiday schedule"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Smart casual is allowed in summer."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Staff who meet clients can wear smart casual clothes.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They continue to wear business clothes."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Jeans are allowed in summer.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Jeans are still not permitted."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Staff who are unsure should speak to their line ___.",
+     "key": {
+      "slots": [
+       [
+        "manager"
+       ]
+      ]
+     },
+     "explanation": "They speak to their line manager."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long does the change last?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Six weeks"
+      },
+      {
+       "id": "b",
+       "text": "Two months"
+      },
+      {
+       "id": "c",
+       "text": "One week"
+      },
+      {
+       "id": "d",
+       "text": "One year"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "From 1 July to 31 August."
+    }
+   ]
+  },
+  {
+   "id": "read-work-schedule-shifts",
+   "skill": "reading",
+   "title": "Staff rota notice",
+   "topic": "workplace_documents",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The new rota for the warehouse starts on Monday. Early shifts will run from 6 a.m. to 2 p.m., and late shifts from 2 p.m. to 10 p.m. Staff will change between early and late shifts every two weeks. Anyone who wants to swap a shift must find a colleague and tell the supervisor at least 24 hours in advance. Overtime is paid at one and a half times the normal rate, but it must be approved by a supervisor beforehand.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How often do staff change shifts?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Every week"
+      },
+      {
+       "id": "b",
+       "text": "Every two weeks"
+      },
+      {
+       "id": "c",
+       "text": "Every month"
+      },
+      {
+       "id": "d",
+       "text": "Every day"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They change every two weeks."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much notice is needed to swap a shift?",
+     "options": [
+      {
+       "id": "a",
+       "text": "24 hours"
+      },
+      {
+       "id": "b",
+       "text": "One week"
+      },
+      {
+       "id": "c",
+       "text": "One hour"
+      },
+      {
+       "id": "d",
+       "text": "None"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "At least 24 hours."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Late shifts start at 2 p.m.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Late shifts run from 2 to 10 p.m."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Overtime needs no approval.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "A supervisor must approve it beforehand."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Overtime is paid at one and a half times the normal ___.",
+     "key": {
+      "slots": [
+       [
+        "rate"
+       ]
+      ]
+     },
+     "explanation": "The rate is one and a half times."
+    }
+   ]
+  },
+  {
+   "id": "read-work-invoice",
+   "skill": "reading",
+   "title": "Invoice payment terms",
+   "topic": "workplace_documents",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Invoice 4471. Date: 15 May. Customer: Delta Print Ltd. Items: 200 brochures at 1.20 euros each; delivery 30 euros. Total: 270 euros. Payment is due within thirty days. A discount of 2% is available if payment is received within ten days. Late payments will be charged an additional 5% fee. Please make payment by bank transfer and quote the invoice number.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the total?",
+     "options": [
+      {
+       "id": "a",
+       "text": "300 euros"
+      },
+      {
+       "id": "b",
+       "text": "240 euros"
+      },
+      {
+       "id": "c",
+       "text": "30 euros"
+      },
+      {
+       "id": "d",
+       "text": "270 euros"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "200 × 1.20 = 240 plus 30 delivery."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can the customer get a discount?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pay by card"
+      },
+      {
+       "id": "b",
+       "text": "Collect the goods"
+      },
+      {
+       "id": "c",
+       "text": "Order more brochures"
+      },
+      {
+       "id": "d",
+       "text": "Pay within ten days"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "2% discount for payment within ten days."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Payment is due within sixty days.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is due within thirty days."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Late payments are charged an extra ___ per cent.",
+     "key": {
+      "slots": [
+       [
+        "5",
+        "five"
+       ]
+      ]
+     },
+     "explanation": "A 5% fee."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How should the customer pay?",
+     "options": [
+      {
+       "id": "a",
+       "text": "In cash"
+      },
+      {
+       "id": "b",
+       "text": "By phone"
+      },
+      {
+       "id": "c",
+       "text": "By bank transfer"
+      },
+      {
+       "id": "d",
+       "text": "By cheque"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Bank transfer is requested."
+    }
+   ]
+  },
+  {
+   "id": "read-work-job-advert-manager",
+   "skill": "reading",
+   "title": "Job advertisement: sales manager",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Northway Logistics is seeking an experienced sales manager to lead a team of eight in our Lyon office. The successful candidate will have at least five years' experience in a similar role, excellent communication skills and a record of meeting targets. Fluency in French and English is essential; German is an advantage. We offer a competitive salary, a company car and twenty-five days' holiday. Applications, including a covering letter, should reach us by 15 April. Interviews will be held in the week of 22 April.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which language is only an advantage?",
+     "options": [
+      {
+       "id": "a",
+       "text": "German"
+      },
+      {
+       "id": "b",
+       "text": "French"
+      },
+      {
+       "id": "c",
+       "text": "English"
+      },
+      {
+       "id": "d",
+       "text": "Spanish"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "German is an advantage."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How many people will the manager lead?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Fifteen"
+      },
+      {
+       "id": "b",
+       "text": "Twenty-five"
+      },
+      {
+       "id": "c",
+       "text": "Five"
+      },
+      {
+       "id": "d",
+       "text": "Eight"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A team of eight."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Applicants need at least five years' experience.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "At least five years."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The job is based in Germany.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is in Lyon."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Applications must arrive by 15 ___.",
+     "key": {
+      "slots": [
+       [
+        "April"
+       ]
+      ]
+     },
+     "explanation": "The deadline is 15 April."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The company offers a company car.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "It does."
+    }
+   ]
+  },
+  {
+   "id": "read-work-minutes",
+   "skill": "reading",
+   "title": "Minutes of a meeting",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Present: J. Kim (chair), R. Alvarez, S. Osei, T. Brandt. Apologies: M. Lund. Item 1: The budget for the third quarter was approved with one change: marketing will receive an additional 5,000 euros for the autumn campaign. Item 2: The move to the new offices has been delayed until November because of building work. S. Osei will update staff by email. Item 3: R. Alvarez proposed a quarterly staff survey. The committee agreed to discuss it at the next meeting on 14 September. Action: T. Brandt to send the revised budget by Friday.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why was the office move delayed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Because of the budget"
+      },
+      {
+       "id": "b",
+       "text": "Because of a strike"
+      },
+      {
+       "id": "c",
+       "text": "Because staff disagreed"
+      },
+      {
+       "id": "d",
+       "text": "Because of building work"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The text says building work."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who will update staff about the move?",
+     "options": [
+      {
+       "id": "a",
+       "text": "J. Kim"
+      },
+      {
+       "id": "b",
+       "text": "T. Brandt"
+      },
+      {
+       "id": "c",
+       "text": "M. Lund"
+      },
+      {
+       "id": "d",
+       "text": "S. Osei"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "S. Osei will update staff."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "M. Lund attended the meeting.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "M. Lund sent apologies."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The staff survey was approved.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It will be discussed at the next meeting."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The next meeting is on 14 ___.",
+     "key": {
+      "slots": [
+       [
+        "September"
+       ]
+      ]
+     },
+     "explanation": "The date is 14 September."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must T. Brandt do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Chair the meeting"
+      },
+      {
+       "id": "b",
+       "text": "Write the survey"
+      },
+      {
+       "id": "c",
+       "text": "Send the revised budget"
+      },
+      {
+       "id": "d",
+       "text": "Book the offices"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He must send the revised budget by Friday."
+    }
+   ]
+  },
+  {
+   "id": "read-work-expense-policy",
+   "skill": "reading",
+   "title": "Travel expenses policy",
+   "topic": "workplace_documents",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Employees travelling on company business may claim reasonable expenses. Flights must be booked in economy class at least fourteen days in advance, unless a manager gives written permission. Hotels should not exceed 120 euros per night. Meals are reimbursed up to forty euros a day on presentation of receipts. Alcohol is not covered. Claims must be submitted within thirty days of the trip, and claims made later will not be paid. Employees who use their own cars will receive thirty cents per kilometre.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What class of flight is allowed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Any"
+      },
+      {
+       "id": "b",
+       "text": "Business"
+      },
+      {
+       "id": "c",
+       "text": "First"
+      },
+      {
+       "id": "d",
+       "text": "Economy"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Flights must be economy."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Alcohol is covered by the policy.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Alcohol is not covered."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Receipts are needed for meals.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They are reimbursed on presentation of receipts."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Claims must be submitted within thirty ___.",
+     "key": {
+      "slots": [
+       [
+        "days"
+       ]
+      ]
+     },
+     "explanation": "Within thirty days."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much is paid for using your own car?",
+     "options": [
+      {
+       "id": "a",
+       "text": "120 euros a night"
+      },
+      {
+       "id": "b",
+       "text": "Nothing"
+      },
+      {
+       "id": "c",
+       "text": "Forty euros a day"
+      },
+      {
+       "id": "d",
+       "text": "Thirty cents per kilometre"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Thirty cents per kilometre."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hotels can cost any amount.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They should not exceed 120 euros a night."
+    }
+   ]
+  }
+ ]
+}

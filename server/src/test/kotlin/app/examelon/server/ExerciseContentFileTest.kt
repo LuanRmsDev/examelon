@@ -1,0 +1,60 @@
+package app.examelon.server
+
+import app.examelon.server.exercises.ExerciseBundle
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** The sets kept in git must pass the same gate the dashboard applies on import, and fit its limits. */
+class ExerciseContentFileTest {
+    private val files = File("../content/exercises").listFiles { f -> f.extension == "json" }.orEmpty().sortedBy { it.name }
+    private val sets get() = files.flatMap { ExerciseBundle.parse(it.readText()).sets }
+
+    @Test
+    fun everyFilePassesTheQualityGateAndFitsAnImport() {
+        assertTrue(files.isNotEmpty(), "no JSON files in content/exercises (tests run from server/)")
+        for (file in files) {
+            assertTrue(file.length() <= 400_000, "${file.name} is ${file.length()} bytes: the dashboard accepts at most 400,000")
+            assertEquals(emptyList(), ExerciseBundle.parse(file.readText()).problems(), file.name)
+        }
+    }
+
+    @Test
+    fun idsAndPromptsAreUnique() {
+        assertEquals(emptyList(), sets.groupBy { it.id }.filter { it.value.size > 1 }.keys.toList(), "duplicate set ids")
+        val prompts = sets.flatMap { s -> s.items.map { s.id to (it.prompt + it.options.joinToString { o -> o.text }).lowercase().filter { c -> c.isLetterOrDigit() } } }
+        assertEquals(emptyList(), prompts.groupBy { it.second }.filter { it.value.size > 1 }.values.map { v -> v.map { it.first } }, "the same question twice")
+    }
+
+    @Test
+    fun thereAreMoreThanAThousandItemsAcrossAllLevelsAndEveryEngine() {
+        val items = sets.flatMap { it.items }
+        assertTrue(items.size >= 1_000, "only ${items.size} items")
+        assertTrue(sets.all { it.exams.isNotEmpty() }, "every set must say which exams it prepares for")
+        assertTrue(sets.map { it.level }.toSet().containsAll(listOf("A2", "B1", "B2", "C1")), "A2 to C1 must all have sets")
+        assertEquals(setOf("grammar", "vocabulary", "reading", "writing"), sets.map { it.skill }.toSet())
+        assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
+        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE"), items.map { it.engine.name }.toSet())
+        assertTrue(sets.filter { it.skill != "writing" }.all { it.items.size >= 4 }, "a set needs at least four items")
+    }
+
+    @Test
+    fun readingHasAThousandQuestionsEachOnAPassage() {
+        val reading = sets.filter { it.skill == "reading" }
+        assertTrue(reading.flatMap { it.items }.size >= 1_000, "only ${reading.flatMap { it.items }.size} reading questions")
+        val engines = reading.flatMap { it.items }.map { it.engine.name }.toSet()
+        assertTrue(engines.containsAll(listOf("TRUE_FALSE_NG", "MATCHING", "ORDERING", "FILL_BLANKS", "MULTIPLE_CHOICE")), "missing engines: $engines")
+        assertTrue(reading.any { "ielts_academic" in it.exams } && reading.any { "toeic_lr" in it.exams } && reading.any { "cambridge_c1_advanced" in it.exams })
+    }
+
+    @Test
+    fun writingHasAThousandTasksOfEveryKindForManyExams() {
+        val writing = sets.filter { it.skill == "writing" }
+        assertTrue(writing.size >= 1_000, "only ${writing.size} writing tasks")
+        assertTrue(writing.all { it.items.size == 1 && it.items.single().engine.name == "WRITTEN_RESPONSE" })
+        assertTrue(writing.map { it.topic }.toSet().size >= 14, "too few task types")
+        val exams = writing.flatMap { it.exams }.toSet()
+        assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")
+    }
+}

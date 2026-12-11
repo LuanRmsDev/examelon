@@ -13,6 +13,10 @@ import kotlinx.serialization.Serializable
 @Serializable data class ListeningRoute(val exams: List<String> = emptyList(), val title: String = "Listening")
 @Serializable data object ListenRepeatRoute
 @Serializable data object SpeakingRoute
+@Serializable data object GrammarRoute
+@Serializable data object VocabularyRoute
+@Serializable data object ReadingRoute
+@Serializable data object WritingRoute
 @Serializable data object SpeakingHistoryRoute
 @Serializable data object PracticeSettingsRoute
 

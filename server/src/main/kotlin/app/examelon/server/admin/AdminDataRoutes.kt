@@ -10,6 +10,8 @@ import io.ktor.server.request.receive
 import io.ktor.server.request.receiveChannel
 import io.ktor.utils.io.readRemaining
 import kotlinx.io.readByteArray
+import app.examelon.server.exercises.ExerciseContent
+import app.examelon.server.exercises.SetFields
 import app.examelon.server.speaking.PromptFields
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondBytes
@@ -32,7 +34,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
-    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card())) } }
+    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card(), d.exercises?.card())) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
     get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 
@@ -162,6 +164,52 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                     val text = call.receiveChannel().readRemaining(MAX_BUNDLE_BYTES + 1L).readByteArray()
                     if (text.size > MAX_BUNDLE_BYTES) throw AdminException(HttpStatusCode.PayloadTooLarge, "speaking.json is too large")
                     call.respond(HttpStatusCode.Created, sa.import(actor, call.clientIp(), text.decodeToString(), call.request.queryParameters["status"] ?: "draft"))
+                }
+            }
+        }
+    }
+
+    d.exercises?.let { ea ->
+        route("/exercises") {
+            get("/sets") { call.admin(d) { call.respond(ea.sets()) } }
+            get("/sets/{id}") { call.admin(d) { call.respond(ea.set(call.contentId()).let { s -> ExerciseSetEditDto(s.id, s.skill.wire, s.title, s.topic, s.level, s.exams, s.instructions, s.passage, s.timeLimitSec, s.items, s.status) }) } }
+            post("/sets") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<SetFields>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(HttpStatusCode.Created, ea.save(who.email, call.clientIp(), null, body).id)
+                }
+            }
+            put("/sets/{id}") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<SetFields>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(ea.save(who.email, call.clientIp(), call.contentId(), body).id)
+                }
+            }
+            post("/sets/status") {
+                call.adminOrImportToken(d) { actor ->
+                    val body = runCatching { call.receive<ExerciseBulkStatus>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    body.ids.forEach { if (!ExerciseContent.ID.matches(it)) throw AdminException(HttpStatusCode.BadRequest, "Invalid id") }
+                    call.respond(ea.setStatusBulk(actor, call.clientIp(), body.ids, body.status))
+                }
+            }
+            patch("/sets/{id}/status") {
+                call.adminOrImportToken(d) { actor ->
+                    val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(ea.setStatus(actor, call.clientIp(), call.contentId(), body.status))
+                }
+            }
+            delete("/sets/{id}") {
+                call.admin(d) { who ->
+                    val id = call.contentId()
+                    if (call.request.headers["X-Confirm-Delete"] != id) throw AdminException(HttpStatusCode.PreconditionFailed, "Type the id to confirm the deletion")
+                    call.respond(ea.delete(who.email, call.clientIp(), id))
+                }
+            }
+            post("/import") {
+                call.adminOrImportToken(d) { actor ->
+                    val text = call.receiveChannel().readRemaining(MAX_BUNDLE_BYTES + 1L).readByteArray()
+                    if (text.size > MAX_BUNDLE_BYTES) throw AdminException(HttpStatusCode.PayloadTooLarge, "The bundle is too large")
+                    call.respond(HttpStatusCode.Created, ea.import(actor, call.clientIp(), text.decodeToString(), call.request.queryParameters["status"] ?: "draft"))
                 }
             }
         }

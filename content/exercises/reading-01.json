@@ -1,0 +1,3647 @@
+{
+ "sets": [
+  {
+   "id": "read-notice-library-hours",
+   "skill": "reading",
+   "title": "Library opening hours",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Greenfield Library is open Monday to Friday from 9 a.m. to 7 p.m. On Saturdays it opens at 10 a.m. and closes at 4 p.m. The library is closed on Sundays and on public holidays. Books can be returned at any time using the box outside the main door. You can borrow up to six books for three weeks.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When does the library close on Saturday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At 9 a.m."
+      },
+      {
+       "id": "b",
+       "text": "At 4 p.m."
+      },
+      {
+       "id": "c",
+       "text": "At 10 a.m."
+      },
+      {
+       "id": "d",
+       "text": "At 7 p.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The text says it closes at 4 p.m. on Saturdays."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The library is open on Sundays.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is closed on Sundays and public holidays."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "You can return books when the library is closed.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "There is a box outside the main door."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How many books can a person borrow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ten"
+      },
+      {
+       "id": "b",
+       "text": "Six"
+      },
+      {
+       "id": "c",
+       "text": "Three"
+      },
+      {
+       "id": "d",
+       "text": "Four"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Up to six books."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "You can keep the books for ___ weeks.",
+     "key": {
+      "slots": [
+       [
+        "three",
+        "3"
+       ]
+      ]
+     },
+     "explanation": "The loan period is three weeks."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-pool-rules",
+   "skill": "reading",
+   "title": "Swimming pool rules",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Please shower before you enter the pool. Children under ten must be with an adult at all times. Running near the pool is not allowed. Food and drink are not allowed on the pool side, but there is a café on the first floor. Lockers need a one-euro coin, which you get back when you open the locker.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who must have an adult with them?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Children under ten"
+      },
+      {
+       "id": "b",
+       "text": "People who cannot swim"
+      },
+      {
+       "id": "c",
+       "text": "Visitors with a locker"
+      },
+      {
+       "id": "d",
+       "text": "All teenagers"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The rule names children under ten."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Visitors can eat next to the pool.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Food and drink are not allowed on the pool side."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where can you buy something to eat?",
+     "options": [
+      {
+       "id": "a",
+       "text": "In the café upstairs"
+      },
+      {
+       "id": "b",
+       "text": "At the pool side"
+      },
+      {
+       "id": "c",
+       "text": "At the shower"
+      },
+      {
+       "id": "d",
+       "text": "In the lockers"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "There is a café on the first floor."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "A locker costs one ___.",
+     "key": {
+      "slots": [
+       [
+        "euro"
+       ]
+      ]
+     },
+     "explanation": "You pay one euro, which is returned."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-bus-timetable",
+   "skill": "reading",
+   "title": "Change to bus 24",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "From Monday 4 March, bus 24 will stop at the new hospital entrance. The bus will no longer stop at Park Road. Passengers who normally use Park Road should walk to Church Street, which is five minutes away, or take bus 7. Buses run every twenty minutes between 6 a.m. and 11 p.m.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the change?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bus 24 will run more often."
+      },
+      {
+       "id": "b",
+       "text": "Bus 24 will stop running."
+      },
+      {
+       "id": "c",
+       "text": "Bus 7 will stop at Park Road."
+      },
+      {
+       "id": "d",
+       "text": "Bus 24 will stop at the hospital entrance."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The new stop is the hospital entrance."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long is the walk from Park Road to Church Street?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One hour"
+      },
+      {
+       "id": "b",
+       "text": "Ten minutes"
+      },
+      {
+       "id": "c",
+       "text": "Five minutes"
+      },
+      {
+       "id": "d",
+       "text": "Twenty minutes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The text says five minutes."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bus 24 will still stop at Park Road.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It will no longer stop there."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The buses run all night.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They run between 6 a.m. and 11 p.m."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The bus comes every ___ minutes.",
+     "key": {
+      "slots": [
+       [
+        "twenty",
+        "20"
+       ]
+      ]
+     },
+     "explanation": "Buses run every twenty minutes."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-flat-to-rent",
+   "skill": "reading",
+   "title": "Flat to rent",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Bright two-bedroom flat to rent near the station. It has a small balcony and a new kitchen. The rent is 850 euros a month, and water is included. No pets, please. Available from 1 June. Call Maria on 555 0142 after 6 p.m.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is included in the rent?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Electricity"
+      },
+      {
+       "id": "b",
+       "text": "Furniture"
+      },
+      {
+       "id": "c",
+       "text": "Internet"
+      },
+      {
+       "id": "d",
+       "text": "Water"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only water is mentioned."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The flat has three bedrooms.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It has two bedrooms."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Pets are allowed.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The advert says no pets."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When can you call Maria?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At weekends only"
+      },
+      {
+       "id": "b",
+       "text": "After 6 p.m."
+      },
+      {
+       "id": "c",
+       "text": "Before 6 p.m."
+      },
+      {
+       "id": "d",
+       "text": "In the morning"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She asks for calls after 6 p.m."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The flat is available from 1 ___.",
+     "key": {
+      "slots": [
+       [
+        "June"
+       ]
+      ]
+     },
+     "explanation": "Available from 1 June."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-language-school",
+   "skill": "reading",
+   "title": "English evening classes",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Learn English at Bridge Language School! Our evening classes start on 15 September and run for twelve weeks. Classes are on Tuesday and Thursday from 6.30 to 8 p.m. The price is 180 euros, including books. Register before 1 September and get 10% off. Small groups: maximum twelve students.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long does the course last?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One year"
+      },
+      {
+       "id": "b",
+       "text": "Ten weeks"
+      },
+      {
+       "id": "c",
+       "text": "Six weeks"
+      },
+      {
+       "id": "d",
+       "text": "Twelve weeks"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The classes run for twelve weeks."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can a student get a discount?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Register before 1 September"
+      },
+      {
+       "id": "b",
+       "text": "Study in the morning"
+      },
+      {
+       "id": "c",
+       "text": "Pay by card"
+      },
+      {
+       "id": "d",
+       "text": "Bring a friend"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Early registration gives 10% off."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The price includes books.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The price is 180 euros, including books."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "There can be twenty students in a class.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The maximum is twelve."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Classes are on Tuesday and ___.",
+     "key": {
+      "slots": [
+       [
+        "Thursday"
+       ]
+      ]
+     },
+     "explanation": "The classes are Tuesday and Thursday."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-office-parking",
+   "skill": "reading",
+   "title": "New parking rules for staff",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "From next month, the staff car park behind Building C will be reserved for people with a permit. Permits are free but must be requested through the facilities office by 28 February. Employees who cycle to work can use the new bike shelter, which has space for sixty bicycles. Visitors should use the car park at the front, where the first hour is free.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will change next month?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The car park will close."
+      },
+      {
+       "id": "b",
+       "text": "The car park behind Building C will need a permit."
+      },
+      {
+       "id": "c",
+       "text": "Permits will cost money."
+      },
+      {
+       "id": "d",
+       "text": "Visitors will pay nothing."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only permit holders can use that car park."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must staff do to get a permit?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pay at the front desk"
+      },
+      {
+       "id": "b",
+       "text": "Show a bicycle"
+      },
+      {
+       "id": "c",
+       "text": "Ask the facilities office by 28 February"
+      },
+      {
+       "id": "d",
+       "text": "Apply online in March"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Requests go to the facilities office."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Cyclists can leave their bicycles in a new shelter.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "A bike shelter for sixty bicycles is mentioned."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Visitors must pay for the first hour.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The first hour is free at the front car park."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The bike shelter has space for ___ bicycles.",
+     "key": {
+      "slots": [
+       [
+        "sixty",
+        "60"
+       ]
+      ]
+     },
+     "explanation": "The text says sixty."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-gym-closure",
+   "skill": "reading",
+   "title": "Gym closed for repairs",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear members, the gym will be closed from 12 to 18 May while the floor is replaced. We apologise for the inconvenience. During this time, you can use the sister club on Mill Lane with your normal membership card. Group classes will continue in the main hall. Your membership will be extended by one week at no extra cost.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the gym closing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The heating is broken."
+      },
+      {
+       "id": "b",
+       "text": "There is a holiday."
+      },
+      {
+       "id": "c",
+       "text": "The floor is being replaced."
+      },
+      {
+       "id": "d",
+       "text": "The club is moving."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The text says the floor is replaced."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What can members do during the closure?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Get a refund"
+      },
+      {
+       "id": "b",
+       "text": "Use another club with their card"
+      },
+      {
+       "id": "c",
+       "text": "Use the gym at night"
+      },
+      {
+       "id": "d",
+       "text": "Train at home"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The sister club accepts the normal card."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Group classes will stop.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They will continue in the main hall."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Members must pay extra to use the other club.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They use their normal membership card."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen to memberships?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They will be cancelled."
+      },
+      {
+       "id": "b",
+       "text": "They will cost less."
+      },
+      {
+       "id": "c",
+       "text": "They will be extended by one week."
+      },
+      {
+       "id": "d",
+       "text": "They will be paid back."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Memberships get an extra week."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-job-assistant",
+   "skill": "reading",
+   "title": "Shop assistant wanted",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Harper's Bookshop is looking for a part-time shop assistant to work weekends. Duties include helping customers, arranging displays and working at the till. Experience is not necessary because full training is given, but you must be friendly and organised. The pay is eleven euros an hour. To apply, send your CV and a short letter to jobs@harpers.example by 20 October.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When would the assistant work?",
+     "options": [
+      {
+       "id": "a",
+       "text": "On weekday mornings"
+      },
+      {
+       "id": "b",
+       "text": "At weekends"
+      },
+      {
+       "id": "c",
+       "text": "Every evening"
+      },
+      {
+       "id": "d",
+       "text": "All week"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The job is for weekends."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Previous experience is required.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Experience is not necessary."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The job is full-time.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is a part-time job."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should applicants send?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A photograph"
+      },
+      {
+       "id": "b",
+       "text": "A CV and a letter"
+      },
+      {
+       "id": "c",
+       "text": "A reference from a school"
+      },
+      {
+       "id": "d",
+       "text": "A phone number only"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They send a CV and a short letter."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The hourly pay is ___ euros.",
+     "key": {
+      "slots": [
+       [
+        "eleven",
+        "11"
+       ]
+      ]
+     },
+     "explanation": "The pay is eleven euros an hour."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-museum-tickets",
+   "skill": "reading",
+   "title": "Museum tickets",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Tickets for the City Museum cost twelve euros for adults and six euros for students. Children under five enter free. A family ticket for two adults and up to three children costs thirty euros. Tickets bought online are valid for six months, so you can choose your day later. The museum is closed on Mondays except during school holidays.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much is a student ticket?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Twelve euros"
+      },
+      {
+       "id": "b",
+       "text": "Thirty euros"
+      },
+      {
+       "id": "c",
+       "text": "Six euros"
+      },
+      {
+       "id": "d",
+       "text": "Free"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Students pay six euros."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long are online tickets valid?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One year"
+      },
+      {
+       "id": "b",
+       "text": "Six months"
+      },
+      {
+       "id": "c",
+       "text": "One week"
+      },
+      {
+       "id": "d",
+       "text": "One day"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The text says six months."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Children under five pay six euros.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They enter free."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The museum is always open on Mondays.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is closed on Mondays except in school holidays."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the family ticket include?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Two adults only"
+      },
+      {
+       "id": "b",
+       "text": "Two adults and up to three children"
+      },
+      {
+       "id": "c",
+       "text": "One adult and four children"
+      },
+      {
+       "id": "d",
+       "text": "Three adults"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The family ticket is for two adults and up to three children."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-recycling",
+   "skill": "reading",
+   "title": "Recycling changes",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The council is changing how rubbish is collected. From 1 April, paper and cardboard will be collected every Wednesday and glass every second Friday. Plastic and cans go in the new blue bin, which will be delivered to every home this month. Food waste must be put in the small green box. Please do not put plastic bags in the blue bin, as they damage the machines.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When is paper collected?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Every Wednesday"
+      },
+      {
+       "id": "b",
+       "text": "Every day"
+      },
+      {
+       "id": "c",
+       "text": "On the first of the month"
+      },
+      {
+       "id": "d",
+       "text": "Every second Friday"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Paper is collected every Wednesday."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What goes in the blue bin?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Food"
+      },
+      {
+       "id": "b",
+       "text": "Plastic and cans"
+      },
+      {
+       "id": "c",
+       "text": "Paper"
+      },
+      {
+       "id": "d",
+       "text": "Glass"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Plastic and cans go in the blue bin."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Plastic bags can go in the blue bin.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They damage the machines."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The bins will be delivered this month.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The new blue bin is delivered this month."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Food waste goes in the small ___ box.",
+     "key": {
+      "slots": [
+       [
+        "green"
+       ]
+      ]
+     },
+     "explanation": "The small green box is for food waste."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-concert",
+   "skill": "reading",
+   "title": "Summer concert in the park",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Join us for a free summer concert in Riverside Park on Saturday 14 July from 5 p.m. Three local bands will play, and there will be food stalls and games for children. Bring a blanket or a chair. In case of rain, the concert will move to the Town Hall, where space is limited, so please arrive early. Donations will go to the local youth centre.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happens if it rains?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The concert is cancelled."
+      },
+      {
+       "id": "b",
+       "text": "The concert moves indoors."
+      },
+      {
+       "id": "c",
+       "text": "The tickets are refunded."
+      },
+      {
+       "id": "d",
+       "text": "The concert starts later."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It moves to the Town Hall."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Visitors must buy a ticket.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The concert is free."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where will the donations go?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To the youth centre"
+      },
+      {
+       "id": "b",
+       "text": "To the park"
+      },
+      {
+       "id": "c",
+       "text": "To the bands"
+      },
+      {
+       "id": "d",
+       "text": "To the council"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Donations go to the youth centre."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Town Hall has unlimited space.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Space is limited there."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Visitors should bring a blanket or a ___.",
+     "key": {
+      "slots": [
+       [
+        "chair"
+       ]
+      ]
+     },
+     "explanation": "The text says a blanket or a chair."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-hotel-checkout",
+   "skill": "reading",
+   "title": "Hotel information",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Breakfast is served from 7 to 10 a.m. in the restaurant on the ground floor. Check-out is at 11 a.m., but you can leave your bags at reception until the evening. Wi-Fi is free: the password is on your room card. The swimming pool is open until 9 p.m. Please do not smoke in the rooms.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What time must guests leave their rooms?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At 9 p.m."
+      },
+      {
+       "id": "b",
+       "text": "At 10 a.m."
+      },
+      {
+       "id": "c",
+       "text": "At 7 a.m."
+      },
+      {
+       "id": "d",
+       "text": "At 11 a.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Check-out is at 11 a.m."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Guests must pay for Wi-Fi.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Wi-Fi is free."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where is the password?",
+     "options": [
+      {
+       "id": "a",
+       "text": "On the room card"
+      },
+      {
+       "id": "b",
+       "text": "In the restaurant"
+      },
+      {
+       "id": "c",
+       "text": "At the pool"
+      },
+      {
+       "id": "d",
+       "text": "At reception"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It is on your room card."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Guests can leave bags at reception after check-out.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Bags can stay until the evening."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The pool is open until ___ p.m.",
+     "key": {
+      "slots": [
+       [
+        "9",
+        "nine"
+       ]
+      ]
+     },
+     "explanation": "The pool closes at 9 p.m."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-secondhand-bike",
+   "skill": "reading",
+   "title": "Bicycle for sale",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Blue mountain bike for sale. Two years old, in very good condition. It has new tyres and a light. I am selling it because I bought a car. The price is 120 euros, but you can make an offer. You can see it any evening this week at 14 Oak Street.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the owner selling the bike?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The bike is too big."
+      },
+      {
+       "id": "b",
+       "text": "The owner is moving."
+      },
+      {
+       "id": "c",
+       "text": "The bike is broken."
+      },
+      {
+       "id": "d",
+       "text": "The owner bought a car."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The text says they bought a car."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The bike is new.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is two years old."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much is the bike?",
+     "options": [
+      {
+       "id": "a",
+       "text": "100 euros"
+      },
+      {
+       "id": "b",
+       "text": "200 euros"
+      },
+      {
+       "id": "c",
+       "text": "12 euros"
+      },
+      {
+       "id": "d",
+       "text": "120 euros"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The price is 120 euros."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The price cannot change.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "You can make an offer."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "You can see the bike at 14 ___ Street.",
+     "key": {
+      "slots": [
+       [
+        "Oak"
+       ]
+      ]
+     },
+     "explanation": "The address is 14 Oak Street."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-school-trip",
+   "skill": "reading",
+   "title": "School trip letter",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Dear parents, Class 5B will visit the science museum on Friday 9 May. The bus leaves school at 8.30 a.m. and returns at 3 p.m. Children should wear comfortable shoes and bring a packed lunch and a bottle of water. The cost is eight euros. Please return the signed form by Monday 5 May.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When does the bus return to school?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At noon"
+      },
+      {
+       "id": "b",
+       "text": "At 8.30 a.m."
+      },
+      {
+       "id": "c",
+       "text": "At 3 p.m."
+      },
+      {
+       "id": "d",
+       "text": "At 5 p.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The bus returns at 3 p.m."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should children bring?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Money for food"
+      },
+      {
+       "id": "b",
+       "text": "A camera"
+      },
+      {
+       "id": "c",
+       "text": "A school book"
+      },
+      {
+       "id": "d",
+       "text": "A packed lunch"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A packed lunch and water."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The trip costs eight euros.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The cost is eight euros."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The form must be returned by Monday 5 ___.",
+     "key": {
+      "slots": [
+       [
+        "May"
+       ]
+      ]
+     },
+     "explanation": "The deadline is Monday 5 May."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-supermarket-offer",
+   "skill": "reading",
+   "title": "Supermarket offers",
+   "topic": "notices_and_ads",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "This week at FreshMart: buy two bags of apples and get the third free. All bread is half price after 6 p.m. Customers with a loyalty card get five euros off when they spend forty euros. The offer on apples ends on Sunday. The store is open every day until 10 p.m.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When is bread half price?",
+     "options": [
+      {
+       "id": "a",
+       "text": "After 6 p.m."
+      },
+      {
+       "id": "b",
+       "text": "On Sunday"
+      },
+      {
+       "id": "c",
+       "text": "All day"
+      },
+      {
+       "id": "d",
+       "text": "In the morning"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Bread is half price after 6 p.m."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do you get if you buy two bags of apples?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Five euros off"
+      },
+      {
+       "id": "b",
+       "text": "A third bag free"
+      },
+      {
+       "id": "c",
+       "text": "A loyalty card"
+      },
+      {
+       "id": "d",
+       "text": "Half price on bread"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The third is free."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "You need a loyalty card to get five euros off.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The discount is for loyalty card customers."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The store closes at 6 p.m.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is open until 10 p.m."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-train-delay",
+   "skill": "reading",
+   "title": "Train service information",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Because of work on the line between Northbridge and Eastfield, trains on the Coastal route will run every hour instead of every thirty minutes until 30 June. Some journeys will take fifteen minutes longer. Passengers travelling to Eastfield should change at Northbridge, where free buses will take them the rest of the way. Tickets remain valid. For updates, check the website before you travel.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How often will trains run until 30 June?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Every hour"
+      },
+      {
+       "id": "b",
+       "text": "Every two hours"
+      },
+      {
+       "id": "c",
+       "text": "Every thirty minutes"
+      },
+      {
+       "id": "d",
+       "text": "Every fifteen minutes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They will run hourly."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should passengers for Eastfield do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Go by car"
+      },
+      {
+       "id": "b",
+       "text": "Change at Northbridge"
+      },
+      {
+       "id": "c",
+       "text": "Wait for a taxi"
+      },
+      {
+       "id": "d",
+       "text": "Buy a new ticket"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They change at Northbridge and take a bus."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The buses between Northbridge and Eastfield cost extra.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The buses are free."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Existing tickets cannot be used.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Tickets remain valid."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some journeys will take ___ minutes longer.",
+     "key": {
+      "slots": [
+       [
+        "fifteen",
+        "15"
+       ]
+      ]
+     },
+     "explanation": "The journey is fifteen minutes longer."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-cafe-menu",
+   "skill": "reading",
+   "title": "Café announcement",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "From next week, Blue Door Café will open an hour earlier, at 7 a.m., to serve breakfast to commuters. We are also introducing a new menu with more vegetarian dishes. Prices stay the same, except for coffee, which will rise by twenty cents. Customers who show this notice before the end of the month will get a free cake with any coffee.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What time will the café open?",
+     "options": [
+      {
+       "id": "a",
+       "text": "7 a.m."
+      },
+      {
+       "id": "b",
+       "text": "8 a.m."
+      },
+      {
+       "id": "c",
+       "text": "6 a.m."
+      },
+      {
+       "id": "d",
+       "text": "9 a.m."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It opens an hour earlier, at 7 a.m."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What gets more expensive?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cake"
+      },
+      {
+       "id": "b",
+       "text": "Coffee"
+      },
+      {
+       "id": "c",
+       "text": "Vegetarian dishes"
+      },
+      {
+       "id": "d",
+       "text": "Breakfast"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only coffee rises."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The new menu has more vegetarian dishes.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "That is stated."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The free cake offer lasts all year.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It lasts until the end of the month."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can a customer get the free cake?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Show this notice and buy a coffee"
+      },
+      {
+       "id": "b",
+       "text": "Buy two coffees"
+      },
+      {
+       "id": "c",
+       "text": "Order breakfast"
+      },
+      {
+       "id": "d",
+       "text": "Join a club"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They show the notice with any coffee."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-library-fines",
+   "skill": "reading",
+   "title": "Library fines",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "From January, overdue books will cost fifteen cents a day instead of ten. The maximum fine for one book is five euros. Children's books are free of fines. You can renew books online up to three times unless another reader has reserved them. Readers with fines of more than ten euros cannot borrow new books until they pay.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the new fine per day?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Twenty cents"
+      },
+      {
+       "id": "b",
+       "text": "Five euros"
+      },
+      {
+       "id": "c",
+       "text": "Fifteen cents"
+      },
+      {
+       "id": "d",
+       "text": "Ten cents"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The fine rises to fifteen cents."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Children's books have no fines.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They are free of fines."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When can a reader not renew a book?",
+     "options": [
+      {
+       "id": "a",
+       "text": "When it is new"
+      },
+      {
+       "id": "b",
+       "text": "When it is a child's book"
+      },
+      {
+       "id": "c",
+       "text": "When another reader reserved it"
+      },
+      {
+       "id": "d",
+       "text": "After one week"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A reservation stops renewal."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "A reader can renew a book up to ___ times.",
+     "key": {
+      "slots": [
+       [
+        "three",
+        "3"
+       ]
+      ]
+     },
+     "explanation": "Online renewal is up to three times."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A reader with an eight-euro fine cannot borrow.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The limit is more than ten euros."
+    }
+   ]
+  },
+  {
+   "id": "read-ad-furniture-sale",
+   "skill": "reading",
+   "title": "Furniture sale",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Home & Style is closing its old town branch after twenty years, and everything must go. All furniture is reduced by 30%, and some items by up to 60%. Delivery is free within ten kilometres. Sale items cannot be returned, but faulty goods will be replaced. The sale ends when the stock is gone, and no later than 30 November.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is there a sale?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is a holiday."
+      },
+      {
+       "id": "b",
+       "text": "A new range is arriving."
+      },
+      {
+       "id": "c",
+       "text": "The shop is being repaired."
+      },
+      {
+       "id": "d",
+       "text": "The branch is closing."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The old town branch is closing."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All items are 60% off.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "All are 30% off, some up to 60%."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happens to faulty goods?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They cannot be changed."
+      },
+      {
+       "id": "b",
+       "text": "They are refunded in cash."
+      },
+      {
+       "id": "c",
+       "text": "They are replaced."
+      },
+      {
+       "id": "d",
+       "text": "They are repaired free."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Faulty goods are replaced."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Delivery is free for any distance.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is free within ten kilometres."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When does the sale end at the latest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "30 November"
+      },
+      {
+       "id": "b",
+       "text": "When the shop opens"
+      },
+      {
+       "id": "c",
+       "text": "At the end of December"
+      },
+      {
+       "id": "d",
+       "text": "In twenty years"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It ends no later than 30 November."
+    }
+   ]
+  },
+  {
+   "id": "read-notice-course-registration",
+   "skill": "reading",
+   "title": "Evening courses at the community centre",
+   "topic": "notices_and_ads",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The community centre offers evening courses in photography, cooking and basic computing this autumn. Each course has eight weekly sessions of two hours. Fees range from forty to sixty euros, and residents over sixty-five pay half price. You can register at the front desk or online. Places are limited to fifteen people per course, so early registration is advised.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How many sessions does each course have?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Eight"
+      },
+      {
+       "id": "b",
+       "text": "Fifteen"
+      },
+      {
+       "id": "c",
+       "text": "Two"
+      },
+      {
+       "id": "d",
+       "text": "Sixty"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Eight weekly sessions."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who pays half price?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Children"
+      },
+      {
+       "id": "b",
+       "text": "Students"
+      },
+      {
+       "id": "c",
+       "text": "Everyone online"
+      },
+      {
+       "id": "d",
+       "text": "Residents over sixty-five"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Residents over 65 pay half."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "You can only register at the front desk.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Registration is also online."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "There is room for fifty people on each course.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Places are limited to fifteen."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The courses are in photography, cooking and basic ___.",
+     "key": {
+      "slots": [
+       [
+        "computing"
+       ]
+      ]
+     },
+     "explanation": "Basic computing is the third course."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-antibiotics",
+   "skill": "reading",
+   "title": "Antibiotic resistance",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Antibiotics have saved millions of lives since the discovery of penicillin in 1928, but their power is fading. Bacteria evolve quickly, and each time an antibiotic is used, a few resistant bacteria survive and multiply. Using the drugs when they are not needed, for example against viral infections like colds, speeds up this process. Farmers also contribute by giving antibiotics to healthy animals to make them grow faster. Few new antibiotics are being developed because they are less profitable than medicines taken every day for chronic conditions. Experts warn that, without action, routine operations could become dangerous within decades.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do few companies develop new antibiotics?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are banned."
+      },
+      {
+       "id": "b",
+       "text": "They are less profitable."
+      },
+      {
+       "id": "c",
+       "text": "They are easy to make."
+      },
+      {
+       "id": "d",
+       "text": "They are too dangerous."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They earn less than daily medicines."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Penicillin was discovered in 1928.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Antibiotics work well against colds.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Colds are viral."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Farmers sometimes give antibiotics to healthy animals.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "To make them grow faster."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Each time an antibiotic is used, a few ___ bacteria survive.",
+     "key": {
+      "slots": [
+       [
+        "resistant"
+       ]
+      ]
+     },
+     "explanation": "Resistant bacteria survive."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What might happen without action?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Penicillin will be banned."
+      },
+      {
+       "id": "b",
+       "text": "Routine operations could become dangerous."
+      },
+      {
+       "id": "c",
+       "text": "Colds will disappear."
+      },
+      {
+       "id": "d",
+       "text": "Farmers will stop."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The text warns of this."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text gives the number of deaths from resistance each year.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No number is given."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-wolves",
+   "skill": "reading",
+   "title": "Wolves return to Yellowstone",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Wolves were hunted to extinction in Yellowstone National Park by the 1920s, and for decades the park's elk population grew unchecked. The elk overgrazed young trees along the rivers, and the banks began to erode. When wolves were reintroduced in 1995, the elk changed their behaviour, avoiding open valleys where they were easy prey. Willows and aspens recovered, beavers returned to build dams, and songbirds nested in the new growth. Ecologists call this chain of effects a trophic cascade, although some now argue that its impact has been overstated.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happened when wolves returned?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Elk avoided open valleys."
+      },
+      {
+       "id": "b",
+       "text": "Elk numbers doubled."
+      },
+      {
+       "id": "c",
+       "text": "Rivers dried up."
+      },
+      {
+       "id": "d",
+       "text": "Trees disappeared."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The elk changed their behaviour."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Wolves disappeared from the park by the 1920s.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Hunted to extinction."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The wolves were reintroduced in 1925.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "In 1995."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Some ecologists think the effect is exaggerated.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Some argue it has been overstated."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Beavers returned to build ___.",
+     "key": {
+      "slots": [
+       [
+        "dams"
+       ]
+      ]
+     },
+     "explanation": "Beavers built dams."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is a trophic cascade?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A chain of effects through the food web"
+      },
+      {
+       "id": "b",
+       "text": "A river system"
+      },
+      {
+       "id": "c",
+       "text": "A hunting method"
+      },
+      {
+       "id": "d",
+       "text": "A type of tree"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The text uses it for a chain of effects."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-universities-future",
+   "skill": "reading",
+   "title": "The future of universities",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "For centuries, universities have defined themselves by place: lecture halls, libraries, campus life. The expansion of online courses has challenged that model, offering degrees to students who cannot attend in person. Supporters see an opportunity to widen access and lower costs; critics note that completion rates for online courses are far lower, and that much of the value of a degree lies in networks formed in person. Many institutions are therefore moving towards blended models, which combine online lectures with small in-person seminars, an approach that appears to preserve the advantages of both.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are blended models?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Private tuition"
+      },
+      {
+       "id": "b",
+       "text": "Only seminars"
+      },
+      {
+       "id": "c",
+       "text": "Fully online degrees"
+      },
+      {
+       "id": "d",
+       "text": "A mix of online and in-person study"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Online lectures and small seminars."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Completion rates for online courses are higher.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are far lower."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Critics say networks formed in person are valuable.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Supporters see a chance to widen ___.",
+     "key": {
+      "slots": [
+       [
+        "access"
+       ]
+      ]
+     },
+     "explanation": "Widen access and lower costs."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's tone?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Sarcastic"
+      },
+      {
+       "id": "b",
+       "text": "Enthusiastic"
+      },
+      {
+       "id": "c",
+       "text": "Balanced"
+      },
+      {
+       "id": "d",
+       "text": "Hostile"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Both sides are presented."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text says online degrees cost nothing.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Only that they may lower costs."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The text gives examples of universities using blended models.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "None named."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-pollination-crops",
+   "skill": "reading",
+   "title": "Crop diversity",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Over the last century, the variety of crops grown around the world has narrowed sharply. Farmers have abandoned traditional varieties in favour of a few high-yield types, and today just three crops, wheat, rice and maize, provide over half of the calories people eat. This uniformity is efficient but risky: a single disease can devastate fields planted with identical plants. Seed banks, such as the one in Svalbard, store thousands of old varieties as insurance, and some farmers are returning to traditional crops that tolerate drought or poor soil.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the risk of uniform crops?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One disease can destroy many fields."
+      },
+      {
+       "id": "b",
+       "text": "Prices will fall."
+      },
+      {
+       "id": "c",
+       "text": "Soil will be richer."
+      },
+      {
+       "id": "d",
+       "text": "Farms will be larger."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Identical plants are vulnerable."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Three crops provide over half of people's calories.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Wheat, rice and maize."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Seed banks destroy old varieties.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They store them as insurance."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The seed bank in ___ is mentioned.",
+     "key": {
+      "slots": [
+       [
+        "Svalbard"
+       ]
+      ]
+     },
+     "explanation": "Svalbard."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why are some farmers returning to traditional crops?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are bigger."
+      },
+      {
+       "id": "b",
+       "text": "They tolerate drought or poor soil."
+      },
+      {
+       "id": "c",
+       "text": "They are cheaper to ship."
+      },
+      {
+       "id": "d",
+       "text": "They are more profitable."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Resistance to difficult conditions."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Maize is more nutritious than rice.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "No comparison."
+    }
+   ]
+  },
+  {
+   "id": "read-acad-memory-palaces",
+   "skill": "reading",
+   "title": "The method of loci",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Ancient Greek orators memorised speeches by imagining a familiar building and placing each idea in a different room. To recall the speech, they simply walked through the building in their mind. Modern memory champions use the same technique, known as the method of loci, to memorise thousands of digits or the order of a shuffled pack of cards in minutes. Brain scans show that using the method activates regions responsible for spatial navigation, which may explain why it works: humans evolved to remember places far better than abstract lists. Anyone, researchers say, can learn it with a few weeks of practice.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the method work, according to researchers?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is easy."
+      },
+      {
+       "id": "b",
+       "text": "It needs a teacher."
+      },
+      {
+       "id": "c",
+       "text": "It uses numbers."
+      },
+      {
+       "id": "d",
+       "text": "It uses our strong spatial memory."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Spatial regions are activated."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The method was invented by memory champions.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Greek orators used it first."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Anyone can learn it with practice.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Orators placed each idea in a different ___.",
+     "key": {
+      "slots": [
+       [
+        "room"
+       ]
+      ]
+     },
+     "explanation": "A room of the building."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do champions memorise with it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Languages"
+      },
+      {
+       "id": "b",
+       "text": "Digits and card orders"
+      },
+      {
+       "id": "c",
+       "text": "Maps"
+      },
+      {
+       "id": "d",
+       "text": "Poems"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Thousands of digits and card order."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The method takes years to learn.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "A few weeks."
+    }
+   ]
+  }
+ ]
+}

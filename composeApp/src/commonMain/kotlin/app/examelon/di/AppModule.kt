@@ -16,6 +16,9 @@ import app.examelon.listenrepeat.ListenRepeatApi
 import app.examelon.listenrepeat.ListenRepeatBackend
 import app.examelon.listenrepeat.ListenRepeatViewModel
 import app.examelon.settings.SettingsStorage
+import app.examelon.exercises.ExerciseApi
+import app.examelon.exercises.ExerciseBackend
+import app.examelon.exercises.ExerciseViewModel
 import app.examelon.speaking.SpeakingApi
 import app.examelon.speaking.SpeakingBackend
 import app.examelon.speaking.SpeakingHistoryViewModel
@@ -43,6 +46,7 @@ fun appModule(store: KeyValueStore) = module {
     single<ListeningBackend> { ListeningApi(get()) }
     single<ListenRepeatBackend> { ListenRepeatApi(get(), get()) }
     single<SpeakingBackend> { SpeakingApi(get()) }
+    single<ExerciseBackend> { ExerciseApi(get()) }
     single { SettingsStorage(get()) }
 
     viewModel { AuthViewModel(get()) }
@@ -50,6 +54,7 @@ fun appModule(store: KeyValueStore) = module {
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
     viewModel { SpeakingViewModel(get()) }
+    viewModel { params -> ExerciseViewModel(params.get(), get(), now = { kotlin.time.Clock.System.now().toEpochMilliseconds() }) }
     viewModel { SpeakingHistoryViewModel(get()) }
     viewModel { (defaultAccents: Set<String>) -> ListenRepeatViewModel(get(), defaultAccents) }
 }

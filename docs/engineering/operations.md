@@ -43,6 +43,18 @@ It is all-or-nothing and idempotent; new prompts are **drafts**. Read each one o
 
 Speaking answers need Whisper (`WHISPER_MODEL`, same as Listen & repeat) and run up to two minutes of audio through it: if answers are slow, check the **System** page and give the instance more CPU.
 
+## Exercise sets (grammar, vocabulary, reading)
+
+Exercise content is text only (the JSON files in `content/exercises/`, see its README: more than 1,000 questions in sets of about ten). Load it from the dashboard (**Grammar, vocabulary, reading & writing → Import JSON files**, several at once) or with the import token:
+
+```sh
+curl -sS -X POST "https://api.<domain>/admin/api/exercises/import" \
+  -H "Authorization: Bearer $IMPORT_TOKEN" -H "Content-Type: application/json" \
+  --data-binary @content/exercises/grammar-01.json   # one call per file
+```
+
+All-or-nothing and idempotent; new sets are **drafts**. Read the sets on the dashboard (Open shows every question, key and explanation) and publish them: learners see only published sets. Retire instead of deleting once learners have answered. Deleting an account deletes its attempts.
+
 ## Operations
 
 | Task | How |
