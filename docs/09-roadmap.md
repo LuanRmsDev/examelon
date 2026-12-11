@@ -21,9 +21,9 @@ flowchart LR
 - [ ] Skill-first home, free browsing with filters, exam tags on exercises (NAV-01…06)
 - [ ] Recommendations based on the target exam and weak points (NAV-02, PRG-05)
 - [ ] Listening with objective questions (LIS-01…07)
-- [ ] Reading with objective questions (RDG-01…05)
+- [x] Reading with objective questions (RDG-01…05): 1,010 questions on 183 passages, same engine (`docs/13-exercises-plan.md`)
 - [x] Grammar & Vocabulary (GRV-01…03): exercise engine, 25 topics, 1,000+ questions (`docs/13-exercises-plan.md`)
-- [ ] Writing with AI correction (WRT-01…06)
+- [~] Writing (WRT-01…06): 1,014 prompts for every exam task type, editor with word count, rule-based feedback and model answers (`docs/13-exercises-plan.md`); AI correction still to do
 - [ ] Speaking with recording, transcription and basic feedback (SPK-01, 02, 04–06, 08–11, 15)
 - [ ] Basic feedback per skill
 - [ ] Progress dashboard and exercise history (PRG-01…04)

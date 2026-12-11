@@ -1,0 +1,3755 @@
+{
+ "sets": [
+  {
+   "id": "wr-discuss-charity-giving",
+   "skill": "writing",
+   "title": "Discussion essay: charity giving",
+   "topic": "discussion_essay",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people think that rich countries have a duty to give money to poor countries. Others strongly disagree. Discuss both views and give your own opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 180,
+     "maxWords": 350,
+     "key": {
+      "correct": [
+       "People disagree about whether rich countries have a duty to give money to poor countries. In this essay I will look at both sides before giving my own view.\n\nSupporters of the idea argue that aid saves lives and builds schools and hospitals.\n\nHowever, opponents point out that money is sometimes wasted by corruption, and countries need trade and training more than gifts.\n\nIn my opinion, both views contain some truth. In conclusion, the best approach is a balanced one that takes account of the advantages and avoids the dangers."
+      ],
+      "slots": [
+       [
+        "poor",
+        "poverty",
+        "hunger"
+       ],
+       [
+        "hospital",
+        "school",
+        "health"
+       ],
+       [
+        "corruption",
+        "waste",
+        "misuse"
+       ],
+       [
+        "trade",
+        "training",
+        "develop"
+       ]
+      ]
+     },
+     "explanation": "Discussion essay: present both views fairly, one paragraph each, then give your own opinion. Use linking words such as however and on the other hand. Ideas you can use: poor, hospital, corruption, trade."
+    }
+   ]
+  },
+  {
+   "id": "wr-advdis-wildlife-protection",
+   "skill": "writing",
+   "title": "Advantages and disadvantages: wildlife protection",
+   "topic": "advantages_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Protecting endangered species is becoming more common in many countries. Do the advantages of this outweigh the disadvantages? Give reasons and examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Protecting endangered species is becoming more common, and it has both advantages and disadvantages.\n\nThe main advantage is clear: species once lost cannot return, and nature supports human life.\n\nHowever, there are drawbacks: poor countries need roads, farms and jobs, which sometimes conflict with wildlife.\n\nIn my opinion, the advantages outweigh the disadvantages as long as people use it sensibly. In conclusion, it is worth encouraging, but with care."
+      ],
+      "slots": [
+       [
+        "extinct",
+        "endanger",
+        "species"
+       ],
+       [
+        "habitat",
+        "forest",
+        "nature"
+       ],
+       [
+        "economic",
+        "job",
+        "develop"
+       ],
+       [
+        "poor",
+        "farm",
+        "income"
+       ]
+      ]
+     },
+     "explanation": "Advantages and disadvantages: introduce the topic, write one paragraph on the advantages and one on the disadvantages, then say which side is stronger. Ideas you can use: extinct, habitat, economic, poor."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-work-relocation",
+   "skill": "writing",
+   "title": "Summarise: Office relocation letter",
+   "topic": "summary",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current address. Our telephone numbers and email addresses will stay the same. During the move on 30 and 31 October, the office will be closed, but we will check emails twice a day. Parking is available behind the new building, and the nearest station is two blocks away. We look forward to welcoming you.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Office relocation letter” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current address. (The key ideas of the text are: office, client, inform, november.)"
+      ],
+      "slots": [
+       [
+        "offi",
+        "office"
+       ],
+       [
+        "clie",
+        "client"
+       ],
+       [
+        "info",
+        "inform"
+       ],
+       [
+        "novemb",
+        "november"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: office, client, inform, november."
+    }
+   ]
+  },
+  {
+   "id": "wr-informal-19",
+   "skill": "writing",
+   "title": "Informal letter: You invite a friend to your birthday party",
+   "topic": "informal_letter",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You invite a friend to your birthday party. Write a message to a friend. In your message:\n• give the date and place\n• tell them about food and activities\n• ask them to tell you if they can come",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 170,
+     "key": {
+      "correct": [
+       "Hi,\n\nI am having a birthday party and I would love you to come.\n\nIt is on Saturday 12 June at my house. There will be a barbecue and music.\n\nPlease let me know if you can come.\n\nWrite back soon!\n\nBest wishes,"
+      ],
+      "slots": [
+       [
+        "date",
+        "saturday",
+        "home",
+        "place"
+       ],
+       [
+        "food",
+        "music",
+        "dance",
+        "games"
+       ],
+       [
+        "let me know",
+        "reply",
+        "come",
+        "rsvp"
+       ]
+      ]
+     },
+     "explanation": "Informal letter: begin with Hi or Dear plus a first name, be friendly and natural, cover every bullet point, and close with Best wishes."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-acad-exoplanets",
+   "skill": "writing",
+   "title": "Summarise: Searching for new worlds",
+   "topic": "summary",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Since the first planet outside our solar system was confirmed in 1995, astronomers have found more than five thousand. Most are detected indirectly: when a planet passes in front of its star, the star's light dims slightly, a signal that telescopes can measure. Such observations reveal a planet's size and orbit, but not whether it supports life. For that, scientists analyse the light passing through a planet's atmosphere, searching for gases such as oxygen and methane that might indicate biological activity. So far, no convincing sign of life has been found, though the search has barely begun.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Searching for new worlds” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Since the first planet outside our solar system was confirmed in 1995, astronomers have found more than five thousand. Most are detected indirectly: when a planet passes in front of its star, the star's light dims slightly, a signal that telescopes can measure. (The key ideas of the text are: planet, outside, system, astronomers.)"
+      ],
+      "slots": [
+       [
+        "plan",
+        "planet"
+       ],
+       [
+        "outsi",
+        "outside"
+       ],
+       [
+        "syst",
+        "system"
+       ],
+       [
+        "astronome",
+        "astronomers"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: planet, outside, system, astronomers."
+    }
+   ]
+  },
+  {
+   "id": "wr-proposal-tradition-modern",
+   "skill": "writing",
+   "title": "Proposal: tradition modern",
+   "topic": "proposal",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2100,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The local council wants ideas about the loss of local traditions among young people. Write a proposal for the council. Describe the current situation, suggest two or three measures and explain how they would help.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "Introduction\nThe aim of this proposal is to deal with the loss of local traditions among young people in our area.\n\nCurrent situation\nSome traditions are outdated, and societies must change with time.\n\nRecommendations\nI recommend that the council (1) runs an information campaign about identity; (2) invests in young; and (3) reviews the results after one year.\n\nConclusion\nThese measures are realistic and would improve life for all residents."
+      ],
+      "slots": [
+       [
+        "identity",
+        "history",
+        "community"
+       ],
+       [
+        "young",
+        "modern",
+        "change"
+       ],
+       [
+        "festival",
+        "celebrat",
+        "tradition"
+       ],
+       [
+        "outdated",
+        "costly",
+        "unfair"
+       ]
+      ]
+     },
+     "explanation": "Proposal: use headings (Introduction, Current situation, Recommendations, Conclusion), formal language and clear suggestions with reasons. Ideas you can use: identity, young, festival, outdated."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-073",
+   "skill": "writing",
+   "title": "Write a sentence: keep + secret",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “keep” and “secret”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "Can you keep a secret?"
+      ],
+      "slots": [
+       [
+        "keep",
+        "keep"
+       ],
+       [
+        "secr",
+        "secret"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-child-labour-sport",
+   "skill": "writing",
+   "title": "Opinion essay: child labour sport",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that children should not take part in competitive sports before the age of twelve. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that children should not take part in competitive sports before the age of twelve. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, sport teaches teamwork, discipline and health from an early age. For example, this is something many of us notice in everyday life.\n\nOn the other hand, competition can cause stress and injuries and spoil the fun. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that children should not take part in competitive sports before the age of twelve, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "team",
+        "discipline",
+        "health"
+       ],
+       [
+        "stress",
+        "pressure",
+        "injur"
+       ],
+       [
+        "fun",
+        "enjoy",
+        "play"
+       ],
+       [
+        "coach",
+        "parent",
+        "expect"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: team, stress, fun, coach."
+    }
+   ]
+  },
+  {
+   "id": "wr-formal-25",
+   "skill": "writing",
+   "title": "Formal letter: You are unhappy with the quality of a repair done by a mechanic",
+   "topic": "formal_letter",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You are unhappy with the quality of a repair done by a mechanic. Write a letter to the garage owner. In your letter:\n• explain what was repaired and when\n• describe the problem now\n• say what you want",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 120,
+     "maxWords": 240,
+     "key": {
+      "correct": [
+       "Dear Sir or Madam,\n\nI am writing to complain about the repair of my car.\n\nYou repaired the brakes of my car on 2 June. There is still a loud noise when I brake.\n\nPlease check it again free of charge.\n\nI look forward to hearing from you.\n\nYours faithfully,"
+      ],
+      "slots": [
+       [
+        "repair",
+        "car",
+        "brake",
+        "date"
+       ],
+       [
+        "noise",
+        "still",
+        "again",
+        "worse"
+       ],
+       [
+        "fix",
+        "free",
+        "check",
+        "refund"
+       ]
+      ]
+     },
+     "explanation": "Formal letter: begin with Dear Sir or Madam, state your purpose in the first line, cover every bullet point in its own paragraph and close with Yours faithfully."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-news-local-election",
+   "skill": "writing",
+   "title": "Summarise: Voters choose a new mayor",
+   "topic": "summary",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Residents of Millbrook voted yesterday to elect a new mayor after the retirement of Tom Hale, who held the post for twelve years. Turnout was 58%, higher than in the last election. Sandra Kowalski won with 46% of the votes, and she promised to focus on improving public transport and building affordable homes. Her main rival, Peter Lang, congratulated her but said he would continue to campaign for a new sports centre. Ms Kowalski will take office on 1 January.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Voters choose a new mayor” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Residents of Millbrook voted yesterday to elect a new mayor after the retirement of Tom Hale, who held the post for twelve years. Turnout was 58%, higher than in the last election. (The key ideas of the text are: kowalski, residents, millbrook, yesterday.)"
+      ],
+      "slots": [
+       [
+        "kowals",
+        "kowalski"
+       ],
+       [
+        "residen",
+        "residents"
+       ],
+       [
+        "millbro",
+        "millbrook"
+       ],
+       [
+        "yesterd",
+        "yesterday"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: kowalski, residents, millbrook, yesterday."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-women-leadership",
+   "skill": "writing",
+   "title": "Opinion essay: women leadership",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that companies should be required to have equal numbers of men and women in senior jobs. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that companies should be required to have equal numbers of men and women in senior jobs. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, quotas correct old unfairness and bring different views to decisions. For example, this is something many of us notice in everyday life.\n\nOn the other hand, jobs should go to the best person, whatever their sex. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that companies should be required to have equal numbers of men and women in senior jobs, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "equal",
+        "gender",
+        "fair"
+       ],
+       [
+        "view",
+        "perspective",
+        "decision"
+       ],
+       [
+        "quality",
+        "skill",
+        "best"
+       ],
+       [
+        "quota",
+        "rule",
+        "law"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: equal, view, quality, quota."
+    }
+   ]
+  },
+  {
+   "id": "wr-advdis-news-online",
+   "skill": "writing",
+   "title": "Advantages and disadvantages: news online",
+   "topic": "advantages_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Reading the news online is becoming more common in many countries. Do the advantages of this outweigh the disadvantages? Give reasons and examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Reading the news online is becoming more common, and it has both advantages and disadvantages.\n\nThe main advantage is clear: online news is free, fast and available everywhere.\n\nHowever, there are drawbacks: newspapers check facts, while the internet spreads rumours and false stories.\n\nIn my opinion, the advantages outweigh the disadvantages as long as people use it sensibly. In conclusion, it is worth encouraging, but with care."
+      ],
+      "slots": [
+       [
+        "fast",
+        "instant",
+        "free"
+       ],
+       [
+        "fact",
+        "check",
+        "journalist"
+       ],
+       [
+        "false",
+        "fake",
+        "rumour"
+       ],
+       [
+        "trust",
+        "reliable",
+        "source"
+       ]
+      ]
+     },
+     "explanation": "Advantages and disadvantages: introduce the topic, write one paragraph on the advantages and one on the disadvantages, then say which side is stronger. Ideas you can use: fast, fact, false, trust."
+    }
+   ]
+  },
+  {
+   "id": "wr-discuss-traffic-cars",
+   "skill": "writing",
+   "title": "Discussion essay: traffic cars",
+   "topic": "discussion_essay",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people think that private cars should be banned from city centres. Others strongly disagree. Discuss both views and give your own opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 180,
+     "maxWords": 350,
+     "key": {
+      "correct": [
+       "People disagree about whether private cars should be banned from city centres. In this essay I will look at both sides before giving my own view.\n\nSupporters of the idea argue that fewer cars means cleaner air, safer streets and quieter evenings.\n\nHowever, opponents point out that shops lose customers, and disabled or elderly people may find it hard to travel.\n\nIn my opinion, both views contain some truth. In conclusion, the best approach is a balanced one that takes account of the advantages and avoids the dangers."
+      ],
+      "slots": [
+       [
+        "pollution",
+        "air",
+        "health"
+       ],
+       [
+        "safe",
+        "accident",
+        "pedestrian"
+       ],
+       [
+        "shop",
+        "business",
+        "customer"
+       ],
+       [
+        "disabled",
+        "elderly",
+        "access"
+       ]
+      ]
+     },
+     "explanation": "Discussion essay: present both views fairly, one paragraph each, then give your own opinion. Use linking words such as however and on the other hand. Ideas you can use: pollution, safe, shop, disabled."
+    }
+   ]
+  },
+  {
+   "id": "wr-academic-reading-books",
+   "skill": "writing",
+   "title": "Academic discussion: reading books",
+   "topic": "academic_discussion",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Professor: This week we are discussing whether reading books is more valuable than watching television. Please post your view and explain it with a reason or an example.\n\nAnna: Books build vocabulary, imagination and concentration.\n\nBen: Television and films can also teach, and many people enjoy them more.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Professor's question: do you think that reading books is more valuable than watching television? Write a post (at least 100 words) that adds a new idea to the discussion. Give a reason or an example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "Both Anna and Ben make good points. Anna is right that books build vocabulary, imagination and concentration. However, Ben reminds us that television and films can also teach, and many people enjoy them more. I would add that the answer depends on how the idea is put into practice, because clear rules and good habits matter as much as the idea itself. For example, a sensible pilot scheme could show what works before it is applied everywhere."
+      ],
+      "slots": [
+       [
+        "vocabulary",
+        "language",
+        "words"
+       ],
+       [
+        "imagin",
+        "creativ",
+        "story"
+       ],
+       [
+        "concentrat",
+        "attention",
+        "focus"
+       ],
+       [
+        "television",
+        "film",
+        "entertain"
+       ]
+      ]
+     },
+     "explanation": "Academic discussion post: refer to what the others said, add a new idea of your own and support it with a reason or example. Keep a polite, academic tone. Ideas you can use: vocabulary, imagin, concentrat, television."
+    }
+   ]
+  },
+  {
+   "id": "wr-informal-31",
+   "skill": "writing",
+   "title": "Informal letter: You write to a friend about a problem with a roommate",
+   "topic": "informal_letter",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You write to a friend about a problem with a roommate. Write a message to a friend. In your message:\n• describe the problem\n• say what you have tried\n• ask for advice",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 170,
+     "key": {
+      "correct": [
+       "Hi,\n\nI need to talk to someone about my flat.\n\nMy roommate never washes up and plays loud music. I have asked him twice to change.\n\nWhat would you do in my situation?\n\nWrite back soon!\n\nBest wishes,"
+      ],
+      "slots": [
+       [
+        "roommate",
+        "noise",
+        "dirty",
+        "messy"
+       ],
+       [
+        "talked",
+        "asked",
+        "tried",
+        "spoke"
+       ],
+       [
+        "advice",
+        "think",
+        "should",
+        "what"
+       ]
+      ]
+     },
+     "explanation": "Informal letter: begin with Hi or Dear plus a first name, be friendly and natural, cover every bullet point, and close with Best wishes."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-traffic-cars",
+   "skill": "writing",
+   "title": "Opinion essay: traffic cars",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that private cars should be banned from city centres. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that private cars should be banned from city centres. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, fewer cars means cleaner air, safer streets and quieter evenings. For example, this is something many of us notice in everyday life.\n\nOn the other hand, shops lose customers, and disabled or elderly people may find it hard to travel. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that private cars should be banned from city centres, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "pollution",
+        "air",
+        "health"
+       ],
+       [
+        "safe",
+        "accident",
+        "pedestrian"
+       ],
+       [
+        "shop",
+        "business",
+        "customer"
+       ],
+       [
+        "disabled",
+        "elderly",
+        "access"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: pollution, safe, shop, disabled."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-ad-job-assistant",
+   "skill": "writing",
+   "title": "Summarise: Shop assistant wanted",
+   "topic": "summary",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Harper's Bookshop is looking for a part-time shop assistant to work weekends. Duties include helping customers, arranging displays and working at the till. Experience is not necessary because full training is given, but you must be friendly and organised. The pay is eleven euros an hour. To apply, send your CV and a short letter to jobs@harpers.example by 20 October.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Shop assistant wanted” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Harper's Bookshop is looking for a part-time shop assistant to work weekends. Duties include helping customers, arranging displays and working at the till. Experience is not necessary because full training is given, but you must be friendly and organised. (The key ideas of the text are: harper, bookshop, assistant, weekends.)"
+      ],
+      "slots": [
+       [
+        "harp",
+        "harper"
+       ],
+       [
+        "booksh",
+        "bookshop"
+       ],
+       [
+        "assista",
+        "assistant"
+       ],
+       [
+        "weeken",
+        "weekends"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: harper, bookshop, assistant, weekends."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-016",
+   "skill": "writing",
+   "title": "Write a sentence: manager + decide",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “manager” and “decide”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "The manager will decide on the new schedule tomorrow."
+      ],
+      "slots": [
+       [
+        "manag",
+        "manager"
+       ],
+       [
+        "deci",
+        "decide"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-article-university-for-all",
+   "skill": "writing",
+   "title": "Article: university for all",
+   "topic": "article",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1800,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You see this announcement in an English-language magazine: 'Readers wanted! Tell us about going to university: what is your experience, and where do you think it is heading? The best articles will be published.' Write your article.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 130,
+     "maxWords": 280,
+     "key": {
+      "correct": [
+       "Have you ever thought about going to university? It is part of the daily life of millions of people.\n\nMany of us see a clear benefit. Degrees lead to better jobs, higher pay and a more educated society.\n\nOthers disagree. Many good careers need practical training, and university is costly and not right for everyone.\n\nIn my own experience, the truth lies somewhere in the middle. In the future, I expect people to find a better balance, and I look forward to seeing how this develops."
+      ],
+      "slots": [
+       [
+        "job",
+        "career",
+        "salary"
+       ],
+       [
+        "cost",
+        "fee",
+        "debt"
+       ],
+       [
+        "practical",
+        "vocational",
+        "apprentice"
+       ],
+       [
+        "society",
+        "knowledge",
+        "skill"
+       ]
+      ]
+     },
+     "explanation": "Article: use a catchy title and an informal but correct style. Address the reader directly and give your own experience. Ideas you can use: job, cost, practical, society."
+    }
+   ]
+  },
+  {
+   "id": "wr-proposal-influencers",
+   "skill": "writing",
+   "title": "Proposal: influencers",
+   "topic": "proposal",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2100,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The local council wants ideas about young people copying the lifestyle of influencers. Write a proposal for the council. Describe the current situation, suggest two or three measures and explain how they would help.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "Introduction\nThe aim of this proposal is to deal with young people copying the lifestyle of influencers in our area.\n\nCurrent situation\nRules are hard to enforce, and followers should think for themselves.\n\nRecommendations\nI recommend that the council (1) runs an information campaign about advert; (2) invests in young; and (3) reviews the results after one year.\n\nConclusion\nThese measures are realistic and would improve life for all residents."
+      ],
+      "slots": [
+       [
+        "advert",
+        "promot",
+        "sponsor"
+       ],
+       [
+        "young",
+        "follower",
+        "trust"
+       ],
+       [
+        "law",
+        "rule",
+        "enforce"
+       ],
+       [
+        "critical",
+        "choice",
+        "decide"
+       ]
+      ]
+     },
+     "explanation": "Proposal: use headings (Introduction, Current situation, Recommendations, Conclusion), formal language and clear suggestions with reasons. Ideas you can use: advert, young, law, critical."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-acad-microplastics",
+   "skill": "writing",
+   "title": "Summarise: Microplastics",
+   "topic": "summary",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Microplastics, fragments smaller than five millimetres, have been found in oceans, rivers, soil and even human blood. Some originate from larger items that break down over time; others, such as the tiny beads once used in cosmetics, are manufactured at that size. Because they are so small, they are almost impossible to remove from the environment once released. Research into their effects on health is still at an early stage, and findings so far are inconclusive: laboratory studies show cell damage at high doses, but it is unclear whether the amounts people actually absorb are harmful. Several countries have banned microbeads, though critics point out that these represent only a small share of the problem.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Microplastics” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Microplastics, fragments smaller than five millimetres, have been found in oceans, rivers, soil and even human blood. Some originate from larger items that break down over time; others, such as the tiny beads once used in cosmetics, are manufactured at that size. (The key ideas of the text are: microplastics, fragments, smaller, millimetres.)"
+      ],
+      "slots": [
+       [
+        "microplasti",
+        "microplastics"
+       ],
+       [
+        "fragmen",
+        "fragments"
+       ],
+       [
+        "small",
+        "smaller"
+       ],
+       [
+        "millimetr",
+        "millimetres"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: microplastics, fragments, smaller, millimetres."
+    }
+   ]
+  },
+  {
+   "id": "wr-academic-public-transport",
+   "skill": "writing",
+   "title": "Academic discussion: public transport",
+   "topic": "academic_discussion",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Professor: This week we are discussing whether governments should spend more on public transport than on building new roads. Please post your view and explain it with a reason or an example.\n\nAnna: Buses and trains reduce traffic and pollution and are cheaper for most families.\n\nBen: Roads are still needed for goods, emergency services and people in remote areas.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Professor's question: do you think that governments should spend more on public transport than on building new roads? Write a post (at least 100 words) that adds a new idea to the discussion. Give a reason or an example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "Both Anna and Ben make good points. Anna is right that buses and trains reduce traffic and pollution and are cheaper for most families. However, Ben reminds us that roads are still needed for goods, emergency services and people in remote areas. I would add that the answer depends on how the idea is put into practice, because clear rules and good habits matter as much as the idea itself. For example, a sensible pilot scheme could show what works before it is applied everywhere."
+      ],
+      "slots": [
+       [
+        "traffic",
+        "congestion",
+        "cars"
+       ],
+       [
+        "pollution",
+        "emission",
+        "environment"
+       ],
+       [
+        "cost",
+        "cheap",
+        "afford"
+       ],
+       [
+        "rural",
+        "remote",
+        "roads"
+       ]
+      ]
+     },
+     "explanation": "Academic discussion post: refer to what the others said, add a new idea of your own and support it with a reason or example. Keep a polite, academic tone. Ideas you can use: traffic, pollution, cost, rural."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-online-learning",
+   "skill": "writing",
+   "title": "Problem and solution: online learning",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Falling attention among students in lessons is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Falling attention among students in lessons is a serious concern in many countries. Several factors are involved: flexible, cost, discussion and motivat.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "flexible",
+        "flexibility",
+        "anywhere"
+       ],
+       [
+        "cost",
+        "cheap",
+        "afford"
+       ],
+       [
+        "discussion",
+        "interaction",
+        "teamwork"
+       ],
+       [
+        "motivat",
+        "discipline",
+        "teacher"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: flexible, cost, discussion, motivat."
+    }
+   ]
+  },
+  {
+   "id": "wr-proposal-smartphones",
+   "skill": "writing",
+   "title": "Proposal: smartphones",
+   "topic": "proposal",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2100,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The local council wants ideas about children spending too many hours on screens. Write a proposal for the council. Describe the current situation, suggest two or three measures and explain how they would help.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "Introduction\nThe aim of this proposal is to deal with children spending too many hours on screens in our area.\n\nCurrent situation\nPhones distract children, harm sleep and expose them to unsuitable content.\n\nRecommendations\nI recommend that the council (1) runs an information campaign about safe; (2) invests in learn; and (3) reviews the results after one year.\n\nConclusion\nThese measures are realistic and would improve life for all residents."
+      ],
+      "slots": [
+       [
+        "safe",
+        "contact",
+        "parent"
+       ],
+       [
+        "learn",
+        "educat",
+        "information"
+       ],
+       [
+        "sleep",
+        "distract",
+        "screen"
+       ],
+       [
+        "content",
+        "online",
+        "danger"
+       ]
+      ]
+     },
+     "explanation": "Proposal: use headings (Introduction, Current situation, Recommendations, Conclusion), formal language and clear suggestions with reasons. Ideas you can use: safe, learn, sleep, content."
+    }
+   ]
+  },
+  {
+   "id": "wr-informal-21",
+   "skill": "writing",
+   "title": "Informal letter: You write to a friend to give directions to your house",
+   "topic": "informal_letter",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You write to a friend to give directions to your house. Write a message to a friend. In your message:\n• explain how to get there\n• describe where the house is\n• say what time you expect them",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 170,
+     "key": {
+      "correct": [
+       "Hi,\n\nI'm looking forward to seeing you on Saturday.\n\nTake bus 22 from the station and get off at the library. It is the blue house next to the bakery.\n\nCome around one o'clock for lunch.\n\nWrite back soon!\n\nBest wishes,"
+      ],
+      "slots": [
+       [
+        "bus",
+        "train",
+        "walk",
+        "station"
+       ],
+       [
+        "house",
+        "next to",
+        "street",
+        "blue"
+       ],
+       [
+        "time",
+        "arrive",
+        "afternoon",
+        "lunch"
+       ]
+      ]
+     },
+     "explanation": "Informal letter: begin with Hi or Dear plus a first name, be friendly and natural, cover every bullet point, and close with Best wishes."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-genetic-food",
+   "skill": "writing",
+   "title": "Problem and solution: genetic food",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The world's growing demand for food is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "The world's growing demand for food is a serious concern in many countries. Several factors are involved: harvest, disease, health and nature.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "harvest",
+        "yield",
+        "hunger"
+       ],
+       [
+        "disease",
+        "drought",
+        "resist"
+       ],
+       [
+        "health",
+        "risk",
+        "safe"
+       ],
+       [
+        "nature",
+        "gene",
+        "long-term"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: harvest, disease, health, nature."
+    }
+   ]
+  },
+  {
+   "id": "wr-personal-retirement-age",
+   "skill": "writing",
+   "title": "Personal response: retirement age",
+   "topic": "personal_response",
+   "level": "B1",
+   "exams": [
+    "det",
+    "svar",
+    "cambridge_b2_first",
+    "toeic_speaking"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Describe an older person you admire and what they do with their time. Write about 80 words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 50,
+     "maxWords": 130,
+     "key": {
+      "correct": [
+       "This is something I know well. I think early retirement gives people more years to enjoy hobbies and family and opens jobs for the young. At the same time, societies need experienced workers, and pensions would become too expensive. Overall, it has been a useful experience for me, and I would do it again."
+      ],
+      "slots": [
+       [
+        "hobby",
+        "family",
+        "enjoy"
+       ],
+       [
+        "job",
+        "young",
+        "opportunit"
+       ],
+       [
+        "pension",
+        "cost",
+        "afford"
+       ]
+      ]
+     },
+     "explanation": "Personal response: write about your own experience in simple, clear sentences. Give details: when, where, who, how you felt. Ideas you can use: hobby, job, pension, experience."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-acad-red-meat",
+   "skill": "writing",
+   "title": "Summarise: Meat and the environment",
+   "topic": "summary",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Producing beef requires far more land and water than producing plants, and cattle emit methane, a greenhouse gas many times more potent than carbon dioxide over a short period. Yet the picture is not uniform. Beef raised on pasture that cannot grow crops makes use of land that would otherwise be unproductive, and well-managed grazing can even store carbon in soil. Nutritionists add that meat provides nutrients, such as iron and vitamin B12, that are harder to obtain from plants. The debate, therefore, is less about whether to eat meat than about how much, and how it is produced.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Meat and the environment” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Producing beef requires far more land and water than producing plants, and cattle emit methane, a greenhouse gas many times more potent than carbon dioxide over a short period. (The key ideas of the text are: plants, carbon, requires, cattle.)"
+      ],
+      "slots": [
+       [
+        "plan",
+        "plants"
+       ],
+       [
+        "carb",
+        "carbon"
+       ],
+       [
+        "requir",
+        "requires"
+       ],
+       [
+        "catt",
+        "cattle"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: plants, carbon, requires, cattle."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-095",
+   "skill": "writing",
+   "title": "Write a sentence: in spite of + rain",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “in spite of” and “rain”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "In spite of the rain, we had a lovely picnic."
+      ],
+      "slots": [
+       [
+        "in spite ",
+        "in spite of"
+       ],
+       [
+        "rain",
+        "rain"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-formal-35",
+   "skill": "writing",
+   "title": "Formal letter: You want a reference letter from a former teacher for a university app",
+   "topic": "formal_letter",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You want a reference letter from a former teacher for a university application. Write a letter to your former teacher. In your letter:\n• remind them who you are\n• explain what the reference is for\n• give the deadline",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 120,
+     "maxWords": 240,
+     "key": {
+      "correct": [
+       "Dear Sir or Madam,\n\nI am writing to ask whether you could write a reference for me.\n\nI was in your English class in 2022. I am applying for a place on a business degree.\n\nThe deadline for the reference is 15 January.\n\nI look forward to hearing from you.\n\nYours faithfully,"
+      ],
+      "slots": [
+       [
+        "student",
+        "class",
+        "year",
+        "taught"
+       ],
+       [
+        "university",
+        "application",
+        "course",
+        "deadline"
+       ],
+       [
+        "deadline",
+        "by",
+        "date",
+        "send"
+       ]
+      ]
+     },
+     "explanation": "Formal letter: begin with Dear Sir or Madam, state your purpose in the first line, cover every bullet point in its own paragraph and close with Yours faithfully."
+    }
+   ]
+  },
+  {
+   "id": "wr-formal-51",
+   "skill": "writing",
+   "title": "Formal letter: You want to join a local running club",
+   "topic": "formal_letter",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You want to join a local running club. Write a letter to the club secretary. In your letter:\n• describe your running level\n• ask about training times\n• ask about membership fees",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 120,
+     "maxWords": 240,
+     "key": {
+      "correct": [
+       "Dear Sir or Madam,\n\nI am writing to ask about joining the running club.\n\nI run about ten kilometres a week. When do you train?\n\nHow much is the annual membership?\n\nI look forward to hearing from you.\n\nYours faithfully,"
+      ],
+      "slots": [
+       [
+        "beginner",
+        "regular",
+        "experience",
+        "kilometres"
+       ],
+       [
+        "training",
+        "days",
+        "time",
+        "evening"
+       ],
+       [
+        "fee",
+        "membership",
+        "cost",
+        "year"
+       ]
+      ]
+     },
+     "explanation": "Formal letter: begin with Dear Sir or Madam, state your purpose in the first line, cover every bullet point in its own paragraph and close with Yours faithfully."
+    }
+   ]
+  },
+  {
+   "id": "wr-graph-15-3",
+   "skill": "writing",
+   "title": "Describe the table: the average life expectancy in years",
+   "topic": "graph_description",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "pte_academic",
+    "svar"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Japan: 2000: 53 years | 2010: 59 years | 2020: 64 years\nBrazil: 2000: 60 years | 2010: 56 years | 2020: 51 years\nRussia: 2000: 64 years | 2010: 73 years | 2020: 80 years\nGhana: 2000: 71 years | 2010: 71 years | 2020: 72 years",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The table shows the average life expectancy in years in four countries in 2000, 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "The table shows the average life expectancy in years in four countries in 2000, 2010 and 2020.\n\nIn 2000, Ghana had the highest figure (71 years). By 2020, Russia was highest at 80 years, while Brazil was lowest at 51 years.\n\nThe biggest change was in Russia, where the figure rose from 64 years to 80 years.\n\nOverall, the figures changed in different ways, and Russia ended with the highest figure."
+      ],
+      "slots": [
+       [
+        "russia"
+       ],
+       [
+        "brazil"
+       ],
+       [
+        "increase",
+        "rise",
+        "rose",
+        "grow",
+        "grew",
+        "went up",
+        "climb"
+       ],
+       [
+        "overall",
+        "in general",
+        "generally",
+        "as a whole"
+       ]
+      ]
+     },
+     "explanation": "Describe a graph or table: say what it shows, report the highest and lowest figures, describe the main changes, and finish with an overview. Do not give opinions."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-notice-hostel",
+   "skill": "writing",
+   "title": "Summarise: Youth hostel",
+   "topic": "summary",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Welcome to Seaview Hostel. Rooms have four or six beds, and bed sheets are included. The kitchen is open from 7 a.m. to 10 p.m., and you can cook your own food. Please wash your plates after use. Quiet time is from 11 p.m. to 7 a.m. Reception closes at midnight, so please tell us if you will arrive late.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Youth hostel” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Welcome to Seaview Hostel. Rooms have four or six beds, and bed sheets are included. The kitchen is open from 7 a.m. (The key ideas of the text are: please, welcome, seaview, hostel.)"
+      ],
+      "slots": [
+       [
+        "plea",
+        "please"
+       ],
+       [
+        "welco",
+        "welcome"
+       ],
+       [
+        "seavi",
+        "seaview"
+       ],
+       [
+        "host",
+        "hostel"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: please, welcome, seaview, hostel."
+    }
+   ]
+  },
+  {
+   "id": "wr-formal-29",
+   "skill": "writing",
+   "title": "Formal letter: You would like to hold your wedding party at a hotel",
+   "topic": "formal_letter",
+   "level": "B2",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You would like to hold your wedding party at a hotel. Write a letter to the hotel's events manager. In your letter:\n• give the date and number of guests\n• ask about food and music\n• ask about price and deposit",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 120,
+     "maxWords": 240,
+     "key": {
+      "correct": [
+       "Dear Sir or Madam,\n\nI am writing to ask about holding a wedding reception at your hotel.\n\nWe expect eighty guests on 14 September. Could you send menu options and say whether a band may play?\n\nPlease let me know the total price and the deposit.\n\nI look forward to hearing from you.\n\nYours faithfully,"
+      ],
+      "slots": [
+       [
+        "date",
+        "guests",
+        "eighty",
+        "september"
+       ],
+       [
+        "menu",
+        "food",
+        "music",
+        "band"
+       ],
+       [
+        "price",
+        "deposit",
+        "cost",
+        "total"
+       ]
+      ]
+     },
+     "explanation": "Formal letter: begin with Dear Sir or Madam, state your purpose in the first line, cover every bullet point in its own paragraph and close with Yours faithfully."
+    }
+   ]
+  },
+  {
+   "id": "wr-graph-03-4",
+   "skill": "writing",
+   "title": "Describe the table: the percentage of adults who cycle to work",
+   "topic": "graph_description",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "pte_academic",
+    "svar"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Amsterdam: 1985: 10% | 2000: 19% | 2015: 30%\nMadrid: 1985: 28% | 2000: 35% | 2015: 40%\nChicago: 1985: 12% | 2000: 8% | 2015: 5%\nOsaka: 1985: 16% | 2000: 18% | 2015: 23%",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The table shows the percentage of adults who cycle to work in four cities in 1985, 2000 and 2015. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "The table shows the percentage of adults who cycle to work in four cities in 1985, 2000 and 2015.\n\nIn 1985, Madrid had the highest figure (28%). By 2015, Madrid was highest at 40%, while Chicago was lowest at 5%.\n\nThe biggest change was in Amsterdam, where the figure rose from 10% to 30%.\n\nOverall, the figures changed in different ways, and Madrid ended with the highest figure."
+      ],
+      "slots": [
+       [
+        "madrid"
+       ],
+       [
+        "chicago"
+       ],
+       [
+        "increase",
+        "rise",
+        "rose",
+        "grow",
+        "grew",
+        "went up",
+        "climb"
+       ],
+       [
+        "overall",
+        "in general",
+        "generally",
+        "as a whole"
+       ]
+      ]
+     },
+     "explanation": "Describe a graph or table: say what it shows, report the highest and lowest figures, describe the main changes, and finish with an overview. Do not give opinions."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-043",
+   "skill": "writing",
+   "title": "Write a sentence: message + reply",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “message” and “reply”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "I forgot to reply to her message last night."
+      ],
+      "slots": [
+       [
+        "messa",
+        "message"
+       ],
+       [
+        "repl",
+        "reply"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-short-smartphones",
+   "skill": "writing",
+   "title": "Short opinion: smartphones",
+   "topic": "short_opinion",
+   "level": "B1",
+   "exams": [
+    "det",
+    "cambridge_b2_first",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In one paragraph, say whether you agree that children under 14 should not have a smartphone. Give one reason and one example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 60,
+     "maxWords": 130,
+     "key": {
+      "correct": [
+       "I agree with this idea only in part. Phones keep children safe, help them learn and let parents stay in contact. For example, many people have seen this in their own lives. However, phones distract children, harm sleep and expose them to unsuitable content. So, in my opinion, it depends on the situation."
+      ],
+      "slots": [
+       [
+        "safe",
+        "contact",
+        "parent"
+       ],
+       [
+        "learn",
+        "educat",
+        "information"
+       ],
+       [
+        "sleep",
+        "distract",
+        "screen"
+       ]
+      ]
+     },
+     "explanation": "Short opinion paragraph: one sentence with your view, one reason, one example, one closing sentence. Ideas you can use: safe, learn, sleep, content."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-healthy-lifestyle",
+   "skill": "writing",
+   "title": "Problem and solution: healthy lifestyle",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The rise in lifestyle diseases such as diabetes is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "The rise in lifestyle diseases such as diabetes is a serious concern in many countries. Several factors are involved: diet, exercise, government and hospital.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "diet",
+        "food",
+        "eat"
+       ],
+       [
+        "exercise",
+        "sport",
+        "gym"
+       ],
+       [
+        "government",
+        "policy",
+        "law"
+       ],
+       [
+        "hospital",
+        "health",
+        "care"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: diet, exercise, government, hospital."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-volunteering",
+   "skill": "writing",
+   "title": "Opinion essay: volunteering",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that schools should make volunteering compulsory for students. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that schools should make volunteering compulsory for students. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, volunteering teaches responsibility and helps communities. For example, this is something many of us notice in everyday life.\n\nOn the other hand, forcing students takes away the meaning of volunteering and adds to their workload. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that schools should make volunteering compulsory for students, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "community",
+        "help",
+        "society"
+       ],
+       [
+        "responsib",
+        "skill",
+        "experience"
+       ],
+       [
+        "compuls",
+        "forc",
+        "choice"
+       ],
+       [
+        "time",
+        "workload",
+        "study"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: community, responsib, compuls, time."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-017",
+   "skill": "writing",
+   "title": "Write a sentence: cheap + restaurant",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “cheap” and “restaurant”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "We found a cheap restaurant near the hotel."
+      ],
+      "slots": [
+       [
+        "chea",
+        "cheap"
+       ],
+       [
+        "restaura",
+        "restaurant"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-graph-22-3",
+   "skill": "writing",
+   "title": "Describe the table: the annual number of tourists, in millions",
+   "topic": "graph_description",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "pte_academic",
+    "svar"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Spain: 2000: 33 million | 2010: 38 million | 2020: 38 million\nThailand: 2000: 54 million | 2010: 53 million | 2020: 49 million\nMexico: 2000: 59 million | 2010: 65 million | 2020: 77 million\nGreece: 2000: 17 million | 2010: 32 million | 2020: 51 million",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The table shows the annual number of tourists, in millions in four destinations in 2000, 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "The table shows the annual number of tourists, in millions in four destinations in 2000, 2010 and 2020.\n\nIn 2000, Mexico had the highest figure (59 million). By 2020, Mexico was highest at 77 million, while Spain was lowest at 38 million.\n\nThe biggest change was in Greece, where the figure rose from 17 million to 51 million.\n\nOverall, the figures changed in different ways, and Mexico ended with the highest figure."
+      ],
+      "slots": [
+       [
+        "mexico"
+       ],
+       [
+        "spain"
+       ],
+       [
+        "increase",
+        "rise",
+        "rose",
+        "grow",
+        "grew",
+        "went up",
+        "climb"
+       ],
+       [
+        "overall",
+        "in general",
+        "generally",
+        "as a whole"
+       ]
+      ]
+     },
+     "explanation": "Describe a graph or table: say what it shows, report the highest and lowest figures, describe the main changes, and finish with an overview. Do not give opinions."
+    }
+   ]
+  },
+  {
+   "id": "wr-personal-charity-giving",
+   "skill": "writing",
+   "title": "Personal response: charity giving",
+   "topic": "personal_response",
+   "level": "B1",
+   "exams": [
+    "det",
+    "svar",
+    "cambridge_b2_first",
+    "toeic_speaking"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Describe a time you gave money or time to a good cause. Write about 80 words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 50,
+     "maxWords": 130,
+     "key": {
+      "correct": [
+       "This is something I know well. I think aid saves lives and builds schools and hospitals. At the same time, money is sometimes wasted by corruption, and countries need trade and training more than gifts. Overall, it has been a useful experience for me, and I would do it again."
+      ],
+      "slots": [
+       [
+        "poor",
+        "poverty",
+        "hunger"
+       ],
+       [
+        "hospital",
+        "school",
+        "health"
+       ],
+       [
+        "corruption",
+        "waste",
+        "misuse"
+       ]
+      ]
+     },
+     "explanation": "Personal response: write about your own experience in simple, clear sentences. Give details: when, where, who, how you felt. Ideas you can use: poor, hospital, corruption, trade."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-junk-mail-advertising",
+   "skill": "writing",
+   "title": "Opinion essay: junk mail advertising",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that advertising directed at children should be banned. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that advertising directed at children should be banned. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, children are easily influenced and can be harmed by adverts for sweets and expensive toys. For example, this is something many of us notice in everyday life.\n\nOn the other hand, advertising pays for children's television and parents decide what to buy. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that advertising directed at children should be banned, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "influence",
+        "child",
+        "persuade"
+       ],
+       [
+        "sweet",
+        "health",
+        "toy"
+       ],
+       [
+        "parent",
+        "decide",
+        "responsib"
+       ],
+       [
+        "television",
+        "pay",
+        "fund"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: influence, sweet, parent, television."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-head-urban-farming",
+   "skill": "writing",
+   "title": "Summarise: Farming in the city",
+   "topic": "summary",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Vertical farms grow crops in stacked layers inside buildings, using artificial light and very little soil. Because they sit close to the people who eat the food, vegetables arrive fresh and transport costs are low.\n\nThe main disadvantage is energy. Lamps and climate control use large amounts of electricity, which makes many vertical farms expensive to run and, unless powered by renewables, less green than they sound.\n\nSupporters say the technology is still young. Costs are falling as lights become more efficient, and farms in cities such as Singapore already supply a growing share of the local market.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Farming in the city” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Vertical farms grow crops in stacked layers inside buildings, using artificial light and very little soil. Because they sit close to the people who eat the food, vegetables arrive fresh and transport costs are low. (The key ideas of the text are: vertical, layers, inside, buildings.)"
+      ],
+      "slots": [
+       [
+        "vertic",
+        "vertical"
+       ],
+       [
+        "laye",
+        "layers"
+       ],
+       [
+        "insi",
+        "inside"
+       ],
+       [
+        "buildin",
+        "buildings"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: vertical, layers, inside, buildings."
+    }
+   ]
+  },
+  {
+   "id": "wr-article-child-labour-sport",
+   "skill": "writing",
+   "title": "Article: child labour sport",
+   "topic": "article",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1800,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You see this announcement in an English-language magazine: 'Readers wanted! Tell us about competitive sport for children: what is your experience, and where do you think it is heading? The best articles will be published.' Write your article.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 130,
+     "maxWords": 280,
+     "key": {
+      "correct": [
+       "Have you ever thought about competitive sport for children? It is part of the daily life of millions of people.\n\nMany of us see a clear benefit. Sport teaches teamwork, discipline and health from an early age.\n\nOthers disagree. Competition can cause stress and injuries and spoil the fun.\n\nIn my own experience, the truth lies somewhere in the middle. In the future, I expect people to find a better balance, and I look forward to seeing how this develops."
+      ],
+      "slots": [
+       [
+        "team",
+        "discipline",
+        "health"
+       ],
+       [
+        "stress",
+        "pressure",
+        "injur"
+       ],
+       [
+        "fun",
+        "enjoy",
+        "play"
+       ],
+       [
+        "coach",
+        "parent",
+        "expect"
+       ]
+      ]
+     },
+     "explanation": "Article: use a catchy title and an informal but correct style. Address the reader directly and give your own experience. Ideas you can use: team, stress, fun, coach."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-055",
+   "skill": "writing",
+   "title": "Write a sentence: fix + bicycle",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “fix” and “bicycle”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "My brother helped me fix my bicycle."
+      ],
+      "slots": [
+       [
+        "fix",
+        "fix"
+       ],
+       [
+        "bicyc",
+        "bicycle"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-news-library-closure",
+   "skill": "writing",
+   "title": "Summarise: Village library saved",
+   "topic": "summary",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "The village library in Oakham, which was due to close in March, has been saved by a group of volunteers. Forty residents have agreed to run it in shifts so that it can stay open five days a week. The council will continue to pay for heating and electricity, while the volunteers will organise events such as reading groups for children. Library manager Jo Weston said that without the community's support the building would have been sold. The library will reopen next week with a party for everyone.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Village library saved” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "The village library in Oakham, which was due to close in March, has been saved by a group of volunteers. Forty residents have agreed to run it in shifts so that it can stay open five days a week. (The key ideas of the text are: library, volunteers, village, oakham.)"
+      ],
+      "slots": [
+       [
+        "libra",
+        "library"
+       ],
+       [
+        "voluntee",
+        "volunteers"
+       ],
+       [
+        "villa",
+        "village"
+       ],
+       [
+        "oakh",
+        "oakham"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: library, volunteers, village, oakham."
+    }
+   ]
+  },
+  {
+   "id": "wr-advdis-sports-professional",
+   "skill": "writing",
+   "title": "Advantages and disadvantages: sports professional",
+   "topic": "advantages_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "High salaries for athletes is becoming more common in many countries. Do the advantages of this outweigh the disadvantages? Give reasons and examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "High salaries for athletes is becoming more common, and it has both advantages and disadvantages.\n\nThe main advantage is clear: athletes train for years and earn money because millions of people pay to watch them.\n\nHowever, there are drawbacks: nurses and teachers do more useful work and earn far less.\n\nIn my opinion, the advantages outweigh the disadvantages as long as people use it sensibly. In conclusion, it is worth encouraging, but with care."
+      ],
+      "slots": [
+       [
+        "salary",
+        "pay",
+        "earn"
+       ],
+       [
+        "train",
+        "career",
+        "short"
+       ],
+       [
+        "nurse",
+        "teacher",
+        "useful"
+       ],
+       [
+        "fans",
+        "entertain",
+        "income"
+       ]
+      ]
+     },
+     "explanation": "Advantages and disadvantages: introduce the topic, write one paragraph on the advantages and one on the disadvantages, then say which side is stronger. Ideas you can use: salary, train, nurse, fans."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-noise-pollution",
+   "skill": "writing",
+   "title": "Problem and solution: noise pollution",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Constant noise from traffic and building sites is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Constant noise from traffic and building sites is a serious concern in many countries. Several factors are involved: health, traffic, hearing and habit.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "health",
+        "stress",
+        "sleep"
+       ],
+       [
+        "traffic",
+        "building",
+        "airport"
+       ],
+       [
+        "hearing",
+        "harm",
+        "damage"
+       ],
+       [
+        "habit",
+        "used to",
+        "adapt"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: health, traffic, hearing, habit."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-048",
+   "skill": "writing",
+   "title": "Write a sentence: apartment + rent",
+   "topic": "sentence_from_words",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “apartment” and “rent”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "They rent a small apartment close to the station."
+      ],
+      "slots": [
+       [
+        "apartme",
+        "apartment"
+       ],
+       [
+        "rent",
+        "rent"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-discuss-teamwork-individual",
+   "skill": "writing",
+   "title": "Discussion essay: teamwork individual",
+   "topic": "discussion_essay",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people think that working in a team produces better results than working alone. Others strongly disagree. Discuss both views and give your own opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 180,
+     "maxWords": 350,
+     "key": {
+      "correct": [
+       "People disagree about whether working in a team produces better results than working alone. In this essay I will look at both sides before giving my own view.\n\nSupporters of the idea argue that teams share ideas and skills and solve problems faster.\n\nHowever, opponents point out that some people work better alone, and teams can waste time on arguments.\n\nIn my opinion, both views contain some truth. In conclusion, the best approach is a balanced one that takes account of the advantages and avoids the dangers."
+      ],
+      "slots": [
+       [
+        "idea",
+        "share",
+        "creativ"
+       ],
+       [
+        "skill",
+        "problem",
+        "solve"
+       ],
+       [
+        "time",
+        "argument",
+        "decision"
+       ],
+       [
+        "alone",
+        "independ",
+        "quiet"
+       ]
+      ]
+     },
+     "explanation": "Discussion essay: present both views fairly, one paragraph each, then give your own opinion. Use linking words such as however and on the other hand. Ideas you can use: idea, skill, time, alone."
+    }
+   ]
+  },
+  {
+   "id": "wr-academic-automation",
+   "skill": "writing",
+   "title": "Academic discussion: automation",
+   "topic": "academic_discussion",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Professor: This week we are discussing whether robots and artificial intelligence will take away more jobs than they create. Please post your view and explain it with a reason or an example.\n\nAnna: Machines do dangerous and boring work and create new jobs in technology.\n\nBen: Many workers in factories and offices may lose their jobs and find it hard to retrain.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Professor's question: do you think that robots and artificial intelligence will take away more jobs than they create? Write a post (at least 100 words) that adds a new idea to the discussion. Give a reason or an example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "Both Anna and Ben make good points. Anna is right that machines do dangerous and boring work and create new jobs in technology. However, Ben reminds us that many workers in factories and offices may lose their jobs and find it hard to retrain. I would add that the answer depends on how the idea is put into practice, because clear rules and good habits matter as much as the idea itself. For example, a sensible pilot scheme could show what works before it is applied everywhere."
+      ],
+      "slots": [
+       [
+        "job",
+        "unemploy",
+        "work"
+       ],
+       [
+        "technolog",
+        "machine",
+        "robot"
+       ],
+       [
+        "train",
+        "skill",
+        "educat"
+       ],
+       [
+        "danger",
+        "boring",
+        "efficien"
+       ]
+      ]
+     },
+     "explanation": "Academic discussion post: refer to what the others said, add a new idea of your own and support it with a reason or example. Keep a polite, academic tone. Ideas you can use: job, technolog, train, danger."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-010",
+   "skill": "writing",
+   "title": "Write a sentence: train + platform",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “train” and “platform”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "The train to Madrid leaves from platform five."
+      ],
+      "slots": [
+       [
+        "trai",
+        "train"
+       ],
+       [
+        "platfo",
+        "platform"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-academic-tourism",
+   "skill": "writing",
+   "title": "Academic discussion: tourism",
+   "topic": "academic_discussion",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Professor: This week we are discussing whether tourism brings more problems than benefits to local communities. Please post your view and explain it with a reason or an example.\n\nAnna: Tourism creates jobs and income and encourages people to protect local culture.\n\nBen: It raises prices, damages nature and fills towns with crowds and noise.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Professor's question: do you think that tourism brings more problems than benefits to local communities? Write a post (at least 100 words) that adds a new idea to the discussion. Give a reason or an example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "Both Anna and Ben make good points. Anna is right that tourism creates jobs and income and encourages people to protect local culture. However, Ben reminds us that it raises prices, damages nature and fills towns with crowds and noise. I would add that the answer depends on how the idea is put into practice, because clear rules and good habits matter as much as the idea itself. For example, a sensible pilot scheme could show what works before it is applied everywhere."
+      ],
+      "slots": [
+       [
+        "job",
+        "employ",
+        "income"
+       ],
+       [
+        "price",
+        "rent",
+        "expensive"
+       ],
+       [
+        "environment",
+        "damage",
+        "nature"
+       ],
+       [
+        "culture",
+        "tradition",
+        "local"
+       ]
+      ]
+     },
+     "explanation": "Academic discussion post: refer to what the others said, add a new idea of your own and support it with a reason or example. Keep a polite, academic tone. Ideas you can use: job, price, environment, culture."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-068",
+   "skill": "writing",
+   "title": "Write a sentence: need + advice",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “need” and “advice”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "I need some advice about which course to take."
+      ],
+      "slots": [
+       [
+        "need",
+        "need"
+       ],
+       [
+        "advi",
+        "advice"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-037",
+   "skill": "writing",
+   "title": "Write a sentence: instead of + drive",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “instead of” and “drive”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "I walk to work instead of driving."
+      ],
+      "slots": [
+       [
+        "instead ",
+        "instead of"
+       ],
+       [
+        "driv",
+        "drive"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-002",
+   "skill": "writing",
+   "title": "Write a sentence: because + umbrella",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “because” and “umbrella”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "She took an umbrella because the sky was grey."
+      ],
+      "slots": [
+       [
+        "becau",
+        "because"
+       ],
+       [
+        "umbrel",
+        "umbrella"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-notice-recycling",
+   "skill": "writing",
+   "title": "Summarise: Recycling changes",
+   "topic": "summary",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "The council is changing how rubbish is collected. From 1 April, paper and cardboard will be collected every Wednesday and glass every second Friday. Plastic and cans go in the new blue bin, which will be delivered to every home this month. Food waste must be put in the small green box. Please do not put plastic bags in the blue bin, as they damage the machines.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Recycling changes” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "The council is changing how rubbish is collected. From 1 April, paper and cardboard will be collected every Wednesday and glass every second Friday. Plastic and cans go in the new blue bin, which will be delivered to every home this month. (The key ideas of the text are: plastic, council, rubbish, cardboard.)"
+      ],
+      "slots": [
+       [
+        "plast",
+        "plastic"
+       ],
+       [
+        "counc",
+        "council"
+       ],
+       [
+        "rubbi",
+        "rubbish"
+       ],
+       [
+        "cardboa",
+        "cardboard"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: plastic, council, rubbish, cardboard."
+    }
+   ]
+  },
+  {
+   "id": "wr-discuss-remote-work",
+   "skill": "writing",
+   "title": "Discussion essay: remote work",
+   "topic": "discussion_essay",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people think that companies should let employees work from home most of the week. Others strongly disagree. Discuss both views and give your own opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 180,
+     "maxWords": 350,
+     "key": {
+      "correct": [
+       "People disagree about whether companies should let employees work from home most of the week. In this essay I will look at both sides before giving my own view.\n\nSupporters of the idea argue that working from home saves time and money and lets people organise their day.\n\nHowever, opponents point out that remote workers can feel lonely and find it hard to separate work from private life.\n\nIn my opinion, both views contain some truth. In conclusion, the best approach is a balanced one that takes account of the advantages and avoids the dangers."
+      ],
+      "slots": [
+       [
+        "flexibility",
+        "flexible",
+        "schedule"
+       ],
+       [
+        "commute",
+        "travel",
+        "transport"
+       ],
+       [
+        "lonely",
+        "isolat",
+        "colleague"
+       ],
+       [
+        "productiv",
+        "focus",
+        "distraction"
+       ]
+      ]
+     },
+     "explanation": "Discussion essay: present both views fairly, one paragraph each, then give your own opinion. Use linking words such as however and on the other hand. Ideas you can use: flexibility, commute, lonely, productiv."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-head-ocean-currents",
+   "skill": "writing",
+   "title": "Summarise: Ocean currents",
+   "topic": "summary",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Ocean currents act as a global conveyor belt, carrying warm water from the equator towards the poles and returning cold water at depth. This circulation moves enormous quantities of heat and strongly influences regional climates.\n\nNorthern Europe is a striking case. Thanks to the warm Gulf Stream, its winters are far milder than those of Canada at the same latitude.\n\nScientists are concerned that melting ice could slow the circulation. Fresh water from glaciers is less dense than salt water, and if it accumulates in the North Atlantic, it may weaken the system that drives the current.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Ocean currents” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Ocean currents act as a global conveyor belt, carrying warm water from the equator towards the poles and returning cold water at depth. This circulation moves enormous quantities of heat and strongly influences regional climates. (The key ideas of the text are: circulation, currents, global, conveyor.)"
+      ],
+      "slots": [
+       [
+        "circulati",
+        "circulation"
+       ],
+       [
+        "curren",
+        "currents"
+       ],
+       [
+        "glob",
+        "global"
+       ],
+       [
+        "convey",
+        "conveyor"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: circulation, currents, global, conveyor."
+    }
+   ]
+  },
+  {
+   "id": "wr-informal-05",
+   "skill": "writing",
+   "title": "Informal letter: You recently moved to a new city and write to a friend",
+   "topic": "informal_letter",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "cambridge_b2_first",
+    "det"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You recently moved to a new city and write to a friend. Write a message to a friend. In your message:\n• describe your new home\n• say what you like and dislike\n• invite your friend",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 170,
+     "key": {
+      "correct": [
+       "Hi,\n\nI wanted to tell you about my new home.\n\nI live in a small flat near the river. I like the people, but I miss my old friends.\n\nPlease come and stay with me soon.\n\nWrite back soon!\n\nBest wishes,"
+      ],
+      "slots": [
+       [
+        "flat",
+        "house",
+        "room",
+        "street"
+       ],
+       [
+        "like",
+        "miss",
+        "noisy",
+        "people"
+       ],
+       [
+        "invite",
+        "visit",
+        "stay",
+        "come"
+       ]
+      ]
+     },
+     "explanation": "Informal letter: begin with Hi or Dear plus a first name, be friendly and natural, cover every bullet point, and close with Best wishes."
+    }
+   ]
+  },
+  {
+   "id": "wr-proposal-noise-pollution",
+   "skill": "writing",
+   "title": "Proposal: noise pollution",
+   "topic": "proposal",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2100,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The local council wants ideas about constant noise from traffic and building sites. Write a proposal for the council. Describe the current situation, suggest two or three measures and explain how they would help.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "Introduction\nThe aim of this proposal is to deal with constant noise from traffic and building sites in our area.\n\nCurrent situation\nPeople get used to noise, and cities will always be noisy.\n\nRecommendations\nI recommend that the council (1) runs an information campaign about health; (2) invests in traffic; and (3) reviews the results after one year.\n\nConclusion\nThese measures are realistic and would improve life for all residents."
+      ],
+      "slots": [
+       [
+        "health",
+        "stress",
+        "sleep"
+       ],
+       [
+        "traffic",
+        "building",
+        "airport"
+       ],
+       [
+        "hearing",
+        "harm",
+        "damage"
+       ],
+       [
+        "habit",
+        "used to",
+        "adapt"
+       ]
+      ]
+     },
+     "explanation": "Proposal: use headings (Introduction, Current situation, Recommendations, Conclusion), formal language and clear suggestions with reasons. Ideas you can use: health, traffic, hearing, habit."
+    }
+   ]
+  },
+  {
+   "id": "wr-advdis-cashless",
+   "skill": "writing",
+   "title": "Advantages and disadvantages: cashless",
+   "topic": "advantages_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Paying by card or phone is becoming more common in many countries. Do the advantages of this outweigh the disadvantages? Give reasons and examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Paying by card or phone is becoming more common, and it has both advantages and disadvantages.\n\nThe main advantage is clear: cards and apps are fast, hygienic and easy to track.\n\nHowever, there are drawbacks: cash is private and works for people without banks or in a power cut.\n\nIn my opinion, the advantages outweigh the disadvantages as long as people use it sensibly. In conclusion, it is worth encouraging, but with care."
+      ],
+      "slots": [
+       [
+        "fast",
+        "convenien",
+        "quick"
+       ],
+       [
+        "fraud",
+        "secur",
+        "hack"
+       ],
+       [
+        "privacy",
+        "track",
+        "data"
+       ],
+       [
+        "elderly",
+        "bank",
+        "access"
+       ]
+      ]
+     },
+     "explanation": "Advantages and disadvantages: introduce the topic, write one paragraph on the advantages and one on the disadvantages, then say which side is stronger. Ideas you can use: fast, fraud, privacy, elderly."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-public-libraries",
+   "skill": "writing",
+   "title": "Problem and solution: public libraries",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The closure of local libraries is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "The closure of local libraries is a serious concern in many countries. Several factors are involved: free, internet, study and cost.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "free",
+        "book",
+        "borrow"
+       ],
+       [
+        "internet",
+        "computer",
+        "online"
+       ],
+       [
+        "study",
+        "quiet",
+        "space"
+       ],
+       [
+        "cost",
+        "fund",
+        "close"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: free, internet, study, cost."
+    }
+   ]
+  },
+  {
+   "id": "wr-problem-renting-buying",
+   "skill": "writing",
+   "title": "Problem and solution: renting buying",
+   "topic": "problem_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The shortage of affordable housing for young people is a growing concern in many countries. What are the main causes of this, and what can be done about it?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "The shortage of affordable housing for young people is a serious concern in many countries. Several factors are involved: secur, flexib, price and young.\n\nThere are also solutions. Governments can pass sensible laws and invest in services, schools can educate young people, and individuals can change their habits.\n\nIn conclusion, the problem is complex, but with cooperation between governments, companies and ordinary people it can be reduced."
+      ],
+      "slots": [
+       [
+        "secur",
+        "stable",
+        "invest"
+       ],
+       [
+        "flexib",
+        "move",
+        "mobility"
+       ],
+       [
+        "price",
+        "afford",
+        "mortgage"
+       ],
+       [
+        "young",
+        "income",
+        "save"
+       ]
+      ]
+     },
+     "explanation": "Problem and solution: name the causes in one paragraph and the solutions in another. Be specific: who should act, and how? Ideas you can use: secur, flexib, price, young."
+    }
+   ]
+  },
+  {
+   "id": "wr-short-shopping-online",
+   "skill": "writing",
+   "title": "Short opinion: shopping online",
+   "topic": "short_opinion",
+   "level": "B1",
+   "exams": [
+    "det",
+    "cambridge_b2_first",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In one paragraph, say whether you agree that online shopping will end traditional shops. Give one reason and one example.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 60,
+     "maxWords": 130,
+     "key": {
+      "correct": [
+       "I agree with this idea only in part. Online shopping is convenient, cheap and offers more choice. For example, many people have seen this in their own lives. However, shops give service and community, and many people like to see goods before buying. So, in my opinion, it depends on the situation."
+      ],
+      "slots": [
+       [
+        "convenien",
+        "easy",
+        "home"
+       ],
+       [
+        "price",
+        "cheap",
+        "compare"
+       ],
+       [
+        "shop",
+        "high street",
+        "community"
+       ]
+      ]
+     },
+     "explanation": "Short opinion paragraph: one sentence with your view, one reason, one example, one closing sentence. Ideas you can use: convenien, price, shop, see."
+    }
+   ]
+  },
+  {
+   "id": "wr-sum-acad-coffee",
+   "skill": "writing",
+   "title": "Summarise: The global coffee trade",
+   "topic": "summary",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency"
+   ],
+   "instructions": "Read the text, then write a summary in your own words.",
+   "passage": "Coffee is one of the most widely traded commodities in the world, yet the people who grow it often earn very little. Around twenty-five million farmers, most of them on small plots, supply the beans that are drunk in about two billion cups every day. Prices fluctuate sharply, and a poor harvest in Brazil, the largest producer, can send them soaring. Climate change adds to the uncertainty: warmer temperatures and new diseases threaten the best growing areas, and some studies predict that half of the land suited to coffee could be lost by 2050.",
+   "timeLimitSec": 600,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “The global coffee trade” and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 25,
+     "maxWords": 75,
+     "key": {
+      "correct": [
+       "Coffee is one of the most widely traded commodities in the world, yet the people who grow it often earn very little. Around twenty-five million farmers, most of them on small plots, supply the beans that are drunk in about two billion cups every day. (The key ideas of the text are: coffee, commodities, people, twenty.)"
+      ],
+      "slots": [
+       [
+        "coff",
+        "coffee"
+       ],
+       [
+        "commoditi",
+        "commodities"
+       ],
+       [
+        "peop",
+        "people"
+       ],
+       [
+        "twen",
+        "twenty"
+       ]
+      ]
+     },
+     "explanation": "Summary: give only the main ideas in your own words. Do not copy whole sentences and do not add your opinion. Check that you named the main ideas: coffee, commodities, people, twenty."
+    }
+   ]
+  },
+  {
+   "id": "wr-words-085",
+   "skill": "writing",
+   "title": "Write a sentence: project + manager",
+   "topic": "sentence_from_words",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "det",
+    "svar"
+   ],
+   "instructions": "Write one sentence.",
+   "passage": null,
+   "timeLimitSec": 120,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write ONE sentence that uses both words: “project” and “manager”. You may change the form of the words.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 5,
+     "maxWords": 40,
+     "key": {
+      "correct": [
+       "The project manager organised a meeting for the whole team."
+      ],
+      "slots": [
+       [
+        "proje",
+        "project"
+       ],
+       [
+        "manag",
+        "manager"
+       ]
+      ]
+     },
+     "explanation": "Write one correct sentence that uses both words. You may change their form. Make sure the sentence makes sense and ends with a full stop."
+    }
+   ]
+  },
+  {
+   "id": "wr-opinion-food-waste",
+   "skill": "writing",
+   "title": "Opinion essay: food waste",
+   "topic": "opinion_essay",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that supermarkets should be forced to give away unsold food. To what extent do you agree or disagree? Give reasons for your answer and include relevant examples.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 320,
+     "key": {
+      "correct": [
+       "Nowadays, many people say that supermarkets should be forced to give away unsold food. I partly agree with this view, and I would like to explain why.\n\nOn the one hand, giving food away helps hungry people and reduces waste. For example, this is something many of us notice in everyday life.\n\nOn the other hand, shops already try to cut waste, and strict rules could raise prices. For this reason, the situation is not simple.\n\nIn conclusion, I agree to some extent that supermarkets should be forced to give away unsold food, but the benefits must be balanced against the costs."
+      ],
+      "slots": [
+       [
+        "hungry",
+        "poor",
+        "charity"
+       ],
+       [
+        "waste",
+        "throw",
+        "landfill"
+       ],
+       [
+        "law",
+        "rule",
+        "force"
+       ],
+       [
+        "price",
+        "cost",
+        "business"
+       ]
+      ]
+     },
+     "explanation": "Opinion essay: say clearly in the introduction whether you agree, give two reasons with an example each, and restate your view in the conclusion. Use four paragraphs. Ideas you can use: hungry, waste, law, price."
+    }
+   ]
+  },
+  {
+   "id": "wr-graph-23-3",
+   "skill": "writing",
+   "title": "Describe the table: the percentage of women in parliament",
+   "topic": "graph_description",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "pte_academic",
+    "svar"
+   ],
+   "instructions": "Write your answer, then check it against the feedback and the model answer.",
+   "passage": "Rwanda: 2000: 14% | 2010: 16% | 2020: 20%\nSweden: 2000: 25% | 2010: 17% | 2020: 7%\nBrazil: 2000: 35% | 2010: 42% | 2020: 49%\nJapan: 2000: 23% | 2010: 29% | 2020: 32%",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "The table shows the percentage of women in parliament in four countries in 2000, 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 200,
+     "key": {
+      "correct": [
+       "The table shows the percentage of women in parliament in four countries in 2000, 2010 and 2020.\n\nIn 2000, Brazil had the highest figure (35%). By 2020, Brazil was highest at 49%, while Sweden was lowest at 7%.\n\nThe biggest change was in Sweden, where the figure fell from 25% to 7%.\n\nOverall, the figures changed in different ways, and Brazil ended with the highest figure."
+      ],
+      "slots": [
+       [
+        "brazil"
+       ],
+       [
+        "sweden"
+       ],
+       [
+        "decrease",
+        "fall",
+        "fell",
+        "drop",
+        "decline",
+        "went down"
+       ],
+       [
+        "overall",
+        "in general",
+        "generally",
+        "as a whole"
+       ]
+      ]
+     },
+     "explanation": "Describe a graph or table: say what it shows, report the highest and lowest figures, describe the main changes, and finish with an overview. Do not give opinions."
+    }
+   ]
+  }
+ ]
+}

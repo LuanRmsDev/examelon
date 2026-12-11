@@ -1,6 +1,6 @@
 # 13 — Exercises plan (Grammar, Vocabulary, Reading)
 
-Status: **slice 1 built, 2026-12-11**: the exercise engine, Grammar and Vocabulary. Reading and Writing follow on the same engine (Reading) or their own (Writing). Covers GRV-01…03 (Phase 1) and the base of RDG-01…05.
+Status: **slice 1 built, 2026-12-11**: the exercise engine, Grammar and Vocabulary. **Slice 2, Reading, built the same day** (1,010 questions on 183 passages: notices, emails, workplace documents, news, academic texts with true/false/not given and matching headings, narratives and opinion, cloze texts, sentence ordering; route `ReadingRoute`, `#/reading`). **Slice 3, Writing** (1,014 tasks, 14 task types: opinion, discussion, advantages/disadvantages and problem/solution essays, short opinion, academic discussion post, personal response, article, proposal, summary of a text, table description, formal and informal letters, a sentence from two words; route `WritingRoute`, `#/writing`). Engine `WRITTEN_RESPONSE`: the learner writes, the server assesses by rules (`WritingScoring`: length 30%, content points 30%, structure 15%, linking words 15%, variety 10%) and returns feedback lines, the score and a model answer. It is not an exam grade and does not read for meaning; an AI marker can replace the rules behind the same engine later. Model answers are outlines built from the topic data, not essays by a teacher. Covers GRV-01…03 (Phase 1) and the base of RDG-01…05.
 
 ## What it is
 

@@ -1,0 +1,4468 @@
+{
+ "sets": [
+  {
+   "id": "read-cloze-science-article",
+   "skill": "reading",
+   "title": "A change in the weather",
+   "topic": "text_completion",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Climate scientists (1) ___ that extreme weather is becoming more common. Heavy rain, which used (2) ___ be rare in the region, now causes floods almost every winter. Local authorities have started to build higher walls, but residents say this is not enough, (3) ___ the walls do not protect the oldest streets. The government has promised to (4) ___ money to repair the damage, although it has not said (5) ___ the funds will arrive.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "warned to"
+      },
+      {
+       "id": "b",
+       "text": "warning"
+      },
+      {
+       "id": "c",
+       "text": "warn"
+      },
+      {
+       "id": "d",
+       "text": "warns of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Plural subject: warn."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "on"
+      },
+      {
+       "id": "b",
+       "text": "of"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Used to be."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "since"
+      },
+      {
+       "id": "b",
+       "text": "so that"
+      },
+      {
+       "id": "c",
+       "text": "although"
+      },
+      {
+       "id": "d",
+       "text": "unless"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Reason: since the walls do not protect."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "providing"
+      },
+      {
+       "id": "b",
+       "text": "provided"
+      },
+      {
+       "id": "c",
+       "text": "provide"
+      },
+      {
+       "id": "d",
+       "text": "provision"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Base verb after to."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "why"
+      },
+      {
+       "id": "b",
+       "text": "what"
+      },
+      {
+       "id": "c",
+       "text": "who"
+      },
+      {
+       "id": "d",
+       "text": "when"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "When the funds will arrive."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-business-report",
+   "skill": "reading",
+   "title": "Business report",
+   "topic": "text_completion",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Sales in the first quarter were (1) ___ than expected, mainly because of a successful new product. However, costs also rose, (2) ___ profit remained flat. The management team has (3) ___ to reduce expenses by reviewing supplier contracts. If the plan is (4) ___, the company should save around two per cent a year. A full report will be (5) ___ available next month.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "higher"
+      },
+      {
+       "id": "b",
+       "text": "high"
+      },
+      {
+       "id": "c",
+       "text": "highest"
+      },
+      {
+       "id": "d",
+       "text": "the high"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Comparative with than."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "because"
+      },
+      {
+       "id": "b",
+       "text": "unless"
+      },
+      {
+       "id": "c",
+       "text": "so"
+      },
+      {
+       "id": "d",
+       "text": "despite"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Result: so profit stayed flat."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "decision"
+      },
+      {
+       "id": "b",
+       "text": "deciding"
+      },
+      {
+       "id": "c",
+       "text": "decide"
+      },
+      {
+       "id": "d",
+       "text": "decided"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Has decided to."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "successfully"
+      },
+      {
+       "id": "b",
+       "text": "success"
+      },
+      {
+       "id": "c",
+       "text": "successful"
+      },
+      {
+       "id": "d",
+       "text": "succeed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Adjective after be."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "done"
+      },
+      {
+       "id": "b",
+       "text": "had"
+      },
+      {
+       "id": "c",
+       "text": "made"
+      },
+      {
+       "id": "d",
+       "text": "put"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Made available."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-history-article",
+   "skill": "reading",
+   "title": "The history of the bicycle",
+   "topic": "text_completion",
+   "level": "C1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The earliest bicycles, (1) ___ in the early nineteenth century, had no pedals; riders pushed themselves along with their feet. It was not (2) ___ the 1860s that pedals were added, and the result was so uncomfortable that it was nicknamed the \"boneshaker\". The invention of the chain drive, (3) ___ allowed both wheels to be the same size, made cycling far safer. By the 1890s, the bicycle had become a symbol of independence, particularly (4) ___ women, who were able to travel without relying on others. Few inventions have had such a lasting (5) ___ on everyday life.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "built"
+      },
+      {
+       "id": "b",
+       "text": "which built"
+      },
+      {
+       "id": "c",
+       "text": "to build"
+      },
+      {
+       "id": "d",
+       "text": "building"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Reduced relative clause: bicycles built."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "after"
+      },
+      {
+       "id": "b",
+       "text": "until"
+      },
+      {
+       "id": "c",
+       "text": "before"
+      },
+      {
+       "id": "d",
+       "text": "when"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It was not until."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "which"
+      },
+      {
+       "id": "b",
+       "text": "who"
+      },
+      {
+       "id": "c",
+       "text": "where"
+      },
+      {
+       "id": "d",
+       "text": "what"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Non-defining clause."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "to"
+      },
+      {
+       "id": "b",
+       "text": "on"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "with"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Particularly for women."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "influence of"
+      },
+      {
+       "id": "b",
+       "text": "impact"
+      },
+      {
+       "id": "c",
+       "text": "effect on"
+      },
+      {
+       "id": "d",
+       "text": "affect"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A lasting impact on."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-travel-blog",
+   "skill": "reading",
+   "title": "Travel blog",
+   "topic": "text_completion",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Last summer I travelled round Italy (1) ___ my brother. We (2) ___ planned to stay a week, but we liked it so much that we stayed for three. The best part was the food: I have never (3) ___ such delicious pasta! We also visited several museums, (4) ___ were free on Sundays. If I (5) ___ the chance, I would go back tomorrow.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "with"
+      },
+      {
+       "id": "b",
+       "text": "for"
+      },
+      {
+       "id": "c",
+       "text": "at"
+      },
+      {
+       "id": "d",
+       "text": "by"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Travel with someone."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "were"
+      },
+      {
+       "id": "b",
+       "text": "had"
+      },
+      {
+       "id": "c",
+       "text": "have"
+      },
+      {
+       "id": "d",
+       "text": "has"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Past perfect: had planned."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "eaten"
+      },
+      {
+       "id": "b",
+       "text": "eat"
+      },
+      {
+       "id": "c",
+       "text": "ate"
+      },
+      {
+       "id": "d",
+       "text": "eating"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Present perfect: have never eaten."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "where"
+      },
+      {
+       "id": "b",
+       "text": "who"
+      },
+      {
+       "id": "c",
+       "text": "which"
+      },
+      {
+       "id": "d",
+       "text": "what"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Relative pronoun for museums."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "have"
+      },
+      {
+       "id": "b",
+       "text": "had"
+      },
+      {
+       "id": "c",
+       "text": "would have"
+      },
+      {
+       "id": "d",
+       "text": "will have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Second conditional: if I had."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-sports-club",
+   "skill": "reading",
+   "title": "Joining a sports club",
+   "topic": "text_completion",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "My sister (1) ___ a member of a tennis club. She plays there three times (2) ___ week. The club has six courts, and there is also a café. Last month she (3) ___ a tournament and won a small prize. I'd like (4) ___ join the club, too, but it is quite expensive. Perhaps I (5) ___ ask my parents for help.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "are"
+      },
+      {
+       "id": "b",
+       "text": "be"
+      },
+      {
+       "id": "c",
+       "text": "am"
+      },
+      {
+       "id": "d",
+       "text": "is"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She is."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "one"
+      },
+      {
+       "id": "b",
+       "text": "an"
+      },
+      {
+       "id": "c",
+       "text": "the"
+      },
+      {
+       "id": "d",
+       "text": "a"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Three times a week."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "plays"
+      },
+      {
+       "id": "b",
+       "text": "played"
+      },
+      {
+       "id": "c",
+       "text": "played in"
+      },
+      {
+       "id": "d",
+       "text": "has played"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Past simple: played in."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "at"
+      },
+      {
+       "id": "b",
+       "text": "of"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Would like to join."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "am"
+      },
+      {
+       "id": "b",
+       "text": "would"
+      },
+      {
+       "id": "c",
+       "text": "do"
+      },
+      {
+       "id": "d",
+       "text": "will"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Will for a decision."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-academic-intro",
+   "skill": "reading",
+   "title": "An academic introduction",
+   "topic": "text_completion",
+   "level": "C1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The relationship between income and happiness has (1) ___ researchers for decades. Early studies suggested that happiness rises with income only up (2) ___ a certain point, beyond which extra money makes little difference. More recent work, (3) ___, challenges this view, finding that satisfaction continues to increase, albeit more slowly, even at high incomes. (4) ___ the findings are not entirely consistent, most economists agree that other factors, such as health and relationships, play a (5) ___ role.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "puzzles"
+      },
+      {
+       "id": "b",
+       "text": "puzzle"
+      },
+      {
+       "id": "c",
+       "text": "puzzling"
+      },
+      {
+       "id": "d",
+       "text": "puzzled"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Present perfect: has puzzled."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "on"
+      },
+      {
+       "id": "b",
+       "text": "by"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Up to a point."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "besides"
+      },
+      {
+       "id": "b",
+       "text": "therefore"
+      },
+      {
+       "id": "c",
+       "text": "however"
+      },
+      {
+       "id": "d",
+       "text": "moreover"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Contrast with early studies."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "Unless"
+      },
+      {
+       "id": "b",
+       "text": "Despite"
+      },
+      {
+       "id": "c",
+       "text": "Although"
+      },
+      {
+       "id": "d",
+       "text": "Because"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Concession with a clause."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "significantly"
+      },
+      {
+       "id": "b",
+       "text": "signify"
+      },
+      {
+       "id": "c",
+       "text": "significant"
+      },
+      {
+       "id": "d",
+       "text": "significance"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "An adjective before role."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-shopping-ad",
+   "skill": "reading",
+   "title": "Shopping online",
+   "topic": "text_completion",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "More and more people prefer to buy things (1) ___ the internet. It is easy because you can shop at any time, and you do not (2) ___ to leave your home. Many websites offer free delivery if you spend (3) ___ than fifty euros. However, you cannot try (4) ___ the clothes, so it is sometimes difficult to choose the right size. If you are not happy, you can usually (5) ___ the goods within thirty days.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "by at"
+      },
+      {
+       "id": "b",
+       "text": "in"
+      },
+      {
+       "id": "c",
+       "text": "on"
+      },
+      {
+       "id": "d",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Buy on the internet."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "has"
+      },
+      {
+       "id": "b",
+       "text": "must"
+      },
+      {
+       "id": "c",
+       "text": "should"
+      },
+      {
+       "id": "d",
+       "text": "have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Do not have to."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "much"
+      },
+      {
+       "id": "b",
+       "text": "more"
+      },
+      {
+       "id": "c",
+       "text": "many"
+      },
+      {
+       "id": "d",
+       "text": "most"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Spend more than fifty euros."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "in"
+      },
+      {
+       "id": "b",
+       "text": "up"
+      },
+      {
+       "id": "c",
+       "text": "at"
+      },
+      {
+       "id": "d",
+       "text": "on"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Try on clothes."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "returned"
+      },
+      {
+       "id": "b",
+       "text": "returning"
+      },
+      {
+       "id": "c",
+       "text": "return"
+      },
+      {
+       "id": "d",
+       "text": "returns"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Base verb after can."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-museum-visit",
+   "skill": "reading",
+   "title": "A museum visit",
+   "topic": "text_completion",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The museum, (1) ___ was opened in 1920, houses one of the largest collections of ancient pottery in Europe. Visitors (2) ___ not touch the objects, but there are many interactive displays designed (3) ___ children. The guided tours, which last about an hour, (4) ___ at 11 a.m. and 2 p.m. If you plan to visit, it is worth (5) ___ in advance, because the tours are often full.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "where"
+      },
+      {
+       "id": "b",
+       "text": "which"
+      },
+      {
+       "id": "c",
+       "text": "what"
+      },
+      {
+       "id": "d",
+       "text": "who"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A thing: which."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "do"
+      },
+      {
+       "id": "b",
+       "text": "can't to"
+      },
+      {
+       "id": "c",
+       "text": "may"
+      },
+      {
+       "id": "d",
+       "text": "are not"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "May not touch."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "with"
+      },
+      {
+       "id": "b",
+       "text": "at"
+      },
+      {
+       "id": "c",
+       "text": "for"
+      },
+      {
+       "id": "d",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Designed for children."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "start"
+      },
+      {
+       "id": "b",
+       "text": "starts"
+      },
+      {
+       "id": "c",
+       "text": "starting"
+      },
+      {
+       "id": "d",
+       "text": "are starting to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Plural subject: tours start."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "be booked"
+      },
+      {
+       "id": "b",
+       "text": "booking"
+      },
+      {
+       "id": "c",
+       "text": "to book"
+      },
+      {
+       "id": "d",
+       "text": "book"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Worth + -ing."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-health-article",
+   "skill": "reading",
+   "title": "Staying healthy",
+   "topic": "text_completion",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Doctors say that regular exercise is one of the best ways (1) ___ stay healthy. You do not need to join a gym: a brisk walk of thirty minutes a day can make a (2) ___ difference. It is also important to eat a balanced diet and to (3) ___ enough sleep. People who sleep badly are more (4) ___ to catch colds. Finally, remember to drink plenty of water, especially (5) ___ the weather is hot.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "by"
+      },
+      {
+       "id": "b",
+       "text": "to"
+      },
+      {
+       "id": "c",
+       "text": "of"
+      },
+      {
+       "id": "d",
+       "text": "for"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A way to stay healthy."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "tall"
+      },
+      {
+       "id": "b",
+       "text": "big"
+      },
+      {
+       "id": "c",
+       "text": "wide"
+      },
+      {
+       "id": "d",
+       "text": "strong to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A big difference."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "get"
+      },
+      {
+       "id": "b",
+       "text": "make"
+      },
+      {
+       "id": "c",
+       "text": "do"
+      },
+      {
+       "id": "d",
+       "text": "take up"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Get enough sleep."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "possible"
+      },
+      {
+       "id": "b",
+       "text": "likely"
+      },
+      {
+       "id": "c",
+       "text": "useful"
+      },
+      {
+       "id": "d",
+       "text": "probable"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "More likely to catch colds."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "until"
+      },
+      {
+       "id": "b",
+       "text": "if only"
+      },
+      {
+       "id": "c",
+       "text": "when"
+      },
+      {
+       "id": "d",
+       "text": "in case of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "When the weather is hot."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-conference",
+   "skill": "reading",
+   "title": "Conference summary",
+   "topic": "text_completion",
+   "level": "C1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The conference, which brought together more than two hundred delegates, (1) ___ with a keynote speech on the future of work. Several speakers argued that automation need not (2) ___ job losses, provided that workers are retrained. A heated discussion followed on who should (3) ___ the cost: employers, governments or individuals. Opinions were divided, and no consensus was (4) ___. Nevertheless, delegates agreed that the issue should (5) ___ on the agenda of next year's meeting.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "kicked"
+      },
+      {
+       "id": "b",
+       "text": "began up"
+      },
+      {
+       "id": "c",
+       "text": "opened"
+      },
+      {
+       "id": "d",
+       "text": "started in"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The conference opened with."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "led up"
+      },
+      {
+       "id": "b",
+       "text": "lead"
+      },
+      {
+       "id": "c",
+       "text": "lead to"
+      },
+      {
+       "id": "d",
+       "text": "leading"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Need not lead to."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "lift"
+      },
+      {
+       "id": "b",
+       "text": "wear"
+      },
+      {
+       "id": "c",
+       "text": "bear"
+      },
+      {
+       "id": "d",
+       "text": "hold"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Bear the cost."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "reached"
+      },
+      {
+       "id": "b",
+       "text": "taken"
+      },
+      {
+       "id": "c",
+       "text": "made"
+      },
+      {
+       "id": "d",
+       "text": "arrived"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Reach a consensus."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "hold"
+      },
+      {
+       "id": "b",
+       "text": "keep"
+      },
+      {
+       "id": "c",
+       "text": "remain"
+      },
+      {
+       "id": "d",
+       "text": "stay up"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Remain on the agenda."
+    }
+   ]
+  },
+  {
+   "id": "read-cloze-restaurant",
+   "skill": "reading",
+   "title": "Restaurant review",
+   "topic": "text_completion",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "det",
+    "toefl_ibt"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "We ate at The Olive Tree last Friday, and I would definitely (1) ___ it. The starter, a tomato soup, was (2) ___ delicious that we ordered a second bowl. The main courses were (3) ___ big, so we did not have dessert. The staff were friendly, (4) ___ the restaurant was quite noisy. Next time I will (5) ___ a table in advance.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1",
+     "options": [
+      {
+       "id": "a",
+       "text": "propose to"
+      },
+      {
+       "id": "b",
+       "text": "suggest to"
+      },
+      {
+       "id": "c",
+       "text": "advise to"
+      },
+      {
+       "id": "d",
+       "text": "recommend"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Recommend it."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2",
+     "options": [
+      {
+       "id": "a",
+       "text": "too"
+      },
+      {
+       "id": "b",
+       "text": "very much"
+      },
+      {
+       "id": "c",
+       "text": "so"
+      },
+      {
+       "id": "d",
+       "text": "such"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "So delicious that."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3",
+     "options": [
+      {
+       "id": "a",
+       "text": "quit"
+      },
+      {
+       "id": "b",
+       "text": "quiet"
+      },
+      {
+       "id": "c",
+       "text": "enough"
+      },
+      {
+       "id": "d",
+       "text": "quite"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Quite big."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4",
+     "options": [
+      {
+       "id": "a",
+       "text": "because"
+      },
+      {
+       "id": "b",
+       "text": "or"
+      },
+      {
+       "id": "c",
+       "text": "but"
+      },
+      {
+       "id": "d",
+       "text": "so"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Contrast."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5",
+     "options": [
+      {
+       "id": "a",
+       "text": "buy"
+      },
+      {
+       "id": "b",
+       "text": "book"
+      },
+      {
+       "id": "c",
+       "text": "borrow"
+      },
+      {
+       "id": "d",
+       "text": "rent"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Book a table."
+    }
+   ]
+  },
+  {
+   "id": "read-order-daily-routine",
+   "skill": "reading",
+   "title": "Order the sentences: a daily routine",
+   "topic": "sentence_order",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I get up at seven o'clock."
+      },
+      {
+       "id": "p2",
+       "text": "At five I go home."
+      },
+      {
+       "id": "p3",
+       "text": "I start work at nine."
+      },
+      {
+       "id": "p4",
+       "text": "Then I have breakfast with my family."
+      },
+      {
+       "id": "p5",
+       "text": "After that I take the bus to work."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p4",
+       "p5",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentences follow the day in time order."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Meanwhile, heat the sauce in a pan."
+      },
+      {
+       "id": "p2",
+       "text": "Cook it for ten minutes."
+      },
+      {
+       "id": "p3",
+       "text": "First, put the pasta in boiling water."
+      },
+      {
+       "id": "p4",
+       "text": "Finally, mix it with the sauce."
+      },
+      {
+       "id": "p5",
+       "text": "Then drain the pasta."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p1",
+       "p5",
+       "p4"
+      ]
+     },
+     "explanation": "The steps follow the order of cooking."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "We came home very happy."
+      },
+      {
+       "id": "p2",
+       "text": "Last year we went to Rome."
+      },
+      {
+       "id": "p3",
+       "text": "Every day we visited a different museum."
+      },
+      {
+       "id": "p4",
+       "text": "We stayed in a small hotel near the station."
+      },
+      {
+       "id": "p5",
+       "text": "In the evenings we ate in local restaurants."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p5",
+       "p1"
+      ]
+     },
+     "explanation": "A short story told in time order."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I lost my phone yesterday."
+      },
+      {
+       "id": "p2",
+       "text": "I was very relieved."
+      },
+      {
+       "id": "p3",
+       "text": "Then I asked my sister to call it."
+      },
+      {
+       "id": "p4",
+       "text": "I looked for it everywhere."
+      },
+      {
+       "id": "p5",
+       "text": "We heard it ringing in the car."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p4",
+       "p3",
+       "p5",
+       "p2"
+      ]
+     },
+     "explanation": "Events happen one after another."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I am writing to invite you to my party."
+      },
+      {
+       "id": "p2",
+       "text": "Best wishes, Ana"
+      },
+      {
+       "id": "p3",
+       "text": "It will be on Saturday at seven."
+      },
+      {
+       "id": "p4",
+       "text": "Dear Sam, I hope you are well."
+      },
+      {
+       "id": "p5",
+       "text": "Please tell me if you can come."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p3",
+       "p5",
+       "p2"
+      ]
+     },
+     "explanation": "A letter has a greeting, a reason, details and a closing."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The busiest time is lunchtime."
+      },
+      {
+       "id": "p2",
+       "text": "At first it is quiet."
+      },
+      {
+       "id": "p3",
+       "text": "The shop opens at nine."
+      },
+      {
+       "id": "p4",
+       "text": "In the evening it closes at six."
+      },
+      {
+       "id": "p5",
+       "text": "By eleven many customers arrive."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p5",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "A description in time order."
+    }
+   ]
+  },
+  {
+   "id": "read-order-process-b1",
+   "skill": "reading",
+   "title": "Order the sentences: explanations",
+   "topic": "sentence_order",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The materials are then collected by trucks."
+      },
+      {
+       "id": "p2",
+       "text": "Recycling begins when people sort their rubbish at home."
+      },
+      {
+       "id": "p3",
+       "text": "Next, they are melted or shredded."
+      },
+      {
+       "id": "p4",
+       "text": "At the factory, they are cleaned and separated."
+      },
+      {
+       "id": "p5",
+       "text": "Finally, they are made into new products."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p4",
+       "p3",
+       "p5"
+      ]
+     },
+     "explanation": "The text describes a process step by step."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "To solve the problem, experts suggest a fixed bedtime."
+      },
+      {
+       "id": "p2",
+       "text": "One reason is that they go to bed too late."
+      },
+      {
+       "id": "p3",
+       "text": "Many people find it hard to wake up early."
+      },
+      {
+       "id": "p4",
+       "text": "Within two weeks, most people feel more awake."
+      },
+      {
+       "id": "p5",
+       "text": "Another reason is the light from screens at night."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p5",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "Problem, reasons, solution, result."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The council has promised to plant trees to reduce it."
+      },
+      {
+       "id": "p2",
+       "text": "Families have been coming every weekend."
+      },
+      {
+       "id": "p3",
+       "text": "It has a playground, a lake and a café."
+      },
+      {
+       "id": "p4",
+       "text": "However, some neighbours complain about the noise."
+      },
+      {
+       "id": "p5",
+       "text": "Last month the council opened a new park."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p2",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "Introduction, details, reaction, problem, solution."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "After that, you will receive an email with a date for an interview."
+      },
+      {
+       "id": "p2",
+       "text": "If you pass, you will be offered a place."
+      },
+      {
+       "id": "p3",
+       "text": "Then fill in the online form."
+      },
+      {
+       "id": "p4",
+       "text": "To apply for the course, first read the entry requirements."
+      },
+      {
+       "id": "p5",
+       "text": "You must also upload a copy of your passport."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p3",
+       "p5",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Instructions in sequence."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Today it has more than fifty thousand visitors."
+      },
+      {
+       "id": "p2",
+       "text": "It has also made accommodation more expensive."
+      },
+      {
+       "id": "p3",
+       "text": "This growth has brought money to local businesses."
+      },
+      {
+       "id": "p4",
+       "text": "In the 1980s it began to attract visitors from abroad."
+      },
+      {
+       "id": "p5",
+       "text": "The festival started as a small local event."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p1",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "History in time order with a consequence."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "You should plant the seeds in spring."
+      },
+      {
+       "id": "p2",
+       "text": "Tomatoes are easy to grow at home."
+      },
+      {
+       "id": "p3",
+       "text": "Keep them in a warm, sunny place."
+      },
+      {
+       "id": "p4",
+       "text": "Water them regularly but do not overwater."
+      },
+      {
+       "id": "p5",
+       "text": "After about three months, you can pick the fruit."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p3",
+       "p4",
+       "p5"
+      ]
+     },
+     "explanation": "Instructions follow the growing process."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Online shopping has changed how we buy things."
+      },
+      {
+       "id": "p2",
+       "text": "Some towns have therefore started campaigns to support them."
+      },
+      {
+       "id": "p3",
+       "text": "Perhaps the best solution is to use both."
+      },
+      {
+       "id": "p4",
+       "text": "On the other hand, it can harm small local shops."
+      },
+      {
+       "id": "p5",
+       "text": "On the one hand, it is convenient and often cheaper."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p5",
+       "p4",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "Topic, advantage, disadvantage, response, conclusion."
+    }
+   ]
+  },
+  {
+   "id": "read-order-academic-b2",
+   "skill": "reading",
+   "title": "Order the sentences: academic paragraphs",
+   "topic": "sentence_order",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "As a result, millions of people moved from villages to cities."
+      },
+      {
+       "id": "p2",
+       "text": "Living conditions in the new towns were often poor."
+      },
+      {
+       "id": "p3",
+       "text": "The Industrial Revolution transformed Britain in the eighteenth century."
+      },
+      {
+       "id": "p4",
+       "text": "Reformers eventually forced the government to improve public health."
+      },
+      {
+       "id": "p5",
+       "text": "Factories replaced small workshops as the main place of work."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p5",
+       "p1",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "Cause, effect and reform in order."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The debris from this collision gradually formed the moon."
+      },
+      {
+       "id": "p2",
+       "text": "Evidence from lunar rocks supports this explanation."
+      },
+      {
+       "id": "p3",
+       "text": "According to this theory, a planet-sized object hit the early Earth."
+      },
+      {
+       "id": "p4",
+       "text": "The most widely accepted theory is the giant impact hypothesis."
+      },
+      {
+       "id": "p5",
+       "text": "Scientists have long debated the origin of the moon."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "A claim followed by the theory, its explanation and evidence."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Traffic fell by around fifteen per cent in the first year."
+      },
+      {
+       "id": "p2",
+       "text": "Critics, however, say that the charge hurts low-income drivers."
+      },
+      {
+       "id": "p3",
+       "text": "London introduced such a charge in 2003."
+      },
+      {
+       "id": "p4",
+       "text": "Many cities are struggling with traffic congestion."
+      },
+      {
+       "id": "p5",
+       "text": "One solution is to charge drivers for entering the centre."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p5",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Problem, solution, example, result, criticism."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Sleep plays a vital role in learning."
+      },
+      {
+       "id": "p2",
+       "text": "Despite this, many teenagers regularly sleep too little."
+      },
+      {
+       "id": "p3",
+       "text": "Schools could help by starting lessons later."
+      },
+      {
+       "id": "p4",
+       "text": "During sleep, the brain processes what it has experienced during the day."
+      },
+      {
+       "id": "p5",
+       "text": "Students who sleep well therefore remember more."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p4",
+       "p5",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "General statement, explanation, consequence, problem, solution."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Today most people carry a computer-phone in their pocket."
+      },
+      {
+       "id": "p2",
+       "text": "Within a decade, thousands of lines had been installed in American cities."
+      },
+      {
+       "id": "p3",
+       "text": "The invention of the telephone changed communication in the 1870s."
+      },
+      {
+       "id": "p4",
+       "text": "Alexander Graham Bell was granted the first patent in 1876."
+      },
+      {
+       "id": "p5",
+       "text": "Mobile phones then appeared in the 1980s."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p4",
+       "p2",
+       "p5",
+       "p1"
+      ]
+     },
+     "explanation": "A history in time order."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Plastic pollution is a growing environmental problem."
+      },
+      {
+       "id": "p2",
+       "text": "Several countries have therefore banned plastic bags."
+      },
+      {
+       "id": "p3",
+       "text": "Each year, millions of tonnes of plastic enter the oceans."
+      },
+      {
+       "id": "p4",
+       "text": "Marine animals often mistake plastic for food."
+      },
+      {
+       "id": "p5",
+       "text": "Individuals can also help by choosing reusable products."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p4",
+       "p2",
+       "p5"
+      ]
+     },
+     "explanation": "Problem, scale, effect, response, personal action."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Sadly, bee populations are declining in many regions."
+      },
+      {
+       "id": "p2",
+       "text": "Protecting their habitats is therefore a priority."
+      },
+      {
+       "id": "p3",
+       "text": "Without them, yields of fruit and vegetables would fall sharply."
+      },
+      {
+       "id": "p4",
+       "text": "They pollinate many of the crops we eat."
+      },
+      {
+       "id": "p5",
+       "text": "Bees are essential for agriculture."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Claim, support, consequence, problem, conclusion."
+    }
+   ]
+  },
+  {
+   "id": "read-order-c1-texts",
+   "skill": "reading",
+   "title": "Order the sentences: complex paragraphs",
+   "topic": "sentence_order",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "svar"
+   ],
+   "instructions": "Answer each question.",
+   "passage": "Put the sentences of each paragraph into the correct order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Workers now spend hours each day simply managing their inboxes."
+      },
+      {
+       "id": "p2",
+       "text": "In practice, it has multiplied the number of messages we receive."
+      },
+      {
+       "id": "p3",
+       "text": "Efficiency, it seems, depends less on tools than on how they are used."
+      },
+      {
+       "id": "p4",
+       "text": "Email, for instance, was meant to speed up communication."
+      },
+      {
+       "id": "p5",
+       "text": "It is tempting to assume that technology always saves time."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p2",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "An assumption is challenged with an example."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Nevertheless, several large manufacturers have begun pilot schemes."
+      },
+      {
+       "id": "p2",
+       "text": "Products are designed so that they can be repaired, reused or recycled."
+      },
+      {
+       "id": "p3",
+       "text": "Unlike the traditional model of take, make and dispose, it aims to keep materials in use for as long as possible."
+      },
+      {
+       "id": "p4",
+       "text": "Critics, however, point out that the model is hard to apply to complex goods such as smartphones."
+      },
+      {
+       "id": "p5",
+       "text": "The concept of a \"circular economy\" has gained popularity in recent years."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p2",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "Concept, contrast, explanation, criticism, response."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Leading questions can make this distortion even worse."
+      },
+      {
+       "id": "p2",
+       "text": "Courts have therefore started to treat such evidence with greater caution."
+      },
+      {
+       "id": "p3",
+       "text": "Memory, they argue, is not a recording but a reconstruction."
+      },
+      {
+       "id": "p4",
+       "text": "Each time we recall an event, we may unknowingly alter it."
+      },
+      {
+       "id": "p5",
+       "text": "The reliability of eyewitness testimony has long been questioned by psychologists."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p4",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Issue, explanation, mechanism, aggravating factor, result."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Such ideas were widely imitated in the decades after the war."
+      },
+      {
+       "id": "p2",
+       "text": "Few architects have influenced modern cities as profoundly as Le Corbusier."
+      },
+      {
+       "id": "p3",
+       "text": "He envisaged towns of tall buildings surrounded by open green space."
+      },
+      {
+       "id": "p4",
+       "text": "Many of the resulting estates, however, proved isolating and difficult to maintain."
+      },
+      {
+       "id": "p5",
+       "text": "Today planners tend to favour smaller, mixed-use neighbourhoods."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p1",
+       "p4",
+       "p5"
+      ]
+     },
+     "explanation": "Claim, vision, imitation, failure, current trend."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Some communities have responded by creating non-profit news sites."
+      },
+      {
+       "id": "p2",
+       "text": "Whether such ventures can survive remains an open question."
+      },
+      {
+       "id": "p3",
+       "text": "Studies suggest that corruption and waste increase when local scrutiny fades."
+      },
+      {
+       "id": "p4",
+       "text": "With fewer reporters covering town councils, officials are scrutinised less closely."
+      },
+      {
+       "id": "p5",
+       "text": "The decline of local newspapers has serious consequences for democracy."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Claim, mechanism, evidence, response, open question."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Instead of disappearing, however, painting changed direction."
+      },
+      {
+       "id": "p2",
+       "text": "Impressionism emerged within a generation."
+      },
+      {
+       "id": "p3",
+       "text": "Photography, far from killing painting, had liberated it."
+      },
+      {
+       "id": "p4",
+       "text": "Freed from the need to record reality, artists began to explore colour and emotion."
+      },
+      {
+       "id": "p5",
+       "text": "When the first photographs appeared in the 1830s, many painters feared for their profession."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p1",
+       "p4",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "Fear, contrary result, explanation, example, conclusion."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the sentences in the right order to make a paragraph.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "The idea that people use only ten per cent of their brains is a persistent myth."
+      },
+      {
+       "id": "p2",
+       "text": "Damage to almost any part of the brain has noticeable consequences."
+      },
+      {
+       "id": "p3",
+       "text": "Brain scans show activity in virtually every region over the course of a day."
+      },
+      {
+       "id": "p4",
+       "text": "The myth endures because it flatters the hope of untapped potential."
+      },
+      {
+       "id": "p5",
+       "text": "Even during sleep, many areas remain active."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p5",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "Myth, evidence, further evidence, argument, explanation of persistence."
+    }
+   ]
+  },
+  {
+   "id": "read-head-urban-farming",
+   "skill": "reading",
+   "title": "Farming in the city",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Vertical farms grow crops in stacked layers inside buildings, using artificial light and very little soil. Because they sit close to the people who eat the food, vegetables arrive fresh and transport costs are low.\n\nB. The main disadvantage is energy. Lamps and climate control use large amounts of electricity, which makes many vertical farms expensive to run and, unless powered by renewables, less green than they sound.\n\nC. Supporters say the technology is still young. Costs are falling as lights become more efficient, and farms in cities such as Singapore already supply a growing share of the local market.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Signs of progress"
+      },
+      {
+       "id": "h2",
+       "text": "A history of farming"
+      },
+      {
+       "id": "h3",
+       "text": "A comparison with outdoor farms"
+      },
+      {
+       "id": "h4",
+       "text": "A fresh and local product"
+      },
+      {
+       "id": "h5",
+       "text": "The problem of power use"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h4"
+       ],
+       [
+        "h5"
+       ],
+       [
+        "h1"
+       ]
+      ]
+     },
+     "explanation": "The headings describe the three paragraphs in order."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Vertical farms need a lot of soil.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They use very little soil."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Vertical farms are always better for the environment.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Not if powered by non-renewable energy."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Costs are falling as lights become more ___.",
+     "key": {
+      "slots": [
+       [
+        "efficient"
+       ]
+      ]
+     },
+     "explanation": "Lights are becoming more efficient."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which city is mentioned?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Tokyo"
+      },
+      {
+       "id": "b",
+       "text": "Lagos"
+      },
+      {
+       "id": "c",
+       "text": "Paris"
+      },
+      {
+       "id": "d",
+       "text": "Singapore"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Singapore."
+    }
+   ]
+  },
+  {
+   "id": "read-head-sleeping-animals",
+   "skill": "reading",
+   "title": "How animals sleep",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Dolphins and some birds sleep with only half of their brain at a time, keeping the other half awake. This allows a dolphin to keep swimming to the surface to breathe and to watch for predators.\n\nB. Other animals take the opposite approach and sleep deeply but briefly. Giraffes, for example, rarely sleep for more than thirty minutes a day in total, usually in short naps.\n\nC. In contrast, some mammals sleep for most of the day. Koalas can sleep for twenty hours, mainly because their diet of leaves provides very little energy.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Sleeping in groups"
+      },
+      {
+       "id": "h2",
+       "text": "Very little sleep"
+      },
+      {
+       "id": "h3",
+       "text": "Sleeping with half a brain"
+      },
+      {
+       "id": "h4",
+       "text": "Sleeping most of the day"
+      },
+      {
+       "id": "h5",
+       "text": "How babies sleep"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h3"
+       ],
+       [
+        "h2"
+       ],
+       [
+        "h4"
+       ]
+      ]
+     },
+     "explanation": "Each heading matches a paragraph."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Dolphins sleep with the whole brain at once.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Only half at a time."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Giraffes sleep for around twenty hours.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Koalas do; giraffes rarely exceed thirty minutes."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do koalas sleep so much?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are afraid."
+      },
+      {
+       "id": "b",
+       "text": "The climate is cold."
+      },
+      {
+       "id": "c",
+       "text": "Their food gives little energy."
+      },
+      {
+       "id": "d",
+       "text": "They hunt at night."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Leaves provide little energy."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Dolphins need to breathe at the surface.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    }
+   ]
+  },
+  {
+   "id": "read-head-museum-digital",
+   "skill": "reading",
+   "title": "Museums go digital",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Many museums now allow visitors to explore their collections online. A person in Brazil can zoom into a painting in Amsterdam in such detail that individual brushstrokes are visible.\n\nB. Some curators fear that digital access will keep people away from the real objects. Surveys, however, show the opposite: people who see an object online are more likely to visit.\n\nC. The greatest challenge is cost. Photographing and cataloguing millions of objects requires specialist equipment and staff, and smaller museums often cannot afford it.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "The history of painting"
+      },
+      {
+       "id": "h2",
+       "text": "The problem of money"
+      },
+      {
+       "id": "h3",
+       "text": "Museums and schools"
+      },
+      {
+       "id": "h4",
+       "text": "Collections available to everyone"
+      },
+      {
+       "id": "h5",
+       "text": "A surprising result"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h4"
+       ],
+       [
+        "h5"
+       ],
+       [
+        "h2"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Online visitors are less likely to visit in person.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They are more likely to visit."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Small museums can easily afford digitising.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They often cannot."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Visitors can see individual ___ in paintings.",
+     "key": {
+      "slots": [
+       [
+        "brushstrokes"
+       ]
+      ]
+     },
+     "explanation": "Individual brushstrokes are visible."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What worries some curators?",
+     "options": [
+      {
+       "id": "a",
+       "text": "That staff will leave"
+      },
+      {
+       "id": "b",
+       "text": "That people will stay away"
+      },
+      {
+       "id": "c",
+       "text": "That paintings will be stolen"
+      },
+      {
+       "id": "d",
+       "text": "That prices will rise"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They fear digital access keeps people away."
+    }
+   ]
+  },
+  {
+   "id": "read-head-city-gardens",
+   "skill": "reading",
+   "title": "Community gardens",
+   "topic": "academic_texts",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. In many cities, empty plots of land have been turned into gardens run by local residents. Neighbours grow vegetables, share tools and organise weekly work sessions.\n\nB. The benefits go beyond food. Studies show that people who take part feel less lonely, and children learn where their food comes from.\n\nC. Problems can arise when the land is needed for building. Many gardens have no legal protection, and the owners may sell the plot with little warning.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Cheap housing"
+      },
+      {
+       "id": "h2",
+       "text": "A fragile future"
+      },
+      {
+       "id": "h3",
+       "text": "The best plants to grow"
+      },
+      {
+       "id": "h4",
+       "text": "Neighbours growing food together"
+      },
+      {
+       "id": "h5",
+       "text": "More than just vegetables"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h4"
+       ],
+       [
+        "h5"
+       ],
+       [
+        "h2"
+       ]
+      ]
+     },
+     "explanation": "Matches the paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Participants tend to feel less lonely.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Studies show it."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Most gardens are protected by law.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Many have no legal protection."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Children learn where their ___ comes from.",
+     "key": {
+      "slots": [
+       [
+        "food"
+       ]
+      ]
+     },
+     "explanation": "They learn where food comes from."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What can happen if the land is needed for building?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The garden grows."
+      },
+      {
+       "id": "b",
+       "text": "The council pays."
+      },
+      {
+       "id": "c",
+       "text": "The owner may sell it."
+      },
+      {
+       "id": "d",
+       "text": "Taxes fall."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The owners may sell the plot."
+    }
+   ]
+  },
+  {
+   "id": "read-head-ocean-currents",
+   "skill": "reading",
+   "title": "Ocean currents",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Ocean currents act as a global conveyor belt, carrying warm water from the equator towards the poles and returning cold water at depth. This circulation moves enormous quantities of heat and strongly influences regional climates.\n\nB. Northern Europe is a striking case. Thanks to the warm Gulf Stream, its winters are far milder than those of Canada at the same latitude.\n\nC. Scientists are concerned that melting ice could slow the circulation. Fresh water from glaciers is less dense than salt water, and if it accumulates in the North Atlantic, it may weaken the system that drives the current.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "How fish migrate"
+      },
+      {
+       "id": "h2",
+       "text": "A system that distributes heat"
+      },
+      {
+       "id": "h3",
+       "text": "The causes of the ice age"
+      },
+      {
+       "id": "h4",
+       "text": "A possible threat"
+      },
+      {
+       "id": "h5",
+       "text": "An example of its effect"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h2"
+       ],
+       [
+        "h5"
+       ],
+       [
+        "h4"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Gulf Stream makes northern Europe's winters milder.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Fresh water is denser than salt water.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It is less dense."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What might melting ice do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Slow the circulation"
+      },
+      {
+       "id": "b",
+       "text": "Speed up the Gulf Stream"
+      },
+      {
+       "id": "c",
+       "text": "Warm Canada"
+      },
+      {
+       "id": "d",
+       "text": "Raise salt levels"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It could weaken the system."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Currents carry warm water from the equator towards the ___.",
+     "key": {
+      "slots": [
+       [
+        "poles"
+       ]
+      ]
+     },
+     "explanation": "Towards the poles."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Gulf Stream is the fastest current in the world.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "ng"
+      ]
+     },
+     "explanation": "Not stated."
+    }
+   ]
+  },
+  {
+   "id": "read-head-open-offices",
+   "skill": "reading",
+   "title": "Open-plan offices",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Open-plan offices were introduced to encourage collaboration, and they also made it cheaper to fit more workers into a given space. Architects promised that removing walls would lead to more conversations and better ideas.\n\nB. Research, however, tells a different story. A study of two companies that adopted open plans found that face-to-face interaction fell by about seventy per cent, as employees withdrew behind headphones and used email instead.\n\nC. Not everyone suffers equally. Workers who do routine tasks cope better than those who need deep concentration, which suggests that offices should offer a range of spaces to match different kinds of work.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "A more flexible solution"
+      },
+      {
+       "id": "h2",
+       "text": "The original promise"
+      },
+      {
+       "id": "h3",
+       "text": "Evidence against"
+      },
+      {
+       "id": "h4",
+       "text": "The history of email"
+      },
+      {
+       "id": "h5",
+       "text": "Rising rents"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h2"
+       ],
+       [
+        "h3"
+       ],
+       [
+        "h1"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Open plans increased face-to-face interaction in the study.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It fell by seventy per cent."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Open plans were cheaper for companies.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "They fit more workers into a space."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do the findings suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Offices should provide different spaces"
+      },
+      {
+       "id": "b",
+       "text": "Email should be banned"
+      },
+      {
+       "id": "c",
+       "text": "Walls should return everywhere"
+      },
+      {
+       "id": "d",
+       "text": "Headphones are harmful"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A range of spaces matches different work."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "People used headphones and sent ___ instead.",
+     "key": {
+      "slots": [
+       [
+        "email"
+       ]
+      ]
+     },
+     "explanation": "They used email instead."
+    }
+   ]
+  },
+  {
+   "id": "read-head-renaissance",
+   "skill": "reading",
+   "title": "The Renaissance",
+   "topic": "academic_texts",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. The Renaissance, which began in Italy in the fourteenth century, marked a revival of interest in classical Greek and Roman learning. Scholars rediscovered ancient texts, and artists studied Roman sculpture and architecture.\n\nB. Wealthy families such as the Medici played a crucial role by paying for art and scholarship. Their patronage allowed painters, sculptors and thinkers to work full time on ambitious projects.\n\nC. The movement soon spread north. By the sixteenth century, ideas from Italy had inspired writers and artists in England, France and the Netherlands, and the printing press helped them travel.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Money behind the arts"
+      },
+      {
+       "id": "h2",
+       "text": "Wars between cities"
+      },
+      {
+       "id": "h3",
+       "text": "A return to ancient ideas"
+      },
+      {
+       "id": "h4",
+       "text": "Spread across Europe"
+      },
+      {
+       "id": "h5",
+       "text": "The decline of trade"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h3"
+       ],
+       [
+        "h1"
+       ],
+       [
+        "h4"
+       ]
+      ]
+     },
+     "explanation": "Matches the paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Renaissance began in France.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It began in Italy."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Medici family paid for art.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Patronage is described."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The ___ helped ideas to travel.",
+     "key": {
+      "slots": [
+       [
+        "printing press"
+       ]
+      ]
+     },
+     "explanation": "The printing press helped them."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "In which century did the Renaissance begin?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The tenth"
+      },
+      {
+       "id": "b",
+       "text": "The fourteenth"
+      },
+      {
+       "id": "c",
+       "text": "The twentieth"
+      },
+      {
+       "id": "d",
+       "text": "The seventeenth"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The fourteenth century."
+    }
+   ]
+  },
+  {
+   "id": "read-head-volunteering",
+   "skill": "reading",
+   "title": "Why people volunteer",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Every year millions of people give their time to charities. Some help in shops, others serve meals to people without homes, and some walk dogs at animal shelters.\n\nB. Volunteers often say that they gain as much as they give. Many learn new skills, meet new friends, and find that helping others makes them feel happier.\n\nC. For employers, voluntary work can also be valuable. Managers say that people who have volunteered often show more confidence and better teamwork.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Different ways to help"
+      },
+      {
+       "id": "h2",
+       "text": "Benefits for the volunteer"
+      },
+      {
+       "id": "h3",
+       "text": "A history of shops"
+      },
+      {
+       "id": "h4",
+       "text": "What employers think"
+      },
+      {
+       "id": "h5",
+       "text": "Where charities get money"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h1"
+       ],
+       [
+        "h2"
+       ],
+       [
+        "h4"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Volunteers only help in shops.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They do many kinds of work."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Employers dislike voluntary experience.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They value it."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Volunteers often learn new ___.",
+     "key": {
+      "slots": [
+       [
+        "skills"
+       ]
+      ]
+     },
+     "explanation": "They learn new skills."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do volunteers often say?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They gain as much as they give."
+      },
+      {
+       "id": "b",
+       "text": "They want more money."
+      },
+      {
+       "id": "c",
+       "text": "They are paid well."
+      },
+      {
+       "id": "d",
+       "text": "They are tired."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They gain as much as they give."
+    }
+   ]
+  },
+  {
+   "id": "read-head-first-aid",
+   "skill": "reading",
+   "title": "Learning first aid",
+   "topic": "news_and_features",
+   "level": "B1",
+   "exams": [
+    "ielts_general",
+    "ielts_academic",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. Accidents can happen anywhere, and knowing what to do in the first few minutes can save a life. Many people, however, say they would not know how to help.\n\nB. First aid courses are short and inexpensive. In one day, you can learn how to stop bleeding, help someone who is choking and perform chest compressions.\n\nC. Some schools now teach first aid to children as young as ten. Teachers say that the pupils take the lessons seriously and often teach their families what they have learned.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Why it matters"
+      },
+      {
+       "id": "h2",
+       "text": "Quick and cheap training"
+      },
+      {
+       "id": "h3",
+       "text": "Hospital waiting times"
+      },
+      {
+       "id": "h4",
+       "text": "Famous doctors"
+      },
+      {
+       "id": "h5",
+       "text": "Starting at school"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h1"
+       ],
+       [
+        "h2"
+       ],
+       [
+        "h5"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "First aid courses take several months.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "In one day you can learn the basics."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some schools teach children from the age of ___.",
+     "key": {
+      "slots": [
+       [
+        "ten",
+        "10"
+       ]
+      ]
+     },
+     "explanation": "Children as young as ten."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Children never share what they learn.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "They teach their families."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What can you learn in a day?",
+     "options": [
+      {
+       "id": "a",
+       "text": "How to read X-rays"
+      },
+      {
+       "id": "b",
+       "text": "How to help someone who is choking"
+      },
+      {
+       "id": "c",
+       "text": "How to drive an ambulance"
+      },
+      {
+       "id": "d",
+       "text": "How to become a nurse"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Stopping bleeding, choking, compressions."
+    }
+   ]
+  },
+  {
+   "id": "read-head-festival-guide",
+   "skill": "reading",
+   "title": "Festival guide",
+   "topic": "notices_and_ads",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "A. The main stage hosts the best-known acts, with performances from 4 p.m. until midnight. Arrive early for a good view, as the area fills quickly after sunset.\n\nB. The family zone, open until 6 p.m., offers face painting, storytelling and a petting farm. Children under twelve must be accompanied by an adult.\n\nC. Food stalls line the riverside, serving dishes from twenty countries. Vegetarian and gluten-free options are marked, and drinking water is free at all fountains.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MATCHING",
+     "prompt": "Choose the best heading for each paragraph.",
+     "options": [
+      {
+       "id": "h1",
+       "text": "Where to see the headline acts"
+      },
+      {
+       "id": "h2",
+       "text": "How to buy tickets"
+      },
+      {
+       "id": "h3",
+       "text": "Eating and drinking"
+      },
+      {
+       "id": "h4",
+       "text": "Entertainment for children"
+      },
+      {
+       "id": "h5",
+       "text": "Where to park"
+      }
+     ],
+     "slotLabels": [
+      "Paragraph A",
+      "Paragraph B",
+      "Paragraph C"
+     ],
+     "key": {
+      "slots": [
+       [
+        "h1"
+       ],
+       [
+        "h4"
+       ],
+       [
+        "h3"
+       ]
+      ]
+     },
+     "explanation": "Matches the three paragraphs."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The family zone is open until midnight.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "It closes at 6 p.m."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Drinking water is free.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "At all fountains."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who must be accompanied by an adult?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Visitors with dogs"
+      },
+      {
+       "id": "b",
+       "text": "Teenagers"
+      },
+      {
+       "id": "c",
+       "text": "Children under twelve"
+      },
+      {
+       "id": "d",
+       "text": "Everyone"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Stated in the family zone paragraph."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The food stalls serve dishes from ___ countries.",
+     "key": {
+      "slots": [
+       [
+        "twenty",
+        "20"
+       ]
+      ]
+     },
+     "explanation": "Twenty countries."
+    }
+   ]
+  }
+ ]
+}

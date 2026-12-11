@@ -78,4 +78,16 @@ class ExerciseContentTest {
         val bundle = ExerciseBundle(listOf(set(choice()), set(choice())))
         assertTrue(bundle.problems().any { "used twice" in it })
     }
+
+    private fun written(min: Int = 20, max: Int = 80, points: List<List<String>> = listOf(listOf("traffic"))) = ItemFields(
+        "q1", ExerciseEngine.WRITTEN_RESPONSE, "Write about traffic.", minWords = min, maxWords = max, maxScore = 10,
+        key = AnswerKey(correct = listOf("A model answer."), slots = points), explanation = "Tip.",
+    )
+
+    @Test fun aWrittenResponseNeedsAWordRangeContentPointsAndAModelAnswer() {
+        assertEquals(emptyList(), problems(set(written(), skill = "writing")))
+        assertTrue(problems(set(written(min = 100, max = 50), skill = "writing")).any { "word range" in it })
+        assertTrue(problems(set(written(points = emptyList()), skill = "writing")).any { "content points" in it })
+        assertTrue(problems(set(choice().let { ItemFields(it.id, it.engine, it.prompt, it.options, minWords = 10, key = it.key, explanation = it.explanation) })).any { "word range" in it })
+    }
 }

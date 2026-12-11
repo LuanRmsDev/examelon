@@ -1,0 +1,1254 @@
+{
+ "sets": [
+  {
+   "id": "read-narr-lighthouse",
+   "skill": "reading",
+   "title": "The lighthouse keeper",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Tomas had lived alone on the island for eleven years, and in all that time he had never grown tired of the sea. Each evening he climbed the hundred and twelve steps to the lamp, polished the glass and waited for the dark. The mainland authorities had often suggested that the light could be run by machines, but Tomas always replied that a machine could not notice when a storm was coming. On the night the fishing boats failed to return, he lit the lamp an hour early and stayed beside it until morning, long after his legs had gone numb.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does Tomas oppose using machines?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They break often."
+      },
+      {
+       "id": "b",
+       "text": "They are noisy."
+      },
+      {
+       "id": "c",
+       "text": "They are too expensive."
+      },
+      {
+       "id": "d",
+       "text": "He thinks they cannot sense a storm."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says a machine cannot notice a storm coming."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Tomas has lived on the island for eleven years.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "He lit the lamp late on the night of the storm.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "He lit it an hour early."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"numb\" suggest about his legs?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They were wet."
+      },
+      {
+       "id": "b",
+       "text": "They were strong."
+      },
+      {
+       "id": "c",
+       "text": "He could not feel them."
+      },
+      {
+       "id": "d",
+       "text": "They were hurting badly."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Numb means without feeling."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "He climbed ___ steps to the lamp.",
+     "key": {
+      "slots": [
+       [
+        "112",
+        "one hundred and twelve"
+       ]
+      ]
+     },
+     "explanation": "A hundred and twelve steps."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's attitude to Tomas?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Admiring"
+      },
+      {
+       "id": "b",
+       "text": "Amused"
+      },
+      {
+       "id": "c",
+       "text": "Critical"
+      },
+      {
+       "id": "d",
+       "text": "Indifferent"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "His dedication is shown positively."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-train-journey",
+   "skill": "reading",
+   "title": "A train journey",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "The train was already moving when Ellie found her seat, and she realised with dismay that she had left her phone charger in the taxi. Opposite her, an elderly man was solving a crossword with an air of serene concentration. \"Seven letters,\" he murmured, apparently to himself, \"a feeling of dread.\" Ellie, who had been about to complain to the ticket inspector about the heating, found herself answering \"Anxiety,\" and the man smiled as if she had passed an exam. By the time they reached Bristol, they had finished the puzzle and exchanged life stories.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did Ellie feel at the start?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Calm"
+      },
+      {
+       "id": "b",
+       "text": "Bored"
+      },
+      {
+       "id": "c",
+       "text": "Delighted"
+      },
+      {
+       "id": "d",
+       "text": "Annoyed and worried"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She felt dismay about the charger."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Ellie lost her ticket.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "She lost her phone charger."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What happened when the man asked about the crossword?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ellie ignored him."
+      },
+      {
+       "id": "b",
+       "text": "Ellie moved seats."
+      },
+      {
+       "id": "c",
+       "text": "Ellie laughed."
+      },
+      {
+       "id": "d",
+       "text": "Ellie helped with an answer."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She answered \"Anxiety\"."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Ellie was going to complain about the heating.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The man was solving a ___.",
+     "key": {
+      "slots": [
+       [
+        "crossword"
+       ]
+      ]
+     },
+     "explanation": "A crossword."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the effect of \"as if she had passed an exam\"?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It shows she had an exam."
+      },
+      {
+       "id": "b",
+       "text": "It shows she was nervous."
+      },
+      {
+       "id": "c",
+       "text": "It shows the man's pleasure."
+      },
+      {
+       "id": "d",
+       "text": "It shows he was a teacher."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He smiled with approval."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-new-school",
+   "skill": "reading",
+   "title": "The first day",
+   "topic": "narrative_and_opinion",
+   "level": "B1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Ravi's stomach felt tight as he walked through the school gates. Everyone else seemed to know exactly where to go, laughing in groups. He looked at his timetable again: Maths, Room 14. A tall girl with a green bag noticed his confused face and said, \"You're new, aren't you? I'm Chloe. Follow me.\" In the corridor she explained which teachers were strict and where to find the cheapest lunch. By break time, Ravi realised that the tight feeling had gone.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did Ravi feel at the beginning?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Nervous"
+      },
+      {
+       "id": "b",
+       "text": "Excited"
+      },
+      {
+       "id": "c",
+       "text": "Bored"
+      },
+      {
+       "id": "d",
+       "text": "Angry"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "His stomach felt tight."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did Chloe do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She took his bag."
+      },
+      {
+       "id": "b",
+       "text": "She laughed at him."
+      },
+      {
+       "id": "c",
+       "text": "She gave him lunch."
+      },
+      {
+       "id": "d",
+       "text": "She helped him find his room."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She said \"Follow me\"."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Ravi knew the school well.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "He was new."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Chloe told him about the teachers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "She explained which were strict."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Ravi's first lesson was ___.",
+     "key": {
+      "slots": [
+       [
+        "Maths"
+       ]
+      ]
+     },
+     "explanation": "Maths, Room 14."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-opinion-homework",
+   "skill": "reading",
+   "title": "Should homework be banned?",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Few topics divide parents and teachers as sharply as homework. Supporters argue that it teaches children to work independently and reinforces what they have learned in class. Opponents reply that after a full day at school, children need time to play, rest and spend with their families, and they cite research showing little benefit for primary pupils. My own view is that quantity matters less than purpose: short, interesting tasks that children can finish alone are valuable, while hours of repetitive exercises merely breed resentment.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's opinion?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Homework should be banned."
+      },
+      {
+       "id": "b",
+       "text": "Parents should do it."
+      },
+      {
+       "id": "c",
+       "text": "The purpose of homework matters more than the amount."
+      },
+      {
+       "id": "d",
+       "text": "Homework should be longer."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Quantity matters less than purpose."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Opponents say homework helps primary pupils a lot.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Research shows little benefit."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Supporters think homework builds independence.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Hours of repetitive exercises breed ___.",
+     "key": {
+      "slots": [
+       [
+        "resentment"
+       ]
+      ]
+     },
+     "explanation": "Resentment is named."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"divide\" mean here?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Count"
+      },
+      {
+       "id": "b",
+       "text": "Add"
+      },
+      {
+       "id": "c",
+       "text": "Share equally"
+      },
+      {
+       "id": "d",
+       "text": "Make people disagree"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Divide parents and teachers means split opinion."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-opinion-cars",
+   "skill": "reading",
+   "title": "Cars in city centres",
+   "topic": "narrative_and_opinion",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "It has become fashionable to call for cars to be banned from city centres, and the arguments are persuasive: cleaner air, safer streets and quieter evenings. Yet I wonder whether we are overlooking those for whom a car is not a luxury. Elderly residents, disabled people and parents with small children often have no practical alternative, and shopkeepers fear that customers will simply go elsewhere. A sensible policy, in my view, would restrict traffic gradually while improving public transport, rather than imposing a sudden ban.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer recommend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An immediate ban"
+      },
+      {
+       "id": "b",
+       "text": "More car parks"
+      },
+      {
+       "id": "c",
+       "text": "A gradual restriction with better public transport"
+      },
+      {
+       "id": "d",
+       "text": "No change"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Gradual restriction and improved transport."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The writer says there are no good arguments for a ban.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "The arguments are described as persuasive."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Shopkeepers fear losing customers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who might need a car?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Disabled people and elderly residents"
+      },
+      {
+       "id": "b",
+       "text": "Only tourists"
+      },
+      {
+       "id": "c",
+       "text": "Only shop owners"
+      },
+      {
+       "id": "d",
+       "text": "Only taxi drivers"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They may have no alternative."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "A sudden ban would be ___ according to the writer.",
+     "key": {
+      "slots": [
+       [
+        "imposed"
+       ]
+      ]
+     },
+     "explanation": "The writer prefers not to impose a sudden ban."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-r-mountain",
+   "skill": "reading",
+   "title": "The ascent",
+   "topic": "narrative_and_opinion",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "By the time they reached the ridge, the wind had risen to a pitch that made conversation impossible, and Marek, who had insisted on the route against the guide's advice, stared at the summit with an expression that was difficult to read. Was it determination or the first flicker of doubt? Ines, walking behind, decided not to ask. She had known him long enough to understand that questions merely hardened his resolve, whereas silence, in her experience, occasionally gave him room to change his mind. Ahead, the cloud began to close around the final slope.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does Ines not ask Marek a question?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She cannot hear him."
+      },
+      {
+       "id": "b",
+       "text": "She is angry."
+      },
+      {
+       "id": "c",
+       "text": "She is out of breath."
+      },
+      {
+       "id": "d",
+       "text": "She thinks questions make him more stubborn."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Questions hardened his resolve."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The guide had approved the route.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "Marek insisted against the guide's advice."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Conversation was difficult because of the wind.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "The wind made conversation impossible."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the final sentence suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The conditions are about to get worse."
+      },
+      {
+       "id": "b",
+       "text": "They have reached the top."
+      },
+      {
+       "id": "c",
+       "text": "The weather is improving."
+      },
+      {
+       "id": "d",
+       "text": "They are lost."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The cloud closes in."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Marek's expression was difficult to ___.",
+     "key": {
+      "slots": [
+       [
+        "read"
+       ]
+      ]
+     },
+     "explanation": "Difficult to read."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's attitude to Marek?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hostile"
+      },
+      {
+       "id": "b",
+       "text": "Admiring"
+      },
+      {
+       "id": "c",
+       "text": "Understanding but uneasy"
+      },
+      {
+       "id": "d",
+       "text": "Amused"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Uncertainty about his motives and risk."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-r-museum",
+   "skill": "reading",
+   "title": "The restorer",
+   "topic": "narrative_and_opinion",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "Some people find restoration painstaking; Helena found it consoling. There was a particular comfort, she thought, in working slowly on something that had survived centuries of neglect, in coaxing back a colour that someone else had chosen four hundred years earlier. Her colleagues urged her to take on the larger commissions that brought in more income, but she resisted, suspecting that speed would cost her the very quality that made the work worthwhile. In the evenings, when the gallery was empty, she often stood before the finished canvas and felt, absurdly, that it was looking back.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does Helena avoid larger commissions?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She dislikes galleries."
+      },
+      {
+       "id": "b",
+       "text": "She is too busy."
+      },
+      {
+       "id": "c",
+       "text": "They pay less."
+      },
+      {
+       "id": "d",
+       "text": "She fears rushing would spoil the work."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Speed would cost the quality."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Helena finds restoration boring.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "She finds it consoling."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The painting she works on is about four hundred years old.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "A colour chosen four hundred years earlier."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"absurdly\" suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She is certain."
+      },
+      {
+       "id": "b",
+       "text": "She is afraid."
+      },
+      {
+       "id": "c",
+       "text": "She knows the feeling is not rational."
+      },
+      {
+       "id": "d",
+       "text": "She is joking."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "It suggests an irrational feeling."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "She often stood before the finished ___ in the evenings.",
+     "key": {
+      "slots": [
+       [
+        "canvas"
+       ]
+      ]
+     },
+     "explanation": "The finished canvas."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the tone of the passage?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Angry"
+      },
+      {
+       "id": "b",
+       "text": "Reflective"
+      },
+      {
+       "id": "c",
+       "text": "Humorous"
+      },
+      {
+       "id": "d",
+       "text": "Formal"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "It is thoughtful and calm."
+    }
+   ]
+  },
+  {
+   "id": "read-narr-r-reunion",
+   "skill": "reading",
+   "title": "The reunion",
+   "topic": "narrative_and_opinion",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then answer the questions.",
+   "passage": "When the invitation arrived, Daniel's first instinct was to decline. Twenty years had passed since he had last set foot in the school hall, and he suspected that the passage of time had done little to soften the memories attached to it. Yet curiosity, that most unreliable of advisers, won in the end. He found that the faces had altered more than the room; the boys who had once seemed invincible now spoke gently about mortgages and bad backs. By the end of the evening, Daniel realised that he had been carrying a grievance against people who no longer existed.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did Daniel realise at the end?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He had no friends."
+      },
+      {
+       "id": "b",
+       "text": "He wanted to move."
+      },
+      {
+       "id": "c",
+       "text": "He disliked the hall."
+      },
+      {
+       "id": "d",
+       "text": "His grievance was against people who had changed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He had been resenting people who no longer existed."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "He accepted the invitation at once.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "false"
+      ]
+     },
+     "explanation": "He first wanted to decline."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Twenty years had passed since he was last in the hall.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "true"
+      ]
+     },
+     "explanation": "Stated."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does \"curiosity, that most unreliable of advisers\" imply?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He asks advice"
+      },
+      {
+       "id": "b",
+       "text": "Curiosity can lead one astray"
+      },
+      {
+       "id": "c",
+       "text": "He is very curious"
+      },
+      {
+       "id": "d",
+       "text": "He is old"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The phrase is ironic."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The boys now spoke gently about mortgages and bad ___.",
+     "key": {
+      "slots": [
+       [
+        "backs"
+       ]
+      ]
+     },
+     "explanation": "Mortgages and bad backs."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How had the former pupils changed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They had become famous."
+      },
+      {
+       "id": "b",
+       "text": "They had become angrier."
+      },
+      {
+       "id": "c",
+       "text": "They had moved abroad."
+      },
+      {
+       "id": "d",
+       "text": "They had become gentler."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They spoke gently."
+    }
+   ]
+  }
+ ]
+}
