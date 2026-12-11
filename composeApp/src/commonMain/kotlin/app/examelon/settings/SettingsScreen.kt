@@ -1,7 +1,8 @@
 package app.examelon.settings
 
+import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -36,13 +37,16 @@ fun SettingsScreen(state: SettingsState, onIntent: (SettingsIntent) -> Unit, onB
 @Composable
 fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, onBack: () -> Unit) {
     val c = Examelon.colors
-
+    if (state.accentOptions == null && !state.optionsFailed) {
+        LoadingScreen(onBack)
+        return
+    }
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(Space.s6),
             verticalArrangement = Arrangement.spacedBy(Space.s6),
         ) {
-            QuietAction("Back", onBack)
+            BackAction(onBack)
             Text("Settings", style = Examelon.type.heading1, color = c.ink)
 
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
@@ -57,7 +61,7 @@ fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, on
                         accents.forEach { a -> FilterChip("${a.name} (${a.count})", a.name in state.defaultAccents, true) { onIntent(SettingsIntent.ToggleAccent(a.name)) } }
                     }
                     state.optionsFailed -> Text("Couldn't load the accents. Check your connection and open Settings again.", style = Examelon.type.body, color = c.inkMuted)
-                    else -> Box(Modifier.fillMaxWidth().padding(Space.s4), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = c.brand) }
+                    else -> Unit // the whole screen shows the spinner
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s4)) {
                     QuietAction("American & British", { onIntent(SettingsIntent.UseRecommended) }, enabled = state.defaultAccents != SettingsStorage.RECOMMENDED_ACCENTS)

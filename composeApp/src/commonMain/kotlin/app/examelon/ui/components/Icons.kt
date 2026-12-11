@@ -44,6 +44,8 @@ object ExIcons {
     val Practice = ExIcon(listOf("M6.5 6.5v11", "M17.5 6.5v11", "M3.5 9.5v5", "M20.5 9.5v5", "M6.5 12h11"))
     val Profile = ExIcon(listOf("M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"), circles = listOf(Triple(12f, 8f, 4f)))
     val Chevron = ExIcon(listOf("M9 6l6 6-6 6"))
+    val ChevronLeft = ExIcon(listOf("M15 6l-6 6 6 6"))
+    val ArrowBack = ExIcon(listOf("M19 12H5", "M12 19l-7-7 7-7"))
     val Monitor = ExIcon(listOf("M12 16v4", "M8 20h8"), rects = listOf(floatArrayOf(3f, 4f, 18f, 12f, 2f)))
     val Sun = ExIcon(listOf("M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"), circles = listOf(Triple(12f, 12f, 4f)))
     val Moon = ExIcon(listOf("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"))

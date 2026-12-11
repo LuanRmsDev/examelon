@@ -1,5 +1,7 @@
 package app.examelon.listening
 
+import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.background
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -91,6 +92,10 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
     val c = Examelon.colors
     val session = state.session
     val inExam = session != null && session.mode == TestMode.EXAM && state.stage in setOf(Stage.RUNNING, Stage.SUBMITTING)
+    if (state.stage == Stage.LOADING || state.stage == Stage.STARTING || state.stage == Stage.SUBMITTING) {
+        LoadingScreen(if (state.stage == Stage.LOADING) onBack else null)
+        return
+    }
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxSize()) {
             if (inExam && session != null) {
@@ -109,10 +114,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
                 verticalArrangement = Arrangement.spacedBy(Space.s6),
             ) {
                 when (state.stage) {
-                    Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> {
-                        TopBar(onBack = if (state.stage == Stage.LOADING) onBack else null)
-                        Box(Modifier.fillMaxWidth().padding(Space.s10), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = c.brand) }
-                    }
+                    Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> Unit // drawn full screen above
                     Stage.LIST_FAILED -> {
                         TopBar(onBack)
                         Message(state.message ?: "Couldn't load the tests.")
@@ -130,7 +132,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
 @Composable
 private fun TopBar(onBack: (() -> Unit)?, trailing: String? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        if (onBack != null) QuietAction("Back", onBack) else Box {}
+        if (onBack != null) BackAction(onBack) else Box {}
         if (trailing != null) Text(trailing, style = Examelon.type.label, color = Examelon.colors.inkMuted)
     }
 }
