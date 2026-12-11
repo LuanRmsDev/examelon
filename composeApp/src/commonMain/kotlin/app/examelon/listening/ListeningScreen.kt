@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.shared.api.ListeningEngine
+import app.examelon.shared.examLabel
 import app.examelon.shared.api.ListeningPart
 import app.examelon.shared.api.ListeningQuestion
 import app.examelon.shared.api.ListeningResult
@@ -49,6 +50,7 @@ import app.examelon.ui.components.ExamHeader
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
 import app.examelon.ui.components.OptionState
+import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.components.SegmentedControl
@@ -173,6 +175,7 @@ private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
         }
         val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
         Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
+        PreparesFor(listOf(examLabel(test.exam)))
     }
 }
 

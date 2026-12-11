@@ -46,6 +46,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.audio.rememberAudioRecorder
+import app.examelon.shared.examLabels
+import app.examelon.shared.LISTEN_REPEAT_EXAMS
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipLength
 import app.examelon.shared.api.FilterOptions
@@ -53,6 +55,7 @@ import app.examelon.shared.api.Rating
 import app.examelon.shared.api.WordResult
 import app.examelon.shared.api.WordStatus
 import app.examelon.ui.components.ExamTag
+import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.AlertMark
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
@@ -117,6 +120,7 @@ fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (L
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                 Text("Listen & repeat", style = Examelon.type.heading1, color = c.ink)
                 Text("Listen, then say exactly what you heard.", style = Examelon.type.body, color = c.inkMuted)
+                PreparesFor(examLabels(LISTEN_REPEAT_EXAMS))
                 Row(Modifier.padding(top = Space.s2), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                     SkillChip(SkillKind.Listening)
                     SkillChip(SkillKind.Speaking)

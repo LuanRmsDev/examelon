@@ -36,7 +36,9 @@ import app.examelon.shared.api.SpeakingPrompt
 import app.examelon.shared.api.SpeakingTask
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import app.examelon.shared.examLabels
 import app.examelon.ui.components.ExamTag
+import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
 import app.examelon.ui.components.QuietAction
@@ -189,8 +191,10 @@ private fun PromptCard(prompt: SpeakingPrompt) {
             ExamTag(prompt.level)
         }
         Text(prompt.text, style = Examelon.type.heading3, color = c.ink)
+        PreparesFor(examLabels(prompt.exams))
     }
 }
+
 
 @Composable
 private fun Feedback(f: SpeakingFeedback) {
