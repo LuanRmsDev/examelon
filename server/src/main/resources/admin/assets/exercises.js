@@ -9,7 +9,7 @@ const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS Ge
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TOPIC = /^[a-z0-9_]{1,40}$/;
 
-export function exercisesViews({ h, api, shell, toast, dialog, select, route }) {
+export function exercisesViews({ h, api, shell, toast, dialog, select, route, runWithProgress }) {
   const label = (list, value) => (list.find(([v]) => v === value) || [value, value])[1];
   const field = (text, input, hint) => h('label', {}, text, input, hint ? h('span', { class: 'small muted', text: hint }) : null);
   const crumbs = (skill, ...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/' + skill, text: label(SKILLS, skill) }), parts.map((p) => [' / ', p]));
@@ -77,11 +77,10 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route }) 
       && (!filter.status || s.status === filter.status) && (!filter.q || (s.id + ' ' + s.title + ' ' + s.topic).toLowerCase().includes(filter.q)));
 
     async function bulk(ids, status) {
-      try {
-        // The server takes at most 500 ids a call.
-        for (let i = 0; i < ids.length; i += 500) await api('/exercises/sets/status', { method: 'POST', json: { ids: ids.slice(i, i + 500), status } });
-        toast(ids.length + ' sets are now ' + label(STATUSES, status).toLowerCase());
-      } catch (err) { toast(err.message, true); }
+      const word = label(STATUSES, status).toLowerCase();
+      const r = await runWithProgress('Setting ' + ids.length.toLocaleString() + ' sets to ' + word, ids,
+        (batch) => api('/exercises/sets/status', { method: 'POST', json: { ids: batch, status } }));
+      toast(r.failure ? r.failure : r.done.toLocaleString() + ' sets are now ' + word, !!r.failure);
       route();
     }
 

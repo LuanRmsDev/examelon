@@ -189,11 +189,11 @@ async function route() {
       else if (tab === 'test') await listeningScreens.viewTestEditor(third === 'new' ? null : third);
       else await listeningScreens.viewListening(tab === 'passages' ? 'passages' : 'tests');
     } else if (section === 'speaking') {
-      speakingScreens ||= speakingViews({ h, api, shell, toast, dialog, select, route });
+      speakingScreens ||= speakingViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'prompt') await speakingScreens.viewPromptEditor(third === 'new' ? null : third);
       else await speakingScreens.viewSpeaking();
     } else if (['grammar', 'vocabulary', 'reading', 'writing'].includes(section)) {
-      exercisesScreens ||= exercisesViews({ h, api, shell, toast, dialog, select, route });
+      exercisesScreens ||= exercisesViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'set') await exercisesScreens.viewSetEditor(section, third === 'new' ? null : third);
       else await exercisesScreens.viewExercises(section);
     } else if (section === 'listen-repeat') await viewListenRepeat(tab === 'upload' ? 'upload' : 'clips');
@@ -362,6 +362,36 @@ function dialog(title, ...content) {
   document.body.append(d);
   d.showModal();
   return d;
+}
+
+/**
+ * Runs a long job in small batches and shows it: a progress bar, "125 of 1,014", a Stop button. `send(batchIds)` does one
+ * batch. Stopping (or Esc) finishes the current batch and keeps what is done; a failed batch stops the job and says so.
+ */
+async function runWithProgress(title, ids, send, size = 25) {
+  const bar = h('progress', { max: String(ids.length), value: '0', 'aria-label': title });
+  const text = h('p', { role: 'status', text: 'Starting…' });
+  const stop = h('button', { class: 'btn', type: 'button', text: 'Stop' });
+  const close = h('button', { class: 'btn primary', type: 'submit', text: 'Close', hidden: true });
+  const d = dialog(title, bar, text, h('div', { class: 'row' }, stop, close));
+  let stopped = false;
+  stop.addEventListener('click', () => { stopped = true; stop.disabled = true; text.textContent += ' Stopping after this batch…'; });
+  let closed = false;
+  d.addEventListener('cancel', () => { stopped = true; });
+  d.addEventListener('close', () => { closed = true; stopped = true; });
+  let done = 0; let failure = null;
+  for (let i = 0; i < ids.length && !stopped; i += size) {
+    try { await send(ids.slice(i, i + size)); } catch (err) { failure = err.message; break; }
+    done = Math.min(i + size, ids.length);
+    bar.value = done;
+    text.textContent = done.toLocaleString() + ' of ' + ids.length.toLocaleString() + ' done';
+  }
+  bar.value = done;
+  text.textContent = failure ? 'Stopped at ' + done.toLocaleString() + ' of ' + ids.length.toLocaleString() + ': ' + failure
+    : stopped ? 'Stopped. ' + done.toLocaleString() + ' of ' + ids.length.toLocaleString() + ' done.' : 'All ' + ids.length.toLocaleString() + ' done.';
+  stop.hidden = true; close.hidden = false; close.focus();
+  if (!closed) await new Promise((resolve) => d.addEventListener('close', resolve));
+  return { done, failure };
 }
 
 function editDialog(clip, accents, reload) {
