@@ -6,6 +6,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,7 +38,11 @@ import app.examelon.ui.theme.Space
 fun AppSidebar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
     val c = Examelon.colors
     Row(modifier.width(241.dp).fillMaxHeight()) {
-        Column(Modifier.width(240.dp).fillMaxHeight().background(c.surface).padding(Space.s4), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
+        Column(
+            Modifier.width(240.dp).fillMaxHeight().background(c.surface)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Start))
+                .padding(Space.s4), verticalArrangement = Arrangement.spacedBy(Space.s6),
+        ) {
             ExamelonLogo(height = 28.dp, Modifier.padding(start = Space.s2, top = Space.s2))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
                 Tab.entries.forEach { tab ->

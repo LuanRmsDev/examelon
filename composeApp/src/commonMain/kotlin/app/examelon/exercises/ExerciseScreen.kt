@@ -137,7 +137,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
     }
     when {
         state.message != null && state.sets.isEmpty() -> Failed(state.message, onRetry = { onIntent(ExerciseIntent.Reload) })
-        state.loadingList && state.sets.isEmpty() -> Loading("Loading sets…")
+        (state.loadingList || !state.listLoaded) && state.sets.isEmpty() -> Loading("Loading sets…")
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
@@ -318,7 +318,7 @@ private fun fmt(v: Double) = if (v == v.toLong().toDouble()) v.toLong().toString
 
 @Composable
 private fun Loading(text: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = Space.s6), horizontalArrangement = Arrangement.spacedBy(Space.s3, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
         CircularProgressIndicator(Modifier.padding(Space.s1), color = Examelon.colors.brand)
         Text(text, style = Examelon.type.body, color = Examelon.colors.inkMuted)
     }

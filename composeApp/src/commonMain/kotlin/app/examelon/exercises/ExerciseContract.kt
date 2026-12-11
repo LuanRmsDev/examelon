@@ -21,6 +21,8 @@ data class ExerciseState(
     /** How many sets match the filters in all. */
     val total: Int = 0,
     val loadingList: Boolean = false,
+    /** False until the first page has answered (or failed), so a screen that has just opened shows a spinner, not "no sets". */
+    val listLoaded: Boolean = false,
     val canLoadMore: Boolean = false,
     val set: ExerciseSet? = null,
     /** The item on screen. */

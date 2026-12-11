@@ -1,6 +1,7 @@
 package app.examelon.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -56,7 +57,7 @@ fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, on
                         accents.forEach { a -> FilterChip("${a.name} (${a.count})", a.name in state.defaultAccents, true) { onIntent(SettingsIntent.ToggleAccent(a.name)) } }
                     }
                     state.optionsFailed -> Text("Couldn't load the accents. Check your connection and open Settings again.", style = Examelon.type.body, color = c.inkMuted)
-                    else -> Text("Loading…", style = Examelon.type.body, color = c.inkMuted)
+                    else -> Box(Modifier.fillMaxWidth().padding(Space.s4), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = c.brand) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s4)) {
                     QuietAction("American & British", { onIntent(SettingsIntent.UseRecommended) }, enabled = state.defaultAccents != SettingsStorage.RECOMMENDED_ACCENTS)

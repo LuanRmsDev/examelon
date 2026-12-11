@@ -91,11 +91,11 @@ class ExerciseViewModel(
                 val page = backend.sets(skill, s.topic, s.level, seed, offset, pageSize)
                 seed = page.seed
                 nextOffset = page.nextOffset
-                _state.update { it.copy(sets = it.sets + page.sets, total = page.total, canLoadMore = page.nextOffset != null, loadingList = false) }
+                _state.update { it.copy(sets = it.sets + page.sets, total = page.total, canLoadMore = page.nextOffset != null, loadingList = false, listLoaded = true) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {
-                _state.update { it.copy(loadingList = false, message = e.message) }
+                _state.update { it.copy(loadingList = false, listLoaded = true, message = e.message) }
             }
         }
     }
