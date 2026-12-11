@@ -31,12 +31,12 @@ Importing an id again updates it. A changed recording is stored under a new file
 
 ## Speaking prompts
 
-Speaking content is text only (`content/speaking/speaking.json`, see its README). Load it from the dashboard (**Speaking → Import speaking.json**) or with the import token:
+Speaking content is text only (the JSON files in `content/speaking/`, see its README: about 2,000 prompts in nine task types). Load it from the dashboard (**Speaking → Import**, several files at once) or with the import token:
 
 ```sh
 curl -sS -X POST "https://api.<domain>/admin/api/speaking/import" \
   -H "Authorization: Bearer $IMPORT_TOKEN" -H "Content-Type: application/json" \
-  --data-binary @content/speaking/speaking.json
+  --data-binary @content/speaking/interview-01.json   # one call per file
 ```
 
 It is all-or-nothing and idempotent; new prompts are **drafts**. Read each one on the Speaking screen of the dashboard and publish it: learners see only published prompts. Retire instead of deleting once learners have answered. Recordings are never stored; a learner can delete their answers (transcript and scores) from "My answers", and deleting the account removes them too.

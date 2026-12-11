@@ -1,0 +1,1011 @@
+{
+ "prompts": [
+  {
+   "id": "situation-shop-001",
+   "task": "situation",
+   "title": "Faulty headphones",
+   "text": "You bought a pair of headphones last week and one side has stopped working. Go back to the shop and explain the problem to the assistant. Say what you would like them to do.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-002",
+   "task": "situation",
+   "title": "Wrong size",
+   "text": "You bought a jacket online, but it is too small. Call the customer service department, explain the problem and ask what you can do.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-003",
+   "task": "situation",
+   "title": "Overcharged",
+   "text": "You notice on your receipt that you were charged twice for the same item. Speak to the cashier, explain what happened and politely ask for a refund.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-004",
+   "task": "situation",
+   "title": "Late delivery",
+   "text": "Your furniture was supposed to arrive three days ago and nobody has contacted you. Phone the company, explain how this has affected you and ask for a solution.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-005",
+   "task": "situation",
+   "title": "Damaged goods",
+   "text": "A package arrives with the contents broken. Contact the seller, describe the damage, explain why you are unhappy with their packaging and suggest what they should do.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-006",
+   "task": "situation",
+   "title": "Asking for help",
+   "text": "You cannot find the section with batteries in a big supermarket. Ask an assistant for help and explain exactly what kind of batteries you need.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-shop-007",
+   "task": "situation",
+   "title": "Comparing products",
+   "text": "A shop assistant shows you two similar laptops. Ask about the differences, say what you will use the computer for and explain which one you are leaning towards.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-001",
+   "task": "situation",
+   "title": "Missed train",
+   "text": "You missed the last train home. Go to the information desk, explain the situation and ask about other ways to get home tonight.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-002",
+   "task": "situation",
+   "title": "Lost luggage",
+   "text": "Your suitcase did not arrive at the airport. Explain the problem to the airline staff, describe the suitcase and say where you can be contacted.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-003",
+   "task": "situation",
+   "title": "Hotel problem",
+   "text": "You arrive at your hotel and the room is not the one you booked. Speak to the receptionist, explain what you expected and suggest a solution.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-004",
+   "task": "situation",
+   "title": "Flight cancelled",
+   "text": "Your flight has been cancelled and you have an important meeting tomorrow. Talk to the airline agent, explain why it is urgent and ask what options are available.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-005",
+   "task": "situation",
+   "title": "Asking directions",
+   "text": "You are in a new city and need to find the central station. Ask a passer by for directions and check that you understood the instructions.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-006",
+   "task": "situation",
+   "title": "Booking a taxi",
+   "text": "You need to be at the airport very early in the morning. Phone a taxi company, explain when and where you need to be picked up and ask about the price.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-007",
+   "task": "situation",
+   "title": "Noisy room",
+   "text": "You are staying in a hotel and cannot sleep because of noise from a party next door. Call reception, describe the problem calmly and explain what you would like them to do.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-travel-008",
+   "task": "situation",
+   "title": "Booking a ticket",
+   "text": "You want to buy two train tickets to the coast for Saturday. Speak to the ticket seller, say when you want to travel and ask about the cheapest option.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-work-001",
+   "task": "situation",
+   "title": "Asking for time off",
+   "text": "You need a day off next week to go to a family wedding. Speak to your manager, explain why you need the time and suggest how your work can be covered.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-work-002",
+   "task": "situation",
+   "title": "Running late",
+   "text": "You are going to be late for an important meeting because of a delay on the road. Phone a colleague, explain what has happened and ask them to help.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-work-003",
+   "task": "situation",
+   "title": "A difficult colleague",
+   "text": "A colleague often interrupts you in meetings. Talk to them politely, explain how it makes you feel and suggest a way to work together better.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-work-004",
+   "task": "situation",
+   "title": "A new project",
+   "text": "Your manager asks you to lead a project, but you already have a heavy workload. Respond, explain your concerns and propose how you could manage it.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-work-005",
+   "task": "situation",
+   "title": "Negotiating a deadline",
+   "text": "You have been given a deadline that you believe is unrealistic. Speak to your manager, explain the reasons and negotiate a new date that is acceptable to both of you.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-work-006",
+   "task": "situation",
+   "title": "Introducing yourself",
+   "text": "It is your first day at a new job. Introduce yourself to the team, say what you did before and mention what you hope to learn.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-work-007",
+   "task": "situation",
+   "title": "Giving feedback",
+   "text": "A colleague has asked for your opinion on a presentation that was not very clear. Give honest but friendly feedback and suggest how it could be improved.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-work-008",
+   "task": "situation",
+   "title": "Declining an offer",
+   "text": "You have been offered a promotion, but it would mean moving to another city. Thank your manager, explain why you cannot accept and ask whether other opportunities exist.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-work-009",
+   "task": "situation",
+   "title": "Taking a message",
+   "text": "Your colleague is out of the office and someone phones for them. Take a message and make sure you have the caller's name, number and reason for calling.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-work-010",
+   "task": "situation",
+   "title": "Meeting problem",
+   "text": "You arrive at a meeting room and find that another team is using it. Speak to them, explain that you have booked it and suggest a solution.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-study-001",
+   "task": "situation",
+   "title": "Asking a teacher",
+   "text": "You did not understand part of a lesson. Go to your teacher after class, explain what you did not understand and ask for help.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-study-002",
+   "task": "situation",
+   "title": "Extension request",
+   "text": "You are unable to finish an assignment by the deadline because you were ill. Speak to your teacher, explain the situation and ask for more time.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-study-003",
+   "task": "situation",
+   "title": "Group project",
+   "text": "Your group project partner has not done their part of the work. Speak to them, explain how you feel and suggest how to finish on time.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-study-004",
+   "task": "situation",
+   "title": "Choosing a course",
+   "text": "You want to join an evening course. Phone the college, ask about the days, the price and whether beginners are accepted.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-study-005",
+   "task": "situation",
+   "title": "Changing a course",
+   "text": "You are not happy with your current course and wish to change to another subject. Explain your reasons to the adviser and ask what the process would be.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-study-006",
+   "task": "situation",
+   "title": "Library problem",
+   "text": "You cannot find a book you need in the library, and the catalogue says it is available. Speak to the librarian, explain the situation and ask for help.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-study-007",
+   "task": "situation",
+   "title": "Study partner",
+   "text": "You would like to find someone to practise English with. Speak to a classmate, suggest meeting regularly and say what you would like to practise.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-study-008",
+   "task": "situation",
+   "title": "Complaining about a grade",
+   "text": "You think that the mark for your essay is lower than it should be. Politely ask your teacher to review it, explaining which points you feel were not noticed.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-home-001",
+   "task": "situation",
+   "title": "Broken heating",
+   "text": "The heating in your flat has stopped working in winter. Phone your landlord, explain the problem and ask when it can be repaired.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-home-002",
+   "task": "situation",
+   "title": "Noisy neighbours",
+   "text": "Your neighbours play loud music late at night. Knock on their door, explain how it affects you and ask them politely to change their behaviour.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-home-003",
+   "task": "situation",
+   "title": "Renting a flat",
+   "text": "You are viewing a flat to rent. Ask the owner about the rent, the bills, the neighbourhood and when you could move in.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-home-004",
+   "task": "situation",
+   "title": "Borrowing something",
+   "text": "You need a ladder to change a light bulb. Ask your neighbour if you can borrow theirs, explain why and say when you will return it.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-home-005",
+   "task": "situation",
+   "title": "Repairs dispute",
+   "text": "You have asked your landlord several times to repair a leak in the bathroom, with no result. Explain why you are frustrated and say what you will do if nothing happens.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-home-006",
+   "task": "situation",
+   "title": "Organising dinner",
+   "text": "You want to invite friends to dinner on Saturday. Phone one of them, explain the plan and ask whether they have any food they cannot eat.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-home-007",
+   "task": "situation",
+   "title": "Sharing chores",
+   "text": "You live with flatmates and the housework is not shared fairly. Suggest a plan that would make things fairer for everyone.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-health-001",
+   "task": "situation",
+   "title": "Making an appointment",
+   "text": "You have a bad toothache. Phone the dentist's office, explain the problem and ask for the earliest possible appointment.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-health-002",
+   "task": "situation",
+   "title": "At the pharmacy",
+   "text": "You have a sore throat and a cough. Explain your symptoms to the pharmacist and ask what medicine would help.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-health-003",
+   "task": "situation",
+   "title": "Describing symptoms",
+   "text": "You visit the doctor because you have felt tired and dizzy for a week. Describe your symptoms, say when they started and ask what might be causing them.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-health-004",
+   "task": "situation",
+   "title": "Cancelling an appointment",
+   "text": "You cannot go to your doctor's appointment tomorrow. Phone the surgery, explain why, and ask to arrange another time.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-health-005",
+   "task": "situation",
+   "title": "Following advice",
+   "text": "Your doctor tells you to change your diet and exercise more. Explain which changes seem difficult for you and ask for practical suggestions.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-health-006",
+   "task": "situation",
+   "title": "Joining a gym",
+   "text": "You would like to join a gym. Ask the receptionist about the price, the opening hours and whether there are classes for beginners.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-health-007",
+   "task": "situation",
+   "title": "Helping someone",
+   "text": "A friend says they are very stressed about work. Listen, show that you understand and suggest ways they could feel better.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-social-001",
+   "task": "situation",
+   "title": "Inviting a friend",
+   "text": "You want to invite a friend to the cinema this weekend. Phone them, suggest a film and a time, and agree on where to meet.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-social-002",
+   "task": "situation",
+   "title": "Turning down an invitation",
+   "text": "A colleague invites you to a party, but you cannot go. Thank them, explain why and suggest meeting another time.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-social-003",
+   "task": "situation",
+   "title": "Apologising",
+   "text": "You forgot to meet a friend at the restaurant last night. Phone them, apologise sincerely, explain what happened and offer to make up for it.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-social-004",
+   "task": "situation",
+   "title": "Organising a surprise",
+   "text": "You are organising a surprise party for a friend. Speak to another friend, explain your plan and ask for help with the arrangements.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-social-005",
+   "task": "situation",
+   "title": "Meeting someone",
+   "text": "You meet a new person at a party. Introduce yourself, ask about their job and their interests and share some information about yourself.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-social-006",
+   "task": "situation",
+   "title": "Resolving a disagreement",
+   "text": "Two of your friends have had an argument and are not speaking. Talk to one of them, show understanding and suggest ways to solve the problem.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-social-007",
+   "task": "situation",
+   "title": "Giving a compliment",
+   "text": "A friend has just cooked an excellent meal for you. Thank them, tell them what you liked and ask how they made it.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-social-008",
+   "task": "situation",
+   "title": "Making plans",
+   "text": "Your friend suggests going hiking on Sunday, but the forecast is for rain. Say what you think and suggest an alternative.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-services-001",
+   "task": "situation",
+   "title": "Opening an account",
+   "text": "You want to open a bank account. Speak to the bank clerk, explain what you need and ask what documents you must bring.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-services-002",
+   "task": "situation",
+   "title": "Lost card",
+   "text": "You cannot find your bank card and think it might be stolen. Phone the bank, explain the situation and ask what you should do.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-services-003",
+   "task": "situation",
+   "title": "Internet problem",
+   "text": "Your internet connection has not worked for two days. Phone the provider, describe the problem, explain what you have already tried and ask for a repair date.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-services-004",
+   "task": "situation",
+   "title": "At the post office",
+   "text": "You want to send a parcel abroad. Ask the clerk about the cost, how long it will take and whether you can track it.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-services-005",
+   "task": "situation",
+   "title": "Cancelling a subscription",
+   "text": "You want to cancel a monthly subscription, but the company keeps offering you discounts. Politely explain that your decision is final and ask for confirmation by email.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-services-006",
+   "task": "situation",
+   "title": "Ordering food",
+   "text": "You are phoning a restaurant to order a takeaway. Say what you would like, ask how long it will take and give your address.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-services-007",
+   "task": "situation",
+   "title": "Booking a table",
+   "text": "You are organising a dinner for eight people. Phone the restaurant, say when you need the table and ask about vegetarian dishes and a quiet area.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-services-008",
+   "task": "situation",
+   "title": "Repair shop",
+   "text": "Your laptop screen is cracked. Take it to a repair shop, explain what happened and ask about the price and how long the repair will take.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-community-001",
+   "task": "situation",
+   "title": "Reporting a problem",
+   "text": "There is a broken street light on your road. Phone the council, describe where it is and ask when it will be fixed.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-community-002",
+   "task": "situation",
+   "title": "Joining a club",
+   "text": "You want to join a local volunteer group. Ask the organiser what they do, how often they meet and what you could do to help.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-community-003",
+   "task": "situation",
+   "title": "Public meeting",
+   "text": "You are at a town meeting where a new car park is proposed. Give your opinion, explain your reasons and suggest an alternative.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  },
+  {
+   "id": "situation-community-004",
+   "task": "situation",
+   "title": "Persuading neighbours",
+   "text": "You want your neighbours to support a plan for a community garden. Explain the benefits, answer a worry about cost and ask for their help.",
+   "level": "C1",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_c1_advanced"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 60,
+   "answers": []
+  },
+  {
+   "id": "situation-community-005",
+   "task": "situation",
+   "title": "Lost pet",
+   "text": "Your cat has been missing for two days. Speak to a neighbour, describe the cat and ask them to let you know if they see it.",
+   "level": "B1",
+   "exams": [
+    "toeic_speaking",
+    "det"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 40,
+   "answers": []
+  },
+  {
+   "id": "situation-community-006",
+   "task": "situation",
+   "title": "Recycling advice",
+   "text": "A new neighbour does not know how recycling works in your area. Explain what goes in each container and when it is collected.",
+   "level": "B2",
+   "exams": [
+    "toeic_speaking",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 50,
+   "answers": []
+  }
+ ]
+}

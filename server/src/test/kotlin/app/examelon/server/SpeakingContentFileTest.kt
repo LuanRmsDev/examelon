@@ -30,11 +30,21 @@ class SpeakingContentFileTest {
     }
 
     @Test
-    fun thereAreAtLeastAThousandPromptsAcrossBothTasks() {
+    fun thereAreAtLeastAThousandPromptsAndEveryTaskTypeHasContent() {
         val prompts = files.flatMap { SpeakingBundle.parse(it.readText()).prompts }
-        assertTrue(prompts.size >= 1000, "only ${prompts.size} prompts")
-        assertTrue(prompts.count { it.task == "read_aloud" } >= 400)
-        assertTrue(prompts.count { it.task == "speak_topic" } >= 400)
-        for (level in listOf("B1", "B2", "C1")) assertTrue(prompts.count { it.level == level } >= 150, "few prompts at $level")
+        assertTrue(prompts.size >= 1_900, "only ${prompts.size} prompts")
+        val minimum = mapOf(
+            "read_aloud" to 400, "speak_topic" to 400, "interview" to 100, "cue_card" to 50, "situation" to 50,
+            "short_answer" to 200, "opposite" to 200, "sentence_build" to 100, "retell" to 30,
+        )
+        for ((task, least) in minimum) assertTrue(prompts.count { it.task == task } >= least, "few prompts for $task")
+        assertEquals(app.examelon.shared.api.SpeakingTask.entries.map { it.wire }.toSet(), minimum.keys, "a task type has no minimum here")
+        for (level in listOf("B1", "B2", "C1")) assertTrue(prompts.count { it.level == level } >= 300, "few prompts at $level")
+    }
+
+    @Test
+    fun everyPromptNamesTheExamsItHelpsWith() {
+        val prompts = files.flatMap { SpeakingBundle.parse(it.readText()).prompts }
+        assertEquals(emptyList(), prompts.filter { it.exams.isEmpty() }.map { it.id }, "prompts without exam tags")
     }
 }

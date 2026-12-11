@@ -1,0 +1,35 @@
+{
+ "prompts": [
+  {
+   "id": "interview-daily-009",
+   "task": "interview",
+   "title": "Birthdays",
+   "text": "How do you usually celebrate your birthday?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30,
+   "answers": []
+  },
+  {
+   "id": "interview-daily-010",
+   "task": "interview",
+   "title": "Learning from mistakes",
+   "text": "Tell me about a mistake that taught you something useful.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "cambridge_b2_first"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 40,
+   "answers": []
+  }
+ ]
+}

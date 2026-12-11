@@ -119,3 +119,25 @@ SpeakingAdmin.kt      admin service (like ListenRepeatAdmin)
 - Whisper on one CPU may take longer than the recording; the 90 s timeout and the busy answer are the guard. If it is too slow, limit Speak on a topic to 60 s.
 - Without an LLM, the topic feedback is mostly numbers. That is honest but thin; the LLM adapter is the next step and needs a provider decision.
 - CEFR thresholds are guesses until there is real data; the screen says "estimate".
+
+## Slice 2: more task types
+
+Added after the first slice, on the same tables, gate, import and dashboard. Chosen so each major exam has tasks that look like its own, and all of them can be scored honestly without an LLM or images.
+
+| Task | Wire name | Resembles | Scoring |
+| --- | --- | --- | --- |
+| Read aloud | `read_aloud` | PTE, Duolingo, SVAR | word match against the text, plus fluency |
+| Speak on a topic | `speak_topic` | IELTS, TOEFL, Duolingo, SVAR | fluency, vocabulary, amount |
+| Interview question | `interview` | IELTS part 1, TOEFL interview, Cambridge | as a topic, short answer time, no preparation |
+| Cue card | `cue_card` | IELTS part 2, Cambridge long turn | as a topic, 1 minute to prepare, up to 2 to speak |
+| Situation | `situation` | TOEIC Speaking, Cambridge, Duolingo | as a topic |
+| Short answer | `short_answer` | PTE, SVAR | right or wrong against accepted answers |
+| Opposites | `opposite` | SVAR | right or wrong against accepted answers |
+| Sentence build | `sentence_build` | SVAR | word match against the model sentence, plus fluency |
+| Re-tell | `retell` | PTE, SVAR | key ideas covered, fluency, vocabulary |
+
+- **Answer key.** A new `answers` column (migration V10) holds the accepted answers, the model sentence or the key ideas (`what it says :: keyword|another`). It never reaches a learner before they answer; the feedback then carries `correct` and `answerKey`.
+- **Gate.** `SpeakingContent.RULES` gives each task its word range, answer count and times. A sentence build must use exactly the words of its parts.
+- **Not built: describe an image** (PTE, Duolingo, Cambridge). It needs licensed images and somewhere to host them. Listen-and-repeat already exists as its own feature.
+- **Old apps.** A history that holds a new task type cannot be read by an app that does not know it yet (the enum is closed). Web users get the new version on the next load.
+- **Content.** About 940 prompts for the new types, original, B1 to C1 mostly (the quick drills include A2). More batches follow the same files.

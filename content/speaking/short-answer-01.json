@@ -1,0 +1,2576 @@
+{
+ "prompts": [
+  {
+   "id": "short-time-001",
+   "task": "short_answer",
+   "title": "How many days are there in a week?",
+   "text": "How many days are there in a week?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "seven",
+    "7"
+   ]
+  },
+  {
+   "id": "short-time-002",
+   "task": "short_answer",
+   "title": "How many months are there in a year?",
+   "text": "How many months are there in a year?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "twelve",
+    "12"
+   ]
+  },
+  {
+   "id": "short-time-003",
+   "task": "short_answer",
+   "title": "What day comes after Monday?",
+   "text": "What day comes after Monday?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tuesday"
+   ]
+  },
+  {
+   "id": "short-time-004",
+   "task": "short_answer",
+   "title": "What day comes before Friday?",
+   "text": "What day comes before Friday?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "thursday"
+   ]
+  },
+  {
+   "id": "short-time-005",
+   "task": "short_answer",
+   "title": "What is the first month of the year?",
+   "text": "What is the first month of the year?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "january"
+   ]
+  },
+  {
+   "id": "short-time-006",
+   "task": "short_answer",
+   "title": "What is the last month of the year?",
+   "text": "What is the last month of the year?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "december"
+   ]
+  },
+  {
+   "id": "short-time-007",
+   "task": "short_answer",
+   "title": "How many hours are there in a day?",
+   "text": "How many hours are there in a day?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "twenty four",
+    "twenty-four",
+    "24"
+   ]
+  },
+  {
+   "id": "short-time-008",
+   "task": "short_answer",
+   "title": "How many minutes are there in an hour?",
+   "text": "How many minutes are there in an hour?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sixty",
+    "60"
+   ]
+  },
+  {
+   "id": "short-time-009",
+   "task": "short_answer",
+   "title": "How many seconds are there in a minute?",
+   "text": "How many seconds are there in a minute?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sixty",
+    "60"
+   ]
+  },
+  {
+   "id": "short-time-010",
+   "task": "short_answer",
+   "title": "Which season comes after winter?",
+   "text": "Which season comes after winter?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "spring"
+   ]
+  },
+  {
+   "id": "short-time-011",
+   "task": "short_answer",
+   "title": "Which season is the hottest in most countries?",
+   "text": "Which season is the hottest in most countries?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "summer"
+   ]
+  },
+  {
+   "id": "short-time-012",
+   "task": "short_answer",
+   "title": "What do we call the day after today?",
+   "text": "What do we call the day after today?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "short-time-013",
+   "task": "short_answer",
+   "title": "What do we call the day before today?",
+   "text": "What do we call the day before today?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "yesterday"
+   ]
+  },
+  {
+   "id": "short-time-014",
+   "task": "short_answer",
+   "title": "Which two days make the weekend?",
+   "text": "Which two days make the weekend?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "saturday and sunday",
+    "saturday",
+    "sunday"
+   ]
+  },
+  {
+   "id": "short-time-015",
+   "task": "short_answer",
+   "title": "How many days are there in a leap year?",
+   "text": "How many days are there in a leap year?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "three hundred and sixty six",
+    "three hundred sixty six",
+    "366"
+   ]
+  },
+  {
+   "id": "short-time-016",
+   "task": "short_answer",
+   "title": "How many years are there in a decade?",
+   "text": "How many years are there in a decade?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ten",
+    "10"
+   ]
+  },
+  {
+   "id": "short-time-017",
+   "task": "short_answer",
+   "title": "How many years are there in a century?",
+   "text": "How many years are there in a century?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "one hundred",
+    "a hundred",
+    "100"
+   ]
+  },
+  {
+   "id": "short-time-018",
+   "task": "short_answer",
+   "title": "How many weeks are there in a year, approximately?",
+   "text": "How many weeks are there in a year, approximately?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "fifty two",
+    "fifty-two",
+    "52"
+   ]
+  },
+  {
+   "id": "short-time-019",
+   "task": "short_answer",
+   "title": "What is the shortest month of the year?",
+   "text": "What is the shortest month of the year?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "february"
+   ]
+  },
+  {
+   "id": "short-animals-001",
+   "task": "short_answer",
+   "title": "What animal says meow?",
+   "text": "What animal says meow?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "cat",
+    "a cat"
+   ]
+  },
+  {
+   "id": "short-animals-002",
+   "task": "short_answer",
+   "title": "What animal says woof?",
+   "text": "What animal says woof?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "dog",
+    "a dog"
+   ]
+  },
+  {
+   "id": "short-animals-003",
+   "task": "short_answer",
+   "title": "Which animal gives us milk?",
+   "text": "Which animal gives us milk?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "cow",
+    "a cow"
+   ]
+  },
+  {
+   "id": "short-animals-004",
+   "task": "short_answer",
+   "title": "Which animal gives us wool?",
+   "text": "Which animal gives us wool?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sheep",
+    "a sheep"
+   ]
+  },
+  {
+   "id": "short-animals-005",
+   "task": "short_answer",
+   "title": "Which bird gives us eggs for breakfast?",
+   "text": "Which bird gives us eggs for breakfast?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "chicken",
+    "a chicken",
+    "hen"
+   ]
+  },
+  {
+   "id": "short-animals-006",
+   "task": "short_answer",
+   "title": "What animal has a very long neck?",
+   "text": "What animal has a very long neck?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "giraffe",
+    "a giraffe"
+   ]
+  },
+  {
+   "id": "short-animals-007",
+   "task": "short_answer",
+   "title": "Which animal is the king of the jungle?",
+   "text": "Which animal is the king of the jungle?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "lion",
+    "a lion"
+   ]
+  },
+  {
+   "id": "short-animals-008",
+   "task": "short_answer",
+   "title": "What animal lives in water and has fins?",
+   "text": "What animal lives in water and has fins?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "fish",
+    "a fish"
+   ]
+  },
+  {
+   "id": "short-animals-009",
+   "task": "short_answer",
+   "title": "Which animal has a trunk?",
+   "text": "Which animal has a trunk?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "elephant",
+    "an elephant"
+   ]
+  },
+  {
+   "id": "short-animals-010",
+   "task": "short_answer",
+   "title": "How many legs does a dog have?",
+   "text": "How many legs does a dog have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "four",
+    "4"
+   ]
+  },
+  {
+   "id": "short-animals-011",
+   "task": "short_answer",
+   "title": "How many legs does a spider have?",
+   "text": "How many legs does a spider have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eight",
+    "8"
+   ]
+  },
+  {
+   "id": "short-animals-012",
+   "task": "short_answer",
+   "title": "How many legs does a bird have?",
+   "text": "How many legs does a bird have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "two",
+    "2"
+   ]
+  },
+  {
+   "id": "short-animals-013",
+   "task": "short_answer",
+   "title": "Which animal carries its house on its back?",
+   "text": "Which animal carries its house on its back?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "snail",
+    "a snail",
+    "turtle",
+    "tortoise"
+   ]
+  },
+  {
+   "id": "short-animals-014",
+   "task": "short_answer",
+   "title": "Which large animal is black and white and eats bamboo?",
+   "text": "Which large animal is black and white and eats bamboo?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "panda",
+    "a panda",
+    "giant panda"
+   ]
+  },
+  {
+   "id": "short-animals-015",
+   "task": "short_answer",
+   "title": "What do bees make?",
+   "text": "What do bees make?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "honey"
+   ]
+  },
+  {
+   "id": "short-animals-016",
+   "task": "short_answer",
+   "title": "What do we call a baby cat?",
+   "text": "What do we call a baby cat?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "kitten",
+    "a kitten"
+   ]
+  },
+  {
+   "id": "short-animals-017",
+   "task": "short_answer",
+   "title": "What do we call a baby dog?",
+   "text": "What do we call a baby dog?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "puppy",
+    "a puppy"
+   ]
+  },
+  {
+   "id": "short-animals-018",
+   "task": "short_answer",
+   "title": "Which mammal can fly?",
+   "text": "Which mammal can fly?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bat",
+    "a bat"
+   ]
+  },
+  {
+   "id": "short-animals-019",
+   "task": "short_answer",
+   "title": "Which sea animal has eight arms?",
+   "text": "Which sea animal has eight arms?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "octopus",
+    "an octopus"
+   ]
+  },
+  {
+   "id": "short-animals-020",
+   "task": "short_answer",
+   "title": "Which is the largest animal in the ocean?",
+   "text": "Which is the largest animal in the ocean?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "blue whale",
+    "whale",
+    "the blue whale"
+   ]
+  },
+  {
+   "id": "short-animals-021",
+   "task": "short_answer",
+   "title": "What do caterpillars turn into?",
+   "text": "What do caterpillars turn into?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "butterfly",
+    "a butterfly",
+    "butterflies",
+    "moth"
+   ]
+  },
+  {
+   "id": "short-food-001",
+   "task": "short_answer",
+   "title": "What do we use to cut bread?",
+   "text": "What do we use to cut bread?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "knife",
+    "a knife",
+    "bread knife"
+   ]
+  },
+  {
+   "id": "short-food-002",
+   "task": "short_answer",
+   "title": "What fruit is yellow and long?",
+   "text": "What fruit is yellow and long?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "banana",
+    "a banana"
+   ]
+  },
+  {
+   "id": "short-food-003",
+   "task": "short_answer",
+   "title": "What fruit is red and often grows on trees, and keeps the doctor away?",
+   "text": "What fruit is red and often grows on trees, and keeps the doctor away?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "apple",
+    "an apple"
+   ]
+  },
+  {
+   "id": "short-food-004",
+   "task": "short_answer",
+   "title": "What do you drink in the morning, made from beans, that keeps you awake?",
+   "text": "What do you drink in the morning, made from beans, that keeps you awake?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "coffee"
+   ]
+  },
+  {
+   "id": "short-food-005",
+   "task": "short_answer",
+   "title": "What do we call the first meal of the day?",
+   "text": "What do we call the first meal of the day?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "breakfast"
+   ]
+  },
+  {
+   "id": "short-food-006",
+   "task": "short_answer",
+   "title": "What do we call the meal in the middle of the day?",
+   "text": "What do we call the meal in the middle of the day?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "lunch"
+   ]
+  },
+  {
+   "id": "short-food-007",
+   "task": "short_answer",
+   "title": "Which vegetable makes people cry when they cut it?",
+   "text": "Which vegetable makes people cry when they cut it?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "onion",
+    "an onion"
+   ]
+  },
+  {
+   "id": "short-food-008",
+   "task": "short_answer",
+   "title": "What is a very cold, sweet food that you can eat in summer?",
+   "text": "What is a very cold, sweet food that you can eat in summer?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ice cream"
+   ]
+  },
+  {
+   "id": "short-food-009",
+   "task": "short_answer",
+   "title": "What do you put on bread, made from milk, which is yellow?",
+   "text": "What do you put on bread, made from milk, which is yellow?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "butter"
+   ]
+  },
+  {
+   "id": "short-food-010",
+   "task": "short_answer",
+   "title": "What colour is a ripe tomato?",
+   "text": "What colour is a ripe tomato?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "red"
+   ]
+  },
+  {
+   "id": "short-food-011",
+   "task": "short_answer",
+   "title": "What is made from grapes and is often red or white?",
+   "text": "What is made from grapes and is often red or white?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "wine"
+   ]
+  },
+  {
+   "id": "short-food-012",
+   "task": "short_answer",
+   "title": "What is the main ingredient in bread?",
+   "text": "What is the main ingredient in bread?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "flour"
+   ]
+  },
+  {
+   "id": "short-food-013",
+   "task": "short_answer",
+   "title": "Which meal do you eat in the evening?",
+   "text": "Which meal do you eat in the evening?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "dinner",
+    "supper"
+   ]
+  },
+  {
+   "id": "short-food-014",
+   "task": "short_answer",
+   "title": "What do vegetarians not eat?",
+   "text": "What do vegetarians not eat?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "meat"
+   ]
+  },
+  {
+   "id": "short-food-015",
+   "task": "short_answer",
+   "title": "What is the main ingredient of an omelette?",
+   "text": "What is the main ingredient of an omelette?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eggs",
+    "egg"
+   ]
+  },
+  {
+   "id": "short-food-016",
+   "task": "short_answer",
+   "title": "What fruit is used to make orange juice?",
+   "text": "What fruit is used to make orange juice?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "orange",
+    "oranges"
+   ]
+  },
+  {
+   "id": "short-food-017",
+   "task": "short_answer",
+   "title": "What is a person called who prepares food in a restaurant?",
+   "text": "What is a person called who prepares food in a restaurant?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "chef",
+    "a chef",
+    "cook"
+   ]
+  },
+  {
+   "id": "short-food-018",
+   "task": "short_answer",
+   "title": "What do you call food that is sold in a hurry, like burgers and chips?",
+   "text": "What do you call food that is sold in a hurry, like burgers and chips?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "fast food"
+   ]
+  },
+  {
+   "id": "short-food-019",
+   "task": "short_answer",
+   "title": "Which spice is white and put on food to make it salty?",
+   "text": "Which spice is white and put on food to make it salty?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "salt"
+   ]
+  },
+  {
+   "id": "short-body-001",
+   "task": "short_answer",
+   "title": "What do you use to see?",
+   "text": "What do you use to see?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eyes",
+    "eye",
+    "your eyes"
+   ]
+  },
+  {
+   "id": "short-body-002",
+   "task": "short_answer",
+   "title": "What do you use to hear?",
+   "text": "What do you use to hear?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ears",
+    "ear",
+    "your ears"
+   ]
+  },
+  {
+   "id": "short-body-003",
+   "task": "short_answer",
+   "title": "What do you use to smell?",
+   "text": "What do you use to smell?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "nose",
+    "your nose"
+   ]
+  },
+  {
+   "id": "short-body-004",
+   "task": "short_answer",
+   "title": "What do you use to taste food?",
+   "text": "What do you use to taste food?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tongue",
+    "your tongue",
+    "mouth"
+   ]
+  },
+  {
+   "id": "short-body-005",
+   "task": "short_answer",
+   "title": "How many fingers do you have on one hand?",
+   "text": "How many fingers do you have on one hand?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "five",
+    "5"
+   ]
+  },
+  {
+   "id": "short-body-006",
+   "task": "short_answer",
+   "title": "How many eyes do people have?",
+   "text": "How many eyes do people have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "two",
+    "2"
+   ]
+  },
+  {
+   "id": "short-body-007",
+   "task": "short_answer",
+   "title": "What do you wear on your feet?",
+   "text": "What do you wear on your feet?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "shoes",
+    "socks",
+    "boots"
+   ]
+  },
+  {
+   "id": "short-body-008",
+   "task": "short_answer",
+   "title": "Which part of the body do you use to think?",
+   "text": "Which part of the body do you use to think?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "brain",
+    "head",
+    "the brain"
+   ]
+  },
+  {
+   "id": "short-body-009",
+   "task": "short_answer",
+   "title": "What do you clean after eating, with a brush?",
+   "text": "What do you clean after eating, with a brush?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "teeth",
+    "your teeth"
+   ]
+  },
+  {
+   "id": "short-body-010",
+   "task": "short_answer",
+   "title": "Which part of the body is between the head and the shoulders?",
+   "text": "Which part of the body is between the head and the shoulders?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "neck",
+    "the neck"
+   ]
+  },
+  {
+   "id": "short-body-011",
+   "task": "short_answer",
+   "title": "Which organ pumps blood around the body?",
+   "text": "Which organ pumps blood around the body?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "heart",
+    "the heart"
+   ]
+  },
+  {
+   "id": "short-body-012",
+   "task": "short_answer",
+   "title": "Which organs do we use to breathe?",
+   "text": "Which organs do we use to breathe?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "lungs",
+    "the lungs"
+   ]
+  },
+  {
+   "id": "short-body-013",
+   "task": "short_answer",
+   "title": "What do we call the hard parts inside the body that support it?",
+   "text": "What do we call the hard parts inside the body that support it?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bones",
+    "bone",
+    "skeleton"
+   ]
+  },
+  {
+   "id": "short-body-014",
+   "task": "short_answer",
+   "title": "Which part of the leg bends in the middle?",
+   "text": "Which part of the leg bends in the middle?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "knee",
+    "the knee"
+   ]
+  },
+  {
+   "id": "short-body-015",
+   "task": "short_answer",
+   "title": "What do we call a doctor who looks after your teeth?",
+   "text": "What do we call a doctor who looks after your teeth?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "dentist",
+    "a dentist"
+   ]
+  },
+  {
+   "id": "short-body-016",
+   "task": "short_answer",
+   "title": "Where do you go when you are very ill and need treatment?",
+   "text": "Where do you go when you are very ill and need treatment?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "hospital",
+    "the hospital"
+   ]
+  },
+  {
+   "id": "short-body-017",
+   "task": "short_answer",
+   "title": "What do you take when you have a headache?",
+   "text": "What do you take when you have a headache?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "medicine",
+    "aspirin",
+    "a tablet",
+    "painkiller",
+    "tablet"
+   ]
+  },
+  {
+   "id": "short-nature-001",
+   "task": "short_answer",
+   "title": "What do you call water that falls from the clouds?",
+   "text": "What do you call water that falls from the clouds?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "rain"
+   ]
+  },
+  {
+   "id": "short-nature-002",
+   "task": "short_answer",
+   "title": "What colour is the sky on a clear day?",
+   "text": "What colour is the sky on a clear day?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "blue"
+   ]
+  },
+  {
+   "id": "short-nature-003",
+   "task": "short_answer",
+   "title": "What shines in the sky during the day?",
+   "text": "What shines in the sky during the day?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sun",
+    "the sun"
+   ]
+  },
+  {
+   "id": "short-nature-004",
+   "task": "short_answer",
+   "title": "What shines in the sky at night?",
+   "text": "What shines in the sky at night?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "moon",
+    "the moon",
+    "stars"
+   ]
+  },
+  {
+   "id": "short-nature-005",
+   "task": "short_answer",
+   "title": "What is frozen rain called when it falls softly in winter?",
+   "text": "What is frozen rain called when it falls softly in winter?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "snow"
+   ]
+  },
+  {
+   "id": "short-nature-006",
+   "task": "short_answer",
+   "title": "What is a very big area of salt water?",
+   "text": "What is a very big area of salt water?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ocean",
+    "sea",
+    "the sea",
+    "the ocean"
+   ]
+  },
+  {
+   "id": "short-nature-007",
+   "task": "short_answer",
+   "title": "What do trees have that are usually green?",
+   "text": "What do trees have that are usually green?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "leaves",
+    "leaf"
+   ]
+  },
+  {
+   "id": "short-nature-008",
+   "task": "short_answer",
+   "title": "What do we call a large mountain that can erupt?",
+   "text": "What do we call a large mountain that can erupt?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "volcano",
+    "a volcano"
+   ]
+  },
+  {
+   "id": "short-nature-009",
+   "task": "short_answer",
+   "title": "What do we call a big storm with strong winds and rain at sea?",
+   "text": "What do we call a big storm with strong winds and rain at sea?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "hurricane",
+    "a hurricane",
+    "typhoon",
+    "cyclone"
+   ]
+  },
+  {
+   "id": "short-nature-010",
+   "task": "short_answer",
+   "title": "What is a long area of water that flows to the sea?",
+   "text": "What is a long area of water that flows to the sea?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "river",
+    "a river"
+   ]
+  },
+  {
+   "id": "short-nature-011",
+   "task": "short_answer",
+   "title": "What do we call a place with very little rain and lots of sand?",
+   "text": "What do we call a place with very little rain and lots of sand?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "desert",
+    "a desert"
+   ]
+  },
+  {
+   "id": "short-nature-012",
+   "task": "short_answer",
+   "title": "Which planet do we live on?",
+   "text": "Which planet do we live on?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "earth",
+    "the earth"
+   ]
+  },
+  {
+   "id": "short-nature-013",
+   "task": "short_answer",
+   "title": "What is the name of the closest star to Earth?",
+   "text": "What is the name of the closest star to Earth?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sun",
+    "the sun"
+   ]
+  },
+  {
+   "id": "short-nature-014",
+   "task": "short_answer",
+   "title": "What do plants need from the sun to grow?",
+   "text": "What do plants need from the sun to grow?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "light",
+    "sunlight",
+    "energy"
+   ]
+  },
+  {
+   "id": "short-nature-015",
+   "task": "short_answer",
+   "title": "What do we call a hot, dry period without rain?",
+   "text": "What do we call a hot, dry period without rain?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "drought"
+   ]
+  },
+  {
+   "id": "short-nature-016",
+   "task": "short_answer",
+   "title": "What gas do humans breathe in to stay alive?",
+   "text": "What gas do humans breathe in to stay alive?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "oxygen"
+   ]
+  },
+  {
+   "id": "short-nature-017",
+   "task": "short_answer",
+   "title": "What do we call the layer of gases around the Earth?",
+   "text": "What do we call the layer of gases around the Earth?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "atmosphere",
+    "the atmosphere"
+   ]
+  },
+  {
+   "id": "short-nature-018",
+   "task": "short_answer",
+   "title": "What do we call energy from the wind?",
+   "text": "What do we call energy from the wind?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "wind power",
+    "wind energy",
+    "wind"
+   ]
+  },
+  {
+   "id": "short-geography-001",
+   "task": "short_answer",
+   "title": "Which country is famous for pizza and pasta?",
+   "text": "Which country is famous for pizza and pasta?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "italy"
+   ]
+  },
+  {
+   "id": "short-geography-002",
+   "task": "short_answer",
+   "title": "In which country is the city of Paris?",
+   "text": "In which country is the city of Paris?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "france"
+   ]
+  },
+  {
+   "id": "short-geography-003",
+   "task": "short_answer",
+   "title": "Which country is Berlin the capital of?",
+   "text": "Which country is Berlin the capital of?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "germany"
+   ]
+  },
+  {
+   "id": "short-geography-004",
+   "task": "short_answer",
+   "title": "What is the capital of Spain?",
+   "text": "What is the capital of Spain?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "madrid"
+   ]
+  },
+  {
+   "id": "short-geography-005",
+   "task": "short_answer",
+   "title": "What is the capital of Italy?",
+   "text": "What is the capital of Italy?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "rome"
+   ]
+  },
+  {
+   "id": "short-geography-006",
+   "task": "short_answer",
+   "title": "What is the capital of Japan?",
+   "text": "What is the capital of Japan?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tokyo"
+   ]
+  },
+  {
+   "id": "short-geography-007",
+   "task": "short_answer",
+   "title": "Which continent is Brazil in?",
+   "text": "Which continent is Brazil in?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "south america"
+   ]
+  },
+  {
+   "id": "short-geography-008",
+   "task": "short_answer",
+   "title": "Which continent is Egypt in?",
+   "text": "Which continent is Egypt in?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "africa"
+   ]
+  },
+  {
+   "id": "short-geography-009",
+   "task": "short_answer",
+   "title": "Which ocean is between Europe and America?",
+   "text": "Which ocean is between Europe and America?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "atlantic",
+    "the atlantic",
+    "atlantic ocean"
+   ]
+  },
+  {
+   "id": "short-geography-010",
+   "task": "short_answer",
+   "title": "What is the capital of Canada?",
+   "text": "What is the capital of Canada?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ottawa"
+   ]
+  },
+  {
+   "id": "short-geography-011",
+   "task": "short_answer",
+   "title": "What is the capital of Australia?",
+   "text": "What is the capital of Australia?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "canberra"
+   ]
+  },
+  {
+   "id": "short-geography-012",
+   "task": "short_answer",
+   "title": "What is the capital of Portugal?",
+   "text": "What is the capital of Portugal?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "lisbon"
+   ]
+  },
+  {
+   "id": "short-geography-013",
+   "task": "short_answer",
+   "title": "What is the capital of Brazil?",
+   "text": "What is the capital of Brazil?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "brasilia",
+    "brasília"
+   ]
+  },
+  {
+   "id": "short-geography-014",
+   "task": "short_answer",
+   "title": "What is the longest river in South America?",
+   "text": "What is the longest river in South America?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "amazon",
+    "the amazon",
+    "amazon river"
+   ]
+  },
+  {
+   "id": "short-geography-015",
+   "task": "short_answer",
+   "title": "What is the biggest continent in the world?",
+   "text": "What is the biggest continent in the world?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "asia"
+   ]
+  },
+  {
+   "id": "short-geography-016",
+   "task": "short_answer",
+   "title": "What is the smallest continent in the world?",
+   "text": "What is the smallest continent in the world?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "australia",
+    "oceania"
+   ]
+  },
+  {
+   "id": "short-geography-017",
+   "task": "short_answer",
+   "title": "Which country has the largest population in the world?",
+   "text": "Which country has the largest population in the world?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "india",
+    "china"
+   ]
+  },
+  {
+   "id": "short-geography-018",
+   "task": "short_answer",
+   "title": "Which mountain is the highest in the world?",
+   "text": "Which mountain is the highest in the world?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "everest",
+    "mount everest"
+   ]
+  },
+  {
+   "id": "short-geography-019",
+   "task": "short_answer",
+   "title": "Which country is famous for the Eiffel Tower?",
+   "text": "Which country is famous for the Eiffel Tower?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "france"
+   ]
+  },
+  {
+   "id": "short-geography-020",
+   "task": "short_answer",
+   "title": "What is the capital of Turkey?",
+   "text": "What is the capital of Turkey?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ankara"
+   ]
+  },
+  {
+   "id": "short-geography-021",
+   "task": "short_answer",
+   "title": "What is the capital of Switzerland?",
+   "text": "What is the capital of Switzerland?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bern",
+    "berne"
+   ]
+  },
+  {
+   "id": "short-geography-022",
+   "task": "short_answer",
+   "title": "Which sea lies between Europe and Africa?",
+   "text": "Which sea lies between Europe and Africa?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "mediterranean",
+    "the mediterranean",
+    "mediterranean sea"
+   ]
+  },
+  {
+   "id": "short-geography-023",
+   "task": "short_answer",
+   "title": "On which continent is the Sahara Desert?",
+   "text": "On which continent is the Sahara Desert?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "africa"
+   ]
+  },
+  {
+   "id": "short-school-001",
+   "task": "short_answer",
+   "title": "What do you write with on paper?",
+   "text": "What do you write with on paper?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pen",
+    "pencil",
+    "a pen",
+    "a pencil"
+   ]
+  },
+  {
+   "id": "short-school-002",
+   "task": "short_answer",
+   "title": "Where do you borrow books?",
+   "text": "Where do you borrow books?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "library",
+    "the library"
+   ]
+  },
+  {
+   "id": "short-school-003",
+   "task": "short_answer",
+   "title": "What do you use to rub out pencil mistakes?",
+   "text": "What do you use to rub out pencil mistakes?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eraser",
+    "rubber",
+    "an eraser"
+   ]
+  },
+  {
+   "id": "short-school-004",
+   "task": "short_answer",
+   "title": "What do you call the person who teaches you?",
+   "text": "What do you call the person who teaches you?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "teacher",
+    "a teacher"
+   ]
+  },
+  {
+   "id": "short-school-005",
+   "task": "short_answer",
+   "title": "What is the subject where you learn about numbers?",
+   "text": "What is the subject where you learn about numbers?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "maths",
+    "math",
+    "mathematics"
+   ]
+  },
+  {
+   "id": "short-school-006",
+   "task": "short_answer",
+   "title": "What do you carry your books in to school?",
+   "text": "What do you carry your books in to school?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bag",
+    "schoolbag",
+    "backpack",
+    "a bag",
+    "a backpack"
+   ]
+  },
+  {
+   "id": "short-school-007",
+   "task": "short_answer",
+   "title": "What is the opposite of a student?",
+   "text": "What is the opposite of a student?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "teacher",
+    "a teacher"
+   ]
+  },
+  {
+   "id": "short-school-008",
+   "task": "short_answer",
+   "title": "On what do teachers write with chalk?",
+   "text": "On what do teachers write with chalk?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "blackboard",
+    "board",
+    "the blackboard",
+    "chalkboard"
+   ]
+  },
+  {
+   "id": "short-school-009",
+   "task": "short_answer",
+   "title": "What do we call a student who has finished university with a degree?",
+   "text": "What do we call a student who has finished university with a degree?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "graduate",
+    "a graduate"
+   ]
+  },
+  {
+   "id": "short-school-010",
+   "task": "short_answer",
+   "title": "What do you call a test at the end of a course?",
+   "text": "What do you call a test at the end of a course?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "exam",
+    "an exam",
+    "final exam",
+    "examination"
+   ]
+  },
+  {
+   "id": "short-school-011",
+   "task": "short_answer",
+   "title": "What do you call the money a university student pays for a course?",
+   "text": "What do you call the money a university student pays for a course?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tuition",
+    "fees",
+    "tuition fees"
+   ]
+  },
+  {
+   "id": "short-school-012",
+   "task": "short_answer",
+   "title": "Which subject studies the past?",
+   "text": "Which subject studies the past?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "history"
+   ]
+  },
+  {
+   "id": "short-school-013",
+   "task": "short_answer",
+   "title": "Which subject studies living things like plants and animals?",
+   "text": "Which subject studies living things like plants and animals?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "biology"
+   ]
+  },
+  {
+   "id": "short-school-014",
+   "task": "short_answer",
+   "title": "What do you call a long piece of writing students must do at home?",
+   "text": "What do you call a long piece of writing students must do at home?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "homework",
+    "essay",
+    "assignment"
+   ]
+  },
+  {
+   "id": "short-school-015",
+   "task": "short_answer",
+   "title": "What do we call the break between lessons for children to play?",
+   "text": "What do we call the break between lessons for children to play?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "recess",
+    "break",
+    "playtime"
+   ]
+  },
+  {
+   "id": "short-school-016",
+   "task": "short_answer",
+   "title": "What do you call the person who is in charge of a school?",
+   "text": "What do you call the person who is in charge of a school?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "principal",
+    "headteacher",
+    "head teacher",
+    "headmaster",
+    "headmistress",
+    "the principal"
+   ]
+  },
+  {
+   "id": "short-home-001",
+   "task": "short_answer",
+   "title": "Which room do you sleep in?",
+   "text": "Which room do you sleep in?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bedroom",
+    "the bedroom"
+   ]
+  },
+  {
+   "id": "short-home-002",
+   "task": "short_answer",
+   "title": "Which room do you cook in?",
+   "text": "Which room do you cook in?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "kitchen",
+    "the kitchen"
+   ]
+  },
+  {
+   "id": "short-home-003",
+   "task": "short_answer",
+   "title": "What do you sit on at a table?",
+   "text": "What do you sit on at a table?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "chair",
+    "a chair"
+   ]
+  },
+  {
+   "id": "short-home-004",
+   "task": "short_answer",
+   "title": "What do you use to open a door?",
+   "text": "What do you use to open a door?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "key",
+    "a key",
+    "handle"
+   ]
+  },
+  {
+   "id": "short-home-005",
+   "task": "short_answer",
+   "title": "Which room has a bath or a shower?",
+   "text": "Which room has a bath or a shower?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bathroom",
+    "the bathroom"
+   ]
+  },
+  {
+   "id": "short-home-006",
+   "task": "short_answer",
+   "title": "What do you sleep in at night?",
+   "text": "What do you sleep in at night?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bed",
+    "a bed"
+   ]
+  },
+  {
+   "id": "short-home-007",
+   "task": "short_answer",
+   "title": "What do you switch on when it is dark in a room?",
+   "text": "What do you switch on when it is dark in a room?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "light",
+    "the light",
+    "lamp"
+   ]
+  },
+  {
+   "id": "short-home-008",
+   "task": "short_answer",
+   "title": "What do you use to wash plates?",
+   "text": "What do you use to wash plates?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "sink",
+    "soap",
+    "water",
+    "washing up liquid",
+    "dishwasher"
+   ]
+  },
+  {
+   "id": "short-home-009",
+   "task": "short_answer",
+   "title": "What do you look through to see outside from inside the house?",
+   "text": "What do you look through to see outside from inside the house?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "window",
+    "a window"
+   ]
+  },
+  {
+   "id": "short-home-010",
+   "task": "short_answer",
+   "title": "What do you call a person who lives next to you?",
+   "text": "What do you call a person who lives next to you?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "neighbour",
+    "neighbor",
+    "a neighbour",
+    "a neighbor"
+   ]
+  },
+  {
+   "id": "short-home-011",
+   "task": "short_answer",
+   "title": "What do you use to sweep the floor?",
+   "text": "What do you use to sweep the floor?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "broom",
+    "a broom",
+    "brush",
+    "vacuum cleaner"
+   ]
+  },
+  {
+   "id": "short-home-012",
+   "task": "short_answer",
+   "title": "What do you call a machine that keeps food cold?",
+   "text": "What do you call a machine that keeps food cold?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "fridge",
+    "refrigerator",
+    "a fridge",
+    "a refrigerator"
+   ]
+  },
+  {
+   "id": "short-home-013",
+   "task": "short_answer",
+   "title": "What do you pay every month for a flat that is not yours?",
+   "text": "What do you pay every month for a flat that is not yours?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "rent"
+   ]
+  },
+  {
+   "id": "short-home-014",
+   "task": "short_answer",
+   "title": "What is it called when you clean your whole house in spring?",
+   "text": "What is it called when you clean your whole house in spring?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "spring cleaning",
+    "spring clean"
+   ]
+  },
+  {
+   "id": "short-home-015",
+   "task": "short_answer",
+   "title": "What do you call a person who pays rent to live in a house?",
+   "text": "What do you call a person who pays rent to live in a house?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "tenant",
+    "a tenant"
+   ]
+  },
+  {
+   "id": "short-transport-001",
+   "task": "short_answer",
+   "title": "What do you ride that has two wheels and pedals?",
+   "text": "What do you ride that has two wheels and pedals?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bicycle",
+    "bike",
+    "a bicycle",
+    "a bike"
+   ]
+  },
+  {
+   "id": "short-transport-002",
+   "task": "short_answer",
+   "title": "What flies in the sky and carries passengers?",
+   "text": "What flies in the sky and carries passengers?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "plane",
+    "airplane",
+    "aeroplane",
+    "a plane"
+   ]
+  }
+ ]
+}

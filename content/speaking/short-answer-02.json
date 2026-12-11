@@ -1,0 +1,1966 @@
+{
+ "prompts": [
+  {
+   "id": "short-transport-003",
+   "task": "short_answer",
+   "title": "What runs on tracks and stops at stations?",
+   "text": "What runs on tracks and stops at stations?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "train",
+    "a train"
+   ]
+  },
+  {
+   "id": "short-transport-004",
+   "task": "short_answer",
+   "title": "What carries people on water?",
+   "text": "What carries people on water?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "boat",
+    "ship",
+    "a boat",
+    "a ship"
+   ]
+  },
+  {
+   "id": "short-transport-005",
+   "task": "short_answer",
+   "title": "What do you ride under the ground in a big city?",
+   "text": "What do you ride under the ground in a big city?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "subway",
+    "metro",
+    "underground",
+    "tube",
+    "the subway",
+    "the metro"
+   ]
+  },
+  {
+   "id": "short-transport-006",
+   "task": "short_answer",
+   "title": "What colour are traffic lights when cars must stop?",
+   "text": "What colour are traffic lights when cars must stop?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "red"
+   ]
+  },
+  {
+   "id": "short-transport-007",
+   "task": "short_answer",
+   "title": "What colour is the traffic light when you can go?",
+   "text": "What colour is the traffic light when you can go?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "green"
+   ]
+  },
+  {
+   "id": "short-transport-008",
+   "task": "short_answer",
+   "title": "Where do planes land and take off?",
+   "text": "Where do planes land and take off?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "airport",
+    "the airport",
+    "airfield",
+    "runway"
+   ]
+  },
+  {
+   "id": "short-transport-009",
+   "task": "short_answer",
+   "title": "What do you buy before you get on a train?",
+   "text": "What do you buy before you get on a train?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ticket",
+    "a ticket"
+   ]
+  },
+  {
+   "id": "short-transport-010",
+   "task": "short_answer",
+   "title": "What do you put in a car to make it go?",
+   "text": "What do you put in a car to make it go?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "petrol",
+    "fuel",
+    "gas",
+    "gasoline",
+    "diesel"
+   ]
+  },
+  {
+   "id": "short-transport-011",
+   "task": "short_answer",
+   "title": "What do you wear in a car to be safe?",
+   "text": "What do you wear in a car to be safe?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "seat belt",
+    "seatbelt",
+    "a seat belt"
+   ]
+  },
+  {
+   "id": "short-transport-012",
+   "task": "short_answer",
+   "title": "What do you call the person who flies a plane?",
+   "text": "What do you call the person who flies a plane?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pilot",
+    "a pilot"
+   ]
+  },
+  {
+   "id": "short-transport-013",
+   "task": "short_answer",
+   "title": "What do you call the place where buses stop to pick up passengers?",
+   "text": "What do you call the place where buses stop to pick up passengers?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bus stop",
+    "a bus stop",
+    "bus station"
+   ]
+  },
+  {
+   "id": "short-transport-014",
+   "task": "short_answer",
+   "title": "What is the name for the road that has no junctions and allows fast traffic?",
+   "text": "What is the name for the road that has no junctions and allows fast traffic?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "motorway",
+    "highway",
+    "freeway",
+    "expressway"
+   ]
+  },
+  {
+   "id": "short-colours-001",
+   "task": "short_answer",
+   "title": "What colour do you get when you mix blue and yellow?",
+   "text": "What colour do you get when you mix blue and yellow?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "green"
+   ]
+  },
+  {
+   "id": "short-colours-002",
+   "task": "short_answer",
+   "title": "What colour do you get when you mix red and white?",
+   "text": "What colour do you get when you mix red and white?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pink"
+   ]
+  },
+  {
+   "id": "short-colours-003",
+   "task": "short_answer",
+   "title": "What colour is a banana?",
+   "text": "What colour is a banana?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "short-colours-004",
+   "task": "short_answer",
+   "title": "What colour is snow?",
+   "text": "What colour is snow?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "white"
+   ]
+  },
+  {
+   "id": "short-colours-005",
+   "task": "short_answer",
+   "title": "What colour is the grass?",
+   "text": "What colour is the grass?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "green"
+   ]
+  },
+  {
+   "id": "short-colours-006",
+   "task": "short_answer",
+   "title": "What colour is a lemon?",
+   "text": "What colour is a lemon?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "short-colours-007",
+   "task": "short_answer",
+   "title": "What colour is chocolate?",
+   "text": "What colour is chocolate?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "brown"
+   ]
+  },
+  {
+   "id": "short-colours-008",
+   "task": "short_answer",
+   "title": "What colour are most clouds when it rains?",
+   "text": "What colour are most clouds when it rains?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "grey",
+    "gray",
+    "dark grey",
+    "dark gray"
+   ]
+  },
+  {
+   "id": "short-colours-009",
+   "task": "short_answer",
+   "title": "What colour do you get when you mix red and blue?",
+   "text": "What colour do you get when you mix red and blue?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "purple",
+    "violet"
+   ]
+  },
+  {
+   "id": "short-colours-010",
+   "task": "short_answer",
+   "title": "What colour do you get when you mix red and yellow?",
+   "text": "What colour do you get when you mix red and yellow?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "orange"
+   ]
+  },
+  {
+   "id": "short-colours-011",
+   "task": "short_answer",
+   "title": "What colours are on the flag of Italy?",
+   "text": "What colours are on the flag of Italy?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "green white and red",
+    "red white and green",
+    "green white red"
+   ]
+  },
+  {
+   "id": "short-colours-012",
+   "task": "short_answer",
+   "title": "What colour do you see at the end of a rainbow after blue?",
+   "text": "What colour do you see at the end of a rainbow after blue?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "violet",
+    "purple",
+    "indigo"
+   ]
+  },
+  {
+   "id": "short-numbers-001",
+   "task": "short_answer",
+   "title": "What is five plus five?",
+   "text": "What is five plus five?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ten",
+    "10"
+   ]
+  },
+  {
+   "id": "short-numbers-002",
+   "task": "short_answer",
+   "title": "What is ten minus three?",
+   "text": "What is ten minus three?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "seven",
+    "7"
+   ]
+  },
+  {
+   "id": "short-numbers-003",
+   "task": "short_answer",
+   "title": "What is two times four?",
+   "text": "What is two times four?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eight",
+    "8"
+   ]
+  },
+  {
+   "id": "short-numbers-004",
+   "task": "short_answer",
+   "title": "What number comes after nineteen?",
+   "text": "What number comes after nineteen?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "twenty",
+    "20"
+   ]
+  },
+  {
+   "id": "short-numbers-005",
+   "task": "short_answer",
+   "title": "What is half of ten?",
+   "text": "What is half of ten?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "five",
+    "5"
+   ]
+  },
+  {
+   "id": "short-numbers-006",
+   "task": "short_answer",
+   "title": "What number comes before one hundred?",
+   "text": "What number comes before one hundred?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ninety nine",
+    "ninety-nine",
+    "99"
+   ]
+  },
+  {
+   "id": "short-numbers-007",
+   "task": "short_answer",
+   "title": "How many sides does a triangle have?",
+   "text": "How many sides does a triangle have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "three",
+    "3"
+   ]
+  },
+  {
+   "id": "short-numbers-008",
+   "task": "short_answer",
+   "title": "How many sides does a square have?",
+   "text": "How many sides does a square have?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "four",
+    "4"
+   ]
+  },
+  {
+   "id": "short-numbers-009",
+   "task": "short_answer",
+   "title": "How many days are there in a weekend?",
+   "text": "How many days are there in a weekend?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "two",
+    "2"
+   ]
+  },
+  {
+   "id": "short-numbers-010",
+   "task": "short_answer",
+   "title": "What is twelve divided by three?",
+   "text": "What is twelve divided by three?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "four",
+    "4"
+   ]
+  },
+  {
+   "id": "short-numbers-011",
+   "task": "short_answer",
+   "title": "What is nine times nine?",
+   "text": "What is nine times nine?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eighty one",
+    "eighty-one",
+    "81"
+   ]
+  },
+  {
+   "id": "short-numbers-012",
+   "task": "short_answer",
+   "title": "What is the square root of sixty four?",
+   "text": "What is the square root of sixty four?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "eight",
+    "8"
+   ]
+  },
+  {
+   "id": "short-numbers-013",
+   "task": "short_answer",
+   "title": "What is half of one hundred?",
+   "text": "What is half of one hundred?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "fifty",
+    "50"
+   ]
+  },
+  {
+   "id": "short-numbers-014",
+   "task": "short_answer",
+   "title": "What number is a dozen?",
+   "text": "What number is a dozen?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "twelve",
+    "12"
+   ]
+  },
+  {
+   "id": "short-numbers-015",
+   "task": "short_answer",
+   "title": "How many sides does a hexagon have?",
+   "text": "How many sides does a hexagon have?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "six",
+    "6"
+   ]
+  },
+  {
+   "id": "short-numbers-016",
+   "task": "short_answer",
+   "title": "How many zeros are there in one thousand?",
+   "text": "How many zeros are there in one thousand?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "three",
+    "3"
+   ]
+  },
+  {
+   "id": "short-numbers-017",
+   "task": "short_answer",
+   "title": "How many degrees are there in a right angle?",
+   "text": "How many degrees are there in a right angle?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ninety",
+    "90"
+   ]
+  },
+  {
+   "id": "short-numbers-018",
+   "task": "short_answer",
+   "title": "What is the next number in this series: two, four, six, eight?",
+   "text": "What is the next number in this series: two, four, six, eight?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ten",
+    "10"
+   ]
+  },
+  {
+   "id": "short-numbers-019",
+   "task": "short_answer",
+   "title": "What is fifteen percent of two hundred?",
+   "text": "What is fifteen percent of two hundred?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "thirty",
+    "30"
+   ]
+  },
+  {
+   "id": "short-language-001",
+   "task": "short_answer",
+   "title": "What language do people speak in Spain?",
+   "text": "What language do people speak in Spain?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "spanish"
+   ]
+  },
+  {
+   "id": "short-language-002",
+   "task": "short_answer",
+   "title": "What language do people speak in France?",
+   "text": "What language do people speak in France?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "french"
+   ]
+  },
+  {
+   "id": "short-language-003",
+   "task": "short_answer",
+   "title": "What language do people speak in Germany?",
+   "text": "What language do people speak in Germany?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "german"
+   ]
+  },
+  {
+   "id": "short-language-004",
+   "task": "short_answer",
+   "title": "What language do people speak in Japan?",
+   "text": "What language do people speak in Japan?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "japanese"
+   ]
+  },
+  {
+   "id": "short-language-005",
+   "task": "short_answer",
+   "title": "What language do people speak in Brazil?",
+   "text": "What language do people speak in Brazil?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "portuguese"
+   ]
+  },
+  {
+   "id": "short-language-006",
+   "task": "short_answer",
+   "title": "What language do people speak in Italy?",
+   "text": "What language do people speak in Italy?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "italian"
+   ]
+  },
+  {
+   "id": "short-language-007",
+   "task": "short_answer",
+   "title": "What do you say when you meet someone in the morning?",
+   "text": "What do you say when you meet someone in the morning?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "good morning",
+    "hello"
+   ]
+  },
+  {
+   "id": "short-language-008",
+   "task": "short_answer",
+   "title": "What do you say when someone gives you a gift?",
+   "text": "What do you say when someone gives you a gift?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "thank you",
+    "thanks"
+   ]
+  },
+  {
+   "id": "short-language-009",
+   "task": "short_answer",
+   "title": "What do you say when you leave someone?",
+   "text": "What do you say when you leave someone?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "goodbye",
+    "bye",
+    "see you"
+   ]
+  },
+  {
+   "id": "short-language-010",
+   "task": "short_answer",
+   "title": "What do you say when you want to get past someone?",
+   "text": "What do you say when you want to get past someone?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "excuse me",
+    "sorry"
+   ]
+  },
+  {
+   "id": "short-language-011",
+   "task": "short_answer",
+   "title": "What do you call a word that describes a noun?",
+   "text": "What do you call a word that describes a noun?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "adjective",
+    "an adjective"
+   ]
+  },
+  {
+   "id": "short-language-012",
+   "task": "short_answer",
+   "title": "What do you call a word that describes a verb?",
+   "text": "What do you call a word that describes a verb?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "adverb",
+    "an adverb"
+   ]
+  },
+  {
+   "id": "short-language-013",
+   "task": "short_answer",
+   "title": "What do we call a word that replaces a noun, like he or she?",
+   "text": "What do we call a word that replaces a noun, like he or she?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pronoun",
+    "a pronoun"
+   ]
+  },
+  {
+   "id": "short-language-014",
+   "task": "short_answer",
+   "title": "What do you call a book that explains the meaning of words?",
+   "text": "What do you call a book that explains the meaning of words?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "dictionary",
+    "a dictionary"
+   ]
+  },
+  {
+   "id": "short-language-015",
+   "task": "short_answer",
+   "title": "What do you call a person who translates speech from one language to another?",
+   "text": "What do you call a person who translates speech from one language to another?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "interpreter",
+    "an interpreter"
+   ]
+  },
+  {
+   "id": "short-language-016",
+   "task": "short_answer",
+   "title": "What language is spoken in Argentina?",
+   "text": "What language is spoken in Argentina?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "spanish"
+   ]
+  },
+  {
+   "id": "short-language-017",
+   "task": "short_answer",
+   "title": "What do we call words that sound the same but have different meanings, like see and sea?",
+   "text": "What do we call words that sound the same but have different meanings, like see and sea?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "homophones",
+    "homophone"
+   ]
+  },
+  {
+   "id": "short-language-018",
+   "task": "short_answer",
+   "title": "What do you call a word that has the opposite meaning of another word?",
+   "text": "What do you call a word that has the opposite meaning of another word?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "antonym",
+    "an antonym",
+    "opposite"
+   ]
+  },
+  {
+   "id": "short-language-019",
+   "task": "short_answer",
+   "title": "What is a word with a similar meaning to another word called?",
+   "text": "What is a word with a similar meaning to another word called?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "synonym",
+    "a synonym"
+   ]
+  },
+  {
+   "id": "short-daily-001",
+   "task": "short_answer",
+   "title": "What do you use to wake you up in the morning?",
+   "text": "What do you use to wake you up in the morning?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "alarm clock",
+    "alarm",
+    "an alarm clock",
+    "an alarm"
+   ]
+  },
+  {
+   "id": "short-daily-002",
+   "task": "short_answer",
+   "title": "What do you use to brush your teeth?",
+   "text": "What do you use to brush your teeth?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "toothbrush",
+    "a toothbrush"
+   ]
+  },
+  {
+   "id": "short-daily-003",
+   "task": "short_answer",
+   "title": "What do you wear on your head when it is sunny?",
+   "text": "What do you wear on your head when it is sunny?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "hat",
+    "a hat",
+    "cap",
+    "sunhat"
+   ]
+  },
+  {
+   "id": "short-daily-004",
+   "task": "short_answer",
+   "title": "What do you carry when it is raining?",
+   "text": "What do you carry when it is raining?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "umbrella",
+    "an umbrella"
+   ]
+  },
+  {
+   "id": "short-daily-005",
+   "task": "short_answer",
+   "title": "What do you wear on your hands in winter?",
+   "text": "What do you wear on your hands in winter?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "gloves",
+    "glove",
+    "mittens"
+   ]
+  },
+  {
+   "id": "short-daily-006",
+   "task": "short_answer",
+   "title": "What do you use to take photos?",
+   "text": "What do you use to take photos?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "camera",
+    "a camera",
+    "phone",
+    "mobile phone"
+   ]
+  },
+  {
+   "id": "short-daily-007",
+   "task": "short_answer",
+   "title": "What do you use to tell the time?",
+   "text": "What do you use to tell the time?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "clock",
+    "watch",
+    "a clock",
+    "a watch",
+    "phone"
+   ]
+  },
+  {
+   "id": "short-daily-008",
+   "task": "short_answer",
+   "title": "What do you use to make a phone call?",
+   "text": "What do you use to make a phone call?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "phone",
+    "telephone",
+    "mobile",
+    "mobile phone",
+    "a phone"
+   ]
+  },
+  {
+   "id": "short-daily-009",
+   "task": "short_answer",
+   "title": "Where do you buy bread and cakes?",
+   "text": "Where do you buy bread and cakes?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bakery",
+    "a bakery",
+    "baker",
+    "supermarket"
+   ]
+  },
+  {
+   "id": "short-daily-010",
+   "task": "short_answer",
+   "title": "Where do you buy medicine?",
+   "text": "Where do you buy medicine?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pharmacy",
+    "chemist",
+    "drugstore",
+    "a pharmacy",
+    "chemist's"
+   ]
+  },
+  {
+   "id": "short-daily-011",
+   "task": "short_answer",
+   "title": "Where do you buy stamps and send letters?",
+   "text": "Where do you buy stamps and send letters?",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "post office",
+    "the post office"
+   ]
+  },
+  {
+   "id": "short-daily-012",
+   "task": "short_answer",
+   "title": "Where do you go to see a film?",
+   "text": "Where do you go to see a film?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "cinema",
+    "the cinema",
+    "movie theatre",
+    "movie theater",
+    "movies"
+   ]
+  },
+  {
+   "id": "short-daily-013",
+   "task": "short_answer",
+   "title": "Where do you go to borrow money or open an account?",
+   "text": "Where do you go to borrow money or open an account?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bank",
+    "the bank"
+   ]
+  },
+  {
+   "id": "short-daily-014",
+   "task": "short_answer",
+   "title": "Where do you go to see a play or a musical?",
+   "text": "Where do you go to see a play or a musical?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "theatre",
+    "theater",
+    "the theatre"
+   ]
+  },
+  {
+   "id": "short-daily-015",
+   "task": "short_answer",
+   "title": "What do you call the person who cuts your hair?",
+   "text": "What do you call the person who cuts your hair?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "hairdresser",
+    "barber",
+    "a hairdresser",
+    "a barber"
+   ]
+  },
+  {
+   "id": "short-daily-016",
+   "task": "short_answer",
+   "title": "What do you use to pay for things instead of cash?",
+   "text": "What do you use to pay for things instead of cash?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "credit card",
+    "card",
+    "debit card",
+    "a credit card",
+    "a card"
+   ]
+  },
+  {
+   "id": "short-daily-017",
+   "task": "short_answer",
+   "title": "What do you need to enter another country besides a ticket?",
+   "text": "What do you need to enter another country besides a ticket?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "passport",
+    "a passport",
+    "visa"
+   ]
+  },
+  {
+   "id": "short-daily-018",
+   "task": "short_answer",
+   "title": "What do you call the money you get for doing a job?",
+   "text": "What do you call the money you get for doing a job?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "salary",
+    "wage",
+    "wages",
+    "pay",
+    "income"
+   ]
+  },
+  {
+   "id": "short-daily-019",
+   "task": "short_answer",
+   "title": "What do you call a job you do for no money to help others?",
+   "text": "What do you call a job you do for no money to help others?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "volunteering",
+    "voluntary work",
+    "volunteer work",
+    "charity work"
+   ]
+  },
+  {
+   "id": "short-daily-020",
+   "task": "short_answer",
+   "title": "What do you call the written record of everything you have done in your working life?",
+   "text": "What do you call the written record of everything you have done in your working life?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "cv",
+    "curriculum vitae",
+    "resume",
+    "résumé"
+   ]
+  },
+  {
+   "id": "short-daily-021",
+   "task": "short_answer",
+   "title": "What is the name of the meeting you go to before you are offered a job?",
+   "text": "What is the name of the meeting you go to before you are offered a job?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "interview",
+    "job interview",
+    "an interview"
+   ]
+  },
+  {
+   "id": "short-science-001",
+   "task": "short_answer",
+   "title": "What do we call the force that pulls things towards the Earth?",
+   "text": "What do we call the force that pulls things towards the Earth?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "gravity"
+   ]
+  },
+  {
+   "id": "short-science-002",
+   "task": "short_answer",
+   "title": "What is water called when it freezes?",
+   "text": "What is water called when it freezes?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "ice"
+   ]
+  },
+  {
+   "id": "short-science-003",
+   "task": "short_answer",
+   "title": "What is water called when it boils and rises into the air?",
+   "text": "What is water called when it boils and rises into the air?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "steam",
+    "vapour",
+    "vapor",
+    "water vapour"
+   ]
+  },
+  {
+   "id": "short-science-004",
+   "task": "short_answer",
+   "title": "What do you call a scientist who studies the stars and planets?",
+   "text": "What do you call a scientist who studies the stars and planets?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "astronomer",
+    "an astronomer"
+   ]
+  },
+  {
+   "id": "short-science-005",
+   "task": "short_answer",
+   "title": "What is the chemical symbol for water?",
+   "text": "What is the chemical symbol for water?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "h two o",
+    "h2o"
+   ]
+  },
+  {
+   "id": "short-science-006",
+   "task": "short_answer",
+   "title": "What is the centre of an atom called?",
+   "text": "What is the centre of an atom called?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "nucleus",
+    "the nucleus"
+   ]
+  },
+  {
+   "id": "short-science-007",
+   "task": "short_answer",
+   "title": "What do you call the study of living things?",
+   "text": "What do you call the study of living things?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "biology"
+   ]
+  },
+  {
+   "id": "short-science-008",
+   "task": "short_answer",
+   "title": "Which instrument do you use to look at very small things?",
+   "text": "Which instrument do you use to look at very small things?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "microscope",
+    "a microscope"
+   ]
+  },
+  {
+   "id": "short-science-009",
+   "task": "short_answer",
+   "title": "Which instrument do you use to look at faraway stars?",
+   "text": "Which instrument do you use to look at faraway stars?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "telescope",
+    "a telescope"
+   ]
+  },
+  {
+   "id": "short-science-010",
+   "task": "short_answer",
+   "title": "What gas do plants take in from the air?",
+   "text": "What gas do plants take in from the air?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "carbon dioxide",
+    "co2"
+   ]
+  },
+  {
+   "id": "short-science-011",
+   "task": "short_answer",
+   "title": "What is the hardest natural substance?",
+   "text": "What is the hardest natural substance?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "diamond",
+    "a diamond"
+   ]
+  },
+  {
+   "id": "short-science-012",
+   "task": "short_answer",
+   "title": "What is the process by which plants make food from sunlight called?",
+   "text": "What is the process by which plants make food from sunlight called?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "photosynthesis"
+   ]
+  },
+  {
+   "id": "short-science-013",
+   "task": "short_answer",
+   "title": "What do we call animals that eat only plants?",
+   "text": "What do we call animals that eat only plants?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "herbivores",
+    "herbivore",
+    "vegetarians"
+   ]
+  },
+  {
+   "id": "short-science-014",
+   "task": "short_answer",
+   "title": "What do we call animals that eat only meat?",
+   "text": "What do we call animals that eat only meat?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "carnivores",
+    "carnivore"
+   ]
+  },
+  {
+   "id": "short-science-015",
+   "task": "short_answer",
+   "title": "What do we call the scientific study of the way things move and the forces that act on them?",
+   "text": "What do we call the scientific study of the way things move and the forces that act on them?",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "physics",
+    "mechanics"
+   ]
+  },
+  {
+   "id": "short-science-016",
+   "task": "short_answer",
+   "title": "What do we call a substance that speeds up a chemical reaction without being used up?",
+   "text": "What do we call a substance that speeds up a chemical reaction without being used up?",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "catalyst",
+    "a catalyst"
+   ]
+  },
+  {
+   "id": "short-work-001",
+   "task": "short_answer",
+   "title": "What do you call a person who builds houses?",
+   "text": "What do you call a person who builds houses?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "builder",
+    "a builder",
+    "construction worker"
+   ]
+  },
+  {
+   "id": "short-work-002",
+   "task": "short_answer",
+   "title": "What do you call a person who puts out fires?",
+   "text": "What do you call a person who puts out fires?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "firefighter",
+    "fireman",
+    "a firefighter"
+   ]
+  },
+  {
+   "id": "short-work-003",
+   "task": "short_answer",
+   "title": "What do you call a person who looks after sick people in a hospital?",
+   "text": "What do you call a person who looks after sick people in a hospital?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "nurse",
+    "doctor",
+    "a nurse",
+    "a doctor"
+   ]
+  },
+  {
+   "id": "short-work-004",
+   "task": "short_answer",
+   "title": "What do you call a person who flies planes?",
+   "text": "What do you call a person who flies planes?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "pilot",
+    "a pilot"
+   ]
+  },
+  {
+   "id": "short-work-005",
+   "task": "short_answer",
+   "title": "What do you call a person who writes articles for a newspaper?",
+   "text": "What do you call a person who writes articles for a newspaper?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "journalist",
+    "reporter",
+    "a journalist",
+    "a reporter"
+   ]
+  },
+  {
+   "id": "short-work-006",
+   "task": "short_answer",
+   "title": "What do you call a person who repairs cars?",
+   "text": "What do you call a person who repairs cars?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "mechanic",
+    "a mechanic"
+   ]
+  },
+  {
+   "id": "short-work-007",
+   "task": "short_answer",
+   "title": "What do you call a person who serves food in a restaurant?",
+   "text": "What do you call a person who serves food in a restaurant?",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "waiter",
+    "waitress",
+    "a waiter",
+    "a waitress",
+    "server"
+   ]
+  },
+  {
+   "id": "short-work-008",
+   "task": "short_answer",
+   "title": "What do you call a person who manages the money of a company?",
+   "text": "What do you call a person who manages the money of a company?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "accountant",
+    "an accountant",
+    "treasurer",
+    "financial manager"
+   ]
+  },
+  {
+   "id": "short-work-009",
+   "task": "short_answer",
+   "title": "What do you call a person who defends someone in court?",
+   "text": "What do you call a person who defends someone in court?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "lawyer",
+    "solicitor",
+    "barrister",
+    "a lawyer",
+    "attorney"
+   ]
+  },
+  {
+   "id": "short-work-010",
+   "task": "short_answer",
+   "title": "What do you call a person who designs buildings?",
+   "text": "What do you call a person who designs buildings?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "architect",
+    "an architect"
+   ]
+  },
+  {
+   "id": "short-work-011",
+   "task": "short_answer",
+   "title": "What is the name of the day workers get off to celebrate a holiday?",
+   "text": "What is the name of the day workers get off to celebrate a holiday?",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "bank holiday",
+    "public holiday",
+    "holiday"
+   ]
+  },
+  {
+   "id": "short-work-012",
+   "task": "short_answer",
+   "title": "What do we call the idea of balancing the time you spend working and your personal life?",
+   "text": "What do we call the idea of balancing the time you spend working and your personal life?",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "work-life balance",
+    "work life balance"
+   ]
+  },
+  {
+   "id": "short-work-013",
+   "task": "short_answer",
+   "title": "What do we call an arrangement in which employees choose their own start and finish times?",
+   "text": "What do we call an arrangement in which employees choose their own start and finish times?",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 10,
+   "answers": [
+    "flexitime",
+    "flextime",
+    "flexible hours",
+    "flexible working"
+   ]
+  }
+ ]
+}
