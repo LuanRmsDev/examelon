@@ -1,7 +1,13 @@
 package app.examelon.navigation
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +29,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
@@ -68,7 +75,14 @@ class SignedInActions(
 fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions) {
     val nav = rememberNavController()
     BindBrowserHistory(nav)
-    NavHost(nav, startDestination = HomeRoute) {
+    NavHost(
+        nav, startDestination = HomeRoute,
+        // The only animation: a screen slides in from the right and slides out to the right when you go back. No fades.
+        enterTransition = { slideInHorizontally(tween(SlideMillis)) { it } },
+        exitTransition = { slideOutHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popEnterTransition = { slideInHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popExitTransition = { slideOutHorizontally(tween(SlideMillis)) { it } },
+    ) {
         tab<HomeRoute>(nav, Tab.Home) {
             val hour = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour }
             HomeScreen(
@@ -124,20 +138,20 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
             )
         }
 
-        composable<ListeningRoute> { entry ->
+        flow<ListeningRoute> { entry ->
             val route = entry.toRoute<ListeningRoute>()
             ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() })
         }
-        composable<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
-        composable<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
-        composable<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
-        composable<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
-        composable<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
-        composable<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
-        composable<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
-        composable<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
-        composable<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
-        composable<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
+        flow<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
+        flow<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
+        flow<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
+        flow<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
+        flow<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
+        flow<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
+        flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
+        flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
+        flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
+        flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->
             ComingSoonDialog(entry.toRoute<ComingSoonRoute>().name, onDismiss = { nav.popBackStack() })
@@ -145,13 +159,27 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
     }
 }
 
+private const val SlideMillis = 300
+
+private fun NavBackStackEntry.isTab() = destination.hasRoute<HomeRoute>() || destination.hasRoute<TestsRoute>() ||
+    destination.hasRoute<PracticeRoute>() || destination.hasRoute<ProfileRoute>()
+
+/**
+ * A full-screen flow on top of the tabs. It paints the canvas itself: without an opaque background the screen underneath shows
+ * through while this one slides, and the two texts overlap.
+ */
+private inline fun <reified T : Any> NavGraphBuilder.flow(crossinline content: @Composable (NavBackStackEntry) -> Unit) {
+    composable<T> { entry -> Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) { content(entry) } }
+}
+
 /** A tab: the shell around the screen, no animation between tabs. */
 private inline fun <reified T : Any> NavGraphBuilder.tab(nav: NavHostController, tab: Tab, crossinline content: @Composable (NavBackStackEntry) -> Unit) {
     composable<T>(
-        enterTransition = { EnterTransition.None },
-        exitTransition = { ExitTransition.None },
-        popEnterTransition = { EnterTransition.None },
-        popExitTransition = { ExitTransition.None },
+        // Between tabs nothing moves; to and from a full-screen flow the slide applies.
+        enterTransition = { if (initialState.isTab()) EnterTransition.None else slideInHorizontally(tween(SlideMillis)) { it } },
+        exitTransition = { if (targetState.isTab()) ExitTransition.None else slideOutHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popEnterTransition = { if (initialState.isTab()) EnterTransition.None else slideInHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popExitTransition = { if (targetState.isTab()) ExitTransition.None else slideOutHorizontally(tween(SlideMillis)) { it } },
     ) { entry ->
         AppShell(selected = tab, onSelect = nav::openTab) { content(entry) }
     }

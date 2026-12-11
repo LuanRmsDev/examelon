@@ -1,5 +1,8 @@
 package app.examelon.listenrepeat
 
+import app.examelon.ui.components.ErrorScreen
+import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.background
@@ -24,7 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -104,6 +106,14 @@ fun ListenRepeatScreen(defaultAccents: Set<String>, onBack: () -> Unit) {
 @Composable
 fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (ListenRepeatIntent) -> Unit, onBack: () -> Unit) {
     val c = Examelon.colors
+    if (state.step == Step.LOADING) {
+        LoadingScreen(onBack)
+        return
+    }
+    if (state.step == Step.LOAD_FAILED) {
+        ErrorScreen(state.message ?: "The exercise could not load.", { onIntent(ListenRepeatIntent.Reload) }, onBack, title = "We couldn't load the exercise")
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         // Wide windows get the filters as a permanent side panel; phones get a bottom sheet.
         val wide = maxWidth >= WideWidth
@@ -112,7 +122,7 @@ fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (L
             verticalArrangement = Arrangement.spacedBy(Space.s6),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                QuietAction("Back", onBack)
+                BackAction(onBack)
                 if (state.total > 0) {
                     Text("Clip ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
                 }
@@ -160,13 +170,8 @@ private fun Exercise(state: ListenRepeatState, playing: Boolean, onIntent: (List
             Message("No clips match these filters.")
             QuietAction("Clear filters", { onIntent(ListenRepeatIntent.ClearFilters) })
         }
-        Step.LOADING -> Box(Modifier.fillMaxWidth().padding(Space.s10), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = c.brand)
-        }
-        Step.LOAD_FAILED -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
-            Message(state.message ?: "Couldn't load the exercise.")
-            PrimaryButton("Try again", { onIntent(ListenRepeatIntent.Reload) })
-        }
+        Step.LOADING -> Unit // drawn full screen above
+        Step.LOAD_FAILED -> Unit // drawn full screen above
         else -> Practice(state, playing, onIntent)
     }
 }

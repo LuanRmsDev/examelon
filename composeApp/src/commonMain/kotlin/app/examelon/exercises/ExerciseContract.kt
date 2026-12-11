@@ -7,7 +7,7 @@ import app.examelon.shared.api.ExerciseSet
 import app.examelon.shared.api.ExerciseSetSummary
 import app.examelon.shared.api.ExerciseSkill
 
-enum class ExerciseStep { CHOOSE, LOADING, LOAD_FAILED, PLAYING, SUBMITTING, RESULT }
+enum class ExerciseStep { CHOOSE, LOADING, LOAD_FAILED, PLAYING, SUBMITTING, SUBMIT_FAILED, RESULT }
 
 /** Everything an exercise screen (Grammar, Vocabulary, Reading) draws. */
 data class ExerciseState(
@@ -21,6 +21,8 @@ data class ExerciseState(
     /** How many sets match the filters in all. */
     val total: Int = 0,
     val loadingList: Boolean = false,
+    /** False until the first page has answered (or failed), so a screen that has just opened shows a spinner, not "no sets". */
+    val listLoaded: Boolean = false,
     val canLoadMore: Boolean = false,
     val set: ExerciseSet? = null,
     /** The item on screen. */
@@ -43,6 +45,8 @@ sealed interface ExerciseIntent {
     data object LoadMore : ExerciseIntent
     data class StartSet(val id: String) : ExerciseIntent
     data object Reload : ExerciseIntent
+    /** After sending failed: go back to the questions with every answer still in place. */
+    data object KeepEditing : ExerciseIntent
 
     /** Pick (or unpick) an option of a choice item. */
     data class Choose(val item: ExerciseItem, val optionId: String) : ExerciseIntent

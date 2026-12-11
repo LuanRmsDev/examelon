@@ -1,5 +1,10 @@
 package app.examelon.exercises
 
+import app.examelon.ui.components.ErrorScreen
+import androidx.compose.foundation.layout.Box
+import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.LoadingSpinner
+import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,7 +23,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -92,6 +96,30 @@ fun ExerciseScreen(skill: ExerciseSkill, onBack: () -> Unit) {
 fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onBack: () -> Unit, onPlay: (String) -> Unit = {}) {
     val c = Examelon.colors
     val kind = state.skill.kind()
+    val firstLoad = state.step == ExerciseStep.CHOOSE && !state.listLoaded && state.message == null
+    val listFailed = state.step == ExerciseStep.CHOOSE && state.sets.isEmpty() && state.message != null
+    if (listFailed || state.step == ExerciseStep.LOAD_FAILED || state.step == ExerciseStep.SUBMIT_FAILED) {
+        val sending = state.step == ExerciseStep.SUBMIT_FAILED
+        ErrorScreen(
+            message = state.message ?: if (sending) "Your answers could not be sent." else "This could not load.",
+            title = if (sending) "We couldn't send your answers" else "We couldn't load this",
+            onRetry = { onIntent(ExerciseIntent.Reload) },
+            onBack = if (sending) null else if (state.step == ExerciseStep.LOAD_FAILED) { { onIntent(ExerciseIntent.BackToList) } } else onBack,
+            secondaryLabel = if (sending) "Review my answers" else null,
+            onSecondary = if (sending) { { onIntent(ExerciseIntent.KeepEditing) } } else null,
+        )
+        return
+    }
+    if (firstLoad || state.step == ExerciseStep.LOADING || state.step == ExerciseStep.SUBMITTING) {
+        LoadingScreen(
+            when {
+                state.step == ExerciseStep.SUBMITTING -> null
+                firstLoad -> onBack
+                else -> { { onIntent(ExerciseIntent.BackToList) } }
+            },
+        )
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
@@ -99,7 +127,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         ) {
             val inList = state.step == ExerciseStep.CHOOSE
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                QuietAction("Back", if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } }, enabled = state.step != ExerciseStep.SUBMITTING)
+                BackAction(if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } })
                 state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
                     Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
                 }
@@ -111,10 +139,9 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
             }
             when (state.step) {
                 ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
-                ExerciseStep.LOADING -> Loading("Loading the set…")
-                ExerciseStep.LOAD_FAILED -> Failed(state.message ?: "The set could not load.", onRetry = { onIntent(ExerciseIntent.Reload) })
+                ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
+                ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
                 ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
-                ExerciseStep.SUBMITTING -> Loading("Checking your answers…")
                 ExerciseStep.RESULT -> Result(state, onIntent)
             }
         }
@@ -136,8 +163,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
         }
     }
     when {
-        state.message != null && state.sets.isEmpty() -> Failed(state.message, onRetry = { onIntent(ExerciseIntent.Reload) })
-        state.loadingList && state.sets.isEmpty() -> Loading("Loading sets…")
+        state.loadingList && state.sets.isEmpty() -> Loading()
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
@@ -316,18 +342,9 @@ private fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
 
 private fun fmt(v: Double) = if (v == v.toLong().toDouble()) v.toLong().toString() else ((v * 10).toLong() / 10.0).toString()
 
+/** Under the filters, while a new list loads. */
 @Composable
-private fun Loading(text: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-        CircularProgressIndicator(Modifier.padding(Space.s1), color = Examelon.colors.brand)
-        Text(text, style = Examelon.type.body, color = Examelon.colors.inkMuted)
-    }
+private fun Loading() {
+    Box(Modifier.fillMaxWidth().padding(vertical = Space.s10), contentAlignment = Alignment.Center) { LoadingSpinner() }
 }
 
-@Composable
-private fun Failed(text: String, onRetry: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
-        Text(text, style = Examelon.type.body, color = Examelon.colors.danger)
-        PrimaryButton("Try again", onRetry, Modifier.fillMaxWidth())
-    }
-}

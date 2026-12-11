@@ -69,7 +69,13 @@ class SpeakingViewModel(
     private fun update(change: (SpeakingState) -> SpeakingState) = _state.update(change)
     private fun send(effect: SpeakingEffect) { _effects.trySend(effect) }
 
+    private var closed = false
+
     private fun open() {
+        if (closed) {
+            closed = false
+            _state.value = SpeakingState()
+        }
         val s = _state.value
         val timerDead = timer?.isActive != true
         val interrupted = (s.step == SpeakingStep.RECORDING && timerDead) || (s.step == SpeakingStep.PREPARING && timerDead) ||
@@ -86,7 +92,8 @@ class SpeakingViewModel(
         stopAll()
         send(SpeakingEffect.CancelRecorder)
         prompts = emptyList(); index = 0; seed = null; nextOffset = null
-        _state.value = SpeakingState()
+        // Reset when the screen next opens, so the screen sliding out keeps what it shows.
+        closed = true
     }
 
     private fun backToTasks() {

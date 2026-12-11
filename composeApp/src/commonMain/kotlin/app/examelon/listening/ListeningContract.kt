@@ -5,7 +5,7 @@ import app.examelon.shared.api.ListeningResult
 import app.examelon.shared.api.ListeningTestSummary
 import app.examelon.shared.api.QuestionReview
 
-enum class Stage { LOADING, LIST, LIST_FAILED, STARTING, RUNNING, SUBMITTING, RESULT }
+enum class Stage { LOADING, LIST, LIST_FAILED, STARTING, START_FAILED, RUNNING, SUBMITTING, SUBMIT_FAILED, RESULT }
 
 /** Everything the listening screens draw. */
 data class ListeningState(
@@ -39,6 +39,8 @@ sealed interface ListeningIntent {
     data object NextPart : ListeningIntent
     data object PreviousPart : ListeningIntent
     data object Submit : ListeningIntent
+    /** After sending failed in an exam: back to the questions. The clock restarts only if there is time left. */
+    data object ResumeAnswering : ListeningIntent
     data object Again : ListeningIntent
     data object LeaveTest : ListeningIntent
 }

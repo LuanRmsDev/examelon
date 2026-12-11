@@ -286,6 +286,8 @@ class SpeakingViewModelTest {
         vm.onIntent(SpeakingIntent.ChooseTask(SpeakingTask.READ_ALOUD)); runCurrent()
         vm.onIntent(SpeakingIntent.Begin); runCurrent()
         vm.onIntent(SpeakingIntent.Close); runCurrent()
+        assertTrue(vm.state.value.step != SpeakingStep.CHOOSE, "the screen sliding out keeps what it shows")
+        vm.onIntent(SpeakingIntent.Open); runCurrent()
         assertEquals(SpeakingState(), vm.state.value)
         assertTrue(SpeakingEffect.CancelRecorder in effects)
     }

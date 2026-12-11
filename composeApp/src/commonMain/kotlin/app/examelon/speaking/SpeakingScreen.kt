@@ -1,5 +1,8 @@
 package app.examelon.speaking
 
+import app.examelon.ui.components.ErrorScreen
+import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +16,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -76,13 +78,21 @@ fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit) {
 @Composable
 fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, onBack: () -> Unit, onOpenHistory: () -> Unit) {
     val c = Examelon.colors
+    if (state.step == SpeakingStep.LOADING) {
+        LoadingScreen({ onIntent(SpeakingIntent.BackToTasks) })
+        return
+    }
+    if (state.step == SpeakingStep.LOAD_FAILED) {
+        ErrorScreen(state.message ?: "The prompts could not load.", { onIntent(SpeakingIntent.Reload) }, { onIntent(SpeakingIntent.BackToTasks) }, title = "We couldn't load the prompts")
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
             verticalArrangement = Arrangement.spacedBy(Space.s6),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                QuietAction("Back", if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } }, enabled = state.step != SpeakingStep.SCORING)
+                BackAction(if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } }, enabled = state.step != SpeakingStep.SCORING)
                 if (state.step == SpeakingStep.CHOOSE) QuietAction("My answers", onOpenHistory)
                 else if (state.total > 0) Text("Prompt ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
             }
@@ -93,11 +103,8 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
             }
             when (state.step) {
                 SpeakingStep.CHOOSE -> ChooseTask(onIntent)
-                SpeakingStep.LOADING -> Box(Modifier.fillMaxWidth().padding(Space.s10), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = c.brand) }
-                SpeakingStep.LOAD_FAILED -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
-                    Message(state.message ?: "Couldn't load the prompts.")
-                    PrimaryButton("Try again", { onIntent(SpeakingIntent.Reload) })
-                }
+                SpeakingStep.LOADING -> Unit // drawn full screen above
+                SpeakingStep.LOAD_FAILED -> Unit // drawn full screen above
                 SpeakingStep.NO_PROMPTS -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
                     Text("There are no prompts for this task yet. Check back soon, or try the other task.", style = Examelon.type.body, color = c.inkMuted)
                     ExButton("Choose another task", { onIntent(SpeakingIntent.BackToTasks) })
