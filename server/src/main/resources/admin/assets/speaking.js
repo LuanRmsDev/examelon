@@ -86,7 +86,7 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
   async function viewSpeaking() {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
     const prompts = await api('/speaking/prompts');
-    const filter = { task: '', level: '', status: '', q: '', page: 1 };
+    const filter = { task: '', level: '', status: '', q: '', page: 1, size: 50 };
     const body = h('section', { class: 'card' });
     const tile = (value, text) => h('div', { class: 'tile' }, h('b', { text: value }), h('span', { text }));
     const published = prompts.filter((p) => p.status === 'published');
@@ -105,9 +105,9 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
 
     function draw() {
       const all = matches();
-      const pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+      const pages = Math.max(1, Math.ceil(all.length / filter.size));
       filter.page = Math.min(filter.page, pages);
-      const shown = all.slice((filter.page - 1) * PAGE_SIZE, filter.page * PAGE_SIZE);
+      const shown = all.slice((filter.page - 1) * filter.size, filter.page * filter.size);
       const rows = shown.map((p) => h('tr', { class: p.status === 'published' ? '' : 'off' },
         h('td', { class: 'mono', text: p.id }), h('td', { class: 'sentence', text: p.title }), h('td', { text: label(TASKS, p.task) }),
         h('td', { text: p.level }), h('td', { text: p.attempts }),
@@ -117,20 +117,32 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route }) {
           h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete(p) }))));
       const head = ['Id', 'Title', 'Task', 'Level', 'Answers', 'Status', ''];
       const drafts = all.filter((p) => p.status === 'draft' || p.status === 'in_review');
+      const go = (n) => { filter.page = Math.min(Math.max(1, n), pages); draw(); };
+      const sizeBox = h('select', { 'aria-label': 'Rows per page', onchange: (e) => { filter.size = Number(e.target.value); filter.page = 1; draw(); } },
+        [25, 50, 100, 250, 500].map((n) => h('option', { value: String(n), selected: n === filter.size, text: n + ' per page' })));
+      const jump = h('input', { type: 'number', min: '1', max: String(pages), value: String(filter.page), 'aria-label': 'Go to page', size: '4',
+        onchange: (e) => go(parseInt(e.target.value, 10) || 1) });
+      const pager = () => h('div', { class: 'row' },
+        h('button', { class: 'btn small', text: 'First', disabled: filter.page <= 1, onclick: () => go(1) }),
+        h('button', { class: 'btn small', text: 'Previous', disabled: filter.page <= 1, onclick: () => go(filter.page - 1) }),
+        h('button', { class: 'btn small', text: 'Next', disabled: filter.page >= pages, onclick: () => go(filter.page + 1) }),
+        h('button', { class: 'btn small', text: 'Last', disabled: filter.page >= pages, onclick: () => go(pages) }));
+      const onPage = shown.filter((p) => p.status === 'draft' || p.status === 'in_review');
+      const publishDialog = (list) => {
+        const d = dialog('Publish ' + list.length + ' prompts?', h('p', { text: 'Learners will see them straight away. Only do this for prompts you have read. You can retire them again from the list.' }),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn primary', type: 'button', text: 'Publish', onclick: () => { d.close(); bulk(list.map((p) => p.id), 'published'); } }),
+            h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
+      };
       const bar = h('div', { class: 'row between' },
-        h('span', { class: 'muted small', text: all.length + ' prompts match · page ' + filter.page + ' of ' + pages }),
-        h('div', { class: 'row' },
-          h('button', { class: 'btn small', text: 'Previous', disabled: filter.page <= 1, onclick: () => { filter.page--; draw(); } }),
-          h('button', { class: 'btn small', text: 'Next', disabled: filter.page >= pages, onclick: () => { filter.page++; draw(); } }),
-          h('button', { class: 'btn small', text: 'Publish the ' + drafts.length + ' drafts that match', disabled: drafts.length === 0, onclick: () => {
-            const d = dialog('Publish ' + drafts.length + ' prompts?', h('p', { text: 'Learners will see them straight away. Only do this for prompts you have read. You can retire them again from the list.' }),
-              h('div', { class: 'row' },
-                h('button', { class: 'btn primary', type: 'button', text: 'Publish', onclick: () => { d.close(); bulk(drafts.map((p) => p.id), 'published'); } }),
-                h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
-          } })));
+        h('span', { class: 'muted small', text: all.length + ' prompts match · page ' }, jump, ' of ' + pages),
+        h('div', { class: 'row' }, sizeBox, pager(),
+          h('button', { class: 'btn small', text: 'Publish the ' + onPage.length + ' drafts on this page', disabled: onPage.length === 0, onclick: () => publishDialog(onPage) }),
+          h('button', { class: 'btn small', text: 'Publish all ' + drafts.length + ' drafts that match', disabled: drafts.length === 0, onclick: () => publishDialog(drafts) })));
+
       body.replaceChildren(bar, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
         h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted',
-          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/*.json, or create one.' }))))));
+          text: prompts.length ? 'No prompts match.' : 'No prompts yet. Import content/speaking/*.json, or create one.' })))))), h('div', { class: 'row' }, pager()));
     }
 
     const taskFilter = select('Task', [['', 'All tasks'], ...TASKS], '');
