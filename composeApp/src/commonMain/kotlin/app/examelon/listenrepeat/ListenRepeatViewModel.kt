@@ -70,7 +70,14 @@ class ListenRepeatViewModel(
     private fun send(effect: ListenRepeatEffect) { _effects.trySend(effect) }
     private fun <T> Set<T>.toggled(item: T) = if (item in this) this - item else this + item
 
+    private var closed = false
+
     private fun open() {
+        if (closed) {
+            closed = false
+            // Keep what the learner chose and what was loaded about the filters; the session itself starts over.
+            _state.value = ListenRepeatState(options = _state.value.options, accents = _state.value.accents, lengths = _state.value.lengths)
+        }
         val s = _state.value
         val interrupted = s.step == Step.RECORDING || (s.step == Step.SCORING && scoreJob?.isActive != true)
         when {
@@ -90,8 +97,8 @@ class ListenRepeatViewModel(
         send(ListenRepeatEffect.CancelRecorder)
         send(ListenRepeatEffect.StopAudio)
         clips = emptyList(); index = 0; seed = null; nextOffset = null
-        // Keep what the learner chose and what was loaded about the filters; the session itself starts over.
-        _state.value = ListenRepeatState(options = _state.value.options, accents = _state.value.accents, lengths = _state.value.lengths)
+        // The state is reset when the screen next opens, not now: the screen is still on view while it slides out and must not flash a spinner.
+        closed = true
     }
 
     private fun load() {

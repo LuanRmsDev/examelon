@@ -222,10 +222,12 @@ class ListenRepeatViewModelTest {
         val vm = vm(backend)
         vm.onIntent(ListenRepeatIntent.ToggleAccent("British")); runCurrent()
         vm.onIntent(ListenRepeatIntent.Close)
+        assertEquals(Step.READY, vm.state.value.step, "the screen sliding out keeps what it shows: no spinner flash")
+        vm.onIntent(ListenRepeatIntent.Open)
         assertEquals(Step.LOADING, vm.state.value.step)
         assertEquals(setOf("British"), vm.state.value.accents)
         assertNull(vm.state.value.result)
-        vm.onIntent(ListenRepeatIntent.Open); runCurrent()
+        runCurrent()
         assertEquals(Step.READY, vm.state.value.step)
     }
 }

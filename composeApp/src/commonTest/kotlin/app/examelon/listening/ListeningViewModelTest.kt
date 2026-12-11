@@ -210,7 +210,7 @@ class ListeningViewModelTest {
         val vm = vm(backend)
         vm.onIntent(ListeningIntent.Start(summary)); advanceUntilIdle()
         vm.onIntent(ListeningIntent.Close)
-        assertEquals(ListeningState(), vm.state.value)
+        assertEquals(Stage.RUNNING, vm.state.value.stage, "the screen sliding out keeps what it shows: no spinner flash")
         vm.onIntent(ListeningIntent.Open); advanceUntilIdle()
         assertEquals(2, backend.listCalls)
         assertEquals(Stage.LIST, vm.state.value.stage)

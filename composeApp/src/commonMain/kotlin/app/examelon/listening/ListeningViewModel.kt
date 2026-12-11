@@ -36,10 +36,14 @@ class ListeningViewModel(
     private var loading: Job? = null
     private var starting: Job? = null
     private var lastStarted: ListeningTestSummary? = null
+    private var closed = false
 
     fun onIntent(intent: ListeningIntent) {
         when (intent) {
-            ListeningIntent.Open -> if (_state.value.stage == Stage.LOADING && loading?.isActive != true) load()
+            ListeningIntent.Open -> {
+                if (closed) { closed = false; _state.value = ListeningState() }
+                if (_state.value.stage == Stage.LOADING && loading?.isActive != true) load()
+            }
             ListeningIntent.Close -> close()
             ListeningIntent.Reload -> load()
             is ListeningIntent.ChangeMode -> _state.update { it.copy(mode = intent.mode) }
@@ -179,7 +183,8 @@ class ListeningViewModel(
         loading?.cancel()
         starting?.cancel()
         stopAudio()
-        _state.value = ListeningState()
+        // Reset when the screen next opens, so the screen sliding out keeps what it shows.
+        closed = true
     }
 
     override fun onCleared() {

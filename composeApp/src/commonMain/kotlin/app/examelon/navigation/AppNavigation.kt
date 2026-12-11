@@ -2,6 +2,9 @@ package app.examelon.navigation
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +26,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
@@ -68,7 +72,14 @@ class SignedInActions(
 fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions) {
     val nav = rememberNavController()
     BindBrowserHistory(nav)
-    NavHost(nav, startDestination = HomeRoute) {
+    NavHost(
+        nav, startDestination = HomeRoute,
+        // The only animation: a screen slides in from the right and slides out to the right when you go back. No fades.
+        enterTransition = { slideInHorizontally(tween(SlideMillis)) { it } },
+        exitTransition = { slideOutHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popEnterTransition = { slideInHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popExitTransition = { slideOutHorizontally(tween(SlideMillis)) { it } },
+    ) {
         tab<HomeRoute>(nav, Tab.Home) {
             val hour = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour }
             HomeScreen(
@@ -145,13 +156,19 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
     }
 }
 
+private const val SlideMillis = 300
+
+private fun NavBackStackEntry.isTab() = destination.hasRoute<HomeRoute>() || destination.hasRoute<TestsRoute>() ||
+    destination.hasRoute<PracticeRoute>() || destination.hasRoute<ProfileRoute>()
+
 /** A tab: the shell around the screen, no animation between tabs. */
 private inline fun <reified T : Any> NavGraphBuilder.tab(nav: NavHostController, tab: Tab, crossinline content: @Composable (NavBackStackEntry) -> Unit) {
     composable<T>(
-        enterTransition = { EnterTransition.None },
-        exitTransition = { ExitTransition.None },
-        popEnterTransition = { EnterTransition.None },
-        popExitTransition = { ExitTransition.None },
+        // Between tabs nothing moves; to and from a full-screen flow the slide applies.
+        enterTransition = { if (initialState.isTab()) EnterTransition.None else slideInHorizontally(tween(SlideMillis)) { it } },
+        exitTransition = { if (targetState.isTab()) ExitTransition.None else slideOutHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popEnterTransition = { if (initialState.isTab()) EnterTransition.None else slideInHorizontally(tween(SlideMillis)) { -it / 4 } },
+        popExitTransition = { if (targetState.isTab()) ExitTransition.None else slideOutHorizontally(tween(SlideMillis)) { it } },
     ) { entry ->
         AppShell(selected = tab, onSelect = nav::openTab) { content(entry) }
     }
