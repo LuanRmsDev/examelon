@@ -29,6 +29,8 @@ class ListeningService(
     private val repository: ListeningRepository,
     /** Where the recordings are served from (the CDN), without a trailing slash. */
     cdnBaseUrl: String,
+    /** Off for now (a product decision): no attempt, answer or score of a learner is stored. */
+    private val recordAttempts: Boolean = false,
 ) {
     private val audioBase = cdnBaseUrl.trimEnd('/')
 
@@ -49,7 +51,7 @@ class ListeningService(
         return review(question, answer)
     }
 
-    /** Scores every answer, stores the attempt for [userId] and returns the score with the full review. */
+    /** Scores every answer and returns the score with the full review. The attempt is stored only when [recordAttempts] is on (it is off). */
     fun submit(userId: String, testId: String, request: SubmitRequest): ListeningResult {
         val stored = published(testId) ?: throw NotFound("Unknown test")
         if (request.mode != "practice" && request.mode != "exam") throw InvalidInput("mode must be practice or exam")
@@ -61,7 +63,7 @@ class ListeningService(
             throw InvalidInput("Answers must be unique, for this test's questions")
         }
         val reviews = questions.sortedBy { passageIds.indexOf(it.passageId) * 1000 + it.order }.map { review(it, given[it.id].orEmpty()) }
-        val attemptId = repository.saveAttempt(
+        val attemptId = if (!recordAttempts) java.util.UUID.randomUUID().toString() else repository.saveAttempt(
             userId, stored.id, request.mode,
             // Reported by the app and never used for scoring: kept inside sane bounds so the table stays tidy.
             request.replaysUsed.coerceIn(0, MAX_REPLAYS), request.durationSec.coerceIn(0, MAX_DURATION_SEC),

@@ -138,7 +138,7 @@ class ExercisesTest {
     }
 
     @Test
-    fun submitScoresOnTheServerStoresTheAttemptAndShowsItInTheHistory() = testApplication {
+    fun submitScoresOnTheServerAndStoresNothingByDefault() = testApplication {
         load()
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
         val request = ExerciseSubmit("practice", listOf(AnswerSubmission("q1", listOf("b")), AnswerSubmission("q2", listOf("a")), AnswerSubmission("q3", listOf("HAVE"))), 42)
@@ -148,6 +148,17 @@ class ExercisesTest {
         assertEquals(2.0, result.earned); assertEquals(3.0, result.max); assertEquals(67, result.percent)
         assertEquals(listOf(true, false, true), result.items.map { it.correct })
         assertEquals("With she, add -es.", result.items.first().explanation)
+        val history = json.decodeFromString<ExerciseHistory>(client.get("/v1/exercises/history") { bearerAuth(token()) }.bodyAsText())
+        assertTrue(history.attempts.isEmpty(), "an attempt leaves nothing behind: no answers, no score")
+    }
+
+    @Test
+    fun whenRecordingIsOnAnAttemptIsStoredAndShownOnlyToItsOwner() = testApplication {
+        load()
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository, recordAttempts = true) }
+        val request = ExerciseSubmit("exam", listOf(AnswerSubmission("q1", listOf("b")), AnswerSubmission("q2", listOf("a")), AnswerSubmission("q3", listOf("HAVE"))), 42)
+        val response = client.post("/v1/exercises/sets/s1/submit") { bearerAuth(token()); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(json.encodeToString(request)) }
+        assertEquals(HttpStatusCode.OK, response.status)
         val history = json.decodeFromString<ExerciseHistory>(client.get("/v1/exercises/history") { bearerAuth(token()) }.bodyAsText())
         assertEquals(listOf(67), history.attempts.map { it.percent })
         val other = json.decodeFromString<ExerciseHistory>(client.get("/v1/exercises/history") { bearerAuth(token("learner-2")) }.bodyAsText())

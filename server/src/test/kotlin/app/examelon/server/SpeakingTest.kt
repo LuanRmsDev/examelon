@@ -90,8 +90,9 @@ class SpeakingTest {
         heard: String? = reading.lowercase(),
         limits: RateLimits = RateLimits(),
         transcriber: Transcriber? = heard?.let { text -> Transcriber { text } },
+        recordAttempts: Boolean = false,
     ): HttpClient {
-        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), transcriber = transcriber, speaking = repository, limits = limits) }
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), transcriber = transcriber, speaking = repository, limits = limits, recordAttempts = recordAttempts) }
         return client
     }
 
@@ -154,7 +155,7 @@ class SpeakingTest {
     @Test
     fun readAloudIsScoredAgainstTheTextAndSaved() = testApplication {
         seed()
-        val client = app()
+        val client = app(recordAttempts = true)
         val response = client.attempt("read-1")
         assertEquals(HttpStatusCode.OK, response.status, response.bodyAsText())
         val result = feedback(response.bodyAsText())
@@ -173,6 +174,15 @@ class SpeakingTest {
     }
 
     @Test
+    fun byDefaultNothingOfTheAnswerIsStored() = testApplication {
+        seed()
+        val client = app()
+        assertEquals(HttpStatusCode.OK, client.attempt("read-1").status)
+        val history = json.decodeFromString<SpeakingHistory>(client.get("/v1/speaking/attempts") { bearerAuth(token()) }.bodyAsText())
+        assertTrue(history.attempts.isEmpty(), "no transcript, score or feedback is kept")
+    }
+
+    @Test
     fun aTopicAnswerGetsMeasuredCriteria() = testApplication {
         seed()
         val client = app(heard = "I like to spend my free time in the botanical garden near my house because it is quiet and green and I can read there")
@@ -184,7 +194,7 @@ class SpeakingTest {
     @Test
     fun aLearnerCannotReadOrDeleteSomeoneElsesAttempt() = testApplication {
         seed()
-        val client = app()
+        val client = app(recordAttempts = true)
         val id = feedback(client.attempt("read-1", who = "alice").bodyAsText()).attemptId
         assertEquals(HttpStatusCode.NotFound, client.get("/v1/speaking/attempts/$id") { bearerAuth(token("bob")) }.status)
         assertEquals(HttpStatusCode.NotFound, client.delete("/v1/speaking/attempts/$id") { bearerAuth(token("bob")) }.status)
@@ -195,7 +205,7 @@ class SpeakingTest {
     @Test
     fun aLearnerCanEraseTheirOwnAttempt() = testApplication {
         seed()
-        val client = app()
+        val client = app(recordAttempts = true)
         val id = feedback(client.attempt("read-1").bodyAsText()).attemptId
         assertEquals(HttpStatusCode.NoContent, client.delete("/v1/speaking/attempts/$id") { bearerAuth(token()) }.status)
         assertEquals(HttpStatusCode.NotFound, client.get("/v1/speaking/attempts/$id") { bearerAuth(token()) }.status)
