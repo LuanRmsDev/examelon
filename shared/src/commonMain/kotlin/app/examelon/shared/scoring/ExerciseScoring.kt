@@ -17,6 +17,9 @@ object ExerciseScoring {
             ExerciseEngine.FILL_BLANKS -> ListeningScoring.score(ListeningEngine.FILL_BLANKS, key, answer, maxScore)
             ExerciseEngine.MATCHING -> ListeningScoring.score(ListeningEngine.MATCHING, key, answer, maxScore)
             ExerciseEngine.ORDERING -> ordering(key, answer, maxScore)
+            ExerciseEngine.DICTATION -> DictationScoring.assess(key.correct.first(), answer.firstOrNull().orEmpty(), key.slots.mapNotNull { it.firstOrNull() }).let {
+                QuestionScore(it.fraction * maxScore, maxScore, it.wordCorrect)
+            }
             ExerciseEngine.WRITTEN_RESPONSE -> throw IllegalArgumentException("A written response is assessed with WritingScoring")
         }
 

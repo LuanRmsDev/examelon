@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,6 +38,7 @@ import app.examelon.ui.components.AnswerOption
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.OptionState
+import app.examelon.audio.rememberAudioPlayer
 import app.examelon.shared.scoring.WritingScoring
 import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.PrimaryButton
@@ -62,12 +64,16 @@ private fun ExerciseSkill.kind() = when (this) {
     ExerciseSkill.VOCABULARY -> SkillKind.Vocabulary
     ExerciseSkill.READING -> SkillKind.Reading
     ExerciseSkill.WRITING -> SkillKind.Writing
+    ExerciseSkill.LISTEN_WRITE -> SkillKind.Listening
+    ExerciseSkill.READ_WRITE -> SkillKind.Reading
 }
 
 private fun ExerciseSkill.subtitle() = when (this) {
     ExerciseSkill.GRAMMAR -> "Short sets on one topic. Choose, type or put the words in order."
     ExerciseSkill.VOCABULARY -> "Words, phrases and collocations, in short sets."
     ExerciseSkill.READING -> "Read a text and answer questions about it."
+    ExerciseSkill.LISTEN_WRITE -> "Listen, then write what you hear. Dictation, missing words, word order and more."
+    ExerciseSkill.READ_WRITE -> "Read a text, then write about it: summaries, replies, reports and opinions."
     ExerciseSkill.WRITING -> "Essays, emails, summaries and graphs. Write, then get feedback on length, content and structure."
 }
 
@@ -77,11 +83,13 @@ fun ExerciseScreen(skill: ExerciseSkill, onBack: () -> Unit) {
     val viewModel = koinViewModel<ExerciseViewModel>(key = skill.wire) { parametersOf(skill) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.onIntent(ExerciseIntent.Open) }
-    ExerciseContent(state, viewModel::onIntent, onBack)
+    val player = rememberAudioPlayer()
+    DisposableEffect(player) { onDispose { player.stop() } }
+    ExerciseContent(state, viewModel::onIntent, onBack, onPlay = { player.play(it) })
 }
 
 @Composable
-fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onBack: () -> Unit) {
+fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onBack: () -> Unit, onPlay: (String) -> Unit = {}) {
     val c = Examelon.colors
     val kind = state.skill.kind()
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
@@ -105,7 +113,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
                 ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
                 ExerciseStep.LOADING -> Loading("Loading the set…")
                 ExerciseStep.LOAD_FAILED -> Failed(state.message ?: "The set could not load.", onRetry = { onIntent(ExerciseIntent.Reload) })
-                ExerciseStep.PLAYING -> Playing(state, onIntent)
+                ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
                 ExerciseStep.SUBMITTING -> Loading("Checking your answers…")
                 ExerciseStep.RESULT -> Result(state, onIntent)
             }
@@ -175,14 +183,14 @@ internal fun topicLabel(code: String): String = code.replace('_', ' ').replaceFi
 // ───────────────────────────── answering ─────────────────────────────
 
 @Composable
-private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
+private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onPlay: (String) -> Unit) {
     val set = state.set ?: return
     val item = state.item ?: return
     val c = Examelon.colors
     ProgressTrack((state.index + 1f) / set.items.size, c.brand, "Progress", state.index + 1, set.items.size)
     if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.caption, color = c.inkMuted)
     set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-    ItemBlock(item, state.answers[item.id].orEmpty(), onIntent)
+    ItemBlock(item, state.answers[item.id].orEmpty(), onIntent, onPlay)
     state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
         if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
@@ -192,10 +200,11 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
 }
 
 @Composable
-private fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (ExerciseIntent) -> Unit) {
+private fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (ExerciseIntent) -> Unit, onPlay: (String) -> Unit) {
     val c = Examelon.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
+        item.audioUrl?.let { url -> PrimaryButton("Play the audio", { onPlay(url) }, Modifier.fillMaxWidth()) }
         if (item.engine == ExerciseEngine.MULTIPLE_CHOICE && item.selectCount > 1) {
             Text("Choose ${item.selectCount} answers.", style = Examelon.type.caption, color = c.inkMuted)
         }
@@ -216,6 +225,7 @@ private fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (Exerc
                     }
                 }
             ExerciseEngine.ORDERING -> Ordering(item, answer, onIntent)
+            ExerciseEngine.DICTATION -> ExTextField(answer.firstOrNull().orEmpty(), { onIntent(ExerciseIntent.SetSlot(item, 0, it)) }, "Type what you hear", minLines = 3)
             ExerciseEngine.WRITTEN_RESPONSE -> Writing(item, answer.firstOrNull().orEmpty()) { onIntent(ExerciseIntent.SetSlot(item, 0, it)) }
         }
     }

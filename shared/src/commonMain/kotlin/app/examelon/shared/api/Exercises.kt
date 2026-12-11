@@ -9,7 +9,11 @@ enum class ExerciseSkill(val wire: String) {
     @SerialName("grammar") GRAMMAR("grammar"),
     @SerialName("vocabulary") VOCABULARY("vocabulary"),
     @SerialName("reading") READING("reading"),
-    @SerialName("writing") WRITING("writing");
+    @SerialName("writing") WRITING("writing"),
+    /** Listening & writing: listen, then write (dictation, missing words, word order). Needs audio on the items. */
+    @SerialName("listen_write") LISTEN_WRITE("listen_write"),
+    /** Reading & writing: read a text, then write about it (summary, reply, report). */
+    @SerialName("read_write") READ_WRITE("read_write");
 
     companion object {
         fun fromWire(value: String?): ExerciseSkill? = entries.firstOrNull { it.wire == value }
@@ -19,11 +23,13 @@ enum class ExerciseSkill(val wire: String) {
 /**
  * How an item is shown and scored. The first four are scored like the Listening questions of the same name.
  * [ORDERING]: put the options in order (build a sentence, reorder paragraphs); the key is the ordered ids.
+ * [DICTATION]: the learner listens to the item's audio and types it; scored word by word against the text in the key
+ * ([app.examelon.shared.scoring.DictationScoring]).
  * [WRITTEN_RESPONSE]: the learner writes a text (essay, email, summary, graph description); it is assessed by rules
  * ([app.examelon.shared.scoring.WritingScoring]): the key lists the content points ([AnswerKey.slots]) and a model answer ([AnswerKey.correct]).
  */
 @Serializable
-enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE }
+enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE, DICTATION }
 
 /** One question as the learner sees it before answering: no key and no explanation. */
 @Serializable
@@ -40,6 +46,8 @@ data class ExerciseItem(
     /** Written responses: the length asked for, in words (0 when the engine is not [ExerciseEngine.WRITTEN_RESPONSE]). */
     val minWords: Int = 0,
     val maxWords: Int = 0,
+    /** Listening & writing: where the audio is (a CDN address, or a path on the API). Null when the item has no audio. */
+    val audioUrl: String? = null,
 )
 
 /** What the list and the cards show about a set, a short test on one topic or on one text. */

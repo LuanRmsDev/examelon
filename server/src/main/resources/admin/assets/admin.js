@@ -192,7 +192,7 @@ async function route() {
       speakingScreens ||= speakingViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'prompt') await speakingScreens.viewPromptEditor(third === 'new' ? null : third);
       else await speakingScreens.viewSpeaking();
-    } else if (['grammar', 'vocabulary', 'reading', 'writing'].includes(section)) {
+    } else if (['grammar', 'vocabulary', 'reading', 'writing', 'listen_write', 'read_write'].includes(section)) {
       exercisesScreens ||= exercisesViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'set') await exercisesScreens.viewSetEditor(section, third === 'new' ? null : third);
       else await exercisesScreens.viewExercises(section);

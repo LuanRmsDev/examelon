@@ -1,0 +1,1507 @@
+{
+ "sets": [
+  {
+   "id": "rw-opinion-global-english",
+   "skill": "read_write",
+   "title": "Opinion after reading: global english",
+   "topic": "opinion_after_reading",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "English as a world language is attracting more and more attention. A shared language helps trade, science and travel. Many people add that the effects can already be seen in everyday life. Others are less sure. Local languages and cultures may disappear. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 810,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text about English as a world language. Do you agree with its conclusion? Give reasons from the text and from your own experience.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 180,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I partly agree with the text. It is true that a shared language helps trade, science and travel. However, local languages and cultures may disappear, so in my experience a balanced approach works best."
+      ],
+      "slots": [
+       [
+        "trade",
+        "business",
+        "work"
+       ],
+       [
+        "science",
+        "travel",
+        "communicat"
+       ],
+       [
+        "culture",
+        "tradition",
+        "identity"
+       ],
+       [
+        "disappear",
+        "minority",
+        "preserv"
+       ]
+      ]
+     },
+     "explanation": "Opinion after reading: say whether you agree, use ideas from the text, and add one example from your own experience."
+    }
+   ]
+  },
+  {
+   "id": "rw-graph-report-18-4",
+   "skill": "read_write",
+   "title": "Graph report: the percentage of the population living in cities",
+   "topic": "graph_report",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "cambridge_c1_advanced",
+    "pte_academic",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "The percentage of the population living in cities\nBrazil: 1988: 28% | 2003: 20% | 2018: 17%\nEthiopia: 1988: 66% | 2003: 58% | 2018: 43%\nJapan: 1988: 22% | 2003: 15% | 2018: 12%\nSweden: 1988: 59% | 2003: 62% | 2018: 62%",
+   "timeLimitSec": 1170,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the table about the percentage of the population living in cities (1988 to 2018) and write a short report for the board of a company. Describe the main trends, compare the countries and make a recommendation.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 130,
+     "maxWords": 220,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Report\n\nIntroduction\nThis report looks at the percentage of the population living in cities.\n\nMain trends\nThe table shows the percentage of the population living in cities in four countries in 1988, 2003 and 2018. In 2018, Sweden was highest at 62% and Japan was lowest at 12%. The biggest change was in Ethiopia, where the figure fell from 66% to 43%. \n\nRecommendation\nI recommend that the board studies the case of Ethiopia further."
+      ],
+      "slots": [
+       [
+        "sweden"
+       ],
+       [
+        "japan"
+       ],
+       [
+        "decrease",
+        "fall",
+        "fell",
+        "drop",
+        "decline",
+        "went down"
+       ],
+       [
+        "recommend",
+        "suggest",
+        "should",
+        "propose"
+       ]
+      ]
+     },
+     "explanation": "Report on a table: introduction, the main trends with figures, a comparison, and a short recommendation."
+    }
+   ]
+  },
+  {
+   "id": "rw-report-gap-year",
+   "skill": "read_write",
+   "title": "Report for manager: gap year",
+   "topic": "report_for_manager",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "ielts_general"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome taking a gap year? Supporters say that a gap year lets young people travel, work and mature before they study. Critics reply that it costs money and some students lose the habit of study and never return. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 1260,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Your manager has asked you to read the article below on taking a gap year and write a short report with a recommendation.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 140,
+     "maxWords": 250,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Report\n\nIntroduction\nThe purpose of this report is to consider taking a gap year.\n\nFindings\nA gap year lets young people travel, work and mature before they study. It costs money and some students lose the habit of study and never return.\n\nRecommendation\nI recommend a small trial before any wider decision.\n\nConclusion\nThe idea has clear advantages, but its costs must be watched."
+      ],
+      "slots": [
+       [
+        "travel",
+        "experience",
+        "mature"
+       ],
+       [
+        "money",
+        "cost",
+        "afford"
+       ],
+       [
+        "motivat",
+        "habit",
+        "return"
+       ],
+       [
+        "work",
+        "job",
+        "skill"
+       ],
+       [
+        "recommend",
+        "suggest",
+        "propose"
+       ]
+      ]
+     },
+     "explanation": "Report: use headings (Introduction, Findings, Recommendation), neutral language, and make one clear recommendation."
+    }
+   ]
+  },
+  {
+   "id": "rw-head-acad-chocolate",
+   "skill": "read_write",
+   "title": "Headline and summary: Where chocolate comes from",
+   "topic": "headline_and_summary",
+   "level": "B1",
+   "exams": [
+    "det",
+    "svar",
+    "toeic_lr",
+    "pte_academic"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Chocolate is made from the beans of the cacao tree, which grows only in hot, humid regions near the equator. About seventy per cent of the world's cacao comes from West Africa. After the beans are harvested, they are left to ferment for several days, then dried, roasted and ground into a paste. Farmers usually earn very little, and many struggle to make a living. Some companies now pay higher prices to farmers who follow fair trade rules, and consumers can recognise these products by a special label.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Where chocolate comes from”. Write a headline (up to ten words) and a summary of two sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 55,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Headline: Where chocolate comes from\nChocolate is made from the beans of the cacao tree, which grows only in hot, humid regions near the equator. About seventy per cent of the world's cacao comes from West Africa."
+      ],
+      "slots": [
+       [
+        "farme",
+        "farmers"
+       ],
+       [
+        "chocola",
+        "chocolate"
+       ],
+       [
+        "regio",
+        "regions"
+       ],
+       [
+        "equat",
+        "equator"
+       ]
+      ]
+     },
+     "explanation": "Headline and summary: a short headline (up to ten words), then two sentences with the key facts. Key ideas: farmers, chocolate, regions, equator."
+    }
+   ]
+  },
+  {
+   "id": "rw-editor-big-families",
+   "skill": "read_write",
+   "title": "Letter to editor: big families",
+   "topic": "letter_to_editor",
+   "level": "B2",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "ielts_general"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome living with the extended family? Supporters say that families share costs, housework and care for children and grandparents. Critics reply that lack of privacy and conflicts can make people unhappy. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 1080,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You read the article below in a newspaper. Write a letter to the editor giving your opinion on living with the extended family.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 120,
+     "maxWords": 230,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Dear Editor,\n\nI am writing in response to your recent article about living with the extended family. Families share costs, housework and care for children and grandparents.\n\nHowever, I cannot ignore the other side of the argument: lack of privacy and conflicts can make people unhappy.\n\nIn my view, the idea deserves a fair trial. Yours faithfully,"
+      ],
+      "slots": [
+       [
+        "cost",
+        "share",
+        "money"
+       ],
+       [
+        "care",
+        "elderly",
+        "child"
+       ],
+       [
+        "privacy",
+        "space",
+        "independ"
+       ],
+       [
+        "conflict",
+        "argument",
+        "tension"
+       ],
+       [
+        "article",
+        "text",
+        "wrote",
+        "read"
+       ]
+      ]
+     },
+     "explanation": "Letter to the editor: say which article you are answering, give your opinion in the first paragraph, support it, answer the opposite view, and close politely. Begin Dear Editor and end Yours faithfully."
+    }
+   ]
+  },
+  {
+   "id": "rw-view-work-quarterly-results",
+   "skill": "read_write",
+   "title": "Your opinion: Quarterly results",
+   "topic": "opinion_on_text",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "In the second quarter, the company's revenue rose by eight per cent to 42 million euros, driven by strong demand in Asia. Operating costs increased by only three per cent, which improved the profit margin to 11 per cent. The board expects growth to continue but notes that rising raw material prices are a risk. The new factory in Poland will open in September and will create three hundred jobs. A dividend of twenty cents per share will be paid in October.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Quarterly results”. What is your opinion of what it says? Give two reasons.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 160,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I find the text interesting. It says: “In the second quarter, the company's revenue rose by eight per cent to 42 million euros, driven by strong demand in Asia…” In my opinion this is important, firstly because it affects many people, and secondly because it helps us to make better choices. Overall, I agree with the main idea."
+      ],
+      "slots": [
+       [
+        "seco",
+        "second"
+       ],
+       [
+        "quart",
+        "quarter"
+       ],
+       [
+        "compa",
+        "company"
+       ]
+      ]
+     },
+     "explanation": "Opinion: state your view, give two reasons (one from the text, one of your own) and finish with a sentence that sums up."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-letter-complaint-hotel",
+   "skill": "read_write",
+   "title": "One-sentence summary: Letter of complaint",
+   "topic": "summary_one_sentence",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Dear Sir or Madam, I stayed at your hotel from 3 to 7 August. Unfortunately, my stay was not as pleasant as I had hoped. The air conditioning in my room did not work, and although I told reception on the first day, no one repaired it until the last evening. In addition, the breakfast was often cold. I would like a partial refund for the inconvenience. I look forward to hearing from you. Yours faithfully, J. Moreno",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Letter of complaint” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Dear Sir or Madam, I stayed at your hotel from 3 to 7 August. Unfortunately, my stay was not as pleasant as I had hoped. (Key ideas: august, pleasant, reception, addition.)"
+      ],
+      "slots": [
+       [
+        "augu",
+        "august"
+       ],
+       [
+        "pleasa",
+        "pleasant"
+       ],
+       [
+        "recepti",
+        "reception"
+       ],
+       [
+        "additi",
+        "addition"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: august, pleasant, reception, addition."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-narr-opinion-homework",
+   "skill": "read_write",
+   "title": "One-sentence summary: Should homework be banned?",
+   "topic": "summary_one_sentence",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Few topics divide parents and teachers as sharply as homework. Supporters argue that it teaches children to work independently and reinforces what they have learned in class. Opponents reply that after a full day at school, children need time to play, rest and spend with their families, and they cite research showing little benefit for primary pupils. My own view is that quantity matters less than purpose: short, interesting tasks that children can finish alone are valuable, while hours of repetitive exercises merely breed resentment.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Should homework be banned?” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Few topics divide parents and teachers as sharply as homework. Supporters argue that it teaches children to work independently and reinforces what they have learned in class. (Key ideas: children, topics, divide, parents.)"
+      ],
+      "slots": [
+       [
+        "childr",
+        "children"
+       ],
+       [
+        "topi",
+        "topics"
+       ],
+       [
+        "divi",
+        "divide"
+       ],
+       [
+        "paren",
+        "parents"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: children, topics, divide, parents."
+    }
+   ]
+  },
+  {
+   "id": "rw-view-work-newsletter-award",
+   "skill": "read_write",
+   "title": "Your opinion: Company newsletter",
+   "topic": "opinion_on_text",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Congratulations to our customer service team, who won the regional Service Excellence Award last week. The award recognises teams that achieve the highest customer satisfaction scores, and ours reached 96%. The team will receive a trophy and a day out, paid for by the company. Team leader Hannah Moore said she was proud of everyone and thanked customers for their feedback. The trophy will be displayed in the main reception from Monday.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Company newsletter”. What is your opinion of what it says? Give two reasons.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 160,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I find the text interesting. It says: “Congratulations to our customer service team, who won the regional Service Excellence Award last week. The award recognises teams that achieve the highest custo…” In my opinion this is important, firstly because it affects many people, and secondly because it helps us to make better choices. Overall, I agree with the main idea."
+      ],
+      "slots": [
+       [
+        "custom",
+        "customer"
+       ],
+       [
+        "servi",
+        "service"
+       ],
+       [
+        "trop",
+        "trophy"
+       ]
+      ]
+     },
+     "explanation": "Opinion: state your view, give two reasons (one from the text, one of your own) and finish with a sentence that sums up."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-acad-exoplanets",
+   "skill": "read_write",
+   "title": "One-sentence summary: Searching for new worlds",
+   "topic": "summary_one_sentence",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Since the first planet outside our solar system was confirmed in 1995, astronomers have found more than five thousand. Most are detected indirectly: when a planet passes in front of its star, the star's light dims slightly, a signal that telescopes can measure. Such observations reveal a planet's size and orbit, but not whether it supports life. For that, scientists analyse the light passing through a planet's atmosphere, searching for gases such as oxygen and methane that might indicate biological activity. So far, no convincing sign of life has been found, though the search has barely begun.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Searching for new worlds” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Since the first planet outside our solar system was confirmed in 1995, astronomers have found more than five thousand. Most are detected indirectly: when a planet passes in front of its star, the star's light dims slightly, a signal that telescopes can measure. (Key ideas: planet, outside, system, astronomers.)"
+      ],
+      "slots": [
+       [
+        "plan",
+        "planet"
+       ],
+       [
+        "outsi",
+        "outside"
+       ],
+       [
+        "syst",
+        "system"
+       ],
+       [
+        "astronome",
+        "astronomers"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: planet, outside, system, astronomers."
+    }
+   ]
+  },
+  {
+   "id": "rw-reply-school-uniforms",
+   "skill": "read_write",
+   "title": "Reply comment: school uniforms",
+   "topic": "reply_comment",
+   "level": "B1",
+   "exams": [
+    "det",
+    "toefl_ibt",
+    "svar"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome wearing a school uniform? Supporters say that uniforms make students equal, save time in the morning and build a sense of belonging. Critics reply that they limit self-expression and can be expensive for some families. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 450,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Someone posted the text below online about wearing a school uniform. Write a short reply giving your opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 50,
+     "maxWords": 110,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Thanks for sharing this. I agree that uniforms make students equal, save time in the morning and build a sense of belonging. However, they limit self-expression and can be expensive for some families, so I think we should be careful."
+      ],
+      "slots": [
+       [
+        "equal",
+        "equality",
+        "rich"
+       ],
+       [
+        "identity",
+        "express",
+        "individual"
+       ],
+       [
+        "cost",
+        "expensive",
+        "price"
+       ]
+      ]
+     },
+     "explanation": "Reply: react to what the text says, give your view and one reason or example. Keep it friendly and clear."
+    }
+   ]
+  },
+  {
+   "id": "rw-sum-climate-action",
+   "skill": "read_write",
+   "title": "Summary short: climate action",
+   "topic": "summary_short",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "ielts_academic"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Taking action on climate change is attracting more and more attention. Everyday choices such as travel and food add up and show leaders that people care. Many people add that the effects can already be seen in everyday life. Others are less sure. Only governments and big companies can change energy, industry and transport on the needed scale. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 315,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text about taking action on climate change and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 35,
+     "maxWords": 90,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "The text discusses taking action on climate change. It explains that everyday choices such as travel and food add up and show leaders that people care. It also says that only governments and big companies can change energy, industry and transport on the needed scale. Finally, it suggests that the result depends on careful practice."
+      ],
+      "slots": [
+       [
+        "peop",
+        "people"
+       ],
+       [
+        "chan",
+        "change"
+       ],
+       [
+        "everyd",
+        "everyday"
+       ],
+       [
+        "acti",
+        "action"
+       ]
+      ]
+     },
+     "explanation": "Short summary: name the topic, the main supporting ideas and the conclusion in your own words, in two or three sentences. Key ideas: people, change, everyday, action."
+    }
+   ]
+  },
+  {
+   "id": "rw-friend-automation",
+   "skill": "read_write",
+   "title": "Email to friend: automation",
+   "topic": "email_to_friend",
+   "level": "B1",
+   "exams": [
+    "det",
+    "cambridge_b2_first",
+    "ielts_general",
+    "toeic_lr"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome using robots and AI at work? Supporters say that machines do dangerous and boring work and create new jobs in technology. Critics reply that many workers in factories and offices may lose their jobs and find it hard to retrain. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You read the text below about using robots and AI at work. Write an email to a friend telling them about it and saying what you think.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 150,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Hi Sam,\n\nI read an interesting article about using robots and AI at work. It says that machines do dangerous and boring work and create new jobs in technology. But it also says that many workers in factories and offices may lose their jobs and find it hard to retrain. What do you think?\n\nWrite soon,\nAlex"
+      ],
+      "slots": [
+       [
+        "job",
+        "unemploy",
+        "work"
+       ],
+       [
+        "technolog",
+        "machine",
+        "robot"
+       ],
+       [
+        "train",
+        "skill",
+        "educat"
+       ],
+       [
+        "think",
+        "opinion",
+        "believe",
+        "agree"
+       ]
+      ]
+     },
+     "explanation": "Informal email: greet your friend, tell them what you read in your own words, give your opinion and ask a question."
+    }
+   ]
+  },
+  {
+   "id": "rw-sum-global-english",
+   "skill": "read_write",
+   "title": "Summary short: global english",
+   "topic": "summary_short",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "ielts_academic"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "English as a world language is attracting more and more attention. A shared language helps trade, science and travel. Many people add that the effects can already be seen in everyday life. Others are less sure. Local languages and cultures may disappear. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 315,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text about English as a world language and summarise its main points in two or three sentences.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 35,
+     "maxWords": 90,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "The text discusses English as a world language. It explains that a shared language helps trade, science and travel. It also says that local languages and cultures may disappear. Finally, it suggests that the result depends on careful practice."
+      ],
+      "slots": [
+       [
+        "langua",
+        "language"
+       ],
+       [
+        "peop",
+        "people"
+       ],
+       [
+        "engli",
+        "english"
+       ],
+       [
+        "attenti",
+        "attention"
+       ]
+      ]
+     },
+     "explanation": "Short summary: name the topic, the main supporting ideas and the conclusion in your own words, in two or three sentences. Key ideas: language, people, english, attention."
+    }
+   ]
+  },
+  {
+   "id": "rw-sum1-learning-languages",
+   "skill": "read_write",
+   "title": "Summary one sentence: learning languages",
+   "topic": "summary_one_sentence",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Learning foreign languages is attracting more and more attention. Languages help careers, travel and understanding other cultures. Many people add that the effects can already be seen in everyday life. Others are less sure. Time is limited, and translation apps make languages less necessary. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text about learning foreign languages and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "The text explains that languages help careers, travel and understanding other cultures, while critics argue that time is limited, and translation apps make languages less necessary."
+      ],
+      "slots": [
+       [
+        "languag",
+        "languages"
+       ],
+       [
+        "peop",
+        "people"
+       ],
+       [
+        "forei",
+        "foreign"
+       ],
+       [
+        "attenti",
+        "attention"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: languages, people, foreign, attention."
+    }
+   ]
+  },
+  {
+   "id": "rw-friend-zoos",
+   "skill": "read_write",
+   "title": "Email to friend: zoos",
+   "topic": "email_to_friend",
+   "level": "B1",
+   "exams": [
+    "det",
+    "cambridge_b2_first",
+    "ielts_general",
+    "toeic_lr"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome keeping animals in zoos? Supporters say that zoos protect endangered species and teach children about wildlife. Critics reply that animals in small cages suffer, and wildlife parks are more natural. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You read the text below about keeping animals in zoos. Write an email to a friend telling them about it and saying what you think.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 150,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Hi Sam,\n\nI read an interesting article about keeping animals in zoos. It says that zoos protect endangered species and teach children about wildlife. But it also says that animals in small cages suffer, and wildlife parks are more natural. What do you think?\n\nWrite soon,\nAlex"
+      ],
+      "slots": [
+       [
+        "endanger",
+        "species",
+        "protect"
+       ],
+       [
+        "educat",
+        "child",
+        "learn"
+       ],
+       [
+        "suffer",
+        "cage",
+        "cruel"
+       ],
+       [
+        "think",
+        "opinion",
+        "believe",
+        "agree"
+       ]
+      ]
+     },
+     "explanation": "Informal email: greet your friend, tell them what you read in your own words, give your opinion and ask a question."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-work-product-recall",
+   "skill": "read_write",
+   "title": "One-sentence summary: Safety notice",
+   "topic": "summary_one_sentence",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Brightway Appliances is recalling the model K9 kettle sold between January and March after reports that the lid can overheat. No injuries have been reported, but customers are advised to stop using the kettle immediately. Customers can return the kettle to the shop where they bought it for a full refund or a free replacement with a redesigned lid. Proof of purchase is not required. For more information, call the helpline on 0800 555 0199, open from 8 a.m. to 8 p.m.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Safety notice” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Brightway Appliances is recalling the model K9 kettle sold between January and March after reports that the lid can overheat. No injuries have been reported, but customers are advised to stop using the kettle immediately. (Key ideas: kettle, customers, brightway, appliances.)"
+      ],
+      "slots": [
+       [
+        "kett",
+        "kettle"
+       ],
+       [
+        "custome",
+        "customers"
+       ],
+       [
+        "brightw",
+        "brightway"
+       ],
+       [
+        "applianc",
+        "appliances"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: kettle, customers, brightway, appliances."
+    }
+   ]
+  },
+  {
+   "id": "rw-view-acad-urbanisation",
+   "skill": "read_write",
+   "title": "Your opinion: The growth of megacities",
+   "topic": "opinion_on_text",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "In 1950, fewer than one in three people lived in cities; today more than half do, and the proportion continues to rise. The fastest growth is in Asia and Africa, where cities such as Lagos and Dhaka add hundreds of thousands of residents each year. Planners warn that infrastructure often fails to keep pace: housing, water and transport lag behind arrivals, and informal settlements spread at the edges. Yet cities are also engines of prosperity, and their density can reduce the per capita use of energy. Whether urban growth proves a blessing or a burden depends largely on how well it is managed.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “The growth of megacities”. What is your opinion of what it says? Give two reasons.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 160,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I find the text interesting. It says: “In 1950, fewer than one in three people lived in cities; today more than half do, and the proportion continues to rise…” In my opinion this is important, firstly because it affects many people, and secondly because it helps us to make better choices. Overall, I agree with the main idea."
+      ],
+      "slots": [
+       [
+        "citi",
+        "cities"
+       ],
+       [
+        "grow",
+        "growth"
+       ],
+       [
+        "peop",
+        "people"
+       ]
+      ]
+     },
+     "explanation": "Opinion: state your view, give two reasons (one from the text, one of your own) and finish with a sentence that sums up."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-work-recruitment-b2",
+   "skill": "read_write",
+   "title": "One-sentence summary: Interview invitation",
+   "topic": "summary_one_sentence",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Dear Ms Obi, thank you for your application for the post of marketing officer. We were impressed by your experience and would like to invite you to an interview on Thursday 18 April at 2.30 p.m. at our head office, 12 King Street. The interview will last about forty-five minutes and will include a short presentation. Please prepare a five-minute talk on how you would promote a new product to young customers. If this date is not convenient, please contact Mr Park by 12 April. Please bring a form of identification.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Interview invitation” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Dear Ms Obi, thank you for your application for the post of marketing officer. We were impressed by your experience and would like to invite you to an interview on Thursday 18 April at 2.30 p.m. (Key ideas: please, interview, application, officer.)"
+      ],
+      "slots": [
+       [
+        "plea",
+        "please"
+       ],
+       [
+        "intervi",
+        "interview"
+       ],
+       [
+        "applicati",
+        "application"
+       ],
+       [
+        "offic",
+        "officer"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: please, interview, application, officer."
+    }
+   ]
+  },
+  {
+   "id": "rw-opinion-homework",
+   "skill": "read_write",
+   "title": "Opinion after reading: homework",
+   "topic": "opinion_after_reading",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Giving homework is attracting more and more attention. Homework helps pupils practise and learn to work alone. Many people add that the effects can already be seen in everyday life. Others are less sure. Too much homework leaves children no time to rest, play or spend with their family. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 810,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text about giving homework. Do you agree with its conclusion? Give reasons from the text and from your own experience.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 90,
+     "maxWords": 180,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I partly agree with the text. It is true that homework helps pupils practise and learn to work alone. However, too much homework leaves children no time to rest, play or spend with their family, so in my experience a balanced approach works best."
+      ],
+      "slots": [
+       [
+        "practise",
+        "revise",
+        "learn"
+       ],
+       [
+        "stress",
+        "tired",
+        "pressure"
+       ],
+       [
+        "family",
+        "play",
+        "rest"
+       ],
+       [
+        "independ",
+        "responsib",
+        "habit"
+       ]
+      ]
+     },
+     "explanation": "Opinion after reading: say whether you agree, use ideas from the text, and add one example from your own experience."
+    }
+   ]
+  },
+  {
+   "id": "rw-one-notice-train-delay",
+   "skill": "read_write",
+   "title": "One-sentence summary: Train service information",
+   "topic": "summary_one_sentence",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "det"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Because of work on the line between Northbridge and Eastfield, trains on the Coastal route will run every hour instead of every thirty minutes until 30 June. Some journeys will take fifteen minutes longer. Passengers travelling to Eastfield should change at Northbridge, where free buses will take them the rest of the way. Tickets remain valid. For updates, check the website before you travel.",
+   "timeLimitSec": 180,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Train service information” and summarise it in ONE sentence.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 15,
+     "maxWords": 60,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Because of work on the line between Northbridge and Eastfield, trains on the Coastal route will run every hour instead of every thirty minutes until 30 June. (Key ideas: northbridge, eastfield, minutes, trains.)"
+      ],
+      "slots": [
+       [
+        "northbrid",
+        "northbridge"
+       ],
+       [
+        "eastfie",
+        "eastfield"
+       ],
+       [
+        "minut",
+        "minutes"
+       ],
+       [
+        "trai",
+        "trains"
+       ]
+      ]
+     },
+     "explanation": "One-sentence summary: join the two or three main ideas in a single, correct sentence with a linking word. Do not copy long phrases and do not give an opinion. Key ideas: northbridge, eastfield, minutes, trains."
+    }
+   ]
+  },
+  {
+   "id": "rw-view-work-relocation",
+   "skill": "read_write",
+   "title": "Your opinion: Office relocation letter",
+   "topic": "opinion_on_text",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current address. Our telephone numbers and email addresses will stay the same. During the move on 30 and 31 October, the office will be closed, but we will check emails twice a day. Parking is available behind the new building, and the nearest station is two blocks away. We look forward to welcoming you.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “Office relocation letter”. What is your opinion of what it says? Give two reasons.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 160,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I find the text interesting. It says: “Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current…” In my opinion this is important, firstly because it affects many people, and secondly because it helps us to make better choices. Overall, I agree with the main idea."
+      ],
+      "slots": [
+       [
+        "offi",
+        "office"
+       ],
+       [
+        "clie",
+        "client"
+       ],
+       [
+        "info",
+        "inform"
+       ]
+      ]
+     },
+     "explanation": "Opinion: state your view, give two reasons (one from the text, one of your own) and finish with a sentence that sums up."
+    }
+   ]
+  },
+  {
+   "id": "rw-report-zoos",
+   "skill": "read_write",
+   "title": "Report for manager: zoos",
+   "topic": "report_for_manager",
+   "level": "C1",
+   "exams": [
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "ielts_general"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Should we welcome keeping animals in zoos? Supporters say that zoos protect endangered species and teach children about wildlife. Critics reply that animals in small cages suffer, and wildlife parks are more natural. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
+   "timeLimitSec": 1260,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Your manager has asked you to read the article below on keeping animals in zoos and write a short report with a recommendation.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 140,
+     "maxWords": 250,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Report\n\nIntroduction\nThe purpose of this report is to consider keeping animals in zoos.\n\nFindings\nZoos protect endangered species and teach children about wildlife. Animals in small cages suffer, and wildlife parks are more natural.\n\nRecommendation\nI recommend a small trial before any wider decision.\n\nConclusion\nThe idea has clear advantages, but its costs must be watched."
+      ],
+      "slots": [
+       [
+        "endanger",
+        "species",
+        "protect"
+       ],
+       [
+        "educat",
+        "child",
+        "learn"
+       ],
+       [
+        "suffer",
+        "cage",
+        "cruel"
+       ],
+       [
+        "natural",
+        "park",
+        "habitat"
+       ],
+       [
+        "recommend",
+        "suggest",
+        "propose"
+       ]
+      ]
+     },
+     "explanation": "Report: use headings (Introduction, Findings, Recommendation), neutral language, and make one clear recommendation."
+    }
+   ]
+  },
+  {
+   "id": "rw-reply-drivers-age",
+   "skill": "read_write",
+   "title": "Reply comment: drivers age",
+   "topic": "reply_comment",
+   "level": "B1",
+   "exams": [
+    "det",
+    "toefl_ibt",
+    "svar"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "Letting teenagers drive is attracting more and more attention. Young drivers have more accidents and take more risks. Many people add that the effects can already be seen in everyday life. Others are less sure. Many young people need cars for work, and training is better than age limits. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
+   "timeLimitSec": 450,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Someone posted the text below online about letting teenagers drive. Write a short reply giving your opinion.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 50,
+     "maxWords": 110,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Thanks for sharing this. I agree that young drivers have more accidents and take more risks. However, many young people need cars for work, and training is better than age limits, so I think we should be careful."
+      ],
+      "slots": [
+       [
+        "accident",
+        "risk",
+        "crash"
+       ],
+       [
+        "train",
+        "lesson",
+        "test"
+       ],
+       [
+        "work",
+        "need",
+        "rural"
+       ]
+      ]
+     },
+     "explanation": "Reply: react to what the text says, give your view and one reason or example. Keep it friendly and clear."
+    }
+   ]
+  },
+  {
+   "id": "rw-view-narr-r-reunion",
+   "skill": "read_write",
+   "title": "Your opinion: The reunion",
+   "topic": "opinion_on_text",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "toefl_ibt",
+    "det",
+    "cambridge_b2_first"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "When the invitation arrived, Daniel's first instinct was to decline. Twenty years had passed since he had last set foot in the school hall, and he suspected that the passage of time had done little to soften the memories attached to it. Yet curiosity, that most unreliable of advisers, won in the end. He found that the faces had altered more than the room; the boys who had once seemed invincible now spoke gently about mortgages and bad backs. By the end of the evening, Daniel realised that he had been carrying a grievance against people who no longer existed.",
+   "timeLimitSec": 720,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Read the text “The reunion”. What is your opinion of what it says? Give two reasons.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 80,
+     "maxWords": 160,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "I find the text interesting. It says: “When the invitation arrived, Daniel's first instinct was to decline. Twenty years had passed since he had last set foot in the school hall, and he suspected tha…” In my opinion this is important, firstly because it affects many people, and secondly because it helps us to make better choices. Overall, I agree with the main idea."
+      ],
+      "slots": [
+       [
+        "dani",
+        "daniel"
+       ],
+       [
+        "invitati",
+        "invitation"
+       ],
+       [
+        "instin",
+        "instinct"
+       ]
+      ]
+     },
+     "explanation": "Opinion: state your view, give two reasons (one from the text, one of your own) and finish with a sentence that sums up."
+    }
+   ]
+  },
+  {
+   "id": "rw-graph-email-08-3",
+   "skill": "read_write",
+   "title": "Graph email: the percentage of electricity from renewable sources",
+   "topic": "graph_email",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "toeic_lr",
+    "svar",
+    "pte_academic"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "The percentage of electricity from renewable sources\nDenmark: 2001: 35% | 2011: 54% | 2021: 67%\nAustralia: 2001: 25% | 2011: 38% | 2021: 54%\nEgypt: 2001: 32% | 2011: 39% | 2021: 52%\nArgentina: 2001: 51% | 2011: 53% | 2021: 57%",
+   "timeLimitSec": 900,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Your manager sent you the table below about the percentage of electricity from renewable sources (2001 to 2021). Write an email to your manager summarising the main trends and suggesting one action.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 170,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Dear Ms Clark,\n\nThank you for the table. The table shows the percentage of electricity from renewable sources in four countries in 2001, 2011 and 2021. In 2021, Denmark was highest at 67% and Egypt was lowest at 52%. The biggest change was in Denmark, where the figure rose from 35% to 67%. \n\nI suggest that we look more closely at Denmark before the next meeting.\n\nKind regards,\nAlex"
+      ],
+      "slots": [
+       [
+        "denmark"
+       ],
+       [
+        "egypt"
+       ],
+       [
+        "increase",
+        "rise",
+        "rose",
+        "grow",
+        "grew",
+        "went up"
+       ],
+       [
+        "recommend",
+        "suggest",
+        "should",
+        "propose"
+       ]
+      ]
+     },
+     "explanation": "Email about a table: say what the table shows, report the highest and lowest figures and the main change, then suggest one action. Keep it polite and clear."
+    }
+   ]
+  },
+  {
+   "id": "rw-graph-email-01-1",
+   "skill": "read_write",
+   "title": "Graph email: the average commuting time in minutes",
+   "topic": "graph_email",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "toeic_lr",
+    "svar",
+    "pte_academic"
+   ],
+   "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
+   "passage": "The average commuting time in minutes\nTokyo: 1992: 51 minutes | 2002: 71 minutes | 2012: 92 minutes\nParis: 1992: 46 minutes | 2002: 56 minutes | 2012: 70 minutes\nNew York: 1992: 72 minutes | 2002: 81 minutes | 2012: 91 minutes\nMumbai: 1992: 50 minutes | 2002: 41 minutes | 2012: 38 minutes",
+   "timeLimitSec": 900,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Your manager sent you the table below about the average commuting time in minutes (1992 to 2012). Write an email to your manager summarising the main trends and suggesting one action.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 100,
+     "maxWords": 170,
+     "audioClipId": null,
+     "key": {
+      "correct": [
+       "Dear Ms Clark,\n\nThank you for the table. The table shows the average commuting time in minutes in four cities in 1992, 2002 and 2012. In 2012, Tokyo was highest at 92 minutes and Mumbai was lowest at 38 minutes. The biggest change was in Tokyo, where the figure rose from 51 minutes to 92 minutes. \n\nI suggest that we look more closely at Tokyo before the next meeting.\n\nKind regards,\nAlex"
+      ],
+      "slots": [
+       [
+        "tokyo"
+       ],
+       [
+        "mumbai"
+       ],
+       [
+        "increase",
+        "rise",
+        "rose",
+        "grow",
+        "grew",
+        "went up"
+       ],
+       [
+        "recommend",
+        "suggest",
+        "should",
+        "propose"
+       ]
+      ]
+     },
+     "explanation": "Email about a table: say what the table shows, report the highest and lowest figures and the main change, then suggest one action. Keep it polite and clear."
+    }
+   ]
+  }
+ ]
+}

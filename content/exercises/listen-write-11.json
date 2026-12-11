@@ -1,0 +1,3379 @@
+{
+ "sets": [
+  {
+   "id": "lw-which-did-you-hear-a2-05",
+   "skill": "listen_write",
+   "title": "Which sentence did you hear? · A2 · 05",
+   "topic": "which_did_you_hear",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Listen, then choose the sentence you heard.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Less volatile elements positive first."
+      },
+      {
+       "id": "b",
+       "text": "Less article elements deposit first."
+      },
+      {
+       "id": "c",
+       "text": "Less volatile elements deposit first."
+      },
+      {
+       "id": "d",
+       "text": "Less volatile movements deposit first."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1367",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Less volatile elements deposit first.” The other choices change one word (accent: Canada)."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The sororities eventually called themselves Clubs."
+      },
+      {
+       "id": "b",
+       "text": "The sororities recently called themselves Clubs."
+      },
+      {
+       "id": "c",
+       "text": "The poitiers eventually called themselves Clubs."
+      },
+      {
+       "id": "d",
+       "text": "The sororities eventually callers themselves Clubs."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1608",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The sororities eventually called themselves Clubs.” The other choices change one word (accent: Canada)."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Homemade alcohol is popular also."
+      },
+      {
+       "id": "b",
+       "text": "Homemade acrophobe is popular also."
+      },
+      {
+       "id": "c",
+       "text": "Dommage alcohol is popular also."
+      },
+      {
+       "id": "d",
+       "text": "Homemade alcohol is popularly also."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-459",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Homemade alcohol is popular also.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Following are Google and Soon."
+      },
+      {
+       "id": "b",
+       "text": "Following are Google and Sogou."
+      },
+      {
+       "id": "c",
+       "text": "Following are Gorges and Sogou."
+      },
+      {
+       "id": "d",
+       "text": "Follows are Google and Sogou."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2036",
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Following are Google and Sogou.” The other choices change one word (accent: Scotland)."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An Asian child acting something."
+      },
+      {
+       "id": "b",
+       "text": "An Asia child eating something."
+      },
+      {
+       "id": "c",
+       "text": "An Asian child eating smelting."
+      },
+      {
+       "id": "d",
+       "text": "An Asian child eating something."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1436",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “An Asian child eating something.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Down you wish for anything else?"
+      },
+      {
+       "id": "b",
+       "text": "Don't you wiser for anything else?"
+      },
+      {
+       "id": "c",
+       "text": "Don't you wish for painting else?"
+      },
+      {
+       "id": "d",
+       "text": "Don't you wish for anything else?"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-630",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Don't you wish for anything else?” The other choices change one word (accent: Malaysia)."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He played for Edinburgh Uruguay."
+      },
+      {
+       "id": "b",
+       "text": "He played for Reading Rugby."
+      },
+      {
+       "id": "c",
+       "text": "He placed for Edinburgh Rugby."
+      },
+      {
+       "id": "d",
+       "text": "He played for Edinburgh Rugby."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1288",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He played for Edinburgh Rugby.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Neither construction mentions Berber."
+      },
+      {
+       "id": "b",
+       "text": "Whether constitution mentions Berber."
+      },
+      {
+       "id": "c",
+       "text": "Neither constitution mentions Berber."
+      },
+      {
+       "id": "d",
+       "text": "Neither constitution mentions Bearer."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2035",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Neither constitution mentions Berber.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "a suffer makes a big splash."
+      },
+      {
+       "id": "b",
+       "text": "a surfer makes a big splash."
+      },
+      {
+       "id": "c",
+       "text": "a surfer makes a big plays."
+      },
+      {
+       "id": "d",
+       "text": "a surfer make a big splash."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1799",
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “a surfer makes a big splash.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Gentlemanly conduct is mandatory."
+      },
+      {
+       "id": "b",
+       "text": "Gentlemanly conduct is mandalay."
+      },
+      {
+       "id": "c",
+       "text": "Gentleman conduct is mandatory."
+      },
+      {
+       "id": "d",
+       "text": "Gentlemanly concert is mandatory."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-941",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Gentlemanly conduct is mandatory.” The other choices change one word (accent: Singapore)."
+    }
+   ]
+  },
+  {
+   "id": "lw-correct-the-text-b2-18",
+   "skill": "listen_write",
+   "title": "Correct the text · B2 · 18",
+   "topic": "correct_the_text",
+   "level": "B2",
+   "exams": [
+    "det",
+    "pte_academic",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "ielts_academic"
+   ],
+   "instructions": "Listen. The written text has mistakes. Type the correct sentence.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nIt was rest reportedly that the cause of death was heart attack.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2437",
+     "key": {
+      "correct": [
+       "It was first reported that the cause of death was heart attack."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It was first reported that the cause of death was heart attack.” (accent: England)."
+    },
+    {
+     "id": "q2",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nThe cycling stage produced round a marked course, typically on public roads.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-419",
+     "key": {
+      "correct": [
+       "The cycling stage proceeds around a marked course, typically on public roads."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The cycling stage proceeds around a marked course, typically on public roads.” (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nPorter was born in Los Angeles and raised in continues Lido.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1841",
+     "key": {
+      "correct": [
+       "Porter was born in Los Angeles and raised in mountainous Idaho."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Porter was born in Los Angeles and raised in mountainous Idaho.” (accent: Singapore)."
+    },
+    {
+     "id": "q4",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nThe game features game plan similar to the previous investment.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1714",
+     "key": {
+      "correct": [
+       "The game features game play similar to the previous installments."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The game features game play similar to the previous installments.” (accent: United States)."
+    },
+    {
+     "id": "q5",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nShare Books, a smaller Jewish publisher, agrees to distribute them.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2303",
+     "key": {
+      "correct": [
+       "Yashar Books, a smaller Jewish publisher, agreed to distribute them."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Yashar Books, a smaller Jewish publisher, agreed to distribute them.” (accent: Singapore)."
+    },
+    {
+     "id": "q6",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nConstruction torpedo and the ship was sold, completed, to China by Ukraine.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-334",
+     "key": {
+      "correct": [
+       "Construction stopped and the ship was sold, incomplete, to China by Ukraine."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Construction stopped and the ship was sold, incomplete, to China by Ukraine.” (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nChiang's family turbine to the media to dispel that option.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-899",
+     "key": {
+      "correct": [
+       "Chiang's family turned to the media to dispel that notion."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Chiang's family turned to the media to dispel that notion.” (accent: United States)."
+    },
+    {
+     "id": "q8",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nThe italy is the county sweaty and largest city of Dearborn County.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-548",
+     "key": {
+      "correct": [
+       "The city is the county seat and largest city of Dearborn County."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The city is the county seat and largest city of Dearborn County.” (accent: Ireland)."
+    },
+    {
+     "id": "q9",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nAnd Hareton has been coast out like an unfledged drunk!",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1764",
+     "key": {
+      "correct": [
+       "And Hareton has been cast out like an unfledged dunnock!"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “And Hareton has been cast out like an unfledged dunnock!” (accent: England)."
+    },
+    {
+     "id": "q10",
+     "engine": "DICTATION",
+     "prompt": "Listen. This text has 2 mistakes. Type the correct sentence.\n\nShe went on to come a member in the girl ground TrueBliss.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1123",
+     "key": {
+      "correct": [
+       "She went on to become a member in the girl group TrueBliss."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “She went on to become a member in the girl group TrueBliss.” (accent: England)."
+    }
+   ]
+  },
+  {
+   "id": "lw-word-order-a2-13",
+   "skill": "listen_write",
+   "title": "Word order · A2 · 13",
+   "topic": "word_order",
+   "level": "A2",
+   "exams": [
+    "pte_academic",
+    "toefl_ibt",
+    "det",
+    "svar"
+   ],
+   "instructions": "Listen, then put the words in the order you heard them.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p5",
+       "text": "Pusan,"
+      },
+      {
+       "id": "p6",
+       "text": "Korea."
+      },
+      {
+       "id": "p3",
+       "text": "she"
+      },
+      {
+       "id": "p1",
+       "text": "In"
+      },
+      {
+       "id": "p4",
+       "text": "visited"
+      },
+      {
+       "id": "p2",
+       "text": "September,"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-722",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “In September, she visited Pusan, Korea.” (accent: England)."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p2",
+       "text": "street"
+      },
+      {
+       "id": "p1",
+       "text": "Gaucourt"
+      },
+      {
+       "id": "p3",
+       "text": "in"
+      },
+      {
+       "id": "p4",
+       "text": "Orleans."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2190",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Gaucourt street in Orleans.” (accent: England)."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p3",
+       "text": "in"
+      },
+      {
+       "id": "p4",
+       "text": "east"
+      },
+      {
+       "id": "p1",
+       "text": "He"
+      },
+      {
+       "id": "p2",
+       "text": "lives"
+      },
+      {
+       "id": "p5",
+       "text": "London."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1480",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He lives in east London.” (accent: Australia)."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p4",
+       "text": "replaces"
+      },
+      {
+       "id": "p2",
+       "text": "Steve"
+      },
+      {
+       "id": "p5",
+       "text": "him."
+      },
+      {
+       "id": "p3",
+       "text": "Corbie"
+      },
+      {
+       "id": "p1",
+       "text": "Marshal"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1486",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Marshal Steve Corbie replaces him.” (accent: South Africa)."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p3",
+       "text": "a"
+      },
+      {
+       "id": "p2",
+       "text": "is"
+      },
+      {
+       "id": "p1",
+       "text": "Hartman"
+      },
+      {
+       "id": "p4",
+       "text": "Christian."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1317",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Hartman is a Christian.” (accent: United States)."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p3",
+       "text": "was"
+      },
+      {
+       "id": "p1",
+       "text": "Public"
+      },
+      {
+       "id": "p4",
+       "text": "mixed."
+      },
+      {
+       "id": "p2",
+       "text": "reaction"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1041",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Public reaction was mixed.” (accent: England)."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "He"
+      },
+      {
+       "id": "p4",
+       "text": "all"
+      },
+      {
+       "id": "p3",
+       "text": "nearly"
+      },
+      {
+       "id": "p5",
+       "text": "himself"
+      },
+      {
+       "id": "p2",
+       "text": "took"
+      },
+      {
+       "id": "p6",
+       "text": "away."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-933",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He took nearly all himself away.” (accent: United States)."
+    },
+    {
+     "id": "q8",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p3",
+       "text": "is"
+      },
+      {
+       "id": "p1",
+       "text": "Her"
+      },
+      {
+       "id": "p2",
+       "text": "position"
+      },
+      {
+       "id": "p4",
+       "text": "center"
+      },
+      {
+       "id": "p5",
+       "text": "forward."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2384",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Her position is center forward.” (accent: India / South Asia)."
+    },
+    {
+     "id": "q9",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Pileggi"
+      },
+      {
+       "id": "p3",
+       "text": "in"
+      },
+      {
+       "id": "p2",
+       "text": "lives"
+      },
+      {
+       "id": "p6",
+       "text": "City."
+      },
+      {
+       "id": "p4",
+       "text": "New"
+      },
+      {
+       "id": "p5",
+       "text": "York"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-309",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Pileggi lives in New York City.” (accent: New Zealand)."
+    },
+    {
+     "id": "q10",
+     "engine": "ORDERING",
+     "prompt": "Put the words in the order you heard them.",
+     "options": [
+      {
+       "id": "p3",
+       "text": "not"
+      },
+      {
+       "id": "p4",
+       "text": "play."
+      },
+      {
+       "id": "p2",
+       "text": "did"
+      },
+      {
+       "id": "p1",
+       "text": "He"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-849",
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p3",
+       "p4"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He did not play.” (accent: Australia)."
+    }
+   ]
+  },
+  {
+   "id": "lw-missing-words-a2-29",
+   "skill": "listen_write",
+   "title": "Missing words · A2 · 29",
+   "topic": "missing_words",
+   "level": "A2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "det"
+   ],
+   "instructions": "Listen, then type the missing words.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "He has three elder ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2214",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "sisters"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “He has three elder sisters.” (accent: England)."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "In many ___ it is unique.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2067",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "respects"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “In many respects it is unique.” (accent: England)."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "It is ___ important in identification.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2206",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "often"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “It is often important in identification.” (accent: India / South Asia)."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The ___ is still under investigation.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2175",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "incident"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “The incident is still under investigation.” (accent: Wales)."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "They are predominantly white ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2340",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "professionals"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “They are predominantly white professionals.” (accent: United States)."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "She has ___ self-awareness.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-404",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "average"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “She has average self-awareness.” (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Have you seen any ___ men?",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-317",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "pleasant"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Have you seen any pleasant men?” (accent: Hong Kong)."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some authors use different ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2251",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "conventions"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Some authors use different conventions.” (accent: Germany)."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "It includes an Amazonian ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1901",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "rainforest"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “It includes an Amazonian rainforest.” (accent: Wales)."
+    },
+    {
+     "id": "q10",
+     "engine": "FILL_BLANKS",
+     "prompt": "She has one ___ sibling.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-833",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "older"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “She has one older sibling.” (accent: United States)."
+    }
+   ]
+  },
+  {
+   "id": "lw-dictation-a2-04",
+   "skill": "listen_write",
+   "title": "Dictation · A2 · 04",
+   "topic": "dictation",
+   "level": "A2",
+   "exams": [
+    "det",
+    "pte_academic",
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "toeic_lr",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Listen as many times as you like, then type exactly what you hear.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2279",
+     "key": {
+      "correct": [
+       "I admit I was mistaken."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “I admit I was mistaken.” (accent: England)."
+    },
+    {
+     "id": "q2",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1049",
+     "key": {
+      "correct": [
+       "It is not infective to humans."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It is not infective to humans.” (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1593",
+     "key": {
+      "correct": [
+       "It competes in the lower leagues."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It competes in the lower leagues.” (accent: United States)."
+    },
+    {
+     "id": "q4",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1367",
+     "key": {
+      "correct": [
+       "Less volatile elements deposit first."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Less volatile elements deposit first.” (accent: Canada)."
+    },
+    {
+     "id": "q5",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-472",
+     "key": {
+      "correct": [
+       "Have you chaps seen Sammy?"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Have you chaps seen Sammy?” (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1426",
+     "key": {
+      "correct": [
+       "After this, the band broke up."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “After this, the band broke up.” (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1733",
+     "key": {
+      "correct": [
+       "The name means 'stag stream'."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The name means 'stag stream'.” (accent: England)."
+    },
+    {
+     "id": "q8",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1185",
+     "key": {
+      "correct": [
+       "Have you seen the seals yet?"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Have you seen the seals yet?” (accent: Wales)."
+    },
+    {
+     "id": "q9",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1892",
+     "key": {
+      "correct": [
+       "In the mind, it is confidence."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “In the mind, it is confidence.” (accent: Australia)."
+    },
+    {
+     "id": "q10",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2050",
+     "key": {
+      "correct": [
+       "Her home port is Norfolk, Virginia."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Her home port is Norfolk, Virginia.” (accent: England)."
+    }
+   ]
+  },
+  {
+   "id": "lw-which-did-you-hear-b1-18",
+   "skill": "listen_write",
+   "title": "Which sentence did you hear? · B1 · 18",
+   "topic": "which_did_you_hear",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Listen, then choose the sentence you heard.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "States Riek is remembered in various places."
+      },
+      {
+       "id": "b",
+       "text": "Tante Riek is premiere in various places."
+      },
+      {
+       "id": "c",
+       "text": "Tante Riek is remembered in various places."
+      },
+      {
+       "id": "d",
+       "text": "Tante Rise is remembered in various places."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2252",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Tante Riek is remembered in various places.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Seals were going well for Tandy during this time."
+      },
+      {
+       "id": "b",
+       "text": "Sales were growing well for Tandy during this time."
+      },
+      {
+       "id": "c",
+       "text": "Sales were going well for Tandy during this time."
+      },
+      {
+       "id": "d",
+       "text": "Sales were going well for Tandy during this twice."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-666",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Sales were going well for Tandy during this time.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The only way to approach Measure is by Road."
+      },
+      {
+       "id": "b",
+       "text": "The only way to poaching Mahur is by Road."
+      },
+      {
+       "id": "c",
+       "text": "The only way to approach Mahur is by Roads."
+      },
+      {
+       "id": "d",
+       "text": "The only way to approach Mahur is by Road."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1612",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The only way to approach Mahur is by Road.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was later returned to its original agents."
+      },
+      {
+       "id": "b",
+       "text": "It was later returned to its origins genus."
+      },
+      {
+       "id": "c",
+       "text": "It was later returned to its original genus."
+      },
+      {
+       "id": "d",
+       "text": "It was laser returned to its original genus."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-850",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It was later returned to its original genus.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "This symbols is used for political purposes."
+      },
+      {
+       "id": "b",
+       "text": "This symbol is caused for political purposes."
+      },
+      {
+       "id": "c",
+       "text": "This symbol is used for political purposes."
+      },
+      {
+       "id": "d",
+       "text": "This symbol is used for politicians purposes."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1707",
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “This symbol is used for political purposes.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Regular tours are also offered by Melbourne Muslim."
+      },
+      {
+       "id": "b",
+       "text": "Regular tours are also suffered by Melbourne Museum."
+      },
+      {
+       "id": "c",
+       "text": "Regards tours are also offered by Melbourne Museum."
+      },
+      {
+       "id": "d",
+       "text": "Regular tours are also offered by Melbourne Museum."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-536",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Regular tours are also offered by Melbourne Museum.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "This Ceremonial Court is to the Complex north-east."
+      },
+      {
+       "id": "b",
+       "text": "This Ceremonial Court is to the Collex north-east."
+      },
+      {
+       "id": "c",
+       "text": "This Ceremonial Count is to the Complex north-east."
+      },
+      {
+       "id": "d",
+       "text": "This Regional Court is to the Complex north-east."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1143",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “This Ceremonial Court is to the Complex north-east.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He composed in most genres, including operas and sympathized."
+      },
+      {
+       "id": "b",
+       "text": "He composed in most generous, including operas and symphonies."
+      },
+      {
+       "id": "c",
+       "text": "He composer in most genres, including operas and symphonies."
+      },
+      {
+       "id": "d",
+       "text": "He composed in most genres, including operas and symphonies."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-400",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He composed in most genres, including operas and symphonies.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The municipality is located in the upper Saint-Imier valley."
+      },
+      {
+       "id": "b",
+       "text": "The municipality is located in the puppet Saint-Imier valley."
+      },
+      {
+       "id": "c",
+       "text": "The municipality is located in the upper Saint-Imier sally."
+      },
+      {
+       "id": "d",
+       "text": "The municipality is allocated in the upper Saint-Imier valley."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1800",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The municipality is located in the upper Saint-Imier valley.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Though she tried, sponsorships were hard to come by."
+      },
+      {
+       "id": "b",
+       "text": "Hugh she tried, sponsorships were hard to come by."
+      },
+      {
+       "id": "c",
+       "text": "Though she tried, censorship were hard to come by."
+      },
+      {
+       "id": "d",
+       "text": "Though she turned, sponsorships were hard to come by."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-659",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Though she tried, sponsorships were hard to come by.” The other choices change one word (accent: Wales)."
+    }
+   ]
+  },
+  {
+   "id": "lw-dictation-b1-56",
+   "skill": "listen_write",
+   "title": "Dictation · B1 · 56",
+   "topic": "dictation",
+   "level": "B1",
+   "exams": [
+    "det",
+    "pte_academic",
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Listen as many times as you like, then type exactly what you hear.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2160",
+     "key": {
+      "correct": [
+       "Her time at the top would however be short."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Her time at the top would however be short.” (accent: United States)."
+    },
+    {
+     "id": "q2",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-916",
+     "key": {
+      "correct": [
+       "The march included human rights organisations and politicians."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The march included human rights organisations and politicians.” (accent: Philippines)."
+    },
+    {
+     "id": "q3",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1810",
+     "key": {
+      "correct": [
+       "He spent most of his career in the city."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He spent most of his career in the city.” (accent: England)."
+    },
+    {
+     "id": "q4",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-312",
+     "key": {
+      "correct": [
+       "Ambassador to Romania during the Bush Presidency."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Ambassador to Romania during the Bush Presidency.” (accent: England)."
+    },
+    {
+     "id": "q5",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2410",
+     "key": {
+      "correct": [
+       "This arises where no grant has previously been made."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “This arises where no grant has previously been made.” (accent: Germany)."
+    },
+    {
+     "id": "q6",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1349",
+     "key": {
+      "correct": [
+       "Little is known of Rore's early life."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Little is known of Rore's early life.” (accent: England)."
+    },
+    {
+     "id": "q7",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2070",
+     "key": {
+      "correct": [
+       "The international department is also at Yali School."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The international department is also at Yali School.” (accent: England)."
+    },
+    {
+     "id": "q8",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1488",
+     "key": {
+      "correct": [
+       "Is it as nice as it sounds?"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Is it as nice as it sounds?” (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1766",
+     "key": {
+      "correct": [
+       "Each move to a higher grade unlocks new promotions."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Each move to a higher grade unlocks new promotions.” (accent: United States)."
+    },
+    {
+     "id": "q10",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-375",
+     "key": {
+      "correct": [
+       "The climate is hot for most of the year."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The climate is hot for most of the year.” (accent: England)."
+    }
+   ]
+  },
+  {
+   "id": "lw-dictation-b1-31",
+   "skill": "listen_write",
+   "title": "Dictation · B1 · 31",
+   "topic": "dictation",
+   "level": "B1",
+   "exams": [
+    "det",
+    "pte_academic",
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Listen as many times as you like, then type exactly what you hear.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1613",
+     "key": {
+      "correct": [
+       "The new consolidated city assumed the name of Suffolk."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The new consolidated city assumed the name of Suffolk.” (accent: United States)."
+    },
+    {
+     "id": "q2",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1530",
+     "key": {
+      "correct": [
+       "He has appeared on every Dream Theater release since."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He has appeared on every Dream Theater release since.” (accent: England)."
+    },
+    {
+     "id": "q3",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-989",
+     "key": {
+      "correct": [
+       "As the population grew, their culture changed."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “As the population grew, their culture changed.” (accent: Ireland)."
+    },
+    {
+     "id": "q4",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1137",
+     "key": {
+      "correct": [
+       "The rope snapped, and the boys drowned."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The rope snapped, and the boys drowned.” (accent: United States)."
+    },
+    {
+     "id": "q5",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-957",
+     "key": {
+      "correct": [
+       "Several annual music concerts are held featuring local musicians."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Several annual music concerts are held featuring local musicians.” (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2083",
+     "key": {
+      "correct": [
+       "After leaving parliament, Thomson was found guilty of fraud."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “After leaving parliament, Thomson was found guilty of fraud.” (accent: England)."
+    },
+    {
+     "id": "q7",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1449",
+     "key": {
+      "correct": [
+       "It was the passing of the old regime."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It was the passing of the old regime.” (accent: England)."
+    },
+    {
+     "id": "q8",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-907",
+     "key": {
+      "correct": [
+       "Today the collective consists of five musicians."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Today the collective consists of five musicians.” (accent: Wales)."
+    },
+    {
+     "id": "q9",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-680",
+     "key": {
+      "correct": [
+       "No wonder that I shook my head!"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “No wonder that I shook my head!” (accent: England)."
+    },
+    {
+     "id": "q10",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-819",
+     "key": {
+      "correct": [
+       "This is particularly true among swing voters."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “This is particularly true among swing voters.” (accent: United States)."
+    }
+   ]
+  },
+  {
+   "id": "lw-dictation-b2-37",
+   "skill": "listen_write",
+   "title": "Dictation · B2 · 37",
+   "topic": "dictation",
+   "level": "B2",
+   "exams": [
+    "det",
+    "pte_academic",
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "svar",
+    "toefl_ibt"
+   ],
+   "instructions": "Listen as many times as you like, then type exactly what you hear.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2439",
+     "key": {
+      "correct": [
+       "A man in a white coat is cooking sausages on a grill."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “A man in a white coat is cooking sausages on a grill.” (accent: United States)."
+    },
+    {
+     "id": "q2",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2422",
+     "key": {
+      "correct": [
+       "Her uncle, Pat Malone, was an actor on stage, films and television."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Her uncle, Pat Malone, was an actor on stage, films and television.” (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1028",
+     "key": {
+      "correct": [
+       "The building also remains the meeting place of Ripley Town Council."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The building also remains the meeting place of Ripley Town Council.” (accent: England)."
+    },
+    {
+     "id": "q4",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-662",
+     "key": {
+      "correct": [
+       "Raylan begins suspecting that Mullen knows about the incident in the courthouse."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Raylan begins suspecting that Mullen knows about the incident in the courthouse.” (accent: England)."
+    },
+    {
+     "id": "q5",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-913",
+     "key": {
+      "correct": [
+       "The music was recorded for a film which ultimately was never made."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The music was recorded for a film which ultimately was never made.” (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1467",
+     "key": {
+      "correct": [
+       "He returned to Australia with his wife and they had four children."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He returned to Australia with his wife and they had four children.” (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-342",
+     "key": {
+      "correct": [
+       "However his ideas were too radical for many of his contemporaries."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “However his ideas were too radical for many of his contemporaries.” (accent: United States)."
+    },
+    {
+     "id": "q8",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2065",
+     "key": {
+      "correct": [
+       "It is one of the least populated province centers of Turkey."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It is one of the least populated province centers of Turkey.” (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-203",
+     "key": {
+      "correct": [
+       "It was a rubble-masonry structure and had several buttresses to strengthen it."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “It was a rubble-masonry structure and had several buttresses to strengthen it.” (accent: England)."
+    },
+    {
+     "id": "q10",
+     "engine": "DICTATION",
+     "prompt": "Type what you hear.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1189",
+     "key": {
+      "correct": [
+       "The free-swinging Bonavena soon ran into trouble outside the ring."
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The free-swinging Bonavena soon ran into trouble outside the ring.” (accent: United States)."
+    }
+   ]
+  },
+  {
+   "id": "lw-missing-words-b1-17",
+   "skill": "listen_write",
+   "title": "Missing words · B1 · 17",
+   "topic": "missing_words",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "det"
+   ],
+   "instructions": "Listen, then type the missing words.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Occasionally, ___ guitars and ukuleles are also used.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1786",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "European"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Occasionally, European guitars and ukuleles are also used.” (accent: Malaysia)."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The sky is the ___ for her.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-360",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "limit"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “The sky is the limit for her.” (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Cover mostly rock and some overhanging alpine ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1552",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "grasses"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Cover mostly rock and some overhanging alpine grasses.” (accent: New Zealand)."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Several annual music concerts are ___ featuring local ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-957",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "held"
+       ],
+       [
+        "musicians"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Several annual music concerts are held featuring local musicians.” (accent: England)."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Protesters ___ for the children 's rights.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-299",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "fight"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Protesters fight for the children 's rights.” (accent: United States)."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "We had been up ___ past midnight.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1918",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "until"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “We had been up until past midnight.” (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "New religious orders ___ to be ___ into England.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2310",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "began"
+       ],
+       [
+        "introduced"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “New religious orders began to be introduced into England.” (accent: Germany)."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "The ___ of board members are different.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-931",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "number"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “The number of board members are different.” (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Cyber Monday is larger for ___ retail.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1768",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "fashion"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Cyber Monday is larger for fashion retail.” (accent: England)."
+    },
+    {
+     "id": "q10",
+     "engine": "FILL_BLANKS",
+     "prompt": "His parents ___ to Ireland from London.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1863",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "moved"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “His parents moved to Ireland from London.” (accent: United States)."
+    }
+   ]
+  },
+  {
+   "id": "lw-which-did-you-hear-a2-09",
+   "skill": "listen_write",
+   "title": "Which sentence did you hear? · A2 · 09",
+   "topic": "which_did_you_hear",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "toefl_ibt",
+    "cambridge_b2_first",
+    "ielts_general",
+    "svar"
+   ],
+   "instructions": "Listen, then choose the sentence you heard.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "This points is shown at left."
+      },
+      {
+       "id": "b",
+       "text": "This drypoint is syphon at left."
+      },
+      {
+       "id": "c",
+       "text": "This drypoint is shown at let's."
+      },
+      {
+       "id": "d",
+       "text": "This drypoint is shown at left."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1967",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “This drypoint is shown at left.” The other choices change one word (accent: Wales)."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "File encryption encrypts a single filet."
+      },
+      {
+       "id": "b",
+       "text": "File encryption encrypts a single file."
+      },
+      {
+       "id": "c",
+       "text": "File encryption encrypts a pringle file."
+      },
+      {
+       "id": "d",
+       "text": "File generation encrypts a single file."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2441",
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “File encryption encrypts a single file.” The other choices change one word (accent: Malaysia)."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Chicago then called trout."
+      },
+      {
+       "id": "b",
+       "text": "Chicago then called timeout."
+      },
+      {
+       "id": "c",
+       "text": "Chemical then called timeout."
+      },
+      {
+       "id": "d",
+       "text": "Chicago then alleged timeout."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-876",
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Chicago then called timeout.” The other choices change one word (accent: Hong Kong)."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The Mahdists then looted Gondar."
+      },
+      {
+       "id": "b",
+       "text": "The Masters then looted Gondar."
+      },
+      {
+       "id": "c",
+       "text": "The Mahdists then located Gondar."
+      },
+      {
+       "id": "d",
+       "text": "The Mahdists then looted Gender."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2314",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The Mahdists then looted Gondar.” The other choices change one word (accent: England)."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Corrette was born in Rouen, Normandy."
+      },
+      {
+       "id": "b",
+       "text": "Corrette was worn in Rouen, Normandy."
+      },
+      {
+       "id": "c",
+       "text": "Correlated was born in Rouen, Normandy."
+      },
+      {
+       "id": "d",
+       "text": "Corrette was born in Rouen, Normal."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2307",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Corrette was born in Rouen, Normandy.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She shook her head sagely."
+      },
+      {
+       "id": "b",
+       "text": "She school her head sagely."
+      },
+      {
+       "id": "c",
+       "text": "She shook her ahead sagely."
+      },
+      {
+       "id": "d",
+       "text": "She shook her head stage."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1669",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “She shook her head sagely.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They chose to avoid new markets."
+      },
+      {
+       "id": "b",
+       "text": "They chose to avoid new marked."
+      },
+      {
+       "id": "c",
+       "text": "They choose to avoid new markets."
+      },
+      {
+       "id": "d",
+       "text": "They chose to avowed new markets."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-244",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “They chose to avoid new markets.” The other choices change one word (accent: Hong Kong)."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The township contain two cemeteries."
+      },
+      {
+       "id": "b",
+       "text": "The town's contains two cemeteries."
+      },
+      {
+       "id": "c",
+       "text": "The township contains two cemetery."
+      },
+      {
+       "id": "d",
+       "text": "The township contains two cemeteries."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-765",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “The township contains two cemeteries.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He was experienced in single warfare."
+      },
+      {
+       "id": "b",
+       "text": "He was experienced in siege wharf."
+      },
+      {
+       "id": "c",
+       "text": "He was reference in siege warfare."
+      },
+      {
+       "id": "d",
+       "text": "He was experienced in siege warfare."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1383",
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “He was experienced in siege warfare.” The other choices change one word (accent: United States)."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which sentence did you hear?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bonetti's international career was somewhat unfortunate."
+      },
+      {
+       "id": "b",
+       "text": "Bennett's international career was somewhat unfortunate."
+      },
+      {
+       "id": "c",
+       "text": "Bonetti's international career was somewhat importunate."
+      },
+      {
+       "id": "d",
+       "text": "Bonetti's international career was somewhere unfortunate."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-454",
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The sentence was: “Bonetti's international career was somewhat unfortunate.” The other choices change one word (accent: South Africa)."
+    }
+   ]
+  },
+  {
+   "id": "lw-missing-words-b2-23",
+   "skill": "listen_write",
+   "title": "Missing words · B2 · 23",
+   "topic": "missing_words",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toeic_lr",
+    "det"
+   ],
+   "instructions": "Listen, then type the missing words.",
+   "passage": null,
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "It is ___ as an historic building under the ___ Heritage Act.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1054",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "recognized"
+       ],
+       [
+        "Ontario"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “It is recognized as an historic building under the Ontario Heritage Act.” (accent: England)."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "This was a procedure referred to as ___ the ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2069",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "gaming"
+       ],
+       [
+        "market"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “This was a procedure referred to as gaming the market.” (accent: United States)."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "It is the location of the southernmost ___ of ___ territory.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1161",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "point"
+       ],
+       [
+        "India's"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “It is the location of the southernmost point of India's territory.” (accent: England)."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The article ___, Rajaratnam had ___ to the ola-leaf readers.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1105",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "reveals"
+       ],
+       [
+        "gone"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “The article reveals, Rajaratnam had gone to the ola-leaf readers.” (accent: United States)."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "It is ___ the longest-running in-house publication in the electronics ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-397",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "currently"
+       ],
+       [
+        "industry"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “It is currently the longest-running in-house publication in the electronics industry.” (accent: England)."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Usually a protein purification protocol contains one or more ___ ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1389",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "chromatographic"
+       ],
+       [
+        "steps"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Usually a protein purification protocol contains one or more chromatographic steps.” (accent: Australia)."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Furthermore, she was ___ by Toho and appeared in ___ films.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1325",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "discovered"
+       ],
+       [
+        "several"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Furthermore, she was discovered by Toho and appeared in several films.” (accent: United States)."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Because of their ___, the Pumi are culturally influenced by the ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1995",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "origins"
+       ],
+       [
+        "Tibetans"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “Because of their origins, the Pumi are culturally influenced by the Tibetans.” (accent: United States)."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "She ___ on to ___ Philip Ernest Ballard the same year.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-2111",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "went"
+       ],
+       [
+        "marry"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “She went on to marry Philip Ernest Ballard the same year.” (accent: England)."
+    },
+    {
+     "id": "q10",
+     "engine": "FILL_BLANKS",
+     "prompt": "By his ___, he had two sons, and ___ daughters.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 2,
+     "minWords": 0,
+     "maxWords": 0,
+     "audioClipId": "lr-1513",
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "wife"
+       ],
+       [
+        "three"
+       ]
+      ]
+     },
+     "explanation": "The sentence was: “By his wife, he had two sons, and three daughters.” (accent: England)."
+    }
+   ]
+  }
+ ]
+}

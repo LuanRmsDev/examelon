@@ -1,7 +1,7 @@
 // Exercise sets (grammar, vocabulary, reading, writing) in the admin dashboard: the list, the editor and the import of
 // content/exercises JSON files. Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
-const SKILLS = [['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['reading', 'Reading'], ['writing', 'Writing']];
+const SKILLS = [['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['reading', 'Reading'], ['writing', 'Writing'], ['listen_write', 'Listening & writing'], ['read_write', 'Reading & writing']];
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2'];
 const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['det', 'Duolingo English Test'], ['toefl_ibt', 'TOEFL iBT'],
   ['pte_academic', 'PTE Academic'], ['toeic_speaking', 'TOEIC Speaking'], ['toeic_lr', 'TOEIC'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
@@ -134,8 +134,8 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
     shell('features',
       h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ' + label(SKILLS, skill)),
       h('div', { class: 'row between' },
-        h('div', {}, h('h1', { text: label(SKILLS, skill) }), h('p', { class: 'muted', text: skill === 'writing' ? 'Writing tasks. Learners only see published tasks.' : 'Sets of questions. Learners only see published sets.' })),
-        h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/' + skill + '/set/new', text: skill === 'writing' ? 'New task' : 'New set' }))),
+        h('div', {}, h('h1', { text: label(SKILLS, skill) }), h('p', { class: 'muted', text: ['writing', 'read_write'].includes(skill) ? 'Writing tasks. Learners only see published tasks.' : 'Sets of questions. Learners only see published sets.' })),
+        h('div', { class: 'row' }, importButton(), h('a', { class: 'btn primary', href: '#/' + skill + '/set/new', text: ['writing', 'read_write'].includes(skill) ? 'New task' : 'New set' }))),
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(sets.length, 'Sets'), tile(published.length, 'Published'),
         tile(sets.reduce((n, s) => n + s.itemCount, 0), 'Items'), tile(published.reduce((n, s) => n + s.itemCount, 0), 'Items live'),
         tile(sets.reduce((n, s) => n + s.attempts, 0), 'Attempts'))),
@@ -172,7 +172,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
         let items;
         try { items = JSON.parse(itemsBox.value); } catch { throw new Error('The items are not valid JSON.'); }
         const body = { id: st.id, skill: st.skill, title: st.title.trim(), topic: st.topic, level: st.level, exams: st.exams, instructions: st.instructions || '',
-          passage: st.skill === 'reading' || st.skill === 'writing' ? (st.passage || '').trim() : null, timeLimitSec: st.timeLimitSec === '' || st.timeLimitSec == null ? null : Number(st.timeLimitSec), items };
+          passage: st.skill === 'reading' || st.skill === 'writing' || st.skill === 'read_write' ? (st.passage || '').trim() : null, timeLimitSec: st.timeLimitSec === '' || st.timeLimitSec == null ? null : Number(st.timeLimitSec), items };
         await api(old ? '/exercises/sets/' + st.id : '/exercises/sets', { method: old ? 'PUT' : 'POST', json: body });
         toast(st.id + (old ? ' saved' : ' created as a draft'));
         location.hash = '#/' + st.skill;
@@ -189,7 +189,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
         field('Passage (reading) or the text to answer (writing)', passage, 'The text the questions are about.')),
       h('section', { class: 'card' }, h('h2', { text: 'Exams this set prepares for' }), h('div', { class: 'stack' }, examBoxes)),
       h('section', { class: 'card' }, h('h2', { text: 'Items' }),
-        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE (minWords, maxWords, content points in key.slots, model answer in key.correct). The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
+        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, DICTATION (audioClipId, the sentence in key.correct), WRITTEN_RESPONSE (minWords, maxWords, content points in key.slots, model answer in key.correct). The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
         itemsBox),
       error, h('div', { class: 'row' }, save, h('a', { class: 'btn', href: '#/' + section, text: 'Cancel' })));
     shell('features', crumbs(section, old ? 'Edit ' + old.id : 'New set'),

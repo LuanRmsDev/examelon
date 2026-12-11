@@ -127,7 +127,7 @@ class Wiring(
                 listenRepeat = ListenRepeatAdmin(repository, audit, store, catalog, cdn),
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 speaking = SpeakingAdmin(speaking, audit),
-                exercises = ExerciseAdmin(exercises, audit),
+                exercises = ExerciseAdmin(exercises, audit, clipExists = { catalog[it] != null }),
                 audit = audit,
                 importToken = importToken,
                 system = system,

@@ -15,6 +15,7 @@ import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.ExerciseSubmit
 import app.examelon.shared.api.FacetCount
 import app.examelon.shared.api.ItemReview
+import app.examelon.shared.scoring.DictationScoring
 import app.examelon.shared.scoring.ExerciseScoring
 import app.examelon.shared.scoring.WritingScoring
 import kotlinx.serialization.builtins.ListSerializer
@@ -28,7 +29,12 @@ import kotlin.random.Random
  * The rules of exercise practice: what a learner may see, how an answer is scored, what a submission stores.
  * No HTTP in here, and blocking: call it from `Dispatchers.IO`. Scoring always happens here with the shared scorer.
  */
-class ExerciseService(private val repository: ExerciseRepository, private val now: () -> Instant = Instant::now) {
+class ExerciseService(
+    private val repository: ExerciseRepository,
+    /** Where a Listen & repeat clip's audio is, or null when the clip is unknown. */
+    private val audioUrlOf: (String) -> String? = { null },
+    private val now: () -> Instant = Instant::now,
+) {
     /**
      * A page of the published sets of [skill] in a random order fixed by [seed], narrowed by topic, level and exam.
      * Ask again with the same seed and `offset = nextOffset` for the next page. A seed of 0 means "pick one".
@@ -61,7 +67,7 @@ class ExerciseService(private val repository: ExerciseRepository, private val no
         return ExerciseSet(
             summary = summary(s), instructions = s.instructions, passage = s.passage,
             items = s.items.map {
-                ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore, it.minWords, it.maxWords)
+                ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore, it.minWords, it.maxWords, it.audioClipId?.let(audioUrlOf))
             },
         )
     }
@@ -82,6 +88,11 @@ class ExerciseService(private val repository: ExerciseRepository, private val no
                 val a = WritingScoring.assess(text, q.minWords, q.maxWords, q.key.slots)
                 val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
                 return@map ItemReview(q.id, earned, q.maxScore.toDouble(), earned >= q.maxScore * 0.8, answer, q.key, q.explanation, a.feedback)
+            }
+            if (q.engine == ExerciseEngine.DICTATION) {
+                val a = DictationScoring.assess(q.key.correct.first(), answer.firstOrNull().orEmpty(), q.key.slots.mapNotNull { it.firstOrNull() })
+                val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
+                return@map ItemReview(q.id, earned, q.maxScore.toDouble(), a.fraction >= 0.999, answer, q.key, q.explanation, a.feedback)
             }
             if (given[q.id].orEmpty().any { it.length > MAX_ANSWER }) throw InvalidInput("An answer is too long")
             val score = ExerciseScoring.score(q.engine, q.key, answer, q.maxScore.toDouble())

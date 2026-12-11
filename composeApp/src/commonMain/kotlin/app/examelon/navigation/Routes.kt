@@ -17,6 +17,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object VocabularyRoute
 @Serializable data object ReadingRoute
 @Serializable data object WritingRoute
+@Serializable data object ListenWriteRoute
+@Serializable data object ReadWriteRoute
 @Serializable data object SpeakingHistoryRoute
 @Serializable data object PracticeSettingsRoute
 

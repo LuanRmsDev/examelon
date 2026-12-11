@@ -711,7 +711,7 @@ paths:
       description: Narrow with topic, level and exam. Send the returned seed back with offset = nextOffset to continue the same random order.
       security: [{ bearerAuth: [] }]
       parameters:
-        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing] } }
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing, listen_write, read_write] } }
         - { name: topic, in: query, required: false, schema: { type: string } }
         - { name: level, in: query, required: false, schema: { type: string, enum: [A2, B1, B2, C1, C2] } }
         - { name: exam, in: query, required: false, schema: { type: string } }
@@ -729,7 +729,7 @@ paths:
       summary: Topics, levels and exams that have published sets, with counts
       security: [{ bearerAuth: [] }]
       parameters:
-        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing] } }
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing, listen_write, read_write] } }
       responses:
         '200': { description: The facets, content: { application/json: { schema: { type: object } } } }
         '401': { $ref: '#/components/responses/Error' }
