@@ -22,7 +22,7 @@ flowchart LR
 - [ ] Recommendations based on the target exam and weak points (NAV-02, PRG-05)
 - [ ] Listening with objective questions (LIS-01…07)
 - [ ] Reading with objective questions (RDG-01…05)
-- [ ] Grammar & Vocabulary (GRV-01…03)
+- [x] Grammar & Vocabulary (GRV-01…03): exercise engine, 25 topics, 1,000+ questions (`docs/13-exercises-plan.md`)
 - [ ] Writing with AI correction (WRT-01…06)
 - [ ] Speaking with recording, transcription and basic feedback (SPK-01, 02, 04–06, 08–11, 15)
 - [ ] Basic feedback per skill

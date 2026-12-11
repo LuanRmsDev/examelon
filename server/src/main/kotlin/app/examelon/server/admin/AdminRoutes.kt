@@ -1,6 +1,7 @@
 package app.examelon.server.admin
 
 import app.examelon.server.listening.ListeningAdmin
+import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.listenrepeat.ListenRepeatAdmin
 import app.examelon.server.db.AuditLog
@@ -31,6 +32,8 @@ class AdminDeps(
     val listening: ListeningAdmin? = null,
     /** The speaking prompts part of the dashboard; null leaves its routes out. */
     val speaking: SpeakingAdmin? = null,
+    /** The grammar, vocabulary and reading sets part of the dashboard; null leaves its routes out. */
+    val exercises: ExerciseAdmin? = null,
     val audit: AuditLog,
     /** Lets a script load listening content (and nothing else); null when not configured. */
     val importToken: ImportToken? = null,

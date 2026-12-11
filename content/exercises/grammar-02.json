@@ -1,0 +1,3296 @@
+{
+ "sets": [
+  {
+   "id": "gram-tenses-a2-01",
+   "skill": "grammar",
+   "title": "Verb tenses · A2 (1)",
+   "topic": "tenses",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Listen! Someone ___ (knock) at the door.",
+     "key": {
+      "slots": [
+       [
+        "is knocking"
+       ]
+      ]
+     },
+     "explanation": "\"Listen!\" points to an action happening now."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look! It ___ outside.",
+     "options": [
+      {
+       "id": "a",
+       "text": "rains"
+      },
+      {
+       "id": "b",
+       "text": "has rain"
+      },
+      {
+       "id": "c",
+       "text": "rained"
+      },
+      {
+       "id": "d",
+       "text": "is raining"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"Look!\" shows something happening now."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "My sister ___ in a bank.",
+     "options": [
+      {
+       "id": "a",
+       "text": "is work"
+      },
+      {
+       "id": "b",
+       "text": "working"
+      },
+      {
+       "id": "c",
+       "text": "works"
+      },
+      {
+       "id": "d",
+       "text": "work"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Third person singular: works."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ my homework yet.",
+     "options": [
+      {
+       "id": "a",
+       "text": "haven't finished"
+      },
+      {
+       "id": "b",
+       "text": "am not finish"
+      },
+      {
+       "id": "c",
+       "text": "don't finish"
+      },
+      {
+       "id": "d",
+       "text": "didn't finished"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "\"Yet\" goes with the present perfect."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "yesterday"
+      },
+      {
+       "id": "p2",
+       "text": "did"
+      },
+      {
+       "id": "p3",
+       "text": "I"
+      },
+      {
+       "id": "p4",
+       "text": "not"
+      },
+      {
+       "id": "p5",
+       "text": "see"
+      },
+      {
+       "id": "p6",
+       "text": "him"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p4",
+       "p5",
+       "p6",
+       "p1"
+      ]
+     },
+     "explanation": "Past negative: did not + base verb."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "They ___ in London last summer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "are"
+      },
+      {
+       "id": "b",
+       "text": "have been"
+      },
+      {
+       "id": "c",
+       "text": "were"
+      },
+      {
+       "id": "d",
+       "text": "will be"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "\"Last summer\" needs the simple past."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "___ you ever been to Spain?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Did"
+      },
+      {
+       "id": "b",
+       "text": "Do"
+      },
+      {
+       "id": "c",
+       "text": "Have"
+      },
+      {
+       "id": "d",
+       "text": "Are"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Experience up to now uses the present perfect."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "I ___ (not / like) spicy food.",
+     "key": {
+      "slots": [
+       [
+        "don't like",
+        "do not like"
+       ]
+      ]
+     },
+     "explanation": "Negative present simple with I: don't + base verb."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "We ___ TV when the phone rang.",
+     "options": [
+      {
+       "id": "a",
+       "text": "are watching"
+      },
+      {
+       "id": "b",
+       "text": "watch"
+      },
+      {
+       "id": "c",
+       "text": "watched"
+      },
+      {
+       "id": "d",
+       "text": "were watching"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A longer action in progress in the past uses the past continuous."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-a2-02",
+   "skill": "grammar",
+   "title": "Verb tenses · A2 (2)",
+   "topic": "tenses",
+   "level": "A2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Tom ___ (be) at home yesterday evening.",
+     "key": {
+      "slots": [
+       [
+        "was"
+       ]
+      ]
+     },
+     "explanation": "The past of be with Tom is was."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Tomorrow I ___ my grandmother.",
+     "options": [
+      {
+       "id": "a",
+       "text": "visited"
+      },
+      {
+       "id": "b",
+       "text": "was visiting"
+      },
+      {
+       "id": "c",
+       "text": "have visited"
+      },
+      {
+       "id": "d",
+       "text": "am visiting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A fixed plan for tomorrow can use the present continuous."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "has"
+      },
+      {
+       "id": "p2",
+       "text": "for"
+      },
+      {
+       "id": "p3",
+       "text": "lived"
+      },
+      {
+       "id": "p4",
+       "text": "years"
+      },
+      {
+       "id": "p5",
+       "text": "She"
+      },
+      {
+       "id": "p6",
+       "text": "ten"
+      },
+      {
+       "id": "p7",
+       "text": "here"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p1",
+       "p3",
+       "p7",
+       "p2",
+       "p6",
+       "p4"
+      ]
+     },
+     "explanation": "The present perfect with \"for\" shows a period up to now."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She ___ to work by bus every day.",
+     "options": [
+      {
+       "id": "a",
+       "text": "gone"
+      },
+      {
+       "id": "b",
+       "text": "going"
+      },
+      {
+       "id": "c",
+       "text": "go"
+      },
+      {
+       "id": "d",
+       "text": "goes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "With she, the present simple takes -es."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When I was a child, I ___ football every Saturday.",
+     "options": [
+      {
+       "id": "a",
+       "text": "have played"
+      },
+      {
+       "id": "b",
+       "text": "play"
+      },
+      {
+       "id": "c",
+       "text": "am playing"
+      },
+      {
+       "id": "d",
+       "text": "played"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A past habit uses the simple past."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He ___ coffee in the morning.",
+     "options": [
+      {
+       "id": "a",
+       "text": "don't drink"
+      },
+      {
+       "id": "b",
+       "text": "isn't drink"
+      },
+      {
+       "id": "c",
+       "text": "doesn't drink"
+      },
+      {
+       "id": "d",
+       "text": "not drinks"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Negative present simple with he: doesn't + base verb."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Last night we ___ (go) to the cinema.",
+     "key": {
+      "slots": [
+       [
+        "went"
+       ]
+      ]
+     },
+     "explanation": "The simple past of go is went."
+    },
+    {
+     "id": "q8",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "in"
+      },
+      {
+       "id": "p2",
+       "text": "They"
+      },
+      {
+       "id": "p3",
+       "text": "the"
+      },
+      {
+       "id": "p4",
+       "text": "garden"
+      },
+      {
+       "id": "p5",
+       "text": "are"
+      },
+      {
+       "id": "p6",
+       "text": "playing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p6",
+       "p1",
+       "p3",
+       "p4"
+      ]
+     },
+     "explanation": "Present continuous: subject + are + verb-ing."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "She ___ (live) in Madrid since 2019.",
+     "key": {
+      "slots": [
+       [
+        "has lived"
+       ]
+      ]
+     },
+     "explanation": "\"Since\" with a starting point needs the present perfect."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b1-01",
+   "skill": "grammar",
+   "title": "Verb tenses · B1 (1)",
+   "topic": "tenses",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "ielts_general"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "While she ___ dinner, the lights went out.",
+     "options": [
+      {
+       "id": "a",
+       "text": "was cooking"
+      },
+      {
+       "id": "b",
+       "text": "cooks"
+      },
+      {
+       "id": "c",
+       "text": "cooked"
+      },
+      {
+       "id": "d",
+       "text": "has cooked"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A longer background action takes the past continuous."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "They ___ (already / leave) when I got there.",
+     "key": {
+      "slots": [
+       [
+        "had already left"
+       ]
+      ]
+     },
+     "explanation": "The leaving came before I got there."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The train ___ (leave) at 10:15 every day.",
+     "key": {
+      "slots": [
+       [
+        "leaves"
+       ]
+      ]
+     },
+     "explanation": "A regular timetable."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "If you need me, I ___ (be) in my office.",
+     "key": {
+      "slots": [
+       [
+        "will be",
+        "'ll be"
+       ]
+      ]
+     },
+     "explanation": "A future promise: will be."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "This time next week, I ___ on a beach.",
+     "options": [
+      {
+       "id": "a",
+       "text": "will be lying"
+      },
+      {
+       "id": "b",
+       "text": "am lying"
+      },
+      {
+       "id": "c",
+       "text": "lie"
+      },
+      {
+       "id": "d",
+       "text": "have lain"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A future action in progress uses the future continuous."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "we"
+      },
+      {
+       "id": "p2",
+       "text": "left"
+      },
+      {
+       "id": "p3",
+       "text": "when"
+      },
+      {
+       "id": "p4",
+       "text": "train"
+      },
+      {
+       "id": "p5",
+       "text": "had"
+      },
+      {
+       "id": "p6",
+       "text": "arrived"
+      },
+      {
+       "id": "p7",
+       "text": "The"
+      },
+      {
+       "id": "p8",
+       "text": "already"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p7",
+       "p4",
+       "p5",
+       "p8",
+       "p2",
+       "p3",
+       "p1",
+       "p6"
+      ]
+     },
+     "explanation": "Past perfect for the earlier action."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "We ___ lunch when you called.",
+     "options": [
+      {
+       "id": "a",
+       "text": "are having"
+      },
+      {
+       "id": "b",
+       "text": "have had"
+      },
+      {
+       "id": "c",
+       "text": "had"
+      },
+      {
+       "id": "d",
+       "text": "were having"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The call interrupted a longer action."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "We ___ (live) here since 2015.",
+     "key": {
+      "slots": [
+       [
+        "have lived",
+        "'ve lived"
+       ]
+      ]
+     },
+     "explanation": "\"Since\" and a state that continues: present perfect."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ a new phone next week.",
+     "options": [
+      {
+       "id": "a",
+       "text": "have bought"
+      },
+      {
+       "id": "b",
+       "text": "bought"
+      },
+      {
+       "id": "c",
+       "text": "buy"
+      },
+      {
+       "id": "d",
+       "text": "am going to buy"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A plan already made: going to."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "By the time we arrived, the film ___.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has started"
+      },
+      {
+       "id": "b",
+       "text": "starts"
+      },
+      {
+       "id": "c",
+       "text": "had started"
+      },
+      {
+       "id": "d",
+       "text": "was starting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The film began before we arrived: past perfect."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When the phone rang, she ___ an email.",
+     "options": [
+      {
+       "id": "a",
+       "text": "wrote"
+      },
+      {
+       "id": "b",
+       "text": "writes"
+      },
+      {
+       "id": "c",
+       "text": "has written"
+      },
+      {
+       "id": "d",
+       "text": "was writing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Interrupted action: past continuous."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b1-02",
+   "skill": "grammar",
+   "title": "Verb tenses · B1 (2)",
+   "topic": "tenses",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "ielts_general"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "I ___ (live) in this city for eight years.",
+     "key": {
+      "slots": [
+       [
+        "have lived",
+        "'ve lived"
+       ]
+      ]
+     },
+     "explanation": "Duration up to now."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "We ___ the new software next month.",
+     "options": [
+      {
+       "id": "a",
+       "text": "will install"
+      },
+      {
+       "id": "b",
+       "text": "have installed"
+      },
+      {
+       "id": "c",
+       "text": "install"
+      },
+      {
+       "id": "d",
+       "text": "installed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Next month: future."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He ___ smoking two years ago.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has given up"
+      },
+      {
+       "id": "b",
+       "text": "gives up"
+      },
+      {
+       "id": "c",
+       "text": "was giving up"
+      },
+      {
+       "id": "d",
+       "text": "gave up"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"Two years ago\" needs the simple past."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "I think it ___ (rain) later today.",
+     "key": {
+      "slots": [
+       [
+        "will rain",
+        "is going to rain"
+       ]
+      ]
+     },
+     "explanation": "A prediction can use will or going to."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ my keys. Have you seen them?",
+     "options": [
+      {
+       "id": "a",
+       "text": "was losing"
+      },
+      {
+       "id": "b",
+       "text": "lost"
+      },
+      {
+       "id": "c",
+       "text": "have lost"
+      },
+      {
+       "id": "d",
+       "text": "lose"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The loss matters now, so use the present perfect."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She said she ___ the report by Friday.",
+     "options": [
+      {
+       "id": "a",
+       "text": "would finish"
+      },
+      {
+       "id": "b",
+       "text": "has finished"
+      },
+      {
+       "id": "c",
+       "text": "will finish"
+      },
+      {
+       "id": "d",
+       "text": "finishes"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Reporting a promise in the past gives would."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What ___ you do when the alarm went off?",
+     "options": [
+      {
+       "id": "a",
+       "text": "did"
+      },
+      {
+       "id": "b",
+       "text": "do"
+      },
+      {
+       "id": "c",
+       "text": "have"
+      },
+      {
+       "id": "d",
+       "text": "were"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A question about one past event uses did."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ him since we were at school.",
+     "options": [
+      {
+       "id": "a",
+       "text": "knew"
+      },
+      {
+       "id": "b",
+       "text": "am knowing"
+      },
+      {
+       "id": "c",
+       "text": "know"
+      },
+      {
+       "id": "d",
+       "text": "have known"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Know is a state verb; use the present perfect with \"since\"."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ here for three years now.",
+     "options": [
+      {
+       "id": "a",
+       "text": "worked"
+      },
+      {
+       "id": "b",
+       "text": "work"
+      },
+      {
+       "id": "c",
+       "text": "have worked"
+      },
+      {
+       "id": "d",
+       "text": "am working"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "An action that started in the past and continues uses the present perfect."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Ms. Park ___ in the marketing department since March.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has worked"
+      },
+      {
+       "id": "b",
+       "text": "is working"
+      },
+      {
+       "id": "c",
+       "text": "works"
+      },
+      {
+       "id": "d",
+       "text": "worked"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Since March: present perfect."
+    },
+    {
+     "id": "q11",
+     "engine": "FILL_BLANKS",
+     "prompt": "How long have you ___ (study) English?",
+     "key": {
+      "slots": [
+       [
+        "been studying"
+       ]
+      ]
+     },
+     "explanation": "Duration up to now: have you been studying."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b1-03",
+   "skill": "grammar",
+   "title": "Verb tenses · B1 (3)",
+   "topic": "tenses",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "ielts_general"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He ___ in the same company for twenty years before he retired.",
+     "options": [
+      {
+       "id": "a",
+       "text": "was working"
+      },
+      {
+       "id": "b",
+       "text": "has worked"
+      },
+      {
+       "id": "c",
+       "text": "works"
+      },
+      {
+       "id": "d",
+       "text": "had worked"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Before a past point: past perfect."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "two"
+      },
+      {
+       "id": "p2",
+       "text": "I"
+      },
+      {
+       "id": "p3",
+       "text": "for"
+      },
+      {
+       "id": "p4",
+       "text": "have"
+      },
+      {
+       "id": "p5",
+       "text": "waiting"
+      },
+      {
+       "id": "p6",
+       "text": "hours"
+      },
+      {
+       "id": "p7",
+       "text": "been"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p7",
+       "p5",
+       "p3",
+       "p1",
+       "p6"
+      ]
+     },
+     "explanation": "Present perfect continuous stresses the duration."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Our flight ___ at 6:40 tomorrow morning.",
+     "options": [
+      {
+       "id": "a",
+       "text": "departed"
+      },
+      {
+       "id": "b",
+       "text": "departing"
+      },
+      {
+       "id": "c",
+       "text": "departs"
+      },
+      {
+       "id": "d",
+       "text": "has departed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Timetable: present simple."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The shipment ___ yesterday afternoon.",
+     "options": [
+      {
+       "id": "a",
+       "text": "arrived"
+      },
+      {
+       "id": "b",
+       "text": "has arrived"
+      },
+      {
+       "id": "c",
+       "text": "arrives"
+      },
+      {
+       "id": "d",
+       "text": "will arrive"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Yesterday: simple past."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The train ___ at 9:15 tomorrow morning.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has left"
+      },
+      {
+       "id": "b",
+       "text": "is leaving"
+      },
+      {
+       "id": "c",
+       "text": "left"
+      },
+      {
+       "id": "d",
+       "text": "leaves"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Timetables use the present simple for the future."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "I ___ (wait) here for an hour when she finally arrived.",
+     "key": {
+      "slots": [
+       [
+        "had been waiting"
+       ]
+      ]
+     },
+     "explanation": "Duration before a past moment: past perfect continuous."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ to the dentist twice this year.",
+     "options": [
+      {
+       "id": "a",
+       "text": "am going"
+      },
+      {
+       "id": "b",
+       "text": "went"
+      },
+      {
+       "id": "c",
+       "text": "was"
+      },
+      {
+       "id": "d",
+       "text": "have been"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "This year (unfinished): present perfect."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The manager ___ the report before the meeting started.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had reviewed"
+      },
+      {
+       "id": "b",
+       "text": "is reviewing"
+      },
+      {
+       "id": "c",
+       "text": "will review"
+      },
+      {
+       "id": "d",
+       "text": "reviews"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Before a past event: past perfect."
+    },
+    {
+     "id": "q9",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "report"
+      },
+      {
+       "id": "p2",
+       "text": "she"
+      },
+      {
+       "id": "p3",
+       "text": "have"
+      },
+      {
+       "id": "p4",
+       "text": "finished"
+      },
+      {
+       "id": "p5",
+       "text": "will"
+      },
+      {
+       "id": "p6",
+       "text": "noon"
+      },
+      {
+       "id": "p7",
+       "text": "the"
+      },
+      {
+       "id": "p8",
+       "text": "By"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p8",
+       "p6",
+       "p2",
+       "p5",
+       "p3",
+       "p4",
+       "p7",
+       "p1"
+      ]
+     },
+     "explanation": "Future perfect: will have + past participle."
+    },
+    {
+     "id": "q10",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I"
+      },
+      {
+       "id": "p2",
+       "text": "When"
+      },
+      {
+       "id": "p3",
+       "text": "they"
+      },
+      {
+       "id": "p4",
+       "text": "arrived"
+      },
+      {
+       "id": "p5",
+       "text": "having"
+      },
+      {
+       "id": "p6",
+       "text": "were"
+      },
+      {
+       "id": "p7",
+       "text": "dinner"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p4",
+       "p3",
+       "p6",
+       "p5",
+       "p7"
+      ]
+     },
+     "explanation": "Past continuous for an action in progress."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b2-01",
+   "skill": "grammar",
+   "title": "Verb tenses · B2 (1)",
+   "topic": "tenses",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toefl_ibt",
+    "ielts_academic",
+    "ielts_general",
+    "pte_academic"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "It's the first time she ___ a presentation in English.",
+     "options": [
+      {
+       "id": "a",
+       "text": "gives"
+      },
+      {
+       "id": "b",
+       "text": "had given"
+      },
+      {
+       "id": "c",
+       "text": "gave"
+      },
+      {
+       "id": "d",
+       "text": "has given"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"The first time\" + present perfect."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "No sooner ___ the door than the phone rang.",
+     "options": [
+      {
+       "id": "a",
+       "text": "she opened"
+      },
+      {
+       "id": "b",
+       "text": "has she opened"
+      },
+      {
+       "id": "c",
+       "text": "did she open"
+      },
+      {
+       "id": "d",
+       "text": "had she opened"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"No sooner\" is followed by the past perfect."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "By the time you read this, I ___ (leave).",
+     "key": {
+      "slots": [
+       [
+        "will have left"
+       ]
+      ]
+     },
+     "explanation": "Completed before a future time: future perfect."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The company ___ a new product at the moment.",
+     "options": [
+      {
+       "id": "a",
+       "text": "is developing"
+      },
+      {
+       "id": "b",
+       "text": "develops"
+      },
+      {
+       "id": "c",
+       "text": "has developed"
+      },
+      {
+       "id": "d",
+       "text": "developed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "\"At the moment\" takes the present continuous."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "While I ___ (walk) home, I ran into an old friend.",
+     "key": {
+      "slots": [
+       [
+        "was walking"
+       ]
+      ]
+     },
+     "explanation": "Background action in progress: past continuous."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "when"
+      },
+      {
+       "id": "p2",
+       "text": "lights"
+      },
+      {
+       "id": "p3",
+       "text": "went"
+      },
+      {
+       "id": "p4",
+       "text": "Hardly"
+      },
+      {
+       "id": "p5",
+       "text": "sat"
+      },
+      {
+       "id": "p6",
+       "text": "we"
+      },
+      {
+       "id": "p7",
+       "text": "out"
+      },
+      {
+       "id": "p8",
+       "text": "had"
+      },
+      {
+       "id": "p9",
+       "text": "the"
+      },
+      {
+       "id": "p10",
+       "text": "down"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p8",
+       "p6",
+       "p5",
+       "p10",
+       "p1",
+       "p9",
+       "p2",
+       "p3",
+       "p7"
+      ]
+     },
+     "explanation": "After \"hardly\" use the past perfect and invert."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The conference ___ by the time we get there.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has started"
+      },
+      {
+       "id": "b",
+       "text": "will have started"
+      },
+      {
+       "id": "c",
+       "text": "starts"
+      },
+      {
+       "id": "d",
+       "text": "will start"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Completed before a future time."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When I called, they ___ the contract.",
+     "options": [
+      {
+       "id": "a",
+       "text": "did still discuss"
+      },
+      {
+       "id": "b",
+       "text": "were still discussing"
+      },
+      {
+       "id": "c",
+       "text": "are still discussing"
+      },
+      {
+       "id": "d",
+       "text": "had still discussed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Past continuous for an action in progress."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Ever since the merger, the company ___ rapidly.",
+     "options": [
+      {
+       "id": "a",
+       "text": "grows"
+      },
+      {
+       "id": "b",
+       "text": "has been growing"
+      },
+      {
+       "id": "c",
+       "text": "is growing"
+      },
+      {
+       "id": "d",
+       "text": "grew"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Since + ongoing change: present perfect continuous."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She ___ for the company since she left university.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had worked"
+      },
+      {
+       "id": "b",
+       "text": "has been working"
+      },
+      {
+       "id": "c",
+       "text": "is working"
+      },
+      {
+       "id": "d",
+       "text": "works"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A continuing action from a past start: present perfect continuous."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b2-02",
+   "skill": "grammar",
+   "title": "Verb tenses · B2 (2)",
+   "topic": "tenses",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toefl_ibt",
+    "ielts_academic",
+    "ielts_general",
+    "pte_academic"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "It's the third time he ___ (miss) the bus this week.",
+     "key": {
+      "slots": [
+       [
+        "has missed"
+       ]
+      ]
+     },
+     "explanation": "\"The third time\" takes the present perfect."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I'm sorry I'm late. I ___ in traffic for an hour.",
+     "options": [
+      {
+       "id": "a",
+       "text": "have been sitting"
+      },
+      {
+       "id": "b",
+       "text": "sat"
+      },
+      {
+       "id": "c",
+       "text": "am sitting"
+      },
+      {
+       "id": "d",
+       "text": "sit"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "An action that continued up to now, with a visible result."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The report ___ (already / complete) when I arrived.",
+     "key": {
+      "slots": [
+       [
+        "had already been completed",
+        "had already completed"
+       ]
+      ]
+     },
+     "explanation": "Before a past point."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Are you aware that the office ___ next Friday for repairs?",
+     "options": [
+      {
+       "id": "a",
+       "text": "closes"
+      },
+      {
+       "id": "b",
+       "text": "closed"
+      },
+      {
+       "id": "c",
+       "text": "is closing"
+      },
+      {
+       "id": "d",
+       "text": "will be closed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A future event in the passive."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "This is the first time I ___ sushi.",
+     "options": [
+      {
+       "id": "a",
+       "text": "eat"
+      },
+      {
+       "id": "b",
+       "text": "have eaten"
+      },
+      {
+       "id": "c",
+       "text": "had eaten"
+      },
+      {
+       "id": "d",
+       "text": "ate"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "\"The first time\" takes the present perfect."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "By next June, she ___ here for ten years.",
+     "options": [
+      {
+       "id": "a",
+       "text": "will have worked"
+      },
+      {
+       "id": "b",
+       "text": "will work"
+      },
+      {
+       "id": "c",
+       "text": "works"
+      },
+      {
+       "id": "d",
+       "text": "has worked"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A period completed by a future time: future perfect."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The director said that sales ___ by ten per cent the previous year.",
+     "options": [
+      {
+       "id": "a",
+       "text": "rise"
+      },
+      {
+       "id": "b",
+       "text": "were rising"
+      },
+      {
+       "id": "c",
+       "text": "had risen"
+      },
+      {
+       "id": "d",
+       "text": "have risen"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Reported earlier past: past perfect."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "While the engineers ___ the system, the power failed.",
+     "options": [
+      {
+       "id": "a",
+       "text": "tested"
+      },
+      {
+       "id": "b",
+       "text": "have tested"
+      },
+      {
+       "id": "c",
+       "text": "had tested"
+      },
+      {
+       "id": "d",
+       "text": "were testing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Background action in progress."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He ___ the piano since he was five.",
+     "options": [
+      {
+       "id": "a",
+       "text": "is playing"
+      },
+      {
+       "id": "b",
+       "text": "has been playing"
+      },
+      {
+       "id": "c",
+       "text": "plays"
+      },
+      {
+       "id": "d",
+       "text": "had played"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Since + continuing action: present perfect continuous."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Neither of us ___ the speech before it was delivered.",
+     "options": [
+      {
+       "id": "a",
+       "text": "was reading"
+      },
+      {
+       "id": "b",
+       "text": "had read"
+      },
+      {
+       "id": "c",
+       "text": "has read"
+      },
+      {
+       "id": "d",
+       "text": "reads"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Before a past event: past perfect."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-b2-03",
+   "skill": "grammar",
+   "title": "Verb tenses · B2 (3)",
+   "topic": "tenses",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toefl_ibt",
+    "ielts_academic",
+    "ielts_general",
+    "pte_academic"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "By the time he was thirty, he ___ three companies.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had founded"
+      },
+      {
+       "id": "b",
+       "text": "has founded"
+      },
+      {
+       "id": "c",
+       "text": "founded"
+      },
+      {
+       "id": "d",
+       "text": "was founding"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Completed before a past time: past perfect."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "She"
+      },
+      {
+       "id": "p2",
+       "text": "years"
+      },
+      {
+       "id": "p3",
+       "text": "by"
+      },
+      {
+       "id": "p4",
+       "text": "twenty"
+      },
+      {
+       "id": "p5",
+       "text": "for"
+      },
+      {
+       "id": "p6",
+       "text": "will"
+      },
+      {
+       "id": "p7",
+       "text": "been"
+      },
+      {
+       "id": "p8",
+       "text": "teaching"
+      },
+      {
+       "id": "p9",
+       "text": "June"
+      },
+      {
+       "id": "p10",
+       "text": "have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p6",
+       "p10",
+       "p7",
+       "p8",
+       "p5",
+       "p4",
+       "p2",
+       "p3",
+       "p9"
+      ]
+     },
+     "explanation": "Future perfect continuous shows duration by a future time."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "She ___ (work) for this firm for ten years before she resigned.",
+     "key": {
+      "slots": [
+       [
+        "had been working"
+       ]
+      ]
+     },
+     "explanation": "An action up to a past moment: past perfect continuous."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ at this company for five years by the end of this month.",
+     "options": [
+      {
+       "id": "a",
+       "text": "have worked"
+      },
+      {
+       "id": "b",
+       "text": "will work"
+      },
+      {
+       "id": "c",
+       "text": "work"
+      },
+      {
+       "id": "d",
+       "text": "will have been working"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Duration up to a future point: future perfect continuous."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I would have called earlier if I ___ the number.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had"
+      },
+      {
+       "id": "b",
+       "text": "had had"
+      },
+      {
+       "id": "c",
+       "text": "have"
+      },
+      {
+       "id": "d",
+       "text": "would have"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Third conditional if-clause."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I ___ you were coming, I would have cooked more food.",
+     "options": [
+      {
+       "id": "a",
+       "text": "have known"
+      },
+      {
+       "id": "b",
+       "text": "had known"
+      },
+      {
+       "id": "c",
+       "text": "would know"
+      },
+      {
+       "id": "d",
+       "text": "knew"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Third conditional: if + past perfect."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I wish I ___ more time to study last week.",
+     "options": [
+      {
+       "id": "a",
+       "text": "would have"
+      },
+      {
+       "id": "b",
+       "text": "have"
+      },
+      {
+       "id": "c",
+       "text": "had had"
+      },
+      {
+       "id": "d",
+       "text": "had"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A wish about the past: past perfect."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "I ___ (not / see) him since last March.",
+     "key": {
+      "slots": [
+       [
+        "haven't seen",
+        "have not seen"
+       ]
+      ]
+     },
+     "explanation": "\"Since\" needs the present perfect."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-c1-01",
+   "skill": "grammar",
+   "title": "Verb tenses · C1 (1)",
+   "topic": "tenses",
+   "level": "C1",
+   "exams": [
+    "det",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I'd sooner we ___ at home tonight.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had stay"
+      },
+      {
+       "id": "b",
+       "text": "will stay"
+      },
+      {
+       "id": "c",
+       "text": "stay"
+      },
+      {
+       "id": "d",
+       "text": "stayed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"Would sooner\" plus another subject takes the past simple."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "At this time tomorrow I ___ (fly) over the Atlantic.",
+     "key": {
+      "slots": [
+       [
+        "will be flying"
+       ]
+      ]
+     },
+     "explanation": "A future action in progress: future continuous."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Scarcely ___ (we / arrive) when the storm broke.",
+     "key": {
+      "slots": [
+       [
+        "had we arrived"
+       ]
+      ]
+     },
+     "explanation": "After \"scarcely\" use the past perfect with inversion."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She is said ___ the first woman to cross the desert on foot.",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be"
+      },
+      {
+       "id": "b",
+       "text": "being"
+      },
+      {
+       "id": "c",
+       "text": "to have been"
+      },
+      {
+       "id": "d",
+       "text": "to being"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A report about the past takes the perfect infinitive."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Not until the results came out ___ how serious it was.",
+     "options": [
+      {
+       "id": "a",
+       "text": "we did realise"
+      },
+      {
+       "id": "b",
+       "text": "had we realised"
+      },
+      {
+       "id": "c",
+       "text": "did we realise"
+      },
+      {
+       "id": "d",
+       "text": "we realised"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A negative adverbial at the start needs inversion with did."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "It's high time we ___ a decision.",
+     "options": [
+      {
+       "id": "a",
+       "text": "made"
+      },
+      {
+       "id": "b",
+       "text": "make"
+      },
+      {
+       "id": "c",
+       "text": "will make"
+      },
+      {
+       "id": "d",
+       "text": "have made"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "\"It's high time\" is followed by the past simple."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Were he ___ (arrive) on time, we would start the meeting.",
+     "key": {
+      "slots": [
+       [
+        "to arrive"
+       ]
+      ]
+     },
+     "explanation": "Inverted conditional: were + subject + to-infinitive."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Little ___ she know that the decision would change her life.",
+     "options": [
+      {
+       "id": "a",
+       "text": "has"
+      },
+      {
+       "id": "b",
+       "text": "had"
+      },
+      {
+       "id": "c",
+       "text": "does"
+      },
+      {
+       "id": "d",
+       "text": "did"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "After \"little\" at the start, invert with did."
+    }
+   ]
+  },
+  {
+   "id": "gram-tenses-c1-02",
+   "skill": "grammar",
+   "title": "Verb tenses · C1 (2)",
+   "topic": "tenses",
+   "level": "C1",
+   "exams": [
+    "det",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He talks as if he ___ everything about the subject.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had known"
+      },
+      {
+       "id": "b",
+       "text": "would know"
+      },
+      {
+       "id": "c",
+       "text": "knows"
+      },
+      {
+       "id": "d",
+       "text": "knew"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "\"As if\" with an unreal situation uses the past simple."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "I'd rather you ___ (not / smoke) in here.",
+     "key": {
+      "slots": [
+       [
+        "didn't smoke"
+       ]
+      ]
+     },
+     "explanation": "A present preference about someone else: past simple."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "If only I ___ listened to her advice back then!",
+     "options": [
+      {
+       "id": "a",
+       "text": "had"
+      },
+      {
+       "id": "b",
+       "text": "did"
+      },
+      {
+       "id": "c",
+       "text": "have"
+      },
+      {
+       "id": "d",
+       "text": "would"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A regret about the past: if only + past perfect."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She ___ have left already; her coat has gone.",
+     "options": [
+      {
+       "id": "a",
+       "text": "must"
+      },
+      {
+       "id": "b",
+       "text": "might not"
+      },
+      {
+       "id": "c",
+       "text": "would"
+      },
+      {
+       "id": "d",
+       "text": "should"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A strong deduction from evidence: must have."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "I'd rather you ___ me about it earlier.",
+     "options": [
+      {
+       "id": "a",
+       "text": "would tell"
+      },
+      {
+       "id": "b",
+       "text": "had told"
+      },
+      {
+       "id": "c",
+       "text": "told"
+      },
+      {
+       "id": "d",
+       "text": "tell"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A regret about the past after \"would rather\": past perfect."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Supposing the plane ___ late, what would we do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "is"
+      },
+      {
+       "id": "b",
+       "text": "had been"
+      },
+      {
+       "id": "c",
+       "text": "were"
+      },
+      {
+       "id": "d",
+       "text": "will be"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A hypothetical present situation takes the past subjunctive."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Rarely ___ such a gifted musician.",
+     "options": [
+      {
+       "id": "a",
+       "text": "had I hear"
+      },
+      {
+       "id": "b",
+       "text": "have I heard"
+      },
+      {
+       "id": "c",
+       "text": "I have heard"
+      },
+      {
+       "id": "d",
+       "text": "I heard"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "\"Rarely\" at the start triggers inversion."
+    }
+   ]
+  },
+  {
+   "id": "gram-word-order-b1-01",
+   "skill": "grammar",
+   "title": "Build the sentence · B1",
+   "topic": "word_order",
+   "level": "B1",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "ielts_general",
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "you"
+      },
+      {
+       "id": "p2",
+       "text": "is"
+      },
+      {
+       "id": "p3",
+       "text": "station"
+      },
+      {
+       "id": "p4",
+       "text": "the"
+      },
+      {
+       "id": "p5",
+       "text": "me"
+      },
+      {
+       "id": "p6",
+       "text": "where"
+      },
+      {
+       "id": "p7",
+       "text": "Could"
+      },
+      {
+       "id": "p8",
+       "text": "tell"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p7",
+       "p1",
+       "p8",
+       "p5",
+       "p6",
+       "p4",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "An embedded question uses statement order."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "not"
+      },
+      {
+       "id": "p2",
+       "text": "He"
+      },
+      {
+       "id": "p3",
+       "text": "is"
+      },
+      {
+       "id": "p4",
+       "text": "home"
+      },
+      {
+       "id": "p5",
+       "text": "at"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p1",
+       "p5",
+       "p4"
+      ]
+     },
+     "explanation": "Negative with be."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "never"
+      },
+      {
+       "id": "p2",
+       "text": "have"
+      },
+      {
+       "id": "p3",
+       "text": "I"
+      },
+      {
+       "id": "p4",
+       "text": "Japan"
+      },
+      {
+       "id": "p5",
+       "text": "been"
+      },
+      {
+       "id": "p6",
+       "text": "to"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p1",
+       "p5",
+       "p6",
+       "p4"
+      ]
+     },
+     "explanation": "Never goes between have and the participle."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "drinks"
+      },
+      {
+       "id": "p2",
+       "text": "coffee"
+      },
+      {
+       "id": "p3",
+       "text": "She"
+      },
+      {
+       "id": "p4",
+       "text": "in the morning"
+      },
+      {
+       "id": "p5",
+       "text": "always"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p2",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "Frequency adverbs go before the main verb."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "you"
+      },
+      {
+       "id": "p2",
+       "text": "like"
+      },
+      {
+       "id": "p3",
+       "text": "pizza"
+      },
+      {
+       "id": "p4",
+       "text": "Do"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "A question starts with Do."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "was so boring"
+      },
+      {
+       "id": "p2",
+       "text": "that"
+      },
+      {
+       "id": "p3",
+       "text": "I fell asleep"
+      },
+      {
+       "id": "p4",
+       "text": "The film"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "So + adjective + that."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "she"
+      },
+      {
+       "id": "p2",
+       "text": "Where"
+      },
+      {
+       "id": "p3",
+       "text": "work"
+      },
+      {
+       "id": "p4",
+       "text": "does"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "A wh-question: wh-word, auxiliary, subject, verb."
+    },
+    {
+     "id": "q8",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "She told me"
+      },
+      {
+       "id": "p2",
+       "text": "that"
+      },
+      {
+       "id": "p3",
+       "text": "tired"
+      },
+      {
+       "id": "p4",
+       "text": "she was"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p4",
+       "p3"
+      ]
+     },
+     "explanation": "Reported statement."
+    }
+   ]
+  },
+  {
+   "id": "gram-word-order-b2-01",
+   "skill": "grammar",
+   "title": "Build the sentence · B2",
+   "topic": "word_order",
+   "level": "B2",
+   "exams": [
+    "toeic_lr",
+    "svar",
+    "det",
+    "cambridge_b2_first",
+    "cambridge_c1_advanced",
+    "toefl_ibt",
+    "ielts_academic",
+    "ielts_general",
+    "pte_academic"
+   ],
+   "instructions": "Put the pieces in the right order.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "seen"
+      },
+      {
+       "id": "p2",
+       "text": "have I"
+      },
+      {
+       "id": "p3",
+       "text": "such"
+      },
+      {
+       "id": "p4",
+       "text": "Seldom"
+      },
+      {
+       "id": "p5",
+       "text": "a beautiful view"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p2",
+       "p1",
+       "p3",
+       "p5"
+      ]
+     },
+     "explanation": "Negative adverbial then inversion."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "what time"
+      },
+      {
+       "id": "p2",
+       "text": "started"
+      },
+      {
+       "id": "p3",
+       "text": "She asked me"
+      },
+      {
+       "id": "p4",
+       "text": "the meeting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p4",
+       "p2"
+      ]
+     },
+     "explanation": "A reported question."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "a good rest"
+      },
+      {
+       "id": "p2",
+       "text": "What he"
+      },
+      {
+       "id": "p3",
+       "text": "really needs"
+      },
+      {
+       "id": "p4",
+       "text": "is"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "A cleft sentence with what."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "also"
+      },
+      {
+       "id": "p2",
+       "text": "did"
+      },
+      {
+       "id": "p3",
+       "text": "Not only"
+      },
+      {
+       "id": "p4",
+       "text": "cheated"
+      },
+      {
+       "id": "p5",
+       "text": "he"
+      },
+      {
+       "id": "p6",
+       "text": "lie"
+      },
+      {
+       "id": "p7",
+       "text": "but"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p5",
+       "p6",
+       "p7",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "Not only inverts the subject and auxiliary."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I wish"
+      },
+      {
+       "id": "p2",
+       "text": "studied"
+      },
+      {
+       "id": "p3",
+       "text": "I had"
+      },
+      {
+       "id": "p4",
+       "text": "harder"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "A wish about the past."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "we would"
+      },
+      {
+       "id": "p2",
+       "text": "have acted"
+      },
+      {
+       "id": "p3",
+       "text": "Had we known"
+      },
+      {
+       "id": "p4",
+       "text": "the truth"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p4",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "Inverted third conditional."
+    },
+    {
+     "id": "q7",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "long film"
+      },
+      {
+       "id": "p2",
+       "text": "that"
+      },
+      {
+       "id": "p3",
+       "text": "such a"
+      },
+      {
+       "id": "p4",
+       "text": "It was"
+      },
+      {
+       "id": "p5",
+       "text": "we left"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p3",
+       "p1",
+       "p2",
+       "p5"
+      ]
+     },
+     "explanation": "Such + a + adjective + noun."
+    }
+   ]
+  }
+ ]
+}

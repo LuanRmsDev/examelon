@@ -1,0 +1,133 @@
+package app.examelon.shared.api
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/** The skills practised with sets of questions. Listening and Speaking have their own features. */
+@Serializable
+enum class ExerciseSkill(val wire: String) {
+    @SerialName("grammar") GRAMMAR("grammar"),
+    @SerialName("vocabulary") VOCABULARY("vocabulary"),
+    @SerialName("reading") READING("reading");
+
+    companion object {
+        fun fromWire(value: String?): ExerciseSkill? = entries.firstOrNull { it.wire == value }
+    }
+}
+
+/**
+ * How an item is shown and scored. The first four are scored like the Listening questions of the same name.
+ * [ORDERING]: put the options in order (build a sentence, reorder paragraphs); the key is the ordered ids.
+ */
+@Serializable
+enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING }
+
+/** One question as the learner sees it before answering: no key and no explanation. */
+@Serializable
+data class ExerciseItem(
+    val id: String,
+    val engine: ExerciseEngine,
+    val prompt: String,
+    val options: List<ChoiceOption> = emptyList(),
+    /** Labels of the gaps or of the items to match, one per slot. */
+    val slotLabels: List<String> = emptyList(),
+    /** How many options to pick in a multiple-answer question; 1 otherwise. */
+    val selectCount: Int = 1,
+    val maxScore: Int = 1,
+)
+
+/** What the list and the cards show about a set, a short test on one topic or on one text. */
+@Serializable
+data class ExerciseSetSummary(
+    val id: String,
+    val skill: ExerciseSkill,
+    val title: String,
+    /** A topic code such as `tenses` or `collocations`. */
+    val topic: String,
+    val level: String,
+    /** Exam codes (`docs/02`) whose tests have tasks like this. */
+    val exams: List<String> = emptyList(),
+    val itemCount: Int,
+    val hasPassage: Boolean = false,
+    val timeLimitSec: Int? = null,
+)
+
+@Serializable
+data class ExerciseSetList(
+    val sets: List<ExerciseSetSummary>,
+    /** How many published sets match in all. */
+    val total: Int = sets.size,
+    /** The random order these sets come from; send it back with `offset = nextOffset` to continue. */
+    val seed: Long = 0,
+    val nextOffset: Int? = null,
+)
+
+/** A set with everything the learner needs to answer it. The keys stay on the server. */
+@Serializable
+data class ExerciseSet(
+    val summary: ExerciseSetSummary,
+    val instructions: String = "",
+    /** The text to read (Reading sets). */
+    val passage: String? = null,
+    val items: List<ExerciseItem>,
+)
+
+@Serializable
+data class FacetCount(val value: String, val count: Int)
+
+/** The topics, levels and exams that have published sets, with counts, for the filters. */
+@Serializable
+data class ExerciseFacets(
+    val topics: List<FacetCount>,
+    val levels: List<FacetCount>,
+    val exams: List<FacetCount>,
+    val sets: Int = 0,
+    val items: Int = 0,
+)
+
+@Serializable
+data class ExerciseSubmit(
+    /** `practice` or `exam`. */
+    val mode: String,
+    val answers: List<AnswerSubmission>,
+    val durationSec: Int = 0,
+)
+
+/** What a learner sees about one item after answering it. */
+@Serializable
+data class ItemReview(
+    val itemId: String,
+    val earned: Double,
+    val max: Double,
+    val correct: Boolean,
+    val answer: List<String>,
+    val key: AnswerKey,
+    val explanation: String,
+)
+
+@Serializable
+data class ExerciseResult(
+    val attemptId: String,
+    val setId: String,
+    val earned: Double,
+    val max: Double,
+    /** 0–100, a raw score on this set. Not an exam score. */
+    val percent: Int,
+    val items: List<ItemReview>,
+)
+
+@Serializable
+data class ExerciseAttemptSummary(
+    val id: String,
+    val setId: String,
+    val title: String,
+    val skill: ExerciseSkill,
+    val percent: Int,
+    val earned: Double,
+    val max: Double,
+    /** ISO-8601 instant. */
+    val finishedAt: String,
+)
+
+@Serializable
+data class ExerciseHistory(val attempts: List<ExerciseAttemptSummary>)

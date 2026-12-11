@@ -1,0 +1,48 @@
+# 13 — Exercises plan (Grammar, Vocabulary, Reading)
+
+Status: **slice 1 built, 2026-12-11**: the exercise engine, Grammar and Vocabulary. Reading and Writing follow on the same engine (Reading) or their own (Writing). Covers GRV-01…03 (Phase 1) and the base of RDG-01…05.
+
+## What it is
+
+An **exercise set** is a short list of questions on one topic and level (a grammar point, a word family, a text). One generic engine, many exams: a set carries the exams whose tests have tasks like it (`exams`), and the app shows "Prepares for" on every card. Adding an exam's task type is content and tagging, not code, as `docs/06` intends.
+
+| Piece | Where |
+| --- | --- |
+| API types, ordering scorer | `shared/.../api/Exercises.kt`, `scoring/ExerciseScoring.kt` (choice, typed and matching reuse `ListeningScoring`) |
+| Tables, RLS, delete-account | `V11__exercises.sql`, `migration-postgres/V12__…sql` |
+| Server | `server/.../exercises/`: gate (`ExerciseContent`), service, routes, admin, `JdbcExerciseRepository` |
+| Dashboard | `admin/assets/exercises.js` (list, filters, publish selection, JSON editor, import) |
+| App | `composeApp/.../exercises/`: contract, ViewModel, screen; routes `GrammarRoute`, `VocabularyRoute` (`#/grammar`, `#/vocabulary`) |
+| Content | `content/exercises/*.json`, source of truth in git |
+
+## Task map (what each exam needs, and what slice 1 covers)
+
+| Shared task (`docs/02`) | Exams | Engine | Slice 1 |
+| --- | --- | --- | --- |
+| Incomplete sentences, grammar gap | TOEIC Part 5, Cambridge Use of English, SVAR | `MULTIPLE_CHOICE` | yes |
+| Text completion, word formation, key word | Cambridge B2/C1/C2, TOEFL, DET | `FILL_BLANKS` | yes (typed gap) |
+| Build a sentence | TOEFL iBT, SVAR | `ORDERING` | yes |
+| Vocabulary in context, collocations, phrasal verbs, idioms, synonyms | all | `MULTIPLE_CHOICE` | yes |
+| Workplace vocabulary | TOEIC, SVAR | `MULTIPLE_CHOICE` | yes |
+| Academic vocabulary | TOEFL, IELTS Academic, PTE | `MULTIPLE_CHOICE` | yes |
+| Complete the words (missing letters) | TOEFL, DET | `FILL_BLANKS` | next |
+| Sentence transformation (key word) | Cambridge | `FILL_BLANKS` | next |
+| True / false / not given, matching headings, matching information | IELTS | `TRUE_FALSE_NG`, `MATCHING` | engine ready, content with Reading |
+
+## Content
+
+More than 1,000 original questions in 113 sets, 25 topics (15 grammar, 10 vocabulary), levels A2 to C1. Sets that would have had fewer than five questions are folded into the nearest level, so C2 items sit inside C1 sets. Exam tags come from the level and the topic (`TOEIC` for workplace and grammar up to B2, Cambridge by level, `TOEFL`/`IELTS`/`PTE` for academic and linking). Growing it is adding lines to the text sources and rebuilding; the files in `content/exercises` are the output.
+
+## Decisions
+
+1. **Keys stay on the server.** The learner gets the key and the explanation in the result of the submit, never before. This is the same rule as Speaking's answer keys.
+2. **Submit only, no per-question check, in slice 1.** Sets are short; the review after the last question carries every explanation. Per-question feedback (practice mode) and an exam mode with a timer are follow-ups (RDG-04).
+3. **Random sets, filters, small pages.** Sets are served in a random order fixed by a seed, ten at a time, filtered by topic, level and exam. There is no cap in the app; the database is the limit.
+4. **One table for every skill.** Reading adds a passage to the set and `skill = reading` (already allowed by the table).
+
+## Not in this slice
+
+- Progress and history screens (PRG-01…04). The attempts are stored and `GET /v1/exercises/history` returns them; the screen comes with the progress dashboard.
+- Spaced repetition and flashcards (GRV-05, 06), personalised items from mistakes (GRV-04).
+- Exam mode with a timer.
+- An English definition on tap (RDG-07).

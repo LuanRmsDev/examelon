@@ -1,0 +1,414 @@
+{
+ "sets": [
+  {
+   "id": "voca-workplace-c1-01",
+   "skill": "vocabulary",
+   "title": "Workplace vocabulary · C1",
+   "topic": "workplace",
+   "level": "C1",
+   "exams": [
+    "det",
+    "cambridge_c1_advanced",
+    "cambridge_c2_proficiency",
+    "toefl_ibt",
+    "ielts_academic",
+    "pte_academic",
+    "toeic_lr",
+    "svar"
+   ],
+   "instructions": "Answer each question. Type, choose or order as shown.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The firm ___ its rivals with an aggressive campaign.",
+     "options": [
+      {
+       "id": "a",
+       "text": "outlived"
+      },
+      {
+       "id": "b",
+       "text": "outlaw"
+      },
+      {
+       "id": "c",
+       "text": "outperformed"
+      },
+      {
+       "id": "d",
+       "text": "outcame"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Outperform means do better than."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The firm has ___ the market for premium coffee.",
+     "options": [
+      {
+       "id": "a",
+       "text": "cooked"
+      },
+      {
+       "id": "b",
+       "text": "cut"
+      },
+      {
+       "id": "c",
+       "text": "cornered up"
+      },
+      {
+       "id": "d",
+       "text": "cornered"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Corner a market means dominate it."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "A ___ (clause/cause) in the contract allows either side to cancel.",
+     "key": {
+      "slots": [
+       [
+        "clause"
+       ]
+      ]
+     },
+     "explanation": "A clause is a part of a contract."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The merger will ___ in significant savings.",
+     "options": [
+      {
+       "id": "a",
+       "text": "resist"
+      },
+      {
+       "id": "b",
+       "text": "result"
+      },
+      {
+       "id": "c",
+       "text": "rely"
+      },
+      {
+       "id": "d",
+       "text": "resign"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Result in means cause."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The firm is looking to ___ its operations in Asia.",
+     "options": [
+      {
+       "id": "a",
+       "text": "expend"
+      },
+      {
+       "id": "b",
+       "text": "expose"
+      },
+      {
+       "id": "c",
+       "text": "expire"
+      },
+      {
+       "id": "d",
+       "text": "expand"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Expand means grow bigger."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "We should ___ the tasks according to each person's strengths.",
+     "options": [
+      {
+       "id": "a",
+       "text": "delegate"
+      },
+      {
+       "id": "b",
+       "text": "deflate"
+      },
+      {
+       "id": "c",
+       "text": "demolish"
+      },
+      {
+       "id": "d",
+       "text": "deliver"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Delegate means give a task to someone."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The CEO's ___ appointment surprised the market.",
+     "options": [
+      {
+       "id": "a",
+       "text": "unexpectedly"
+      },
+      {
+       "id": "b",
+       "text": "unexpecting"
+      },
+      {
+       "id": "c",
+       "text": "unexpectation"
+      },
+      {
+       "id": "d",
+       "text": "unexpected"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "An adjective is needed before appointment."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The contract is ___ to renewal every year.",
+     "options": [
+      {
+       "id": "a",
+       "text": "submit"
+      },
+      {
+       "id": "b",
+       "text": "subject"
+      },
+      {
+       "id": "c",
+       "text": "subjected at"
+      },
+      {
+       "id": "d",
+       "text": "substitute"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Subject to means depending on."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "She has been ___ to the post of director.",
+     "options": [
+      {
+       "id": "a",
+       "text": "appointed"
+      },
+      {
+       "id": "b",
+       "text": "appreciated"
+      },
+      {
+       "id": "c",
+       "text": "appealed"
+      },
+      {
+       "id": "d",
+       "text": "applied"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Appointed means officially chosen."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The team worked ___ to meet the deadline.",
+     "options": [
+      {
+       "id": "a",
+       "text": "round the corner"
+      },
+      {
+       "id": "b",
+       "text": "on and off"
+      },
+      {
+       "id": "c",
+       "text": "at a loss"
+      },
+      {
+       "id": "d",
+       "text": "round the clock"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Round the clock means all day and night."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "He ___ the proposal as unworkable.",
+     "options": [
+      {
+       "id": "a",
+       "text": "dismissed up"
+      },
+      {
+       "id": "b",
+       "text": "dismissed"
+      },
+      {
+       "id": "c",
+       "text": "distributed"
+      },
+      {
+       "id": "d",
+       "text": "disbanded"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Dismiss means reject."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The board ___ to approve the takeover.",
+     "options": [
+      {
+       "id": "a",
+       "text": "vowed on"
+      },
+      {
+       "id": "b",
+       "text": "voided"
+      },
+      {
+       "id": "c",
+       "text": "veiled"
+      },
+      {
+       "id": "d",
+       "text": "voted"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "A board votes."
+    },
+    {
+     "id": "q13",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The company went ___ after losing its largest client.",
+     "options": [
+      {
+       "id": "a",
+       "text": "bankrupt"
+      },
+      {
+       "id": "b",
+       "text": "brief"
+      },
+      {
+       "id": "c",
+       "text": "broken in"
+      },
+      {
+       "id": "d",
+       "text": "bent"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Bankrupt means unable to pay debts."
+    },
+    {
+     "id": "q14",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "The audit revealed several ___ in the accounts.",
+     "options": [
+      {
+       "id": "a",
+       "text": "dilemmas"
+      },
+      {
+       "id": "b",
+       "text": "disasters"
+      },
+      {
+       "id": "c",
+       "text": "disguises"
+      },
+      {
+       "id": "d",
+       "text": "discrepancies"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Discrepancies are differences that should match."
+    }
+   ]
+  }
+ ]
+}

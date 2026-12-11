@@ -1,0 +1,81 @@
+package app.examelon.server
+
+import app.examelon.server.exercises.ExerciseBundle
+import app.examelon.server.exercises.ExerciseContent
+import app.examelon.server.exercises.ItemFields
+import app.examelon.server.exercises.SetFields
+import app.examelon.shared.api.AnswerKey
+import app.examelon.shared.api.ChoiceOption
+import app.examelon.shared.api.ExerciseEngine
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class ExerciseContentTest {
+    private fun options(vararg texts: String) = texts.mapIndexed { i, t -> ChoiceOption("o${i + 1}", t) }
+
+    private fun choice(id: String = "q1", correct: String = "o2") = ItemFields(
+        id, ExerciseEngine.MULTIPLE_CHOICE, "She ___ to school every day.", options("go", "goes", "going"),
+        key = AnswerKey(correct = listOf(correct)), explanation = "With she, the verb takes -es.",
+    )
+
+    private fun set(vararg items: ItemFields, id: String = "gram-1", skill: String = "grammar", passage: String? = null) =
+        SetFields(id, skill, "Present simple", "tenses", "B1", listOf("toeic_lr"), items = items.toList(), passage = passage)
+
+    private fun problems(s: SetFields) = ExerciseContent.problems(s)
+
+    @Test fun aGoodSetPasses() = assertEquals(emptyList(), problems(set(choice())))
+
+    @Test fun theKeyMustNameAnExistingOption() =
+        assertTrue(problems(set(choice(correct = "zz"))).any { "key" in it })
+
+    @Test fun twoOptionsCannotReadTheSame() {
+        val q = ItemFields("q1", ExerciseEngine.MULTIPLE_CHOICE, "x ___", options("Goes", "goes", "go"), key = AnswerKey(correct = listOf("o1")), explanation = "e")
+        assertTrue(problems(set(q)).any { "read the same" in it })
+    }
+
+    @Test fun aTypedItemNeedsOneGapPerSlot() {
+        val ok = ItemFields("q1", ExerciseEngine.FILL_BLANKS, "He ___ tea.", key = AnswerKey(slots = listOf(listOf("drinks"))), explanation = "e")
+        assertEquals(emptyList(), problems(set(ok)))
+        val bad = ItemFields("q1", ExerciseEngine.FILL_BLANKS, "He drinks tea.", key = AnswerKey(slots = listOf(listOf("drinks"))), explanation = "e")
+        assertTrue(problems(set(bad)).any { "one ___" in it })
+    }
+
+    @Test fun trueFalseNotGivenNeedsItsThreeOptions() {
+        val opts = listOf(ChoiceOption("true", "True"), ChoiceOption("false", "False"), ChoiceOption("ng", "Not given"))
+        val ok = ItemFields("q1", ExerciseEngine.TRUE_FALSE_NG, "The text says so.", opts, key = AnswerKey(correct = listOf("ng")), explanation = "e")
+        assertEquals(emptyList(), problems(set(ok, skill = "reading", passage = "A text.")))
+        val bad = ItemFields("q1", ExerciseEngine.TRUE_FALSE_NG, "The text says so.", opts.take(2), key = AnswerKey(correct = listOf("true")), explanation = "e")
+        assertTrue(problems(set(bad, skill = "reading", passage = "A text.")).isNotEmpty())
+    }
+
+    @Test fun orderingMustBeShuffledAndUseEveryPiece() {
+        val pieces = options("I", "like", "tea")
+        val ok = ItemFields("q1", ExerciseEngine.ORDERING, "Put in order.", listOf(pieces[1], pieces[0], pieces[2]), key = AnswerKey(correct = listOf("o1", "o2", "o3")), explanation = "e")
+        assertEquals(emptyList(), problems(set(ok)))
+        val sorted = ItemFields("q1", ExerciseEngine.ORDERING, "Put in order.", pieces, key = AnswerKey(correct = listOf("o1", "o2", "o3")), explanation = "e")
+        assertTrue(problems(set(sorted)).any { "shuffled" in it })
+        val missing = ItemFields("q1", ExerciseEngine.ORDERING, "Put in order.", listOf(pieces[1], pieces[0], pieces[2]), key = AnswerKey(correct = listOf("o1", "o2")), explanation = "e")
+        assertTrue(problems(set(missing)).isNotEmpty())
+    }
+
+    @Test fun matchingNeedsALabelAndOneRightOptionPerSlot() {
+        val q = ItemFields(
+            "q1", ExerciseEngine.MATCHING, "Match.", options("a", "b", "c"), slotLabels = listOf("one", "two"),
+            key = AnswerKey(slots = listOf(listOf("o1"), listOf("o3"))), explanation = "e",
+        )
+        assertEquals(emptyList(), problems(set(q)))
+        val bad = ItemFields("q1", ExerciseEngine.MATCHING, "Match.", options("a", "b", "c"), slotLabels = listOf("one"), key = AnswerKey(slots = listOf(listOf("o1"), listOf("o3"))), explanation = "e")
+        assertTrue(problems(set(bad)).isNotEmpty())
+    }
+
+    @Test fun readingNeedsAPassageAndItemIdsAreUnique() {
+        assertTrue(problems(set(choice(), skill = "reading")).any { "passage" in it })
+        assertTrue(problems(set(choice("q1"), choice("q1"))).any { "used twice" in it })
+    }
+
+    @Test fun aBundleChecksEverySetAndTheIds() {
+        val bundle = ExerciseBundle(listOf(set(choice()), set(choice())))
+        assertTrue(bundle.problems().any { "used twice" in it })
+    }
+}

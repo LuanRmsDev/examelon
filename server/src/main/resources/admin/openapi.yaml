@@ -27,6 +27,10 @@ tags:
     description: Import, publish and retire listening tests
   - name: Speaking
     description: Prompts, answers and the learner's own history
+  - name: Exercises
+    description: Grammar, vocabulary and reading sets for signed-in learners
+  - name: Admin exercises
+    description: Manage, import, publish and retire exercise sets
   - name: Admin speaking
     description: Manage, import, publish and retire speaking prompts
 
@@ -700,6 +704,75 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
 
+  /v1/exercises/{skill}/sets:
+    get:
+      tags: [Exercises]
+      summary: A random page of published sets for one skill
+      description: Narrow with topic, level and exam. Send the returned seed back with offset = nextOffset to continue the same random order.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading] } }
+        - { name: topic, in: query, required: false, schema: { type: string } }
+        - { name: level, in: query, required: false, schema: { type: string, enum: [A2, B1, B2, C1, C2] } }
+        - { name: exam, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 30, default: 10 } }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: seed, in: query, required: false, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: The sets, content: { application/json: { schema: { type: object } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/{skill}/facets:
+    get:
+      tags: [Exercises]
+      summary: Topics, levels and exams that have published sets, with counts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading] } }
+      responses:
+        '200': { description: The facets, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/sets/{id}:
+    get:
+      tags: [Exercises]
+      summary: A published set with its items. No answer keys or explanations.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The set, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/sets/{id}/submit:
+    post:
+      tags: [Exercises]
+      summary: Send every answer; the server scores them and returns the review
+      description: Scored on the server with the shared scorer. 30 a hour per account. The attempt is saved.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [mode, answers], properties: { mode: { type: string, enum: [practice, exam] }, answers: { type: array, items: { type: object, properties: { questionId: { type: string }, answer: { type: array, items: { type: string } } } } }, durationSec: { type: integer } } }
+      responses:
+        '200': { description: The score and the review, content: { application/json: { schema: { type: object } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/history:
+    get:
+      tags: [Exercises]
+      summary: The signed-in learner's own attempts, newest first
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The attempts, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
   /v1/speaking/prompts:
     get:
       tags: [Speaking]
@@ -886,6 +959,107 @@ paths:
             schema: { type: object, properties: { prompts: { type: array, items: { $ref: '#/components/schemas/SpeakingPromptWrite' } } } }
       responses:
         '201': { description: Imported, content: { application/json: { schema: { type: object, properties: { status: { type: string }, created: { type: integer }, updated: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets:
+    get:
+      tags: [Admin exercises]
+      summary: Every set, whatever its status, without items
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The sets, content: { application/json: { schema: { type: array, items: { type: object } } } } }
+    post:
+      tags: [Admin exercises]
+      summary: Create a set (starts as a draft)
+      description: The same quality gate as the import; the answer says what is wrong.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/{id}:
+    get:
+      tags: [Admin exercises]
+      summary: One set with its items, keys and explanations
+      security: [{ adminCookie: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The set, content: { application/json: { schema: { type: object } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin exercises]
+      summary: Change a set (keeps its status)
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin exercises]
+      summary: Delete a set
+      description: Refused while it is published or learners have answered it. Needs the header X-Confirm-Delete with the id.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Deleted }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/{id}/status:
+    patch:
+      tags: [Admin exercises]
+      summary: Change a set's status
+      description: Publishing re-checks the quality gate. Also accepts the import token.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [status], properties: { status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/status:
+    post:
+      tags: [Admin exercises]
+      summary: Change the status of many sets at once
+      description: Up to 500 ids. All or nothing. Also accepts the import token.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [ids, status], properties: { ids: { type: array, maxItems: 500, items: { type: string } }, status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/import:
+    post:
+      tags: [Admin exercises]
+      summary: Import a bundle from content/exercises
+      description: |
+        The body is the bundle (`{"sets":[...]}`, up to 500,000 bytes and 100 sets). The whole bundle is checked first and **nothing is stored if anything is wrong**.
+        New sets start as `draft` unless `status` says otherwise; importing an id again updates it and keeps its status.
+        Also accepts `Authorization: Bearer <import token>`; that token works only on the import and status routes.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: status, in: query, required: false, schema: { type: string, enum: [draft, in_review, published, retired], default: draft } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '201': { description: Imported }
         '400': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }

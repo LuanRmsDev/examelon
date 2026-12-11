@@ -1,0 +1,31 @@
+package app.examelon.shared.scoring
+
+import app.examelon.shared.api.AnswerKey
+import app.examelon.shared.api.ExerciseEngine
+import app.examelon.shared.api.ListeningEngine
+
+/**
+ * Objective scoring of exercise items, the same on the apps and the server. Choice, typed and matching items are
+ * scored like Listening questions ([ListeningScoring]). An ordering item is all or nothing: the answer is the
+ * option ids in the order the learner chose, and it is right when it equals the key or one of its alternatives.
+ */
+object ExerciseScoring {
+    fun score(engine: ExerciseEngine, key: AnswerKey, answer: List<String>, maxScore: Double = 1.0): QuestionScore =
+        when (engine) {
+            ExerciseEngine.MULTIPLE_CHOICE -> ListeningScoring.score(ListeningEngine.MULTIPLE_CHOICE, key, answer, maxScore)
+            ExerciseEngine.TRUE_FALSE_NG -> ListeningScoring.score(ListeningEngine.TRUE_FALSE_NG, key, answer, maxScore)
+            ExerciseEngine.FILL_BLANKS -> ListeningScoring.score(ListeningEngine.FILL_BLANKS, key, answer, maxScore)
+            ExerciseEngine.MATCHING -> ListeningScoring.score(ListeningEngine.MATCHING, key, answer, maxScore)
+            ExerciseEngine.ORDERING -> ordering(key, answer, maxScore)
+        }
+
+    /** The accepted orders: the main one in [AnswerKey.correct], the others in [AnswerKey.slots] (one list each). */
+    fun acceptedOrders(key: AnswerKey): List<List<String>> = listOf(key.correct) + key.slots
+
+    private fun ordering(key: AnswerKey, answer: List<String>, maxScore: Double): QuestionScore {
+        require(key.correct.isNotEmpty()) { "An ordering item needs the right order" }
+        val given = answer.map { it.trim().lowercase() }
+        val right = acceptedOrders(key).any { order -> order.map { it.trim().lowercase() } == given }
+        return QuestionScore(if (right) maxScore else 0.0, maxScore, listOf(right))
+    }
+}
