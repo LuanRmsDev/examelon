@@ -34,6 +34,8 @@ class ExerciseService(
     /** Where a Listen & repeat clip's audio is, or null when the clip is unknown. */
     private val audioUrlOf: (String) -> String? = { null },
     private val now: () -> Instant = Instant::now,
+    /** Off for now (a product decision): no attempt, answer or score of a learner is stored. */
+    private val recordAttempts: Boolean = false,
 ) {
     /**
      * A page of the published sets of [skill] in a random order fixed by [seed], narrowed by topic, level and exam.
@@ -73,8 +75,8 @@ class ExerciseService(
     }
 
     /**
-     * Scores every answer and returns the score with the full review. A practice attempt is **not stored**: nothing of what the
-     * learner answered is kept (the answers only live in this request). Only an exam attempt is saved for [userId].
+     * Scores every answer and returns the score with the full review. Nothing of what the learner answered is stored unless
+     * [recordAttempts] is on (it is off): the answers only live in this request.
      */
     fun submit(userId: String, setId: String, request: ExerciseSubmit): ExerciseResult {
         val s = published(setId)
@@ -104,7 +106,7 @@ class ExerciseService(
         val earned = reviews.sumOf { it.earned }
         val max = reviews.sumOf { it.max }
         val attemptId = UUID.randomUUID().toString()
-        if (request.mode == "exam") {
+        if (recordAttempts) {
             repository.saveAttempt(
                 attemptId, userId, s.id, request.mode, earned, max, request.durationSec.coerceIn(0, MAX_DURATION_SEC),
                 Json.encodeToString(ListSerializer(app.examelon.shared.api.AnswerSubmission.serializer()), request.answers), now(),

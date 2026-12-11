@@ -138,7 +138,7 @@ class ExercisesTest {
     }
 
     @Test
-    fun submitScoresOnTheServerAndStoresNothingForAPracticeAttempt() = testApplication {
+    fun submitScoresOnTheServerAndStoresNothingByDefault() = testApplication {
         load()
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
         val request = ExerciseSubmit("practice", listOf(AnswerSubmission("q1", listOf("b")), AnswerSubmission("q2", listOf("a")), AnswerSubmission("q3", listOf("HAVE"))), 42)
@@ -149,13 +149,13 @@ class ExercisesTest {
         assertEquals(listOf(true, false, true), result.items.map { it.correct })
         assertEquals("With she, add -es.", result.items.first().explanation)
         val history = json.decodeFromString<ExerciseHistory>(client.get("/v1/exercises/history") { bearerAuth(token()) }.bodyAsText())
-        assertTrue(history.attempts.isEmpty(), "a practice attempt leaves nothing behind: no answers, no score")
+        assertTrue(history.attempts.isEmpty(), "an attempt leaves nothing behind: no answers, no score")
     }
 
     @Test
-    fun anExamAttemptIsStoredAndShownInTheHistoryOnlyForItsOwner() = testApplication {
+    fun whenRecordingIsOnAnAttemptIsStoredAndShownOnlyToItsOwner() = testApplication {
         load()
-        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository, recordAttempts = true) }
         val request = ExerciseSubmit("exam", listOf(AnswerSubmission("q1", listOf("b")), AnswerSubmission("q2", listOf("a")), AnswerSubmission("q3", listOf("HAVE"))), 42)
         val response = client.post("/v1/exercises/sets/s1/submit") { bearerAuth(token()); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(json.encodeToString(request)) }
         assertEquals(HttpStatusCode.OK, response.status)

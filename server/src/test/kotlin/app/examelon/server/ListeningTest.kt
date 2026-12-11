@@ -108,11 +108,11 @@ class ListeningTest {
         "SECRET EXPLANATION $id", Evidence(1000, 2000), 1,
     )
 
-    private fun ApplicationTestBuilder.app(withListening: Boolean = true): HttpClient {
+    private fun ApplicationTestBuilder.app(withListening: Boolean = true, recordAttempts: Boolean = false): HttpClient {
         application {
             module(
                 SupabaseAuthConfig(issuer = ISSUER, jwkProvider = jwkProvider),
-                listening = repository.takeIf { withListening }, cdnBaseUrl = "https://cdn.example.com/",
+                listening = repository.takeIf { withListening }, cdnBaseUrl = "https://cdn.example.com/", recordAttempts = recordAttempts,
             )
         }
         return client
@@ -241,9 +241,27 @@ class ListeningTest {
     }
 
     @Test
-    fun submittingScoresOnTheServerSavesTheAttemptAndRevealsTranscripts() = testApplication {
+    fun byDefaultTheAttemptIsScoredButNothingIsStored() = testApplication {
         seed()
         val client = app()
+        val request = SubmitRequest("exam", answers = listOf(AnswerSubmission("q1", listOf("b"))))
+        val response = client.post("/v1/listening/tests/t1/submit") {
+            bearerAuth(token()); contentType(ContentType.Application.Json); setBody(json.encodeToString(request))
+        }
+        assertEquals(HttpStatusCode.OK, response.status)
+        db.connection.use { conn ->
+            conn.createStatement().use { st ->
+                for (table in listOf("listening_attempts", "listening_answers")) {
+                    st.executeQuery("SELECT COUNT(*) FROM $table").use { rs -> assertTrue(rs.next()); assertEquals(0, rs.getInt(1), "$table stays empty") }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun submittingScoresOnTheServerSavesTheAttemptAndRevealsTranscripts() = testApplication {
+        seed()
+        val client = app(recordAttempts = true)
         val request = SubmitRequest(
             mode = "exam", replaysUsed = 1, durationSec = 300,
             answers = listOf(

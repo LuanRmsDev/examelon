@@ -86,6 +86,8 @@ fun Application.module(
     selfOrigin: String? = System.getenv("PUBLIC_ORIGIN"),
     /** Other origins allowed to call the API from a browser, comma separated (`CORS_ORIGINS`). */
     corsOrigins: String? = System.getenv("CORS_ORIGINS"),
+    /** Whether attempts, answers and transcripts of learners are stored. Off: a product decision, to be revisited. */
+    recordAttempts: Boolean = false,
 ) {
     if (clips.canRefresh) {
         // Changes made outside the dashboard (a SQL edit, a second server) reach the apps within minutes.
@@ -155,9 +157,9 @@ fun Application.module(
         }
         route("/v1") {
             listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits)
-            if (exercises != null) exerciseRoutes(ExerciseService(exercises, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }), limits)
-            if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots), limits)
-            if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }), limits)
+            if (exercises != null) exerciseRoutes(ExerciseService(exercises, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }, recordAttempts = recordAttempts), limits)
+            if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots, recordAttempts = recordAttempts), limits)
+            if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser

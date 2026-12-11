@@ -75,6 +75,9 @@ fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit) {
 }
 
 /** The screen itself: draws [state] and reports what the learner does as intents. Previewable and testable. */
+/** Nothing of a learner's answers is stored for now (a product decision), so there is no history to open. Turn on together with `recordAttempts` on the server. */
+private const val SHOW_HISTORY = false
+
 @Composable
 fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, onBack: () -> Unit, onOpenHistory: () -> Unit) {
     val c = Examelon.colors
@@ -93,7 +96,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 BackAction(if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } }, enabled = state.step != SpeakingStep.SCORING)
-                if (state.step == SpeakingStep.CHOOSE) QuietAction("My answers", onOpenHistory)
+                if (state.step == SpeakingStep.CHOOSE) { if (SHOW_HISTORY) QuietAction("My answers", onOpenHistory) else Box {} }
                 else if (state.total > 0) Text("Prompt ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {

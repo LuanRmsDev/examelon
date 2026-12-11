@@ -35,6 +35,8 @@ class SpeakingService(
     private val scoringSlots: Semaphore,
     private val clock: Clock = Clock.systemUTC(),
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    /** Off for now (a product decision): no transcript, score or feedback of a learner is stored. */
+    private val recordAttempts: Boolean = false,
 ) {
     /**
      * One batch of the published prompts in a random order that [seed] fixes, so a learner does not meet the same
@@ -101,7 +103,7 @@ class SpeakingService(
             correct = score.correct,
             answerKey = score.answerKey,
         )
-        withContext(Dispatchers.IO) { repository.saveAttempt(userId, feedback, clock.instant()) }
+        if (recordAttempts) withContext(Dispatchers.IO) { repository.saveAttempt(userId, feedback, clock.instant()) }
         return feedback
     }
 
