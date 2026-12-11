@@ -175,12 +175,25 @@ class ExerciseViewModelTest {
         vm.onIntent(ExerciseIntent.StartSet("s1")); runCurrent()
         vm.onIntent(ExerciseIntent.Choose(choice, "b"))
         vm.onIntent(ExerciseIntent.Submit); runCurrent()
-        assertEquals(ExerciseStep.PLAYING, vm.state.value.step)
+        assertEquals(ExerciseStep.SUBMIT_FAILED, vm.state.value.step)
         assertEquals("offline", vm.state.value.message)
         assertEquals(listOf("b"), vm.state.value.answers["q1"])
         backend.submitFail = null
-        vm.onIntent(ExerciseIntent.Submit); runCurrent()
+        vm.onIntent(ExerciseIntent.Reload); runCurrent() // "Try again" on the error screen
         assertEquals(ExerciseStep.RESULT, vm.state.value.step)
+    }
+
+    @Test
+    fun afterAFailedSubmitTheLearnerCanGoBackToTheQuestionsWithTheAnswersKept() = runTest(dispatcher) {
+        val backend = FakeBackend(listOf(summary("s1")), ExerciseSet(summary("s1"), items = listOf(choice))).also { it.submitFail = "offline" }
+        val vm = vm(backend)
+        vm.onIntent(ExerciseIntent.StartSet("s1")); runCurrent()
+        vm.onIntent(ExerciseIntent.Choose(choice, "b"))
+        vm.onIntent(ExerciseIntent.Submit); runCurrent()
+        vm.onIntent(ExerciseIntent.KeepEditing)
+        assertEquals(ExerciseStep.PLAYING, vm.state.value.step)
+        assertEquals(listOf("b"), vm.state.value.answers["q1"])
+        assertNull(vm.state.value.message)
     }
 
     @Test

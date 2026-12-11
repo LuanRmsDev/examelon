@@ -33,6 +33,7 @@ class ExerciseViewModel(
     private var setJob: Job? = null
     private var startedAt = 0L
     private var opened = false
+    private var lastSetId: String? = null
 
     fun onIntent(intent: ExerciseIntent) {
         when (intent) {
@@ -41,7 +42,12 @@ class ExerciseViewModel(
             is ExerciseIntent.SetLevel -> filter { it.copy(level = intent.level) }
             ExerciseIntent.LoadMore -> loadPage()
             is ExerciseIntent.StartSet -> start(intent.id)
-            ExerciseIntent.Reload -> if (_state.value.set == null) reloadList() else _state.value.set?.summary?.id?.let(::start)
+            ExerciseIntent.Reload -> when (_state.value.step) {
+                ExerciseStep.LOAD_FAILED -> lastSetId?.let(::start)
+                ExerciseStep.SUBMIT_FAILED -> submit()
+                else -> reloadList()
+            }
+            ExerciseIntent.KeepEditing -> _state.update { if (it.step == ExerciseStep.SUBMIT_FAILED) it.copy(step = ExerciseStep.PLAYING, message = null) else it }
             is ExerciseIntent.Choose -> answer(intent.item.id) { ExerciseAnswers.choose(intent.item, it, intent.optionId) }
             is ExerciseIntent.SetSlot -> answer(intent.item.id) { ExerciseAnswers.setSlot(intent.item, it, intent.slot, intent.text) }
             is ExerciseIntent.AddPiece -> answer(intent.item.id) { ExerciseAnswers.addPiece(it, intent.optionId) }
@@ -101,6 +107,7 @@ class ExerciseViewModel(
     }
 
     private fun start(id: String) {
+        lastSetId = id
         setJob?.cancel()
         _state.update { it.copy(step = ExerciseStep.LOADING, message = null) }
         setJob = viewModelScope.launch {
@@ -130,7 +137,7 @@ class ExerciseViewModel(
     private fun submit() {
         val s = _state.value
         val set = s.set ?: return
-        if (s.step != ExerciseStep.PLAYING) return
+        if (s.step != ExerciseStep.PLAYING && s.step != ExerciseStep.SUBMIT_FAILED) return
         _state.update { it.copy(step = ExerciseStep.SUBMITTING, message = null) }
         setJob = viewModelScope.launch {
             val seconds = ((now() - startedAt) / 1000).toInt().coerceAtLeast(0)
@@ -142,7 +149,7 @@ class ExerciseViewModel(
                 throw e
             } catch (e: ApiException) {
                 // The answers stay, so the learner can send them again.
-                _state.update { it.copy(step = ExerciseStep.PLAYING, message = e.message) }
+                _state.update { it.copy(step = ExerciseStep.SUBMIT_FAILED, message = e.message) }
             }
         }
     }

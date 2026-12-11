@@ -1,5 +1,6 @@
 package app.examelon.speaking
 
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.clickable
@@ -81,6 +82,10 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
         LoadingScreen({ onIntent(SpeakingIntent.BackToTasks) })
         return
     }
+    if (state.step == SpeakingStep.LOAD_FAILED) {
+        ErrorScreen(state.message ?: "The prompts could not load.", { onIntent(SpeakingIntent.Reload) }, { onIntent(SpeakingIntent.BackToTasks) }, title = "We couldn't load the prompts")
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
@@ -99,10 +104,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
             when (state.step) {
                 SpeakingStep.CHOOSE -> ChooseTask(onIntent)
                 SpeakingStep.LOADING -> Unit // drawn full screen above
-                SpeakingStep.LOAD_FAILED -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
-                    Message(state.message ?: "Couldn't load the prompts.")
-                    PrimaryButton("Try again", { onIntent(SpeakingIntent.Reload) })
-                }
+                SpeakingStep.LOAD_FAILED -> Unit // drawn full screen above
                 SpeakingStep.NO_PROMPTS -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
                     Text("There are no prompts for this task yet. Check back soon, or try the other task.", style = Examelon.type.body, color = c.inkMuted)
                     ExButton("Choose another task", { onIntent(SpeakingIntent.BackToTasks) })

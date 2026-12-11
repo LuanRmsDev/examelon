@@ -48,6 +48,7 @@ class ListeningViewModelTest {
     private class FakeBackend(val test: ListeningTest, val summary: ListeningTestSummary) : ListeningBackend {
         var listFails = false
         var submitFails = false
+        var testFails = false
         val submitted = mutableListOf<SubmitRequest>()
         var listCalls = 0
 
@@ -56,7 +57,10 @@ class ListeningViewModelTest {
             if (listFails) throw ApiException("offline")
             return ListeningTestList(listOf(summary))
         }
-        override suspend fun test(id: String) = test
+        override suspend fun test(id: String): ListeningTest {
+            if (testFails) throw ApiException("offline")
+            return test
+        }
         override suspend fun check(questionId: String, answer: List<String>) =
             QuestionReview(questionId, "p1", 1.0, 1.0, true, answer, AnswerKey(correct = listOf("a")), "because", null)
         override suspend fun submit(testId: String, request: SubmitRequest): ListeningResult {
@@ -144,12 +148,48 @@ class ListeningViewModelTest {
         vm.onIntent(ListeningIntent.Start(summary)); advanceUntilIdle()
         vm.onIntent(ListeningIntent.Choose(q1, "a"))
         vm.onIntent(ListeningIntent.Submit); advanceUntilIdle()
-        assertEquals(Stage.RUNNING, vm.state.value.stage)
+        assertEquals(Stage.SUBMIT_FAILED, vm.state.value.stage)
         assertEquals("offline", vm.state.value.message)
         assertEquals(listOf("a"), vm.state.value.session!!.answer(q1))
         backend.submitFails = false
         vm.onIntent(ListeningIntent.Submit); advanceUntilIdle()
         assertEquals(Stage.RESULT, vm.state.value.stage)
+    }
+
+    @Test
+    fun aFailedSendInAnExamStopsTheClockAndKeepsTheAnswers() = runTest(dispatcher) {
+        val backend = FakeBackend(test, summary).also { it.submitFails = true }
+        val vm = vm(backend)
+        vm.onIntent(ListeningIntent.ChangeMode(TestMode.EXAM))
+        vm.onIntent(ListeningIntent.Start(summary)); runCurrent()
+        vm.onIntent(ListeningIntent.Choose(q1, "a"))
+        advanceTimeBy(1_000)
+        vm.onIntent(ListeningIntent.Submit); runCurrent()
+        assertEquals(Stage.SUBMIT_FAILED, vm.state.value.stage)
+        val left = vm.state.value.session!!.remainingSec
+        advanceTimeBy(5_000); runCurrent()
+        assertEquals(left, vm.state.value.session!!.remainingSec, "time spent on the error screen is not taken from the learner")
+        vm.onIntent(ListeningIntent.ResumeAnswering); runCurrent()
+        assertEquals(Stage.RUNNING, vm.state.value.stage)
+        assertEquals(listOf("a"), vm.state.value.session!!.answer(q1))
+        advanceTimeBy(1_000); runCurrent()
+        assertEquals(left!! - 1, vm.state.value.session!!.remainingSec, "the clock runs again")
+        vm.onIntent(ListeningIntent.Close)
+    }
+
+    @Test
+    fun aTestThatCannotStartShowsAFailureThatCanBeRetriedWithoutStartingTheClock() = runTest(dispatcher) {
+        val backend = FakeBackend(test, summary).also { it.testFails = true }
+        val vm = vm(backend)
+        vm.onIntent(ListeningIntent.ChangeMode(TestMode.EXAM))
+        vm.onIntent(ListeningIntent.Start(summary)); runCurrent()
+        assertEquals(Stage.START_FAILED, vm.state.value.stage)
+        advanceTimeBy(5_000); runCurrent()
+        backend.testFails = false
+        vm.onIntent(ListeningIntent.Again); runCurrent()
+        assertEquals(Stage.RUNNING, vm.state.value.stage)
+        assertEquals(3, vm.state.value.session!!.remainingSec, "the full time is still there")
+        vm.onIntent(ListeningIntent.Close)
     }
 
     @Test

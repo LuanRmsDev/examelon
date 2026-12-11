@@ -1,5 +1,6 @@
 package app.examelon.listenrepeat
 
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
@@ -109,6 +110,10 @@ fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (L
         LoadingScreen(onBack)
         return
     }
+    if (state.step == Step.LOAD_FAILED) {
+        ErrorScreen(state.message ?: "The exercise could not load.", { onIntent(ListenRepeatIntent.Reload) }, onBack, title = "We couldn't load the exercise")
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         // Wide windows get the filters as a permanent side panel; phones get a bottom sheet.
         val wide = maxWidth >= WideWidth
@@ -166,10 +171,7 @@ private fun Exercise(state: ListenRepeatState, playing: Boolean, onIntent: (List
             QuietAction("Clear filters", { onIntent(ListenRepeatIntent.ClearFilters) })
         }
         Step.LOADING -> Unit // drawn full screen above
-        Step.LOAD_FAILED -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
-            Message(state.message ?: "Couldn't load the exercise.")
-            PrimaryButton("Try again", { onIntent(ListenRepeatIntent.Reload) })
-        }
+        Step.LOAD_FAILED -> Unit // drawn full screen above
         else -> Practice(state, playing, onIntent)
     }
 }

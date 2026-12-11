@@ -1,5 +1,6 @@
 package app.examelon.settings
 
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.layout.Arrangement
@@ -37,8 +38,9 @@ fun SettingsScreen(state: SettingsState, onIntent: (SettingsIntent) -> Unit, onB
 @Composable
 fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, onBack: () -> Unit) {
     val c = Examelon.colors
-    if (state.accentOptions == null && !state.optionsFailed) {
-        LoadingScreen(onBack)
+    if (state.accentOptions == null) {
+        if (state.optionsFailed) ErrorScreen("Check your connection and try again.", { onIntent(SettingsIntent.Open) }, onBack, title = "We couldn't load the settings")
+        else LoadingScreen(onBack)
         return
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
@@ -60,7 +62,6 @@ fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, on
                     accents != null -> FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                         accents.forEach { a -> FilterChip("${a.name} (${a.count})", a.name in state.defaultAccents, true) { onIntent(SettingsIntent.ToggleAccent(a.name)) } }
                     }
-                    state.optionsFailed -> Text("Couldn't load the accents. Check your connection and open Settings again.", style = Examelon.type.body, color = c.inkMuted)
                     else -> Unit // the whole screen shows the spinner
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s4)) {

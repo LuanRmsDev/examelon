@@ -1,5 +1,6 @@
 package app.examelon.listening
 
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
@@ -92,6 +93,29 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
     val c = Examelon.colors
     val session = state.session
     val inExam = session != null && session.mode == TestMode.EXAM && state.stage in setOf(Stage.RUNNING, Stage.SUBMITTING)
+    when (state.stage) {
+        Stage.LIST_FAILED -> {
+            ErrorScreen(state.message ?: "The tests could not load.", { onIntent(ListeningIntent.Reload) }, onBack, title = "We couldn't load the tests")
+            return
+        }
+        Stage.START_FAILED -> {
+            ErrorScreen(state.message ?: "The test could not start.", { onIntent(ListeningIntent.Again) }, { onIntent(ListeningIntent.LeaveTest) }, title = "We couldn't start the test")
+            return
+        }
+        Stage.SUBMIT_FAILED -> {
+            val timeLeft = session?.expired == false
+            ErrorScreen(
+                message = (state.message ?: "Your answers could not be sent.") + if (session?.mode == TestMode.EXAM) " Your answers are kept and the clock is stopped." else "",
+                title = "We couldn't send your answers",
+                onRetry = { onIntent(ListeningIntent.Submit) },
+                onBack = null,
+                secondaryLabel = if (timeLeft) "Review my answers" else null,
+                onSecondary = if (timeLeft) { { onIntent(ListeningIntent.ResumeAnswering) } } else null,
+            )
+            return
+        }
+        else -> Unit
+    }
     if (state.stage == Stage.LOADING || state.stage == Stage.STARTING || state.stage == Stage.SUBMITTING) {
         LoadingScreen(if (state.stage == Stage.LOADING) onBack else null)
         return
@@ -115,11 +139,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
             ) {
                 when (state.stage) {
                     Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> Unit // drawn full screen above
-                    Stage.LIST_FAILED -> {
-                        TopBar(onBack)
-                        Message(state.message ?: "Couldn't load the tests.")
-                        PrimaryButton("Try again", { onIntent(ListeningIntent.Reload) })
-                    }
+                    Stage.LIST_FAILED, Stage.START_FAILED, Stage.SUBMIT_FAILED -> Unit // drawn full screen above
                     Stage.LIST -> TestList(state, title, onBack, onIntent)
                     Stage.RUNNING -> if (session != null) Running(state, session, playing, onIntent)
                     Stage.RESULT -> state.result?.let { Result(state, it, onIntent) }

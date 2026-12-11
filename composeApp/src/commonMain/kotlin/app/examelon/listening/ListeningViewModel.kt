@@ -51,6 +51,7 @@ class ListeningViewModel(
             ListeningIntent.NextPart -> { stopAudio(); withSession { it.next() } }
             ListeningIntent.PreviousPart -> { stopAudio(); withSession { it.back() } }
             ListeningIntent.Submit -> submit()
+            ListeningIntent.ResumeAnswering -> resumeAnswering()
             ListeningIntent.Again -> lastStarted?.let(::start)
             ListeningIntent.LeaveTest -> leaveTest()
         }
@@ -86,7 +87,7 @@ class ListeningViewModel(
                 _state.update { it.copy(session = ListeningSession(test, mode), result = null, feedback = emptyMap(), stage = Stage.RUNNING) }
                 if (mode == TestMode.EXAM) startTimer()
             } catch (e: ApiException) {
-                _state.update { it.copy(message = e.message, stage = Stage.LIST) }
+                _state.update { it.copy(message = e.message, stage = Stage.START_FAILED) }
             }
         }
     }
@@ -140,6 +141,7 @@ class ListeningViewModel(
         val state = _state.value
         val session = state.session ?: return
         if (state.stage == Stage.SUBMITTING) return
+        if (state.stage == Stage.SUBMIT_FAILED && state.session?.expired == true) { /* time was already up: send what was answered */ }
         timer?.cancel()
         stopAudio()
         _state.update { it.copy(stage = Stage.SUBMITTING, message = null) }
@@ -150,10 +152,18 @@ class ListeningViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {
-                // Keep the answers: the learner can try sending them again.
-                _state.update { it.copy(message = e.message, stage = Stage.RUNNING) }
+                // Keep the answers and freeze the clock: nothing is lost, and time spent offline is not taken from the learner.
+                _state.update { it.copy(message = e.message, stage = Stage.SUBMIT_FAILED) }
             }
         }
+    }
+
+    private fun resumeAnswering() {
+        val s = _state.value
+        val session = s.session ?: return
+        if (s.stage != Stage.SUBMIT_FAILED || session.expired) return
+        _state.update { it.copy(stage = Stage.RUNNING, message = null) }
+        if (session.mode == TestMode.EXAM) startTimer()
     }
 
     /** Back to the list of tests. */

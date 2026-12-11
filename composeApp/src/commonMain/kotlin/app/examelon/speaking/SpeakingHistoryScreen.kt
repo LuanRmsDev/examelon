@@ -1,5 +1,6 @@
 package app.examelon.speaking
 
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +44,10 @@ fun SpeakingHistoryContent(state: SpeakingHistoryState, onDelete: (String) -> Un
     val c = Examelon.colors
     if (state.loading) {
         LoadingScreen(onBack)
+        return
+    }
+    if (state.message != null && state.attempts.isEmpty()) {
+        ErrorScreen(state.message, onRetry, onBack, title = "We couldn't load your answers")
         return
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
