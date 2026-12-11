@@ -37,6 +37,7 @@ import app.examelon.ui.components.AnswerOption
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.OptionState
+import app.examelon.shared.scoring.WritingScoring
 import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
@@ -52,6 +53,7 @@ import org.koin.core.parameter.parametersOf
 private val SkillKind.skill get() = when (this) {
     SkillKind.Grammar -> ExerciseSkill.GRAMMAR
     SkillKind.Vocabulary -> ExerciseSkill.VOCABULARY
+    SkillKind.Writing -> ExerciseSkill.WRITING
     else -> ExerciseSkill.READING
 }
 
@@ -59,12 +61,14 @@ private fun ExerciseSkill.kind() = when (this) {
     ExerciseSkill.GRAMMAR -> SkillKind.Grammar
     ExerciseSkill.VOCABULARY -> SkillKind.Vocabulary
     ExerciseSkill.READING -> SkillKind.Reading
+    ExerciseSkill.WRITING -> SkillKind.Writing
 }
 
 private fun ExerciseSkill.subtitle() = when (this) {
     ExerciseSkill.GRAMMAR -> "Short sets on one topic. Choose, type or put the words in order."
     ExerciseSkill.VOCABULARY -> "Words, phrases and collocations, in short sets."
     ExerciseSkill.READING -> "Read a text and answer questions about it."
+    ExerciseSkill.WRITING -> "Essays, emails, summaries and graphs. Write, then get feedback on length, content and structure."
 }
 
 /** The route: gets the ViewModel for [skill] and the state, and hands both to the stateless [ExerciseContent]. */
@@ -212,11 +216,23 @@ private fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (Exerc
                     }
                 }
             ExerciseEngine.ORDERING -> Ordering(item, answer, onIntent)
+            ExerciseEngine.WRITTEN_RESPONSE -> Writing(item, answer.firstOrNull().orEmpty()) { onIntent(ExerciseIntent.SetSlot(item, 0, it)) }
         }
     }
 }
 
 private const val KEYS = "ABCDEFGH"
+
+/** A text area with a word counter that turns green inside the asked range. */
+@Composable
+private fun Writing(item: ExerciseItem, text: String, onChange: (String) -> Unit) {
+    val c = Examelon.colors
+    val words = WritingScoring.wordCount(text)
+    val inRange = words >= item.minWords && (item.maxWords == 0 || words <= item.maxWords)
+    Text("Write ${item.minWords} to ${item.maxWords} words.", style = Examelon.type.caption, color = c.inkMuted)
+    ExTextField(text, onChange, "Your text", minLines = 10)
+    Text("$words words", style = Examelon.type.label, color = if (inRange) c.success else c.inkMuted)
+}
 
 /** The pieces still to place, then the sentence so far: tap a piece to add it, tap it in the sentence to take it back. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -279,8 +295,11 @@ private fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
         Text("$number. ${item.prompt}", style = Examelon.type.heading3, color = c.ink)
         Text(if (review.correct) "Correct" else if (review.earned > 0) "Partly correct" else "Not quite", style = Examelon.type.label, color = if (review.correct) c.success else c.danger)
         val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }
-        Text("Your answer: $given", style = Examelon.type.body, color = c.inkMuted)
-        if (!review.correct) Text("Right answer: ${ExerciseAnswers.describeKey(item, review.key)}", style = Examelon.type.body, color = c.ink)
+        val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
+        Text(if (written) "Your text: $given" else "Your answer: $given", style = Examelon.type.body, color = c.inkMuted)
+        if (written) Text("Model answer: ${ExerciseAnswers.describeKey(item, review.key)}", style = Examelon.type.body, color = c.ink)
+        else if (!review.correct) Text("Right answer: ${ExerciseAnswers.describeKey(item, review.key)}", style = Examelon.type.body, color = c.ink)
+        review.feedback.forEach { Text("• $it", style = Examelon.type.body, color = c.ink) }
         Text(review.explanation, style = Examelon.type.body, color = c.inkMuted)
     }
 }

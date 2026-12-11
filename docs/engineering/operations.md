@@ -45,7 +45,7 @@ Speaking answers need Whisper (`WHISPER_MODEL`, same as Listen & repeat) and run
 
 ## Exercise sets (grammar, vocabulary, reading)
 
-Exercise content is text only (the JSON files in `content/exercises/`, see its README: more than 1,000 questions in sets of about ten). Load it from the dashboard (**Grammar, vocabulary & reading → Import JSON files**, several at once) or with the import token:
+Exercise content is text only (the JSON files in `content/exercises/`, see its README: more than 1,000 questions in sets of about ten). Load it from the dashboard (**Grammar, vocabulary, reading & writing → Import JSON files**, several at once) or with the import token:
 
 ```sh
 curl -sS -X POST "https://api.<domain>/admin/api/exercises/import" \

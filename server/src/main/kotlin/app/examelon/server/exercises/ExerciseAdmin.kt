@@ -25,7 +25,7 @@ class ExerciseAdmin(private val repository: ExerciseRepository, private val audi
     fun card(): FeatureCard {
         val rows = repository.allRows()
         return FeatureCard(
-            "exercises", "Grammar, vocabulary & reading",
+            "exercises", "Grammar, vocabulary, reading & writing",
             "Sets of questions on one topic or one text: multiple choice, typed gaps, matching, true/false/not given and word order. Scored by the app and the server.",
             "Grammar", rows.size, rows.count { it.status == "published" },
         )

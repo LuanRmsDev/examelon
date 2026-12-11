@@ -3,6 +3,7 @@ package app.examelon.server.exercises
 import app.examelon.server.platform.InvalidInput
 import app.examelon.server.platform.NotFound
 import app.examelon.shared.api.ExerciseAttemptSummary
+import app.examelon.shared.api.ExerciseEngine
 import app.examelon.shared.api.ExerciseFacets
 import app.examelon.shared.api.ExerciseHistory
 import app.examelon.shared.api.ExerciseItem
@@ -15,6 +16,7 @@ import app.examelon.shared.api.ExerciseSubmit
 import app.examelon.shared.api.FacetCount
 import app.examelon.shared.api.ItemReview
 import app.examelon.shared.scoring.ExerciseScoring
+import app.examelon.shared.scoring.WritingScoring
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.time.Instant
@@ -59,7 +61,7 @@ class ExerciseService(private val repository: ExerciseRepository, private val no
         return ExerciseSet(
             summary = summary(s), instructions = s.instructions, passage = s.passage,
             items = s.items.map {
-                ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore)
+                ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore, it.minWords, it.maxWords)
             },
         )
     }
@@ -71,10 +73,17 @@ class ExerciseService(private val repository: ExerciseRepository, private val no
         val byId = s.items.associateBy { it.id }
         val given = request.answers.associate { it.questionId to it.answer }
         if (given.size != request.answers.size || given.keys.any { it !in byId } ||
-            given.values.any { a -> a.size > MAX_SLOTS || a.any { it.length > MAX_ANSWER } }
+            given.values.any { a -> a.size > MAX_SLOTS || a.any { it.length > MAX_WRITTEN } }
         ) throw InvalidInput("Answers must be unique, for this set's items")
         val reviews = s.items.map { q ->
             val answer = given[q.id].orEmpty()
+            if (q.engine == ExerciseEngine.WRITTEN_RESPONSE) {
+                val text = answer.firstOrNull().orEmpty()
+                val a = WritingScoring.assess(text, q.minWords, q.maxWords, q.key.slots)
+                val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
+                return@map ItemReview(q.id, earned, q.maxScore.toDouble(), earned >= q.maxScore * 0.8, answer, q.key, q.explanation, a.feedback)
+            }
+            if (given[q.id].orEmpty().any { it.length > MAX_ANSWER }) throw InvalidInput("An answer is too long")
             val score = ExerciseScoring.score(q.engine, q.key, answer, q.maxScore.toDouble())
             ItemReview(q.id, score.earned, score.max, score.correct, answer, q.key, q.explanation)
         }
@@ -104,6 +113,7 @@ class ExerciseService(private val repository: ExerciseRepository, private val no
         const val MAX_PAGE = 30
         const val MAX_SLOTS = 40
         const val MAX_ANSWER = 500
+        const val MAX_WRITTEN = 6000
         const val MAX_DURATION_SEC = 24 * 3600
         const val HISTORY_LIMIT = 100
     }

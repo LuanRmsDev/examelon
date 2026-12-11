@@ -8,7 +8,8 @@ import kotlinx.serialization.Serializable
 enum class ExerciseSkill(val wire: String) {
     @SerialName("grammar") GRAMMAR("grammar"),
     @SerialName("vocabulary") VOCABULARY("vocabulary"),
-    @SerialName("reading") READING("reading");
+    @SerialName("reading") READING("reading"),
+    @SerialName("writing") WRITING("writing");
 
     companion object {
         fun fromWire(value: String?): ExerciseSkill? = entries.firstOrNull { it.wire == value }
@@ -18,9 +19,11 @@ enum class ExerciseSkill(val wire: String) {
 /**
  * How an item is shown and scored. The first four are scored like the Listening questions of the same name.
  * [ORDERING]: put the options in order (build a sentence, reorder paragraphs); the key is the ordered ids.
+ * [WRITTEN_RESPONSE]: the learner writes a text (essay, email, summary, graph description); it is assessed by rules
+ * ([app.examelon.shared.scoring.WritingScoring]): the key lists the content points ([AnswerKey.slots]) and a model answer ([AnswerKey.correct]).
  */
 @Serializable
-enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING }
+enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE }
 
 /** One question as the learner sees it before answering: no key and no explanation. */
 @Serializable
@@ -34,6 +37,9 @@ data class ExerciseItem(
     /** How many options to pick in a multiple-answer question; 1 otherwise. */
     val selectCount: Int = 1,
     val maxScore: Int = 1,
+    /** Written responses: the length asked for, in words (0 when the engine is not [ExerciseEngine.WRITTEN_RESPONSE]). */
+    val minWords: Int = 0,
+    val maxWords: Int = 0,
 )
 
 /** What the list and the cards show about a set, a short test on one topic or on one text. */
@@ -103,6 +109,8 @@ data class ItemReview(
     val answer: List<String>,
     val key: AnswerKey,
     val explanation: String,
+    /** Written responses: what the rules found, one line each (what is good, what to improve). */
+    val feedback: List<String> = emptyList(),
 )
 
 @Serializable

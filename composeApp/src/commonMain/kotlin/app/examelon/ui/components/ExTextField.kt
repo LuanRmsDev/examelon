@@ -56,6 +56,8 @@ fun ExTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailing: (@Composable () -> Unit)? = null,
+    /** More than 1 turns the field into a multi-line text area of at least this many lines. */
+    minLines: Int = 1,
 ) {
     val c = Examelon.colors
     val t = Examelon.type
@@ -75,7 +77,8 @@ fun ExTextField(
             value = value,
             onValueChange = onValueChange,
             enabled = enabled,
-            singleLine = true,
+            singleLine = minLines <= 1,
+            minLines = minLines,
             interactionSource = source,
             textStyle = t.body.copy(color = c.ink),
             cursorBrush = SolidColor(c.brand),
