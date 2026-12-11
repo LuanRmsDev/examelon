@@ -709,6 +709,7 @@ paths:
         - { name: task, in: query, required: false, schema: { type: string, enum: [read_aloud, speak_topic] } }
         - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
         - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: seed, in: query, required: false, description: Fixes the random order. Omit to start a new one; the answer carries it with nextOffset, schema: { type: integer, format: int64 } }
       responses:
         '200': { description: The prompts, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptList' } } } }
         '400': { $ref: '#/components/responses/Error' }
@@ -849,6 +850,22 @@ paths:
         '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/StatusResponse' } } } }
         '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/status:
+    post:
+      tags: [Admin speaking]
+      summary: Change the status of many prompts at once
+      description: 'Up to 500 ids. All or nothing: every id must exist and, to publish, pass the quality gate. Also accepts the import token (an `Authorization: Bearer` header).'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [ids, status], properties: { ids: { type: array, maxItems: 500, items: { type: string } }, status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { type: object, properties: { status: { type: string }, changed: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
 
   /admin/api/speaking/import:
     post:
@@ -1234,6 +1251,8 @@ components:
       properties:
         prompts: { type: array, items: { type: object } }
         total: { type: integer }
+        seed: { type: integer, format: int64 }
+        nextOffset: { type: integer, nullable: true }
     SpeakingFeedback:
       type: object
       description: An estimate from speed, pauses, word variety and amount said (and accuracy for read aloud). No language model is involved yet.

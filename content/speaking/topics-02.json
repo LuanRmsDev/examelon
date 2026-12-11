@@ -1,0 +1,2254 @@
+{
+ "prompts": [
+  {
+   "id": "topic-environment-11",
+   "task": "speak_topic",
+   "title": "National parks",
+   "text": "Why is it important to protect wild areas such as national parks? Discuss the benefits to wildlife and to visitors, and any problems that tourism may cause.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-12",
+   "task": "speak_topic",
+   "title": "Green products",
+   "text": "Some products claim to be good for the environment, but not all of them are. Describe how you decide what to buy and whether you trust the labels.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-13",
+   "task": "speak_topic",
+   "title": "Water",
+   "text": "Water is becoming scarce in many parts of the world. Discuss the causes of the problem and what ordinary households can do about it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-14",
+   "task": "speak_topic",
+   "title": "An environmental problem",
+   "text": "Describe an environmental problem that is serious in your country. Say what causes it and how it could be reduced.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-environment-15",
+   "task": "speak_topic",
+   "title": "Economic growth",
+   "text": "Is it possible to continue economic growth while reducing pollution and the use of natural resources? Evaluate the arguments on each side.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-16",
+   "task": "speak_topic",
+   "title": "International agreements",
+   "text": "Environmental problems cross borders, yet cooperation between countries is difficult to achieve. Discuss why agreements are so hard to enforce and how this might change.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-17",
+   "task": "speak_topic",
+   "title": "Nuclear power",
+   "text": "Some argue that nuclear energy is essential for reducing emissions, while others consider it too dangerous. Present your view, acknowledging the strongest opposing point.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-18",
+   "task": "speak_topic",
+   "title": "Rewilding",
+   "text": "Restoring wild habitats, sometimes by reintroducing lost species, is gaining support. Discuss the benefits of this approach and the conflicts it may create with farmers and residents.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-19",
+   "task": "speak_topic",
+   "title": "Future generations",
+   "text": "Do we have a moral duty to leave the planet in good condition for people who are not yet born? Explain how this duty should influence present decisions.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-environment-20",
+   "task": "speak_topic",
+   "title": "Carbon taxes",
+   "text": "A tax on carbon emissions would make polluting activities more expensive. Evaluate whether such a policy would be effective and whether it would be fair to poorer households.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-01",
+   "task": "speak_topic",
+   "title": "Your hometown",
+   "text": "Describe the town or city where you were born. Say what it is famous for and what you like or dislike about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-02",
+   "task": "speak_topic",
+   "title": "Your neighbourhood",
+   "text": "Talk about your neighbourhood. Say what facilities there are and whether it is a good place to live.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-03",
+   "task": "speak_topic",
+   "title": "Your home",
+   "text": "Describe your house or flat. Say how many rooms it has and which is your favourite room.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-04",
+   "task": "speak_topic",
+   "title": "City or village",
+   "text": "Would you prefer to live in a city or in a small village? Give reasons for your answer.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-05",
+   "task": "speak_topic",
+   "title": "Getting around",
+   "text": "How do you travel around your town every day? Describe the transport that you use and the problems that you have.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-06",
+   "task": "speak_topic",
+   "title": "A busy place",
+   "text": "Describe a place in your town that is always busy. Say when it is crowded and what people do there.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-07",
+   "task": "speak_topic",
+   "title": "Neighbours",
+   "text": "Do you know your neighbours well? Describe the relationship you have with them and say whether you think it is important.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-city-08",
+   "task": "speak_topic",
+   "title": "Ideal city",
+   "text": "Imagine that you could design the perfect city. Describe what it would be like and what problems it would avoid.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-09",
+   "task": "speak_topic",
+   "title": "Traffic problems",
+   "text": "What causes traffic jams in big cities, and what could be done to reduce them? Give specific suggestions.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-10",
+   "task": "speak_topic",
+   "title": "Cost of living",
+   "text": "Living in a big city is often expensive. Discuss why people still choose to live there and what they gain in return.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-11",
+   "task": "speak_topic",
+   "title": "Green spaces",
+   "text": "How important are parks and gardens in a city? Describe your favourite green space and say how it improves the lives of residents.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-12",
+   "task": "speak_topic",
+   "title": "Old and new buildings",
+   "text": "Should historic buildings always be preserved, or is it sometimes better to replace them with modern ones? Explain your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-13",
+   "task": "speak_topic",
+   "title": "Safety",
+   "text": "Do you feel safe in your neighbourhood at night? Discuss what makes a place feel safe or unsafe.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-14",
+   "task": "speak_topic",
+   "title": "Moving to another city",
+   "text": "Describe a time when you or someone you know moved to a new city. What were the challenges, and what were the rewards?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-city-15",
+   "task": "speak_topic",
+   "title": "Housing affordability",
+   "text": "In many cities, ordinary workers cannot afford to live near where they work. Discuss the causes of this situation and the measures that could improve it.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-16",
+   "task": "speak_topic",
+   "title": "Car free centres",
+   "text": "Several cities have banned cars from their centres. Evaluate the impact of such policies on residents, shops and the environment.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-17",
+   "task": "speak_topic",
+   "title": "Urban and rural life",
+   "text": "Why are so many young people leaving rural areas for cities, and what can be done to keep villages alive? Consider both economic and social factors.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-18",
+   "task": "speak_topic",
+   "title": "Public space",
+   "text": "Who should decide how public space in a city is used: elected officials, residents or private developers? Discuss the conflicts that arise.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-19",
+   "task": "speak_topic",
+   "title": "Cities of the future",
+   "text": "By the end of the century, most people will live in cities. Discuss the challenges this will create and the opportunities that might emerge.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-city-20",
+   "task": "speak_topic",
+   "title": "Community and anonymity",
+   "text": "Cities offer anonymity as well as community. Discuss the advantages and disadvantages of living among thousands of people who do not know you.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-01",
+   "task": "speak_topic",
+   "title": "Music you like",
+   "text": "Talk about the music that you enjoy. Say what kind it is, who your favourite singer or band is and when you listen to it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-02",
+   "task": "speak_topic",
+   "title": "A film",
+   "text": "Describe a film that you have enjoyed. Say what it was about and why you would recommend it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-03",
+   "task": "speak_topic",
+   "title": "Reading",
+   "text": "Do you like reading books? Talk about a book that you remember well and say why you liked it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-04",
+   "task": "speak_topic",
+   "title": "Learning an instrument",
+   "text": "Can you play a musical instrument, or would you like to learn one? Explain which one and why.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-05",
+   "task": "speak_topic",
+   "title": "A festival",
+   "text": "Describe a festival or celebration in your country. Say what people do and why it is important.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-06",
+   "task": "speak_topic",
+   "title": "Taking photographs",
+   "text": "Do you like taking photographs? Say what you usually photograph and what you do with the pictures.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-07",
+   "task": "speak_topic",
+   "title": "Museums",
+   "text": "Do you enjoy visiting museums? Describe a museum that you have visited and say what you saw.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-arts-08",
+   "task": "speak_topic",
+   "title": "Public art",
+   "text": "Statues, murals and other works of art in public places are sometimes controversial. Describe one that you know and give your opinion of it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-09",
+   "task": "speak_topic",
+   "title": "Books and films",
+   "text": "When a book is made into a film, it is often disappointing. Why do you think this happens? Give an example.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-10",
+   "task": "speak_topic",
+   "title": "Live music",
+   "text": "Why do many people prefer to hear music at a live concert rather than listening to a recording? Explain your own preference.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-11",
+   "task": "speak_topic",
+   "title": "Art at school",
+   "text": "Should art and music lessons be compulsory in schools? Discuss their value compared with subjects such as mathematics or science.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-12",
+   "task": "speak_topic",
+   "title": "Streaming services",
+   "text": "Streaming has changed how we watch films and series. Discuss the advantages of watching whenever you like and what may be lost.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-13",
+   "task": "speak_topic",
+   "title": "A creative hobby",
+   "text": "Describe a creative activity that you enjoy or would like to try, such as painting, writing or cooking. Say what attracts you to it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-14",
+   "task": "speak_topic",
+   "title": "Celebrity culture",
+   "text": "Why do people take such an interest in the lives of famous actors and singers? Discuss whether this interest is harmful.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-arts-15",
+   "task": "speak_topic",
+   "title": "Value of the arts",
+   "text": "When budgets are limited, should governments support the arts or concentrate on more urgent needs such as health and education? Present your reasoning.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-16",
+   "task": "speak_topic",
+   "title": "Art and technology",
+   "text": "Digital tools allow anyone to create images and music with little training. Discuss how this might change our understanding of creativity and professional skill.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-17",
+   "task": "speak_topic",
+   "title": "Censorship",
+   "text": "Is it ever justified to restrict books, films or paintings because they might offend people? Examine the arguments on both sides.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-18",
+   "task": "speak_topic",
+   "title": "Cultural appropriation",
+   "text": "When artists borrow from traditions that are not their own, is it a form of respect or exploitation? Discuss how the line might be drawn.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-19",
+   "task": "speak_topic",
+   "title": "Preserving languages",
+   "text": "Many minority languages are expected to disappear within a few generations. Discuss why this matters and whether efforts to save them are realistic.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-arts-20",
+   "task": "speak_topic",
+   "title": "Art and memory",
+   "text": "Monuments and museums shape how nations remember their past. Discuss who should decide what is remembered and how difficult episodes should be presented.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-01",
+   "task": "speak_topic",
+   "title": "Your favourite subject",
+   "text": "Talk about the science subject that interests you most. Explain why you find it interesting.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-02",
+   "task": "speak_topic",
+   "title": "A scientist you admire",
+   "text": "Is there a scientist or inventor that you admire? Say who it is and what they discovered.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-03",
+   "task": "speak_topic",
+   "title": "The Moon",
+   "text": "Would you like to travel to the Moon one day? Explain why or why not.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-04",
+   "task": "speak_topic",
+   "title": "Animals",
+   "text": "Describe an unusual animal you know about. Say where it lives and what is special about it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-05",
+   "task": "speak_topic",
+   "title": "Experiments",
+   "text": "Have you ever done an experiment in a laboratory? Describe what you did and what happened.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-06",
+   "task": "speak_topic",
+   "title": "The stars",
+   "text": "Do you ever look at the stars at night? Talk about what you can see from where you live and how it makes you feel.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-07",
+   "task": "speak_topic",
+   "title": "Weather forecasts",
+   "text": "Do you check the weather forecast every day? Explain why it is useful and whether it is usually right.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-science-08",
+   "task": "speak_topic",
+   "title": "Science in daily life",
+   "text": "Choose a scientific discovery that affects your everyday life and describe how it has changed the way people live.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-09",
+   "task": "speak_topic",
+   "title": "Space exploration",
+   "text": "Is it worth spending large amounts of money on space missions? Give reasons for your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-10",
+   "task": "speak_topic",
+   "title": "Trusting scientists",
+   "text": "Why do some people not trust scientific advice? Discuss how scientists could communicate more effectively with the public.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-11",
+   "task": "speak_topic",
+   "title": "Curiosity",
+   "text": "Describe something that you have always wanted to understand better. Explain why it fascinates you and how you might find out more.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-12",
+   "task": "speak_topic",
+   "title": "Genetic engineering",
+   "text": "Scientists can now change the genes of plants and animals. Discuss the possible benefits and the concerns that people have.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-13",
+   "task": "speak_topic",
+   "title": "Women in science",
+   "text": "Why do you think fewer women than men work in some scientific fields? Suggest what might encourage more girls to study science.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-14",
+   "task": "speak_topic",
+   "title": "Science education",
+   "text": "How should science be taught to make it interesting for young students? Describe methods that you think work well.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-science-15",
+   "task": "speak_topic",
+   "title": "Ethical limits",
+   "text": "Should there be limits on what scientists are allowed to investigate? Consider examples in which research has raised serious moral questions.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-16",
+   "task": "speak_topic",
+   "title": "Funding research",
+   "text": "Should governments fund research that has no obvious practical use? Discuss the value of knowledge for its own sake.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-17",
+   "task": "speak_topic",
+   "title": "Scientific uncertainty",
+   "text": "Scientists rarely claim certainty, which some people interpret as weakness. Discuss how uncertainty should be communicated when decisions must be made quickly.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-18",
+   "task": "speak_topic",
+   "title": "Extraterrestrial life",
+   "text": "If scientists discovered evidence of life on another planet, how might it affect human society, religion and our sense of identity?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-19",
+   "task": "speak_topic",
+   "title": "Open access",
+   "text": "Many scientific articles are only available to those who pay. Discuss whether all publicly funded research should be freely accessible.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-science-20",
+   "task": "speak_topic",
+   "title": "Human enhancement",
+   "text": "Technologies may soon allow people to improve their memory or strength. Discuss whether such enhancements are desirable and who should have access to them.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-01",
+   "task": "speak_topic",
+   "title": "Pocket money",
+   "text": "Did you receive pocket money as a child? Say how much you got and what you spent it on.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-02",
+   "task": "speak_topic",
+   "title": "Saving for something",
+   "text": "Describe something that you have saved money to buy. Explain how long it took and how you felt when you bought it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-03",
+   "task": "speak_topic",
+   "title": "Cash or card",
+   "text": "Do you prefer to pay with cash or with a card? Give reasons for your preference.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-04",
+   "task": "speak_topic",
+   "title": "A bank",
+   "text": "Describe how you use a bank. Say what services you use most and whether you find them easy.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-05",
+   "task": "speak_topic",
+   "title": "Money and happiness",
+   "text": "Do you think money can make people happy? Explain your opinion and give an example.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-06",
+   "task": "speak_topic",
+   "title": "Borrowing",
+   "text": "Is it a good idea to lend money to friends? Say what you would do if a friend asked you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-07",
+   "task": "speak_topic",
+   "title": "Free things",
+   "text": "What are the best things in life that do not cost money? Describe a few and explain why they are valuable.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-money-08",
+   "task": "speak_topic",
+   "title": "Budgeting",
+   "text": "Describe how you manage your money each month. Do you keep a budget, and has it helped you avoid problems?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-09",
+   "task": "speak_topic",
+   "title": "Wages",
+   "text": "Some jobs that are important for society, such as nursing and teaching, are poorly paid. Why do you think this is, and should it change?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-10",
+   "task": "speak_topic",
+   "title": "Taxes",
+   "text": "Why do people have to pay taxes, and what should governments spend the money on first? Explain your priorities.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-11",
+   "task": "speak_topic",
+   "title": "Spending habits",
+   "text": "How have your spending habits changed as you have grown older? Describe what you used to buy and what you buy now.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-12",
+   "task": "speak_topic",
+   "title": "Starting a business",
+   "text": "Would you like to start your own business? Describe the kind of business you would choose and the difficulties you would expect.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-13",
+   "task": "speak_topic",
+   "title": "Winning the lottery",
+   "text": "Imagine that you won a very large amount of money. Describe what you would do with it and how it might change your life.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-14",
+   "task": "speak_topic",
+   "title": "Gambling",
+   "text": "Why do some people gamble even though they usually lose? Discuss whether it should be restricted.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-money-15",
+   "task": "speak_topic",
+   "title": "Wealth distribution",
+   "text": "Is it acceptable for a small number of people to hold most of a country's wealth? Discuss the economic and moral arguments.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-16",
+   "task": "speak_topic",
+   "title": "Basic income",
+   "text": "Some propose that every citizen should receive a regular payment from the state without conditions. Evaluate the advantages and the potential drawbacks.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-17",
+   "task": "speak_topic",
+   "title": "Debt",
+   "text": "Individuals, companies and governments all borrow. Discuss when debt is a sensible tool and when it becomes dangerous.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-18",
+   "task": "speak_topic",
+   "title": "Charity and taxation",
+   "text": "Is it better for societies to rely on voluntary charity or on taxation to help those in need? Explain the strengths and weaknesses of each.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-19",
+   "task": "speak_topic",
+   "title": "Money and values",
+   "text": "Do you think the pursuit of money tends to weaken people's other values, such as honesty and generosity? Support your opinion with examples.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-money-20",
+   "task": "speak_topic",
+   "title": "Developing economies",
+   "text": "What responsibility, if any, do wealthy countries have towards poorer ones? Discuss forms of help that are likely to be effective.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-01",
+   "task": "speak_topic",
+   "title": "A friend",
+   "text": "Describe a good friend of yours. Say how you met, what you like doing together and why the friendship is important.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-02",
+   "task": "speak_topic",
+   "title": "A family member",
+   "text": "Talk about a member of your family that you admire. Explain what they are like and what you learned from them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-03",
+   "task": "speak_topic",
+   "title": "A famous person",
+   "text": "Describe a famous person you like. Say who they are and why people know them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-04",
+   "task": "speak_topic",
+   "title": "Someone who helped you",
+   "text": "Talk about a person who helped you when you had a problem. Say what happened and how you thanked them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-05",
+   "task": "speak_topic",
+   "title": "Making friends",
+   "text": "Is it easy for you to make new friends? Describe how you meet people and what you talk about.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-06",
+   "task": "speak_topic",
+   "title": "Your childhood",
+   "text": "Describe your childhood home and the games you played. Was it a happy time for you?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-07",
+   "task": "speak_topic",
+   "title": "A teacher you remember",
+   "text": "Talk about a teacher you remember well. Explain what they were like and why you remember them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-people-08",
+   "task": "speak_topic",
+   "title": "Qualities of a leader",
+   "text": "What qualities make a good leader? Describe a leader you respect and explain how they inspire others.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-09",
+   "task": "speak_topic",
+   "title": "Role models",
+   "text": "Do young people today have good role models? Discuss who influences them most and whether that influence is positive.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-10",
+   "task": "speak_topic",
+   "title": "Family size",
+   "text": "Families are getting smaller in many countries. Discuss the reasons and the effects on children and on society.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-11",
+   "task": "speak_topic",
+   "title": "Disagreements",
+   "text": "Describe a disagreement you had with a friend or relative. Explain how it was resolved and what it taught you.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-12",
+   "task": "speak_topic",
+   "title": "Trust",
+   "text": "How long does it take to trust someone, and how easily can trust be lost? Explain with examples.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-13",
+   "task": "speak_topic",
+   "title": "Older people",
+   "text": "What can younger people learn from the elderly, and what can older people learn from the young? Give examples.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-14",
+   "task": "speak_topic",
+   "title": "Shyness",
+   "text": "Some people find it hard to speak to strangers. Describe how you deal with new social situations and give advice to someone who is shy.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-people-15",
+   "task": "speak_topic",
+   "title": "Nature versus nurture",
+   "text": "To what extent is our personality determined by our genes, and to what extent by the way we are brought up? Discuss with examples.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-16",
+   "task": "speak_topic",
+   "title": "Individual and society",
+   "text": "Should the needs of the individual or those of the community come first? Discuss how societies try to balance the two.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-17",
+   "task": "speak_topic",
+   "title": "Friendship in adulthood",
+   "text": "Many adults find it hard to make close friends after leaving school or university. Analyse the reasons and suggest how this could change.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-18",
+   "task": "speak_topic",
+   "title": "Influence of the media",
+   "text": "To what extent do newspapers, television and social networks shape our opinions? Consider whether people can resist this influence.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-19",
+   "task": "speak_topic",
+   "title": "Heroes",
+   "text": "What does it mean to be a hero in modern society? Discuss whether the idea has changed and whether we need heroes at all.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-people-20",
+   "task": "speak_topic",
+   "title": "Forgiveness",
+   "text": "Is forgiveness always a virtue, or are there actions that should never be forgiven? Explain your reasoning with reference to personal or public examples.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-01",
+   "task": "speak_topic",
+   "title": "A typical weekend",
+   "text": "Describe what you usually do at weekends. Say whether you prefer to relax or to be active.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-02",
+   "task": "speak_topic",
+   "title": "A hobby",
+   "text": "Talk about a hobby that you enjoy. Explain how you started and how much time you spend on it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-03",
+   "task": "speak_topic",
+   "title": "Your daily routine",
+   "text": "Describe your usual daily routine from the moment you wake up until you go to bed.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-04",
+   "task": "speak_topic",
+   "title": "Free time",
+   "text": "Do you have enough free time? Say what you would like to do if you had more.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-05",
+   "task": "speak_topic",
+   "title": "A pet",
+   "text": "Do you have a pet, or would you like one? Talk about the animal and the care it needs.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-06",
+   "task": "speak_topic",
+   "title": "Housework",
+   "text": "Which household jobs do you like and which do you hate? Explain how the work is shared in your home.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-07",
+   "task": "speak_topic",
+   "title": "Celebrating a birthday",
+   "text": "How do you usually celebrate your birthday? Describe your last birthday and what you hope for the next.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-home-08",
+   "task": "speak_topic",
+   "title": "Changing habits",
+   "text": "Describe a habit that you have changed in the last few years. Explain why you did it and how it has affected your life.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-09",
+   "task": "speak_topic",
+   "title": "Time management",
+   "text": "How do you organise your time when you have many things to do? Describe your methods and say whether they work.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-10",
+   "task": "speak_topic",
+   "title": "Leisure activities",
+   "text": "Why do people need hobbies? Discuss the benefits of having interests outside work and study.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-11",
+   "task": "speak_topic",
+   "title": "Social media in free time",
+   "text": "Many people spend their free time scrolling through social media. Discuss whether this is a good way to relax.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-12",
+   "task": "speak_topic",
+   "title": "Boredom",
+   "text": "Describe how you feel when you have nothing to do. Do you think boredom can ever be useful?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-13",
+   "task": "speak_topic",
+   "title": "Gardening",
+   "text": "Gardening has become popular among young people. Explain why you think this is, and say whether you would enjoy it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-14",
+   "task": "speak_topic",
+   "title": "Volunteering",
+   "text": "Describe a volunteer activity that you have taken part in or would like to try. Explain what you think people gain from it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-home-15",
+   "task": "speak_topic",
+   "title": "Leisure in modern life",
+   "text": "Despite technology that saves time, many people feel busier than ever. Discuss the reasons and whether the situation can be reversed.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-16",
+   "task": "speak_topic",
+   "title": "Value of solitude",
+   "text": "Spending time alone is sometimes seen as a sign of loneliness. Discuss whether solitude can actually be beneficial and creative.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-17",
+   "task": "speak_topic",
+   "title": "Competition",
+   "text": "Is competition a healthy force in society, or does it create unnecessary stress? Evaluate its role in school, work and leisure.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-18",
+   "task": "speak_topic",
+   "title": "Rituals",
+   "text": "Many people have daily or yearly rituals that give structure to their lives. Discuss why these habits matter and what happens when they disappear.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-19",
+   "task": "speak_topic",
+   "title": "Simplicity",
+   "text": "Is a simple life more satisfying than a busy one? Discuss what people might gain and lose by choosing simplicity.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-home-20",
+   "task": "speak_topic",
+   "title": "Nostalgia",
+   "text": "Why do people so often feel that things were better in the past? Evaluate whether this feeling reflects reality or memory.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-01",
+   "task": "speak_topic",
+   "title": "A law",
+   "text": "Is there a law in your country that you think is good or bad? Describe it and explain your opinion.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-02",
+   "task": "speak_topic",
+   "title": "Public transport",
+   "text": "Describe the public transport in your town. Say whether it is cheap, fast and comfortable.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-03",
+   "task": "speak_topic",
+   "title": "Helping others",
+   "text": "How can people help others in their community? Give examples of what you have done.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-04",
+   "task": "speak_topic",
+   "title": "Mobile phones in public",
+   "text": "Do you think people should use their phones on buses and in restaurants? Give your opinion.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-05",
+   "task": "speak_topic",
+   "title": "Rules",
+   "text": "Which rule do you find the most useful in your daily life? Explain why it is important.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-06",
+   "task": "speak_topic",
+   "title": "Festivals and traditions",
+   "text": "Describe a tradition in your country that is changing. Say how it was in the past and how it is now.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-07",
+   "task": "speak_topic",
+   "title": "Newspapers",
+   "text": "Do you read newspapers or watch the news? Say where you get information and whether you trust it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-society-08",
+   "task": "speak_topic",
+   "title": "Crime and punishment",
+   "text": "What is the best way to reduce crime: harsher punishments or better education and job opportunities? Explain your opinion.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-09",
+   "task": "speak_topic",
+   "title": "Voting",
+   "text": "Should voting be compulsory for adults? Discuss the advantages and disadvantages of such a rule.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-10",
+   "task": "speak_topic",
+   "title": "Immigration",
+   "text": "Describe the effects that immigration has had on your country or on a place you know. Mention both benefits and difficulties.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-11",
+   "task": "speak_topic",
+   "title": "Rules for young drivers",
+   "text": "Some people believe that young drivers should have stricter restrictions. Do you agree? Explain your reasons.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-12",
+   "task": "speak_topic",
+   "title": "The role of the police",
+   "text": "What should be the main role of the police in a modern society? Discuss how they can earn the trust of citizens.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-13",
+   "task": "speak_topic",
+   "title": "Animal rights",
+   "text": "Should animals have legal rights? Explain your view and discuss the use of animals for food, entertainment and research.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-14",
+   "task": "speak_topic",
+   "title": "Language and culture",
+   "text": "Why is it important to preserve the languages and customs of different communities? Give examples.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-society-15",
+   "task": "speak_topic",
+   "title": "Democracy",
+   "text": "What makes a democracy strong? Discuss the roles of citizens, the media and institutions in protecting it.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-16",
+   "task": "speak_topic",
+   "title": "Equality of opportunity",
+   "text": "Is equality of opportunity a realistic goal, or is it undermined by differences in family background? Discuss with examples.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-17",
+   "task": "speak_topic",
+   "title": "Surveillance",
+   "text": "Cameras and data collection can help to prevent crime, yet they also reduce privacy. Discuss where the balance should lie.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-18",
+   "task": "speak_topic",
+   "title": "Globalisation",
+   "text": "Has globalisation brought more benefits or more problems? Consider its effects on culture, work and national identity.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-19",
+   "task": "speak_topic",
+   "title": "Civil disobedience",
+   "text": "Is it ever right to break the law as a form of protest? Discuss the conditions under which such action could be justified.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-society-20",
+   "task": "speak_topic",
+   "title": "Ageing populations",
+   "text": "Many countries will soon have more retired people than young workers. Discuss the social and economic consequences and the policies needed.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  }
+ ]
+}

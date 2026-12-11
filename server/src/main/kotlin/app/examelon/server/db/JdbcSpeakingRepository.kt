@@ -1,6 +1,5 @@
 package app.examelon.server.db
 
-import app.examelon.server.speaking.PromptPage
 import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.speaking.StoredPrompt
 import app.examelon.server.speaking.StoredSpeakingAttempt
@@ -17,19 +16,22 @@ class JdbcSpeakingRepository(private val dataSource: DataSource) : SpeakingRepos
     private val json = Json { ignoreUnknownKeys = true }
     private val strings = ListSerializer(String.serializer())
 
-    override fun published(task: SpeakingTask?, limit: Int, offset: Int): PromptPage = dataSource.connection.use { conn ->
+    override fun publishedIds(task: SpeakingTask?): List<String> = dataSource.connection.use { conn ->
         val where = "status = 'published'" + if (task != null) " AND task = ?" else ""
-        val total = conn.prepareStatement("SELECT COUNT(*) FROM speaking_prompts WHERE $where").use { st ->
+        conn.prepareStatement("SELECT id FROM speaking_prompts WHERE $where ORDER BY id").use { st ->
             if (task != null) st.setString(1, task.wire)
-            st.executeQuery().use { rs -> rs.next(); rs.getInt(1) }
+            st.executeQuery().use { rs -> buildList { while (rs.next()) add(rs.getString(1)) } }
         }
-        val items = conn.prepareStatement("SELECT $COLUMNS FROM speaking_prompts WHERE $where ORDER BY id LIMIT ? OFFSET ?").use { st ->
-            var i = 1
-            if (task != null) st.setString(i++, task.wire)
-            st.setInt(i++, limit); st.setInt(i, offset)
-            st.executeQuery().use { rs -> buildList { while (rs.next()) add(prompt(rs)) } }
+    }
+
+    override fun publishedByIds(ids: Collection<String>): List<StoredPrompt> {
+        if (ids.isEmpty()) return emptyList()
+        return dataSource.connection.use { conn ->
+            conn.prepareStatement("SELECT $COLUMNS FROM speaking_prompts WHERE status = 'published' AND id IN (${ids.joinToString { "?" }})").use { st ->
+                ids.forEachIndexed { i, id -> st.setString(i + 1, id) }
+                st.executeQuery().use { rs -> buildList { while (rs.next()) add(prompt(rs)) } }
+            }
         }
-        PromptPage(items, total)
     }
 
     override fun allPrompts(): List<StoredPrompt> = dataSource.connection.use { conn ->

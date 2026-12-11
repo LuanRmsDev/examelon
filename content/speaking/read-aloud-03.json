@@ -1,0 +1,1954 @@
+{
+ "prompts": [
+  {
+   "id": "read-history-20",
+   "task": "read_aloud",
+   "title": "Cold War",
+   "text": "For decades, the world lived under the shadow of a nuclear confrontation that never became an open war. Its legacy includes both the technologies that emerged from the rivalry and a lingering mistrust between major powers.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-family-01",
+   "task": "read_aloud",
+   "title": "Family dinner",
+   "text": "Every Sunday my whole family has dinner at my grandmother's house. She cooks our favourite dishes, and afterwards we play cards and talk until it gets dark.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-02",
+   "task": "read_aloud",
+   "title": "Birthday party",
+   "text": "You are invited to my daughter's birthday party on Saturday at four. We will have a cake in the garden, so please tell me if your child has any food allergies.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-03",
+   "task": "read_aloud",
+   "title": "Neighbours",
+   "text": "Our new neighbours are very friendly. They brought us a cake on the first day, and now we often help each other with shopping and look after each other's cat.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-04",
+   "task": "read_aloud",
+   "title": "Community centre",
+   "text": "The community centre offers language classes, a children's club and a place for older people to meet. Most activities are free, and everyone in the area is welcome.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-05",
+   "task": "read_aloud",
+   "title": "Wedding invitation",
+   "text": "We are happy to invite you to our wedding on the fourteenth of June. The ceremony will be at two o'clock in the old church, followed by a dinner and dancing.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-06",
+   "task": "read_aloud",
+   "title": "Babysitting",
+   "text": "I can look after your children on Friday evening. They can have their dinner at six, and I will put them to bed at eight if you are not back yet.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-07",
+   "task": "read_aloud",
+   "title": "Weekend plans",
+   "text": "This weekend we are going to visit my cousins in the mountains. We will leave early on Saturday morning, and we hope to go walking and cook outside on Sunday.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-08",
+   "task": "read_aloud",
+   "title": "Growing up",
+   "text": "Growing up in a small village, I knew everybody, and everybody knew me. Although this sometimes felt restrictive, it also meant that I always had someone to turn to when I needed help.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-09",
+   "task": "read_aloud",
+   "title": "Generation gap",
+   "text": "Older and younger generations often misunderstand one another because they grew up in such different worlds. Patience and curiosity can turn these differences from a source of conflict into an opportunity to learn.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-10",
+   "task": "read_aloud",
+   "title": "Volunteering",
+   "text": "Volunteers at the local food bank sort donations and prepare parcels for families in need. The work is simple but rewarding, and many people say that they gain as much as they give.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-11",
+   "task": "read_aloud",
+   "title": "Single parents",
+   "text": "Raising children alone demands extraordinary organisation and energy. Support groups, flexible employers and affordable childcare can make an enormous difference to the lives of single parents and their children.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-12",
+   "task": "read_aloud",
+   "title": "Family traditions",
+   "text": "Every December, my family gathers to prepare the same recipes that my great grandmother used. The kitchen is crowded and noisy, but these moments are the ones that I treasure most.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-family-13",
+   "task": "read_aloud",
+   "title": "Neighbourhood festival",
+   "text": "Residents of Willow Street are organising a festival to celebrate the end of summer. Each household will contribute a dish, and a local band has offered to play for free in the evening.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-14",
+   "task": "read_aloud",
+   "title": "Caring for relatives",
+   "text": "Millions of people look after sick or elderly relatives without any payment. Although the task can be exhausting, many carers describe it as an expression of love that they would not hand to anyone else.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-family-15",
+   "task": "read_aloud",
+   "title": "Changing families",
+   "text": "The traditional picture of two parents and their children no longer describes the majority of households. Modern families take many shapes, and social policies must adapt to recognise and support all of them fairly.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-family-16",
+   "task": "read_aloud",
+   "title": "Social isolation",
+   "text": "Loneliness is increasingly recognised as a serious public health problem, particularly among older people. Community initiatives that bring neighbours together can be remarkably effective, precisely because they restore a sense of belonging.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-17",
+   "task": "read_aloud",
+   "title": "Intergenerational living",
+   "text": "In several countries, students are offered cheap rooms in the homes of elderly residents in exchange for company and help. Both groups report benefits, as the young gain affordable housing and the old gain companionship.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-family-18",
+   "task": "read_aloud",
+   "title": "Parenting styles",
+   "text": "Researchers distinguish between parents who set clear limits while remaining warm and those who are either overly strict or too permissive. Children raised in the first way tend to develop greater self control and confidence.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-family-19",
+   "task": "read_aloud",
+   "title": "Civic engagement",
+   "text": "A healthy society depends on citizens who participate in public life, whether by voting, joining associations or simply attending local meetings. When people withdraw into private concerns, democratic institutions gradually lose their legitimacy.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-family-20",
+   "task": "read_aloud",
+   "title": "Charity and justice",
+   "text": "Philanthropy can relieve immediate suffering, but some critics maintain that it allows governments to neglect their responsibilities. Genuine solidarity, they argue, requires fairer systems rather than the generosity of the wealthy alone.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-01",
+   "task": "read_aloud",
+   "title": "Weather forecast",
+   "text": "Tomorrow will be warm and sunny in the south, with temperatures around twenty five degrees. In the north, it will be cloudy, and there may be some rain in the evening.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-02",
+   "task": "read_aloud",
+   "title": "Storm warning",
+   "text": "A strong storm is coming to the coast tonight. Stay inside if you can, close your windows and do not go near the sea until the wind has stopped.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-03",
+   "task": "read_aloud",
+   "title": "Snow in the mountains",
+   "text": "There has been heavy snow in the mountains since last night. The road to the ski resort is open, but drivers must use snow chains and drive very slowly.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-04",
+   "task": "read_aloud",
+   "title": "Summer heat",
+   "text": "The next three days will be extremely hot. Drink plenty of water, wear a hat when you go out, and try not to stay in the sun between noon and four.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-05",
+   "task": "read_aloud",
+   "title": "Foggy morning",
+   "text": "This morning there is thick fog in the valley, so visibility is very low. Please drive carefully, switch on your lights and keep a safe distance from the car in front.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-06",
+   "task": "read_aloud",
+   "title": "Windy weekend",
+   "text": "It will be a windy weekend, with strong winds from the west. If you are planning a picnic, you should choose a sheltered place, away from tall trees.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-07",
+   "task": "read_aloud",
+   "title": "Spring weather",
+   "text": "Spring weather can change quickly. One minute the sun is shining, and the next minute it is raining, so it is a good idea to carry an umbrella.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-08",
+   "task": "read_aloud",
+   "title": "Flood alert",
+   "text": "A flood alert has been issued for the areas along the river. Residents are advised to move valuable items upstairs, prepare an emergency bag and check on elderly neighbours who may need help.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-09",
+   "task": "read_aloud",
+   "title": "Heatwave advice",
+   "text": "During a heatwave, the very young and the very old are most at risk. Keep curtains closed during the day, open the windows at night and never leave children or animals in a parked car.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-weather-10",
+   "task": "read_aloud",
+   "title": "Seasonal change",
+   "text": "Over the last decade, the seasons seem less predictable. Farmers report that spring now arrives earlier, while unexpected frosts in April continue to damage fruit trees that have already begun to flower.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-11",
+   "task": "read_aloud",
+   "title": "Hurricane preparation",
+   "text": "When a hurricane is forecast, households should store food and drinking water, charge their phones and know the route to the nearest shelter. Authorities will announce evacuations through the radio and official messages.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-12",
+   "task": "read_aloud",
+   "title": "Weather and mood",
+   "text": "Many people feel more cheerful on sunny days and gloomier when the sky is grey. In northern countries, some even suffer from a condition that makes them depressed during the long, dark winter months.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-weather-13",
+   "task": "read_aloud",
+   "title": "Ski season",
+   "text": "The ski season has started later than usual because there was not enough snow in November. Resorts are using machines to produce artificial snow, but this requires a great deal of energy and water.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-weather-14",
+   "task": "read_aloud",
+   "title": "Rainfall record",
+   "text": "Last month was the wettest in the region since records began, with more than double the usual rainfall. Several villages were cut off for two days when the main bridge was damaged.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-15",
+   "task": "read_aloud",
+   "title": "Climate versus weather",
+   "text": "It is important to distinguish between weather, which describes conditions on a particular day, and climate, which describes patterns over decades. A cold week in winter does not disprove long term global warming.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-16",
+   "task": "read_aloud",
+   "title": "Extreme events",
+   "text": "Scientists are cautious about attributing any single storm to climate change, but they agree that warmer air holds more moisture, making heavy downpours and floods more likely and more destructive.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-17",
+   "task": "read_aloud",
+   "title": "Forecasting",
+   "text": "Modern forecasting combines satellite observations with powerful computer models that simulate the atmosphere. Despite these advances, the chaotic nature of weather means that predictions beyond about ten days remain unreliable.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-weather-18",
+   "task": "read_aloud",
+   "title": "Insurance and storms",
+   "text": "Insurers are raising premiums in regions prone to storms and flooding, and some are withdrawing altogether. Homeowners who cannot obtain cover may be unable to obtain a mortgage, leaving whole communities economically vulnerable.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-weather-19",
+   "task": "read_aloud",
+   "title": "Drought and migration",
+   "text": "Prolonged drought can destroy harvests and push rural families to abandon their land. Researchers have linked severe dry periods to increased migration, although political and economic conditions usually determine whether people decide to leave.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-weather-20",
+   "task": "read_aloud",
+   "title": "Urban heat islands",
+   "text": "Cities are often several degrees warmer than the surrounding countryside, because concrete and asphalt absorb heat and release it slowly at night. Planting trees and installing reflective roofs can reduce this effect noticeably.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-hotel-01",
+   "task": "read_aloud",
+   "title": "Hotel check-in",
+   "text": "Welcome to the Riverside Hotel. Your room is on the third floor, and the lift is on your left. Breakfast is served from seven until ten in the restaurant.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-02",
+   "task": "read_aloud",
+   "title": "Room service",
+   "text": "To order room service, dial nine on your telephone. Our kitchen is open until eleven at night, and your food will arrive in about thirty minutes.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-03",
+   "task": "read_aloud",
+   "title": "Late checkout",
+   "text": "Check out is at eleven in the morning. If you would like to stay longer, please ask at the reception desk, and we will tell you if a late checkout is possible.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-hotel-04",
+   "task": "read_aloud",
+   "title": "Tourist office",
+   "text": "The tourist office is in the main square, next to the fountain. They give out free maps, and they can help you to book tours and find a restaurant.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-05",
+   "task": "read_aloud",
+   "title": "City tour",
+   "text": "The city tour starts at nine from the cathedral and lasts about three hours. The guide speaks English and Spanish, and the price includes a ticket for the old castle.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-06",
+   "task": "read_aloud",
+   "title": "Camping site",
+   "text": "The camping site has showers, a small shop and a place for your car. Please put your rubbish in the bins and do not light a fire anywhere near the trees.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-07",
+   "task": "read_aloud",
+   "title": "Beach rules",
+   "text": "Swim only when the flag is green and stay near the lifeguard. Dogs are not allowed on the beach in summer, and please take all of your rubbish with you.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-08",
+   "task": "read_aloud",
+   "title": "Hotel complaint",
+   "text": "I am afraid that the room I was given does not match the description on your website. It faces the car park rather than the sea, and the air conditioning does not work.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-hotel-09",
+   "task": "read_aloud",
+   "title": "Booking confirmation",
+   "text": "Thank you for your reservation. A deposit of twenty percent will be taken from your card today, and the remainder is payable on arrival. Cancellations are free up to forty eight hours before your stay.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-hotel-10",
+   "task": "read_aloud",
+   "title": "Guided excursion",
+   "text": "The excursion includes transport by minibus, a visit to two historic villages and a picnic lunch in the hills. We will return to the hotel at about half past five.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-11",
+   "task": "read_aloud",
+   "title": "Hostel life",
+   "text": "Staying in a hostel is the cheapest way to travel, and it is also a great opportunity to meet people from all over the world. The only disadvantage is that you may have to share a room.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-hotel-12",
+   "task": "read_aloud",
+   "title": "Local guide",
+   "text": "Our local guide knows every corner of the old town. He will take you away from the crowded streets and show you hidden courtyards, small workshops and the best place to try fresh pastries.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-hotel-13",
+   "task": "read_aloud",
+   "title": "Souvenir shopping",
+   "text": "Instead of buying mass produced souvenirs, try visiting the craft market, where artisans sell handmade ceramics and textiles. You will take home something unique, and the money goes directly to local families.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-hotel-14",
+   "task": "read_aloud",
+   "title": "Safety in hotels",
+   "text": "For your safety, please locate the nearest fire exit when you arrive. Instructions are displayed on the back of your door, and you should never use the lifts during an emergency.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-hotel-15",
+   "task": "read_aloud",
+   "title": "Luxury travel",
+   "text": "Luxury hotels increasingly compete not by offering gold taps but by providing personal and authentic experiences, such as private cooking lessons with local chefs or guided walks led by residents who know the region intimately.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-hotel-16",
+   "task": "read_aloud",
+   "title": "Short term rentals",
+   "text": "The rise of short term rentals has benefited travellers and property owners, yet residents complain that entire neighbourhoods are being emptied of long term tenants. Several cities have responded by limiting the number of nights that homes may be let.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 35
+  },
+  {
+   "id": "read-hotel-17",
+   "task": "read_aloud",
+   "title": "Eco tourism",
+   "text": "Genuine eco tourism channels income into conservation and local livelihoods. Unfortunately, the label is often applied loosely, and travellers should look for independent certification before assuming that a lodge is as green as its brochure claims.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-hotel-18",
+   "task": "read_aloud",
+   "title": "Travel and identity",
+   "text": "Spending time in an unfamiliar culture can alter how we see ourselves. Assumptions that seemed natural at home are suddenly questioned, and many travellers return with a changed sense of what is important.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-hotel-19",
+   "task": "read_aloud",
+   "title": "Pandemic and tourism",
+   "text": "The sudden collapse of international travel during the pandemic exposed how dependent some regions had become on visitors. Several of them are now trying to diversify their economies rather than rely on a single industry.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-hotel-20",
+   "task": "read_aloud",
+   "title": "Heritage hotels",
+   "text": "Converting historic buildings into hotels can save them from decay, provided that the alterations respect their character. Conservationists insist that modern comforts must never come at the expense of the original architecture.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-01",
+   "task": "read_aloud",
+   "title": "Swimming pool closed",
+   "text": "The public swimming pool will be closed for cleaning from Monday to Wednesday. It will open again on Thursday morning at seven, and we apologise for the inconvenience.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-02",
+   "task": "read_aloud",
+   "title": "Water supply",
+   "text": "There will be no water in the buildings on Oak Street tomorrow between nine and one. Workers need to repair a pipe, so please fill some bottles before you go to bed.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-03",
+   "task": "read_aloud",
+   "title": "Parking rules",
+   "text": "Cars may be parked in this area for a maximum of two hours. After that time, you must move your vehicle, or you may receive a fine from the council.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-04",
+   "task": "read_aloud",
+   "title": "Lift out of order",
+   "text": "The lift in this building is out of order. A technician will visit tomorrow morning, and until then please use the stairs, which are next to the main door.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-05",
+   "task": "read_aloud",
+   "title": "Garbage collection",
+   "text": "Rubbish is collected every Tuesday and Friday before eight in the morning. Please put your bags outside the night before, but not earlier, so that animals cannot open them.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-06",
+   "task": "read_aloud",
+   "title": "Fire drill",
+   "text": "There will be a fire drill at eleven o'clock this morning. When you hear the alarm, leave the building calmly, do not use the lift and go to the meeting point in the car park.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-notice-07",
+   "task": "read_aloud",
+   "title": "Road work",
+   "text": "Road work on Station Street will start next week and last for about a month. Drivers should take the ring road, and pedestrians can use the footpath on the other side.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-08",
+   "task": "read_aloud",
+   "title": "Public consultation",
+   "text": "The council invites residents to comment on its proposal to build a new sports centre. Written opinions can be sent until the end of the month, and a public meeting will be held on the fifth.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-notice-09",
+   "task": "read_aloud",
+   "title": "Library fine",
+   "text": "Books that are returned late are subject to a charge of twenty cents per day. If you have lost an item, please tell us immediately, and we will explain how to replace it.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-10",
+   "task": "read_aloud",
+   "title": "Emergency exits",
+   "text": "In the event of an emergency, remain calm and follow the green signs towards the nearest exit. Staff members will guide you, and no one should return to collect personal belongings.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-11",
+   "task": "read_aloud",
+   "title": "Power cut",
+   "text": "Due to essential maintenance work, electricity will be interrupted in parts of the east of the city on Sunday between six and ten in the morning. We apologise for any inconvenience.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-notice-12",
+   "task": "read_aloud",
+   "title": "Park regulations",
+   "text": "Visitors are reminded that dogs must be kept on a lead and that cycling is permitted only on the marked paths. Barbecues and open fires are not allowed anywhere in the park.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-13",
+   "task": "read_aloud",
+   "title": "Voting information",
+   "text": "Elections will take place next Sunday, and polling stations will be open from eight in the morning until eight in the evening. Voters must take a form of identification and their polling card.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-14",
+   "task": "read_aloud",
+   "title": "Building works",
+   "text": "Building work will begin next week on the roof of this block. Residents may experience some noise during the day, and balcony doors should be kept closed when the scaffolding is being erected.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-15",
+   "task": "read_aloud",
+   "title": "Planning permission",
+   "text": "Applicants must demonstrate that the proposed extension will not significantly reduce the light available to neighbouring properties. Objections must be submitted in writing within twenty one days of the publication of this notice.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-16",
+   "task": "read_aloud",
+   "title": "Data breach notice",
+   "text": "We regret to inform you that unauthorised access to our systems may have exposed some customer information. We have informed the relevant authorities and strongly advise you to change your password without delay.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-17",
+   "task": "read_aloud",
+   "title": "Public health advisory",
+   "text": "Residents are advised to boil tap water before drinking it until further notice. Tests have detected contamination in one of the reservoirs, and engineers are working to identify its source and restore normal supplies.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-notice-18",
+   "task": "read_aloud",
+   "title": "Terms of use",
+   "text": "By continuing to use this service, you confirm that you accept the revised conditions. If you disagree with any of the changes, you should discontinue use and close your account within the period specified.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-notice-19",
+   "task": "read_aloud",
+   "title": "Evacuation order",
+   "text": "Owing to the rapid spread of the wildfire, residents of the eastern valley are instructed to leave immediately. Take essential documents, medication and pets, and follow the routes indicated by the emergency services.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-notice-20",
+   "task": "read_aloud",
+   "title": "Annual general meeting",
+   "text": "Members are cordially invited to attend the annual general meeting, at which the accounts will be presented and new officers elected. Those unable to attend may appoint a representative to vote on their behalf.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-lecture-01",
+   "task": "read_aloud",
+   "title": "Lecture introduction",
+   "text": "Good morning, everyone. Today I am going to talk about how animals find their way home. First, I will describe some examples, and then we will look at the scientific explanations.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-02",
+   "task": "read_aloud",
+   "title": "Study tips",
+   "text": "To remember new words, write them in a sentence and say the sentence aloud. Review them again after one day, one week and one month, because repetition helps your memory.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-03",
+   "task": "read_aloud",
+   "title": "Course outline",
+   "text": "This course has ten lessons. Each week we will study one topic, read a short article and do some exercises, and at the end you will write a short report.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-04",
+   "task": "read_aloud",
+   "title": "Homework",
+   "text": "For next week, please read chapter four and answer the questions at the end. If you have problems with the exercises, send me an email before Thursday.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-05",
+   "task": "read_aloud",
+   "title": "Group work",
+   "text": "Please work in groups of four. Each group will choose a topic, prepare a short talk and present it to the class, and every member must speak for at least one minute.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-06",
+   "task": "read_aloud",
+   "title": "Class rules",
+   "text": "Please come to class on time and switch off your phone. If you do not understand something, raise your hand and ask, because other students probably have the same question.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-07",
+   "task": "read_aloud",
+   "title": "Reading skills",
+   "text": "When you read a long text, first look at the title and the pictures. Then read the first and last sentence of each paragraph, because they often give you the main idea.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-08",
+   "task": "read_aloud",
+   "title": "Lecture on memory",
+   "text": "Memory is not a recording of past events but a reconstruction that changes each time we recall it. This explains why two people can remember the same occasion in quite different ways.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-09",
+   "task": "read_aloud",
+   "title": "Economics lecture",
+   "text": "Today we will examine the concept of supply and demand. When the price of a product rises, consumers tend to buy less of it, while producers are encouraged to make more.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-10",
+   "task": "read_aloud",
+   "title": "Language learning",
+   "text": "Researchers have found that adults can learn languages effectively, provided that they practise regularly and are not afraid of making mistakes. Motivation, rather than age, seems to be the decisive factor.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-lecture-11",
+   "task": "read_aloud",
+   "title": "Study skills",
+   "text": "Effective note taking does not mean writing down every word that the lecturer says. Instead, listen for the main points, use your own abbreviations and review your notes within twenty four hours.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-12",
+   "task": "read_aloud",
+   "title": "Presentation advice",
+   "text": "A good presentation has a clear structure: an introduction that tells the audience what to expect, a body that develops a few key points, and a conclusion that reminds them of the message.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-13",
+   "task": "read_aloud",
+   "title": "Case study",
+   "text": "In this case study, a small company introduced a four day working week and monitored the results over a year. Surprisingly, productivity remained stable, and employees reported lower stress and better health.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-14",
+   "task": "read_aloud",
+   "title": "Exam strategies",
+   "text": "In the exam, spend the first five minutes reading all the questions and planning your time. It is better to answer every question briefly than to write a perfect answer to only one.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-15",
+   "task": "read_aloud",
+   "title": "Cognitive bias",
+   "text": "Cognitive biases are systematic errors in thinking that affect the decisions we make. Confirmation bias, for instance, leads us to notice evidence that supports our beliefs and to overlook anything that contradicts them.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-16",
+   "task": "read_aloud",
+   "title": "Sociolinguistics",
+   "text": "Sociolinguists study how language varies according to social factors such as class, region and age. Far from being random, these differences follow patterns that reveal how communities construct their identities and signal belonging.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-lecture-17",
+   "task": "read_aloud",
+   "title": "Economic theory",
+   "text": "Classical economic models assume that people behave rationally, weighing costs and benefits with perfect information. Behavioural economists, by contrast, demonstrate that real decisions are shaped by emotion, habit and the way choices are presented.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-lecture-18",
+   "task": "read_aloud",
+   "title": "Research design",
+   "text": "A well designed study begins with a precise question and a method capable of answering it. Researchers must also anticipate sources of bias, since conclusions are only as reliable as the procedures that produced them.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-lecture-19",
+   "task": "read_aloud",
+   "title": "Philosophy of mind",
+   "text": "Few questions in philosophy are as stubborn as the relationship between mind and body. Whether consciousness can be fully explained by physical processes in the brain remains one of the most hotly contested issues.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-lecture-20",
+   "task": "read_aloud",
+   "title": "Urban sociology",
+   "text": "Early urban sociologists assumed that city life would erode close relationships. Subsequent research has shown, however, that cities encourage a wide variety of communities, built around shared interests rather than geographical proximity.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-01",
+   "task": "read_aloud",
+   "title": "Local news",
+   "text": "A new supermarket will open in the town centre next month. It will create about sixty jobs, and the mayor said that it would help small farmers to sell their products.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-02",
+   "task": "read_aloud",
+   "title": "Traffic report",
+   "text": "There is an accident on the motorway near the airport, and traffic is moving very slowly. Drivers are advised to use the old road, which is clear at the moment.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-03",
+   "task": "read_aloud",
+   "title": "Sports news",
+   "text": "The local team won the final last night by two goals to one. Thousands of fans celebrated in the streets, and the players will be welcomed at the town hall today.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-04",
+   "task": "read_aloud",
+   "title": "Lost dog",
+   "text": "A small brown dog was found yesterday near the river. The police say that he is healthy and friendly, and the owner can collect him from the animal shelter.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-05",
+   "task": "read_aloud",
+   "title": "School news",
+   "text": "The primary school will start a breakfast club in January. Children will be able to eat toast and fruit before lessons begin, and the service will cost one euro a day.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-06",
+   "task": "read_aloud",
+   "title": "Festival news",
+   "text": "Organisers say that more than ten thousand people attended the music festival this weekend. The weather was perfect, and there were no serious problems.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-07",
+   "task": "read_aloud",
+   "title": "Hospital news",
+   "text": "The new children's wing of the hospital opened yesterday. It has bright rooms, a playground and a quiet area where parents can sleep near their children.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-08",
+   "task": "read_aloud",
+   "title": "Election results",
+   "text": "The ruling party has retained power with a reduced majority, according to the latest figures. The leader of the opposition congratulated the winners and promised to hold the government to account.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-09",
+   "task": "read_aloud",
+   "title": "Company announcement",
+   "text": "The company announced yesterday that it will close two of its factories by the end of the year. About four hundred workers will be affected, and the unions have asked for urgent talks.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-10",
+   "task": "read_aloud",
+   "title": "Science report",
+   "text": "Researchers at the university have developed a new method of cleaning polluted water using sand and a layer of special bacteria. The technique is cheap and could be used in rural areas.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-11",
+   "task": "read_aloud",
+   "title": "Rescue operation",
+   "text": "Rescue teams worked through the night to reach a group of walkers trapped by a sudden snowstorm. All twelve were found safe, although two were treated for mild exposure to the cold.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-12",
+   "task": "read_aloud",
+   "title": "Court ruling",
+   "text": "The court has ruled that the company must pay compensation to residents who were affected by pollution from its plant. The firm said that it would study the decision before deciding whether to appeal.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-news-13",
+   "task": "read_aloud",
+   "title": "Transport strike",
+   "text": "Commuters face disruption tomorrow as railway workers begin a twenty four hour strike over pay. The company expects to run only a third of its normal services, and passengers should check before travelling.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-14",
+   "task": "read_aloud",
+   "title": "Record temperature",
+   "text": "Meteorologists confirmed that yesterday was the hottest day ever recorded in the capital. The previous record, set in nineteen seventy six, was broken by almost two degrees.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-news-15",
+   "task": "read_aloud",
+   "title": "Economic outlook",
+   "text": "The finance minister has revised the growth forecast downwards, citing weaker exports and persistent uncertainty. Opposition parties accused the government of complacency, while business leaders urged it to ease the tax burden on small firms.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-news-16",
+   "task": "read_aloud",
+   "title": "Diplomatic talks",
+   "text": "Negotiators from both countries expressed cautious optimism after two days of talks, although they acknowledged that significant differences remain. A further round of discussions is scheduled for next month in a neutral location.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-17",
+   "task": "read_aloud",
+   "title": "Investigative report",
+   "text": "An investigation by journalists has revealed that several companies concealed the true extent of their emissions. The authorities have promised to examine the allegations, and shares in the firms fell sharply on the news.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-news-18",
+   "task": "read_aloud",
+   "title": "Housing crisis",
+   "text": "The shortage of affordable homes has reached a critical point, according to a report published today. Its authors call for a substantial programme of public construction and stricter rules on speculative investment.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-news-19",
+   "task": "read_aloud",
+   "title": "Scientific breakthrough",
+   "text": "A team of international scientists claims to have developed a vaccine that offers lasting protection against several variants of the virus. Independent experts welcomed the results but stressed that large scale trials are still necessary.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-news-20",
+   "task": "read_aloud",
+   "title": "Media trust",
+   "text": "Public trust in the media has declined in many countries, partly because audiences struggle to distinguish reliable reporting from misinformation. Several newspapers are now publishing details of their sources and methods in an effort to rebuild confidence.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-manual-01",
+   "task": "read_aloud",
+   "title": "Washing machine",
+   "text": "First, open the door and put your clothes inside. Then add the soap, choose a programme with the dial and press the green button to start the machine.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-02",
+   "task": "read_aloud",
+   "title": "Assembling a shelf",
+   "text": "Place the two long boards on the floor and attach the short boards between them with the screws. Ask another person to help you stand the shelf up against the wall.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-03",
+   "task": "read_aloud",
+   "title": "Using the printer",
+   "text": "To print a document, press the print button on your screen and choose this printer. If the paper gets stuck, open the back cover and pull it out gently.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-04",
+   "task": "read_aloud",
+   "title": "Coffee machine",
+   "text": "Fill the tank with fresh water and place a cup under the spout. Press the button once for a small coffee and twice for a large one, and wait until the light stops flashing.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-manual-05",
+   "task": "read_aloud",
+   "title": "Changing a tyre",
+   "text": "Park the car on a flat road and turn on the warning lights. Loosen the nuts, lift the car with the jack, take off the old wheel and put the new one in its place.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-manual-06",
+   "task": "read_aloud",
+   "title": "Plant care",
+   "text": "Water your plant once a week and keep it near a window with plenty of light. In winter, it needs less water, and you should move it away from the heater.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-07",
+   "task": "read_aloud",
+   "title": "Safety instructions",
+   "text": "Please read these instructions carefully before using the machine. Keep it away from water and children, and always unplug it from the wall before you clean it.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-08",
+   "task": "read_aloud",
+   "title": "Installing software",
+   "text": "Download the installation file from our website and double click on it to begin. Follow the instructions on the screen, and restart your computer when the process has finished.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-09",
+   "task": "read_aloud",
+   "title": "Resetting a router",
+   "text": "If your internet connection stops working, unplug the router for thirty seconds and then plug it in again. Wait two minutes for the lights to turn green before testing the connection.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-manual-10",
+   "task": "read_aloud",
+   "title": "Recipe instructions",
+   "text": "Heat the oil in a large pan and fry the onions until they are soft. Add the garlic and spices, stir for a minute, and then pour in the tomatoes and simmer gently for twenty minutes.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-manual-11",
+   "task": "read_aloud",
+   "title": "Bicycle maintenance",
+   "text": "Check the pressure of your tyres before every long ride and lubricate the chain once a month. If the brakes feel soft or make a loud noise, have them examined by a mechanic.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-manual-12",
+   "task": "read_aloud",
+   "title": "Filling a form",
+   "text": "Complete all sections of the form in block capitals, using a black pen. Do not leave any boxes empty, and attach a copy of your identity document before you send it back.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-manual-13",
+   "task": "read_aloud",
+   "title": "Warranty claim",
+   "text": "To make a claim under the warranty, contact our service department with your proof of purchase and a description of the fault. We will either repair the product or send a replacement.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-manual-14",
+   "task": "read_aloud",
+   "title": "Fire extinguisher",
+   "text": "Pull out the pin, aim the nozzle at the base of the fire and squeeze the handle. Sweep from side to side, and leave the room immediately if the fire grows bigger.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  },
+  {
+   "id": "read-manual-15",
+   "task": "read_aloud",
+   "title": "Calibration procedure",
+   "text": "Before taking any measurements, allow the instrument to warm up for at least fifteen minutes. Then adjust the zero setting using the reference sample provided, and repeat the calibration whenever the temperature changes noticeably.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-manual-16",
+   "task": "read_aloud",
+   "title": "Legal disclaimer",
+   "text": "The information provided in this guide is intended for general purposes only and should not be regarded as professional advice. The publisher accepts no liability for any loss arising from reliance on its contents.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-manual-17",
+   "task": "read_aloud",
+   "title": "Troubleshooting",
+   "text": "If the device fails to respond, first confirm that it is receiving power and that the firmware is up to date. Should the problem persist, perform a full reset, bearing in mind that this will erase all stored settings.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 34
+  },
+  {
+   "id": "read-manual-18",
+   "task": "read_aloud",
+   "title": "Installation requirements",
+   "text": "The equipment must be installed by a qualified technician in a well ventilated area, away from sources of heat. Failure to observe these conditions may invalidate the warranty and could create a serious hazard.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-manual-19",
+   "task": "read_aloud",
+   "title": "Data migration",
+   "text": "Before transferring your records to the new system, verify that every file has been backed up and that the formats are compatible. Pilot the process with a small sample, so that any errors can be corrected cheaply.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 33
+  },
+  {
+   "id": "read-manual-20",
+   "task": "read_aloud",
+   "title": "Quality control",
+   "text": "Each batch is inspected at three stages of production. Any item that deviates from the specified tolerances is set aside and analysed, so that the cause of the defect can be identified and eliminated.",
+   "level": "C1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-social-01",
+   "task": "read_aloud",
+   "title": "Volunteer needed",
+   "text": "We need volunteers to help at the animal shelter on weekends. You can walk the dogs, clean the cages or simply play with the cats, and no experience is necessary.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-02",
+   "task": "read_aloud",
+   "title": "Recycling campaign",
+   "text": "The city has started a campaign to teach children about recycling. Schools will receive free posters, and every class that recycles the most paper will win a prize.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-03",
+   "task": "read_aloud",
+   "title": "Free English classes",
+   "text": "Free English classes for adults start on Monday at the community centre. The lessons are on Mondays and Wednesdays from six to eight, and you only need to bring a pen.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-04",
+   "task": "read_aloud",
+   "title": "Blood donation",
+   "text": "Hospitals urgently need blood, especially in the summer. If you are healthy and over eighteen, please visit the donation centre, which is open every day except Sunday.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-05",
+   "task": "read_aloud",
+   "title": "Road safety",
+   "text": "Always look left and right before crossing the road, and use the crossing when there is one. Drivers should slow down near schools, because children are sometimes difficult to see.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-06",
+   "task": "read_aloud",
+   "title": "Clean streets",
+   "text": "Please do not throw rubbish on the ground. There are bins on every corner, and the town spends a lot of money every year to clean the streets and the parks.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-07",
+   "task": "read_aloud",
+   "title": "Neighbourhood help",
+   "text": "Some older people in our street find it hard to go shopping. If you have a little free time, please offer to buy bread and milk for them once a week.",
+   "level": "B1",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 30
+  },
+  {
+   "id": "read-social-08",
+   "task": "read_aloud",
+   "title": "Youth unemployment",
+   "text": "Young people are often the first to lose their jobs when the economy weakens, and they find it harder to return. Training programmes that include real work experience have proved particularly effective in helping them.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 32
+  },
+  {
+   "id": "read-social-09",
+   "task": "read_aloud",
+   "title": "Cyberbullying",
+   "text": "Bullying no longer ends when school finishes, because hurtful messages can follow a child home on their phone. Parents and teachers are encouraged to talk openly about online behaviour and to listen carefully.",
+   "level": "B2",
+   "exams": [
+    "pte_academic",
+    "svar"
+   ],
+   "prepSeconds": 0,
+   "responseSeconds": 31
+  }
+ ]
+}

@@ -3,6 +3,7 @@ package app.examelon.server.speaking
 import app.examelon.server.admin.AdminException
 import app.examelon.server.admin.ContentDeleted
 import app.examelon.server.admin.FeatureCard
+import app.examelon.server.admin.SpeakingBulkResult
 import app.examelon.server.admin.SpeakingImportResult
 import app.examelon.server.admin.SpeakingPromptAdminDto
 import app.examelon.server.admin.StatusResponse
@@ -64,6 +65,22 @@ class SpeakingAdmin(
         return StatusResponse(id, status)
     }
 
+    /**
+     * Changes the status of many prompts at once (the dashboard's "publish what is shown"). All or nothing: every id must
+     * exist and, for publishing, pass the quality gate, or nothing changes. One audit entry records the batch.
+     */
+    fun setStatusBulk(actor: String, ip: String?, ids: List<String>, status: String): SpeakingBulkResult {
+        if (status !in STATUSES) bad("status must be one of ${STATUSES.joinToString()}")
+        if (ids.isEmpty() || ids.size > MAX_BULK) bad("Choose between 1 and $MAX_BULK prompts")
+        val unique = ids.distinct()
+        val found = repository.allPrompts().filter { it.id in unique }.associateBy { it.id }
+        unique.firstOrNull { it !in found }?.let { bad("The prompt ${it.take(40)} does not exist") }
+        if (status == "published") unique.forEach { checkFields(fields(found.getValue(it))) }
+        unique.forEach { repository.setStatus(it, status) }
+        audit.record(actor, "speaking.prompt.status_bulk", null, """{"count":${unique.size},"to":"$status"}""", ip)
+        return SpeakingBulkResult(status, unique.size)
+    }
+
     fun delete(actor: String, ip: String?, id: String): ContentDeleted {
         val existing = repository.prompt(id) ?: notFound()
         if (existing.status == "published") conflict("Retire the prompt before deleting it")
@@ -116,5 +133,6 @@ class SpeakingAdmin(
 
     companion object {
         val STATUSES = listOf("draft", "in_review", "published", "retired")
+        const val MAX_BULK = 500
     }
 }

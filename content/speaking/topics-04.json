@@ -1,0 +1,739 @@
+{
+ "prompts": [
+  {
+   "id": "topic-festival-11",
+   "task": "speak_topic",
+   "title": "Family gatherings",
+   "text": "Why do families gather at special times of the year, and what difficulties can these occasions bring?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-festival-12",
+   "task": "speak_topic",
+   "title": "Carnival",
+   "text": "Describe a carnival or parade that you know. Say what makes it exciting and why people travel to see it.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-festival-13",
+   "task": "speak_topic",
+   "title": "Spending on celebrations",
+   "text": "People often spend a great deal on weddings and holidays. Discuss whether this is reasonable.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-festival-14",
+   "task": "speak_topic",
+   "title": "Fireworks",
+   "text": "Fireworks are a common part of celebrations but they can harm animals and the environment. Discuss whether they should be banned.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-festival-15",
+   "task": "speak_topic",
+   "title": "Ritual and meaning",
+   "text": "Why do human societies create rituals and festivals? Discuss the functions they perform beyond entertainment.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-festival-16",
+   "task": "speak_topic",
+   "title": "Invented traditions",
+   "text": "Many traditions that appear ancient were created fairly recently. Discuss why societies invent traditions and what this tells us.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-festival-17",
+   "task": "speak_topic",
+   "title": "Festivals and identity",
+   "text": "How do festivals help migrant communities maintain their identity while they integrate into a new country?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-festival-18",
+   "task": "speak_topic",
+   "title": "Public holidays",
+   "text": "Should public holidays reflect the religious diversity of modern societies? Discuss how this could be organised fairly.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-festival-19",
+   "task": "speak_topic",
+   "title": "Mass events",
+   "text": "Large festivals bring joy and economic benefit, but also problems of safety and waste. Discuss how organisers can respond.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-festival-20",
+   "task": "speak_topic",
+   "title": "Silence and celebration",
+   "text": "Some cultures mark important moments with silence rather than noise. Discuss what this reveals about different attitudes to ceremony.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-01",
+   "task": "speak_topic",
+   "title": "A happy memory",
+   "text": "Describe a happy memory from your childhood. Say where you were and who was with you.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-02",
+   "task": "speak_topic",
+   "title": "An old photograph",
+   "text": "Talk about an old photograph that you like. Explain what it shows and why it is special.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-03",
+   "task": "speak_topic",
+   "title": "A birthday",
+   "text": "Describe your best birthday. Say what you did and why you remember it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-04",
+   "task": "speak_topic",
+   "title": "Your best day",
+   "text": "Describe the best day of your life so far. Explain what happened.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-05",
+   "task": "speak_topic",
+   "title": "Remembering names",
+   "text": "Are you good at remembering names and faces? Say what you do to remember them.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-06",
+   "task": "speak_topic",
+   "title": "Old friends",
+   "text": "Do you keep in touch with friends from your childhood? Explain how and how often.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-07",
+   "task": "speak_topic",
+   "title": "A school memory",
+   "text": "Talk about an event at school that you remember. Say why it stays in your mind.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-memory-08",
+   "task": "speak_topic",
+   "title": "A turning point",
+   "text": "Describe an event that changed the direction of your life. Explain how you reacted at the time and how you see it now.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-09",
+   "task": "speak_topic",
+   "title": "Memory and technology",
+   "text": "Photos and videos now record almost everything. Does this help us remember, or does it make us less attentive to the moment?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-10",
+   "task": "speak_topic",
+   "title": "Learning from the past",
+   "text": "Do you think that people learn from their mistakes, or do they tend to repeat them? Give examples.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-11",
+   "task": "speak_topic",
+   "title": "Family stories",
+   "text": "Describe a story from your family history that has been told many times. Explain why it matters.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-12",
+   "task": "speak_topic",
+   "title": "Forgetting",
+   "text": "Is forgetting always a bad thing? Discuss situations in which it might be useful.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-13",
+   "task": "speak_topic",
+   "title": "Old places",
+   "text": "Describe a place that you remember well from the past but that has changed. How do you feel about the change?",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-memory-14",
+   "task": "speak_topic",
+   "title": "Collective memory",
+   "text": "How do societies decide which events to remember and which to forget? Discuss the role of schools, media and monuments.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-15",
+   "task": "speak_topic",
+   "title": "Unreliable memories",
+   "text": "Psychologists have shown that vivid memories can be wrong. Discuss what this means for evidence in court and for personal identity.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-16",
+   "task": "speak_topic",
+   "title": "History and nostalgia",
+   "text": "Why do some politicians promise to restore a golden age that never quite existed? Discuss the appeal of nostalgia.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-17",
+   "task": "speak_topic",
+   "title": "Archives and privacy",
+   "text": "Should people have the right to have old information about them removed from the internet? Discuss the conflict with public memory.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-18",
+   "task": "speak_topic",
+   "title": "Remembering conflict",
+   "text": "How should communities remember wars and atrocities in a way that honours victims without encouraging hatred?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-memory-19",
+   "task": "speak_topic",
+   "title": "Memory and ageing",
+   "text": "Discuss how societies might respond to the growing number of people living with memory loss, from care to research.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-01",
+   "task": "speak_topic",
+   "title": "Your plans",
+   "text": "What are your plans for the next five years? Describe what you hope to achieve.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-02",
+   "task": "speak_topic",
+   "title": "Future home",
+   "text": "Describe the home that you would like to have in the future. Say where it would be and what it would look like.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-03",
+   "task": "speak_topic",
+   "title": "A dream",
+   "text": "Talk about a dream that you want to make real. Explain what you need to do to achieve it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-04",
+   "task": "speak_topic",
+   "title": "Future job",
+   "text": "How do you think jobs will change in the next ten years? Give some examples.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-05",
+   "task": "speak_topic",
+   "title": "Learning goals",
+   "text": "What would you like to learn in the next year? Explain how you plan to do it.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-06",
+   "task": "speak_topic",
+   "title": "Cities tomorrow",
+   "text": "How will your town be different in twenty years? Describe the changes that you expect.",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-07",
+   "task": "speak_topic",
+   "title": "Advice to your future self",
+   "text": "If you could send a message to yourself in ten years, what would you say?",
+   "level": "B1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 15,
+   "responseSeconds": 45
+  },
+  {
+   "id": "topic-future-08",
+   "task": "speak_topic",
+   "title": "Optimism",
+   "text": "Are you optimistic about the future? Explain what makes you hopeful or worried.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-09",
+   "task": "speak_topic",
+   "title": "Robots and work",
+   "text": "Will robots take over many jobs? Discuss how people might prepare for this change.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-10",
+   "task": "speak_topic",
+   "title": "Life in fifty years",
+   "text": "Describe what daily life might be like fifty years from now, in your opinion, with regard to technology and society.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-11",
+   "task": "speak_topic",
+   "title": "Children's future",
+   "text": "Will children today have a better life than their parents? Give reasons for your answer.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-12",
+   "task": "speak_topic",
+   "title": "Planning ahead",
+   "text": "Is it better to plan your life carefully or to take opportunities as they come? Explain your view.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-13",
+   "task": "speak_topic",
+   "title": "Space tourism",
+   "text": "Would you like to take a holiday in space if it became affordable? Discuss the attractions and the objections.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-14",
+   "task": "speak_topic",
+   "title": "Education tomorrow",
+   "text": "How might schools and universities change in the future? Suggest what could remain the same.",
+   "level": "B2",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 20,
+   "responseSeconds": 60
+  },
+  {
+   "id": "topic-future-15",
+   "task": "speak_topic",
+   "title": "Ethics of progress",
+   "text": "Does technological progress always improve human life? Discuss examples that suggest otherwise.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-16",
+   "task": "speak_topic",
+   "title": "Long term thinking",
+   "text": "Why do governments and companies find it hard to plan for the distant future? Suggest how this could change.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-17",
+   "task": "speak_topic",
+   "title": "Ageing and longevity",
+   "text": "If people regularly lived to a hundred and twenty, how would society have to adapt? Discuss work, family and finance.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-18",
+   "task": "speak_topic",
+   "title": "Predicting the future",
+   "text": "Experts often get their predictions wrong. Discuss why forecasting is so difficult and whether it is still useful.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-19",
+   "task": "speak_topic",
+   "title": "Utopia and dystopia",
+   "text": "Why do stories about the future so often show disaster rather than success? Discuss what this says about our fears.",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  },
+  {
+   "id": "topic-future-20",
+   "task": "speak_topic",
+   "title": "Global cooperation",
+   "text": "Which challenges of the coming century require countries to work together, and what might prevent them from doing so?",
+   "level": "C1",
+   "exams": [
+    "ielts_academic",
+    "ielts_general",
+    "det",
+    "svar"
+   ],
+   "prepSeconds": 30,
+   "responseSeconds": 75
+  }
+ ]
+}

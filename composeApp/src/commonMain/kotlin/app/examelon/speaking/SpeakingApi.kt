@@ -4,7 +4,6 @@ import app.examelon.core.ApiClient
 import app.examelon.shared.api.SpeakingAttemptSummary
 import app.examelon.shared.api.SpeakingFeedback
 import app.examelon.shared.api.SpeakingHistory
-import app.examelon.shared.api.SpeakingPrompt
 import app.examelon.shared.api.SpeakingPromptList
 import app.examelon.shared.api.SpeakingTask
 import io.ktor.client.call.body
@@ -14,9 +13,16 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
+/** Prompts asked for at a time. Small on purpose: the pool can be thousands, and every batch is a request the server pays for. */
+const val BATCH_SIZE = 10
+
 /** What the Speaking screens need from the server. A fake stands in for it in tests. */
 interface SpeakingBackend {
-    suspend fun prompts(task: SpeakingTask): List<SpeakingPrompt>
+    /**
+     * One small batch of prompts from a random order. The first call (`seed` null) starts a new order and the answer
+     * carries its seed; send that seed back with `offset = nextOffset` for the following batch.
+     */
+    suspend fun prompts(task: SpeakingTask, seed: Long? = null, offset: Int = 0, limit: Int = BATCH_SIZE): SpeakingPromptList
 
     /** Sends a WAV recording and returns the feedback. Throws `ApiException` with a readable message when it fails. */
     suspend fun attempt(promptId: String, wav: ByteArray): SpeakingFeedback
@@ -25,11 +31,13 @@ interface SpeakingBackend {
 }
 
 class SpeakingApi(private val api: ApiClient) : SpeakingBackend {
-    override suspend fun prompts(task: SpeakingTask): List<SpeakingPrompt> =
+    override suspend fun prompts(task: SpeakingTask, seed: Long?, offset: Int, limit: Int): SpeakingPromptList =
         api.get("/v1/speaking/prompts") {
             parameter("task", task.wire)
-            parameter("limit", PROMPT_LIMIT)
-        }.body<SpeakingPromptList>().prompts
+            parameter("limit", limit)
+            parameter("offset", offset)
+            seed?.let { parameter("seed", it) }
+        }.body()
 
     override suspend fun attempt(promptId: String, wav: ByteArray): SpeakingFeedback =
         api.post("/v1/speaking/prompts/$promptId/attempt") {
@@ -46,9 +54,5 @@ class SpeakingApi(private val api: ApiClient) : SpeakingBackend {
 
     override suspend fun deleteAttempt(id: String) {
         api.delete("/v1/speaking/attempts/$id")
-    }
-
-    private companion object {
-        const val PROMPT_LIMIT = 50
     }
 }

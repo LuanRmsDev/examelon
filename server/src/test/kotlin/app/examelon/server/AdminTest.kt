@@ -1073,6 +1073,33 @@ class AdminTest {
     }
 
     @Test
+    fun manyPromptsCanBePublishedAtOnceAllOrNothing() = testApplication {
+        val w = world(importToken = tokenFor()); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        val ids = (1..5).map { "read-$it" }
+        c.sendJson(HttpMethod.Post, "/admin/api/speaking/import", """{"prompts":[${ids.joinToString(",") { promptJson(it) }}]}""")
+
+        val missing = c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":["read-1","nope"],"status":"published"}""")
+        assertEquals(HttpStatusCode.BadRequest, missing.status)
+        assertEquals(setOf("draft"), w.speaking.allPrompts().map { it.status }.toSet(), "nothing changed")
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":[],"status":"published"}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":["read-1"],"status":"live"}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":["Bad Id"],"status":"published"}""").status)
+
+        val done = c.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":${ids.joinToString(",", "[", "]") { "\"$it\"" }},"status":"published"}""")
+        assertEquals(HttpStatusCode.OK, done.status, done.bodyAsText())
+        assertTrue(done.bodyAsText().contains("\"changed\":5"))
+        assertEquals(setOf("published"), w.speaking.allPrompts().map { it.status }.toSet())
+        assertTrue(w.deps.audit.list(1, 20, null).items.any { it.action == "speaking.prompt.status_bulk" })
+
+        // The import token may do it too, and nothing else on the dashboard.
+        val script = createClient { }
+        val viaToken = script.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":["read-1"],"status":"retired"}""") { header(HttpHeaders.Authorization, "Bearer $importSecret") }
+        assertEquals(HttpStatusCode.OK, viaToken.status)
+        assertEquals(HttpStatusCode.Unauthorized, createClient { defaultRequest { header("X-Examelon-Admin", "1") } }.sendJson(HttpMethod.Post, "/admin/api/speaking/prompts/status", """{"ids":["read-1"],"status":"retired"}""").status)
+    }
+
+    @Test
     fun aPromptLearnersHaveAnsweredCannotBeDeleted() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)

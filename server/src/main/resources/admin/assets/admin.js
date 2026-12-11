@@ -503,7 +503,7 @@ async function viewAudit() {
   shell('audit', h('p', { class: 'muted', text: 'Loading…' }));
   const qs = new URLSearchParams({ page: auditState.page, pageSize: 50, action: auditState.action });
   const data = await api('/audit?' + qs);
-  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh', 'listening.import', 'listening.passage.create', 'listening.passage.edit', 'listening.passage.delete', 'listening.passage.status', 'listening.test.create', 'listening.test.edit', 'listening.test.delete', 'listening.test.status', 'speaking.import', 'speaking.prompt.create', 'speaking.prompt.edit', 'speaking.prompt.delete', 'speaking.prompt.status'];
+  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh', 'listening.import', 'listening.passage.create', 'listening.passage.edit', 'listening.passage.delete', 'listening.passage.status', 'listening.test.create', 'listening.test.edit', 'listening.test.delete', 'listening.test.status', 'speaking.import', 'speaking.prompt.create', 'speaking.prompt.edit', 'speaking.prompt.delete', 'speaking.prompt.status', 'speaking.prompt.status_bulk'];
   const filter = h('select', { 'aria-label': 'Filter by action', onchange: (e) => { auditState.action = e.target.value; auditState.page = 1; route(); } },
     actions.map((a) => h('option', { value: a, selected: a === auditState.action, text: a || 'All actions' })));
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));

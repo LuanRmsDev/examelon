@@ -27,12 +27,13 @@ class StoredSpeakingAttempt(
     val createdAt: Instant,
 )
 
-class PromptPage(val items: List<StoredPrompt>, val total: Int)
-
 /** What the speaking feature needs from storage. Prompts are content; attempts belong to a learner. */
 interface SpeakingRepository {
-    /** Published prompts, in a stable order, narrowed to [task] when given. */
-    fun published(task: SpeakingTask?, limit: Int, offset: Int): PromptPage
+    /** The ids of the published prompts, narrowed to [task] when given. Cheap, so a session can be ordered at random. */
+    fun publishedIds(task: SpeakingTask?): List<String>
+
+    /** The published prompts among [ids], in no particular order. Unknown or unpublished ids are left out. */
+    fun publishedByIds(ids: Collection<String>): List<StoredPrompt>
 
     /** Every prompt whatever its status, for the dashboard. */
     fun allPrompts(): List<StoredPrompt>

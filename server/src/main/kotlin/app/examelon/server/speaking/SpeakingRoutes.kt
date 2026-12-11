@@ -20,7 +20,8 @@ import kotlinx.io.readByteArray
 /**
  * Speaking practice: HTTP only. The rules are in [SpeakingService]. Everything needs a signed-in learner.
  *
- * - `GET    /speaking/prompts?task=&limit=&offset=` published prompts (`task` is `read_aloud` or `speak_topic`).
+ * - `GET    /speaking/prompts?task=&limit=&offset=&seed=` a batch of published prompts in a random order (`task` is `read_aloud` or `speak_topic`);
+ *                                                        the answer carries the `seed` and `nextOffset` to continue the same order.
  * - `POST   /speaking/prompts/{id}/attempt`          a 16 kHz mono WAV in (up to two minutes), the feedback out. The recording is not kept.
  * - `GET    /speaking/attempts`                      the learner's own history, newest first.
  * - `GET    /speaking/attempts/{id}`                 one of their own attempts, with its full feedback.
@@ -32,8 +33,8 @@ fun Route.speakingRoutes(service: SpeakingService, limits: RateLimits = RateLimi
             get("/prompts") {
                 if (call.limited(limits.checks)) return@get
                 val q = call.request.queryParameters
-                call.response.header("Cache-Control", "private, max-age=60")
-                call.respond(service.prompts(q["task"], q["limit"]?.toIntOrNull() ?: 20, q["offset"]?.toIntOrNull() ?: 0))
+                call.response.header("Cache-Control", "private, no-store")
+                call.respond(service.prompts(q["task"], q["limit"]?.toIntOrNull() ?: 20, q["offset"]?.toIntOrNull() ?: 0, q["seed"]?.toLongOrNull() ?: kotlin.random.Random.nextLong()))
             }
 
             post("/prompts/{id}/attempt") {
