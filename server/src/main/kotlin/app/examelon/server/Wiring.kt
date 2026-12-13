@@ -24,6 +24,9 @@ import app.examelon.server.db.JdbcExerciseRepository
 import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
+import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.plan.PlanAdmin
+import app.examelon.server.plan.PlanRepository
 import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.listenrepeat.ClipCatalog
@@ -41,6 +44,7 @@ class Wiring(
     val listening: ListeningRepository? = null,
     val speaking: SpeakingRepository? = null,
     val exercises: ExerciseRepository? = null,
+    val plans: PlanRepository? = null,
     val cdnBaseUrl: String? = null,
 ) {
     companion object {
@@ -68,10 +72,11 @@ class Wiring(
             val listening = JdbcListeningRepository(db)
             val speaking = JdbcSpeakingRepository(db)
             val exercises = JdbcExerciseRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises), JdbcSessionCheck(db), listening, speaking, exercises, cdn)
+            val plans = JdbcPlanRepository(db)
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn)
         }
 
-        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository): AdminDeps? {
+        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository, plans: PlanRepository): AdminDeps? {
             val emails = env("ADMIN_EMAILS") ?: return null.also { log.info("ADMIN_EMAILS is not set: the admin dashboard is off") }
             val missing = buildList {
                 if (env("SUPABASE_ANON_KEY") == null) add("SUPABASE_ANON_KEY")
@@ -128,6 +133,7 @@ class Wiring(
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 speaking = SpeakingAdmin(speaking, audit),
                 exercises = ExerciseAdmin(exercises, audit, clipExists = { catalog[it] != null }),
+                plans = PlanAdmin(plans, audit),
                 audit = audit,
                 importToken = importToken,
                 system = system,

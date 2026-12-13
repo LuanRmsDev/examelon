@@ -34,6 +34,16 @@ class AdManagerTest {
     private fun manager(network: AdNetwork, adFree: Boolean = false) =
         AdManager(AdPolicy(config, AdPlatform.ANDROID, history) { 0L }, network, object : Entitlements { override val adFree = adFree }, history)
 
+    @Test
+    fun noAdUntilThePlanIsKnown() = runTest {
+        val network = FakeNetwork()
+        val unknown = AdManager(AdPolicy(config, AdPlatform.ANDROID, history) { 0L }, network, object : Entitlements { override val adFree = false; override val known = false }, history)
+        assertNull(unknown.bannerUnit(AdPlacement.HOME_BANNER))
+        assertFalse(unknown.showInterstitial(AdPlacement.AFTER_RESULT))
+        unknown.start()
+        assertEquals(0, network.started, "no SDK, no consent form, before we know the learner is not premium")
+    }
+
     @Test fun aBannerGetsItsUnitWhenAllowed() = assertEquals("banner", manager(FakeNetwork()).bannerUnit(AdPlacement.HOME_BANNER))
     @Test fun noBannerWithoutConsent() = assertNull(manager(FakeNetwork(AdConsent.UNKNOWN)).bannerUnit(AdPlacement.HOME_BANNER))
     @Test fun noBannerForPremium() = assertNull(manager(FakeNetwork(), adFree = true).bannerUnit(AdPlacement.HOME_BANNER))

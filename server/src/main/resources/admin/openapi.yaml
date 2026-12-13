@@ -31,6 +31,10 @@ tags:
     description: Grammar, vocabulary, reading and writing sets for signed-in learners
   - name: Admin exercises
     description: Manage, import, publish and retire exercise sets
+  - name: Plans
+    description: What the signed-in learner's plan allows
+  - name: Admin plans
+    description: See who is premium and give or remove premium by hand
   - name: Admin speaking
     description: Manage, import, publish and retire speaking prompts
 
@@ -1064,6 +1068,65 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }
 
+  /v1/me/plan:
+    get:
+      tags: [Plans]
+      summary: The signed-in learner's plan and its limits
+      description: 'The plan is decided on the server from the learner''s own record; the app only displays it. `null` in `limits` means no limit. Never cached.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans:
+    get:
+      tags: [Admin plans]
+      summary: How many learners have a premium record, and the latest changes
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The overview, content: { application/json: { schema: { $ref: '#/components/schemas/PlanOverview' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans/{userId}:
+    parameters:
+      - { name: userId, in: path, required: true, description: The Supabase user id (a UUID), schema: { type: string } }
+    get:
+      tags: [Admin plans]
+      summary: One learner's plan
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin plans]
+      summary: Give premium for a number of days, or with no end
+      description: 'Audited as `plan.grant`. Refused (409) for a learner whose plan comes from a store or a card: change it there.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GrantRequest' }
+      responses:
+        '200': { description: The new plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin plans]
+      summary: Remove premium that an administrator gave
+      description: 'Audited as `plan.revoke`. 404 when there is no record, 409 for a store or card plan.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200': { description: The plan after the change (free), content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1278,6 +1341,42 @@ components:
       required: [status]
       properties:
         status: { type: string, enum: [draft, in_review, published, retired] }
+    PlanLimits:
+      type: object
+      description: '`null` is no limit.'
+      properties:
+        testsPerDay: { type: integer, nullable: true }
+        practicePerDay: { type: integer, nullable: true }
+        placementTests: { type: integer, nullable: true, description: How many placement tests in total }
+    PlanResponse:
+      type: object
+      required: [plan, limits]
+      properties:
+        plan: { type: string, enum: [free, premium] }
+        source: { type: string, nullable: true, enum: [admin, store, stripe] }
+        renewsAt: { type: string, format: date-time, nullable: true }
+        limits: { $ref: '#/components/schemas/PlanLimits' }
+    PlanAdmin:
+      type: object
+      properties:
+        userId: { type: string }
+        plan: { type: string, enum: [free, premium] }
+        source: { type: string, nullable: true }
+        status: { type: string, nullable: true, enum: [active, grace, canceled, expired] }
+        endsAt: { type: string, format: date-time, nullable: true }
+        note: { type: string, nullable: true }
+        updatedAt: { type: string, format: date-time, nullable: true }
+    PlanOverview:
+      type: object
+      properties:
+        total: { type: integer }
+        activeNow: { type: integer }
+        recent: { type: array, items: { $ref: '#/components/schemas/PlanAdmin' } }
+    GrantRequest:
+      type: object
+      properties:
+        days: { type: integer, minimum: 1, maximum: 3650, nullable: true, description: Empty or null means no end }
+        note: { type: string, maxLength: 200, nullable: true, description: Why. Never personal data. }
     StatusResponse:
       type: object
       properties:

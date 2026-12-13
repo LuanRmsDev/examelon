@@ -24,6 +24,8 @@ import app.examelon.auth.AuthScreen
 import app.examelon.auth.SessionState
 import app.examelon.auth.SessionViewModel
 import app.examelon.navigation.SignedInActions
+import app.examelon.plan.PlanIntent
+import app.examelon.plan.PlanViewModel
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.settings.SettingsViewModel
 import app.examelon.settings.ThemeMode
@@ -38,8 +40,13 @@ fun App() {
     // One instance for the whole app, so Appearance applies to sign-in too and a change in Settings is there when practice starts.
     val settingsModel = koinViewModel<SettingsViewModel>()
     val session = koinViewModel<SessionViewModel>()
+    val planModel = koinViewModel<PlanViewModel>()
     val settings by settingsModel.state.collectAsStateWithLifecycle()
     val sessionState by session.state.collectAsStateWithLifecycle()
+    val plan by planModel.state.collectAsStateWithLifecycle()
+    // The plan belongs to whoever is signed in: ask when someone signs in, forget it when they sign out.
+    val signedIn = sessionState is SessionState.SignedIn
+    LaunchedEffect(signedIn) { planModel.onIntent(if (signedIn) PlanIntent.Load else PlanIntent.Clear) }
     val dark = when (settings.themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -56,10 +63,12 @@ fun App() {
                     SignedInNavHost(
                         account = s.account,
                         settings = settings,
+                        plan = plan,
                         actions = SignedInActions(
                             onSettings = settingsModel::onIntent,
                             onLogOut = session::signOut,
                             onDeleteAccount = session::deleteAccount,
+                            onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
                         ),
                     )
                 }

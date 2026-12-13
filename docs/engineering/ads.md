@@ -6,7 +6,7 @@ The foundation is built and **switched off**: no SDK is installed, no request is
 
 - AdMob in the Android and iOS apps, AdSense on the web. Each platform has its own ad units and its own rules.
 - The rules live in the app (`AppAds` in `composeApp/.../ads/AdsConfig.kt`), not on the server. A change needs a release. The config is plain data, so a server could feed it later without changing any screen.
-- A premium plan (later) removes ads through `Entitlements`. Until it exists nobody is premium.
+- A premium plan removes ads through `Entitlements`: `plan/ServerEntitlements` reads the plan the server sent (`GET /v1/me/plan`). Until the app has that answer no ad is shown and no ad SDK starts.
 - Nothing about ads is sent to the Examelon server. The only thing kept is a per-day count on the device (`AdHistory`), with no learner content.
 
 ## How it fits together
@@ -56,7 +56,7 @@ Nothing below is built. Do them in this order, one concern per pull request.
 5. **iOS: AdMob.** The same in `iosMain` with the iOS SDK, plus the App Tracking Transparency prompt and the app id in `Info.plist`.
 6. **Web: AdSense through an isolated frame.** Build the separate ad origin and the sandboxed iframe described above, add a consent management platform, update the CSP, and add the new origin to `security-review.md`. Do not start this until the isolation is in place.
 7. **Legal and store work before any live ad.** Privacy policy, Play Data safety, App Privacy on the App Store, `app-ads.txt` and `ads.txt`.
-8. **Premium.** When the membership feature exists, make its entitlement implement `Entitlements` (replacing `NoEntitlements` in `di/AppModule.kt`) and test that a premium learner sees no ad and starts no SDK.
+8. **Premium.** Done in the plans work (`docs/14-plans-limits-and-progress-plan.md`, step 2): `ServerEntitlements` implements `Entitlements`, with tests that a premium learner sees no ad and starts no SDK, and that nothing shows before the plan is known.
 9. **Test on devices with test ad units**, then switch the platform on in `AppAds` with live ids in a release build only.
 
 ## Considering: control from the server

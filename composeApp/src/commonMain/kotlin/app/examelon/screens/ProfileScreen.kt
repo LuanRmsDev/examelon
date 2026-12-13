@@ -22,6 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import app.examelon.auth.Account
+import app.examelon.plan.PlanState
+import app.examelon.shared.api.PlanLimits
+import app.examelon.shared.api.PlanNames
+import app.examelon.shared.api.PlanResponse
 import app.examelon.settings.ThemeMode
 import app.examelon.ui.components.Avatar
 import app.examelon.ui.components.ExButton
@@ -47,6 +51,8 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit,
     onLogOut: () -> Unit,
     onDeleteAccount: suspend () -> Unit = {},
+    plan: PlanState = PlanState(),
+    onRetryPlan: () -> Unit = {},
 ) {
     var confirmDelete by remember { mutableStateOf(false) }
     val accountCard = @Composable { AccountCard(account) }
@@ -57,6 +63,10 @@ fun ProfileScreen(
                 ListGroup(
                     listOf("Native language" to details.nativeLanguage, "Target exam" to details.targetExam, "Target score" to details.targetScore, "Exam date" to details.examDate),
                 ) { (label, value) -> ListRow(label, value = value ?: "Not set") }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                SectionHeader("Plan")
+                PlanRow(plan, onRetryPlan)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Appearance")
@@ -146,11 +156,42 @@ private fun AccountCard(account: Account) {
 @Preview
 @Composable
 private fun ProfilePreview() = PhoneScreens {
-    ProfileScreen(Account("Alex Doe", "alex@example.com"), YourDetails(), ThemeMode.System, {}, {}, {}, {})
+    ProfileScreen(
+        Account("Alex Doe", "alex@example.com"), YourDetails(), ThemeMode.System, {}, {}, {}, {},
+        plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))),
+    )
 }
 
 @Preview
 @Composable
 private fun ProfileWidePreview() = WideScreen {
-    ProfileScreen(Account(null, "alex@example.com"), YourDetails(nativeLanguage = "Portuguese"), ThemeMode.Dark, {}, {}, {}, {})
+    ProfileScreen(
+        Account(null, "alex@example.com"), YourDetails(nativeLanguage = "Portuguese"), ThemeMode.Dark, {}, {}, {}, {},
+        plan = PlanState(PlanResponse(PlanNames.PREMIUM, "admin", "2027-01-11T12:00:00Z", PlanLimits())),
+    )
+}
+
+/** The learner's plan, as the server last said it. A failed check can be tried again by tapping the row. */
+@Composable
+private fun PlanRow(plan: PlanState, onRetry: () -> Unit) {
+    val current = plan.plan
+    ListGroup(listOf("Your plan")) { label ->
+        when {
+            current != null -> ListRow(label, value = planName(current), description = planDescription(current))
+            plan.failed -> ListRow(label, value = "Could not check", description = "Tap to try again", onClick = onRetry)
+            else -> ListRow(label, value = "Checking\u2026")
+        }
+    }
+}
+
+private fun planName(plan: PlanResponse) = if (plan.plan == PlanNames.PREMIUM) "Premium" else "Free"
+
+private fun planDescription(plan: PlanResponse): String {
+    if (plan.plan == PlanNames.PREMIUM) {
+        // The date part of the ISO time: the server sends UTC, and a day is precise enough here.
+        return plan.renewsAt?.take(10)?.let { "Active until $it" } ?: "No limits, no ads"
+    }
+    val tests = plan.limits.testsPerDay?.let { "$it ${if (it == 1) "test" else "tests"}" }
+    val practice = plan.limits.practicePerDay?.let { "$it practice exercises" }
+    return listOfNotNull(tests, practice).joinToString(" and ").let { if (it.isEmpty()) "No limits" else "$it a day" }
 }

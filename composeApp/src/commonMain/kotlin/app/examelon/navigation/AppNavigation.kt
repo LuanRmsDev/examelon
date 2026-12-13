@@ -34,6 +34,7 @@ import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
 import app.examelon.listening.ListeningScreen
+import app.examelon.plan.PlanState
 import app.examelon.exercises.ExerciseScreen
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.speaking.SpeakingHistoryScreen
@@ -64,6 +65,7 @@ class SignedInActions(
     val onSettings: (SettingsIntent) -> Unit,
     val onLogOut: () -> Unit,
     val onDeleteAccount: suspend () -> Unit,
+    val onRetryPlan: () -> Unit = {},
 )
 
 /**
@@ -71,7 +73,7 @@ class SignedInActions(
  * Screens never call the controller; they get lambdas from here, so a screen can be previewed and tested without one.
  */
 @Composable
-fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions) {
+fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions, plan: PlanState = PlanState()) {
     val nav = rememberNavController()
     BindBrowserHistory(nav)
     NavHost(
@@ -130,6 +132,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 onThemeChange = { actions.onSettings(SettingsIntent.ChooseTheme(it)) },
                 onOpenPracticeSettings = { nav.navigate(PracticeSettingsRoute) },
                 onOpenLegal = { nav.comingSoon(it) },
+                plan = plan,
+                onRetryPlan = actions.onRetryPlan,
                 onLogOut = actions.onLogOut,
                 onDeleteAccount = actions.onDeleteAccount,
             )

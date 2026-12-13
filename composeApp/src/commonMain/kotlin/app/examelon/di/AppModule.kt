@@ -7,7 +7,6 @@ import app.examelon.ads.AdNetwork
 import app.examelon.ads.AdPolicy
 import app.examelon.ads.AppAds
 import app.examelon.ads.Entitlements
-import app.examelon.ads.NoEntitlements
 import app.examelon.ads.createAdNetwork
 import app.examelon.ads.currentAdPlatform
 import app.examelon.auth.AuthRepository
@@ -18,6 +17,11 @@ import app.examelon.auth.SupabaseAuthRepository
 import app.examelon.auth.SupabaseSessionRepository
 import app.examelon.auth.createSupabase
 import app.examelon.core.ApiClient
+import app.examelon.plan.PlanApi
+import app.examelon.plan.PlanBackend
+import app.examelon.plan.PlanRepository
+import app.examelon.plan.PlanViewModel
+import app.examelon.plan.ServerEntitlements
 import app.examelon.listening.ListeningApi
 import app.examelon.listening.ListeningBackend
 import app.examelon.listening.ListeningViewModel
@@ -58,15 +62,18 @@ fun appModule(store: KeyValueStore) = module {
     single<ExerciseBackend> { ExerciseApi(get()) }
     single { SettingsStorage(get()) }
 
-    // Ads: the rules are in AppAds (all platforms off), the network is the platform's SDK, premium will replace NoEntitlements.
+    // Ads: the rules are in AppAds (all platforms off), the network is the platform's SDK, a premium plan from the server turns them off.
     val now = { kotlin.time.Clock.System.now().toEpochMilliseconds() }
     single { AdHistory(get(), now) }
-    single<Entitlements> { NoEntitlements }
+    single<PlanBackend> { PlanApi(get()) }
+    single { PlanRepository(get()) }
+    single<Entitlements> { ServerEntitlements(get()) }
     single<AdNetwork> { createAdNetwork() }
     single { AdManager(AdPolicy(AppAds, currentAdPlatform, get(), now), get(), get(), get()) }
 
     viewModel { AuthViewModel(get()) }
     viewModel { SessionViewModel(get()) }
+    viewModel { PlanViewModel(get()) }
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
     viewModel { SpeakingViewModel(get()) }

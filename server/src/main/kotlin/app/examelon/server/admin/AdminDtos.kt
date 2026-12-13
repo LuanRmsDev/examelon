@@ -198,3 +198,22 @@ data class ExerciseSetEditDto(
     val exams: List<String>, val instructions: String, val passage: String?, val timeLimitSec: Int?,
     val items: List<app.examelon.server.exercises.ItemFields>, val status: String,
 )
+
+/** One learner's plan as the dashboard shows it. `plan` is `free` when there is no record or it has ended. */
+@Serializable
+data class PlanAdminDto(
+    val userId: String,
+    val plan: String,
+    val source: String?,
+    val status: String?,
+    val endsAt: String?,
+    val note: String?,
+    val updatedAt: String?,
+)
+
+@Serializable
+data class PlanOverviewDto(val total: Int, val activeNow: Int, val recent: List<PlanAdminDto>)
+
+/** `PUT /plans/{userId}`: [days] empty means premium with no end. */
+@Serializable
+data class GrantRequest(val days: Int? = null, val note: String? = null)

@@ -1,8 +1,8 @@
 # 14 — Plans, limits, placement test and progress (plan)
 
-Status: **plan, nothing built, 2026-12-12.** Written to be read before the first line of code. The owner answered every open question on 2026-12-12 (listed under "Decisions already fixed"); nothing is left to decide before step 1.
+Status: **plan, step 2 (plans and entitlements) built, 2026-12-12**: `subscriptions` table, `GET /v1/me/plan`, the dashboard "Plans and premium" page, the app's plan state and the Profile row. Steps 3 onward are not built. Written to be read before the first line of code. The owner answered every open question on 2026-12-12 (listed under "Decisions already fixed"); nothing is left to decide before step 1.
 
-Requirement ids: this plan fills `ONB-06` (diagnostic), `PRG-02`, `PRG-09`, `PRG-12`, `PRG-13`, `ACC-02`, `ACC-03`, `ACC-04`, `ACC-05`, `ACC-01` (deletion), and proposes new ids at the end.
+Requirement ids: this plan fills `ONB-06` (diagnostic), `PRG-02`, `PRG-09`, `PRG-12`, `PRG-13`, `ACC-02`, `ACC-03`, `ACC-04`, `ACC-05`, `ACC-01` (deletion), and adds new ids (`ACC-07`…`ACC-11`, `ONB-11`, `PRG-14`, now in `docs/03`).
 
 ## What the owner asked for
 
@@ -157,7 +157,7 @@ Steps 2–4 can ship before payments and change nothing visible for users beyond
 | 7 Tests | Route tests with 401, validation, limits and the rate limit; **a concurrency test for the counter**; webhook tests (bad signature, replay); `LevelEstimator` unit tests; ViewModel tests. |
 | 8 Pull request | Per step above, with what was not tested and what the owner must do. |
 
-## Proposed requirement ids (add to `docs/03` when approved)
+## New requirement ids (added to `docs/03`)
 
 - `ACC-07` Plan limits table: tests per day, speech-processed attempts per day, placement test count, per plan.
 - `ACC-08` The server enforces every limit; the app shows usage and what resets when.
