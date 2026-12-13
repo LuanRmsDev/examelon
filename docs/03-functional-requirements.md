@@ -37,6 +37,7 @@ The product is split into **modules** so it is easy to build and so new exercise
 | ONB-08 | Microphone permission and test, with a clear explanation of why recordings are needed and how they are stored. | P1 |
 | ONB-09 | Activity and performance history in the profile. | P1 |
 | ONB-10 | Daily time available and preferred practice time (used by the study plan and reminders). | P2 |
+| ONB-11 | The placement test is offered on Home until it has been taken once, then only from Profile. A free learner can take it once; a premium learner any number of times. | P4 |
 
 **Decision:** the app does not ask which language the user wants to study, because English is the only target language. The data model keeps a `target_language` field that defaults to `en` so other languages can be added later.
 
@@ -164,6 +165,7 @@ The user needs to see whether they are really improving.
 | PRG-11 | **Evolution by test type.** For every task type the user has practiced (for example "Listen and Repeat" or "Write an Essay"), show over time: score or accuracy trend, number of attempts, average and best score, average time, date last practiced, and recurring mistakes. When a target exam is set, also show the exam's own name for that task (for example PTE "Repeat Sentence"), and list the exam's task types the user has not practiced yet. | P1 |
 | PRG-12 | **Current English level in each skill.** Show the current CEFR level (A1–C2) for each skill — Listening, Speaking, Reading, Writing, Grammar and Vocabulary — and an overall level. Each level shows its status (Not assessed, Provisional, Established, Needs update), progress toward the next level, a confidence indicator, the date of the last update and, while provisional, how many more exercises are needed to confirm it. The minimum evidence follows market placement tests. Rules: [05-scoring-and-feedback.md](05-scoring-and-feedback.md#current-level-classification). | P1 |
 | PRG-13 | **Level history.** A timeline of level changes, overall and per skill, with the date of each change. | P1 |
+| PRG-14 | **Test results and a progress graph.** The results of the tests a learner took (placement now, mock tests later) with the level in each skill, and a graph of how the overall and per-skill level changed, reachable from Profile. Practice scores are not kept. | P4 |
 
 ## TUT — AI tutor
 
@@ -211,6 +213,11 @@ The user needs to see whether they are really improving.
 | ACC-04 | Payments with Google Play Billing, App Store in-app purchase and card on the web. | P4 |
 | ACC-05 | Premium content. | P4 |
 | ACC-06 | A plan for schools and teachers: classes, assignments, student progress. | Later |
+| ACC-07 | Plan limits per plan: tests per day, practice exercises per day, placement tests in total. Free: 1 test a day, 30 practice exercises a day, 1 placement test. Premium: no caps. The day resets at 00:00 UTC. | P4 |
+| ACC-08 | The server enforces every limit and the app shows the usage and when it resets. A limit applies when something starts, never in the middle of a test or a recording. | P4 |
+| ACC-09 | An administrator can give or remove premium by hand (support, gifts, testing), with an audit entry. | P4 |
+| ACC-10 | Restore purchases, and a subscription valid on every platform of the same account. | P4 |
+| ACC-11 | Rewarded ads give a free learner extra practice attempts (mobile only). | P4+ |
 
 ## CMS — Content management (admin)
 
