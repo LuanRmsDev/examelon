@@ -38,7 +38,6 @@ import app.examelon.exercises.ExerciseScreen
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.speaking.SpeakingHistoryScreen
 import app.examelon.speaking.SpeakingScreen
-import app.examelon.listening.listeningExamCodes
 import app.examelon.screens.AppShell
 import app.examelon.screens.Goal
 import app.examelon.screens.HomeScreen
@@ -104,10 +103,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
             )
         }
         tab<TestsRoute>(nav, Tab.Tests) {
-            TestsScreen(targetExam = null, onOpenExam = { name ->
-                val codes = listeningExamCodes(name)
-                if (codes != null) nav.navigate(ListeningRoute(codes, "$name · Listening")) else nav.comingSoon("The $name mock test")
-            })
+            // Mock tests are not built yet, so a test card says so instead of opening a practice feature.
+            TestsScreen(targetExam = null, onOpenExam = { name -> nav.comingSoon("The $name mock test") })
         }
         tab<PracticeRoute>(nav, Tab.Practice) {
             PracticeScreen(onOpen = {
