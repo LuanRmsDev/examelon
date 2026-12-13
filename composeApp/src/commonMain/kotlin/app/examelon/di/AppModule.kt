@@ -17,6 +17,8 @@ import app.examelon.auth.SupabaseAuthRepository
 import app.examelon.auth.SupabaseSessionRepository
 import app.examelon.auth.createSupabase
 import app.examelon.core.ApiClient
+import app.examelon.billing.NoPurchases
+import app.examelon.billing.Purchases
 import app.examelon.placement.PlacementApi
 import app.examelon.placement.PlacementBackend
 import app.examelon.placement.PlacementViewModel
@@ -76,6 +78,8 @@ fun appModule(store: KeyValueStore) = module {
     single<ProgressBackend> { ProgressApi(get()) }
     single { ProgressRepository(get()) }
     single<PlacementBackend> { PlacementApi(get()) }
+    // Buying Premium: nothing yet, until the payment provider is set up (docs/engineering/payments.md).
+    single<Purchases> { NoPurchases }
     single { PlanRepository(get()) }
     single<Entitlements> { ServerEntitlements(get()) }
     single<AdNetwork> { createAdNetwork() }

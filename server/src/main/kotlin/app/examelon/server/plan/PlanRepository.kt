@@ -12,6 +12,8 @@ data class StoredSubscription(
     val currentPeriodEnd: Instant?,
     val note: String?,
     val updatedAt: Instant,
+    /** From the payment provider: when it says the change happened. `null` for a grant by hand. */
+    val providerEventAt: Instant? = null,
 )
 
 /** What [PlanService] needs from storage. A fake stands in for it in tests. */

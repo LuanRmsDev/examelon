@@ -17,14 +17,14 @@ class JdbcPlanRepository(private val dataSource: DataSource) : PlanRepository {
     override fun save(subscription: StoredSubscription) {
         dataSource.connection.use { conn ->
             val updated = conn.prepareStatement(
-                "UPDATE subscriptions SET plan = ?, source = ?, status = ?, current_period_end = ?, note = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?",
+                "UPDATE subscriptions SET plan = ?, source = ?, status = ?, current_period_end = ?, note = ?, provider_event_at = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?",
             ).use { st ->
                 bind(st, subscription)
                 st.executeUpdate()
             }
             if (updated == 0) {
                 conn.prepareStatement(
-                    "INSERT INTO subscriptions (plan, source, status, current_period_end, note, user_id) VALUES (?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO subscriptions (plan, source, status, current_period_end, note, provider_event_at, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 ).use { st ->
                     bind(st, subscription)
                     st.executeUpdate()
@@ -57,7 +57,8 @@ class JdbcPlanRepository(private val dataSource: DataSource) : PlanRepository {
         st.setString(3, s.status)
         st.setTimestamp(4, s.currentPeriodEnd?.let { Timestamp.from(it) })
         st.setString(5, s.note)
-        st.setString(6, s.userId)
+        st.setTimestamp(6, s.providerEventAt?.let { Timestamp.from(it) })
+        st.setString(7, s.userId)
     }
 
     private fun row(rs: ResultSet) = StoredSubscription(
@@ -68,9 +69,10 @@ class JdbcPlanRepository(private val dataSource: DataSource) : PlanRepository {
         currentPeriodEnd = rs.getTimestamp("current_period_end")?.toInstant(),
         note = rs.getString("note"),
         updatedAt = rs.getTimestamp("updated_at").toInstant(),
+        providerEventAt = rs.getTimestamp("provider_event_at")?.toInstant(),
     )
 
     private companion object {
-        const val COLUMNS = "user_id, plan, source, status, current_period_end, note, updated_at"
+        const val COLUMNS = "user_id, plan, source, status, current_period_end, note, updated_at, provider_event_at"
     }
 }

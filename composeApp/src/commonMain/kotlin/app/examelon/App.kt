@@ -24,6 +24,7 @@ import app.examelon.auth.AuthScreen
 import app.examelon.auth.SessionState
 import app.examelon.auth.SessionViewModel
 import app.examelon.navigation.SignedInActions
+import app.examelon.billing.Purchases
 import app.examelon.plan.PlanIntent
 import app.examelon.plan.PlanViewModel
 import app.examelon.progress.ProgressIntent
@@ -35,6 +36,7 @@ import app.examelon.ui.components.ExamelonMark
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.ExamelonTheme
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -44,6 +46,7 @@ fun App() {
     val session = koinViewModel<SessionViewModel>()
     val planModel = koinViewModel<PlanViewModel>()
     val progressModel = koinViewModel<ProgressViewModel>()
+    val purchases = koinInject<Purchases>()
     val settings by settingsModel.state.collectAsStateWithLifecycle()
     val sessionState by session.state.collectAsStateWithLifecycle()
     val plan by planModel.state.collectAsStateWithLifecycle()
@@ -76,6 +79,7 @@ fun App() {
                             onSettings = settingsModel::onIntent,
                             onLogOut = session::signOut,
                             onDeleteAccount = session::deleteAccount,
+                            purchases = purchases,
                             onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
                             onRefreshAccount = {
                                 planModel.onIntent(PlanIntent.Load)

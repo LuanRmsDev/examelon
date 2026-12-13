@@ -22,6 +22,8 @@ The server reads plain environment variables. In production CI writes them to `~
 | `R2_ACCOUNT_ID` | variable | dashboard, loader | Cloudflare → R2 → overview → Account ID |
 | `R2_BUCKET` | variable | dashboard, loader | Bucket name: lowercase letters, digits, hyphens only (anything else is refused) |
 | `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | **secrets** | dashboard, loader | R2 API token (below). Shown once |
+| `REVENUECAT_WEBHOOK_SECRET` | **secret**, optional | payments | A long random string (24 characters or more) that you also type into RevenueCat as the webhook's Authorization header, `Bearer <the string>`. Without it the webhook does not exist. See `payments.md` |
+| `REVENUECAT_ENTITLEMENT` | variable, optional | payments | The entitlement id in RevenueCat that means Premium. Defaults to `premium` |
 
 Rules the server enforces at startup:
 - `DATABASE_URL` and `R2_PUBLIC_BASE_URL` go together. Neither set: bundled clips. Both set: database and CDN.

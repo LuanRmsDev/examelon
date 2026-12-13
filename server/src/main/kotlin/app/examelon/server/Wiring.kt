@@ -25,6 +25,9 @@ import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.billing.BillingConfig
+import app.examelon.server.billing.BillingEventStore
+import app.examelon.server.db.JdbcBillingEventStore
 import app.examelon.server.db.JdbcPlacementRepository
 import app.examelon.server.db.JdbcResultsRepository
 import app.examelon.server.placement.InMemoryPlacementRepository
@@ -59,6 +62,9 @@ class Wiring(
     val usage: UsageRepository = InMemoryUsageRepository(),
     /** Test results and levels: in the database in production, in memory when there is none. */
     val results: ResultsRepository = InMemoryResultsRepository(),
+    /** The payment webhook: null (off) unless `REVENUECAT_WEBHOOK_SECRET` is set. */
+    val billing: BillingConfig? = null,
+    val billingEvents: BillingEventStore? = null,
     /** Open placement tests. */
     val placement: PlacementRepository = InMemoryPlacementRepository(),
 ) {
@@ -88,7 +94,13 @@ class Wiring(
             val speaking = JdbcSpeakingRepository(db)
             val exercises = JdbcExerciseRepository(db)
             val plans = JdbcPlanRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn, JdbcUsageRepository(db), JdbcResultsRepository(db), JdbcPlacementRepository(db))
+            val billing = BillingConfig.fromEnv()
+            if (billing == null) log.info("REVENUECAT_WEBHOOK_SECRET is not set: the payment webhook is off") else log.info("The payment webhook is on at /v1/billing/revenuecat")
+            return Wiring(
+                catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn,
+                usage = JdbcUsageRepository(db), results = JdbcResultsRepository(db), billing = billing, billingEvents = JdbcBillingEventStore(db),
+                placement = JdbcPlacementRepository(db),
+            )
         }
 
         private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository, plans: PlanRepository): AdminDeps? {

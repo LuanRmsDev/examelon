@@ -124,6 +124,9 @@ jobs:
           # Optional: lets a script load listening content (hash of the token, never the token).
           LISTENING_IMPORT_TOKEN_SHA256: ${{ secrets.LISTENING_IMPORT_TOKEN_SHA256 }}
           LISTENING_IMPORT_TOKEN_EXPIRES: ${{ vars.LISTENING_IMPORT_TOKEN_EXPIRES }}
+          # Optional: the payment provider's webhook (docs/engineering/payments.md). Off unless the secret is set.
+          REVENUECAT_WEBHOOK_SECRET: ${{ secrets.REVENUECAT_WEBHOOK_SECRET }}
+          REVENUECAT_ENTITLEMENT: ${{ vars.REVENUECAT_ENTITLEMENT }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
@@ -144,7 +147,7 @@ jobs:
           fi
           umask 077
           : > server.env
-          for name in API_DOMAIN SUPABASE_URL CORS_ORIGINS DATABASE_URL DATABASE_USER DATABASE_PASSWORD R2_PUBLIC_BASE_URL ADMIN_EMAILS SUPABASE_ANON_KEY R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY LISTENING_IMPORT_TOKEN_SHA256 LISTENING_IMPORT_TOKEN_EXPIRES; do
+          for name in API_DOMAIN SUPABASE_URL CORS_ORIGINS DATABASE_URL DATABASE_USER DATABASE_PASSWORD R2_PUBLIC_BASE_URL ADMIN_EMAILS SUPABASE_ANON_KEY R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY LISTENING_IMPORT_TOKEN_SHA256 LISTENING_IMPORT_TOKEN_EXPIRES REVENUECAT_WEBHOOK_SECRET REVENUECAT_ENTITLEMENT; do
             value="${!name:-}"
             [ -z "$value" ] && continue
             case "$value" in

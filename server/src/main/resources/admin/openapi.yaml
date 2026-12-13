@@ -35,6 +35,8 @@ tags:
     description: What the signed-in learner's plan allows
   - name: Placement
     description: 'The placement test, built and scored on the server'
+  - name: Billing
+    description: The payment provider's webhook
   - name: Progress
     description: The learner's level, its history and their test results
   - name: Admin plans
@@ -1112,6 +1114,22 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/billing/revenuecat:
+    post:
+      tags: [Billing]
+      summary: The payment provider's webhook (RevenueCat)
+      description: 'A **public route** for the provider, not for the apps. It exists only when `REVENUECAT_WEBHOOK_SECRET` is set. The call must carry `Authorization: Bearer <secret>` (constant-time check). The body is at most 64 KiB. Each event id is applied once; events for other entitlements or users that are not Supabase ids are accepted and ignored so the provider stops retrying. A purchase becomes the learner''s Premium row; an event older than the last applied one is ignored.'
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, description: 'RevenueCat webhook body: `{ api_version, event: { id, type, app_user_id, entitlement_ids, event_timestamp_ms, expiration_at_ms, store } }`' } } }
+      responses:
+        '200': { description: Applied, ignored or already applied }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
 
   /v1/me/progress:

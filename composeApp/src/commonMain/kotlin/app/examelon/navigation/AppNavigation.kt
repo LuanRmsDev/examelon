@@ -34,6 +34,9 @@ import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
 import app.examelon.listening.ListeningScreen
+import app.examelon.billing.PaywallScreen
+import app.examelon.billing.NoPurchases
+import app.examelon.billing.Purchases
 import app.examelon.placement.PlacementScreen
 import app.examelon.plan.PlanState
 import app.examelon.progress.ProgressScreen
@@ -72,6 +75,8 @@ class SignedInActions(
     val onRetryPlan: () -> Unit = {},
     /** Ask the server again for the plan and the level (a screen opened, or a test was finished). */
     val onRefreshAccount: () -> Unit = {},
+    /** Buying Premium; nothing can be bought until the payment provider is set up. */
+    val purchases: Purchases = NoPurchases,
 )
 
 /**
@@ -145,7 +150,7 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 progress = progress,
                 onOpenProgress = { nav.navigate(ProgressRoute) },
                 onOpenPlacement = { nav.navigate(PlacementRoute) },
-                onOpenPremium = { nav.comingSoon("Premium") },
+                onOpenPremium = { nav.navigate(PaywallRoute) },
                 onLogOut = actions.onLogOut,
                 onDeleteAccount = actions.onDeleteAccount,
             )
@@ -165,6 +170,7 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
         flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
         flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
         flow<PlacementRoute> { PlacementScreen(onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() }) }
+        flow<PaywallRoute> { PaywallScreen(plan, actions.purchases, onBack = { nav.popBackStack() }) }
         flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }) }
         flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 

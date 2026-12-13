@@ -76,7 +76,7 @@ fun ProfileScreen(
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Plan")
-                PlanRow(plan, onRetryPlan)
+                PlanRow(plan, onRetryPlan, onOpenPremium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your level")
@@ -187,11 +187,11 @@ private fun ProfileWidePreview() = WideScreen {
 
 /** The learner's plan, as the server last said it. A failed check can be tried again by tapping the row. */
 @Composable
-private fun PlanRow(plan: PlanState, onRetry: () -> Unit) {
+private fun PlanRow(plan: PlanState, onRetry: () -> Unit, onOpenPremium: () -> Unit) {
     val current = plan.plan
     ListGroup(listOf("Your plan")) { label ->
         when {
-            current != null -> ListRow(label, value = planName(current), description = planDescription(current))
+            current != null -> ListRow(label, value = planName(current), description = planDescription(current), onClick = onOpenPremium)
             plan.failed -> ListRow(label, value = "Could not check", description = "Tap to try again", onClick = onRetry)
             else -> ListRow(label, value = "Checking\u2026")
         }

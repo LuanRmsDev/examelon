@@ -10,6 +10,10 @@ import app.examelon.server.exercises.exerciseRoutes
 import app.examelon.server.limits.UsageRepository
 import app.examelon.server.limits.UsageService
 import app.examelon.server.plan.NoPlans
+import app.examelon.server.billing.BillingConfig
+import app.examelon.server.billing.BillingEventStore
+import app.examelon.server.billing.BillingService
+import app.examelon.server.billing.billingRoutes
 import app.examelon.server.placement.PlacementRepository
 import app.examelon.server.placement.PlacementService
 import app.examelon.server.placement.placementRoutes
@@ -78,7 +82,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -97,6 +101,9 @@ fun Application.module(
     plans: PlanRepository? = null,
     /** Daily counters for the free plan's limits; null turns the limits off (tests that are about something else). */
     usage: UsageRepository? = null,
+    /** The payment webhook's settings and storage; null switches the webhook off (it does not exist then). */
+    billing: BillingConfig? = null,
+    billingEvents: BillingEventStore? = null,
     /** Open placement tests; null when there is no database (the test is then not offered). */
     placementSessions: PlacementRepository? = null,
     /** Test results and levels; null when there is no database. */
@@ -193,6 +200,7 @@ fun Application.module(
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
             val resultsService = results?.let { ResultsService(it) }
             planRoutes(planService, limits, usageService, resultsService)
+            if (billing != null && billingEvents != null && plans != null) billingRoutes(BillingService(plans, billingEvents, billing.entitlement), billing)
             if (resultsService != null) resultsRoutes(resultsService, limits)
             if (resultsService != null && exercises != null && exerciseService != null && placementSessions != null) {
                 placementRoutes(PlacementService(exercises, exerciseService, placementSessions, resultsService, planService, usageService), limits)
