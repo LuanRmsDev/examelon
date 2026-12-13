@@ -28,6 +28,8 @@ data class PlanResponse(
     val limits: PlanLimits,
     /** What a free learner has used today; `null` for premium, which is not counted. */
     val usage: PlanUsage? = null,
+    /** How many placement tests the learner has taken. Home shows the placement card only while this is 0. */
+    val placementsTaken: Int = 0,
 )
 
 /** What has been used since 00:00 UTC. [resetsAt] is when the counters start again (ISO-8601). */

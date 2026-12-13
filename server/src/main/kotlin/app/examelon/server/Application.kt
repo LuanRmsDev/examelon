@@ -10,6 +10,9 @@ import app.examelon.server.exercises.exerciseRoutes
 import app.examelon.server.limits.UsageRepository
 import app.examelon.server.limits.UsageService
 import app.examelon.server.plan.NoPlans
+import app.examelon.server.results.ResultsRepository
+import app.examelon.server.results.ResultsService
+import app.examelon.server.results.resultsRoutes
 import app.examelon.server.plan.PlanRepository
 import app.examelon.server.plan.PlanService
 import app.examelon.server.plan.planRoutes
@@ -71,7 +74,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -90,6 +93,8 @@ fun Application.module(
     plans: PlanRepository? = null,
     /** Daily counters for the free plan's limits; null turns the limits off (tests that are about something else). */
     usage: UsageRepository? = null,
+    /** Test results and levels; null when there is no database. */
+    results: ResultsRepository? = null,
     /** Where the recordings are served from; needed with [listening]. */
     cdnBaseUrl: String? = null,
     /** Per-account limits on the endpoints that cost something. */
@@ -178,7 +183,9 @@ fun Application.module(
             if (exercises != null) exerciseRoutes(ExerciseService(exercises, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }, recordAttempts = recordAttempts), limits, usageService)
             if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots, recordAttempts = recordAttempts), limits, usageService)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
-            planRoutes(planService, limits, usageService)
+            val resultsService = results?.let { ResultsService(it) }
+            planRoutes(planService, limits, usageService, resultsService)
+            if (resultsService != null) resultsRoutes(resultsService, limits)
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser

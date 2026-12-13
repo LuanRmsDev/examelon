@@ -33,6 +33,8 @@ tags:
     description: Manage, import, publish and retire exercise sets
   - name: Plans
     description: What the signed-in learner's plan allows
+  - name: Progress
+    description: The learner's level, its history and their test results
   - name: Admin plans
     description: See who is premium and give or remove premium by hand
   - name: Admin speaking
@@ -1079,6 +1081,17 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
 
+  /v1/me/progress:
+    get:
+      tags: [Progress]
+      summary: The signed-in learner's level, its history and their test results
+      description: 'Estimates from tests only (never an official score). Only the learner''s own data; never cached. Answers are not stored, only the outcome of each test.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The progress, content: { application/json: { schema: { $ref: '#/components/schemas/ProgressResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
   /admin/api/plans:
     get:
       tags: [Admin plans]
@@ -1357,6 +1370,38 @@ components:
         renewsAt: { type: string, format: date-time, nullable: true }
         limits: { $ref: '#/components/schemas/PlanLimits' }
         usage: { $ref: '#/components/schemas/PlanUsage', nullable: true, description: What a free learner has used today; absent for premium. }
+        placementsTaken: { type: integer, description: How many placement tests the learner has taken }
+    SkillLevel:
+      type: object
+      required: [skill, cefr, score]
+      properties:
+        skill: { type: string, description: 'overall, listening, reading, speaking, writing, grammar or vocabulary' }
+        cefr: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        score: { type: integer, minimum: 0, maximum: 100, description: Examelon's internal scale }
+    TestResult:
+      type: object
+      required: [id, kind, takenAt, overall, skills]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [placement, mock] }
+        takenAt: { type: string, format: date-time }
+        overall: { $ref: '#/components/schemas/SkillLevel' }
+        skills: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
+        durationSec: { type: integer }
+    LevelSnapshot:
+      type: object
+      required: [changedAt, overall, skills]
+      properties:
+        changedAt: { type: string, format: date-time }
+        overall: { $ref: '#/components/schemas/SkillLevel' }
+        skills: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
+    ProgressResponse:
+      type: object
+      properties:
+        current: { $ref: '#/components/schemas/LevelSnapshot', nullable: true }
+        history: { type: array, description: Oldest first, items: { $ref: '#/components/schemas/LevelSnapshot' } }
+        results: { type: array, description: Newest first, items: { $ref: '#/components/schemas/TestResult' } }
+        placementsTaken: { type: integer }
     PlanUsage:
       type: object
       required: [practiceToday, testsToday, resetsAt]

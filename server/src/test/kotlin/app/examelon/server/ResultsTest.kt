@@ -1,0 +1,160 @@
+package app.examelon.server
+
+import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.Database
+import app.examelon.server.db.JdbcResultsRepository
+import app.examelon.server.results.ResultsService
+import app.examelon.shared.api.PlanResponse
+import app.examelon.shared.api.ProgressResponse
+import app.examelon.shared.api.TestKinds
+import app.examelon.shared.level.Cefr
+import app.examelon.shared.level.Evidence
+import com.auth0.jwk.Jwk
+import com.auth0.jwk.JwkProvider
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.get
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.testing.testApplication
+import kotlinx.serialization.json.Json
+import java.math.BigInteger
+import java.security.KeyPairGenerator
+import java.security.interfaces.ECPrivateKey
+import java.security.interfaces.ECPublicKey
+import java.security.spec.ECGenParameterSpec
+import java.time.Instant
+import java.util.Base64
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class ResultsTest {
+    private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+    private val publicKey = keyPair.public as ECPublicKey
+    private val privateKey = keyPair.private as ECPrivateKey
+    private val issuer = "https://test-project.supabase.co/auth/v1"
+    private val jwkProvider = JwkProvider {
+        Jwk.fromValues(mapOf("kid" to "k", "kty" to "EC", "alg" to "ES256", "use" to "sig", "crv" to "P-256", "x" to b64(publicKey.w.affineX), "y" to b64(publicKey.w.affineY)))
+    }
+    private val json = Json { ignoreUnknownKeys = true }
+    private val db = Database.dataSource("jdbc:h2:mem:${java.util.UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null).also { Database.migrate(it) }
+    private val repository = JdbcResultsRepository(db)
+
+    private var clock = Instant.parse("2026-12-12T12:00:00Z")
+    private var ids = 0
+    private val service = ResultsService(repository, now = { clock }, newId = { "id-${ids++}" })
+
+    private fun token(subject: String): String = JWT.create()
+        .withKeyId("k").withIssuer(issuer).withAudience("authenticated").withSubject(subject)
+        .withExpiresAt(Instant.now().plusSeconds(3600)).sign(Algorithm.ECDSA256(publicKey, privateKey))
+
+    /** Evidence for a ladder test: [passed] levels mastered from A2 up. */
+    private fun ladder(vararg passed: Pair<String, Int>): Map<String, List<Evidence>> = passed.associate { (skill, n) ->
+        skill to listOf(Cefr.A2, Cefr.B1, Cefr.B2, Cefr.C1).mapIndexed { i, level -> Evidence(level, if (i < n) 3.0 else 0.0, 3.0) }
+    }
+
+    @Test
+    fun theFirstTestSetsTheLevelAndWritesOneSnapshot() {
+        val result = service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3, "grammar" to 2, "listening" to 3), 600)!!
+        assertEquals("B2", result.skills.single { it.skill == "reading" }.cefr)
+        assertEquals("B1", result.skills.single { it.skill == "grammar" }.cefr)
+        assertEquals("B2", result.overall.cefr, "overall averages the core skills; grammar is not in it")
+        val progress = service.progress("u1")
+        assertEquals(1, progress.history.size)
+        assertEquals("B2", progress.current!!.overall.cefr)
+        assertEquals(1, progress.placementsTaken)
+        assertEquals(600, progress.results.single().durationSec)
+    }
+
+    @Test
+    fun aLaterTestMovesALevelByOneStepAtMost() {
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2
+        clock = clock.plusSeconds(86_400)
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 4), 0) // measures C1
+        val progress = service.progress("u1")
+        assertEquals("B1", progress.current!!.skills.single { it.skill == "reading" }.cefr, "A2 to C1 is capped to one step")
+        assertEquals(2, progress.history.size)
+        assertEquals(2, progress.results.size)
+        assertEquals("C1", progress.results.first().skills.single().cefr, "the result itself is what was measured")
+    }
+
+    @Test
+    fun noNewSnapshotWhenNothingChanged() {
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        assertEquals(1, service.progress("u1").history.size)
+        assertEquals(2, service.progress("u1").results.size)
+    }
+
+    @Test
+    fun aSkillTheNewTestDidNotMeasureKeepsItsLevel() {
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3, "grammar" to 3), 0)
+        clock = clock.plusSeconds(60)
+        service.record("u1", TestKinds.MOCK, ladder("reading" to 3), 0)
+        val grammar = service.progress("u1").current!!.skills.singleOrNull { it.skill == "grammar" }
+        assertNotNull(grammar)
+    }
+
+    @Test
+    fun nothingToMeasureSavesNothing() {
+        assertNull(service.record("u1", TestKinds.PLACEMENT, emptyMap(), 0))
+        assertNull(service.progress("u1").current)
+        assertEquals(0, service.progress("u1").placementsTaken)
+    }
+
+    @Test
+    fun learnersDoNotSeeEachOther() {
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        assertTrue(service.progress("u2").results.isEmpty())
+        assertEquals(0, service.placementsTaken("u2"))
+    }
+
+    @Test
+    fun theDatabaseRefusesAnUnknownKindOrLevel() {
+        db.connection.use { c ->
+            val bad = listOf(
+                "INSERT INTO test_results VALUES ('a','u','exam',CURRENT_TIMESTAMP,'B1',50,'[]',0)",
+                "INSERT INTO test_results VALUES ('b','u','mock',CURRENT_TIMESTAMP,'D9',50,'[]',0)",
+                "INSERT INTO test_results VALUES ('c','u','mock',CURRENT_TIMESTAMP,'B1',500,'[]',0)",
+                "INSERT INTO level_snapshots VALUES ('d','u',CURRENT_TIMESTAMP,'X1',50,'[]')",
+            )
+            for (sql in bad) kotlin.test.assertFailsWith<java.sql.SQLException>(sql) { c.createStatement().execute(sql) }
+        }
+    }
+
+    @Test
+    fun theProgressEndpointNeedsAnAccountReturnsOnlyOwnDataAndIsNotCached() = testApplication {
+        service.record("alice", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        application {
+            module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), results = repository)
+        }
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me/progress").status)
+        val alice = client.get("/v1/me/progress") { bearerAuth(token("alice")) }
+        assertEquals(HttpStatusCode.OK, alice.status)
+        assertEquals("private, no-store", alice.headers[HttpHeaders.CacheControl])
+        assertEquals("B2", json.decodeFromString<ProgressResponse>(alice.bodyAsText()).current!!.overall.cefr)
+        val bob = json.decodeFromString<ProgressResponse>(client.get("/v1/me/progress") { bearerAuth(token("bob")) }.bodyAsText())
+        assertNull(bob.current)
+        assertTrue(bob.results.isEmpty())
+    }
+
+    @Test
+    fun thePlanSaysHowManyPlacementTestsWereTaken() = testApplication {
+        service.record("alice", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), results = repository) }
+        val alice = json.decodeFromString<PlanResponse>(client.get("/v1/me/plan") { bearerAuth(token("alice")) }.bodyAsText())
+        assertEquals(1, alice.placementsTaken)
+        val bob = json.decodeFromString<PlanResponse>(client.get("/v1/me/plan") { bearerAuth(token("bob")) }.bodyAsText())
+        assertEquals(0, bob.placementsTaken)
+    }
+
+    private fun b64(n: BigInteger): String {
+        val bytes = n.toByteArray().let { if (it.size > 32) it.copyOfRange(it.size - 32, it.size) else it }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32 - bytes.size) + bytes)
+    }
+}
