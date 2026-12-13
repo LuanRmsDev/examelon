@@ -1,24 +1,18 @@
 package app.examelon.listening
 
 import app.examelon.ui.components.ErrorScreen
-import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -30,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.examelon.audio.rememberAudioPlayer
 import app.examelon.shared.api.ListeningEngine
@@ -120,40 +113,38 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
         LoadingScreen(if (state.stage == Stage.LOADING) onBack else null)
         return
     }
-    Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 560.dp).fillMaxSize()) {
-            if (inExam && session != null) {
-                val left = session.remainingSec ?: 0
-                ExamHeader(
-                    title = session.part.title,
-                    subtitle = session.test.summary.title,
-                    time = formatClock(left),
-                    total = session.totalQuestions,
-                    done = session.answeredCount,
-                    timerLow = left < 300,
-                )
-            }
-            Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
-                verticalArrangement = Arrangement.spacedBy(Space.s6),
-            ) {
-                when (state.stage) {
-                    Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> Unit // drawn full screen above
-                    Stage.LIST_FAILED, Stage.START_FAILED, Stage.SUBMIT_FAILED -> Unit // drawn full screen above
-                    Stage.LIST -> TestList(state, title, onBack, onIntent)
-                    Stage.RUNNING -> if (session != null) Running(state, session, playing, onIntent)
-                    Stage.RESULT -> state.result?.let { Result(state, it, onIntent) }
-                }
-            }
+    val leave = { onIntent(ListeningIntent.LeaveTest) }
+    when (state.stage) {
+        Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> Unit // drawn full screen above
+        Stage.LIST_FAILED, Stage.START_FAILED, Stage.SUBMIT_FAILED -> Unit // drawn full screen above
+        Stage.LIST -> FeatureScaffold(
+            title = title,
+            subtitle = "Practice with recordings and questions in each exam\u2019s format.",
+            onBack = onBack,
+            titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
+        ) { TestList(state, onIntent) }
+        Stage.RUNNING -> if (session != null) {
+            val practice = session.mode == TestMode.PRACTICE
+            FeatureScaffold(
+                title = if (practice) session.test.summary.title else null,
+                onBack = if (practice) leave else null,
+                headerTrailing = { Text("Part ${session.partIndex + 1} of ${session.test.parts.size}", style = Examelon.type.label, color = c.inkMuted) },
+                pinnedHeader = if (inExam) {
+                    {
+                        val left = session.remainingSec ?: 0
+                        ExamHeader(
+                            title = session.part.title,
+                            subtitle = session.test.summary.title,
+                            time = formatClock(left),
+                            total = session.totalQuestions,
+                            done = session.answeredCount,
+                            timerLow = left < 300,
+                        )
+                    }
+                } else null,
+            ) { Running(state, session, playing, onIntent) }
         }
-    }
-}
-
-@Composable
-private fun TopBar(onBack: (() -> Unit)?, trailing: String? = null) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        if (onBack != null) BackAction(onBack) else Box {}
-        if (trailing != null) Text(trailing, style = Examelon.type.label, color = Examelon.colors.inkMuted)
+        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave) { Result(state, it, onIntent) } }
     }
 }
 
@@ -163,14 +154,8 @@ private fun Message(text: String) = Text(text, style = Examelon.type.body, color
 // ───────────────────────────── the list of tests ─────────────────────────────
 
 @Composable
-private fun TestList(state: ListeningState, title: String, onBack: () -> Unit, onIntent: (ListeningIntent) -> Unit) {
+private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
-    TopBar(onBack)
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        Text(title, style = Examelon.type.heading1, color = c.ink)
-        Text("Practice with recordings and questions in each exam’s format.", style = Examelon.type.body, color = c.inkMuted)
-        Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) }
-    }
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         SegmentedControl(listOf("Practice", "Exam mode"), state.mode.ordinal, { onIntent(ListeningIntent.ChangeMode(TestMode.entries[it])) })
         Text(
@@ -208,10 +193,6 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
     val c = Examelon.colors
     val part = session.part
     val practice = session.mode == TestMode.PRACTICE
-    if (practice) {
-        TopBar({ onIntent(ListeningIntent.LeaveTest) }, "Part ${session.partIndex + 1} of ${session.test.parts.size}")
-        Text(session.test.summary.title, style = Examelon.type.heading2, color = c.ink)
-    }
     ExCard(spacing = Space.s3) {
         Text(part.title, style = Examelon.type.heading3, color = c.ink)
         if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
@@ -342,7 +323,6 @@ private fun lineText(s: TranscriptSegment) = if (s.speaker != null) "${s.speaker
 private fun Result(state: ListeningState, result: ListeningResult, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
     val session = state.session
-    TopBar({ onIntent(ListeningIntent.LeaveTest) })
     ExCard(spacing = Space.s2) {
         Text("Your score", style = Examelon.type.label, color = c.brand)
         Text("${result.percent}%", style = Examelon.type.displayL, color = c.ink)

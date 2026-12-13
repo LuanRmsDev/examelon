@@ -2,27 +2,21 @@ package app.examelon.exercises
 
 import app.examelon.ui.components.ErrorScreen
 import androidx.compose.foundation.layout.Box
-import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -30,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -120,30 +115,24 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         )
         return
     }
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
-            verticalArrangement = Arrangement.spacedBy(Space.s6),
-        ) {
-            val inList = state.step == ExerciseStep.CHOOSE
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                BackAction(if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } })
-                state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
-                    Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
-                }
+    val inList = state.step == ExerciseStep.CHOOSE
+    FeatureScaffold(
+        title = kind.label,
+        subtitle = state.skill.subtitle(),
+        onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
+        headerTrailing = {
+            state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
+                Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
             }
-            Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-                Text(kind.label, style = Examelon.type.heading1, color = c.ink)
-                Text(state.skill.subtitle(), style = Examelon.type.body, color = c.inkMuted)
-                Row(Modifier.padding(top = Space.s2)) { SkillChip(kind) }
-            }
-            when (state.step) {
-                ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
-                ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
-                ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
-                ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
-                ExerciseStep.RESULT -> Result(state, onIntent)
-            }
+        },
+        titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(kind) } },
+    ) {
+        when (state.step) {
+            ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
+            ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
+            ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
+            ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
+            ExerciseStep.RESULT -> Result(state, onIntent)
         }
     }
 }
@@ -327,16 +316,45 @@ private fun Result(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
 @Composable
 private fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
     val c = Examelon.colors
-    ExCard(spacing = Space.s2) {
-        Text("$number. ${item.prompt}", style = Examelon.type.heading3, color = c.ink)
-        Text(if (review.correct) "Correct" else if (review.earned > 0) "Partly correct" else "Not quite", style = Examelon.type.label, color = if (review.correct) c.success else c.danger)
-        val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }
-        val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
-        Text(if (written) "Your text: $given" else "Your answer: $given", style = Examelon.type.body, color = c.inkMuted)
-        if (written) Text("Model answer: ${ExerciseAnswers.describeKey(item, review.key)}", style = Examelon.type.body, color = c.ink)
-        else if (!review.correct) Text("Right answer: ${ExerciseAnswers.describeKey(item, review.key)}", style = Examelon.type.body, color = c.ink)
-        review.feedback.forEach { Text("• $it", style = Examelon.type.body, color = c.ink) }
-        Text(review.explanation, style = Examelon.type.body, color = c.inkMuted)
+    val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
+    val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }
+    ExCard(spacing = Space.s4) {
+        // The question and how it went, then one labeled block per part, so each part is told apart by its label and box, not only by its tone.
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+            Text(if (review.correct) "Correct" else if (review.earned > 0) "Partly correct" else "Not quite", style = Examelon.type.label, color = if (review.correct) c.success else c.danger)
+            Text("$number. ${item.prompt}", style = Examelon.type.heading3, color = c.ink)
+        }
+        ReviewSection(if (written) "Your text" else "Your answer") { AnswerBox(given, c.surfaceSunken, c.ink) }
+        if (written) ReviewSection("Model answer") { AnswerBox(ExerciseAnswers.describeKey(item, review.key), c.brandSoft, c.ink) }
+        else if (!review.correct) ReviewSection("Right answer") { AnswerBox(ExerciseAnswers.describeKey(item, review.key), c.brandSoft, c.ink) }
+        if (review.feedback.isNotEmpty()) ReviewSection("Feedback") {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+                review.feedback.forEach {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        Text("\u2022", style = Examelon.type.body, color = c.inkMuted)
+                        Text(it, Modifier.weight(1f), style = Examelon.type.body, color = c.ink)
+                    }
+                }
+            }
+        }
+        if (review.explanation.isNotBlank()) ReviewSection("Explanation") { Text(review.explanation, style = Examelon.type.body, color = c.inkMuted) }
+    }
+}
+
+/** A small label over its content. */
+@Composable
+private fun ReviewSection(label: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+        Text(label, style = Examelon.type.label, color = Examelon.colors.inkMuted)
+        content()
+    }
+}
+
+/** An answer shown apart from the text around it: a tinted box with `radius-md`. */
+@Composable
+private fun AnswerBox(text: String, fill: Color, ink: Color) {
+    Box(Modifier.fillMaxWidth().background(fill, RoundedCornerShape(Radius.md)).padding(Space.s3)) {
+        Text(text, style = Examelon.type.body, color = ink)
     }
 }
 

@@ -32,7 +32,7 @@ fun ErrorScreen(
 ) {
     val c = Examelon.colors
     Box(modifier.fillMaxSize().safeDrawingPadding()) {
-        if (onBack != null) BackAction(onBack, Modifier.align(Alignment.TopStart).padding(Space.s4))
+        if (onBack != null) FeatureBackAction(onBack)
         Column(
             Modifier.align(Alignment.Center).widthIn(max = 420.dp).padding(Space.s6),
             horizontalAlignment = Alignment.CenterHorizontally,

@@ -25,7 +25,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
@@ -39,8 +45,17 @@ import app.examelon.ui.theme.Space
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.mutableStateOf
 
+/** A soft 4dp glow around a field, drawn outside it so layout never shifts. With the 2dp state border it is the one focus or error mark. */
+private fun Modifier.halo(color: Color?, radius: Dp): Modifier =
+    if (color == null) this else drawBehind {
+        val w = 4.dp.toPx()
+        drawRoundRect(color, Offset(-w, -w), Size(size.width + w * 2, size.height + w * 2), CornerRadius(radius.toPx() + w))
+    }
+
 /**
  * Text input: `surface` fill, `border-strong` outline, `radius-md`, 48dp tall.
+ * Focused: a 2dp `brand` border with a `brand-soft` glow. Error: a 2dp `danger` border with a `danger-soft` glow and the message below.
+ * One mark each, so the field never shows two outlines.
  * The label sits above the field, or with [labelInside] it shows as a placeholder and stays the accessible name.
  */
 @Composable
@@ -94,7 +109,7 @@ fun ExTextField(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = SizeTap)
-                        .focusRing(focused, c.focusRing, Radius.md)
+                        .halo(if (error != null) c.dangerSoft else if (focused) c.brandSoft else null, Radius.md)
                         .background(if (enabled) c.surface else c.surfaceSunken, RoundedCornerShape(Radius.md))
                         .border(BorderStroke(if (error != null || focused) 2.dp else 1.dp, borderColor), RoundedCornerShape(Radius.md))
                         .padding(start = Space.s4, end = if (trailing != null) Space.s1 else Space.s4),

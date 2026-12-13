@@ -1,7 +1,6 @@
 package app.examelon.listenrepeat
 
 import app.examelon.ui.components.ErrorScreen
-import app.examelon.ui.components.BackAction
 import app.examelon.ui.components.LoadingScreen
 import org.koin.core.parameter.parametersOf
 import org.koin.compose.viewmodel.koinViewModel
@@ -20,10 +19,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -61,6 +58,8 @@ import app.examelon.ui.components.PreparesFor
 import app.examelon.ui.components.AlertMark
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
 import app.examelon.ui.components.RecordButton
@@ -114,49 +113,39 @@ fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (L
         ErrorScreen(state.message ?: "The exercise could not load.", { onIntent(ListenRepeatIntent.Reload) }, onBack, title = "We couldn't load the exercise")
         return
     }
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        // Wide windows get the filters as a permanent side panel; phones get a bottom sheet.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Wide windows can open the filters as a side panel next to the exercise; phones get a bottom sheet.
         val wide = maxWidth >= WideWidth
-        Column(
-            Modifier.widthIn(max = if (wide) 1000.dp else 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
-            verticalArrangement = Arrangement.spacedBy(Space.s6),
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                BackAction(onBack)
-                if (state.total > 0) {
-                    Text("Clip ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-                Text("Listen & repeat", style = Examelon.type.heading1, color = c.ink)
-                Text("Listen, then say exactly what you heard.", style = Examelon.type.body, color = c.inkMuted)
+        var panelOpen by remember { mutableStateOf(false) }
+        FeatureScaffold(
+            title = "Listen & repeat",
+            subtitle = "Listen, then say exactly what you heard.",
+            onBack = onBack,
+            maxWidth = if (wide && panelOpen) SidePanelWidth else FeatureColumnWidth,
+            headerTrailing = {
+                if (state.total > 0) Text("Clip ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
+            },
+            titleExtras = {
                 PreparesFor(examLabels(LISTEN_REPEAT_EXAMS))
                 Row(Modifier.padding(top = Space.s2), horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
                     SkillChip(SkillKind.Listening)
                     SkillChip(SkillKind.Speaking)
                 }
-            }
-            if (wide) {
-                var panelOpen by remember { mutableStateOf(false) }
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.s8), verticalAlignment = Alignment.Top) {
-                    if (panelOpen) FilterSidebar(state, onIntent, Modifier.width(300.dp), onHide = { panelOpen = false })
-                    Column(
-                        Modifier.weight(1f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(Space.s6),
-                    ) {
-                        // With the panel hidden, the exercise stays a readable column and the summary reopens it.
-                        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-                            if (!panelOpen && state.options != null) {
-                                FilterSummaryCard(state, "Show") { panelOpen = true }
-                            }
-                            Exercise(state, playing, onIntent)
-                        }
-                    }
+            },
+        ) {
+            when {
+                wide && panelOpen -> Row(horizontalArrangement = Arrangement.spacedBy(Space.s8), verticalAlignment = Alignment.Top) {
+                    FilterSidebar(state, onIntent, Modifier.width(300.dp), onHide = { panelOpen = false })
+                    Column(Modifier.weight(1f)) { Exercise(state, playing, onIntent) }
                 }
-            } else {
-                if (state.step != Step.RECORDING && state.step != Step.SCORING) FilterPanel(state, onIntent)
-                Exercise(state, playing, onIntent)
+                else -> {
+                    if (wide) {
+                        if (state.options != null) FilterSummaryCard(state, "Show") { panelOpen = true }
+                    } else if (state.step != Step.RECORDING && state.step != Step.SCORING) {
+                        FilterPanel(state, onIntent)
+                    }
+                    Exercise(state, playing, onIntent)
+                }
             }
         }
     }
@@ -182,8 +171,11 @@ private fun ClipLength.label() = when (this) {
     ClipLength.LONG -> "Long (9+ words)"
 }
 
-/** At this width and above the filters sit in a side panel next to the exercise. */
+/** At this width and above the filters can open as a side panel next to the exercise. */
 private val WideWidth = 840.dp
+
+/** Width of the page while the filter side panel is open. */
+private val SidePanelWidth = 1000.dp
 
 /** Wide windows: filters always visible beside the exercise, no extra tap needed. */
 @Composable
