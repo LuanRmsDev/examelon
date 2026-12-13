@@ -25,6 +25,7 @@ private fun conflict(message: String): Nothing = throw AdminException(HttpStatus
 class PlanAdmin(
     private val repository: PlanRepository,
     private val audit: AuditLog,
+    private val accounts: AccountDirectory = NoAccounts,
     private val clock: Clock = Clock.systemUTC(),
 ) {
     fun card(): FeatureCard {
@@ -40,12 +41,22 @@ class PlanAdmin(
     fun overview(): PlanOverviewDto {
         val now = clock.instant()
         val rows = repository.recent(MAX_LIST)
-        return PlanOverviewDto(repository.count(), rows.count { PlanService.isActive(it, now) }, rows.map { dto(it) })
+        val emails = accounts.emailsOf(rows.map { it.userId })
+        return PlanOverviewDto(repository.count(), rows.count { PlanService.isActive(it, now) }, rows.map { dto(it, emails[it.userId]) })
     }
 
     fun lookup(userId: String): PlanAdminDto {
         val id = checkId(userId)
-        return repository.subscription(id)?.let { dto(it) } ?: PlanAdminDto(id, PlanNames.FREE, null, null, null, null, null)
+        val email = accounts.emailsOf(listOf(id))[id]
+        return repository.subscription(id)?.let { dto(it, email) } ?: PlanAdminDto(id, PlanNames.FREE, null, null, null, null, null, email)
+    }
+
+    /** Finds a learner by the e-mail they signed up with and answers as [lookup] does. */
+    fun lookupByEmail(email: String): PlanAdminDto {
+        val clean = email.trim()
+        if (clean.length > MAX_EMAIL || !clean.contains('@') || clean.any { it.isWhitespace() || it.isISOControl() }) bad("That is not an e-mail address")
+        val account = accounts.findByEmail(clean) ?: throw AdminException(HttpStatusCode.NotFound, "No learner signed up with that e-mail")
+        return lookup(account.id)
     }
 
     /** Gives premium for [days] days from now, or with no end when [days] is null. */
@@ -75,9 +86,9 @@ class PlanAdmin(
         return userId.lowercase()
     }
 
-    private fun dto(s: StoredSubscription): PlanAdminDto {
+    private fun dto(s: StoredSubscription, email: String? = null): PlanAdminDto {
         val active = PlanService.isActive(s, clock.instant())
-        return PlanAdminDto(s.userId, if (active) PlanNames.PREMIUM else PlanNames.FREE, s.source, s.status, s.currentPeriodEnd?.toString(), s.note, s.updatedAt.toString())
+        return PlanAdminDto(s.userId, if (active) PlanNames.PREMIUM else PlanNames.FREE, s.source, s.status, s.currentPeriodEnd?.toString(), s.note, s.updatedAt.toString(), email)
     }
 
     private companion object {
@@ -85,6 +96,7 @@ class PlanAdmin(
         const val MAX_LIST = 200
         const val MAX_DAYS = 3650
         const val MAX_NOTE = 200
+        const val MAX_EMAIL = 254
         val USER_ID = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     }
 }

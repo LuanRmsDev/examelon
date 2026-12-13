@@ -17,7 +17,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -52,10 +56,13 @@ import app.examelon.screens.HomeScreen
 import app.examelon.screens.LISTEN_AND_SPEAK
 import app.examelon.screens.PracticeScreen
 import app.examelon.screens.ProfileScreen
+import app.examelon.profile.OnboardingScreen
+import app.examelon.profile.ProfileState
 import app.examelon.screens.TestsScreen
 import app.examelon.screens.YourDetails
 import app.examelon.screens.greetingFor
 import app.examelon.settings.SettingsIntent
+import app.examelon.shared.api.ProfileRequest
 import app.examelon.settings.SettingsScreen
 import app.examelon.settings.SettingsState
 import app.examelon.ui.components.ExButton
@@ -73,6 +80,8 @@ class SignedInActions(
     val onLogOut: () -> Unit,
     val onDeleteAccount: suspend () -> Unit,
     val onRetryPlan: () -> Unit = {},
+    /** Saves the learner's answers about themselves (the questions after sign-up, and "Your details" in Profile). */
+    val onSaveProfile: (ProfileRequest) -> Unit = {},
     /** Ask the server again for the plan and the level (a screen opened, or a test was finished). */
     val onRefreshAccount: () -> Unit = {},
     /** Buying Premium; nothing can be bought until the payment provider is set up. */
@@ -84,7 +93,9 @@ class SignedInActions(
  * Screens never call the controller; they get lambdas from here, so a screen can be previewed and tested without one.
  */
 @Composable
-fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions, plan: PlanState = PlanState(), progress: ProgressState = ProgressState()) {
+fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: SignedInActions, plan: PlanState = PlanState(), progress: ProgressState = ProgressState(), profile: ProfileState = ProfileState()) {
+    // The name the learner gave in the questions wins over the one from sign-up.
+    val account = profile.profile?.displayName?.let { signedInAccount.copy(name = it) } ?: signedInAccount
     val nav = rememberNavController()
     BindBrowserHistory(nav)
     NavHost(
@@ -139,7 +150,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
         tab<ProfileRoute>(nav, Tab.Profile) {
             ProfileScreen(
                 account = account,
-                details = YourDetails(),
+                details = YourDetails.of(profile.profile),
+                onOpenDetails = { nav.navigate(DetailsRoute) },
                 themeMode = settings.themeMode,
                 onThemeChange = { actions.onSettings(SettingsIntent.ChooseTheme(it)) },
                 onOpenPracticeSettings = { nav.navigate(PracticeSettingsRoute) },
@@ -150,7 +162,8 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 progress = progress,
                 onOpenProgress = { nav.navigate(ProgressRoute) },
                 onOpenPlacement = { nav.navigate(PlacementRoute) },
-                onOpenPremium = { nav.navigate(PaywallRoute) },
+                // Buying Premium is closed for now: the paywall screen exists but nothing links to it.
+                onOpenPremium = { nav.comingSoon("Premium") },
                 onLogOut = actions.onLogOut,
                 onDeleteAccount = actions.onDeleteAccount,
             )
@@ -170,6 +183,15 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
         flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
         flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
         flow<PlacementRoute> { PlacementScreen(onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() }) }
+        flow<DetailsRoute> {
+            // Leaves once a save that was asked for here has gone through.
+            var asked by remember { mutableStateOf(false) }
+            LaunchedEffect(asked, profile.saving, profile.saveError) { if (asked && !profile.saving && profile.saveError == null) nav.popBackStack() }
+            OnboardingScreen(
+                initial = profile.profile, saving = profile.saving, error = profile.saveError,
+                onSave = { asked = true; actions.onSaveProfile(it) }, onBack = { nav.popBackStack() },
+            )
+        }
         flow<PaywallRoute> { PaywallScreen(plan, actions.purchases, onBack = { nav.popBackStack() }) }
         flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }) }
         flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
@@ -207,8 +229,14 @@ private inline fun <reified T : Any> NavGraphBuilder.tab(nav: NavHostController,
 }
 
 /** Switching tabs keeps one entry per tab and Back returns to Home, as on every tabbed app. */
-private fun NavHostController.openTab(tab: Tab) {
-    navigate(tab.route) {
+private fun NavHostController.openTab(tab: Tab) = openTabRoute(tab.route)
+
+/**
+ * Opens a tab's route the one way tabs are opened. A page refresh on a tab's address must use this too: opening it with a
+ * plain `navigate` leaves a back stack that the tab bar can no longer leave (Home did nothing after a refresh on Profile).
+ */
+internal fun NavHostController.openTabRoute(route: Any) {
+    navigate(route) {
         popUpTo(HomeRoute) { saveState = true }
         launchSingleTop = true
         restoreState = true

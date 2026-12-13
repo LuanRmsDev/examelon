@@ -26,13 +26,18 @@ import app.examelon.auth.SessionViewModel
 import app.examelon.navigation.SignedInActions
 import app.examelon.billing.Purchases
 import app.examelon.plan.PlanIntent
+import app.examelon.profile.OnboardingScreen
+import app.examelon.profile.ProfileIntent
+import app.examelon.profile.ProfileViewModel
 import app.examelon.plan.PlanViewModel
 import app.examelon.progress.ProgressIntent
 import app.examelon.progress.ProgressViewModel
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.settings.SettingsViewModel
 import app.examelon.settings.ThemeMode
+import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExamelonMark
+import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.ExamelonTheme
 import kotlinx.coroutines.launch
@@ -46,16 +51,19 @@ fun App() {
     val session = koinViewModel<SessionViewModel>()
     val planModel = koinViewModel<PlanViewModel>()
     val progressModel = koinViewModel<ProgressViewModel>()
+    val profileModel = koinViewModel<ProfileViewModel>()
     val purchases = koinInject<Purchases>()
     val settings by settingsModel.state.collectAsStateWithLifecycle()
     val sessionState by session.state.collectAsStateWithLifecycle()
     val plan by planModel.state.collectAsStateWithLifecycle()
     val progress by progressModel.state.collectAsStateWithLifecycle()
+    val profile by profileModel.state.collectAsStateWithLifecycle()
     // The plan belongs to whoever is signed in: ask when someone signs in, forget it when they sign out.
     val signedIn = sessionState is SessionState.SignedIn
     LaunchedEffect(signedIn) {
         planModel.onIntent(if (signedIn) PlanIntent.Load else PlanIntent.Clear)
         progressModel.onIntent(if (signedIn) ProgressIntent.Load else ProgressIntent.Clear)
+        profileModel.onIntent(if (signedIn) ProfileIntent.Load else ProfileIntent.Clear)
     }
     val dark = when (settings.themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
@@ -70,23 +78,33 @@ fun App() {
                 }
                 is SessionState.SignedIn -> {
                     CacheSpaceDialog()
-                    SignedInNavHost(
-                        account = s.account,
-                        settings = settings,
-                        plan = plan,
-                        progress = progress,
-                        actions = SignedInActions(
-                            onSettings = settingsModel::onIntent,
-                            onLogOut = session::signOut,
-                            onDeleteAccount = session::deleteAccount,
-                            purchases = purchases,
-                            onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
-                            onRefreshAccount = {
-                                planModel.onIntent(PlanIntent.Load)
-                                progressModel.onIntent(ProgressIntent.Load)
-                            },
-                        ),
-                    )
+                    // Until the learner has answered the questions about themselves, nothing else is shown.
+                    when {
+                        profile.profile == null && profile.failed ->
+                            ErrorScreen("We could not load your account. Check your connection and try again.", onRetry = { profileModel.onIntent(ProfileIntent.Load) }, onBack = null)
+                        profile.profile == null -> LoadingScreen(onBack = null)
+                        profile.needsOnboarding ->
+                            OnboardingScreen(initial = null, saving = profile.saving, error = profile.saveError, onSave = { profileModel.onIntent(ProfileIntent.Save(it)) })
+                        else -> SignedInNavHost(
+                            signedInAccount = s.account,
+                            settings = settings,
+                            plan = plan,
+                            progress = progress,
+                            profile = profile,
+                            actions = SignedInActions(
+                                onSettings = settingsModel::onIntent,
+                                onLogOut = session::signOut,
+                                onDeleteAccount = session::deleteAccount,
+                                purchases = purchases,
+                                onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
+                                onSaveProfile = { profileModel.onIntent(ProfileIntent.Save(it)) },
+                                onRefreshAccount = {
+                                    planModel.onIntent(PlanIntent.Load)
+                                    progressModel.onIntent(ProgressIntent.Load)
+                                },
+                            ),
+                        )
+                    }
                 }
                 SessionState.SignedOut -> AuthScreen()
             }

@@ -27,6 +27,7 @@ fun webAddress(destination: NavDestination): String = when {
     destination.isRoute<PlacementRoute>() -> "#/placement-test"
     destination.isRoute<ProgressRoute>() -> "#/progress"
     destination.isRoute<PaywallRoute>() -> "#/premium"
+    destination.isRoute<DetailsRoute>() -> "#/details"
     destination.isRoute<ComingSoonRoute>() -> "#/coming-soon"
     else -> "#/"
 }
@@ -61,5 +62,6 @@ fun routeForAddress(hash: String): Any? = when (hash.removePrefix("#").trim('/')
     "placement-test" -> PlacementRoute
     "progress" -> ProgressRoute
     "premium" -> PaywallRoute
+    "details" -> DetailsRoute
     else -> null
 }

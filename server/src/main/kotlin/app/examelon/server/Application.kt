@@ -22,6 +22,10 @@ import app.examelon.server.results.ResultsService
 import app.examelon.server.results.resultsRoutes
 import app.examelon.server.plan.PlanRepository
 import app.examelon.server.plan.PlanService
+import app.examelon.server.profile.InMemoryProfileRepository
+import app.examelon.server.profile.ProfileRepository
+import app.examelon.server.profile.ProfileService
+import app.examelon.server.profile.profileRoutes
 import app.examelon.server.plan.planRoutes
 import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.speaking.SpeakingService
@@ -82,7 +86,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, profiles = wiring.profiles, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -99,6 +103,8 @@ fun Application.module(
     exercises: ExerciseRepository? = null,
     /** Premium plans; null when there is no database, and every learner is then on the free plan. */
     plans: PlanRepository? = null,
+    /** What learners say about themselves; kept in memory when there is no database. */
+    profiles: ProfileRepository = InMemoryProfileRepository(),
     /** Daily counters for the free plan's limits; null turns the limits off (tests that are about something else). */
     usage: UsageRepository? = null,
     /** The payment webhook's settings and storage; null switches the webhook off (it does not exist then). */
@@ -200,6 +206,7 @@ fun Application.module(
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
             val resultsService = results?.let { ResultsService(it) }
             planRoutes(planService, limits, usageService, resultsService)
+            profileRoutes(ProfileService(profiles), limits)
             if (billing != null && billingEvents != null && plans != null) billingRoutes(BillingService(plans, billingEvents, billing.entitlement), billing)
             if (resultsService != null) resultsRoutes(resultsService, limits)
             if (resultsService != null && exercises != null && exerciseService != null && placementSessions != null) {

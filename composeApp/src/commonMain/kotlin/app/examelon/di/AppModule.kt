@@ -23,6 +23,9 @@ import app.examelon.placement.PlacementApi
 import app.examelon.placement.PlacementBackend
 import app.examelon.placement.PlacementViewModel
 import app.examelon.plan.PlanApi
+import app.examelon.profile.ProfileApi
+import app.examelon.profile.ProfileBackend
+import app.examelon.profile.ProfileViewModel
 import app.examelon.plan.PlanBackend
 import app.examelon.plan.PlanRepository
 import app.examelon.plan.PlanViewModel
@@ -75,6 +78,7 @@ fun appModule(store: KeyValueStore) = module {
     val now = { kotlin.time.Clock.System.now().toEpochMilliseconds() }
     single { AdHistory(get(), now) }
     single<PlanBackend> { PlanApi(get()) }
+    single<ProfileBackend> { ProfileApi(get()) }
     single<ProgressBackend> { ProgressApi(get()) }
     single { ProgressRepository(get()) }
     single<PlacementBackend> { PlacementApi(get()) }
@@ -88,6 +92,7 @@ fun appModule(store: KeyValueStore) = module {
     viewModel { AuthViewModel(get()) }
     viewModel { SessionViewModel(get()) }
     viewModel { PlanViewModel(get()) }
+    viewModel { ProfileViewModel(get()) }
     viewModel { ProgressViewModel(get()) }
     viewModel { PlacementViewModel(get(), now = now) }
     viewModel { SettingsViewModel(get(), get()) }

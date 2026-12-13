@@ -124,6 +124,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
     d.plans?.let { pa ->
         route("/plans") {
             get { call.admin(d) { call.respond(pa.overview()) } }
+            get("/by-email") { call.admin(d) { call.respond(pa.lookupByEmail(call.request.queryParameters["email"].orEmpty())) } }
             get("/{userId}") { call.admin(d) { call.respond(pa.lookup(call.parameters["userId"].orEmpty())) } }
             put("/{userId}") {
                 call.admin(d) { who ->
