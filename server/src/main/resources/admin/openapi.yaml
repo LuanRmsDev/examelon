@@ -33,6 +33,8 @@ tags:
     description: Manage, import, publish and retire exercise sets
   - name: Plans
     description: What the signed-in learner's plan allows
+  - name: Placement
+    description: 'The placement test, built and scored on the server'
   - name: Progress
     description: The learner's level, its history and their test results
   - name: Admin plans
@@ -1081,6 +1083,37 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
 
+  /v1/placement/start:
+    post:
+      tags: [Placement]
+      summary: Start the placement test
+      description: 'Builds the test from published exercise sets (grammar, vocabulary, reading, listening; a block per level A2 to C1) with **no answer keys**. It counts as the day''s test for a free learner from this moment, and a free learner may take it once (`403` after that). `429` `limit_reached` when the day''s test is used. Never cached.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The test, content: { application/json: { schema: { $ref: '#/components/schemas/PlacementSession' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { description: The day's test is used (limit_reached) or too many requests, content: { application/json: { schema: { $ref: '#/components/schemas/LimitReached' } } } }
+        '500': { $ref: '#/components/responses/Error' }
+
+  /v1/placement/{id}/submit:
+    post:
+      tags: [Placement]
+      summary: Send the answers of a placement test
+      description: 'Works once per test and only for the learner who started it, within three hours. Answers must be for questions that were asked. The server scores them, estimates the level and saves the outcome (never the answers). Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/PlacementSubmit' } } }
+      responses:
+        '200': { description: The estimated level, content: { application/json: { schema: { $ref: '#/components/schemas/PlacementResult' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
   /v1/me/progress:
     get:
       tags: [Progress]
@@ -1371,6 +1404,26 @@ components:
         limits: { $ref: '#/components/schemas/PlanLimits' }
         usage: { $ref: '#/components/schemas/PlanUsage', nullable: true, description: What a free learner has used today; absent for premium. }
         placementsTaken: { type: integer, description: How many placement tests the learner has taken }
+    PlacementSession:
+      type: object
+      required: [id, parts, expiresAt]
+      properties:
+        id: { type: string }
+        parts: { type: array, items: { type: object, properties: { skill: { type: string }, set: { type: object, description: An exercise set without answer keys } } } }
+        expiresAt: { type: string, format: date-time }
+    PlacementSubmit:
+      type: object
+      required: [answers]
+      properties:
+        answers: { type: array, maxItems: 200, items: { type: object, required: [part, itemId, answer], properties: { part: { type: integer }, itemId: { type: string }, answer: { type: array, items: { type: string } } } } }
+        durationSec: { type: integer }
+    PlacementResult:
+      type: object
+      required: [result, answered, total]
+      properties:
+        result: { $ref: '#/components/schemas/TestResult' }
+        answered: { type: integer }
+        total: { type: integer }
     SkillLevel:
       type: object
       required: [skill, cefr, score]

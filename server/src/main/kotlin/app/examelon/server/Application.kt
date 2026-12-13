@@ -10,6 +10,9 @@ import app.examelon.server.exercises.exerciseRoutes
 import app.examelon.server.limits.UsageRepository
 import app.examelon.server.limits.UsageService
 import app.examelon.server.plan.NoPlans
+import app.examelon.server.placement.PlacementRepository
+import app.examelon.server.placement.PlacementService
+import app.examelon.server.placement.placementRoutes
 import app.examelon.server.results.ResultsRepository
 import app.examelon.server.results.ResultsService
 import app.examelon.server.results.resultsRoutes
@@ -30,6 +33,7 @@ import app.examelon.server.db.ListeningRepository
 import app.examelon.server.listening.ListeningService
 import app.examelon.server.platform.InvalidInput
 import app.examelon.server.platform.LimitReached
+import app.examelon.server.platform.PremiumRequired
 import app.examelon.server.platform.NotFound
 import app.examelon.server.platform.ServerProblem
 import app.examelon.server.platform.Unavailable
@@ -74,7 +78,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -93,6 +97,8 @@ fun Application.module(
     plans: PlanRepository? = null,
     /** Daily counters for the free plan's limits; null turns the limits off (tests that are about something else). */
     usage: UsageRepository? = null,
+    /** Open placement tests; null when there is no database (the test is then not offered). */
+    placementSessions: PlacementRepository? = null,
     /** Test results and levels; null when there is no database. */
     results: ResultsRepository? = null,
     /** Where the recordings are served from; needed with [listening]. */
@@ -130,6 +136,7 @@ fun Application.module(
             call.response.header(HttpHeaders.RetryAfter, java.time.Duration.between(java.time.Instant.now(), e.resetsAt).seconds.coerceAtLeast(1).toString())
             call.respond(HttpStatusCode.TooManyRequests, LimitReachedError(e.message.orEmpty(), metric = e.metric, resetsAt = e.resetsAt.toString()))
         }
+        exception<PremiumRequired> { call, e -> call.respond(HttpStatusCode.Forbidden, ApiError(e.message.orEmpty())) }
         exception<NotFound> { call, e -> call.respond(HttpStatusCode.NotFound, ApiError(e.message.orEmpty())) }
         exception<InvalidInput> { call, e -> call.respond(HttpStatusCode.BadRequest, ApiError(e.message.orEmpty())) }
         exception<ServerProblem> { call, e -> call.respond(HttpStatusCode.InternalServerError, ApiError(e.message.orEmpty())) }
@@ -180,12 +187,16 @@ fun Application.module(
             val planService = PlanService(plans ?: NoPlans)
             val usageService = usage?.let { UsageService(planService, it) }
             listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits, usageService)
-            if (exercises != null) exerciseRoutes(ExerciseService(exercises, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }, recordAttempts = recordAttempts), limits, usageService)
+            val exerciseService = exercises?.let { ExerciseService(it, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }, recordAttempts = recordAttempts) }
+            if (exerciseService != null) exerciseRoutes(exerciseService, limits, usageService)
             if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots, recordAttempts = recordAttempts), limits, usageService)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
             val resultsService = results?.let { ResultsService(it) }
             planRoutes(planService, limits, usageService, resultsService)
             if (resultsService != null) resultsRoutes(resultsService, limits)
+            if (resultsService != null && exercises != null && exerciseService != null && placementSessions != null) {
+                placementRoutes(PlacementService(exercises, exerciseService, placementSessions, resultsService, planService, usageService), limits)
+            }
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser

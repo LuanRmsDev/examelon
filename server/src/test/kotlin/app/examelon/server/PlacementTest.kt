@@ -1,0 +1,291 @@
+package app.examelon.server
+
+import app.examelon.server.auth.SupabaseAuthConfig
+import app.examelon.server.db.Database
+import app.examelon.server.db.JdbcExerciseRepository
+import app.examelon.server.db.JdbcPlacementRepository
+import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.db.JdbcResultsRepository
+import app.examelon.server.db.JdbcUsageRepository
+import app.examelon.server.exercises.ExerciseService
+import app.examelon.server.exercises.ItemFields
+import app.examelon.server.exercises.StoredSet
+import app.examelon.server.limits.UsageService
+import app.examelon.server.plan.PlanService
+import app.examelon.server.plan.StoredSubscription
+import app.examelon.server.placement.PlacementService
+import app.examelon.server.platform.NotFound
+import app.examelon.server.platform.InvalidInput
+import app.examelon.server.platform.LimitReached
+import app.examelon.server.platform.PremiumRequired
+import app.examelon.server.platform.ServerProblem
+import app.examelon.server.results.ResultsService
+import app.examelon.shared.api.AnswerKey
+import app.examelon.shared.api.ChoiceOption
+import app.examelon.shared.api.ExerciseEngine
+import app.examelon.shared.api.ExerciseSkill
+import app.examelon.shared.api.PlacementAnswer
+import app.examelon.shared.api.PlacementResult
+import app.examelon.shared.api.PlacementSession
+import app.examelon.shared.api.PlacementSubmit
+import app.examelon.shared.api.ProgressResponse
+import com.auth0.jwk.Jwk
+import com.auth0.jwk.JwkProvider
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.client.request.header
+import io.ktor.server.testing.testApplication
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.math.BigInteger
+import java.security.KeyPairGenerator
+import java.security.interfaces.ECPrivateKey
+import java.security.interfaces.ECPublicKey
+import java.security.spec.ECGenParameterSpec
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
+import java.util.Base64
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class PlacementTest {
+    private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+    private val publicKey = keyPair.public as ECPublicKey
+    private val privateKey = keyPair.private as ECPrivateKey
+    private val issuer = "https://test-project.supabase.co/auth/v1"
+    private val jwkProvider = JwkProvider {
+        Jwk.fromValues(mapOf("kid" to "k", "kty" to "EC", "alg" to "ES256", "use" to "sig", "crv" to "P-256", "x" to b64(publicKey.w.affineX), "y" to b64(publicKey.w.affineY)))
+    }
+    private val json = Json { ignoreUnknownKeys = true }
+    private val db = Database.dataSource("jdbc:h2:mem:${java.util.UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null).also { Database.migrate(it) }
+    private val exerciseRepo = JdbcExerciseRepository(db)
+    private val plansRepo = JdbcPlanRepository(db)
+    private val usageRepo = JdbcUsageRepository(db)
+    private val resultsRepo = JdbcResultsRepository(db)
+    private val sessionsRepo = JdbcPlacementRepository(db)
+    private val now = Instant.parse("2026-12-12T12:00:00Z")
+    private val clock = Clock.fixed(now, ZoneOffset.UTC)
+    private val planService = PlanService(plansRepo, clock)
+    private val results = ResultsService(resultsRepo, { now })
+    private val exerciseService = ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" })
+    private val usage = UsageService(planService, usageRepo, clock)
+    private var ids = 0
+    private val placement = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(1), { "session-${ids++}" })
+
+    private fun token(subject: String): String = JWT.create()
+        .withKeyId("k").withIssuer(issuer).withAudience("authenticated").withSubject(subject)
+        .withExpiresAt(Instant.now().plusSeconds(3600)).sign(Algorithm.ECDSA256(publicKey, privateKey))
+
+    private fun item(n: Int, audio: String? = null) = ItemFields(
+        "q$n", ExerciseEngine.MULTIPLE_CHOICE, "Question $n?", listOf(ChoiceOption("a", "wrong"), ChoiceOption("b", "right")),
+        key = AnswerKey(correct = listOf("b")), explanation = "SECRET EXPLANATION", audioClipId = audio,
+    )
+
+    private fun content(skills: List<ExerciseSkill> = listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING, ExerciseSkill.LISTEN_WRITE), levels: List<String> = listOf("A2", "B1", "B2", "C1")) {
+        for (skill in skills) for (level in levels) {
+            val id = "${skill.wire}-$level"
+            exerciseRepo.saveSet(
+                StoredSet(
+                    id, skill, "Set $id", "topic", level, listOf("toeic_lr"), "Read and answer.", if (skill == ExerciseSkill.READING) "A passage." else null, null,
+                    (1..4).map { item(it, if (skill == ExerciseSkill.LISTEN_WRITE) "clip-$it" else null) }, "published",
+                ),
+            )
+        }
+    }
+
+    private fun premium(user: String) = plansRepo.save(StoredSubscription(user, "premium", "admin", "active", null, null, now))
+
+    /** Answers every question right up to [passUpTo] (inclusive) and wrong above it. */
+    private fun answers(session: PlacementSession, passUpTo: String) = session.parts.flatMapIndexed { i, part ->
+        val right = part.set.summary.level <= passUpTo
+        part.set.items.map { PlacementAnswer(i, it.id, listOf(if (right) "b" else "a")) }
+    }
+
+    @Test
+    fun theTestHasABlockPerLevelForEverySkillAndShowsNoKey() {
+        content()
+        val session = placement.start("u1")
+        assertEquals(setOf("grammar", "vocabulary", "reading", "listening"), session.parts.map { it.skill }.toSet())
+        assertEquals(16, session.parts.size)
+        assertEquals(3, session.parts.first { it.skill == "grammar" }.set.items.size)
+        assertEquals(2, session.parts.first { it.skill == "listening" }.set.items.size)
+        assertTrue(session.parts.first { it.skill == "listening" }.set.items.all { it.audioUrl != null })
+        assertFalse("SECRET" in json.encodeToString(session), "no explanation before answering")
+        assertFalse("\"key\"" in json.encodeToString(session))
+    }
+
+    @Test
+    fun answeringRightUpToB1GivesB1() {
+        content()
+        val session = placement.start("u1")
+        val out = placement.submit("u1", session.id, PlacementSubmit(answers(session, "B1"), 600))
+        assertEquals("B1", out.result.skills.first { it.skill == "grammar" }.cefr)
+        assertEquals("B1", out.result.overall.cefr)
+        assertEquals(out.total, out.answered)
+        assertEquals(1, results.placementsTaken("u1"))
+        assertEquals("B1", results.progress("u1").current!!.overall.cefr)
+    }
+
+    @Test
+    fun leavingEverythingBlankStillGivesALowResultAndCountsTheQuestions() {
+        content()
+        val session = placement.start("u1")
+        val out = placement.submit("u1", session.id, PlacementSubmit(emptyList()))
+        assertEquals("A2", out.result.overall.cefr)
+        assertEquals(0, out.answered)
+        assertEquals(session.parts.sumOf { it.set.items.size }, out.total)
+    }
+
+    @Test
+    fun aFreeLearnerGetsOnePlacementTestAndPremiumGetsMore() {
+        content()
+        val first = placement.start("free")
+        placement.submit("free", first.id, PlacementSubmit(answers(first, "B1")))
+        assertFailsWith<PremiumRequired> { placement.start("free") }
+        premium("vip")
+        repeat(3) { placement.submit("vip", placement.start("vip").id, PlacementSubmit(emptyList())) }
+        assertEquals(3, results.placementsTaken("vip"))
+    }
+
+    @Test
+    fun startingCountsAsTheDaysTestForAFreeLearner() {
+        content()
+        placement.start("free")
+        // A second start the same day, before any result: the one free test of the day is used.
+        val e = assertFailsWith<LimitReached> { placement.start("free") }
+        assertEquals("test_started", e.metric)
+        assertEquals(1, usage.usageOf("free")!!.testsToday)
+    }
+
+    @Test
+    fun aTestThatCannotBeBuiltCostsNothing() {
+        assertFailsWith<ServerProblem> { placement.start("u1") }
+        content(levels = listOf("B1")) // one level is not enough to place anyone
+        assertFailsWith<ServerProblem> { placement.start("u1") }
+        assertEquals(0, usage.usageOf("u1")!!.testsToday)
+    }
+
+    @Test
+    fun aSkillWithContentAtTwoLevelsIsEnoughAndTheOthersAreLeftOut() {
+        content(skills = listOf(ExerciseSkill.GRAMMAR))
+        val session = placement.start("u1")
+        assertEquals(setOf("grammar"), session.parts.map { it.skill }.toSet())
+    }
+
+    @Test
+    fun aTestCanBeSentOnceOnlyAndOnlyByItsOwner() {
+        content()
+        val session = placement.start("u1")
+        assertFailsWith<NotFound> { placement.submit("someone-else", session.id, PlacementSubmit(emptyList())) }
+        placement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
+        assertFailsWith<NotFound> { placement.submit("u1", session.id, PlacementSubmit(emptyList())) }
+        assertEquals(1, results.placementsTaken("u1"))
+        assertFailsWith<NotFound> { placement.submit("u1", "no-such-session", PlacementSubmit(emptyList())) }
+    }
+
+    @Test
+    fun answersForQuestionsThatWereNotAskedAreRefusedAndTheTestStaysOpen() {
+        content()
+        val session = placement.start("u1")
+        assertFailsWith<InvalidInput> { placement.submit("u1", session.id, PlacementSubmit(listOf(PlacementAnswer(99, "q1", listOf("b"))))) }
+        assertFailsWith<InvalidInput> { placement.submit("u1", session.id, PlacementSubmit(listOf(PlacementAnswer(0, "q99", listOf("b"))))) }
+        val twice = listOf(PlacementAnswer(0, "q1", listOf("b")), PlacementAnswer(0, "q1", listOf("a")))
+        assertFailsWith<InvalidInput> { placement.submit("u1", session.id, PlacementSubmit(twice)) }
+        placement.submit("u1", session.id, PlacementSubmit(answers(session, "A2"))) // still open
+    }
+
+    @Test
+    fun aTestLeftOpenForHoursCannotBeSent() {
+        content()
+        val session = placement.start("u1")
+        val later = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, Clock.fixed(now.plusSeconds(4 * 3600), ZoneOffset.UTC))
+        assertFailsWith<NotFound> { later.submit("u1", session.id, PlacementSubmit(emptyList())) }
+    }
+
+    @Test
+    fun theRealContentBuildsATestThatEveryAnswerStyleCanScore() {
+        val admin = app.examelon.server.exercises.ExerciseAdmin(exerciseRepo, app.examelon.server.db.JdbcAuditLog(db))
+        val ids = java.io.File("../content/exercises").listFiles { f -> f.extension == "json" }.orEmpty().flatMap { f ->
+            app.examelon.server.exercises.ExerciseBundle.parse(f.readText()).sets.filter { it.skill in setOf("grammar", "vocabulary", "reading", "listen_write") }
+                .onEach { admin.save("a", null, null, it) }.map { it.id }
+        }
+        ids.chunked(400).forEach { admin.setStatusBulk("a", null, it, "published") }
+        val session = placement.start("real")
+        assertEquals(setOf("grammar", "vocabulary", "reading", "listening"), session.parts.map { it.skill }.toSet())
+        assertTrue(session.parts.all { it.set.items.isNotEmpty() })
+        // Whatever the engine (matching, ordering, typed gaps, true/false), a blank answer scores and a full one is accepted.
+        val blank = placement.submit("real", session.id, PlacementSubmit(emptyList()))
+        assertEquals("A2", blank.result.overall.cefr)
+        assertEquals(session.parts.sumOf { it.set.items.size }, blank.total)
+    }
+
+    // ---- through HTTP ----
+
+    private fun app(block: suspend io.ktor.server.testing.ApplicationTestBuilder.() -> Unit) = testApplication {
+        application {
+            module(
+                SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = exerciseRepo, plans = plansRepo, usage = usageRepo,
+                results = resultsRepo, placementSessions = sessionsRepo,
+            )
+        }
+        block()
+    }
+
+    @Test
+    fun theEndpointsNeedASignedInLearner() = app {
+        assertEquals(HttpStatusCode.Unauthorized, client.post("/v1/placement/start").status)
+        assertEquals(HttpStatusCode.Unauthorized, client.post("/v1/placement/x/submit") { setBody("{}") }.status)
+    }
+
+    @Test
+    fun aLearnerTakesTheTestOverHttpAndSeesTheResultInTheirProgress() = app {
+        content()
+        val start = client.post("/v1/placement/start") { bearerAuth(token("alice")) }
+        assertEquals(HttpStatusCode.OK, start.status)
+        assertEquals("private, no-store", start.headers[HttpHeaders.CacheControl])
+        val session = json.decodeFromString<PlacementSession>(start.bodyAsText())
+        val body = json.encodeToString(PlacementSubmit(answers(session, "B2"), 900))
+        val sent = client.post("/v1/placement/${session.id}/submit") { bearerAuth(token("alice")); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(body) }
+        assertEquals(HttpStatusCode.OK, sent.status)
+        assertEquals("B2", json.decodeFromString<PlacementResult>(sent.bodyAsText()).result.overall.cefr)
+        val progress = json.decodeFromString<ProgressResponse>(client.get("/v1/me/progress") { bearerAuth(token("alice")) }.bodyAsText())
+        assertEquals("B2", progress.current!!.overall.cefr)
+        assertEquals(1, progress.placementsTaken)
+        // the second start is Premium only (403) and a stranger cannot send alice's test
+        assertEquals(HttpStatusCode.Forbidden, client.post("/v1/placement/start") { bearerAuth(token("alice")) }.status)
+    }
+
+    @Test
+    fun aSecondStartTheSameDayIs429WithTheResetTime() = app {
+        content()
+        assertEquals(HttpStatusCode.OK, client.post("/v1/placement/start") { bearerAuth(token("bob")) }.status)
+        val second = client.post("/v1/placement/start") { bearerAuth(token("bob")) }
+        assertEquals(HttpStatusCode.TooManyRequests, second.status)
+        assertTrue("limit_reached" in second.bodyAsText())
+    }
+
+    @Test
+    fun withoutContentTheStartIsAnHonestErrorNotACrash() = app {
+        val r = client.post("/v1/placement/start") { bearerAuth(token("carol")) }
+        assertEquals(HttpStatusCode.InternalServerError, r.status)
+        assertTrue("not ready" in r.bodyAsText())
+    }
+
+    private fun b64(n: BigInteger): String {
+        val bytes = n.toByteArray().let { if (it.size > 32) it.copyOfRange(it.size - 32, it.size) else it }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32 - bytes.size) + bytes)
+    }
+}

@@ -17,11 +17,18 @@ import app.examelon.auth.SupabaseAuthRepository
 import app.examelon.auth.SupabaseSessionRepository
 import app.examelon.auth.createSupabase
 import app.examelon.core.ApiClient
+import app.examelon.placement.PlacementApi
+import app.examelon.placement.PlacementBackend
+import app.examelon.placement.PlacementViewModel
 import app.examelon.plan.PlanApi
 import app.examelon.plan.PlanBackend
 import app.examelon.plan.PlanRepository
 import app.examelon.plan.PlanViewModel
 import app.examelon.plan.ServerEntitlements
+import app.examelon.progress.ProgressApi
+import app.examelon.progress.ProgressBackend
+import app.examelon.progress.ProgressRepository
+import app.examelon.progress.ProgressViewModel
 import app.examelon.listening.ListeningApi
 import app.examelon.listening.ListeningBackend
 import app.examelon.listening.ListeningViewModel
@@ -66,6 +73,9 @@ fun appModule(store: KeyValueStore) = module {
     val now = { kotlin.time.Clock.System.now().toEpochMilliseconds() }
     single { AdHistory(get(), now) }
     single<PlanBackend> { PlanApi(get()) }
+    single<ProgressBackend> { ProgressApi(get()) }
+    single { ProgressRepository(get()) }
+    single<PlacementBackend> { PlacementApi(get()) }
     single { PlanRepository(get()) }
     single<Entitlements> { ServerEntitlements(get()) }
     single<AdNetwork> { createAdNetwork() }
@@ -74,6 +84,8 @@ fun appModule(store: KeyValueStore) = module {
     viewModel { AuthViewModel(get()) }
     viewModel { SessionViewModel(get()) }
     viewModel { PlanViewModel(get()) }
+    viewModel { ProgressViewModel(get()) }
+    viewModel { PlacementViewModel(get(), now = now) }
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
     viewModel { SpeakingViewModel(get()) }

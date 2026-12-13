@@ -86,23 +86,7 @@ class ExerciseService(
         if (given.size != request.answers.size || given.keys.any { it !in byId } ||
             given.values.any { a -> a.size > MAX_SLOTS || a.any { it.length > MAX_WRITTEN } }
         ) throw InvalidInput("Answers must be unique, for this set's items")
-        val reviews = s.items.map { q ->
-            val answer = given[q.id].orEmpty()
-            if (q.engine == ExerciseEngine.WRITTEN_RESPONSE) {
-                val text = answer.firstOrNull().orEmpty()
-                val a = WritingScoring.assess(text, q.minWords, q.maxWords, q.key.slots)
-                val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
-                return@map ItemReview(q.id, earned, q.maxScore.toDouble(), earned >= q.maxScore * 0.8, answer, q.key, q.explanation, a.feedback)
-            }
-            if (q.engine == ExerciseEngine.DICTATION) {
-                val a = DictationScoring.assess(q.key.correct.first(), answer.firstOrNull().orEmpty(), q.key.slots.mapNotNull { it.firstOrNull() })
-                val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
-                return@map ItemReview(q.id, earned, q.maxScore.toDouble(), a.fraction >= 0.999, answer, q.key, q.explanation, a.feedback)
-            }
-            if (given[q.id].orEmpty().any { it.length > MAX_ANSWER }) throw InvalidInput("An answer is too long")
-            val score = ExerciseScoring.score(q.engine, q.key, answer, q.maxScore.toDouble())
-            ItemReview(q.id, score.earned, score.max, score.correct, answer, q.key, q.explanation)
-        }
+        val reviews = s.items.map { q -> scoreItem(q, given[q.id].orEmpty()) }
         val earned = reviews.sumOf { it.earned }
         val max = reviews.sumOf { it.max }
         val attemptId = UUID.randomUUID().toString()
@@ -113,6 +97,24 @@ class ExerciseService(
             )
         }
         return ExerciseResult(attemptId, s.id, earned, max, if (max > 0) (100 * earned / max).roundToInt() else 0, reviews)
+    }
+
+    /** Scores one answer against its item's key. The one place an exercise answer is scored, shared with the placement test. */
+    fun scoreItem(q: ItemFields, answer: List<String>): ItemReview {
+        if (q.engine == ExerciseEngine.WRITTEN_RESPONSE) {
+            val text = answer.firstOrNull().orEmpty()
+            val a = WritingScoring.assess(text, q.minWords, q.maxWords, q.key.slots)
+            val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
+            return ItemReview(q.id, earned, q.maxScore.toDouble(), earned >= q.maxScore * 0.8, answer, q.key, q.explanation, a.feedback)
+        }
+        if (q.engine == ExerciseEngine.DICTATION) {
+            val a = DictationScoring.assess(q.key.correct.first(), answer.firstOrNull().orEmpty(), q.key.slots.mapNotNull { it.firstOrNull() })
+            val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
+            return ItemReview(q.id, earned, q.maxScore.toDouble(), a.fraction >= 0.999, answer, q.key, q.explanation, a.feedback)
+        }
+        if (answer.any { it.length > MAX_ANSWER }) throw InvalidInput("An answer is too long")
+        val score = ExerciseScoring.score(q.engine, q.key, answer, q.maxScore.toDouble())
+        return ItemReview(q.id, score.earned, score.max, score.correct, answer, q.key, q.explanation)
     }
 
     fun history(userId: String): ExerciseHistory = ExerciseHistory(

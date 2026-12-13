@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import app.examelon.auth.Account
 import app.examelon.plan.PlanState
+import app.examelon.progress.ProgressState
 import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanNames
 import app.examelon.shared.api.PlanResponse
@@ -56,6 +57,11 @@ fun ProfileScreen(
     onRetryPlan: () -> Unit = {},
     /** Called each time the screen opens, so what is left of today's allowance is current. */
     onShown: () -> Unit = {},
+    progress: ProgressState = ProgressState(),
+    onOpenProgress: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
+    /** A free learner chose something that is part of Premium. */
+    onOpenPremium: () -> Unit = {},
 ) {
     LaunchedEffect(Unit) { onShown() }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -71,6 +77,10 @@ fun ProfileScreen(
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Plan")
                 PlanRow(plan, onRetryPlan)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                SectionHeader("Your level")
+                LevelRows(plan, progress, onOpenProgress, onOpenPlacement, onOpenPremium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Appearance")
@@ -184,6 +194,27 @@ private fun PlanRow(plan: PlanState, onRetry: () -> Unit) {
             current != null -> ListRow(label, value = planName(current), description = planDescription(current))
             plan.failed -> ListRow(label, value = "Could not check", description = "Tap to try again", onClick = onRetry)
             else -> ListRow(label, value = "Checking\u2026")
+        }
+    }
+}
+
+/** Where the learner sees their level, and where they take (or retake) the placement test. A retake is part of Premium. */
+@Composable
+private fun LevelRows(plan: PlanState, progress: ProgressState, onOpenProgress: () -> Unit, onOpenPlacement: () -> Unit, onOpenPremium: () -> Unit) {
+    val taken = (progress.progress?.placementsTaken ?: 0) > 0
+    val premium = plan.plan?.plan == PlanNames.PREMIUM
+    val overall = progress.progress?.current?.overall?.cefr
+    ListGroup(listOf(0, 1)) { i ->
+        if (i == 0) {
+            ListRow(
+                "Your progress",
+                description = overall?.let { "Overall $it · see how it changes" } ?: "Take the placement test to see your level",
+                onClick = onOpenProgress,
+            )
+        } else when {
+            !taken -> ListRow("Placement test", description = "About 20 minutes", onClick = onOpenPlacement)
+            premium -> ListRow("Retake the placement test", description = "As often as you like with Premium", onClick = onOpenPlacement)
+            else -> ListRow("Retake the placement test", description = "Included in Premium", onClick = onOpenPremium)
         }
     }
 }

@@ -25,7 +25,10 @@ import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.db.JdbcPlacementRepository
 import app.examelon.server.db.JdbcResultsRepository
+import app.examelon.server.placement.InMemoryPlacementRepository
+import app.examelon.server.placement.PlacementRepository
 import app.examelon.server.db.JdbcUsageRepository
 import app.examelon.server.results.InMemoryResultsRepository
 import app.examelon.server.results.ResultsRepository
@@ -56,6 +59,8 @@ class Wiring(
     val usage: UsageRepository = InMemoryUsageRepository(),
     /** Test results and levels: in the database in production, in memory when there is none. */
     val results: ResultsRepository = InMemoryResultsRepository(),
+    /** Open placement tests. */
+    val placement: PlacementRepository = InMemoryPlacementRepository(),
 ) {
     companion object {
         private val log = LoggerFactory.getLogger(Wiring::class.java)
@@ -83,7 +88,7 @@ class Wiring(
             val speaking = JdbcSpeakingRepository(db)
             val exercises = JdbcExerciseRepository(db)
             val plans = JdbcPlanRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn, JdbcUsageRepository(db), JdbcResultsRepository(db))
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn, JdbcUsageRepository(db), JdbcResultsRepository(db), JdbcPlacementRepository(db))
         }
 
         private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository, plans: PlanRepository): AdminDeps? {

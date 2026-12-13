@@ -215,7 +215,7 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
 }
 
 @Composable
-private fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (ExerciseIntent) -> Unit, onPlay: (String) -> Unit) {
+internal fun ItemBlock(item: ExerciseItem, answer: List<String>, onIntent: (ExerciseIntent) -> Unit, onPlay: (String) -> Unit) {
     val c = Examelon.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text(item.prompt, style = Examelon.type.heading3, color = c.ink)

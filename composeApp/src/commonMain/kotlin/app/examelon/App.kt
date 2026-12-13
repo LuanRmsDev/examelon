@@ -26,6 +26,8 @@ import app.examelon.auth.SessionViewModel
 import app.examelon.navigation.SignedInActions
 import app.examelon.plan.PlanIntent
 import app.examelon.plan.PlanViewModel
+import app.examelon.progress.ProgressIntent
+import app.examelon.progress.ProgressViewModel
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.settings.SettingsViewModel
 import app.examelon.settings.ThemeMode
@@ -41,12 +43,17 @@ fun App() {
     val settingsModel = koinViewModel<SettingsViewModel>()
     val session = koinViewModel<SessionViewModel>()
     val planModel = koinViewModel<PlanViewModel>()
+    val progressModel = koinViewModel<ProgressViewModel>()
     val settings by settingsModel.state.collectAsStateWithLifecycle()
     val sessionState by session.state.collectAsStateWithLifecycle()
     val plan by planModel.state.collectAsStateWithLifecycle()
+    val progress by progressModel.state.collectAsStateWithLifecycle()
     // The plan belongs to whoever is signed in: ask when someone signs in, forget it when they sign out.
     val signedIn = sessionState is SessionState.SignedIn
-    LaunchedEffect(signedIn) { planModel.onIntent(if (signedIn) PlanIntent.Load else PlanIntent.Clear) }
+    LaunchedEffect(signedIn) {
+        planModel.onIntent(if (signedIn) PlanIntent.Load else PlanIntent.Clear)
+        progressModel.onIntent(if (signedIn) ProgressIntent.Load else ProgressIntent.Clear)
+    }
     val dark = when (settings.themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -64,11 +71,16 @@ fun App() {
                         account = s.account,
                         settings = settings,
                         plan = plan,
+                        progress = progress,
                         actions = SignedInActions(
                             onSettings = settingsModel::onIntent,
                             onLogOut = session::signOut,
                             onDeleteAccount = session::deleteAccount,
                             onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
+                            onRefreshAccount = {
+                                planModel.onIntent(PlanIntent.Load)
+                                progressModel.onIntent(ProgressIntent.Load)
+                            },
                         ),
                     )
                 }
