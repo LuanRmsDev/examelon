@@ -50,6 +50,7 @@ apps ◀── audio over HTTPS ── cdn.<domain>  (R2 custom domain, public r
 | Guide | Read it to |
 | --- | --- |
 | [Local development](docs/engineering/local-development.md) | Run the server and the apps on your machine, try scoring, run the tests |
+| [Ads](docs/engineering/ads.md) | The ad foundation (AdMob in the apps, AdSense on the web): rules per platform, switched off, and what to do before turning one on |
 | [Environment setup](docs/engineering/environment-setup.md) | Build an environment from scratch: every setting and where its value comes from, Supabase, Cloudflare R2, the Oracle VM, GitHub, first deploy, loading the catalog, a dev copy |
 | [Operations](docs/engineering/operations.md) | Use the admin dashboard, deploy, read logs, roll back, rotate keys, fix problems |
 | [Security review](docs/engineering/security-review.md) | See what was checked on the backend, what is fixed, what is open, and what to verify in the dashboards |

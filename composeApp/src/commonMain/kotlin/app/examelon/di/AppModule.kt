@@ -1,6 +1,15 @@
 package app.examelon.di
 
 import app.examelon.AppConfig
+import app.examelon.ads.AdHistory
+import app.examelon.ads.AdManager
+import app.examelon.ads.AdNetwork
+import app.examelon.ads.AdPolicy
+import app.examelon.ads.AppAds
+import app.examelon.ads.Entitlements
+import app.examelon.ads.NoEntitlements
+import app.examelon.ads.createAdNetwork
+import app.examelon.ads.currentAdPlatform
 import app.examelon.auth.AuthRepository
 import app.examelon.auth.AuthViewModel
 import app.examelon.auth.SessionRepository
@@ -48,6 +57,13 @@ fun appModule(store: KeyValueStore) = module {
     single<SpeakingBackend> { SpeakingApi(get()) }
     single<ExerciseBackend> { ExerciseApi(get()) }
     single { SettingsStorage(get()) }
+
+    // Ads: the rules are in AppAds (all platforms off), the network is the platform's SDK, premium will replace NoEntitlements.
+    val now = { kotlin.time.Clock.System.now().toEpochMilliseconds() }
+    single { AdHistory(get(), now) }
+    single<Entitlements> { NoEntitlements }
+    single<AdNetwork> { createAdNetwork() }
+    single { AdManager(AdPolicy(AppAds, currentAdPlatform, get(), now), get(), get(), get()) }
 
     viewModel { AuthViewModel(get()) }
     viewModel { SessionViewModel(get()) }
