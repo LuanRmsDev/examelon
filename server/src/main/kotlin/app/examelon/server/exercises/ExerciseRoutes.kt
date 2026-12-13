@@ -1,6 +1,8 @@
 package app.examelon.server.exercises
 
 import app.examelon.server.auth.RateLimits
+import app.examelon.server.limits.Metrics
+import app.examelon.server.limits.UsageService
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.limited
@@ -27,14 +29,16 @@ import kotlinx.coroutines.withContext
  * - `POST /exercises/sets/{id}/submit` every answer in, the score and the full review out. The attempt is saved.
  * - `GET  /exercises/history`          the learner's own attempts, newest first.
  */
-fun Route.exerciseRoutes(service: ExerciseService, limits: RateLimits = RateLimits()) {
+fun Route.exerciseRoutes(service: ExerciseService, limits: RateLimits = RateLimits(), usage: UsageService? = null) {
     route("/exercises") {
         authenticate(SUPABASE_AUTH) {
             get("/history") { call.respond(withContext(Dispatchers.IO) { service.history(call.authUser.id) }) }
 
             get("/sets/{id}") {
                 val id = call.parameters["id"].orEmpty()
-                call.respond(withContext(Dispatchers.IO) { service.set(id) })
+                val user = call.authUser.id
+                // Opening a set is the start of an exercise. Counted after the set was found, so a wrong id costs nothing.
+                call.respond(withContext(Dispatchers.IO) { service.set(id).also { usage?.consume(user, Metrics.PRACTICE, "set:$id") } })
             }
 
             post("/sets/{id}/submit") {

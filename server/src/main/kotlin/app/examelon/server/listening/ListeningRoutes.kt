@@ -1,6 +1,8 @@
 package app.examelon.server.listening
 
 import app.examelon.server.auth.RateLimits
+import app.examelon.server.limits.Metrics
+import app.examelon.server.limits.UsageService
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.limited
@@ -27,7 +29,7 @@ import kotlinx.coroutines.withContext
  * - `POST /listening/questions/{id}/check` the answer to one question in, the review out: practice mode feedback.
  * - `POST /listening/tests/{id}/submit`  every answer in, the score and the full review out. The attempt is saved.
  */
-fun Route.listeningRoutes(service: ListeningService, limits: RateLimits = RateLimits()) {
+fun Route.listeningRoutes(service: ListeningService, limits: RateLimits = RateLimits(), usage: UsageService? = null) {
     route("/listening") {
         authenticate(SUPABASE_AUTH) {
             get("/tests") {
@@ -38,7 +40,9 @@ fun Route.listeningRoutes(service: ListeningService, limits: RateLimits = RateLi
 
             get("/tests/{id}") {
                 val id = call.parameters["id"].orEmpty()
-                call.respond(withContext(Dispatchers.IO) { service.test(id) })
+                val user = call.authUser.id
+                // Opening a test is the start of an exercise. Counted after the test was found, so a wrong id costs nothing.
+                call.respond(withContext(Dispatchers.IO) { service.test(id).also { usage?.consume(user, Metrics.PRACTICE, "listening:$id") } })
             }
 
             post("/questions/{id}/check") {

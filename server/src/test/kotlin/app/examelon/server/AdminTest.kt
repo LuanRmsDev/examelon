@@ -147,7 +147,7 @@ class AdminTest {
             .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
             .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
 
-    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository)
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository, val plans: app.examelon.server.db.JdbcPlanRepository)
 
     private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter(), importToken: ImportToken? = null): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
@@ -166,16 +166,17 @@ class AdminTest {
         val sessions = AdminSessions(clock)
         val listening = JdbcListeningRepository(db)
         val speaking = JdbcSpeakingRepository(db)
+        val plans = app.examelon.server.db.JdbcPlanRepository(db)
         val deps = AdminDeps(
             config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
-            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), audit = audit,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = app.examelon.server.plan.PlanAdmin(plans, audit), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN, importToken = importToken,
         )
-        return World(gotrue, store, catalog, deps, repo, listening, speaking)
+        return World(gotrue, store, catalog, deps, repo, listening, speaking, plans)
     }
 
-    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, speaking = w.speaking, cdnBaseUrl = CDN) }
+    private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, speaking = w.speaking, plans = w.plans, cdnBaseUrl = CDN) }
 
     private fun ApplicationTestBuilder.browser(): HttpClient = createClient {
         install(HttpCookies)
@@ -457,7 +458,7 @@ class AdminTest {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
-        assertEquals(listOf("listen-repeat", "listening", "speaking"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
+        assertEquals(listOf("listen-repeat", "listening", "speaking", "plans"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
         val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
         assertEquals(200, s["total"]!!.jsonPrimitive.int)
         assertEquals(200, s["active"]!!.jsonPrimitive.int)
@@ -1174,6 +1175,69 @@ class AdminTest {
     private fun b64(n: BigInteger): String {
         val bytes = n.toByteArray().let { if (it.size > 32) it.takeLast(32).toByteArray() else it }
         return Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32 - bytes.size) + bytes)
+    }
+
+    private val someone = "3f2b8c1e-0000-4000-8000-000000000001"
+
+    @Test
+    fun plansNeedAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/plans").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/plans/$someone").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", "{}").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.delete("/admin/api/plans/$someone").status)
+        // A learner's own token is no key to the dashboard: a learner cannot make themselves premium.
+        val learner = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        val put = learner.sendJson(HttpMethod.Put, "/admin/api/plans/learner-1", "{}") { header(HttpHeaders.Authorization, "Bearer ${learnerToken()}") }
+        assertEquals(HttpStatusCode.Unauthorized, put.status)
+        assertEquals(0, w.plans.count())
+    }
+
+    @Test
+    fun anAdminGrantsAndRemovesPremiumAndTheLearnerSeesIt() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertTrue(c.get("/admin/api/features").bodyAsText().contains("\"plans\""), "a card on the Features hub")
+        val learner = "3f2b8c1e-0000-4000-8000-0000000000aa"
+        fun token() = sign(learner, "l@example.com", "aal1", "s")
+        suspend fun plan() = json.parseToJsonElement(createClient {}.get("/v1/me/plan") { header(HttpHeaders.Authorization, "Bearer ${token()}") }.bodyAsText()).jsonObject["plan"]!!.jsonPrimitive.content
+
+        assertEquals("free", plan())
+        val granted = c.sendJson(HttpMethod.Put, "/admin/api/plans/$learner", """{"days":30,"note":"beta tester"}""")
+        assertEquals(HttpStatusCode.OK, granted.status, granted.bodyAsText())
+        assertEquals("premium", plan())
+        assertEquals("beta tester", w.plans.subscription(learner)!!.note)
+        assertTrue(c.get("/admin/api/audit").bodyAsText().contains("plan.grant"))
+
+        assertEquals(HttpStatusCode.OK, c.delete("/admin/api/plans/$learner").status)
+        assertEquals("free", plan())
+        assertEquals(HttpStatusCode.NotFound, c.delete("/admin/api/plans/$learner").status, "nothing left to remove")
+        assertTrue(c.get("/admin/api/audit").bodyAsText().contains("plan.revoke"))
+    }
+
+    @Test
+    fun grantingChecksTheUserIdTheDaysAndTheNote() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/not-a-user", "{}").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", """{"days":0}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", """{"days":99999}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", """{"note":"${"x".repeat(201)}"}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", "nonsense").status)
+        assertEquals(0, w.plans.count())
+        assertEquals(HttpStatusCode.OK, c.sendJson(HttpMethod.Put, "/admin/api/plans/${someone.uppercase()}", "{}").status, "no days: no end")
+        assertEquals(null, w.plans.subscription(someone)!!.currentPeriodEnd)
+    }
+
+    @Test
+    fun aPlanFromAStoreIsNotChangedByHand() = testApplication {
+        val w = world(); start(w)
+        w.plans.save(app.examelon.server.plan.StoredSubscription(someone, "premium", "store", "active", null, null, Instant.now()))
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", "{}").status)
+        assertEquals(HttpStatusCode.Conflict, c.delete("/admin/api/plans/$someone").status)
+        assertEquals("store", w.plans.subscription(someone)!!.source)
     }
 
     private fun <T> runBlocking(block: suspend () -> T): T = kotlinx.coroutines.runBlocking { block() }

@@ -14,9 +14,9 @@ class AdManager(
     private val entitlements: Entitlements,
     private val history: AdHistory,
 ) {
-    /** Starts the network. Does nothing for a premium learner, so no SDK or consent form runs for them. */
+    /** Starts the network. Does nothing for a premium learner, or before the plan is known, so no SDK or consent form runs for them. */
     suspend fun start() {
-        if (!entitlements.adFree) network.start()
+        if (entitlements.known && !entitlements.adFree) network.start()
     }
 
     /** The unit to draw in a banner [placement], or `null` for no ad. */
@@ -37,5 +37,5 @@ class AdManager(
     fun recordAction() = history.recordAction()
 
     private fun decide(placement: AdPlacement, busy: Boolean) =
-        policy.decide(placement, premium = entitlements.adFree, consent = network.consent, busy = busy)
+        policy.decide(placement, premium = entitlements.adFree || !entitlements.known, consent = network.consent, busy = busy)
 }

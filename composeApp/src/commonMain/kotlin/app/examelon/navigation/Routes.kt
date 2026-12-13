@@ -21,6 +21,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object ReadWriteRoute
 @Serializable data object SpeakingHistoryRoute
 @Serializable data object PracticeSettingsRoute
+@Serializable data object PlacementRoute
+@Serializable data object ProgressRoute
+@Serializable data object PaywallRoute
 
 /** Something the design gives no next screen yet (design-spec "Open items"): say so instead of doing nothing. */
 @Serializable data class ComingSoonRoute(val name: String)

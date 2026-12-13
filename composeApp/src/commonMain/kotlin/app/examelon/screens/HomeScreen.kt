@@ -1,6 +1,7 @@
 package app.examelon.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,7 @@ import app.examelon.ui.components.IconTile
 import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.ListGroup
 import app.examelon.ui.components.ListRow
+import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.SectionHeader
 import app.examelon.ui.components.SkillKind
@@ -54,6 +56,8 @@ fun HomeScreen(
     onOpenTests: () -> Unit,
     onOpenPractice: () -> Unit,
     onPracticeSkill: (SkillKind) -> Unit,
+    /** True until the server has said whether the learner has taken the placement test: Home waits instead of offering it again. */
+    loadingLevel: Boolean = false,
 ) {
     val wide = LocalWideLayout.current
     ScreenScaffold(
@@ -61,7 +65,9 @@ fun HomeScreen(
         titleStyle = if (wide) Examelon.type.displayL else Examelon.type.heading1,
         subtitle = if (placement == null) "Let’s find out where you stand." else "Here’s where you’re starting from.",
     ) {
-        if (placement == null) {
+        if (placement == null && loadingLevel) {
+            Box(Modifier.fillMaxWidth().padding(vertical = Space.s8), contentAlignment = Alignment.Center) { LoadingSpinner() }
+        } else if (placement == null) {
             val start = @Composable { GetStarted(onOpenTests, onOpenPractice) }
             if (wide) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
@@ -99,11 +105,11 @@ private fun PlacementCard(onStart: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Eyebrow("Placement test")
             Text("Find your English level", style = Examelon.type.heading2, color = c.ink)
-            Text("One adaptive test across all six skills. You get a level from A1 to C2 for each one.", style = Examelon.type.body, color = c.inkMuted)
+            Text("Four short parts: grammar, vocabulary, reading and listening. You get a level from A1 to C2 for each one.", style = Examelon.type.body, color = c.inkMuted)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s4)) {
             Detail(ExIcons.ExamTimer, "About 20 min")
-            Detail(ExIcons.LevelUp, "6 skills")
+            Detail(ExIcons.LevelUp, "4 skills")
         }
         PrimaryButton("Start placement test", onStart)
     }
@@ -142,7 +148,7 @@ private fun LevelCard(p: Placement) {
             LevelBadge(p.overall, large = true)
             Column {
                 Text(p.overallName, style = Examelon.type.heading2, color = c.ink)
-                Text("Initial level · ${p.source}", style = Examelon.type.caption, color = c.inkMuted)
+                Text("Estimated level · ${p.source}", style = Examelon.type.caption, color = c.inkMuted)
             }
         }
         Grid(p.levels, columns = if (LocalWideLayout.current) 3 else 1) { (skill, level) ->
@@ -152,7 +158,7 @@ private fun LevelCard(p: Placement) {
                 LevelBadge(level)
             }
         }
-        Text("Provisional until you practice more. Levels update as you go.", style = Examelon.type.caption, color = c.inkMuted)
+        Text("An estimate from your test, not an official score. It changes when you take a test again.", style = Examelon.type.caption, color = c.inkMuted)
     }
 }
 

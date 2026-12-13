@@ -24,6 +24,21 @@ import app.examelon.server.db.JdbcExerciseRepository
 import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
+import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.billing.BillingConfig
+import app.examelon.server.billing.BillingEventStore
+import app.examelon.server.db.JdbcBillingEventStore
+import app.examelon.server.db.JdbcPlacementRepository
+import app.examelon.server.db.JdbcResultsRepository
+import app.examelon.server.placement.InMemoryPlacementRepository
+import app.examelon.server.placement.PlacementRepository
+import app.examelon.server.db.JdbcUsageRepository
+import app.examelon.server.results.InMemoryResultsRepository
+import app.examelon.server.results.ResultsRepository
+import app.examelon.server.limits.InMemoryUsageRepository
+import app.examelon.server.limits.UsageRepository
+import app.examelon.server.plan.PlanAdmin
+import app.examelon.server.plan.PlanRepository
 import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.listenrepeat.ClipCatalog
@@ -41,7 +56,17 @@ class Wiring(
     val listening: ListeningRepository? = null,
     val speaking: SpeakingRepository? = null,
     val exercises: ExerciseRepository? = null,
+    val plans: PlanRepository? = null,
     val cdnBaseUrl: String? = null,
+    /** The free plan's daily counters: in the database in production, in memory when there is none. */
+    val usage: UsageRepository = InMemoryUsageRepository(),
+    /** Test results and levels: in the database in production, in memory when there is none. */
+    val results: ResultsRepository = InMemoryResultsRepository(),
+    /** The payment webhook: null (off) unless `REVENUECAT_WEBHOOK_SECRET` is set. */
+    val billing: BillingConfig? = null,
+    val billingEvents: BillingEventStore? = null,
+    /** Open placement tests. */
+    val placement: PlacementRepository = InMemoryPlacementRepository(),
 ) {
     companion object {
         private val log = LoggerFactory.getLogger(Wiring::class.java)
@@ -68,10 +93,17 @@ class Wiring(
             val listening = JdbcListeningRepository(db)
             val speaking = JdbcSpeakingRepository(db)
             val exercises = JdbcExerciseRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises), JdbcSessionCheck(db), listening, speaking, exercises, cdn)
+            val plans = JdbcPlanRepository(db)
+            val billing = BillingConfig.fromEnv()
+            if (billing == null) log.info("REVENUECAT_WEBHOOK_SECRET is not set: the payment webhook is off") else log.info("The payment webhook is on at /v1/billing/revenuecat")
+            return Wiring(
+                catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn,
+                usage = JdbcUsageRepository(db), results = JdbcResultsRepository(db), billing = billing, billingEvents = JdbcBillingEventStore(db),
+                placement = JdbcPlacementRepository(db),
+            )
         }
 
-        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository): AdminDeps? {
+        private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository, plans: PlanRepository): AdminDeps? {
             val emails = env("ADMIN_EMAILS") ?: return null.also { log.info("ADMIN_EMAILS is not set: the admin dashboard is off") }
             val missing = buildList {
                 if (env("SUPABASE_ANON_KEY") == null) add("SUPABASE_ANON_KEY")
@@ -128,6 +160,7 @@ class Wiring(
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 speaking = SpeakingAdmin(speaking, audit),
                 exercises = ExerciseAdmin(exercises, audit, clipExists = { catalog[it] != null }),
+                plans = PlanAdmin(plans, audit),
                 audit = audit,
                 importToken = importToken,
                 system = system,

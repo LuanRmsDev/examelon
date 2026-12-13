@@ -34,6 +34,14 @@ import androidx.navigation.toRoute
 import app.examelon.auth.Account
 import app.examelon.listenrepeat.ListenRepeatScreen
 import app.examelon.listening.ListeningScreen
+import app.examelon.billing.PaywallScreen
+import app.examelon.billing.NoPurchases
+import app.examelon.billing.Purchases
+import app.examelon.placement.PlacementScreen
+import app.examelon.plan.PlanState
+import app.examelon.progress.ProgressScreen
+import app.examelon.progress.ProgressState
+import app.examelon.progress.toPlacement
 import app.examelon.exercises.ExerciseScreen
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.speaking.SpeakingHistoryScreen
@@ -64,6 +72,11 @@ class SignedInActions(
     val onSettings: (SettingsIntent) -> Unit,
     val onLogOut: () -> Unit,
     val onDeleteAccount: suspend () -> Unit,
+    val onRetryPlan: () -> Unit = {},
+    /** Ask the server again for the plan and the level (a screen opened, or a test was finished). */
+    val onRefreshAccount: () -> Unit = {},
+    /** Buying Premium; nothing can be bought until the payment provider is set up. */
+    val purchases: Purchases = NoPurchases,
 )
 
 /**
@@ -71,7 +84,7 @@ class SignedInActions(
  * Screens never call the controller; they get lambdas from here, so a screen can be previewed and tested without one.
  */
 @Composable
-fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions) {
+fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedInActions, plan: PlanState = PlanState(), progress: ProgressState = ProgressState()) {
     val nav = rememberNavController()
     BindBrowserHistory(nav)
     NavHost(
@@ -86,9 +99,10 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
             val hour = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour }
             HomeScreen(
                 greeting = greetingFor(hour, account.firstName),
-                placement = null, // No placement test yet, so Home shows the new-user state.
+                placement = progress.progress?.current?.toPlacement(),
+                loadingLevel = progress.waiting,
                 goal = Goal(),
-                onStartPlacement = { nav.comingSoon("The placement test") },
+                onStartPlacement = { nav.navigate(PlacementRoute) },
                 onOpenTests = { nav.openTab(Tab.Tests) },
                 onOpenPractice = { nav.openTab(Tab.Practice) },
                 onPracticeSkill = {
@@ -130,6 +144,13 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 onThemeChange = { actions.onSettings(SettingsIntent.ChooseTheme(it)) },
                 onOpenPracticeSettings = { nav.navigate(PracticeSettingsRoute) },
                 onOpenLegal = { nav.comingSoon(it) },
+                plan = plan,
+                onRetryPlan = actions.onRetryPlan,
+                onShown = actions.onRefreshAccount,
+                progress = progress,
+                onOpenProgress = { nav.navigate(ProgressRoute) },
+                onOpenPlacement = { nav.navigate(PlacementRoute) },
+                onOpenPremium = { nav.navigate(PaywallRoute) },
                 onLogOut = actions.onLogOut,
                 onDeleteAccount = actions.onDeleteAccount,
             )
@@ -148,6 +169,9 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
         flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
         flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
         flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
+        flow<PlacementRoute> { PlacementScreen(onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() }) }
+        flow<PaywallRoute> { PaywallScreen(plan, actions.purchases, onBack = { nav.popBackStack() }) }
+        flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }) }
         flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->

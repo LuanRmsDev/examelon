@@ -24,6 +24,11 @@ import app.examelon.auth.AuthScreen
 import app.examelon.auth.SessionState
 import app.examelon.auth.SessionViewModel
 import app.examelon.navigation.SignedInActions
+import app.examelon.billing.Purchases
+import app.examelon.plan.PlanIntent
+import app.examelon.plan.PlanViewModel
+import app.examelon.progress.ProgressIntent
+import app.examelon.progress.ProgressViewModel
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.settings.SettingsViewModel
 import app.examelon.settings.ThemeMode
@@ -31,6 +36,7 @@ import app.examelon.ui.components.ExamelonMark
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.ExamelonTheme
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -38,8 +44,19 @@ fun App() {
     // One instance for the whole app, so Appearance applies to sign-in too and a change in Settings is there when practice starts.
     val settingsModel = koinViewModel<SettingsViewModel>()
     val session = koinViewModel<SessionViewModel>()
+    val planModel = koinViewModel<PlanViewModel>()
+    val progressModel = koinViewModel<ProgressViewModel>()
+    val purchases = koinInject<Purchases>()
     val settings by settingsModel.state.collectAsStateWithLifecycle()
     val sessionState by session.state.collectAsStateWithLifecycle()
+    val plan by planModel.state.collectAsStateWithLifecycle()
+    val progress by progressModel.state.collectAsStateWithLifecycle()
+    // The plan belongs to whoever is signed in: ask when someone signs in, forget it when they sign out.
+    val signedIn = sessionState is SessionState.SignedIn
+    LaunchedEffect(signedIn) {
+        planModel.onIntent(if (signedIn) PlanIntent.Load else PlanIntent.Clear)
+        progressModel.onIntent(if (signedIn) ProgressIntent.Load else ProgressIntent.Clear)
+    }
     val dark = when (settings.themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -56,10 +73,18 @@ fun App() {
                     SignedInNavHost(
                         account = s.account,
                         settings = settings,
+                        plan = plan,
+                        progress = progress,
                         actions = SignedInActions(
                             onSettings = settingsModel::onIntent,
                             onLogOut = session::signOut,
                             onDeleteAccount = session::deleteAccount,
+                            purchases = purchases,
+                            onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
+                            onRefreshAccount = {
+                                planModel.onIntent(PlanIntent.Load)
+                                progressModel.onIntent(ProgressIntent.Load)
+                            },
                         ),
                     )
                 }

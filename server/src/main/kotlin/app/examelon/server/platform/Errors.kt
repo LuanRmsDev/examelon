@@ -27,3 +27,9 @@ class Unavailable(message: String, val retryAfterSeconds: Int? = null) : DomainE
 
 /** A service we depend on failed, and the learner can simply try again. 502. */
 class UpstreamFailure(message: String) : DomainException(message)
+
+/** The thing asked for is part of the Premium plan. 403, with the body `ApiError`. */
+class PremiumRequired(message: String) : DomainException(message)
+
+/** A free learner has used the day's allowance of something (practice, tests). 429 with the body `LimitReachedError`; [resetsAt] is when the counters restart. */
+class LimitReached(message: String, val metric: String, val resetsAt: java.time.Instant) : DomainException(message)

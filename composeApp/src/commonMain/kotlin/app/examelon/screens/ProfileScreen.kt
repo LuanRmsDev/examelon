@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import app.examelon.auth.Account
+import app.examelon.plan.PlanState
+import app.examelon.progress.ProgressState
+import app.examelon.shared.api.PlanLimits
+import app.examelon.shared.api.PlanNames
+import app.examelon.shared.api.PlanResponse
 import app.examelon.settings.ThemeMode
 import app.examelon.ui.components.Avatar
 import app.examelon.ui.components.ExButton
@@ -47,7 +53,17 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit,
     onLogOut: () -> Unit,
     onDeleteAccount: suspend () -> Unit = {},
+    plan: PlanState = PlanState(),
+    onRetryPlan: () -> Unit = {},
+    /** Called each time the screen opens, so what is left of today's allowance is current. */
+    onShown: () -> Unit = {},
+    progress: ProgressState = ProgressState(),
+    onOpenProgress: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
+    /** A free learner chose something that is part of Premium. */
+    onOpenPremium: () -> Unit = {},
 ) {
+    LaunchedEffect(Unit) { onShown() }
     var confirmDelete by remember { mutableStateOf(false) }
     val accountCard = @Composable { AccountCard(account) }
     val rest = @Composable {
@@ -57,6 +73,14 @@ fun ProfileScreen(
                 ListGroup(
                     listOf("Native language" to details.nativeLanguage, "Target exam" to details.targetExam, "Target score" to details.targetScore, "Exam date" to details.examDate),
                 ) { (label, value) -> ListRow(label, value = value ?: "Not set") }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                SectionHeader("Plan")
+                PlanRow(plan, onRetryPlan, onOpenPremium)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                SectionHeader("Your level")
+                LevelRows(plan, progress, onOpenProgress, onOpenPlacement, onOpenPremium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Appearance")
@@ -146,11 +170,72 @@ private fun AccountCard(account: Account) {
 @Preview
 @Composable
 private fun ProfilePreview() = PhoneScreens {
-    ProfileScreen(Account("Alex Doe", "alex@example.com"), YourDetails(), ThemeMode.System, {}, {}, {}, {})
+    ProfileScreen(
+        Account("Alex Doe", "alex@example.com"), YourDetails(), ThemeMode.System, {}, {}, {}, {},
+        plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))),
+    )
 }
 
 @Preview
 @Composable
 private fun ProfileWidePreview() = WideScreen {
-    ProfileScreen(Account(null, "alex@example.com"), YourDetails(nativeLanguage = "Portuguese"), ThemeMode.Dark, {}, {}, {}, {})
+    ProfileScreen(
+        Account(null, "alex@example.com"), YourDetails(nativeLanguage = "Portuguese"), ThemeMode.Dark, {}, {}, {}, {},
+        plan = PlanState(PlanResponse(PlanNames.PREMIUM, "admin", "2027-01-11T12:00:00Z", PlanLimits())),
+    )
+}
+
+/** The learner's plan, as the server last said it. A failed check can be tried again by tapping the row. */
+@Composable
+private fun PlanRow(plan: PlanState, onRetry: () -> Unit, onOpenPremium: () -> Unit) {
+    val current = plan.plan
+    ListGroup(listOf("Your plan")) { label ->
+        when {
+            current != null -> ListRow(label, value = planName(current), description = planDescription(current), onClick = onOpenPremium)
+            plan.failed -> ListRow(label, value = "Could not check", description = "Tap to try again", onClick = onRetry)
+            else -> ListRow(label, value = "Checking\u2026")
+        }
+    }
+}
+
+/** Where the learner sees their level, and where they take (or retake) the placement test. A retake is part of Premium. */
+@Composable
+private fun LevelRows(plan: PlanState, progress: ProgressState, onOpenProgress: () -> Unit, onOpenPlacement: () -> Unit, onOpenPremium: () -> Unit) {
+    val taken = (progress.progress?.placementsTaken ?: 0) > 0
+    val premium = plan.plan?.plan == PlanNames.PREMIUM
+    val overall = progress.progress?.current?.overall?.cefr
+    ListGroup(listOf(0, 1)) { i ->
+        if (i == 0) {
+            ListRow(
+                "Your progress",
+                description = overall?.let { "Overall $it · see how it changes" } ?: "Take the placement test to see your level",
+                onClick = onOpenProgress,
+            )
+        } else when {
+            !taken -> ListRow("Placement test", description = "About 20 minutes", onClick = onOpenPlacement)
+            premium -> ListRow("Retake the placement test", description = "As often as you like with Premium", onClick = onOpenPlacement)
+            else -> ListRow("Retake the placement test", description = "Included in Premium", onClick = onOpenPremium)
+        }
+    }
+}
+
+private fun planName(plan: PlanResponse) = if (plan.plan == PlanNames.PREMIUM) "Premium" else "Free"
+
+/** What the plan allows and, for a free learner, what is left of today (it comes back at 00:00 UTC). */
+internal fun planDescription(plan: PlanResponse): String {
+    if (plan.plan == PlanNames.PREMIUM) {
+        // The date part of the ISO time: the server sends UTC, and a day is precise enough here.
+        return plan.renewsAt?.take(10)?.let { "Active until $it" } ?: "No limits, no ads"
+    }
+    val usage = plan.usage
+    val practiceLimit = plan.limits.practicePerDay
+    val testLimit = plan.limits.testsPerDay
+    if (usage != null && practiceLimit != null && testLimit != null) {
+        val practiceLeft = (practiceLimit - usage.practiceToday).coerceAtLeast(0)
+        val testsLeft = (testLimit - usage.testsToday).coerceAtLeast(0)
+        return "$testsLeft ${if (testsLeft == 1) "test" else "tests"} and $practiceLeft practice exercises left today"
+    }
+    val tests = testLimit?.let { "$it ${if (it == 1) "test" else "tests"}" }
+    val practice = practiceLimit?.let { "$it practice exercises" }
+    return listOfNotNull(tests, practice).joinToString(" and ").let { if (it.isEmpty()) "No limits" else "$it a day" }
 }

@@ -34,6 +34,8 @@ class AdminDeps(
     val speaking: SpeakingAdmin? = null,
     /** The grammar, vocabulary and reading sets part of the dashboard; null leaves its routes out. */
     val exercises: ExerciseAdmin? = null,
+    /** The plans part of the dashboard (grant or remove premium by hand); null leaves its routes out. */
+    val plans: app.examelon.server.plan.PlanAdmin? = null,
     val audit: AuditLog,
     /** Lets a script load listening content (and nothing else); null when not configured. */
     val importToken: ImportToken? = null,

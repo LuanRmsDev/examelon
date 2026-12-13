@@ -34,7 +34,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
     val lr = d.listenRepeat
 
     get("/session") { call.admin(d) { who -> call.respond(SessionResponse(who.email, who.expiresAt.epochSecond)) } }
-    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card()) + d.exercises?.cards().orEmpty()) } }
+    get("/features") { call.admin(d) { call.respond(listOfNotNull(lr.card(), d.listening?.card(), d.speaking?.card()) + d.exercises?.cards().orEmpty() + listOfNotNull(d.plans?.card())) } }
     get("/system") { call.admin(d) { call.respond(d.system()) } }
     get("/openapi.yaml") { call.admin(d) { call.respondBytes(openApiYaml, ContentType.parse("application/yaml")) } }
 
@@ -117,6 +117,22 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                     val body = runCatching { call.receive<StatusRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
                     call.respond(la.setPassageStatus(actor, call.clientIp(), call.contentId(), body.status))
                 }
+            }
+        }
+    }
+
+    d.plans?.let { pa ->
+        route("/plans") {
+            get { call.admin(d) { call.respond(pa.overview()) } }
+            get("/{userId}") { call.admin(d) { call.respond(pa.lookup(call.parameters["userId"].orEmpty())) } }
+            put("/{userId}") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<GrantRequest>() }.getOrNull() ?: throw AdminException(HttpStatusCode.BadRequest, "Invalid request")
+                    call.respond(pa.grant(who.email, call.clientIp(), call.parameters["userId"].orEmpty(), body.days, body.note))
+                }
+            }
+            delete("/{userId}") {
+                call.admin(d) { who -> call.respond(pa.revoke(who.email, call.clientIp(), call.parameters["userId"].orEmpty())) }
             }
         }
     }
