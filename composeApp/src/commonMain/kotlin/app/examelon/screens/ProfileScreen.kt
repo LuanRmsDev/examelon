@@ -29,6 +29,7 @@ import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanNames
 import app.examelon.shared.api.PlanResponse
 import app.examelon.shared.api.ProfileResponse
+import app.examelon.profile.OnboardingStep
 import app.examelon.profile.countryLabel
 import app.examelon.profile.examLabelText
 import app.examelon.profile.goalsLabel
@@ -48,12 +49,12 @@ import app.examelon.ui.theme.Space
 
 /** What the learner said about themselves, as words for the "Your details" rows. A row stays "Not set" until it is answered. */
 data class YourDetails(
-    val name: String? = null, val nativeLanguage: String? = null, val country: String? = null,
+    val name: String? = null, val birthYear: String? = null, val nativeLanguage: String? = null, val country: String? = null,
     val goals: String? = null, val targetExam: String? = null, val dailyTime: String? = null,
 ) {
     companion object {
         fun of(profile: ProfileResponse?) = profile?.takeIf { it.completed }
-            ?.let { YourDetails(it.displayName, it.languageLabel(), it.countryLabel(), it.goalsLabel(), it.examLabelText(), it.timeLabel()) } ?: YourDetails()
+            ?.let { YourDetails(it.displayName, it.birthYear?.toString(), it.languageLabel(), it.countryLabel(), it.goalsLabel(), it.examLabelText(), it.timeLabel()) } ?: YourDetails()
     }
 }
 
@@ -77,7 +78,7 @@ fun ProfileScreen(
     /** A free learner chose something that is part of Premium. */
     onOpenPremium: () -> Unit = {},
     /** Change the answers behind "Your details". */
-    onOpenDetails: () -> Unit = {},
+    onOpenDetails: (OnboardingStep) -> Unit = {},
 ) {
     LaunchedEffect(Unit) { onShown() }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -86,9 +87,15 @@ fun ProfileScreen(
         Column(verticalArrangement = Arrangement.spacedBy(Space.s6)) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your details")
+                // Name and year of birth are given once, at sign-up, and are not editable here; each other row opens only its own question.
                 ListGroup(
-                    listOf("Name" to details.name, "Native language" to details.nativeLanguage, "Country" to details.country, "Goals" to details.goals, "Target exam" to details.targetExam, "Daily practice" to details.dailyTime),
-                ) { (label, value) -> ListRow(label, value = value ?: "Not set", onClick = onOpenDetails) }
+                    listOf(
+                        Triple("Name", details.name, null), Triple("Year of birth", details.birthYear, null),
+                        Triple("Native language", details.nativeLanguage, OnboardingStep.Language), Triple("Country", details.country, OnboardingStep.Country),
+                        Triple("Goals", details.goals, OnboardingStep.Goals), Triple("Target exam", details.targetExam, OnboardingStep.Exam),
+                        Triple("Daily practice", details.dailyTime, OnboardingStep.Time),
+                    ),
+                ) { (label, value, step) -> ListRow(label, value = value ?: "Not set", onClick = step?.let { { onOpenDetails(it) } }, chevron = step != null) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Plan")

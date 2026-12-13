@@ -62,6 +62,5 @@ fun routeForAddress(hash: String): Any? = when (hash.removePrefix("#").trim('/')
     "placement-test" -> PlacementRoute
     "progress" -> ProgressRoute
     "premium" -> PaywallRoute
-    "details" -> DetailsRoute
     else -> null
 }

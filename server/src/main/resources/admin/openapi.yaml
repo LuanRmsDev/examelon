@@ -1097,7 +1097,7 @@ paths:
         '429': { $ref: '#/components/responses/Error' }
     put:
       tags: [Profile]
-      summary: Save the learner's answers (the first time, and when they change them)
+      summary: Save the learner's answers (the first time, and when they change them). The name and the year of birth are kept as first given; later values for them are ignored
       description: 'All fields are required and every value must come from the fixed lists the app shows (`ProfileOptions` in the shared module); anything else is a `400`. Up to three goals. `none` is a valid target exam and `unknown` a valid level.'
       security: [{ bearerAuth: [] }]
       requestBody:

@@ -24,7 +24,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object PlacementRoute
 @Serializable data object ProgressRoute
 @Serializable data object PaywallRoute
-@Serializable data object DetailsRoute
+/** One question of "Your details", by [app.examelon.profile.OnboardingStep] name. */
+@Serializable data class DetailsRoute(val step: String)
 
 /** Something the design gives no next screen yet (design-spec "Open items"): say so instead of doing nothing. */
 @Serializable data class ComingSoonRoute(val name: String)

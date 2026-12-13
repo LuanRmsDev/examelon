@@ -110,6 +110,18 @@ class ProfileTest {
     }
 
     @Test
+    fun theNameAndTheYearOfBirthStayAsFirstGiven() = app {
+        save(body())
+        assertEquals(HttpStatusCode.OK, save(body(answers.copy(displayName = "Someone Else", birthYear = 1980, country = "PT", dailyMinutes = 60))).status)
+        val p = json.decodeFromString<ProfileResponse>(client.get("/v1/me/profile") { bearerAuth(token(user)) }.bodyAsText())
+        assertEquals("Ana Souza", p.displayName)
+        assertEquals(1998, p.birthYear)
+        // the other answers do change
+        assertEquals("PT", p.country)
+        assertEquals(60, p.dailyMinutes)
+    }
+
+    @Test
     fun anythingOutsideTheListsIsRefused() = app {
         val bad = listOf(
             answers.copy(nativeLanguage = "klingon"), answers.copy(goals = emptyList()), answers.copy(goals = listOf("exam", "study", "work", "job")),

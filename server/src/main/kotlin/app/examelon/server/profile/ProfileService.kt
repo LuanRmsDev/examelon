@@ -17,7 +17,11 @@ class ProfileService(private val repository: ProfileRepository, private val cloc
     fun save(userId: String, request: ProfileRequest): ProfileResponse {
         val year = clock.instant().atZone(ZoneOffset.UTC).year
         ProfileOptions.problem(request, year)?.let { throw InvalidInput(it) }
-        repository.save(userId, request.copy(displayName = ProfileOptions.cleanName(request.displayName)))
+        // The name and the year of birth are given once, in the questions after sign-up; later saves keep what is stored.
+        val kept = repository.find(userId)
+        val fixed = if (kept == null) request.copy(displayName = ProfileOptions.cleanName(request.displayName))
+        else request.copy(displayName = kept.displayName, birthYear = kept.birthYear)
+        repository.save(userId, fixed)
         return profileOf(userId)
     }
 }
