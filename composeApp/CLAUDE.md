@@ -41,6 +41,7 @@ Each feature is a package (`listening/`, `listenrepeat/`, `settings/`, `auth/`) 
 8. **Components in `ui/components` are stateless and know nothing about features.** They take values and lambdas.
 9. **Pure rules live outside the ViewModel.** Scoring and validation belong in `shared/`. Session logic with no framework (like `ListeningSession`) is a plain Kotlin class the ViewModel uses; keep it free of Compose state too.
 10. **Never put an answer key, secret or service key in the client.** `AppConfig` holds public values only.
+11. **Full-screen features use `FeatureScaffold`** (`ui/components/FeatureScaffold.kt`): back control, title block and one centered column, so every feature lines up. Change the frame there, never by copying its `Box`/`Column` into a screen. A screen that needs more room passes `maxWidth`.
 
 ### When MVVM is allowed instead
 

@@ -1,26 +1,17 @@
 package app.examelon.speaking
 
 import app.examelon.ui.components.ErrorScreen
-import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.examelon.listenrepeat.Message
 import app.examelon.shared.api.SpeakingAttemptSummary
@@ -50,23 +41,19 @@ fun SpeakingHistoryContent(state: SpeakingHistoryState, onDelete: (String) -> Un
         ErrorScreen(state.message, onRetry, onBack, title = "We couldn't load your answers")
         return
     }
-    Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
-            verticalArrangement = Arrangement.spacedBy(Space.s4),
-        ) {
-            BackAction(onBack)
-            Text("My answers", style = Examelon.type.heading1, color = c.ink)
-            Text("What you said and how it was scored. Your recordings are never kept. Delete an answer to erase its text.", style = Examelon.type.body, color = c.inkMuted)
-            state.message?.let {
-                Message(it)
-                QuietAction("Try again", onRetry)
-            }
-            when {
-                state.attempts.isEmpty() && state.message == null ->
-                    Text("No answers yet. Record one from the Speaking screen and it will appear here.", style = Examelon.type.body, color = c.inkMuted)
-                else -> state.attempts.forEach { Attempt(it, onDelete) }
-            }
+    FeatureScaffold(
+        title = "My answers",
+        subtitle = "What you said and how it was scored. Your recordings are never kept. Delete an answer to erase its text.",
+        onBack = onBack,
+    ) {
+        state.message?.let {
+            Message(it)
+            QuietAction("Try again", onRetry)
+        }
+        when {
+            state.attempts.isEmpty() && state.message == null ->
+                Text("No answers yet. Record one from the Speaking screen and it will appear here.", style = Examelon.type.body, color = c.inkMuted)
+            else -> state.attempts.forEach { Attempt(it, onDelete) }
         }
     }
 }

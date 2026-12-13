@@ -2,27 +2,21 @@ package app.examelon.exercises
 
 import app.examelon.ui.components.ErrorScreen
 import androidx.compose.foundation.layout.Box
-import app.examelon.ui.components.BackAction
+import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.LoadingScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -120,30 +114,24 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         )
         return
     }
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
-            verticalArrangement = Arrangement.spacedBy(Space.s6),
-        ) {
-            val inList = state.step == ExerciseStep.CHOOSE
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                BackAction(if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } })
-                state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
-                    Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
-                }
+    val inList = state.step == ExerciseStep.CHOOSE
+    FeatureScaffold(
+        title = kind.label,
+        subtitle = state.skill.subtitle(),
+        onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
+        headerTrailing = {
+            state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
+                Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
             }
-            Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-                Text(kind.label, style = Examelon.type.heading1, color = c.ink)
-                Text(state.skill.subtitle(), style = Examelon.type.body, color = c.inkMuted)
-                Row(Modifier.padding(top = Space.s2)) { SkillChip(kind) }
-            }
-            when (state.step) {
-                ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
-                ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
-                ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
-                ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
-                ExerciseStep.RESULT -> Result(state, onIntent)
-            }
+        },
+        titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(kind) } },
+    ) {
+        when (state.step) {
+            ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
+            ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
+            ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
+            ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
+            ExerciseStep.RESULT -> Result(state, onIntent)
         }
     }
 }
