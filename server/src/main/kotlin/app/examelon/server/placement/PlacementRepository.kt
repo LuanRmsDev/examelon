@@ -7,6 +7,10 @@ import java.time.Instant
 @Serializable
 class IssuedPart(val skill: String, val level: String, val setId: String, val itemIds: List<String>)
 
+/** What is kept of one recorded speaking question until the test is sent: the recognizer's result and the two scores made from it. */
+@Serializable
+class SpokenAttempt(val attempt: app.examelon.shared.api.AttemptResponse, val pronunciation: Int, val fluency: Int, val notes: List<String> = emptyList())
+
 /** A speaking question handed out: the clip and the CEFR level it stands for. */
 @Serializable
 class IssuedClip(val clipId: String, val level: String)

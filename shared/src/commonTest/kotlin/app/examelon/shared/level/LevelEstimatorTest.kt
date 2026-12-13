@@ -88,6 +88,12 @@ class LevelEstimatorTest {
     @Test
     fun withNoCoreSkillTheOverallFallsBackToWhatWasAssessed() {
         assertEquals(40, LevelEstimator.overall(mapOf("grammar" to SkillEstimate(40, Cefr.B1)))!!.score)
+        // fluency and pronunciation count towards the overall level; grammar and vocabulary are shown but not averaged
+        val six = mapOf(
+            "grammar" to SkillEstimate(90, Cefr.C1), "vocabulary" to SkillEstimate(90, Cefr.C1), "reading" to SkillEstimate(40, Cefr.B1),
+            "listening" to SkillEstimate(40, Cefr.B1), "fluency" to SkillEstimate(30, Cefr.A2), "pronunciation" to SkillEstimate(50, Cefr.B1),
+        )
+        assertEquals(40, LevelEstimator.overall(six)!!.score)
         assertNull(LevelEstimator.overall(emptyMap()))
     }
 

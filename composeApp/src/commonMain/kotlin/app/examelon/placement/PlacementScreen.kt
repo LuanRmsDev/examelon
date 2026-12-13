@@ -67,6 +67,8 @@ fun cefrName(code: String): String = when (code) {
 fun skillKindOf(code: String): SkillKind? = when (code) {
     "listening" -> SkillKind.Listening
     "speaking" -> SkillKind.Speaking
+    "fluency" -> SkillKind.Fluency
+    "pronunciation" -> SkillKind.Pronunciation
     "reading" -> SkillKind.Reading
     "writing" -> SkillKind.Writing
     "grammar" -> SkillKind.Grammar
@@ -155,11 +157,11 @@ private fun Intro(onStart: () -> Unit) {
     ExCard(padding = Space.s5) {
         Text("Find your English level", style = Examelon.type.heading2, color = c.ink)
         Text(
-            "Five parts, each a little harder: grammar, vocabulary, reading, listening and speaking. There are at most 50 questions " +
-                "and it takes about 30 minutes.",
+            "Six skills, each a little harder as you go: grammar, vocabulary, reading, listening, and your fluency and pronunciation " +
+                "(you listen to a sentence and say it back). There are at most 50 questions and it takes about 30 minutes.",
             style = Examelon.type.body, color = c.inkMuted,
         )
-        Text("• Every question has its own time, and the test moves on when it runs out. You cannot go back.", style = Examelon.type.body, color = c.inkMuted)
+        Text("• Answer a question to go on to the next. Every question has its own time, and when it runs out the test moves on. You cannot go back.", style = Examelon.type.body, color = c.inkMuted)
         Text("• Find a quiet place, and use headphones for the listening part. Speaking uses your microphone.", style = Examelon.type.body, color = c.inkMuted)
         Text("• It counts as your free test for today from the moment you start.", style = Examelon.type.body, color = c.inkMuted)
         Text("• Afterwards you can go through every question and see what was right and wrong. Writing is not part of this test yet.", style = Examelon.type.body, color = c.inkMuted)
@@ -246,8 +248,13 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
     if (state.isLast && state.unanswered > 0) {
         Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
     }
-    if (state.isLast) PrimaryButton("Finish the test", { scope.launch { stopAndSend(); onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth())
-    else PrimaryButton("Next", { scope.launch { stopAndSend(); onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth())
+    // Going on needs an answer; only the timer moves a test on without one.
+    if (!state.canContinue) Text(
+        if (q is SpeakingQuestion) "Record your answer to go on. If the time runs out, the test moves on." else "Answer to go on. If the time runs out, the test moves on.",
+        style = Examelon.type.caption, color = c.inkMuted,
+    )
+    if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
+    else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
 }
 
 /** Listen to the sentence, then say it back. The sentence is not written here: it is in the review afterwards. */
@@ -255,7 +262,7 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
 private fun SpeakingBlock(q: SpeakingQuestion, status: SpeakStatus?, message: String?, recording: Boolean, recordedMs: Int, onPlay: (String) -> Unit, onRecord: () -> Unit) {
     val c = Examelon.colors
     var listened by remember(q.clip.index) { mutableStateOf(false) }
-    Text("Listen to the sentence, then say it back.", style = Examelon.type.bodyStrong, color = c.ink)
+    Text("Listen to the sentence, then say it back clearly and in one smooth go.", style = Examelon.type.bodyStrong, color = c.ink)
     ExCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top) {
             ListenButton(if (listened) ListenState.Done else ListenState.Ready, { listened = true; onPlay(q.clip.audioUrl) }, enabled = !recording && status != SpeakStatus.SENDING)

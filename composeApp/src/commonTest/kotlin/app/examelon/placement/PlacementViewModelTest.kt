@@ -133,12 +133,49 @@ class PlacementViewModelTest {
     @Test
     fun theTestOnlyMovesForwardAndTheLastNextSendsIt() {
         started()
-        repeat(3) { model.onIntent(PlacementIntent.Next) }
+        repeat(3) { i -> model.onIntent(PlacementIntent.Choose(if (i < 2) 0 else 1, item(if (i % 2 == 0) "q1" else "q2"), "b")); model.onIntent(PlacementIntent.Next) }
         assertEquals(3, model.state.value.position)
         assertTrue(model.state.value.isLast)
         assertEquals(1, (model.state.value.current as ExerciseQuestion).part)
+        model.onIntent(PlacementIntent.Choose(1, item("q2"), "b"))
         model.onIntent(PlacementIntent.Next)
         assertEquals(PlacementStep.SUBMITTING, model.state.value.step)
+    }
+
+    @Test
+    fun nextWorksOnlyOnceTheQuestionIsAnsweredButTheTimerAlwaysMovesOn() {
+        started()
+        assertEquals(false, model.state.value.canContinue)
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(0, model.state.value.position, "no answer, no Next")
+        model.onIntent(PlacementIntent.SetSlot(0, item("q1"), 0, "   "))
+        assertEquals(false, model.state.value.canContinue, "a blank answer is not an answer")
+        model.onIntent(PlacementIntent.Choose(0, item("q1"), "a"))
+        assertEquals(true, model.state.value.canContinue)
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(1, model.state.value.position)
+        model.onIntent(PlacementIntent.TimeUp) // time ran out with nothing answered
+        assertEquals(2, model.state.value.position)
+    }
+
+    @Test
+    fun aSpeakingQuestionCanBeLeftOnlyAfterTheRecordingIsKept() {
+        backend.withSpeaking = true
+        val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        backend.speakGate = gate
+        started()
+        repeat(4) { model.onIntent(PlacementIntent.TimeUp) }
+        assertEquals(4, model.state.value.position)
+        model.onIntent(PlacementIntent.Speak(0, byteArrayOf(1)))
+        dispatcher.scheduler.runCurrent()
+        assertEquals(false, model.state.value.canContinue, "still on its way")
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(4, model.state.value.position)
+        gate.complete(Unit)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(true, model.state.value.canContinue)
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(5, model.state.value.position)
     }
 
     @Test
@@ -148,7 +185,7 @@ class PlacementViewModelTest {
         // grammar: 30 seconds
         assertEquals(1_000 + 30_000L, model.state.value.deadlineMs)
         clock = 11_000
-        model.onIntent(PlacementIntent.Next)
+        model.onIntent(PlacementIntent.TimeUp)
         assertEquals(11_000 + 30_000L, model.state.value.deadlineMs)
     }
 

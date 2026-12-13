@@ -24,6 +24,10 @@ import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementSubmit
 import app.examelon.shared.api.TestKinds
 import app.examelon.shared.level.Cefr
+import app.examelon.shared.scoring.FluencyScoring
+import app.examelon.shared.scoring.PronunciationScoring
+import app.examelon.shared.scoring.SpeechTiming
+import app.examelon.server.listenrepeat.WavAudio
 import app.examelon.shared.level.Evidence
 import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
@@ -36,7 +40,8 @@ import kotlin.random.Random
 /**
  * The placement test: a ladder of short blocks (A2, B1, B2, C1) in grammar, vocabulary, reading and listening, built on the server
  * from published exercise sets, plus speaking (listen to a sentence and say it back, from the Listen & repeat clips, easier to
- * harder) when a speech recognizer is set up. At most [MAX_QUESTIONS] questions. It is the first form of the test in
+ * harder) when a speech recognizer is set up. Speaking is not one level: it gives two, **pronunciation** (how clearly the words came
+ * out) and **fluency** (pace, pauses and completeness), so a test measures six skills. At most [MAX_QUESTIONS] questions. It is the first form of the test in
  * `docs/14-plans-limits-and-progress-plan.md`: fixed, not adaptive, and it leaves writing out for now. The server remembers which
  * questions it handed out, scores the answers with the shared scorer, and gives the evidence to [ResultsService], the one place
  * that sets a level. When the test is sent the server keeps a review of every question (what was asked, answered and the right
@@ -91,10 +96,22 @@ class PlacementService(
         val slot = sessions.speaking(userId, sessionId).getOrNull(index) ?: throw NotFound("There is no such speaking question.")
         if (slot.result != null) throw InvalidInput("This speaking question was already answered")
         val attempt = speech.attempt(slot.clipId, wav)
-        if (!sessions.recordSpeaking(userId, sessionId, index, Json.encodeToString(AttemptResponse.serializer(), attempt))) {
+        val spoken = measure(attempt, wav, clips?.get(slot.clipId)?.durationMs ?: 0)
+        if (!sessions.recordSpeaking(userId, sessionId, index, Json.encodeToString(SpokenAttempt.serializer(), spoken))) {
             throw InvalidInput("This speaking question was already answered")
         }
         return PlacementSpeakingAck(index)
+    }
+
+    /** What the recording shows (pace and pauses, from the audio) and what the recognizer understood, as the two scores. */
+    private fun measure(attempt: AttemptResponse, wav: ByteArray, referenceMs: Int): SpokenAttempt {
+        val audio = WavAudio.parse(wav)?.trimmed(paddingMs = 0)
+        val timing = if (audio == null || audio.samples.isEmpty()) SpeechTiming(0, 0, 0)
+        else audio.pauses(FluencyScoring.PAUSE_MS).let { (count, longest) -> SpeechTiming((audio.seconds * 1000).toInt(), count, longest) }
+        return SpokenAttempt(
+            attempt, PronunciationScoring.score(attempt.words), FluencyScoring.score(timing, referenceMs, attempt.words),
+            FluencyScoring.notes(timing, referenceMs, attempt.words),
+        )
     }
 
     fun submit(userId: String, sessionId: String, request: PlacementSubmit): PlacementResult {
@@ -126,17 +143,17 @@ class PlacementService(
         }
         // Speaking: a question that was not recorded scores nothing, but when nothing at all was recorded (no microphone) the skill is left unmeasured.
         val slots = sessions.speaking(userId, sessionId)
-        val attempts = slots.map { it.result?.let { json -> Json.decodeFromString(AttemptResponse.serializer(), json) } }
+        val attempts = slots.map { it.result?.let { json -> Json.decodeFromString(SpokenAttempt.serializer(), json) } }
         if (attempts.any { it != null }) {
             slots.forEachIndexed { i, slot ->
                 val level = Cefr.fromCode(slot.level) ?: throw ServerProblem("This test could not be scored. Try again later.")
                 val attempt = attempts[i]
-                val score = (attempt?.score ?: 0) / 100.0
-                evidence.getOrPut("speaking") { ArrayList() } += Evidence(level, score, 1.0)
-                questions += speakingReview(slot.clipId, slot.level, attempt, score)
+                evidence.getOrPut("pronunciation") { ArrayList() } += Evidence(level, (attempt?.pronunciation ?: 0) / 100.0, 1.0)
+                evidence.getOrPut("fluency") { ArrayList() } += Evidence(level, (attempt?.fluency ?: 0) / 100.0, 1.0)
+                questions += speakingReview(slot.clipId, slot.level, attempt)
             }
         } else {
-            slots.forEach { questions += speakingReview(it.clipId, it.level, null, 0.0) }
+            slots.forEach { questions += speakingReview(it.clipId, it.level, null) }
         }
         answered += attempts.count { it != null }
         total += slots.size
@@ -149,15 +166,19 @@ class PlacementService(
         return PlacementResult(result.copy(hasReview = kept), answered, total)
     }
 
-    private fun speakingReview(clipId: String, level: String, attempt: AttemptResponse?, score: Double) = ReviewQuestion(
-        "speaking", level,
-        speaking = SpeakingReview(
-            referenceText = attempt?.referenceText ?: clips?.get(clipId)?.text.orEmpty(), transcript = attempt?.transcript, score = attempt?.score ?: 0,
-            rating = attempt?.rating ?: app.examelon.shared.api.Rating.RETRY, words = attempt?.words.orEmpty(),
-            audioUrl = clips?.let { it.audioUrl(clipId) ?: "/v1/listen-repeat/clips/$clipId/audio" }, recorded = attempt != null,
-        ),
-        earned = score, max = 1.0,
-    )
+    private fun speakingReview(clipId: String, level: String, spoken: SpokenAttempt?): ReviewQuestion {
+        val attempt = spoken?.attempt
+        return ReviewQuestion(
+            "speaking", level,
+            speaking = SpeakingReview(
+                referenceText = attempt?.referenceText ?: clips?.get(clipId)?.text.orEmpty(), transcript = attempt?.transcript, score = attempt?.score ?: 0,
+                rating = attempt?.rating ?: app.examelon.shared.api.Rating.RETRY, words = attempt?.words.orEmpty(),
+                audioUrl = clips?.let { it.audioUrl(clipId) ?: "/v1/listen-repeat/clips/$clipId/audio" }, recorded = attempt != null,
+                pronunciation = spoken?.pronunciation ?: 0, fluency = spoken?.fluency ?: 0, notes = spoken?.notes.orEmpty(),
+            ),
+            earned = ((spoken?.pronunciation ?: 0) + (spoken?.fluency ?: 0)) / 200.0, max = 1.0,
+        )
+    }
 
     /** Speaking questions from the clips, easier to harder: the clips sorted by length are cut into four bands, one per level. */
     private fun buildSpeaking(): List<IssuedClip> {

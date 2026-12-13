@@ -57,7 +57,9 @@ class ResultsService(
         val before = repository.latestSnapshot(userId)
         val previous = before?.skills.orEmpty().associateBy { it.skill }
         val settled = LinkedHashMap<String, SkillEstimate>()
-        previous.values.forEach { settled[it.skill] = SkillEstimate(it.score, Cefr.fromCode(it.cefr) ?: Cefr.from(it.score)) }
+        // "speaking" was one skill before the tests measured fluency and pronunciation instead: it stops counting once they do.
+        val splitSpeaking = "fluency" in measured || "pronunciation" in measured
+        previous.values.filterNot { it.skill == "speaking" && splitSpeaking }.forEach { settled[it.skill] = SkillEstimate(it.score, Cefr.fromCode(it.cefr) ?: Cefr.from(it.score)) }
         for ((skill, m) in measured) {
             val old = previous[skill]?.let { Cefr.fromCode(it.cefr) }
             val cefr = LevelEstimator.settle(old, m.cefr)

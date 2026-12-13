@@ -101,6 +101,16 @@ class ResultsTest {
     }
 
     @Test
+    fun anOldSpeakingLevelStopsCountingOnceFluencyAndPronunciationAreMeasured() {
+        service.record("u", "placement", ladder("listening" to 2, "speaking" to 4), 600)
+        assertTrue(service.progress("u").current!!.skills.any { it.skill == "speaking" })
+        clock = clock.plusSeconds(60)
+        service.record("u", "placement", ladder("listening" to 2, "fluency" to 2, "pronunciation" to 2), 600)
+        val skills = service.progress("u").current!!.skills.map { it.skill }
+        assertEquals(listOf("fluency", "listening", "pronunciation"), skills.sorted())
+    }
+
+    @Test
     fun nothingToMeasureSavesNothing() {
         assertNull(service.record("u1", TestKinds.PLACEMENT, emptyMap(), 0))
         assertNull(service.progress("u1").current)

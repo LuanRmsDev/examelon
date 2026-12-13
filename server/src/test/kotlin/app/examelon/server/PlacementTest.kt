@@ -96,7 +96,12 @@ class PlacementTest {
     private var heard = ""
     private val speech = ListenRepeatService(catalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
     private val speakingPlacement = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(1), { "speak-${ids++}" }, catalog, speech)
-    private val wav = ByteArray(2000).also { "RIFF".encodeToByteArray().copyInto(it); "WAVE".encodeToByteArray().copyInto(it, 8) }
+    /** A recording of tone (speech) and silence in turn, in milliseconds: speech first. */
+    private fun recording(vararg ms: Int): ByteArray {
+        val samples = ms.flatMapIndexed { i, n -> List(16 * n) { k -> if (i % 2 == 0) (8000 * kotlin.math.sin(k * 0.3)).toInt().toShort() else 0.toShort() } }
+        return app.examelon.server.listenrepeat.WavAudio(samples.toShortArray(), 16_000).toWav()
+    }
+    private val wav = recording(3000) // as long as the test clips, with no pause
 
     private fun token(subject: String): String = JWT.create()
         .withKeyId("k").withIssuer(issuer).withAudience("authenticated").withSubject(subject)
@@ -174,9 +179,27 @@ class PlacementTest {
         assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("someone-else", session.id, 1, wav) } }
         assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, 8, wav) } }
         val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
-        val speaking = out.result.skills.first { it.skill == "speaking" }
-        assertTrue(speaking.cefr in setOf("B2", "C1", "C2"), "all eight said back right: ${speaking.cefr}")
+        assertFalse(out.result.skills.any { it.skill == "speaking" }, "speaking is measured as two skills")
+        for (skill in listOf("pronunciation", "fluency")) {
+            assertTrue(out.result.skills.first { it.skill == skill }.cefr in setOf("B2", "C1", "C2"), "all eight said back right and smoothly: $skill")
+        }
+        assertEquals(6, out.result.skills.size, "grammar, vocabulary, reading, listening, fluency and pronunciation")
         assertEquals(session.parts.sumOf { it.set.items.size } + 8, out.total)
+        val spoken = results.review("u1", out.result.id).questions.filter { it.skill == "speaking" }.map { it.speaking!! }
+        assertTrue(spoken.all { it.recorded && it.pronunciation == 100 && it.fluency == 100 }, spoken.toString())
+    }
+
+    @Test
+    fun hesitatingLowersFluencyButNotPronunciation() {
+        content()
+        val session = speakingPlacement.start("u1")
+        val halting = recording(1000, 800, 1000, 800, 1000) // two pauses and 4.6 s for a 3 s clip
+        sessionsRepo.speaking("u1", session.id).forEach { slot -> heard = catalog[slot.clipId]!!.text; kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, slot.index, halting) } }
+        val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "C1")))
+        val spoken = results.review("u1", out.result.id).questions.filter { it.skill == "speaking" }.map { it.speaking!! }
+        assertTrue(spoken.all { it.pronunciation == 100 && it.fluency in 40..80 }, spoken.map { it.fluency }.toString())
+        assertTrue(spoken.first().notes.any { "paused 2 times" in it }, spoken.first().notes.toString())
+        assertTrue(out.result.skills.any { it.skill == "fluency" } && out.result.skills.any { it.skill == "pronunciation" })
     }
 
     @Test
@@ -184,7 +207,7 @@ class PlacementTest {
         content()
         val session = speakingPlacement.start("u1")
         val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
-        assertFalse(out.result.skills.any { it.skill == "speaking" })
+        assertFalse(out.result.skills.any { it.skill in setOf("speaking", "fluency", "pronunciation") })
         val review = results.review("u1", out.result.id)
         assertEquals(session.parts.sumOf { it.set.items.size } + 8, review.questions.size)
         assertTrue(review.questions.filter { it.skill == "speaking" }.none { it.speaking!!.recorded })

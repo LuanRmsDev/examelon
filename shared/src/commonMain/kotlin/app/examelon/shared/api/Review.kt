@@ -15,6 +15,12 @@ data class SpeakingReview(
     val words: List<WordResult> = emptyList(),
     val audioUrl: String? = null,
     val recorded: Boolean = false,
+    /** 0-100: how clearly the words that were said came out. */
+    val pronunciation: Int = 0,
+    /** 0-100: how smoothly it was said (pace, pauses, completeness). */
+    val fluency: Int = 0,
+    /** What to improve, one short line each. */
+    val notes: List<String> = emptyList(),
 )
 
 /** One question of a finished test, as it was asked, what was answered and the right answer. */
@@ -31,7 +37,7 @@ data class ReviewQuestion(
     /** What was answered and the key; null for a speaking question. */
     val review: ItemReview? = null,
     val speaking: SpeakingReview? = null,
-    /** Points earned out of [max]; for speaking, the score as a fraction of one point. */
+    /** Points earned out of [max]; for speaking, the mean of pronunciation and fluency as a fraction of one point. */
     val earned: Double = 0.0,
     val max: Double = 1.0,
 ) {
