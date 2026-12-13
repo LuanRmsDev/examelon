@@ -134,6 +134,7 @@ fun SignedInNavHost(account: Account, settings: SettingsState, actions: SignedIn
                 onOpenLegal = { nav.comingSoon(it) },
                 plan = plan,
                 onRetryPlan = actions.onRetryPlan,
+                onShown = actions.onRetryPlan,
                 onLogOut = actions.onLogOut,
                 onDeleteAccount = actions.onDeleteAccount,
             )

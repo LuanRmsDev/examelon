@@ -1072,7 +1072,7 @@ paths:
     get:
       tags: [Plans]
       summary: The signed-in learner's plan and its limits
-      description: 'The plan is decided on the server from the learner''s own record; the app only displays it. `null` in `limits` means no limit. Never cached.'
+      description: 'The plan is decided on the server from the learner''s own record; the app only displays it. `null` in `limits` means no limit. `usage` says what a free learner has used since 00:00 UTC. Never cached. Practice (opening a set or test, one recorded answer) and tests count when they start; at the limit those endpoints answer `429` with `LimitReached` and a `Retry-After` header.'
       security: [{ bearerAuth: [] }]
       responses:
         '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanResponse' } } } }
@@ -1356,6 +1356,22 @@ components:
         source: { type: string, nullable: true, enum: [admin, store, stripe] }
         renewsAt: { type: string, format: date-time, nullable: true }
         limits: { $ref: '#/components/schemas/PlanLimits' }
+        usage: { $ref: '#/components/schemas/PlanUsage', nullable: true, description: What a free learner has used today; absent for premium. }
+    PlanUsage:
+      type: object
+      required: [practiceToday, testsToday, resetsAt]
+      properties:
+        practiceToday: { type: integer }
+        testsToday: { type: integer }
+        resetsAt: { type: string, format: date-time, description: The next 00:00 UTC }
+    LimitReached:
+      type: object
+      required: [error, code, metric, resetsAt]
+      properties:
+        error: { type: string, description: A message the learner can read }
+        code: { type: string, enum: [limit_reached] }
+        metric: { type: string, enum: [practice_started, test_started] }
+        resetsAt: { type: string, format: date-time }
     PlanAdmin:
       type: object
       properties:

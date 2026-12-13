@@ -1,6 +1,8 @@
 package app.examelon.server.speaking
 
 import app.examelon.server.auth.RateLimits
+import app.examelon.server.limits.UsageService
+import app.examelon.server.limits.practice
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.authUser
 import app.examelon.server.auth.limited
@@ -27,7 +29,7 @@ import kotlinx.io.readByteArray
  * - `GET    /speaking/attempts/{id}`                 one of their own attempts, with its full feedback.
  * - `DELETE /speaking/attempts/{id}`                 erases one of their own attempts.
  */
-fun Route.speakingRoutes(service: SpeakingService, limits: RateLimits = RateLimits()) {
+fun Route.speakingRoutes(service: SpeakingService, limits: RateLimits = RateLimits(), usage: UsageService? = null) {
     route("/speaking") {
         authenticate(SUPABASE_AUTH) {
             get("/prompts") {
@@ -41,7 +43,8 @@ fun Route.speakingRoutes(service: SpeakingService, limits: RateLimits = RateLimi
                 if (call.limited(limits.speakingAttempts)) return@post
                 // Never read more than the limit, whatever the proxy lets through: one byte over is enough to refuse.
                 val wav = call.receiveChannel().readRemaining(SpeakingService.MAX_WAV_BYTES + 1L).readByteArray()
-                call.respond(service.attempt(call.authUser.id, call.parameters["id"].orEmpty(), wav))
+                // One recorded answer is one counted exercise; the count is given back when the recording is refused or scoring fails.
+                call.respond(usage.practice(call.authUser.id) { service.attempt(call.authUser.id, call.parameters["id"].orEmpty(), wav) })
             }
 
             get("/attempts") {

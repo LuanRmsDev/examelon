@@ -25,6 +25,9 @@ import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.db.JdbcUsageRepository
+import app.examelon.server.limits.InMemoryUsageRepository
+import app.examelon.server.limits.UsageRepository
 import app.examelon.server.plan.PlanAdmin
 import app.examelon.server.plan.PlanRepository
 import app.examelon.server.speaking.SpeakingAdmin
@@ -46,6 +49,8 @@ class Wiring(
     val exercises: ExerciseRepository? = null,
     val plans: PlanRepository? = null,
     val cdnBaseUrl: String? = null,
+    /** The free plan's daily counters: in the database in production, in memory when there is none. */
+    val usage: UsageRepository = InMemoryUsageRepository(),
 ) {
     companion object {
         private val log = LoggerFactory.getLogger(Wiring::class.java)
@@ -73,7 +78,7 @@ class Wiring(
             val speaking = JdbcSpeakingRepository(db)
             val exercises = JdbcExerciseRepository(db)
             val plans = JdbcPlanRepository(db)
-            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn)
+            return Wiring(catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn, JdbcUsageRepository(db))
         }
 
         private fun adminOrNull(auth: SupabaseAuthConfig, db: javax.sql.DataSource, catalog: ClipCatalog, cdn: String, listening: ListeningRepository, speaking: SpeakingRepository, exercises: ExerciseRepository, plans: PlanRepository): AdminDeps? {

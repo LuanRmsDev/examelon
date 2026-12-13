@@ -26,4 +26,26 @@ data class PlanResponse(
     /** When premium ends or renews (ISO-8601), or `null` for free and for a plan with no end. */
     val renewsAt: String? = null,
     val limits: PlanLimits,
+    /** What a free learner has used today; `null` for premium, which is not counted. */
+    val usage: PlanUsage? = null,
 )
+
+/** What has been used since 00:00 UTC. [resetsAt] is when the counters start again (ISO-8601). */
+@Serializable
+data class PlanUsage(
+    val practiceToday: Int = 0,
+    val testsToday: Int = 0,
+    val resetsAt: String,
+)
+
+/** The body of a `429` that is a daily limit and not a rate limit. */
+@Serializable
+data class LimitReachedError(
+    val error: String,
+    val code: String = LIMIT_REACHED,
+    /** Which counter ran out: `practice_started` or `test_started`. */
+    val metric: String,
+    val resetsAt: String,
+) {
+    companion object { const val LIMIT_REACHED = "limit_reached" }
+}

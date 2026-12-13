@@ -1,6 +1,9 @@
 package app.examelon.server.listenrepeat
 
 import app.examelon.server.auth.RateLimits
+import app.examelon.server.auth.authUser
+import app.examelon.server.limits.UsageService
+import app.examelon.server.limits.practice
 import app.examelon.server.auth.SUPABASE_AUTH
 import app.examelon.server.auth.limited
 import io.ktor.http.ContentType
@@ -29,7 +32,7 @@ import kotlinx.io.readByteArray
  *                            The summaries carry `audioUrl`, so apps normally skip this. Public: `<audio>` cannot send a token.
  * - `POST /clips/{id}/attempt` a WAV recording (16 kHz mono) in, the score out. Requires sign-in.
  */
-fun Route.listenRepeatRoutes(service: ListenRepeatService, limits: RateLimits = RateLimits()) {
+fun Route.listenRepeatRoutes(service: ListenRepeatService, limits: RateLimits = RateLimits(), usage: UsageService? = null) {
     route("/listen-repeat") {
         get("/filters") {
             // Rarely changes: let apps and the CDN keep it for a few minutes.
@@ -65,7 +68,8 @@ fun Route.listenRepeatRoutes(service: ListenRepeatService, limits: RateLimits = 
                 if (call.limited(limits.attempts)) return@post
                 // Never read more than the limit, whatever the proxy lets through: one byte over is enough to refuse.
                 val wav = call.receiveChannel().readRemaining(ListenRepeatService.MAX_WAV_BYTES + 1L).readByteArray()
-                call.respond(service.attempt(call.parameters["id"].orEmpty(), wav))
+                // One recorded attempt is one counted exercise; the count is given back when the recording is refused or scoring fails.
+                call.respond(usage.practice(call.authUser.id) { service.attempt(call.parameters["id"].orEmpty(), wav) })
             }
         }
     }

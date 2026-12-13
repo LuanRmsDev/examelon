@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,7 +54,10 @@ fun ProfileScreen(
     onDeleteAccount: suspend () -> Unit = {},
     plan: PlanState = PlanState(),
     onRetryPlan: () -> Unit = {},
+    /** Called each time the screen opens, so what is left of today's allowance is current. */
+    onShown: () -> Unit = {},
 ) {
+    LaunchedEffect(Unit) { onShown() }
     var confirmDelete by remember { mutableStateOf(false) }
     val accountCard = @Composable { AccountCard(account) }
     val rest = @Composable {
@@ -186,12 +190,21 @@ private fun PlanRow(plan: PlanState, onRetry: () -> Unit) {
 
 private fun planName(plan: PlanResponse) = if (plan.plan == PlanNames.PREMIUM) "Premium" else "Free"
 
-private fun planDescription(plan: PlanResponse): String {
+/** What the plan allows and, for a free learner, what is left of today (it comes back at 00:00 UTC). */
+internal fun planDescription(plan: PlanResponse): String {
     if (plan.plan == PlanNames.PREMIUM) {
         // The date part of the ISO time: the server sends UTC, and a day is precise enough here.
         return plan.renewsAt?.take(10)?.let { "Active until $it" } ?: "No limits, no ads"
     }
-    val tests = plan.limits.testsPerDay?.let { "$it ${if (it == 1) "test" else "tests"}" }
-    val practice = plan.limits.practicePerDay?.let { "$it practice exercises" }
+    val usage = plan.usage
+    val practiceLimit = plan.limits.practicePerDay
+    val testLimit = plan.limits.testsPerDay
+    if (usage != null && practiceLimit != null && testLimit != null) {
+        val practiceLeft = (practiceLimit - usage.practiceToday).coerceAtLeast(0)
+        val testsLeft = (testLimit - usage.testsToday).coerceAtLeast(0)
+        return "$testsLeft ${if (testsLeft == 1) "test" else "tests"} and $practiceLeft practice exercises left today"
+    }
+    val tests = testLimit?.let { "$it ${if (it == 1) "test" else "tests"}" }
+    val practice = practiceLimit?.let { "$it practice exercises" }
     return listOfNotNull(tests, practice).joinToString(" and ").let { if (it.isEmpty()) "No limits" else "$it a day" }
 }
