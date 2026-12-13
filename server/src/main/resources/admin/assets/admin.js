@@ -2,7 +2,7 @@
 // textContent (never innerHTML), so a transcript or file name can never run as code.
 import { listeningViews } from './listening.js';
 import { speakingViews } from './speaking.js';
-import { plansViews } from './plans.js';
+import { usersViews } from './users.js';
 import { exercisesViews } from './exercises.js';
 
 const API = '/admin/api';
@@ -162,7 +162,7 @@ function shell(active, ...content) {
   app.replaceChildren(
     h('header', { class: 'top' },
       h('a', { class: 'brand', href: '#/', text: 'Examelon admin' }),
-      h('nav', { 'aria-label': 'Main' }, link('#/', 'Features', 'features'), link('#/system', 'System', 'system'), link('#/audit', 'Audit log', 'audit'),
+      h('nav', { 'aria-label': 'Main' }, link('#/', 'Features', 'features'), link('#/users', 'Users', 'users'), link('#/system', 'System', 'system'), link('#/audit', 'Audit log', 'audit'),
         h('a', { href: '/admin/docs', target: '_blank', rel: 'noopener', text: 'API docs' })),
       h('div', { class: 'who' },
         h('span', { class: 'small muted', text: me?.email || '' }),
@@ -179,7 +179,7 @@ async function logout() {
 let listeningScreens = null;
 let speakingScreens = null;
 let exercisesScreens = null;
-let plansScreens = null;
+let usersScreens = null;
 
 async function route() {
   if (!me) return;
@@ -194,9 +194,11 @@ async function route() {
       speakingScreens ||= speakingViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'prompt') await speakingScreens.viewPromptEditor(third === 'new' ? null : third);
       else await speakingScreens.viewSpeaking();
-    } else if (section === 'plans') {
-      plansScreens ||= plansViews({ h, api, shell, toast, route });
-      await plansScreens.viewPlans();
+    } else if (section === 'users' || section === 'plans') {
+      // "plans" was the old address of the page that is now Users.
+      usersScreens ||= usersViews({ h, api, shell, toast, dialog, route });
+      if (section === 'users' && tab) await usersScreens.viewUser(tab);
+      else await usersScreens.viewUsers();
     } else if (['grammar', 'vocabulary', 'reading', 'writing', 'listen_write', 'read_write'].includes(section)) {
       exercisesScreens ||= exercisesViews({ h, api, shell, toast, dialog, select, route, runWithProgress });
       if (tab === 'set') await exercisesScreens.viewSetEditor(section, third === 'new' ? null : third);
@@ -544,7 +546,7 @@ async function viewAudit() {
   shell('audit', h('p', { class: 'muted', text: 'Loading…' }));
   const qs = new URLSearchParams({ page: auditState.page, pageSize: 50, action: auditState.action });
   const data = await api('/audit?' + qs);
-  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh', 'listening.import', 'listening.passage.create', 'listening.passage.edit', 'listening.passage.delete', 'listening.passage.status', 'listening.test.create', 'listening.test.edit', 'listening.test.delete', 'listening.test.status', 'speaking.import', 'speaking.prompt.create', 'speaking.prompt.edit', 'speaking.prompt.delete', 'speaking.prompt.status', 'speaking.prompt.status_bulk', 'exercises.import', 'exercises.set.create', 'exercises.set.edit', 'exercises.set.delete', 'exercises.set.status', 'exercises.set.status_bulk', 'plan.grant', 'plan.revoke'];
+  const actions = ['', 'login', 'login.denied', 'login.mfa_failed', 'logout', 'clip.create', 'clip.edit', 'clip.replace_audio', 'clip.activate', 'clip.deactivate', 'clip.delete', 'catalog.refresh', 'listening.import', 'listening.passage.create', 'listening.passage.edit', 'listening.passage.delete', 'listening.passage.status', 'listening.test.create', 'listening.test.edit', 'listening.test.delete', 'listening.test.status', 'speaking.import', 'speaking.prompt.create', 'speaking.prompt.edit', 'speaking.prompt.delete', 'speaking.prompt.status', 'speaking.prompt.status_bulk', 'exercises.import', 'exercises.set.create', 'exercises.set.edit', 'exercises.set.delete', 'exercises.set.status', 'exercises.set.status_bulk', 'plan.grant', 'plan.revoke', 'user.view', 'user.suspend', 'user.unsuspend', 'user.delete'];
   const filter = h('select', { 'aria-label': 'Filter by action', onchange: (e) => { auditState.action = e.target.value; auditState.page = 1; route(); } },
     actions.map((a) => h('option', { value: a, selected: a === auditState.action, text: a || 'All actions' })));
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));

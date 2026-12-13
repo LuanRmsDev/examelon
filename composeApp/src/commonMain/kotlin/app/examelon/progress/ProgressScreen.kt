@@ -51,14 +51,14 @@ import app.examelon.ui.theme.Space
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun ProgressScreen(onBack: () -> Unit, onStartPlacement: () -> Unit) {
+fun ProgressScreen(onBack: () -> Unit, onStartPlacement: () -> Unit, onOpenReview: (String) -> Unit = {}) {
     val model = koinViewModel<ProgressViewModel>()
     val state by model.state.collectAsStateWithLifecycle()
-    ProgressContent(state, onBack, onStartPlacement, onRetry = { model.onIntent(ProgressIntent.Load) })
+    ProgressContent(state, onBack, onStartPlacement, onRetry = { model.onIntent(ProgressIntent.Load) }, onOpenReview = onOpenReview)
 }
 
 @Composable
-fun ProgressContent(state: ProgressState, onBack: () -> Unit, onStartPlacement: () -> Unit, onRetry: () -> Unit) {
+fun ProgressContent(state: ProgressState, onBack: () -> Unit, onStartPlacement: () -> Unit, onRetry: () -> Unit, onOpenReview: (String) -> Unit = {}) {
     val progress = state.progress
     if (progress == null) {
         if (state.failed) ErrorScreen("Your progress could not load.", onRetry = onRetry, onBack = onBack, title = "We couldn't load your progress")
@@ -72,7 +72,7 @@ fun ProgressContent(state: ProgressState, onBack: () -> Unit, onStartPlacement: 
         } else {
             Current(current)
             History(progress.history)
-            Results(progress.results)
+            Results(progress.results, onOpenReview)
         }
     }
 }
@@ -176,7 +176,7 @@ private fun LevelChart(scores: List<Int>) {
 }
 
 @Composable
-private fun Results(results: List<TestResult>) {
+private fun Results(results: List<TestResult>, onOpenReview: (String) -> Unit) {
     if (results.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         SectionHeader("Your tests")
@@ -185,6 +185,8 @@ private fun Results(results: List<TestResult>) {
                 if (r.kind == "placement") "Placement test" else "Mock test",
                 description = "${dateOf(r.takenAt)}${if (r.durationSec > 0) " · ${(r.durationSec + 59) / 60} min" else ""}",
                 value = r.overall.cefr,
+                // A test with a review can be opened to see what was right and wrong.
+                onClick = if (r.hasReview) ({ onOpenReview(r.id) }) else null,
             )
         }
     }

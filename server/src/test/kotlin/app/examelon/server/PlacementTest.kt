@@ -8,6 +8,10 @@ import app.examelon.server.db.JdbcPlanRepository
 import app.examelon.server.db.JdbcResultsRepository
 import app.examelon.server.db.JdbcUsageRepository
 import app.examelon.server.exercises.ExerciseService
+import app.examelon.server.listenrepeat.Clip
+import app.examelon.server.listenrepeat.ClipCatalog
+import app.examelon.server.listenrepeat.ListenRepeatService
+import app.examelon.server.listenrepeat.Transcriber
 import app.examelon.server.exercises.ItemFields
 import app.examelon.server.exercises.StoredSet
 import app.examelon.server.limits.UsageService
@@ -79,11 +83,20 @@ class PlacementTest {
     private val now = Instant.parse("2026-12-12T12:00:00Z")
     private val clock = Clock.fixed(now, ZoneOffset.UTC)
     private val planService = PlanService(plansRepo, clock)
-    private val results = ResultsService(resultsRepo, { now })
+    private val reviewsRepo = app.examelon.server.db.JdbcTestReviewRepository(db)
+    private val results = ResultsService(resultsRepo, { now }, reviews = reviewsRepo)
     private val exerciseService = ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" })
     private val usage = UsageService(planService, usageRepo, clock)
     private var ids = 0
     private val placement = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(1), { "session-${ids++}" })
+
+    // Speaking: twelve clips of one to twelve words, and a recognizer that hears whatever `heard` says.
+    private val sentences = (1..12).map { n -> (1..n).joinToString(" ") { "word$n$it" } }
+    private val catalog = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i") })
+    private var heard = ""
+    private val speech = ListenRepeatService(catalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
+    private val speakingPlacement = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(1), { "speak-${ids++}" }, catalog, speech)
+    private val wav = ByteArray(2000).also { "RIFF".encodeToByteArray().copyInto(it); "WAVE".encodeToByteArray().copyInto(it, 8) }
 
     private fun token(subject: String): String = JWT.create()
         .withKeyId("k").withIssuer(issuer).withAudience("authenticated").withSubject(subject)
@@ -120,11 +133,80 @@ class PlacementTest {
         val session = placement.start("u1")
         assertEquals(setOf("grammar", "vocabulary", "reading", "listening"), session.parts.map { it.skill }.toSet())
         assertEquals(16, session.parts.size)
-        assertEquals(3, session.parts.first { it.skill == "grammar" }.set.items.size)
-        assertEquals(2, session.parts.first { it.skill == "listening" }.set.items.size)
+        assertEquals(2, session.parts.first { it.skill == "grammar" }.set.items.size)
+        assertEquals(4, session.parts.first { it.skill == "listening" }.set.items.size)
+        assertTrue(session.speaking.isEmpty(), "no speaking without a speech recognizer")
         assertTrue(session.parts.first { it.skill == "listening" }.set.items.all { it.audioUrl != null })
         assertFalse("SECRET" in json.encodeToString(session), "no explanation before answering")
         assertFalse("\"key\"" in json.encodeToString(session))
+    }
+
+    @Test
+    fun theTestAsksSpeakingEasyToHardAndNeverMoreThanFiftyQuestions() {
+        content()
+        val session = speakingPlacement.start("u1")
+        assertEquals(8, session.speaking.size)
+        assertEquals(48, session.parts.sumOf { it.set.items.size } + session.speaking.size)
+        assertTrue(session.parts.sumOf { it.set.items.size } + session.speaking.size <= 50)
+        // the recorded sentences are never sent, only the audio
+        assertFalse("word" in json.encodeToString(session))
+        val slots = sessionsRepo.speaking("u1", session.id)
+        assertEquals(listOf("A2", "A2", "B1", "B1", "B2", "B2", "C1", "C1"), slots.map { it.level })
+        val words = slots.map { sentences.indexOf(catalog[it.clipId]!!.text) }
+        words.chunked(2).zipWithNext().forEach { (easier, harder) -> assertTrue(easier.max() < harder.min(), "harder sentences come later: $words") }
+    }
+
+    @Test
+    fun evenWithMoreContentThanFitsTheTestStopsAtFifty() {
+        content()
+        // a listening block with many items is cut down, never the speaking
+        exerciseRepo.saveSet(StoredSet("big", ExerciseSkill.GRAMMAR, "Big", "topic", "A2", listOf("toeic_lr"), "", null, null, (1..40).map { item(it) }, "published"))
+        repeat(3) { val s = speakingPlacement.start("big-$it"); assertTrue(s.parts.sumOf { p -> p.set.items.size } + s.speaking.size <= 50) }
+    }
+
+    @Test
+    fun aSpokenAnswerIsKeptOnceAndTheLevelOfSpeakingIsMeasured() {
+        content()
+        val session = speakingPlacement.start("u1")
+        val slots = sessionsRepo.speaking("u1", session.id)
+        slots.forEach { slot -> heard = catalog[slot.clipId]!!.text; kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, slot.index, wav) } }
+        assertFailsWith<InvalidInput> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, 0, wav) } }
+        assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("someone-else", session.id, 1, wav) } }
+        assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, 8, wav) } }
+        val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
+        val speaking = out.result.skills.first { it.skill == "speaking" }
+        assertTrue(speaking.cefr in setOf("B2", "C1", "C2"), "all eight said back right: ${speaking.cefr}")
+        assertEquals(session.parts.sumOf { it.set.items.size } + 8, out.total)
+    }
+
+    @Test
+    fun withoutAnyRecordingSpeakingIsLeftUnmeasuredInsteadOfScoredZero() {
+        content()
+        val session = speakingPlacement.start("u1")
+        val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
+        assertFalse(out.result.skills.any { it.skill == "speaking" })
+        val review = results.review("u1", out.result.id)
+        assertEquals(session.parts.sumOf { it.set.items.size } + 8, review.questions.size)
+        assertTrue(review.questions.filter { it.skill == "speaking" }.none { it.speaking!!.recorded })
+    }
+
+    @Test
+    fun theReviewHasEveryQuestionWithTheAnswerTheKeyAndTheExplanationAndBelongsToTheLearner() {
+        content()
+        val session = placement.start("u1")
+        val out = placement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
+        assertTrue(out.result.hasReview)
+        val review = results.review("u1", out.result.id)
+        assertEquals(session.parts.sumOf { it.set.items.size }, review.questions.size)
+        val first = review.questions.first()
+        assertEquals("grammar", first.skill)
+        assertEquals(listOf("b"), first.review!!.answer)
+        assertEquals(listOf("b"), first.review!!.key.correct)
+        assertEquals("SECRET EXPLANATION", first.review!!.explanation)
+        assertTrue(review.questions.any { !it.correct } && review.questions.any { it.correct })
+        assertTrue(results.progress("u1").results.single().hasReview)
+        assertFailsWith<NotFound> { results.review("u2", out.result.id) }
+        assertFailsWith<NotFound> { results.review("u1", "no-such-test") }
     }
 
     @Test
@@ -242,6 +324,23 @@ class PlacementTest {
             )
         }
         block()
+    }
+
+    @Test
+    fun theReviewEndpointShowsOnlyTheOwnersTest() = app {
+        content()
+        val session = json.decodeFromString<PlacementSession>(client.post("/v1/placement/start") { bearerAuth(token("alice")) }.bodyAsText())
+        val body = json.encodeToString(PlacementSubmit(answers(session, "B1"), 900))
+        val sent = client.post("/v1/placement/${session.id}/submit") { bearerAuth(token("alice")); header(HttpHeaders.ContentType, ContentType.Application.Json.toString()); setBody(body) }
+        val id = json.decodeFromString<PlacementResult>(sent.bodyAsText()).result.id
+        assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me/tests/$id/review").status)
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/me/tests/$id/review") { bearerAuth(token("mallory")) }.status)
+        val mine = client.get("/v1/me/tests/$id/review") { bearerAuth(token("alice")) }
+        assertEquals(HttpStatusCode.OK, mine.status)
+        assertEquals("private, no-store", mine.headers[HttpHeaders.CacheControl])
+        assertEquals(id, json.decodeFromString<app.examelon.shared.api.TestReview>(mine.bodyAsText()).resultId)
+        assertEquals(HttpStatusCode.NotFound, client.get("/v1/me/tests/nope/review") { bearerAuth(token("alice")) }.status)
+        assertEquals(HttpStatusCode.Unauthorized, client.post("/v1/placement/x/speaking/0") { setBody("x") }.status)
     }
 
     @Test

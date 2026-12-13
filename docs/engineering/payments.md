@@ -16,7 +16,7 @@ App (Android, iOS, web)  --buys-->  Google Play / App Store / Stripe
 - The **server decides** who is Premium, from the `subscriptions` table. The apps only ask `GET /v1/me/plan`.
 - RevenueCat's app user id is the learner's **Supabase user id**, so the same account is Premium on every platform.
 - The webhook is the only way a purchase reaches the server. Rules and checks are in `security-review.md`, row 24.
-- A grant made by hand in `/admin` → Plans and premium still works (gifts, support, testing). A purchase replaces it; an expiry never removes it.
+- A grant made by hand in `/admin` → Users → the learner → Plan still works (gifts, support, testing). A purchase replaces it; an expiry never removes it.
 - No card number, address or tax number ever reaches Examelon. The store or Stripe's hosted page collects what a payment needs.
 
 ## What is built

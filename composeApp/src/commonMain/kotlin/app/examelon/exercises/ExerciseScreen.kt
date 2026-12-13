@@ -314,7 +314,7 @@ private fun Result(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
 }
 
 @Composable
-private fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
+internal fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
     val c = Examelon.colors
     val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
     val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }

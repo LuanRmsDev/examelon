@@ -15,6 +15,8 @@ import app.examelon.server.billing.BillingEventStore
 import app.examelon.server.billing.BillingService
 import app.examelon.server.billing.billingRoutes
 import app.examelon.server.placement.PlacementRepository
+import app.examelon.server.results.InMemoryTestReviewRepository
+import app.examelon.server.results.TestReviewRepository
 import app.examelon.server.placement.PlacementService
 import app.examelon.server.placement.placementRoutes
 import app.examelon.server.results.ResultsRepository
@@ -86,7 +88,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, profiles = wiring.profiles, usage = wiring.usage, results = wiring.results, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, profiles = wiring.profiles, usage = wiring.usage, results = wiring.results, testReviews = wiring.testReviews, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -114,6 +116,8 @@ fun Application.module(
     placementSessions: PlacementRepository? = null,
     /** Test results and levels; null when there is no database. */
     results: ResultsRepository? = null,
+    /** The reviews of finished tests; in memory when there is no database. */
+    testReviews: TestReviewRepository = InMemoryTestReviewRepository(),
     /** Where the recordings are served from; needed with [listening]. */
     cdnBaseUrl: String? = null,
     /** Per-account limits on the endpoints that cost something. */
@@ -199,18 +203,19 @@ fun Application.module(
         route("/v1") {
             val planService = PlanService(plans ?: NoPlans)
             val usageService = usage?.let { UsageService(planService, it) }
-            listenRepeatRoutes(ListenRepeatService(clips, transcriber, limits.scoringSlots), limits, usageService)
+            val listenRepeatService = ListenRepeatService(clips, transcriber, limits.scoringSlots)
+            listenRepeatRoutes(listenRepeatService, limits, usageService)
             val exerciseService = exercises?.let { ExerciseService(it, audioUrlOf = { id -> clips[id]?.let { clips.audioUrl(id) ?: "/v1/listen-repeat/clips/$id/audio" } }, recordAttempts = recordAttempts) }
             if (exerciseService != null) exerciseRoutes(exerciseService, limits, usageService)
             if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots, recordAttempts = recordAttempts), limits, usageService)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
-            val resultsService = results?.let { ResultsService(it) }
+            val resultsService = results?.let { ResultsService(it, reviews = testReviews) }
             planRoutes(planService, limits, usageService, resultsService)
             profileRoutes(ProfileService(profiles), limits)
             if (billing != null && billingEvents != null && plans != null) billingRoutes(BillingService(plans, billingEvents, billing.entitlement), billing)
             if (resultsService != null) resultsRoutes(resultsService, limits)
             if (resultsService != null && exercises != null && exerciseService != null && placementSessions != null) {
-                placementRoutes(PlacementService(exercises, exerciseService, placementSessions, resultsService, planService, usageService), limits)
+                placementRoutes(PlacementService(exercises, exerciseService, placementSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService), limits)
             }
             authenticate(SUPABASE_AUTH) {
                 get("/me") {

@@ -36,6 +36,8 @@ class AdminDeps(
     val exercises: ExerciseAdmin? = null,
     /** The plans part of the dashboard (grant or remove premium by hand); null leaves its routes out. */
     val plans: app.examelon.server.plan.PlanAdmin? = null,
+    /** The Users page of the dashboard (every learner, one in full); null leaves its routes out. */
+    val users: app.examelon.server.users.UserAdmin? = null,
     val audit: AuditLog,
     /** Lets a script load listening content (and nothing else); null when not configured. */
     val importToken: ImportToken? = null,

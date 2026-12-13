@@ -22,6 +22,9 @@ import app.examelon.billing.Purchases
 import app.examelon.placement.PlacementApi
 import app.examelon.placement.PlacementBackend
 import app.examelon.placement.PlacementViewModel
+import app.examelon.review.ReviewApi
+import app.examelon.review.ReviewBackend
+import app.examelon.review.ReviewViewModel
 import app.examelon.plan.PlanApi
 import app.examelon.profile.ProfileApi
 import app.examelon.profile.ProfileBackend
@@ -82,6 +85,7 @@ fun appModule(store: KeyValueStore) = module {
     single<ProgressBackend> { ProgressApi(get()) }
     single { ProgressRepository(get()) }
     single<PlacementBackend> { PlacementApi(get()) }
+    single<ReviewBackend> { ReviewApi(get()) }
     // Buying Premium: nothing yet, until the payment provider is set up (docs/engineering/payments.md).
     single<Purchases> { NoPurchases }
     single { PlanRepository(get()) }
@@ -95,6 +99,7 @@ fun appModule(store: KeyValueStore) = module {
     viewModel { ProfileViewModel(get()) }
     viewModel { ProgressViewModel(get()) }
     viewModel { PlacementViewModel(get(), now = now) }
+    viewModel { (resultId: String) -> ReviewViewModel(resultId, get()) }
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
     viewModel { SpeakingViewModel(get()) }

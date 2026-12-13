@@ -2,6 +2,8 @@ package app.examelon.server.placement
 
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.exercises.ExerciseService
+import app.examelon.server.listenrepeat.ClipCatalog
+import app.examelon.server.listenrepeat.ListenRepeatService
 import app.examelon.server.limits.Metrics
 import app.examelon.server.limits.UsageService
 import app.examelon.server.plan.PlanService
@@ -10,24 +12,35 @@ import app.examelon.server.platform.NotFound
 import app.examelon.server.platform.PremiumRequired
 import app.examelon.server.platform.ServerProblem
 import app.examelon.server.results.ResultsService
+import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ExerciseSkill
+import app.examelon.shared.api.PlacementClip
 import app.examelon.shared.api.PlacementPart
+import app.examelon.shared.api.PlacementSpeakingAck
+import app.examelon.shared.api.ReviewQuestion
+import app.examelon.shared.api.SpeakingReview
 import app.examelon.shared.api.PlacementResult
 import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementSubmit
 import app.examelon.shared.api.TestKinds
 import app.examelon.shared.level.Cefr
 import app.examelon.shared.level.Evidence
+import kotlinx.serialization.json.Json
+import org.slf4j.LoggerFactory
 import java.time.Clock
 import java.time.Duration
 import java.util.UUID
+import kotlin.math.ceil
 import kotlin.random.Random
 
 /**
  * The placement test: a ladder of short blocks (A2, B1, B2, C1) in grammar, vocabulary, reading and listening, built on the server
- * from published exercise sets. It is the first form of the test in `docs/14-plans-limits-and-progress-plan.md`: fixed, not
- * adaptive, and it leaves speaking and writing out for now. The server remembers which questions it handed out, scores the answers
- * with the shared scorer, and gives the evidence to [ResultsService], the one place that sets a level. No answer is stored.
+ * from published exercise sets, plus speaking (listen to a sentence and say it back, from the Listen & repeat clips, easier to
+ * harder) when a speech recognizer is set up. At most [MAX_QUESTIONS] questions. It is the first form of the test in
+ * `docs/14-plans-limits-and-progress-plan.md`: fixed, not adaptive, and it leaves writing out for now. The server remembers which
+ * questions it handed out, scores the answers with the shared scorer, and gives the evidence to [ResultsService], the one place
+ * that sets a level. When the test is sent the server keeps a review of every question (what was asked, answered and the right
+ * answer) for the learner to look at again; recordings are never kept.
  *
  * A free learner may take it once; a premium learner as often as they like. It counts as the day's one test for a free learner
  * from the moment it starts.
@@ -42,19 +55,46 @@ class PlacementService(
     private val clock: Clock = Clock.systemUTC(),
     private val random: Random = Random.Default,
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    /** The clips and the scorer for the speaking questions. Without them (or without a speech recognizer) the test has no speaking. */
+    private val clips: ClipCatalog? = null,
+    private val speech: ListenRepeatService? = null,
 ) {
+    private val log = LoggerFactory.getLogger(PlacementService::class.java)
+
     fun start(userId: String): PlacementSession {
         if (!plans.isPremium(userId) && results.placementsTaken(userId) >= 1) {
             throw PremiumRequired("The free plan includes one placement test. Premium lets you take it again.")
         }
         val built = build()
+        val speaking = buildSpeaking()
         // Counted when it starts, after the test exists, so a server that cannot build one costs the learner nothing.
         usage?.consume(userId, Metrics.TEST)
         val id = newId()
         val now = clock.instant()
         sessions.purgeBefore(now.minus(KEEP))
         sessions.create(StoredPlacementSession(id, userId, now, built.map { it.issued }))
-        return PlacementSession(id, built.map { it.part }, now.plus(OPEN_FOR).toString())
+        if (speaking.isNotEmpty()) sessions.createSpeaking(id, userId, speaking)
+        val asked = speaking.mapIndexed { i, c ->
+            val clip = clips!![c.clipId]!!
+            PlacementClip(i, clips.audioUrl(c.clipId) ?: "/v1/listen-repeat/clips/${c.clipId}/audio", clip.durationMs)
+        }
+        return PlacementSession(id, built.map { it.part }, now.plus(OPEN_FOR).toString(), asked)
+    }
+
+    /**
+     * Scores the recording of speaking question [index] and keeps the result with the test. Nothing is told to the learner (no
+     * score, no sentence): that is for the review. A question is answered once; a recording that could not be analysed does not use it up.
+     */
+    suspend fun speak(userId: String, sessionId: String, index: Int, wav: ByteArray): PlacementSpeakingAck {
+        val speech = speech ?: throw NotFound("This test has no speaking questions.")
+        sessions.open(userId, sessionId, clock.instant().minus(OPEN_FOR)) ?: throw NotFound("This test is no longer open. Start a new one.")
+        val slot = sessions.speaking(userId, sessionId).getOrNull(index) ?: throw NotFound("There is no such speaking question.")
+        if (slot.result != null) throw InvalidInput("This speaking question was already answered")
+        val attempt = speech.attempt(slot.clipId, wav)
+        if (!sessions.recordSpeaking(userId, sessionId, index, Json.encodeToString(AttemptResponse.serializer(), attempt))) {
+            throw InvalidInput("This speaking question was already answered")
+        }
+        return PlacementSpeakingAck(index)
     }
 
     fun submit(userId: String, sessionId: String, request: PlacementSubmit): PlacementResult {
@@ -68,6 +108,7 @@ class PlacementService(
             if (a.answer.size > MAX_SLOTS) throw InvalidInput("An answer is too long")
         }
         val evidence = HashMap<String, MutableList<Evidence>>()
+        val questions = ArrayList<ReviewQuestion>()
         var answered = 0
         var total = 0
         session.parts.forEachIndexed { index, part ->
@@ -78,15 +119,55 @@ class PlacementService(
                 val answer = given[index to itemId].orEmpty()
                 if (answer.any { it.isNotBlank() }) answered++
                 total++
-                val review = exercises.scoreItem(item, answer)
-                evidence.getOrPut(part.skill) { ArrayList() } += Evidence(level, review.earned, review.max)
+                val scored = exercises.scoreItem(item, answer)
+                evidence.getOrPut(part.skill) { ArrayList() } += Evidence(level, scored.earned, scored.max)
+                questions += ReviewQuestion(part.skill, part.level, stored.instructions, stored.passage, item = exercises.shown(item), review = scored, earned = scored.earned, max = scored.max)
             }
         }
+        // Speaking: a question that was not recorded scores nothing, but when nothing at all was recorded (no microphone) the skill is left unmeasured.
+        val slots = sessions.speaking(userId, sessionId)
+        val attempts = slots.map { it.result?.let { json -> Json.decodeFromString(AttemptResponse.serializer(), json) } }
+        if (attempts.any { it != null }) {
+            slots.forEachIndexed { i, slot ->
+                val level = Cefr.fromCode(slot.level) ?: throw ServerProblem("This test could not be scored. Try again later.")
+                val attempt = attempts[i]
+                val score = (attempt?.score ?: 0) / 100.0
+                evidence.getOrPut("speaking") { ArrayList() } += Evidence(level, score, 1.0)
+                questions += speakingReview(slot.clipId, slot.level, attempt, score)
+            }
+        } else {
+            slots.forEach { questions += speakingReview(it.clipId, it.level, null, 0.0) }
+        }
+        answered += attempts.count { it != null }
+        total += slots.size
         // Only now is the session used up: scoring that fails above leaves the learner's test open.
         if (!sessions.claim(userId, sessionId, clock.instant())) throw NotFound("This test is no longer open. Start a new one.")
         val result = results.record(userId, TestKinds.PLACEMENT, evidence, request.durationSec.coerceIn(0, MAX_DURATION_SEC))
             ?: throw ServerProblem("This test could not be scored. Try again later.")
-        return PlacementResult(result, answered, total)
+        // The review is for the learner to look at again: if it cannot be kept they still get their level.
+        val kept = try { results.saveReview(userId, result.id, questions); true } catch (e: Exception) { log.warn("Could not keep the review of a placement test", e); false }
+        return PlacementResult(result.copy(hasReview = kept), answered, total)
+    }
+
+    private fun speakingReview(clipId: String, level: String, attempt: AttemptResponse?, score: Double) = ReviewQuestion(
+        "speaking", level,
+        speaking = SpeakingReview(
+            referenceText = attempt?.referenceText ?: clips?.get(clipId)?.text.orEmpty(), transcript = attempt?.transcript, score = attempt?.score ?: 0,
+            rating = attempt?.rating ?: app.examelon.shared.api.Rating.RETRY, words = attempt?.words.orEmpty(),
+            audioUrl = clips?.let { it.audioUrl(clipId) ?: "/v1/listen-repeat/clips/$clipId/audio" }, recorded = attempt != null,
+        ),
+        earned = score, max = 1.0,
+    )
+
+    /** Speaking questions from the clips, easier to harder: the clips sorted by length are cut into four bands, one per level. */
+    private fun buildSpeaking(): List<IssuedClip> {
+        val catalog = clips ?: return emptyList()
+        if (speech?.canListen != true) return emptyList()
+        val sorted = catalog.clips.sortedWith(compareBy({ it.wordCount }, { it.id }))
+        if (sorted.size < SPEAKING_PER_LEVEL * MIN_LEVELS) return emptyList()
+        val bands = sorted.chunked(ceil(sorted.size / LADDER.size.toDouble()).toInt())
+        if (bands.size < MIN_LEVELS) return emptyList()
+        return bands.flatMapIndexed { i, band -> band.shuffled(random).take(SPEAKING_PER_LEVEL).map { IssuedClip(it.id, LADDER[i].name) } }
     }
 
     private class Built(val part: PlacementPart, val issued: IssuedPart)
@@ -107,7 +188,15 @@ class PlacementService(
             if (perSkill.size >= MIN_LEVELS) blocks += perSkill
         }
         if (blocks.isEmpty()) throw ServerProblem("The placement test is not ready yet. Try again later.")
-        return blocks
+        // The test never has more than MAX_QUESTIONS questions, speaking included: shorten the longest block until it fits.
+        val room = MAX_QUESTIONS - SPEAKING_PER_LEVEL * LADDER.size
+        var left = blocks.sumOf { it.part.set.items.size }
+        val kept = blocks.map { it.part.set.items.size }.toMutableList()
+        while (left > room) { val i = kept.indices.maxBy { kept[it] }; kept[i]--; left-- }
+        return blocks.mapIndexed { i, b ->
+            if (kept[i] == b.part.set.items.size) b
+            else Built(b.part.copy(set = b.part.set.copy(items = b.part.set.items.take(kept[i]))), IssuedPart(b.issued.skill, b.issued.level, b.issued.setId, b.issued.itemIds.take(kept[i])))
+        }
     }
 
     private data class Spec(val source: ExerciseSkill, val skill: String, val itemsPerBlock: Int)
@@ -115,11 +204,14 @@ class PlacementService(
     private companion object {
         val LADDER = listOf(Cefr.A2, Cefr.B1, Cefr.B2, Cefr.C1)
         val SKILLS = listOf(
-            Spec(ExerciseSkill.GRAMMAR, "grammar", 3),
-            Spec(ExerciseSkill.VOCABULARY, "vocabulary", 3),
-            Spec(ExerciseSkill.READING, "reading", 3),
-            Spec(ExerciseSkill.LISTEN_WRITE, "listening", 2),
+            Spec(ExerciseSkill.GRAMMAR, "grammar", 2),
+            Spec(ExerciseSkill.VOCABULARY, "vocabulary", 2),
+            Spec(ExerciseSkill.READING, "reading", 2),
+            Spec(ExerciseSkill.LISTEN_WRITE, "listening", 4),
         )
+        /** Per level: 2 speaking questions, so the whole test is 8 + 8 + 8 + 16 + 8 = 48 questions. */
+        const val SPEAKING_PER_LEVEL = 2
+        const val MAX_QUESTIONS = 50
         const val MIN_ITEMS = 2
         const val MIN_LEVELS = 2
         const val MAX_SLOTS = 40

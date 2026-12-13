@@ -10,6 +10,24 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import app.examelon.audio.AudioRecorder
+import app.examelon.audio.rememberAudioRecorder
+import app.examelon.listenrepeat.MAX_RECORDING_MS
+import app.examelon.listenrepeat.Message
+import app.examelon.listenrepeat.formatTime
+import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.ListenButton
+import app.examelon.ui.components.ListenState
+import app.examelon.ui.components.RecordButton
+import app.examelon.ui.components.RecordState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Clock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,7 +47,6 @@ import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
-import app.examelon.ui.components.QuietAction
 import app.examelon.ui.components.SkillChip
 import app.examelon.ui.components.SkillKind
 import app.examelon.ui.theme.Examelon
@@ -58,16 +75,30 @@ fun skillKindOf(code: String): SkillKind? = when (code) {
 }
 
 @Composable
-fun PlacementScreen(onBack: () -> Unit, onFinished: () -> Unit) {
+fun PlacementScreen(onBack: () -> Unit, onFinished: () -> Unit, onOpenReview: (String) -> Unit = {}) {
     val viewModel = koinViewModel<PlacementViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val player = rememberAudioPlayer()
-    DisposableEffect(player) { onDispose { player.stop() } }
-    PlacementContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) })
+    val recorder = rememberAudioRecorder()
+    DisposableEffect(player, recorder) { onDispose { player.stop(); recorder.cancel() } }
+    PlacementContent(
+        state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) },
+        recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview,
+    )
 }
 
 @Composable
-fun PlacementContent(state: PlacementState, onIntent: (PlacementIntent) -> Unit, onBack: () -> Unit, onFinished: () -> Unit, onPlay: (String) -> Unit = {}) {
+fun PlacementContent(
+    state: PlacementState,
+    onIntent: (PlacementIntent) -> Unit,
+    onBack: () -> Unit,
+    onFinished: () -> Unit,
+    onPlay: (String) -> Unit = {},
+    recorder: AudioRecorder? = null,
+    /** The clock the ViewModel's deadlines are in. */
+    nowMs: () -> Long = { 0L },
+    onOpenReview: (String) -> Unit = {},
+) {
     var confirmLeave by remember { mutableStateOf(false) }
     // Leaving mid-test gives the attempt up (it was counted when it started), so ask first.
     val leave = { if (state.step == PlacementStep.PLAYING) confirmLeave = true else onBack() }
@@ -102,8 +133,8 @@ fun PlacementContent(state: PlacementState, onIntent: (PlacementIntent) -> Unit,
     ) {
         when (state.step) {
             PlacementStep.INTRO -> Intro { onIntent(PlacementIntent.Start) }
-            PlacementStep.PLAYING -> Playing(state, onIntent, onPlay)
-            PlacementStep.RESULT -> state.result?.let { Result(it, onFinished) }
+            PlacementStep.PLAYING -> Playing(state, onIntent, onPlay, recorder, nowMs)
+            PlacementStep.RESULT -> state.result?.let { Result(it, onFinished, onOpenReview) }
             else -> Unit // drawn full screen above
         }
     }
@@ -124,53 +155,130 @@ private fun Intro(onStart: () -> Unit) {
     ExCard(padding = Space.s5) {
         Text("Find your English level", style = Examelon.type.heading2, color = c.ink)
         Text(
-            "Four short parts, each a little harder: grammar, vocabulary, reading and listening. It takes about 20 minutes, " +
-                "and you can skip a question you are not sure about.",
+            "Five parts, each a little harder: grammar, vocabulary, reading, listening and speaking. There are at most 50 questions " +
+                "and it takes about 30 minutes.",
             style = Examelon.type.body, color = c.inkMuted,
         )
-        Text("• Find a quiet place, and use headphones for the listening part.", style = Examelon.type.body, color = c.inkMuted)
+        Text("• Every question has its own time, and the test moves on when it runs out. You cannot go back.", style = Examelon.type.body, color = c.inkMuted)
+        Text("• Find a quiet place, and use headphones for the listening part. Speaking uses your microphone.", style = Examelon.type.body, color = c.inkMuted)
         Text("• It counts as your free test for today from the moment you start.", style = Examelon.type.body, color = c.inkMuted)
-        Text("• Speaking and writing are not part of this test yet.", style = Examelon.type.body, color = c.inkMuted)
+        Text("• Afterwards you can go through every question and see what was right and wrong. Writing is not part of this test yet.", style = Examelon.type.body, color = c.inkMuted)
         Text("The result is an estimate, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
         PrimaryButton("Start the test", onStart, Modifier.fillMaxWidth())
     }
 }
 
 @Composable
-private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, onPlay: (String) -> Unit) {
+private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long) {
     val q = state.current ?: return
     val session = state.session ?: return
-    val part = session.parts[q.part]
     val c = Examelon.colors
+    val scope = rememberCoroutineScope()
+    val latest by rememberUpdatedState(onIntent)
+    var recording by remember(state.position) { mutableStateOf(false) }
+    var recordedMs by remember(state.position) { mutableStateOf(0) }
+    var micMessage by remember(state.position) { mutableStateOf<String?>(null) }
+    var remainingMs by remember(state.position) { mutableStateOf(if (state.deadlineMs > 0) (state.deadlineMs - nowMs()).coerceAtLeast(0) else q.seconds * 1000L) }
+    val stopAndSend: suspend () -> Unit = {
+        if (recording && q is SpeakingQuestion) {
+            recording = false
+            recorder?.stop()?.let { latest(PlacementIntent.Speak(q.clip.index, it)) }
+        }
+    }
+    // The question's own time. Its end is a moment (kept by the ViewModel), so a rotation or a resize does not give more time.
+    LaunchedEffect(state.position, state.deadlineMs) {
+        if (state.deadlineMs <= 0) return@LaunchedEffect
+        while (true) {
+            remainingMs = (state.deadlineMs - nowMs()).coerceAtLeast(0)
+            if (remainingMs <= 0) break
+            delay(250)
+        }
+        stopAndSend()
+        latest(PlacementIntent.TimeUp)
+    }
+    LaunchedEffect(recording) {
+        while (recording) {
+            delay(100)
+            recordedMs += 100
+            if (recordedMs >= MAX_RECORDING_MS) stopAndSend()
+        }
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        skillKindOf(q.skill)?.let { SkillChip(it) }
+        val seconds = ((remainingMs + 999) / 1000).toInt()
+        Text(
+            "Time left ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}", style = Examelon.type.label,
+            color = if (seconds <= 10) c.danger else c.inkMuted,
+            modifier = Modifier.semantics { contentDescription = "$seconds seconds left" },
+        )
+    }
     ProgressTrack((state.position + 1f) / state.questions.size, c.brand, "Progress", state.position + 1, state.questions.size)
-    skillKindOf(part.skill)?.let { Row(Modifier.padding(top = Space.s1)) { SkillChip(it) } }
-    if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-    part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-    ItemBlock(
-        q.item, state.answers[q.key].orEmpty(),
-        onIntent = { intent ->
-            when (intent) {
-                is ExerciseIntent.Choose -> onIntent(PlacementIntent.Choose(q.part, intent.item, intent.optionId))
-                is ExerciseIntent.SetSlot -> onIntent(PlacementIntent.SetSlot(q.part, intent.item, intent.slot, intent.text))
-                is ExerciseIntent.AddPiece -> onIntent(PlacementIntent.AddPiece(q.part, intent.item, intent.optionId))
-                is ExerciseIntent.RemovePiece -> onIntent(PlacementIntent.RemovePiece(q.part, intent.item, intent.optionId))
-                else -> Unit
-            }
-        },
-        onPlay = onPlay,
-    )
+    when (q) {
+        is ExerciseQuestion -> {
+            val part = session.parts[q.part]
+            if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.caption, color = c.inkMuted)
+            part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
+            ItemBlock(
+                q.item, state.answers[q.key].orEmpty(),
+                onIntent = { intent ->
+                    when (intent) {
+                        is ExerciseIntent.Choose -> onIntent(PlacementIntent.Choose(q.part, intent.item, intent.optionId))
+                        is ExerciseIntent.SetSlot -> onIntent(PlacementIntent.SetSlot(q.part, intent.item, intent.slot, intent.text))
+                        is ExerciseIntent.AddPiece -> onIntent(PlacementIntent.AddPiece(q.part, intent.item, intent.optionId))
+                        is ExerciseIntent.RemovePiece -> onIntent(PlacementIntent.RemovePiece(q.part, intent.item, intent.optionId))
+                        else -> Unit
+                    }
+                },
+                onPlay = onPlay,
+            )
+        }
+        is SpeakingQuestion -> SpeakingBlock(
+            q, state.speak[q.clip.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.clip.index] == SpeakStatus.FAILED }, recording, recordedMs, onPlay,
+            onRecord = {
+                scope.launch {
+                    if (recording) stopAndSend()
+                    else if (recorder?.start() == true) { recordedMs = 0; micMessage = null; recording = true }
+                    else micMessage = "We could not use the microphone. Allow it in your settings, then try again."
+                }
+            },
+        )
+    }
     if (state.isLast && state.unanswered > 0) {
         Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-        if (state.position > 0) QuietAction("Previous", { onIntent(PlacementIntent.Previous) })
-        if (state.isLast) PrimaryButton("Finish the test", { onIntent(PlacementIntent.Submit) }, Modifier.weight(1f))
-        else PrimaryButton("Next", { onIntent(PlacementIntent.Next) }, Modifier.weight(1f))
+    if (state.isLast) PrimaryButton("Finish the test", { scope.launch { stopAndSend(); onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth())
+    else PrimaryButton("Next", { scope.launch { stopAndSend(); onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth())
+}
+
+/** Listen to the sentence, then say it back. The sentence is not written here: it is in the review afterwards. */
+@Composable
+private fun SpeakingBlock(q: SpeakingQuestion, status: SpeakStatus?, message: String?, recording: Boolean, recordedMs: Int, onPlay: (String) -> Unit, onRecord: () -> Unit) {
+    val c = Examelon.colors
+    var listened by remember(q.clip.index) { mutableStateOf(false) }
+    Text("Listen to the sentence, then say it back.", style = Examelon.type.bodyStrong, color = c.ink)
+    ExCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top) {
+            ListenButton(if (listened) ListenState.Done else ListenState.Ready, { listened = true; onPlay(q.clip.audioUrl) }, enabled = !recording && status != SpeakStatus.SENDING)
+            RecordButton(
+                state = when {
+                    status == SpeakStatus.SENDING -> RecordState.Checking
+                    recording -> RecordState.Recording
+                    status == SpeakStatus.SENT -> RecordState.Done
+                    else -> RecordState.Ready
+                },
+                onClick = onRecord,
+                elapsed = formatTime(recordedMs), allowed = formatTime(MAX_RECORDING_MS),
+                enabled = status != SpeakStatus.SENDING && status != SpeakStatus.SENT,
+                caption = if (status == SpeakStatus.SENT) "Recorded" else null,
+            )
+        }
     }
+    if (status == SpeakStatus.SENT) Text("Your answer is saved. Go on to the next question.", style = Examelon.type.caption, color = c.inkMuted)
+    message?.let { Message(it) }
 }
 
 @Composable
-private fun Result(out: PlacementResult, onFinished: () -> Unit) {
+private fun Result(out: PlacementResult, onFinished: () -> Unit, onOpenReview: (String) -> Unit) {
     val c = Examelon.colors
     ExCard(padding = Space.s5) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s4), verticalAlignment = Alignment.CenterVertically) {
@@ -189,9 +297,10 @@ private fun Result(out: PlacementResult, onFinished: () -> Unit) {
         }
         Text(
             "You answered ${out.answered} of ${out.total} questions. This is an estimate from one test, not an official score. " +
-                "Speaking and writing are not part of it yet.",
+                "Writing is not part of it yet.",
             style = Examelon.type.caption, color = c.inkMuted,
         )
-        PrimaryButton("Done", onFinished, Modifier.fillMaxWidth())
+        if (out.result.hasReview) PrimaryButton("See what was right and wrong", { onOpenReview(out.result.id) }, Modifier.fillMaxWidth())
+        if (out.result.hasReview) ExButton("Done", onFinished, Modifier.fillMaxWidth()) else PrimaryButton("Done", onFinished, Modifier.fillMaxWidth())
     }
 }

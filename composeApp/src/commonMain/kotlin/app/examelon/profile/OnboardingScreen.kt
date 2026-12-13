@@ -54,19 +54,21 @@ fun OnboardingScreen(
     error: String?,
     onSave: (ProfileRequest) -> Unit,
     onBack: (() -> Unit)? = null,
+    /** Ask only this question (changing one answer from Profile); null asks all of them. */
+    only: OnboardingStep? = null,
 ) {
     val year = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).year }
     var draft by remember { mutableStateOf(OnboardingDraft.from(initial)) }
-    var stepIndex by remember { mutableStateOf(0) }
+    var stepIndex by remember { mutableStateOf(only?.ordinal ?: 0) }
     val step = OnboardingStep.entries[stepIndex]
-    val last = stepIndex == OnboardingStep.entries.lastIndex
+    val last = only != null || stepIndex == OnboardingStep.entries.lastIndex
     val q = question(step)
     FeatureScaffold(
         title = q.title,
         subtitle = q.hint,
         // Back goes to the previous question; on the first one it leaves (when it can).
-        onBack = if (stepIndex > 0) ({ stepIndex -= 1 }) else onBack,
-        titleExtras = { Text("Question ${stepIndex + 1} of ${OnboardingStep.entries.size}", style = Examelon.type.caption, color = Examelon.colors.inkMuted) },
+        onBack = if (only == null && stepIndex > 0) ({ stepIndex -= 1 }) else onBack,
+        titleExtras = { if (only == null) Text("Question ${stepIndex + 1} of ${OnboardingStep.entries.size}", style = Examelon.type.caption, color = Examelon.colors.inkMuted) },
     ) {
         when (step) {
             OnboardingStep.About -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
@@ -92,7 +94,7 @@ fun OnboardingScreen(
                 loading = saving,
             )
         }
-        if (onBack != null && stepIndex == 0) QuietAction("Cancel", onBack)
+        if (onBack != null && (only != null || stepIndex == 0)) QuietAction("Cancel", onBack)
     }
 }
 
