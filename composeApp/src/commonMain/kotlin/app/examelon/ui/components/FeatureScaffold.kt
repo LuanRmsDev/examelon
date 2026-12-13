@@ -2,6 +2,7 @@ package app.examelon.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -72,5 +73,16 @@ fun FeatureScaffold(
                 content()
             }
         }
+    }
+}
+
+/**
+ * The back control of a full-screen state (loading, error) in the exact spot [FeatureScaffold] puts it, so it does not
+ * jump when the real screen replaces the spinner. Use inside a full-size `Box` with `safeDrawingPadding`.
+ */
+@Composable
+internal fun BoxScope.FeatureBackAction(onBack: () -> Unit) {
+    Box(Modifier.align(Alignment.TopCenter).widthIn(max = FeatureColumnWidth).fillMaxWidth().padding(Space.s4)) {
+        BackAction(onBack)
     }
 }
