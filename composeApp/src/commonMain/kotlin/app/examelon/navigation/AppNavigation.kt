@@ -60,6 +60,7 @@ import app.examelon.profile.OnboardingScreen
 import app.examelon.profile.OnboardingStep
 import app.examelon.profile.ProfileState
 import app.examelon.screens.TestsScreen
+import app.examelon.review.ReviewScreen
 import app.examelon.screens.YourDetails
 import app.examelon.screens.greetingFor
 import app.examelon.settings.SettingsIntent
@@ -183,7 +184,14 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
         flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
         flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
         flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
-        flow<PlacementRoute> { PlacementScreen(onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() }) }
+        flow<PlacementRoute> {
+            PlacementScreen(
+                onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
+                // The test is over: the review replaces it, so Back from the review returns to where the test was started.
+                onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<PlacementRoute> { inclusive = true } } },
+            )
+        }
+        flow<ReviewRoute> { entry -> ReviewScreen(entry.toRoute<ReviewRoute>().resultId, onBack = { nav.popBackStack() }) }
         flow<DetailsRoute> { entry ->
             // Only the question the learner tapped. Name and year of birth are never asked again.
             val only = OnboardingStep.entries.firstOrNull { it.name == entry.toRoute<DetailsRoute>().step }?.takeIf { it != OnboardingStep.About }
@@ -196,7 +204,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             )
         }
         flow<PaywallRoute> { PaywallScreen(plan, actions.purchases, onBack = { nav.popBackStack() }) }
-        flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }) }
+        flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }, onOpenReview = { nav.navigate(ReviewRoute(it)) }) }
         flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->

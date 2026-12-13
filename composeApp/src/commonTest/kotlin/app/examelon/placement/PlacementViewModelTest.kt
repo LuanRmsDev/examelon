@@ -7,10 +7,12 @@ import app.examelon.shared.api.ExerciseItem
 import app.examelon.shared.api.ExerciseSet
 import app.examelon.shared.api.ExerciseSetSummary
 import app.examelon.shared.api.ExerciseSkill
+import app.examelon.shared.api.PlacementClip
 import app.examelon.shared.api.PlacementPart
 import app.examelon.shared.api.PlacementResult
 import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementSubmit
+import app.examelon.shared.api.PlacementTiming
 import app.examelon.shared.api.SkillLevel
 import app.examelon.shared.api.TestResult
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +39,13 @@ private fun part(skill: String, level: String) = PlacementPart(
 private val SESSION = PlacementSession("s1", listOf(part("grammar", "A2"), part("grammar", "B1")), "2026-12-12T15:00:00Z")
 private val RESULT = PlacementResult(TestResult("r1", "placement", "2026-12-12T12:10:00Z", SkillLevel("overall", "B1", 40), listOf(SkillLevel("grammar", "B1", 40))), 3, 4)
 
+private val SPEAKING_SESSION = SESSION.copy(speaking = listOf(PlacementClip(0, "http://x/a.mp3", 3000), PlacementClip(1, "http://x/b.mp3", 3000)))
+
 private class FakeBackend : PlacementBackend {
+    var withSpeaking = false
+    var speakFails: String? = null
+    var speakGate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+    val spoken = mutableListOf<Int>()
     var startFails: String? = null
     var submitFails: String? = null
     var starts = 0
@@ -45,7 +53,12 @@ private class FakeBackend : PlacementBackend {
     override suspend fun start(): PlacementSession {
         starts++
         startFails?.let { throw ApiException(it) }
-        return SESSION
+        return if (withSpeaking) SPEAKING_SESSION else SESSION
+    }
+    override suspend fun speak(sessionId: String, index: Int, wav: ByteArray) {
+        speakGate?.await()
+        speakFails?.let { throw ApiException(it) }
+        spoken += index
     }
     override suspend fun submit(sessionId: String, request: PlacementSubmit): PlacementResult {
         submitFails?.let { throw ApiException(it) }
@@ -118,14 +131,87 @@ class PlacementViewModelTest {
     }
 
     @Test
-    fun movingStaysInsideTheTest() {
+    fun theTestOnlyMovesForwardAndTheLastNextSendsIt() {
         started()
-        model.onIntent(PlacementIntent.Previous)
-        assertEquals(0, model.state.value.position)
-        repeat(10) { model.onIntent(PlacementIntent.Next) }
+        repeat(3) { model.onIntent(PlacementIntent.Next) }
         assertEquals(3, model.state.value.position)
         assertTrue(model.state.value.isLast)
-        assertEquals(1, model.state.value.current?.part)
+        assertEquals(1, (model.state.value.current as ExerciseQuestion).part)
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(PlacementStep.SUBMITTING, model.state.value.step)
+    }
+
+    @Test
+    fun everyQuestionHasItsOwnTimeFromTheMomentItIsShown() {
+        clock = 1_000
+        started()
+        // grammar: 30 seconds
+        assertEquals(1_000 + 30_000L, model.state.value.deadlineMs)
+        clock = 11_000
+        model.onIntent(PlacementIntent.Next)
+        assertEquals(11_000 + 30_000L, model.state.value.deadlineMs)
+    }
+
+    @Test
+    fun whenTheTimeRunsOutTheAnswerStaysAndTheTestMovesOnOrIsSent() {
+        started()
+        model.onIntent(PlacementIntent.Choose(0, item("q1"), "b"))
+        model.onIntent(PlacementIntent.TimeUp)
+        assertEquals(1, model.state.value.position)
+        assertEquals(listOf("b"), model.state.value.answers[answerKey(0, "q1")])
+        repeat(2) { model.onIntent(PlacementIntent.TimeUp) }
+        model.onIntent(PlacementIntent.TimeUp) // the last question
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.RESULT, model.state.value.step)
+        assertEquals(1, backend.submitted.single().answers.size)
+    }
+
+    @Test
+    fun speakingQuestionsComeAfterTheOthersAndTakeTheirOwnTime() {
+        backend.withSpeaking = true
+        started()
+        val qs = model.state.value.questions
+        assertEquals(6, qs.size)
+        assertTrue(qs.take(4).all { it is ExerciseQuestion })
+        assertTrue(qs.drop(4).all { it is SpeakingQuestion })
+        assertEquals(PlacementTiming.SPEAKING_SEC, qs.last().seconds)
+        assertEquals(6, model.state.value.unanswered)
+    }
+
+    @Test
+    fun aRecordingIsSentOnItsOwnAndSendingTheTestWaitsForIt() {
+        backend.withSpeaking = true
+        val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        backend.speakGate = gate
+        started()
+        model.onIntent(PlacementIntent.Speak(0, byteArrayOf(1)))
+        dispatcher.scheduler.runCurrent()
+        assertEquals(SpeakStatus.SENDING, model.state.value.speak[0])
+        model.onIntent(PlacementIntent.Speak(0, byteArrayOf(1))) // a second tap while it travels is ignored
+        model.onIntent(PlacementIntent.Submit)
+        dispatcher.scheduler.runCurrent()
+        assertTrue(backend.submitted.isEmpty(), "the answers wait for the recording")
+        gate.complete(Unit)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(listOf(0), backend.spoken)
+        assertEquals(PlacementStep.RESULT, model.state.value.step)
+        assertEquals(1, backend.submitted.size)
+    }
+
+    @Test
+    fun aRecordingThatCouldNotBeSentCanBeMadeAgain() {
+        backend.withSpeaking = true
+        backend.speakFails = "We could not analyze your recording."
+        started()
+        model.onIntent(PlacementIntent.Speak(1, byteArrayOf(1)))
+        dispatcher.scheduler.runCurrent()
+        assertEquals(SpeakStatus.FAILED, model.state.value.speak[1])
+        assertEquals("We could not analyze your recording.", model.state.value.speakMessage)
+        backend.speakFails = null
+        model.onIntent(PlacementIntent.Speak(1, byteArrayOf(1)))
+        dispatcher.scheduler.runCurrent()
+        assertEquals(SpeakStatus.SENT, model.state.value.speak[1])
+        assertEquals(5, model.state.value.unanswered)
     }
 
     @Test

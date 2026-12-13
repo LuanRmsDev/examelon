@@ -68,11 +68,13 @@ class ExerciseService(
         val s = published(id)
         return ExerciseSet(
             summary = summary(s), instructions = s.instructions, passage = s.passage,
-            items = s.items.map {
-                ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore, it.minWords, it.maxWords, it.audioClipId?.let(audioUrlOf))
-            },
+            items = s.items.map(::shown),
         )
     }
+
+    /** One question as the learner sees it: no key, no explanation. */
+    fun shown(it: ItemFields) =
+        ExerciseItem(it.id, it.engine, it.prompt, it.options, it.slotLabels, it.selectCount, it.maxScore, it.minWords, it.maxWords, it.audioClipId?.let(audioUrlOf))
 
     /**
      * Scores every answer and returns the score with the full review. Nothing of what the learner answered is stored unless

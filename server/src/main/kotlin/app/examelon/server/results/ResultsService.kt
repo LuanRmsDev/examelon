@@ -1,7 +1,10 @@
 package app.examelon.server.results
 
 import app.examelon.shared.api.LevelSnapshot
+import app.examelon.server.platform.NotFound
 import app.examelon.shared.api.ProgressResponse
+import app.examelon.shared.api.ReviewQuestion
+import app.examelon.shared.api.TestReview
 import app.examelon.shared.api.SkillLevel
 import app.examelon.shared.api.TestKinds
 import app.examelon.shared.api.TestResult
@@ -20,7 +23,18 @@ class ResultsService(
     private val repository: ResultsRepository,
     private val now: () -> Instant = Instant::now,
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    private val reviews: TestReviewRepository = InMemoryTestReviewRepository(),
 ) {
+    /** Keeps the questions of a finished test so the learner can look at them again. */
+    fun saveReview(userId: String, resultId: String, questions: List<ReviewQuestion>) = reviews.save(userId, resultId, questions, now())
+
+    /** The learner's own review of one of their tests; anything else is "not found", so another learner's ids tell nothing. */
+    fun review(userId: String, resultId: String): TestReview {
+        val questions = reviews.find(userId, resultId) ?: throw NotFound("There is no review for this test.")
+        val result = repository.results(userId, MAX_RESULTS).firstOrNull { it.id == resultId } ?: throw NotFound("There is no review for this test.")
+        return TestReview(resultId, result.kind, result.takenAt, questions)
+    }
+
     /**
      * Saves a test's outcome and, when a level changed, a new snapshot. [evidence] is the scored items per skill, each tagged with
      * its CEFR level. Returns null when there was nothing to estimate (no skill had a scored item): nothing is saved then.
@@ -62,7 +76,8 @@ class ResultsService(
     fun progress(userId: String): ProgressResponse {
         val history = repository.snapshots(userId, MAX_HISTORY)
         return ProgressResponse(
-            current = history.lastOrNull(), history = history, results = repository.results(userId, MAX_RESULTS),
+            current = history.lastOrNull(), history = history,
+            results = reviews.reviewedIds(userId).let { reviewed -> repository.results(userId, MAX_RESULTS).map { it.copy(hasReview = it.id in reviewed) } },
             placementsTaken = repository.countResults(userId, TestKinds.PLACEMENT),
         )
     }

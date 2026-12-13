@@ -28,6 +28,7 @@ fun webAddress(destination: NavDestination): String = when {
     destination.isRoute<ProgressRoute>() -> "#/progress"
     destination.isRoute<PaywallRoute>() -> "#/premium"
     destination.isRoute<DetailsRoute>() -> "#/details"
+    destination.isRoute<ReviewRoute>() -> "#/review"
     destination.isRoute<ComingSoonRoute>() -> "#/coming-soon"
     else -> "#/"
 }

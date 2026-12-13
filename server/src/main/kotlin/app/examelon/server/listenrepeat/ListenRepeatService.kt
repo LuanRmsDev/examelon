@@ -32,6 +32,9 @@ class ListenRepeatService(
 ) {
     val filterOptions: FilterOptions get() = catalog.filterOptions
 
+    /** Whether a recording can be scored here (a speech recognizer is set up). */
+    val canListen: Boolean get() = transcriber != null
+
     /** One batch of the clip order. [lengthNames] are matched ignoring case; an unknown one is refused. */
     fun clips(accents: Set<String>, lengthNames: List<String>, seed: Long, offset: Int, limit: Int): ClipListResponse {
         val lengths = lengthNames.map { name ->

@@ -1113,7 +1113,7 @@ paths:
     post:
       tags: [Placement]
       summary: Start the placement test
-      description: 'Builds the test from published exercise sets (grammar, vocabulary, reading, listening; a block per level A2 to C1) with **no answer keys**. It counts as the day''s test for a free learner from this moment, and a free learner may take it once (`403` after that). `429` `limit_reached` when the day''s test is used. Never cached.'
+      description: 'Builds the test from published exercise sets (grammar, vocabulary, reading, listening; a block per level A2 to C1) with **no answer keys**, at most 50 questions in all. When a speech recognizer is set up it also has speaking questions (`speaking`: eight clips, easier to harder; the sentence is not sent). Each question has its own time (`PlacementTiming` in the shared module); the app counts it down. It counts as the day''s test for a free learner from this moment, and a free learner may take it once (`403` after that). `429` `limit_reached` when the day''s test is used. Never cached.'
       security: [{ bearerAuth: [] }]
       responses:
         '200': { description: The test, content: { application/json: { schema: { $ref: '#/components/schemas/PlacementSession' } } } }
@@ -1126,7 +1126,7 @@ paths:
     post:
       tags: [Placement]
       summary: Send the answers of a placement test
-      description: 'Works once per test and only for the learner who started it, within three hours. Answers must be for questions that were asked. The server scores them, estimates the level and saves the outcome (never the answers). Never cached.'
+      description: 'Works once per test and only for the learner who started it, within three hours. Answers must be for questions that were asked. The server scores them, estimates the level and saves the outcome and a review of every question (`GET /v1/me/tests/{id}/review`); recordings are never kept. Never cached.'
       security: [{ bearerAuth: [] }]
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
@@ -1139,6 +1139,26 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
+
+  /v1/placement/{id}/speaking/{index}:
+    post:
+      tags: [Placement]
+      summary: Send the recording of one speaking question
+      description: 'Body: a WAV recording, 16 kHz mono, at most 1 MB. It is analysed and the result is kept with the test for the review; nothing is told to the learner now. A question is answered once (`400` after that); a recording that cannot be analysed does not use it up. Only for the learner who started the test. Limited like Listen & repeat attempts. Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: index, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content: { audio/wav: { schema: { type: string, format: binary } } }
+      responses:
+        '200': { description: Kept, content: { application/json: { schema: { type: object, properties: { index: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
 
   /v1/billing/revenuecat:
     post:
@@ -1160,11 +1180,25 @@ paths:
     get:
       tags: [Progress]
       summary: The signed-in learner's level, its history and their test results
-      description: 'Estimates from tests only (never an official score). Only the learner''s own data; never cached. Answers are not stored, only the outcome of each test.'
+      description: 'Estimates from tests only (never an official score). Only the learner''s own data; never cached. Practice answers are not stored; a test keeps its outcome and a review (`hasReview`).'
       security: [{ bearerAuth: [] }]
       responses:
         '200': { description: The progress, content: { application/json: { schema: { $ref: '#/components/schemas/ProgressResponse' } } } }
         '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/me/tests/{id}/review:
+    get:
+      tags: [Progress]
+      summary: A finished test, question by question
+      description: 'Every question as it was asked, what the learner answered, the right answer and the explanation; for speaking the sentence, what was heard and the word results. Only the learner''s own test (`404` for anyone else''s or one without a review). Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: The test result id, schema: { type: string } }
+      responses:
+        '200': { description: The review, content: { application/json: { schema: { type: object, description: TestReview (resultId, kind, takenAt, questions) } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
 
   /admin/api/plans:
@@ -1466,6 +1500,7 @@ components:
         id: { type: string }
         parts: { type: array, items: { type: object, properties: { skill: { type: string }, set: { type: object, description: An exercise set without answer keys } } } }
         expiresAt: { type: string, format: date-time }
+        speaking: { type: array, description: 'The speaking questions (empty without a speech recognizer)', items: { type: object, properties: { index: { type: integer }, audioUrl: { type: string }, durationMs: { type: integer } } } }
     PlacementSubmit:
       type: object
       required: [answers]
@@ -1496,6 +1531,7 @@ components:
         overall: { $ref: '#/components/schemas/SkillLevel' }
         skills: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
         durationSec: { type: integer }
+        hasReview: { type: boolean, description: 'Whether GET /v1/me/tests/{id}/review has this test' }
     LevelSnapshot:
       type: object
       required: [changedAt, overall, skills]

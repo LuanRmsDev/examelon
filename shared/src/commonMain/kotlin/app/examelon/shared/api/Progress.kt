@@ -12,7 +12,7 @@ object TestKinds {
     const val MOCK = "mock"
 }
 
-/** One test the learner took. Only the outcome is kept: never the answers, texts or recordings. */
+/** One test the learner took: the outcome, and (for tests that have one) a review of every question. Never recordings. */
 @Serializable
 data class TestResult(
     val id: String,
@@ -22,6 +22,8 @@ data class TestResult(
     val overall: SkillLevel,
     val skills: List<SkillLevel>,
     val durationSec: Int = 0,
+    /** Whether `GET /v1/me/tests/{id}/review` has the questions of this test. Older tests have none. */
+    val hasReview: Boolean = false,
 )
 
 /** The learner's level at one moment; a new one is kept each time a level changes. */

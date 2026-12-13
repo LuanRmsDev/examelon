@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 
 /**
@@ -27,6 +28,7 @@ class PlacementViewModel(
 
     private var job: Job? = null
     private var startedAt = 0L
+    private val uploads = mutableListOf<Job>()
 
     fun onIntent(intent: PlacementIntent) {
         when (intent) {
@@ -39,8 +41,8 @@ class PlacementViewModel(
             is PlacementIntent.SetSlot -> answer(intent.part, intent.item.id) { ExerciseAnswers.setSlot(intent.item, it, intent.slot, intent.text) }
             is PlacementIntent.AddPiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.addPiece(it, intent.optionId) }
             is PlacementIntent.RemovePiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.removePiece(it, intent.optionId) }
-            PlacementIntent.Previous -> move(-1)
-            PlacementIntent.Next -> move(1)
+            PlacementIntent.Next, PlacementIntent.TimeUp -> if (_state.value.isLast) submit() else move(1)
+            is PlacementIntent.Speak -> speak(intent.index, intent.wav)
             PlacementIntent.Submit -> submit()
             PlacementIntent.KeepEditing -> _state.update { if (it.step == PlacementStep.SUBMIT_FAILED) it.copy(step = PlacementStep.PLAYING, message = null) else it }
         }
@@ -55,7 +57,8 @@ class PlacementViewModel(
             try {
                 val session = backend.start()
                 startedAt = now()
-                _state.update { PlacementState(step = PlacementStep.PLAYING, session = session) }
+                val first = PlacementState(step = PlacementStep.PLAYING, session = session)
+                _state.update { first.copy(deadlineMs = startedAt + (first.current?.seconds ?: 0) * 1000L) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {
@@ -70,9 +73,31 @@ class PlacementViewModel(
         _state.update { it.copy(answers = it.answers + (key to change(it.answers[key].orEmpty()))) }
     }
 
+    /** On to the next question, whose time starts now. Never back. */
     private fun move(by: Int) {
+        if (_state.value.step != PlacementStep.PLAYING) return
+        _state.update {
+            val position = (it.position + by).coerceIn(0, it.questions.lastIndex.coerceAtLeast(0))
+            it.copy(position = position, deadlineMs = now() + (it.questions.getOrNull(position)?.seconds ?: 0) * 1000L)
+        }
+    }
+
+    /** Sends a recording on its own, so the learner can go on while it travels; sending the test waits for them all. */
+    private fun speak(index: Int, wav: ByteArray) {
         val s = _state.value
-        if (s.step == PlacementStep.PLAYING) _state.update { it.copy(position = (it.position + by).coerceIn(0, it.questions.lastIndex.coerceAtLeast(0))) }
+        val session = s.session ?: return
+        if (s.step != PlacementStep.PLAYING || s.speak[index] == SpeakStatus.SENDING || s.speak[index] == SpeakStatus.SENT) return
+        _state.update { it.copy(speak = it.speak + (index to SpeakStatus.SENDING), speakMessage = null) }
+        uploads += viewModelScope.launch {
+            try {
+                backend.speak(session.id, index, wav)
+                _state.update { it.copy(speak = it.speak + (index to SpeakStatus.SENT)) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: ApiException) {
+                _state.update { it.copy(speak = it.speak + (index to SpeakStatus.FAILED), speakMessage = e.message) }
+            }
+        }
     }
 
     private fun submit() {
@@ -81,8 +106,11 @@ class PlacementViewModel(
         if (s.step != PlacementStep.PLAYING && s.step != PlacementStep.SUBMIT_FAILED) return
         _state.update { it.copy(step = PlacementStep.SUBMITTING, message = null) }
         job = viewModelScope.launch {
+            // A recording still on its way is part of the test: wait for it before sending the answers.
+            uploads.toList().joinAll()
+            uploads.clear()
             val seconds = ((now() - startedAt) / 1000).toInt().coerceAtLeast(0)
-            val answers = s.questions.mapNotNull { q ->
+            val answers = s.questions.filterIsInstance<ExerciseQuestion>().mapNotNull { q ->
                 s.answers[q.key]?.takeIf { ExerciseAnswers.answered(q.item, it) }?.let { PlacementAnswer(q.part, q.item.id, it) }
             }
             try {

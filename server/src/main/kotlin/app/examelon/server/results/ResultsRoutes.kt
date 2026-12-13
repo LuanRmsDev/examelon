@@ -14,8 +14,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * `GET /me/progress`: the signed-in learner's current level, the history behind it and their test results. Only their own
- * (the id comes from the verified token), never cached.
+ * - `GET /me/progress`: the signed-in learner's current level, the history behind it and their test results.
+ * - `GET /me/tests/{id}/review`: one of their finished tests, question by question.
+ *
+ * Only their own (the id comes from the verified token), never cached.
  */
 fun Route.resultsRoutes(service: ResultsService, limits: RateLimits = RateLimits()) {
     authenticate(SUPABASE_AUTH) {
@@ -24,6 +26,13 @@ fun Route.resultsRoutes(service: ResultsService, limits: RateLimits = RateLimits
             val user = call.authUser.id
             call.response.header(HttpHeaders.CacheControl, "private, no-store")
             call.respond(withContext(Dispatchers.IO) { service.progress(user) })
+        }
+        get("/me/tests/{id}/review") {
+            if (call.limited(limits.checks)) return@get
+            val user = call.authUser.id
+            val id = call.parameters["id"].orEmpty()
+            call.response.header(HttpHeaders.CacheControl, "private, no-store")
+            call.respond(withContext(Dispatchers.IO) { service.review(user, id.take(64)) })
         }
     }
 }
