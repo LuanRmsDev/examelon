@@ -24,7 +24,9 @@ import app.examelon.server.db.JdbcExerciseRepository
 import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
+import app.examelon.server.db.JdbcAccountAdmin
 import app.examelon.server.db.JdbcAccountDirectory
+import app.examelon.server.users.UserAdmin
 import app.examelon.server.db.JdbcPlanRepository
 import app.examelon.server.db.JdbcProfileRepository
 import app.examelon.server.billing.BillingConfig
@@ -160,6 +162,8 @@ class Wiring(
             val importToken = ImportToken.parse(env("LISTENING_IMPORT_TOKEN_SHA256"), env("LISTENING_IMPORT_TOKEN_EXPIRES"))
             if (importToken != null) log.info("The listening import token is on until {}", importToken.expiresAt)
             log.info("The admin dashboard is on for {} admin(s) at /admin", config.adminCount)
+            val accounts = JdbcAccountDirectory(db)
+            val planAdmin = PlanAdmin(plans, audit, accounts)
             return AdminDeps(
                 config = config,
                 gotrue = HttpGoTrue(requireNotNull(env("SUPABASE_URL")), requireNotNull(env("SUPABASE_ANON_KEY"))),
@@ -170,7 +174,8 @@ class Wiring(
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 speaking = SpeakingAdmin(speaking, audit),
                 exercises = ExerciseAdmin(exercises, audit, clipExists = { catalog[it] != null }),
-                plans = PlanAdmin(plans, audit, JdbcAccountDirectory(db)),
+                plans = planAdmin,
+                users = UserAdmin(accounts, planAdmin, JdbcProfileRepository(db), JdbcResultsRepository(db), audit, JdbcAccountAdmin(db), config::isAdmin),
                 audit = audit,
                 importToken = importToken,
                 system = system,

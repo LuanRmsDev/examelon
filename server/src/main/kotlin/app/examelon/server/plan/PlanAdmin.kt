@@ -1,7 +1,6 @@
 package app.examelon.server.plan
 
 import app.examelon.server.admin.AdminException
-import app.examelon.server.admin.FeatureCard
 import app.examelon.server.admin.PlanAdminDto
 import app.examelon.server.admin.PlanOverviewDto
 import app.examelon.server.db.AuditLog
@@ -28,15 +27,9 @@ class PlanAdmin(
     private val accounts: AccountDirectory = NoAccounts,
     private val clock: Clock = Clock.systemUTC(),
 ) {
-    fun card(): FeatureCard {
-        val rows = repository.recent(MAX_LIST)
-        val now = clock.instant()
-        return FeatureCard(
-            "plans", "Plans and premium",
-            "Who is premium, and a way to give or remove premium by hand for support, gifts and testing. Payments will write the same records.",
-            "Accounts", repository.count(), rows.count { PlanService.isActive(it, now) },
-        )
-    }
+    /** `premium` or `free` right now, for a list. */
+    fun planNameOf(userId: String): String =
+        if (repository.subscription(userId)?.let { PlanService.isActive(it, clock.instant()) } == true) PlanNames.PREMIUM else PlanNames.FREE
 
     fun overview(): PlanOverviewDto {
         val now = clock.instant()

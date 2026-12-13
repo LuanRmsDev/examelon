@@ -41,6 +41,8 @@ tags:
     description: The payment provider's webhook
   - name: Progress
     description: The learner's level, its history and their test results
+  - name: Admin users
+    description: The Users page of the dashboard
   - name: Admin plans
     description: See who is premium and give or remove premium by hand
   - name: Admin speaking
@@ -1200,6 +1202,74 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users:
+    get:
+      tags: [Admin users]
+      summary: Every learner who signed up, newest first
+      description: 'The Users page. Reads Supabase''s account list (read only). `q` is part of an e-mail address (at most 100 characters). Each row has the plan, the level from their last test and how many tests they took. If the list cannot be read the answer is `503` with the reason, never an empty list.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 25 } }
+      responses:
+        '200': { description: 'A page: total, page, pageSize and users (id, email, createdAt, lastSignInAt, name, plan, level, tests)' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}:
+    get:
+      tags: [Admin users]
+      summary: One learner in full
+      description: 'Account, what they told the app about themselves (fixed codes), plan, level and the outcome of each test. Never their answers, reviews or recordings. Opening a learner is written to the audit log (`user.view`). Premium is given and removed with `PUT` and `DELETE /admin/api/plans/{userId}`.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 'The learner: id, email, createdAt, lastSignInAt, profile, plan, level, tests' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}/suspended:
+    put:
+      tags: [Admin users]
+      summary: Suspend or reactivate a learner
+      description: 'Body `{"suspended": true|false}`. Suspending sets `banned_until` on the account in Supabase and ends their sessions, so they cannot sign in or refresh; an access token they already hold works until it expires (at most an hour). Never an administrator account or your own (`400`). Audited (`user.suspend`, `user.unsuspend`). Answers the learner as `GET` does.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [suspended], properties: { suspended: { type: boolean } } } } }
+      responses:
+        '200': { description: The learner after the change }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}/delete:
+    post:
+      tags: [Admin users]
+      summary: Delete a learner's account and everything stored about them
+      description: 'Body `{"confirmEmail": "..."}` must be the learner''s e-mail (case and surrounding spaces ignored). One transaction removes the same data as the learner''s own account deletion, then the account. Refused (`409`) while they pay through a store or a card: the server cannot cancel that subscription. Never an administrator account or your own (`400`). Audited as `user.delete` with the id only. Cannot be undone.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [confirmEmail], properties: { confirmEmail: { type: string } } } } }
+      responses:
+        '204': { description: Deleted }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
 
   /admin/api/plans:
     get:

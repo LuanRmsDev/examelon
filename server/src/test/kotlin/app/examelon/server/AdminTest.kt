@@ -147,7 +147,7 @@ class AdminTest {
             .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
             .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
 
-    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository, val plans: app.examelon.server.db.JdbcPlanRepository)
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository, val plans: app.examelon.server.db.JdbcPlanRepository, val accounts: FakeAccounts, val profiles: app.examelon.server.db.JdbcProfileRepository, val results: app.examelon.server.db.JdbcResultsRepository)
 
     private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter(), importToken: ImportToken? = null): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
@@ -167,13 +167,18 @@ class AdminTest {
         val listening = JdbcListeningRepository(db)
         val speaking = JdbcSpeakingRepository(db)
         val plans = app.examelon.server.db.JdbcPlanRepository(db)
+        val accounts = FakeAccounts()
+        val profiles = app.examelon.server.db.JdbcProfileRepository(db)
+        val results = app.examelon.server.db.JdbcResultsRepository(db)
+        val planAdmin = app.examelon.server.plan.PlanAdmin(plans, audit, accounts)
+        val adminConfig = AdminConfig.parse(ADMIN_EMAIL)
         val deps = AdminDeps(
-            config = AdminConfig.parse(ADMIN_EMAIL), gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
-            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = app.examelon.server.plan.PlanAdmin(plans, audit), audit = audit,
+            config = adminConfig, gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = planAdmin, users = app.examelon.server.users.UserAdmin(accounts, planAdmin, profiles, results, audit, FakeAccountAdmin(accounts), adminConfig::isAdmin), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN, importToken = importToken,
         )
-        return World(gotrue, store, catalog, deps, repo, listening, speaking, plans)
+        return World(gotrue, store, catalog, deps, repo, listening, speaking, plans, accounts, profiles, results)
     }
 
     private fun ApplicationTestBuilder.start(w: World) = application { module(auth, w.catalog, null, w.deps, listening = w.listening, speaking = w.speaking, plans = w.plans, cdnBaseUrl = CDN) }
@@ -458,7 +463,7 @@ class AdminTest {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
-        assertEquals(listOf("listen-repeat", "listening", "speaking", "plans"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
+        assertEquals(listOf("listen-repeat", "listening", "speaking"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
         val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
         assertEquals(200, s["total"]!!.jsonPrimitive.int)
         assertEquals(200, s["active"]!!.jsonPrimitive.int)
@@ -1179,6 +1184,159 @@ class AdminTest {
 
     private val someone = "3f2b8c1e-0000-4000-8000-000000000001"
 
+    /** The accounts Supabase would list; [broken] makes the read fail as a database error would. */
+    class FakeAccounts(var broken: Boolean = false) : app.examelon.server.plan.AccountDirectory {
+        val all = mutableListOf<app.examelon.server.plan.AccountInfo>()
+        override fun findByEmail(email: String) = all.firstOrNull { it.email.equals(email, true) }?.let { app.examelon.server.plan.AccountRef(it.id, it.email) }
+        override fun emailsOf(ids: Collection<String>) = all.filter { it.id in ids }.associate { it.id to it.email }
+        override fun list(query: String, limit: Int, offset: Int): app.examelon.server.plan.AccountPage {
+            if (broken) throw app.examelon.server.plan.AccountsUnavailable("The list of learners could not be read from the database.")
+            val found = all.filter { it.email.lowercase().contains(query.lowercase()) }.sortedByDescending { it.createdAt }
+            return app.examelon.server.plan.AccountPage(found.size, found.drop(offset).take(limit))
+        }
+        override fun find(id: String) = all.firstOrNull { it.id == id }
+    }
+
+    /** Changes the fake account list the way the database adapter changes Supabase's. */
+    class FakeAccountAdmin(private val accounts: FakeAccounts) : app.examelon.server.users.AccountAdmin {
+        val deleted = mutableListOf<String>()
+        override fun setSuspended(id: String, suspended: Boolean): Boolean {
+            val i = accounts.all.indexOfFirst { it.id == id }
+            if (i < 0) return false
+            accounts.all[i] = accounts.all[i].copy(suspended = suspended)
+            return true
+        }
+        override fun delete(id: String): Boolean { deleted += id; return accounts.all.removeAll { it.id == id } }
+    }
+
+    private fun account(n: Int, email: String) = app.examelon.server.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000%02x".format(n), email, "2026-12-0${n}T10:00:00Z", null)
+
+    @Test
+    fun theUsersPageNeedsAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/users").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/users/$someone").status)
+        val learner = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        assertEquals(HttpStatusCode.Unauthorized, learner.get("/admin/api/users") { header(HttpHeaders.Authorization, "Bearer ${learnerToken()}") }.status)
+    }
+
+    @Test
+    fun anAdminListsSearchesAndOpensLearnersWithTheirPlanLevelAndTests() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        w.accounts.all += listOf(account(1, "ana@example.com"), account(2, "bia@example.com"), account(3, "caio@other.org"))
+        val ana = w.accounts.all[0].id
+        w.profiles.save(ana, app.examelon.shared.api.ProfileRequest("pt", listOf("exam"), "ielts_academic", 30, "Ana Souza", 1998, "BR"))
+        w.plans.save(app.examelon.server.plan.StoredSubscription(ana, "premium", "admin", "active", null, "gift", Instant.now()))
+        val skills = listOf(app.examelon.shared.api.SkillLevel("speaking", "B1", 41))
+        val overall = app.examelon.shared.api.SkillLevel("overall", "B1", 41)
+        w.results.saveResult(ana, app.examelon.shared.api.TestResult("t1", "placement", "2026-12-12T10:00:00Z", overall, skills, 600), Instant.parse("2026-12-12T10:00:00Z"))
+        w.results.saveSnapshot(ana, "s1", app.examelon.shared.api.LevelSnapshot("2026-12-12T10:00:00Z", overall, skills), Instant.parse("2026-12-12T10:00:00Z"))
+
+        val all = json.parseToJsonElement(c.get("/admin/api/users").bodyAsText()).jsonObject
+        assertEquals(3, all["total"]!!.jsonPrimitive.int)
+        val first = all["users"]!!.jsonArray.map { it.jsonObject }
+        assertEquals(listOf("caio@other.org", "bia@example.com", "ana@example.com"), first.map { it["email"]!!.jsonPrimitive.content }, "newest sign-up first")
+        val row = first.last()
+        assertEquals("Ana Souza", row["name"]!!.jsonPrimitive.content)
+        assertEquals("premium", row["plan"]!!.jsonPrimitive.content)
+        assertEquals("B1", row["level"]!!.jsonPrimitive.content)
+        assertEquals(1, row["tests"]!!.jsonPrimitive.int)
+        assertEquals("free", first.first()["plan"]!!.jsonPrimitive.content)
+
+        val found = json.parseToJsonElement(c.get("/admin/api/users?q=EXAMPLE&pageSize=1&page=2").bodyAsText()).jsonObject
+        assertEquals(2, found["total"]!!.jsonPrimitive.int)
+        assertEquals(listOf("ana@example.com"), found["users"]!!.jsonArray.map { it.jsonObject["email"]!!.jsonPrimitive.content })
+
+        val detail = json.parseToJsonElement(c.get("/admin/api/users/$ana").bodyAsText()).jsonObject
+        assertEquals("ana@example.com", detail["email"]!!.jsonPrimitive.content)
+        assertEquals("BR", detail["profile"]!!.jsonObject["country"]!!.jsonPrimitive.content)
+        assertEquals("premium", detail["plan"]!!.jsonObject["plan"]!!.jsonPrimitive.content)
+        assertEquals("t1", detail["tests"]!!.jsonArray.single().jsonObject["id"]!!.jsonPrimitive.content)
+        assertTrue(c.get("/admin/api/audit").bodyAsText().contains("user.view"), "opening a learner is audited")
+        // a learner who has not answered the questions has no profile
+        val bia = json.parseToJsonElement(c.get("/admin/api/users/${w.accounts.all[1].id}").bodyAsText()).jsonObject
+        assertEquals(kotlinx.serialization.json.JsonNull, bia["profile"])
+    }
+
+    @Test
+    fun suspendingAndDeletingNeedAnAdminSession() = testApplication {
+        val w = world(); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Put, "/admin/api/users/$someone/suspended", """{"suspended":true}""").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.sendJson(HttpMethod.Post, "/admin/api/users/$someone/delete", """{"confirmEmail":"x@y.z"}""").status)
+        val learner = createClient { defaultRequest { header("X-Examelon-Admin", "1") } }
+        val tried = learner.sendJson(HttpMethod.Post, "/admin/api/users/$someone/delete", """{"confirmEmail":"x@y.z"}""") { header(HttpHeaders.Authorization, "Bearer ${learnerToken()}") }
+        assertEquals(HttpStatusCode.Unauthorized, tried.status, "a learner's own token is no key to the dashboard")
+    }
+
+    @Test
+    fun anAdminSuspendsAndReactivatesALearnerAndItIsAudited() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        w.accounts.all += account(1, "ana@example.com")
+        val ana = w.accounts.all[0].id
+        val on = c.sendJson(HttpMethod.Put, "/admin/api/users/$ana/suspended", """{"suspended":true}""")
+        assertEquals(HttpStatusCode.OK, on.status, on.bodyAsText())
+        assertTrue(json.parseToJsonElement(on.bodyAsText()).jsonObject["suspended"]!!.jsonPrimitive.content.toBoolean())
+        assertTrue(json.parseToJsonElement(c.get("/admin/api/users").bodyAsText()).jsonObject["users"]!!.jsonArray.single().jsonObject["suspended"]!!.jsonPrimitive.content.toBoolean())
+        val off = c.sendJson(HttpMethod.Put, "/admin/api/users/$ana/suspended", """{"suspended":false}""")
+        assertFalse(json.parseToJsonElement(off.bodyAsText()).jsonObject["suspended"]!!.jsonPrimitive.content.toBoolean())
+        val audit = c.get("/admin/api/audit").bodyAsText()
+        assertTrue(audit.contains("user.suspend") && audit.contains("user.unsuspend"))
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/users/$ana/suspended", "nonsense").status)
+        assertEquals(HttpStatusCode.NotFound, c.sendJson(HttpMethod.Put, "/admin/api/users/3f2b8c1e-0000-4000-8000-0000000000ee/suspended", """{"suspended":true}""").status)
+    }
+
+    @Test
+    fun anAdministratorAccountIsNeverSuspendedOrDeletedFromTheDashboard() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        w.accounts.all += app.examelon.server.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000ff", ADMIN_EMAIL, null, null)
+        val id = w.accounts.all[0].id
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/users/$id/suspended", """{"suspended":true}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/users/$id/delete", """{"confirmEmail":"$ADMIN_EMAIL"}""").status)
+        assertEquals(1, w.accounts.all.size)
+    }
+
+    @Test
+    fun deletingAnAccountNeedsTheEmailTypedAgainAndRefusesALearnerWhoPaysElsewhere() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        w.accounts.all += listOf(account(1, "ana@example.com"), account(2, "bia@example.com"))
+        val ana = w.accounts.all[0].id
+        val bia = w.accounts.all[1].id
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/users/$ana/delete", """{"confirmEmail":"bia@example.com"}""").status)
+        assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/users/$ana/delete", "{}").status)
+        assertEquals(2, w.accounts.all.size)
+        // a learner who pays through a store must cancel there first
+        w.plans.save(app.examelon.server.plan.StoredSubscription(bia, "premium", "store", "active", null, null, Instant.now()))
+        assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Post, "/admin/api/users/$bia/delete", """{"confirmEmail":"bia@example.com"}""").status)
+        assertEquals(2, w.accounts.all.size)
+        // the typed address is compared without regard to case and spaces
+        val done = c.sendJson(HttpMethod.Post, "/admin/api/users/$ana/delete", """{"confirmEmail":"  ANA@example.com "}""")
+        assertEquals(HttpStatusCode.NoContent, done.status, done.bodyAsText())
+        assertEquals(listOf(bia), w.accounts.all.map { it.id })
+        val audit = c.get("/admin/api/audit").bodyAsText()
+        assertTrue(audit.contains("user.delete") && audit.contains(ana))
+        assertFalse(audit.contains("ana@example.com"), "the e-mail leaves with the account")
+        assertEquals(HttpStatusCode.NotFound, c.sendJson(HttpMethod.Post, "/admin/api/users/$ana/delete", """{"confirmEmail":"ana@example.com"}""").status)
+    }
+
+    @Test
+    fun theUsersPageRefusesBadInputAndSaysWhenTheListCannotBeRead() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.BadRequest, c.get("/admin/api/users?q=${"x".repeat(101)}").status)
+        assertEquals(HttpStatusCode.BadRequest, c.get("/admin/api/users/not-an-id").status)
+        assertEquals(HttpStatusCode.NotFound, c.get("/admin/api/users/$someone").status)
+        w.accounts.broken = true
+        val down = c.get("/admin/api/users")
+        assertEquals(HttpStatusCode.ServiceUnavailable, down.status)
+        assertTrue(down.bodyAsText().contains("could not be read"), "never an empty list that looks like no users")
+    }
+
     @Test
     fun plansNeedAnAdminSession() = testApplication {
         val w = world(); start(w)
@@ -1198,7 +1356,7 @@ class AdminTest {
     fun anAdminGrantsAndRemovesPremiumAndTheLearnerSeesIt() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
-        assertTrue(c.get("/admin/api/features").bodyAsText().contains("\"plans\""), "a card on the Features hub")
+        assertFalse(c.get("/admin/api/features").bodyAsText().contains("\"plans\""), "users have their own page, not a card on the Features hub")
         val learner = "3f2b8c1e-0000-4000-8000-0000000000aa"
         fun token() = sign(learner, "l@example.com", "aal1", "s")
         suspend fun plan() = json.parseToJsonElement(createClient {}.get("/v1/me/plan") { header(HttpHeaders.Authorization, "Bearer ${token()}") }.bodyAsText()).jsonObject["plan"]!!.jsonPrimitive.content

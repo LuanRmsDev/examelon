@@ -1,6 +1,9 @@
 package app.examelon.server.db
 
 import app.examelon.server.plan.AccountDirectory
+import app.examelon.server.plan.AccountInfo
+import app.examelon.server.plan.AccountPage
+import app.examelon.server.plan.AccountsUnavailable
 import app.examelon.server.plan.AccountRef
 import org.slf4j.LoggerFactory
 import java.sql.SQLException
@@ -39,6 +42,44 @@ class JdbcAccountDirectory(private val dataSource: DataSource) : AccountDirector
         } catch (e: SQLException) {
             log.warn("Could not read auth.users", e)
             emptyMap()
+        }
+    }
+
+    override fun list(query: String, limit: Int, offset: Int): AccountPage = try {
+        val like = "%" + query.lowercase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        dataSource.connection.use { conn ->
+            val total = conn.prepareStatement("SELECT count(*) FROM auth.users WHERE deleted_at IS NULL AND lower(coalesce(email, '')) LIKE ? ESCAPE '\\'").use { st ->
+                st.setString(1, like)
+                st.executeQuery().use { rs -> rs.next(); rs.getInt(1) }
+            }
+            val rows = conn.prepareStatement(
+                "SELECT id, email, created_at, last_sign_in_at, (banned_until IS NOT NULL AND banned_until > CURRENT_TIMESTAMP) FROM auth.users WHERE deleted_at IS NULL AND lower(coalesce(email, '')) LIKE ? ESCAPE '\\' " +
+                    "ORDER BY created_at DESC, id LIMIT ? OFFSET ?",
+            ).use { st ->
+                st.setString(1, like); st.setInt(2, limit); st.setInt(3, offset)
+                st.executeQuery().use { rs -> buildList { while (rs.next()) add(AccountInfo(rs.getString(1), rs.getString(2).orEmpty(), rs.getTimestamp(3)?.toInstant()?.toString(), rs.getTimestamp(4)?.toInstant()?.toString(), rs.getBoolean(5))) } }
+            }
+            AccountPage(total, rows)
+        }
+    } catch (e: SQLException) {
+        log.warn("Could not read auth.users", e)
+        throw AccountsUnavailable("The list of learners could not be read from the database. Check the server log.")
+    }
+
+    override fun find(id: String): AccountInfo? {
+        val uuid = runCatching { UUID.fromString(id) }.getOrNull() ?: return null
+        return try {
+            dataSource.connection.use { conn ->
+                conn.prepareStatement("SELECT id, email, created_at, last_sign_in_at, (banned_until IS NOT NULL AND banned_until > CURRENT_TIMESTAMP) FROM auth.users WHERE id = ? AND deleted_at IS NULL").use { st ->
+                    st.setObject(1, uuid)
+                    st.executeQuery().use { rs ->
+                        if (rs.next()) AccountInfo(rs.getString(1), rs.getString(2).orEmpty(), rs.getTimestamp(3)?.toInstant()?.toString(), rs.getTimestamp(4)?.toInstant()?.toString(), rs.getBoolean(5)) else null
+                    }
+                }
+            }
+        } catch (e: SQLException) {
+            log.warn("Could not read auth.users", e)
+            throw AccountsUnavailable("The learner could not be read from the database. Check the server log.")
         }
     }
 

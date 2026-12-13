@@ -219,3 +219,45 @@ data class PlanOverviewDto(val total: Int, val activeNow: Int, val recent: List<
 /** `PUT /plans/{userId}`: [days] empty means premium with no end. */
 @Serializable
 data class GrantRequest(val days: Int? = null, val note: String? = null)
+
+/** One learner in the Users list. */
+@Serializable
+data class UserRowDto(
+    val id: String, val email: String, val createdAt: String?, val lastSignInAt: String?,
+    val suspended: Boolean = false,
+    /** The name they gave in the questions after sign-up, if any. */
+    val name: String?,
+    val plan: String,
+    /** Overall CEFR level from their last test, or null before the first. */
+    val level: String?,
+    val tests: Int,
+)
+
+@Serializable
+data class UserListDto(val total: Int, val page: Int, val pageSize: Int, val users: List<UserRowDto>)
+
+/** What a learner told the app about themselves (fixed codes, see `ProfileOptions`). Only shown to a signed-in administrator. */
+@Serializable
+data class UserProfileDto(
+    val name: String?, val birthYear: Int, val country: String?, val nativeLanguage: String,
+    val goals: List<String>, val targetExam: String, val dailyMinutes: Int,
+)
+
+/** One learner in full: account, answers, plan, level and the tests taken (outcomes only; reviews and answers are never shown here). */
+@Serializable
+data class UserDetailDto(
+    val id: String, val email: String, val createdAt: String?, val lastSignInAt: String?,
+    val suspended: Boolean = false,
+    val profile: UserProfileDto?,
+    val plan: PlanAdminDto,
+    val level: app.examelon.shared.api.LevelSnapshot?,
+    val tests: List<app.examelon.shared.api.TestResult>,
+)
+
+/** `PUT /users/{id}/suspended`. */
+@Serializable
+data class SuspendRequest(val suspended: Boolean)
+
+/** `POST /users/{id}/delete`: the learner's e-mail, typed again, so a wrong click cannot delete an account. */
+@Serializable
+data class DeleteUserRequest(val confirmEmail: String = "")
