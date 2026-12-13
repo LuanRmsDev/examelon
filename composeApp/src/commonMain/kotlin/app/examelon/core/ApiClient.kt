@@ -42,6 +42,9 @@ class ApiClient(
     suspend fun post(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
         execute(HttpMethod.Post, path, auth, configure)
 
+    suspend fun put(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
+        execute(HttpMethod.Put, path, auth, configure)
+
     suspend fun delete(path: String, auth: Boolean = true, configure: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
         execute(HttpMethod.Delete, path, auth, configure)
 

@@ -30,14 +30,15 @@ The product is split into **modules** so it is easy to build and so new exercise
 | ONB-01 | Sign up and sign in with email and password, Google or Apple (OAuth2). | P1 |
 | ONB-02 | Ask for the user's native language (L1). It is used to tailor pronunciation and grammar feedback to typical L1 interference, and for analytics. It does **not** change the UI language. | P1 |
 | ONB-03 | Ask for the user's goal: general improvement, exam preparation, professional English, academic studies, or job screening. Multiple choices allowed. | P1 |
-| ONB-04 | Optional target exam(s). The user can pick several exams or none. Target score and exam date are optional. | P1 |
-| ONB-05 | Self-reported current level (A1–C2). | P1 |
+| ONB-04 | A target exam, chosen from the exams the app has content for, or "none". Target score and exam date are not asked. | P1 |
+| ONB-05 | ~~Self-reported current level (A1–C2).~~ Not asked: the placement test (ONB-06, ONB-11) gives the level. | P1 |
 | ONB-06 | Optional adaptive diagnostic test covering all skills (about 15–20 min). It returns a provisional CEFR level per skill and, if a target exam is set, an estimated score range. The user can skip it and take it later. | P1 |
 | ONB-07 | Target proficiency, as a CEFR level or an exam score. | P1 |
 | ONB-08 | Microphone permission and test, with a clear explanation of why recordings are needed and how they are stored. | P1 |
 | ONB-09 | Activity and performance history in the profile. | P1 |
 | ONB-10 | Daily time available and preferred practice time (used by the study plan and reminders). | P2 |
 | ONB-11 | The placement test is offered on Home until it has been taken once, then only from Profile. A free learner can take it once; a premium learner any number of times. | P4 |
+| ONB-12 | Right after the first sign-up the app asks six short questions before showing anything else, including the placement test: name (optional), year of birth (required; under 13 is refused), native language, country (optional), goals (up to three), target exam (or none) and daily practice time. The level is not asked: the placement test finds it (ONB-05, ONB-06). The answers can be changed in Profile → Your details. The server accepts only the fixed lists. Gender and nationality are not collected on purpose. | P1 |
 
 **Decision:** the app does not ask which language the user wants to study, because English is the only target language. The data model keeps a `target_language` field that defaults to `en` so other languages can be added later.
 
@@ -215,7 +216,7 @@ The user needs to see whether they are really improving.
 | ACC-06 | A plan for schools and teachers: classes, assignments, student progress. | Later |
 | ACC-07 | Plan limits per plan: tests per day, practice exercises per day, placement tests in total. Free: 1 test a day, 30 practice exercises a day, 1 placement test. Premium: no caps. The day resets at 00:00 UTC. | P4 |
 | ACC-08 | The server enforces every limit and the app shows the usage and when it resets. A limit applies when something starts, never in the middle of a test or a recording. | P4 |
-| ACC-09 | An administrator can give or remove premium by hand (support, gifts, testing), with an audit entry. | P4 |
+| ACC-09 | An administrator can give or remove premium by hand (support, gifts, testing), with an audit entry. The administrator finds the learner by e-mail. | P4 |
 | ACC-10 | Restore purchases, and a subscription valid on every platform of the same account. | P4 |
 | ACC-11 | Rewarded ads give a free learner extra practice attempts (mobile only). | P4+ |
 

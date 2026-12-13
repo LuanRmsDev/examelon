@@ -28,6 +28,12 @@ import app.examelon.progress.ProgressState
 import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanNames
 import app.examelon.shared.api.PlanResponse
+import app.examelon.shared.api.ProfileResponse
+import app.examelon.profile.countryLabel
+import app.examelon.profile.examLabelText
+import app.examelon.profile.goalsLabel
+import app.examelon.profile.languageLabel
+import app.examelon.profile.timeLabel
 import app.examelon.settings.ThemeMode
 import app.examelon.ui.components.Avatar
 import app.examelon.ui.components.ExButton
@@ -40,8 +46,16 @@ import app.examelon.ui.components.initialsOf
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
 
-/** Details the learner sets themselves. Each stays "Not set" until the screens that edit them exist. */
-data class YourDetails(val nativeLanguage: String? = null, val targetExam: String? = null, val targetScore: String? = null, val examDate: String? = null)
+/** What the learner said about themselves, as words for the "Your details" rows. A row stays "Not set" until it is answered. */
+data class YourDetails(
+    val name: String? = null, val nativeLanguage: String? = null, val country: String? = null,
+    val goals: String? = null, val targetExam: String? = null, val dailyTime: String? = null,
+) {
+    companion object {
+        fun of(profile: ProfileResponse?) = profile?.takeIf { it.completed }
+            ?.let { YourDetails(it.displayName, it.languageLabel(), it.countryLabel(), it.goalsLabel(), it.examLabelText(), it.timeLabel()) } ?: YourDetails()
+    }
+}
 
 @Composable
 fun ProfileScreen(
@@ -62,6 +76,8 @@ fun ProfileScreen(
     onOpenPlacement: () -> Unit = {},
     /** A free learner chose something that is part of Premium. */
     onOpenPremium: () -> Unit = {},
+    /** Change the answers behind "Your details". */
+    onOpenDetails: () -> Unit = {},
 ) {
     LaunchedEffect(Unit) { onShown() }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -71,12 +87,12 @@ fun ProfileScreen(
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your details")
                 ListGroup(
-                    listOf("Native language" to details.nativeLanguage, "Target exam" to details.targetExam, "Target score" to details.targetScore, "Exam date" to details.examDate),
-                ) { (label, value) -> ListRow(label, value = value ?: "Not set") }
+                    listOf("Name" to details.name, "Native language" to details.nativeLanguage, "Country" to details.country, "Goals" to details.goals, "Target exam" to details.targetExam, "Daily practice" to details.dailyTime),
+                ) { (label, value) -> ListRow(label, value = value ?: "Not set", onClick = onOpenDetails) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Plan")
-                PlanRow(plan, onRetryPlan, onOpenPremium)
+                PlanRow(plan, onRetryPlan)
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your level")
@@ -187,11 +203,11 @@ private fun ProfileWidePreview() = WideScreen {
 
 /** The learner's plan, as the server last said it. A failed check can be tried again by tapping the row. */
 @Composable
-private fun PlanRow(plan: PlanState, onRetry: () -> Unit, onOpenPremium: () -> Unit) {
+private fun PlanRow(plan: PlanState, onRetry: () -> Unit) {
     val current = plan.plan
     ListGroup(listOf("Your plan")) { label ->
         when {
-            current != null -> ListRow(label, value = planName(current), description = planDescription(current), onClick = onOpenPremium)
+            current != null -> ListRow(label, value = planName(current), description = planDescription(current))
             plan.failed -> ListRow(label, value = "Could not check", description = "Tap to try again", onClick = onRetry)
             else -> ListRow(label, value = "Checking\u2026")
         }

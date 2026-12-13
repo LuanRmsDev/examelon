@@ -31,6 +31,8 @@ tags:
     description: Grammar, vocabulary, reading and writing sets for signed-in learners
   - name: Admin exercises
     description: Manage, import, publish and retire exercise sets
+  - name: Profile
+    description: What the learner says about themselves after signing up
   - name: Plans
     description: What the signed-in learner's plan allows
   - name: Placement
@@ -481,6 +483,21 @@ paths:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/ListeningTestDto' } }
         '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin listening]
+      summary: Create a test from existing recordings
+      description: Starts as a `draft`. Every part names an existing recording. 409 if the id exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
 
   /admin/api/listening/passages:
     get:
@@ -494,6 +511,29 @@ paths:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/ListeningPassageDto' } }
         '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin listening]
+      summary: Create one recording (the dashboard's editor)
+      description: |
+        Same checks as the import, for one recording. `bundle` is a `listening.json` holding exactly one passage and no tests (with the line timings and
+        evidence spans in milliseconds); `audio` is its `.mp3` or `.m4a` file (up to 8 MB), named as in the passage's `audio` field. It starts as a `draft`.
+        409 if the id, or any question id, already exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle, audio]
+              properties:
+                bundle: { type: string, format: binary, description: A listening.json with one passage and no tests }
+                audio: { type: string, format: binary }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
 
   /admin/api/listening/import:
     post:
@@ -537,30 +577,6 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }
 
-  /admin/api/listening/passages:
-    post:
-      tags: [Admin listening]
-      summary: Create one recording (the dashboard's editor)
-      description: |
-        Same checks as the import, for one recording. `bundle` is a `listening.json` holding exactly one passage and no tests (with the line timings and
-        evidence spans in milliseconds); `audio` is its `.mp3` or `.m4a` file (up to 8 MB), named as in the passage's `audio` field. It starts as a `draft`.
-        409 if the id, or any question id, already exists.
-      security: [{ adminCookie: [] }]
-      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              required: [bundle, audio]
-              properties:
-                bundle: { type: string, format: binary, description: A listening.json with one passage and no tests }
-                audio: { type: string, format: binary }
-      responses:
-        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
-        '400': { $ref: '#/components/responses/Error' }
-        '409': { $ref: '#/components/responses/Error' }
 
   /admin/api/listening/passages/{id}:
     get:
@@ -609,22 +625,6 @@ paths:
         '409': { $ref: '#/components/responses/Error' }
         '412': { $ref: '#/components/responses/Error' }
 
-  /admin/api/listening/tests:
-    post:
-      tags: [Admin listening]
-      summary: Create a test from existing recordings
-      description: Starts as a `draft`. Every part names an existing recording. 409 if the id exists.
-      security: [{ adminCookie: [] }]
-      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
-      responses:
-        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
-        '400': { $ref: '#/components/responses/Error' }
-        '409': { $ref: '#/components/responses/Error' }
 
   /admin/api/listening/tests/{id}:
     get:
@@ -1085,6 +1085,30 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
 
+  /v1/me/profile:
+    get:
+      tags: [Profile]
+      summary: What the learner said about themselves
+      description: '`completed` is false until the learner has answered once; the app then asks the questions before anything else. Only the learner''s own answers (the id comes from the token). Never cached.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The answers, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Profile]
+      summary: Save the learner's answers (the first time, and when they change them)
+      description: 'All fields are required and every value must come from the fixed lists the app shows (`ProfileOptions` in the shared module); anything else is a `400`. Up to three goals. `none` is a valid target exam and `unknown` a valid level.'
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProfileRequest' } } }
+      responses:
+        '200': { description: The saved answers, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
   /v1/placement/start:
     post:
       tags: [Placement]
@@ -1151,6 +1175,19 @@ paths:
       responses:
         '200': { description: The overview, content: { application/json: { schema: { $ref: '#/components/schemas/PlanOverview' } } } }
         '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans/by-email:
+    get:
+      tags: [Admin plans]
+      summary: Find a learner by the e-mail they signed up with
+      description: 'The e-mail is compared without regard to case against Supabase''s user list (read only). `404` when nobody signed up with it, `400` when it is not an e-mail. Answers like the lookup by id.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ name: email, in: query, required: true, schema: { type: string, maxLength: 254 } }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
 
   /admin/api/plans/{userId}:
     parameters:
@@ -1488,6 +1525,28 @@ components:
         code: { type: string, enum: [limit_reached] }
         metric: { type: string, enum: [practice_started, test_started] }
         resetsAt: { type: string, format: date-time }
+    ProfileRequest:
+      type: object
+      required: [nativeLanguage, goals, targetExam, dailyMinutes, birthYear]
+      properties:
+        nativeLanguage: { type: string, example: pt }
+        goals: { type: array, maxItems: 3, items: { type: string, enum: [exam, study, work, job, travel, improve] } }
+        targetExam: { type: string, description: 'An exam code such as `ielts_academic`, or `none`', example: ielts_academic }
+        dailyMinutes: { type: integer, enum: [10, 20, 30, 60] }
+        displayName: { type: string, nullable: true, maxLength: 60, description: What to call the learner. Optional }
+        birthYear: { type: integer, description: 'The year of birth. The learner must be 13 or over, else `400`', example: 1998 }
+        country: { type: string, nullable: true, description: 'Where the learner lives: an ISO code from the list, or `other`. Optional' }
+    ProfileResponse:
+      type: object
+      properties:
+        completed: { type: boolean }
+        nativeLanguage: { type: string, nullable: true }
+        goals: { type: array, items: { type: string } }
+        targetExam: { type: string, nullable: true }
+        dailyMinutes: { type: integer, nullable: true }
+        displayName: { type: string, nullable: true }
+        birthYear: { type: integer, nullable: true }
+        country: { type: string, nullable: true }
     PlanAdmin:
       type: object
       properties:
@@ -1498,6 +1557,7 @@ components:
         endsAt: { type: string, format: date-time, nullable: true }
         note: { type: string, nullable: true }
         updatedAt: { type: string, format: date-time, nullable: true }
+        email: { type: string, nullable: true, description: The e-mail the learner signed up with, when it can be read }
     PlanOverview:
       type: object
       properties:

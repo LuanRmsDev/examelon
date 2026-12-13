@@ -18,7 +18,9 @@ actual fun BindBrowserHistory(navController: NavHostController) {
         // The library only restores the page from the address when it writes the address itself (a class name), so with
         // readable addresses that step is ours: a refresh or a shared link opens the screen the address names.
         val start = routeForAddress(currentHash())
-        if (start != null && start != HomeRoute) navController.navigate(start)
+        if (start != null && start != HomeRoute) {
+            if (start is TestsRoute || start is PracticeRoute || start is ProfileRoute) navController.openTabRoute(start) else navController.navigate(start)
+        }
         navController.bindToBrowserNavigation { entry -> webAddress(entry.destination) }
     }
 }

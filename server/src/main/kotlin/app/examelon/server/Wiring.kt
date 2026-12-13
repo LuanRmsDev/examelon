@@ -24,7 +24,9 @@ import app.examelon.server.db.JdbcExerciseRepository
 import app.examelon.server.db.JdbcSpeakingRepository
 import app.examelon.server.exercises.ExerciseAdmin
 import app.examelon.server.exercises.ExerciseRepository
+import app.examelon.server.db.JdbcAccountDirectory
 import app.examelon.server.db.JdbcPlanRepository
+import app.examelon.server.db.JdbcProfileRepository
 import app.examelon.server.billing.BillingConfig
 import app.examelon.server.billing.BillingEventStore
 import app.examelon.server.db.JdbcBillingEventStore
@@ -39,6 +41,8 @@ import app.examelon.server.limits.InMemoryUsageRepository
 import app.examelon.server.limits.UsageRepository
 import app.examelon.server.plan.PlanAdmin
 import app.examelon.server.plan.PlanRepository
+import app.examelon.server.profile.InMemoryProfileRepository
+import app.examelon.server.profile.ProfileRepository
 import app.examelon.server.speaking.SpeakingAdmin
 import app.examelon.server.speaking.SpeakingRepository
 import app.examelon.server.listenrepeat.ClipCatalog
@@ -67,6 +71,8 @@ class Wiring(
     val billingEvents: BillingEventStore? = null,
     /** Open placement tests. */
     val placement: PlacementRepository = InMemoryPlacementRepository(),
+    /** What learners say about themselves: in the database in production, in memory when there is none. */
+    val profiles: ProfileRepository = InMemoryProfileRepository(),
 ) {
     companion object {
         private val log = LoggerFactory.getLogger(Wiring::class.java)
@@ -99,7 +105,7 @@ class Wiring(
             return Wiring(
                 catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn,
                 usage = JdbcUsageRepository(db), results = JdbcResultsRepository(db), billing = billing, billingEvents = JdbcBillingEventStore(db),
-                placement = JdbcPlacementRepository(db),
+                placement = JdbcPlacementRepository(db), profiles = JdbcProfileRepository(db),
             )
         }
 
@@ -160,7 +166,7 @@ class Wiring(
                 listening = ListeningAdmin(listening, audit, store, cdn),
                 speaking = SpeakingAdmin(speaking, audit),
                 exercises = ExerciseAdmin(exercises, audit, clipExists = { catalog[it] != null }),
-                plans = PlanAdmin(plans, audit),
+                plans = PlanAdmin(plans, audit, JdbcAccountDirectory(db)),
                 audit = audit,
                 importToken = importToken,
                 system = system,

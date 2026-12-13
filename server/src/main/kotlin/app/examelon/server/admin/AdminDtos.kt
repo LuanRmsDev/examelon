@@ -209,6 +209,8 @@ data class PlanAdminDto(
     val endsAt: String?,
     val note: String?,
     val updatedAt: String?,
+    /** The e-mail the learner signed up with, when the dashboard can read it. */
+    val email: String? = null,
 )
 
 @Serializable
