@@ -254,7 +254,7 @@ class MockTestService(
         }
         if (!repository.claim(userId, id, clock.instant())) throw NotFound("This test is no longer open.")
         val seconds = Duration.between(mock.createdAt, clock.instant()).seconds.toInt().coerceIn(0, MAX_DURATION_SEC)
-        val result = results.record(userId, TestKinds.MOCK, evidence, seconds) ?: throw InvalidInput("Answer at least one question before finishing the test.")
+        val result = results.record(userId, TestKinds.MOCK, evidence, seconds, exam = profile.code, examScore = { def.report(it).overall?.best }) ?: throw InvalidInput("Answer at least one question before finishing the test.")
         val kept = try { results.saveReview(userId, result.id, review); true } catch (e: Exception) { false }
         val estimates = result.skills.associate { it.skill to SkillEstimate(it.score, Cefr.fromCode(it.cefr) ?: Cefr.from(it.score)) }
         val report = def.report(estimates)

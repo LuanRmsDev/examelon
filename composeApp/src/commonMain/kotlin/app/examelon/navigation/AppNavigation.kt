@@ -26,6 +26,7 @@ import app.examelon.feature.speaking.SpeakingScreen
 import app.examelon.screens.AppShell
 import app.examelon.screens.Goal
 import app.examelon.screens.HomeScreen
+import app.examelon.screens.toExamLevels
 import app.examelon.screens.LISTEN_AND_SPEAK
 import app.examelon.screens.PracticeScreen
 import app.examelon.screens.ProfileScreen
@@ -118,6 +119,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 greeting = greetingFor(hour, account.firstName),
                 placement = progress.progress?.current?.toPlacement(),
                 loadingLevel = progress.waiting,
+                examLevels = progress.progress?.results.orEmpty().toExamLevels(MOCK_EXAMS.entries.associate { (name, code) -> code to name }),
                 goal = Goal(),
                 onStartPlacement = { nav.navigate(PlacementRoute) },
                 onOpenTests = { nav.openTab(Tab.Tests) },

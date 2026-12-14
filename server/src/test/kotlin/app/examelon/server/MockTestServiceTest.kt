@@ -199,6 +199,7 @@ class MockTestServiceTest {
         assertTrue(result.result.skills.any { it.skill == "pronunciation" } && result.result.skills.any { it.skill == "fluency" })
         assertNull(result.overall, "no Reading, Listening or Writing was taken, so there is no overall score")
         assertEquals("mock", result.result.kind)
+        assertEquals("toefl_ibt", result.result.exam, "Home shows a level per exam, so the result says which exam it was")
     } }
 
     @Test
