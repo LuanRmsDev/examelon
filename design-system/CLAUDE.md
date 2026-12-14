@@ -24,7 +24,7 @@ This folder is the design source for the Examelon app (English exam prep, Androi
 2. Support light, dark and "System" themes. The Profile screen's Appearance setting chooses between them; System follows the device.
 3. App copy is English only, sentence case, and must match `design-spec.md` word for word unless a product doc says otherwise.
 4. Fonts: Bricolage Grotesque (titles, badges, numbers) and Instrument Sans (everything else), both from Google Fonts. Bundle them in the mobile apps.
-5. Navigation: a bottom bar on mobile, a left sidebar on web, both with Home, Tests, Practice and Profile.
+5. Navigation: a bottom bar on mobile, a left sidebar on web, both with Home, Exams, Practice and Profile (the design files still say "Tests").
 6. When the product docs and the design spec disagree on UI (for example, the tab names in `../docs/04-user-experience.md`), follow the design spec; it is newer.
 7. Names, levels and dates in the screens are sample data (Maya Santos, B2). Don't ship them.
 8. The PNG screenshots were rendered without the brand fonts (Inter stands in), so take type from the tokens and the HTML, not from the PNGs.

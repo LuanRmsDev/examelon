@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 
 enum class Tab(val label: String, val icon: ExIcon) {
     Home("Home", ExIcons.Home),
-    Tests("Tests", ExIcons.ExamTimer),
+    Tests("Exams", ExIcons.ExamTimer),
     Practice("Practice", ExIcons.Practice),
     Profile("Profile", ExIcons.Profile),
 }
