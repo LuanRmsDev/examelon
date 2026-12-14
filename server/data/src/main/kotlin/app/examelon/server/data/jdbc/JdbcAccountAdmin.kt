@@ -67,7 +67,7 @@ class JdbcAccountAdmin(private val dataSource: DataSource) : AccountAdmin {
         /** Every table with a `user_id` column that holds a learner's data. Names are fixed here, never built from input. */
         val LEARNER_TABLES = listOf(
             "listening_attempts", "speaking_attempts", "exercise_attempts", "subscriptions", "usage_counters", "test_results", "test_reviews",
-            "level_snapshots", "placement_speaking", "placement_sessions", "learner_profiles",
+            "level_snapshots", "placement_speaking", "placement_sessions", "mock_sessions", "learner_profiles",
         )
         private val FOREVER: Instant = Instant.parse("2999-12-31T00:00:00Z")
     }

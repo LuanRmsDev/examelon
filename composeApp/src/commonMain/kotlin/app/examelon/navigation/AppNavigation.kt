@@ -9,6 +9,7 @@ import app.examelon.domain.profile.OnboardingStep
 import app.examelon.feature.exercises.ExerciseScreen
 import app.examelon.feature.listening.ListeningScreen
 import app.examelon.feature.listenrepeat.ListenRepeatScreen
+import app.examelon.feature.mocktest.MockScreen
 import app.examelon.feature.placement.PlacementScreen
 import app.examelon.feature.plan.PaywallScreen
 import app.examelon.feature.plan.PlanState
@@ -133,8 +134,11 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             )
         }
         tab<TestsRoute>(nav, Tab.Tests) {
-            // Mock tests are not built yet, so a test card says so instead of opening a practice feature.
-            TestsScreen(targetExam = null, onOpenExam = { name -> nav.comingSoon("The $name mock test") })
+            // Only the exams whose mock test is built open it; the others say so.
+            TestsScreen(targetExam = null, onOpenExam = { name ->
+                val code = MOCK_EXAMS[name]
+                if (code != null) nav.navigate(MockRoute(code)) else nav.comingSoon("The $name mock test")
+            })
         }
         tab<PracticeRoute>(nav, Tab.Practice) {
             PracticeScreen(onOpen = {
@@ -193,6 +197,12 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
                 // The test is over: the review replaces it, so Back from the review returns to where the test was started.
                 onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<PlacementRoute> { inclusive = true } } },
+            )
+        }
+        flow<MockRoute> { entry ->
+            MockScreen(
+                entry.toRoute<MockRoute>().exam, onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
+                onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<MockRoute> { inclusive = true } } },
             )
         }
         flow<ReviewRoute> { entry -> ReviewScreen(entry.toRoute<ReviewRoute>().resultId, onBack = { nav.popBackStack() }) }
@@ -283,3 +293,6 @@ private fun ComingSoonDialog(name: String, onDismiss: () -> Unit) {
         }
     }
 }
+
+/** The mock tests that are built: the exam name on the Tests screen, and its exam code on the server. */
+private val MOCK_EXAMS = mapOf("TOEFL iBT" to "toefl_ibt")

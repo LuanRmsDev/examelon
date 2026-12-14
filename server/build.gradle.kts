@@ -31,6 +31,7 @@ dependencies {
     implementation(projects.server.feature.exercises)
     implementation(projects.server.feature.listening)
     implementation(projects.server.feature.listenrepeat)
+    implementation(projects.server.feature.mock)
     implementation(projects.server.feature.placement)
     implementation(projects.server.feature.plan)
     implementation(projects.server.feature.profile)
@@ -73,5 +74,15 @@ tasks.register<JavaExec>("loadListening") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("app.examelon.server.tools.LoadListeningKt")
     if (project.hasProperty("dryRun")) args("--dry-run")
+    if (project.hasProperty("noUpload")) args("--no-upload")
+    project.findProperty("dir")?.let { args("--dir", it.toString()) }
+}
+
+// Development only: loads a folder of exercise JSON files (content/exercises) into the database named by DATABASE_URL, as published.
+tasks.register<JavaExec>("loadExercises") {
+    group = "application"
+    description = "Loads exercise sets from a folder of JSON files into the database (development)"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("app.examelon.server.tools.LoadExercisesKt")
     project.findProperty("dir")?.let { args("--dir", it.toString()) }
 }

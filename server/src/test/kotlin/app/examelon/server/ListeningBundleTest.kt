@@ -8,11 +8,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The quality gate for authored content, run on everything under `content/listening` (docs/11, "Testing and quality"). */
+/** The quality gate for authored content, run on everything under `content/listening` and each exam's `content/listening` (docs/11, "Testing and quality"). */
 class ListeningBundleTest {
     private val contentRoot = File("../content/listening")
 
-    private fun bundles() = contentRoot.listFiles { f -> f.isDirectory }.orEmpty()
+    // Shared recordings in content/listening/<set>/, and the ones only one exam uses in exams/<exam>/content/listening/.
+    private fun bundles() = (contentRoot.listFiles { f -> f.isDirectory }.orEmpty().toList() +
+        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "content/listening") })
         .map { it to File(it, "listening.json") }.filter { it.second.isFile }
 
     @Test

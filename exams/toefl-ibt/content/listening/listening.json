@@ -1,0 +1,3825 @@
+{
+  "passages": [
+    {
+      "id": "toefl-cr-01",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 1",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Excuse me, does this bus go to the train station?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-01-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I think the station is very old."
+            },
+            {
+              "id": "b",
+              "text": "No, I took the train yesterday."
+            },
+            {
+              "id": "c",
+              "text": "Yes, it stops right in front of it."
+            },
+            {
+              "id": "d",
+              "text": "It costs two dollars."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The question is about the route, and only the first answer says where the bus goes.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-02",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 2",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "What time does the library close today?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-02-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "At eight o'clock tonight."
+            },
+            {
+              "id": "b",
+              "text": "It is on the second floor."
+            },
+            {
+              "id": "c",
+              "text": "Yes, I have a library card."
+            },
+            {
+              "id": "d",
+              "text": "I have already read that book."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "A what-time question needs a time.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-03",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 3",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Would you like some tea or some coffee?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-03-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it was very good."
+            },
+            {
+              "id": "b",
+              "text": "Tea, please, with a little milk."
+            },
+            {
+              "id": "c",
+              "text": "At the café on the corner."
+            },
+            {
+              "id": "d",
+              "text": "I went there last week."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The speaker offers a choice, and only the first answer chooses.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-04",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 4",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "How long have you lived in this city?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-04-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I will live there next year."
+            },
+            {
+              "id": "b",
+              "text": "It is a very big city."
+            },
+            {
+              "id": "c",
+              "text": "About three kilometres from here."
+            },
+            {
+              "id": "d",
+              "text": "Since I was twelve years old."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "How long asks for a period; 'since' gives the start of it.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-05",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 5",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Can you help me carry these bags?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-05-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sure, give me the heavy one."
+            },
+            {
+              "id": "b",
+              "text": "They are very light."
+            },
+            {
+              "id": "c",
+              "text": "I bought them at a shop."
+            },
+            {
+              "id": "d",
+              "text": "No, the bags are blue."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The speaker asks for help, and only 'Sure' accepts.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-06",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 6",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "I'm sorry I'm late. The traffic was terrible this morning.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-06-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was a terrible film."
+            },
+            {
+              "id": "b",
+              "text": "The morning is my favourite time."
+            },
+            {
+              "id": "c",
+              "text": "Don't worry, we have only just started."
+            },
+            {
+              "id": "d",
+              "text": "I always drive a small car."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The first speaker apologises; the natural reply accepts the apology.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-07",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 7",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Do you know if the manager has arrived yet?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-07-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I'll check whether she is in her office."
+            },
+            {
+              "id": "b",
+              "text": "Yes, I read the report yesterday."
+            },
+            {
+              "id": "c",
+              "text": "The arrival time is on the ticket."
+            },
+            {
+              "id": "d",
+              "text": "She manages a large team."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The speaker wants to know about the manager; the only answer that deals with it is to go and check.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-08",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 8",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Why don't we have lunch outside today?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-08-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "We usually have lunch at noon."
+            },
+            {
+              "id": "b",
+              "text": "Because the lunch was expensive."
+            },
+            {
+              "id": "c",
+              "text": "That's a good idea, the weather is lovely."
+            },
+            {
+              "id": "d",
+              "text": "I have been outside twice."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "'Why don't we' is a suggestion, and the third answer agrees with it.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-09",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 9",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Could you tell me how to get to the post office?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-09-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I wrote her a long letter."
+            },
+            {
+              "id": "b",
+              "text": "It is open until five."
+            },
+            {
+              "id": "c",
+              "text": "The post arrives every morning."
+            },
+            {
+              "id": "d",
+              "text": "Go straight and turn left at the bank."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "The speaker asks for directions; only the last answer gives them.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-10",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 10",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "I thought the presentation went really well, didn't you?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-10-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I presented it on Monday."
+            },
+            {
+              "id": "b",
+              "text": "It went to the station."
+            },
+            {
+              "id": "c",
+              "text": "No, I don't have a present."
+            },
+            {
+              "id": "d",
+              "text": "Yes, the audience seemed very interested."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "The speaker asks for agreement; the first answer agrees and adds a reason.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-11",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 11",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Have you finished the report that I asked for?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-11-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, I prefer the red one."
+            },
+            {
+              "id": "b",
+              "text": "Almost, I just need to check the figures."
+            },
+            {
+              "id": "c",
+              "text": "The reporter is on holiday."
+            },
+            {
+              "id": "d",
+              "text": "I asked her yesterday."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The question is about progress, and only the first answer reports it.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-12",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 12",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Would you mind if I opened the window?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-12-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I opened it a minute ago."
+            },
+            {
+              "id": "b",
+              "text": "Yes, I minded the shop."
+            },
+            {
+              "id": "c",
+              "text": "The window is made of glass."
+            },
+            {
+              "id": "d",
+              "text": "Not at all, it's quite warm in here."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "'Would you mind' is answered with 'Not at all' to say yes, go ahead.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-13",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 13",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "I was hoping you could take a look at my application before I send it.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-13-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "You should look both ways before crossing."
+            },
+            {
+              "id": "b",
+              "text": "It is a very useful application on my phone."
+            },
+            {
+              "id": "c",
+              "text": "Of course, send it over and I'll go through it tonight."
+            },
+            {
+              "id": "d",
+              "text": "I applied for the same job last year."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker asks for a favour; the first answer accepts and says when.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-14",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 14",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Hasn't the delivery arrived yet? It was supposed to be here by noon.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-14-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the noon meeting was cancelled."
+            },
+            {
+              "id": "b",
+              "text": "I delivered the speech on Friday."
+            },
+            {
+              "id": "c",
+              "text": "No, I'll call the company and find out what happened."
+            },
+            {
+              "id": "d",
+              "text": "It's supposed to be delicious."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker is worried about a delay; the useful reply is to take action.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-15",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 15",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "I can't decide whether to accept the job offer or stay where I am.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-15-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "It might help to list the pros and cons of each."
+            },
+            {
+              "id": "b",
+              "text": "Yes, he accepted it yesterday."
+            },
+            {
+              "id": "c",
+              "text": "I stayed at a hotel near the airport."
+            },
+            {
+              "id": "d",
+              "text": "The offer is on the table by the door."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The speaker has a dilemma; the second answer gives advice about deciding.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-16",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 16",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "You wouldn't happen to know where I left my glasses, would you?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-16-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I wear glasses only for reading."
+            },
+            {
+              "id": "b",
+              "text": "There are plenty of them in the cupboard."
+            },
+            {
+              "id": "c",
+              "text": "I think I saw them on the kitchen counter."
+            },
+            {
+              "id": "d",
+              "text": "You left the party quite early."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The question asks about a location; only the third answer gives one.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-17",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 17",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Considering how much it cost, I expected the service to be better.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-17-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The cost was eleven dollars."
+            },
+            {
+              "id": "b",
+              "text": "I agree, we were kept waiting for ages."
+            },
+            {
+              "id": "c",
+              "text": "I serve breakfast until ten."
+            },
+            {
+              "id": "d",
+              "text": "It is better to go early."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The speaker complains; the last answer agrees with the complaint.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-18",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 18",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "If I'd known the road was closed, I would have taken the train.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-18-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the road was built in 1990."
+            },
+            {
+              "id": "b",
+              "text": "The train was closed on Sunday."
+            },
+            {
+              "id": "c",
+              "text": "You could have checked the news before you left."
+            },
+            {
+              "id": "d",
+              "text": "I know the road very well."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker regrets a choice; the second answer comments on how it could have been avoided.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-19",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 19",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "I'm not convinced that the new policy will have the effect they're hoping for.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-19-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "They hope to finish by the effect."
+            },
+            {
+              "id": "b",
+              "text": "The policy is on page twelve."
+            },
+            {
+              "id": "c",
+              "text": "Neither am I; the evidence behind it seems rather thin."
+            },
+            {
+              "id": "d",
+              "text": "I'm convinced that you are right about the date."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker doubts the policy; only the third answer shares the doubt and gives a reason.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cr-20",
+      "taskType": "toefl_choose_response",
+      "title": "Choose a response 20",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "daily life"
+      ],
+      "transcript": [
+        {
+          "text": "Surely you don't expect me to rewrite the whole proposal by tomorrow?",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cr-20-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Choose the best response.",
+          "options": [
+            {
+              "id": "a",
+              "text": "I expect the post tomorrow."
+            },
+            {
+              "id": "b",
+              "text": "Not all of it, just the budget section would be enough."
+            },
+            {
+              "id": "c",
+              "text": "Whole grains are better for you."
+            },
+            {
+              "id": "d",
+              "text": "The proposal was rewritten as expected."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The speaker objects to an unreasonable demand; the second answer reduces it.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-01",
+      "taskType": "toefl_conversation",
+      "title": "Changing a class time",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "Hi, Mr Brown. Do you have a minute? I have a problem with my Thursday class.",
+          "speaker": "Student"
+        },
+        {
+          "text": "Of course. What is the problem?",
+          "speaker": "Teacher"
+        },
+        {
+          "text": "I started a part-time job at a bookshop, and I have to work on Thursday afternoons. The class is at three.",
+          "speaker": "Student"
+        },
+        {
+          "text": "I see. There is another group on Friday morning at ten. Would that be better for you?",
+          "speaker": "Teacher"
+        },
+        {
+          "text": "Yes, that would be perfect. I don't work on Fridays.",
+          "speaker": "Student"
+        },
+        {
+          "text": "Good. I'll move you to the Friday group. Please come to the first lesson next week.",
+          "speaker": "Teacher"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-01-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why does the student want to change classes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She is moving to another city."
+            },
+            {
+              "id": "b",
+              "text": "She dislikes the teacher."
+            },
+            {
+              "id": "c",
+              "text": "She has a new job."
+            },
+            {
+              "id": "d",
+              "text": "She is often ill."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "She started a part-time job and must work on Thursday afternoons.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-cv-01-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "When will the student's new class be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Friday at ten."
+            },
+            {
+              "id": "b",
+              "text": "Thursday at three."
+            },
+            {
+              "id": "c",
+              "text": "Thursday morning."
+            },
+            {
+              "id": "d",
+              "text": "Friday afternoon."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The teacher offers the Friday group at ten, and she accepts.",
+          "evidenceLines": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "toefl-cv-01-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the student do next week?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call the teacher."
+            },
+            {
+              "id": "b",
+              "text": "Talk to another teacher."
+            },
+            {
+              "id": "c",
+              "text": "Go to the first lesson of the new group."
+            },
+            {
+              "id": "d",
+              "text": "Start work at the bookshop."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The teacher asks her to come to the first lesson next week.",
+          "evidenceLines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-02",
+      "taskType": "toefl_conversation",
+      "title": "At the hotel desk",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "Good evening. I have a room booked for two nights, under the name Garcia.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Yes, Mr Garcia. A single room on the fourth floor. Breakfast is from seven to ten in the restaurant.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Thank you. Is there Wi-Fi in the room?",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Yes, it is free. The password is on the card in your room. Also, the lift is being repaired today, so you will need to use the stairs.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "That's fine. Could I have a wake-up call at six tomorrow? I have an early train.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Certainly. I'll arrange that for you.",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-02-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How long will the man stay at the hotel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Three nights."
+            },
+            {
+              "id": "b",
+              "text": "One night."
+            },
+            {
+              "id": "c",
+              "text": "A week."
+            },
+            {
+              "id": "d",
+              "text": "Two nights."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "He has a room booked for two nights.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-cv-02-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What problem does the clerk mention?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lift is broken."
+            },
+            {
+              "id": "b",
+              "text": "The Wi-Fi is not working."
+            },
+            {
+              "id": "c",
+              "text": "The restaurant is closed."
+            },
+            {
+              "id": "d",
+              "text": "The room is not ready."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The lift is being repaired, so he must use the stairs.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "toefl-cv-02-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why does the man ask for a wake-up call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He is afraid of being late for work."
+            },
+            {
+              "id": "b",
+              "text": "He has to catch an early train."
+            },
+            {
+              "id": "c",
+              "text": "He has a meeting at nine."
+            },
+            {
+              "id": "d",
+              "text": "He wants breakfast early."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "He says he has an early train.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-03",
+      "taskType": "toefl_conversation",
+      "title": "Group project",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "Did you have a chance to look at the survey results for our project?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "I did. Honestly, I was a little disappointed. Only forty people answered, and most of them are first-year students.",
+          "speaker": "Mark"
+        },
+        {
+          "text": "That's true. If we want reliable conclusions, we need a more varied group.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "What if we ask the third-year students in the cafeteria next week? They would give us a different point of view.",
+          "speaker": "Mark"
+        },
+        {
+          "text": "Good idea, but our deadline is Friday. We would have to finish the survey by Wednesday to have time to write the report.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Then let's go tomorrow after lectures. I can print some copies tonight.",
+          "speaker": "Mark"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-03-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does Mark think about the survey results?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are surprising and useful."
+            },
+            {
+              "id": "b",
+              "text": "They are not very representative."
+            },
+            {
+              "id": "c",
+              "text": "They are too long to read."
+            },
+            {
+              "id": "d",
+              "text": "They contradict the theory."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Only forty people answered and most were first-years, so the sample is narrow.",
+          "evidenceLines": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "toefl-cv-03-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What do the speakers decide to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rewrite the report."
+            },
+            {
+              "id": "b",
+              "text": "Change their topic."
+            },
+            {
+              "id": "c",
+              "text": "Ask other students to answer the survey."
+            },
+            {
+              "id": "d",
+              "text": "Ask the teacher for more time."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "They will ask third-year students in the cafeteria.",
+          "evidenceLines": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "toefl-cv-03-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why do they need to hurry?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The printer is broken."
+            },
+            {
+              "id": "b",
+              "text": "Mark is leaving town."
+            },
+            {
+              "id": "c",
+              "text": "The report is due on Friday."
+            },
+            {
+              "id": "d",
+              "text": "The cafeteria will close."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The deadline is Friday and the survey must be finished by Wednesday.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-04",
+      "taskType": "toefl_conversation",
+      "title": "Library book",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "Hi, I'm looking for a book called Modern Economics, but the computer says it's checked out.",
+          "speaker": "Student"
+        },
+        {
+          "text": "Yes, it's very popular this month. It should come back on the fifteenth. Would you like me to reserve it for you?",
+          "speaker": "Librarian"
+        },
+        {
+          "text": "I need it for an essay due on the twelfth, so that's too late.",
+          "speaker": "Student"
+        },
+        {
+          "text": "In that case, you could read the digital version. The library has a licence, and you can read it on your laptop for free.",
+          "speaker": "Librarian"
+        },
+        {
+          "text": "I'd rather have the paper copy, but I suppose that will do.",
+          "speaker": "Student"
+        },
+        {
+          "text": "I'll write down the website for you. You only need your student number to log in.",
+          "speaker": "Librarian"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-04-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why can't the student borrow the book now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is in another library."
+            },
+            {
+              "id": "b",
+              "text": "She has lost her card."
+            },
+            {
+              "id": "c",
+              "text": "Someone else has borrowed it."
+            },
+            {
+              "id": "d",
+              "text": "It is for staff only."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The computer says it is checked out.",
+          "evidenceLines": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "toefl-cv-04-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why doesn't the student want to reserve the book?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She needs it for a longer time."
+            },
+            {
+              "id": "b",
+              "text": "It would arrive after her deadline."
+            },
+            {
+              "id": "c",
+              "text": "She prefers to buy it."
+            },
+            {
+              "id": "d",
+              "text": "The fee is too high."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "It returns on the fifteenth, but her essay is due on the twelfth.",
+          "evidenceLines": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "toefl-cv-04-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the librarian give the student?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A list of other titles."
+            },
+            {
+              "id": "b",
+              "text": "The address of a website."
+            },
+            {
+              "id": "c",
+              "text": "A paper copy of the essay."
+            },
+            {
+              "id": "d",
+              "text": "A new library card."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The librarian will write down the website for the digital version.",
+          "evidenceLines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-05",
+      "taskType": "toefl_conversation",
+      "title": "Switching majors",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "So, you're thinking of switching from biology to environmental policy. What's behind that?",
+          "speaker": "Advisor"
+        },
+        {
+          "text": "I've enjoyed the science courses, but I realised that what really interests me is how research turns into laws. I volunteered at a local council over the summer, and that changed my perspective.",
+          "speaker": "Student"
+        },
+        {
+          "text": "That's a significant shift. Have you considered how it would affect your graduation date? Most of your biology credits wouldn't transfer.",
+          "speaker": "Advisor"
+        },
+        {
+          "text": "I looked into it. I'd probably need an extra semester, but I think it's worth it.",
+          "speaker": "Student"
+        },
+        {
+          "text": "Then my suggestion is to take an introductory policy course before you commit. If it confirms your interest, we can plan the rest.",
+          "speaker": "Advisor"
+        },
+        {
+          "text": "That makes sense. I hadn't thought of testing it first.",
+          "speaker": "Student"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-05-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What made the student consider changing her major?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A lack of jobs in science."
+            },
+            {
+              "id": "b",
+              "text": "Her experience volunteering."
+            },
+            {
+              "id": "c",
+              "text": "A poor result in a biology exam."
+            },
+            {
+              "id": "d",
+              "text": "A suggestion from her family."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Her summer volunteering at a council changed her perspective.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-cv-05-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is a possible consequence of the change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She would have to move."
+            },
+            {
+              "id": "b",
+              "text": "She would take fewer courses."
+            },
+            {
+              "id": "c",
+              "text": "She would lose her scholarship."
+            },
+            {
+              "id": "d",
+              "text": "She might graduate later."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "Most biology credits would not transfer, so she would need an extra semester.",
+          "evidenceLines": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "toefl-cv-05-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the advisor recommend?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Taking a trial course first."
+            },
+            {
+              "id": "b",
+              "text": "Staying with biology."
+            },
+            {
+              "id": "c",
+              "text": "Waiting a year."
+            },
+            {
+              "id": "d",
+              "text": "Asking the council for advice."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The advisor suggests taking an introductory policy course before committing.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-06",
+      "taskType": "toefl_conversation",
+      "title": "Apartment problem",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "Hello, it's Julia from apartment twelve. I'm calling about the heating. It's been broken for three days.",
+          "speaker": "Tenant"
+        },
+        {
+          "text": "I'm sorry to hear that. I thought the repair company had fixed it on Monday.",
+          "speaker": "Manager"
+        },
+        {
+          "text": "They came, but they only changed a small part. It stopped working again that same night.",
+          "speaker": "Tenant"
+        },
+        {
+          "text": "Right. Let me check the report. Hmm, it says they need a second visit to replace the pump, but the part hasn't arrived.",
+          "speaker": "Manager"
+        },
+        {
+          "text": "So when will it be fixed? I have a baby, and the apartment is freezing.",
+          "speaker": "Tenant"
+        },
+        {
+          "text": "I can't promise a date, but I can lend you two electric heaters this afternoon, and I'll push the company for an earlier visit.",
+          "speaker": "Manager"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-06-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the tenant's problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Her neighbours are noisy."
+            },
+            {
+              "id": "b",
+              "text": "Her baby is ill."
+            },
+            {
+              "id": "c",
+              "text": "Her rent has increased."
+            },
+            {
+              "id": "d",
+              "text": "Her heating does not work."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "She says the heating has been broken for three days.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-cv-06-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why has the problem not been solved?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The company needs a part that has not arrived."
+            },
+            {
+              "id": "b",
+              "text": "The manager forgot to call."
+            },
+            {
+              "id": "c",
+              "text": "The tenant was not at home."
+            },
+            {
+              "id": "d",
+              "text": "The pump is too expensive."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The report says they need to replace the pump but the part hasn't arrived.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "toefl-cv-06-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What will the manager do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lend her some heaters."
+            },
+            {
+              "id": "b",
+              "text": "Move the tenant to another flat."
+            },
+            {
+              "id": "c",
+              "text": "Fix the pump himself."
+            },
+            {
+              "id": "d",
+              "text": "Reduce the rent."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "He offers to lend two electric heaters and to push the company.",
+          "evidenceLines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-07",
+      "taskType": "toefl_conversation",
+      "title": "Research proposal feedback",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "I've read your proposal. The question is original, but I'm worried about the methodology. You plan to interview only twelve participants.",
+          "speaker": "Professor"
+        },
+        {
+          "text": "I chose a small group deliberately, so that I could examine each case in depth. I thought the richness of the data would compensate.",
+          "speaker": "Student"
+        },
+        {
+          "text": "It can, provided the participants are chosen carefully. At the moment, though, they all come from one company, which limits how far you can generalise.",
+          "speaker": "Professor"
+        },
+        {
+          "text": "I see your point. I could extend the sample to a second firm in a different sector, although access might be difficult.",
+          "speaker": "Student"
+        },
+        {
+          "text": "Then perhaps the stronger option is to keep the interviews but to justify the selection explicitly, and to say plainly what the findings cannot show.",
+          "speaker": "Professor"
+        },
+        {
+          "text": "So the limitation becomes part of the argument rather than a weakness I try to hide.",
+          "speaker": "Student"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-07-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the professor's main concern?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The topic has been studied before."
+            },
+            {
+              "id": "b",
+              "text": "The sample may be too narrow to generalise from."
+            },
+            {
+              "id": "c",
+              "text": "The deadline is unrealistic."
+            },
+            {
+              "id": "d",
+              "text": "The student lacks interview experience."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "All participants come from one company, which limits generalisation.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "toefl-cv-07-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why did the student choose a small group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To save time."
+            },
+            {
+              "id": "b",
+              "text": "To look at each case in detail."
+            },
+            {
+              "id": "c",
+              "text": "To avoid contacting companies."
+            },
+            {
+              "id": "d",
+              "text": "To make the study cheaper."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "She wanted to examine each case in depth.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-cv-07-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the professor finally recommend?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Abandoning the interviews."
+            },
+            {
+              "id": "b",
+              "text": "Writing a shorter proposal."
+            },
+            {
+              "id": "c",
+              "text": "Hiding the limits of the study."
+            },
+            {
+              "id": "d",
+              "text": "Being open about the limits and explaining the choice of participants."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "He suggests justifying the selection and stating what the findings cannot show.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-cv-08",
+      "taskType": "toefl_conversation",
+      "title": "Job offer decision",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "campus life"
+      ],
+      "transcript": [
+        {
+          "text": "I've been offered the position in the Singapore office. It's a big promotion, but it would mean leaving for at least two years.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Congratulations! You've wanted a role like that for ages. What's holding you back?",
+          "speaker": "Dana"
+        },
+        {
+          "text": "My parents are getting older, and I'm not sure I'd forgive myself if something happened while I was away.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That's understandable, but they're not asking you to stay, are they?",
+          "speaker": "Dana"
+        },
+        {
+          "text": "No, quite the opposite. They keep telling me to go. That almost makes it harder.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Well, perhaps ask the company whether you could spend part of each year working remotely from home. Offers are often more flexible than they first appear.",
+          "speaker": "Dana"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-cv-08-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the man's dilemma?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He cannot decide which city to choose."
+            },
+            {
+              "id": "b",
+              "text": "He does not like his current job."
+            },
+            {
+              "id": "c",
+              "text": "He is unsure whether the pay is high enough."
+            },
+            {
+              "id": "d",
+              "text": "He wants to go but fears being far from his parents."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "He is worried about leaving his ageing parents for two years.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-cv-08-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How do the man's parents feel about the offer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They plan to move with him."
+            },
+            {
+              "id": "b",
+              "text": "They are encouraging him to accept."
+            },
+            {
+              "id": "c",
+              "text": "They want him to refuse it."
+            },
+            {
+              "id": "d",
+              "text": "They have not been told."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "They keep telling him to go.",
+          "evidenceLines": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": "toefl-cv-08-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does Dana suggest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Asking his parents for money."
+            },
+            {
+              "id": "b",
+              "text": "Visiting Singapore first."
+            },
+            {
+              "id": "c",
+              "text": "Negotiating a more flexible arrangement."
+            },
+            {
+              "id": "d",
+              "text": "Waiting for another offer."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "She suggests asking whether he could work remotely from home part of the year.",
+          "evidenceLines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-01",
+      "taskType": "toefl_announcement",
+      "title": "Library closing early",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Attention, please. The city library will close early this Friday, at four o'clock instead of eight.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "This is because the staff are attending a training day. The library will open as usual on Saturday morning at nine.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "If you have books to return, you can leave them in the box outside the front door.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-01-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why will the library close early on Friday?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is a training day for the staff."
+            },
+            {
+              "id": "b",
+              "text": "It is a public holiday."
+            },
+            {
+              "id": "c",
+              "text": "The books are being counted."
+            },
+            {
+              "id": "d",
+              "text": "The building needs repairs."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The announcement says the staff are attending a training day.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-01-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What can people do with books they want to return?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Post them to the library."
+            },
+            {
+              "id": "b",
+              "text": "Give them to the staff at four o'clock."
+            },
+            {
+              "id": "c",
+              "text": "Leave them in the box outside."
+            },
+            {
+              "id": "d",
+              "text": "Bring them on Saturday only."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "It says books can be left in the box outside the front door.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-02",
+      "taskType": "toefl_announcement",
+      "title": "Pool maintenance",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Good morning, swimmers. The main pool is closed today for cleaning. The small pool for children is open as normal.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "The main pool will open again tomorrow at six in the morning. Please remember that everyone must shower before entering the water.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-02-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is closed today?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The whole sports centre."
+            },
+            {
+              "id": "b",
+              "text": "The main pool."
+            },
+            {
+              "id": "c",
+              "text": "The children's pool."
+            },
+            {
+              "id": "d",
+              "text": "The shower rooms."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The main pool is closed; the children's pool is open.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-an-02-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What must visitors do before they enter the water?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Show a card."
+            },
+            {
+              "id": "b",
+              "text": "Pay at the desk."
+            },
+            {
+              "id": "c",
+              "text": "Take a shower."
+            },
+            {
+              "id": "d",
+              "text": "Wear a hat."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The announcement says everyone must shower first.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-03",
+      "taskType": "toefl_announcement",
+      "title": "Train delay",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "May I have your attention, please. The ten-fifteen train to Manchester has been delayed by about twenty minutes because of a signal problem.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "It will now leave from platform four, not platform two. Passengers with tickets for this train can use them on the next service if they prefer.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "We apologise for the inconvenience, and thank you for your patience.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-03-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why is the train late?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is a problem with the signals."
+            },
+            {
+              "id": "b",
+              "text": "The driver is ill."
+            },
+            {
+              "id": "c",
+              "text": "The weather is bad."
+            },
+            {
+              "id": "d",
+              "text": "The platform is being repaired."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The delay is caused by a signal problem.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-an-03-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What has changed for passengers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ticket price."
+            },
+            {
+              "id": "b",
+              "text": "The departure platform."
+            },
+            {
+              "id": "c",
+              "text": "The destination."
+            },
+            {
+              "id": "d",
+              "text": "The departure city."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The train now leaves from platform four, not platform two.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-04",
+      "taskType": "toefl_announcement",
+      "title": "Office move",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Hello, everyone. As you know, our department is moving to the third floor next week, and I'd like to explain how it will work.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Movers will pack the equipment on Thursday afternoon, so please clear your desks before you leave that day. Personal items should go in the boxes that are already in the corridor.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "On Monday you will find your new desk numbers on the board near the lift. If anything is missing, please tell me before ten o'clock.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-04-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What should employees do on Thursday?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Meet on the third floor."
+            },
+            {
+              "id": "b",
+              "text": "Move their own boxes upstairs."
+            },
+            {
+              "id": "c",
+              "text": "Clear their desks."
+            },
+            {
+              "id": "d",
+              "text": "Work from home."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Desks must be cleared before leaving that day.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-04-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How will employees learn their new desk numbers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "From the manager in person."
+            },
+            {
+              "id": "b",
+              "text": "From a board near the lift."
+            },
+            {
+              "id": "c",
+              "text": "From the movers."
+            },
+            {
+              "id": "d",
+              "text": "By email."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The numbers will be on the board near the lift.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-05",
+      "taskType": "toefl_announcement",
+      "title": "Course registration",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Welcome back to campus. I'd like to remind you that registration for next semester's courses opens on Monday at nine in the morning.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Because some of the most popular classes fill up within hours, students are advised to prepare a list of alternatives in advance. Advisors will be available in the main hall all week to help with difficult choices.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Please note that the deadline for changing a course without a fee has been moved from the twentieth to the twenty-seventh of the month.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-05-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker advise students to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speak to the advisors before Monday."
+            },
+            {
+              "id": "b",
+              "text": "Register after the first week."
+            },
+            {
+              "id": "c",
+              "text": "Choose only popular courses."
+            },
+            {
+              "id": "d",
+              "text": "Prepare other options in advance."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "Popular classes fill quickly, so students should prepare alternatives.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-05-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What change is announced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The fee for changing courses is higher."
+            },
+            {
+              "id": "b",
+              "text": "Students have longer to change courses without paying."
+            },
+            {
+              "id": "c",
+              "text": "Advisors will not be available."
+            },
+            {
+              "id": "d",
+              "text": "Registration opens later than planned."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The deadline for fee-free changes moves from the twentieth to the twenty-seventh.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-06",
+      "taskType": "toefl_announcement",
+      "title": "Museum new exhibit",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Ladies and gentlemen, the museum is pleased to announce the opening of a new exhibition on the history of navigation, which begins this Saturday.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Visitors will be able to handle replicas of old maps and instruments, which are usually kept behind glass. Guided tours run every hour, but they are limited to fifteen people, so we recommend booking at the information desk.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Entrance to the exhibition is included in the standard ticket, although the audio guide is available for a small additional fee.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-06-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What makes the new exhibition different from others in the museum?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Visitors can touch replicas."
+            },
+            {
+              "id": "b",
+              "text": "It has no guided tours."
+            },
+            {
+              "id": "c",
+              "text": "It closes every hour."
+            },
+            {
+              "id": "d",
+              "text": "It is free for everyone."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Visitors can handle replicas that are usually behind glass.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-06-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why does the speaker suggest going to the information desk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To reserve a place on a tour."
+            },
+            {
+              "id": "b",
+              "text": "To pay the entrance fee."
+            },
+            {
+              "id": "c",
+              "text": "To get a map."
+            },
+            {
+              "id": "d",
+              "text": "To buy an audio guide."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Tours are limited to fifteen people, so booking is recommended.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-07",
+      "taskType": "toefl_announcement",
+      "title": "Research funding",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Good afternoon. I wanted to update all department members on the outcome of the funding review that concluded last week.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Although the committee praised the quality of our proposals, it has decided to prioritise projects with a clear industrial partner. This means that our two laboratory-based studies will receive only partial support, while the policy research project will be funded in full.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Rather than abandon the laboratory work, I propose that we seek a company willing to collaborate, and I would welcome suggestions at Thursday's meeting.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-07-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What was the committee's attitude towards the department's proposals?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rejected all of them."
+            },
+            {
+              "id": "b",
+              "text": "It admired them but favoured others."
+            },
+            {
+              "id": "c",
+              "text": "It asked for them to be rewritten."
+            },
+            {
+              "id": "d",
+              "text": "It found their quality disappointing."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The committee praised the quality but prioritised projects with an industrial partner.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-07-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker suggest doing about the laboratory studies?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stopping them."
+            },
+            {
+              "id": "b",
+              "text": "Finding a business partner for them."
+            },
+            {
+              "id": "c",
+              "text": "Moving them to another department."
+            },
+            {
+              "id": "d",
+              "text": "Applying to the same committee again."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The speaker proposes seeking a company willing to collaborate.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-an-08",
+      "taskType": "toefl_announcement",
+      "title": "Campus parking policy",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Colleagues, I'd like to explain a change to the campus parking policy that will take effect at the start of next term.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Permits will no longer be allocated on a first-come basis. Instead, priority will go to staff who travel more than thirty kilometres, and to those with a registered disability. Everyone else will be placed on a waiting list.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "The university recognises that this will inconvenience some people, and it is therefore subsidising a shuttle bus from the railway station, which will run every ten minutes during the morning and evening rush.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-an-08-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "On what basis will most parking permits be given from next term?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The order in which people apply."
+            },
+            {
+              "id": "b",
+              "text": "The length of employment."
+            },
+            {
+              "id": "c",
+              "text": "Seniority within each department."
+            },
+            {
+              "id": "d",
+              "text": "Distance travelled and disability."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "Priority goes to staff who travel far and to those with a registered disability.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-an-08-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How is the university trying to reduce the inconvenience?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By running a shuttle bus."
+            },
+            {
+              "id": "b",
+              "text": "By cancelling the policy."
+            },
+            {
+              "id": "c",
+              "text": "By building a new car park."
+            },
+            {
+              "id": "d",
+              "text": "By charging less for permits."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "It subsidises a shuttle bus from the railway station.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-01",
+      "taskType": "toefl_talk",
+      "title": "How honey bees communicate",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Today I'd like to talk about how honey bees communicate with each other. When a bee finds a good source of food, such as a field of flowers, it returns to the hive and performs a special movement known as the waggle dance.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "The direction of the dance tells the other bees where the flowers are, in relation to the sun. The longer the bee dances, the farther away the food is.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Scientists first described this behaviour almost a hundred years ago, and it was considered one of the most remarkable discoveries about animal communication.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "What is also interesting is that bees in different regions use slightly different versions of the dance, like dialects in human language. Researchers are still studying why.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-01-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the talk mainly about?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The way bees make honey."
+            },
+            {
+              "id": "b",
+              "text": "Why bees live in groups."
+            },
+            {
+              "id": "c",
+              "text": "How bees share information."
+            },
+            {
+              "id": "d",
+              "text": "How flowers attract insects."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker describes how bees tell others where food is.",
+          "evidenceLines": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-01-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the length of the dance show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How far away the food is."
+            },
+            {
+              "id": "b",
+              "text": "How much food there is."
+            },
+            {
+              "id": "c",
+              "text": "How old the bee is."
+            },
+            {
+              "id": "d",
+              "text": "How hungry the hive is."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The longer the dance, the farther away the food.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-01-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker compare bee dances to?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A language with dialects."
+            },
+            {
+              "id": "b",
+              "text": "A sporting event."
+            },
+            {
+              "id": "c",
+              "text": "A map."
+            },
+            {
+              "id": "d",
+              "text": "A musical instrument."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Different regions use slightly different versions, like dialects.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "toefl-tk-01-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker say about the researchers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They disagree about the dance."
+            },
+            {
+              "id": "b",
+              "text": "They have solved the mystery."
+            },
+            {
+              "id": "c",
+              "text": "They are still looking for answers."
+            },
+            {
+              "id": "d",
+              "text": "They stopped the project."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Researchers are still studying why the dances differ.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-02",
+      "taskType": "toefl_talk",
+      "title": "The history of the bicycle",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "The bicycle is such a familiar object that it is easy to forget how long it took to develop. The earliest version, built in the early nineteenth century, had no pedals at all; riders simply pushed themselves along with their feet.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Pedals were added decades later, attached directly to the front wheel. This made the machine faster, but also very dangerous, because the large front wheel threw riders forward over the handlebars when they hit a stone.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "The turning point came when designers connected the pedals to the back wheel with a chain. Suddenly the wheels could be the same size, the bicycle became stable and ordinary people could ride it safely.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "The social consequences were considerable. For many women, the bicycle offered their first opportunity to travel independently, and some historians argue that it contributed to changes in clothing and attitudes.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-02-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What was unusual about the earliest bicycles?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They had three wheels."
+            },
+            {
+              "id": "b",
+              "text": "They had no pedals."
+            },
+            {
+              "id": "c",
+              "text": "They were very expensive."
+            },
+            {
+              "id": "d",
+              "text": "They were made of wood only."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Riders pushed themselves along with their feet.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-tk-02-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why were bicycles with pedals on the front wheel dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They were too heavy to steer."
+            },
+            {
+              "id": "b",
+              "text": "The chain often broke."
+            },
+            {
+              "id": "c",
+              "text": "Riders could be thrown forward."
+            },
+            {
+              "id": "d",
+              "text": "The seats were too low."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The large front wheel threw riders forward over the handlebars.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-02-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What development made bicycles safe for ordinary people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Adding brakes."
+            },
+            {
+              "id": "b",
+              "text": "Using the chain to drive the rear wheel."
+            },
+            {
+              "id": "c",
+              "text": "Using rubber tyres."
+            },
+            {
+              "id": "d",
+              "text": "Making the wheels larger."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Connecting the pedals to the back wheel with a chain allowed same-size wheels and stability.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-tk-02-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to some historians, what effect did the bicycle have on women?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It made them travel less."
+            },
+            {
+              "id": "b",
+              "text": "It was seen as unfashionable."
+            },
+            {
+              "id": "c",
+              "text": "It increased their independence."
+            },
+            {
+              "id": "d",
+              "text": "It was mostly used for sport."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "It offered many women their first chance to travel independently.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-03",
+      "taskType": "toefl_talk",
+      "title": "Why cities have heat islands",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Anyone who has spent a summer in a large city knows that it can feel much hotter than the surrounding countryside. This effect is known as the urban heat island, and it can raise night temperatures by several degrees.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "One major cause is the materials that cities are built from. Dark surfaces such as asphalt and roofs absorb sunlight during the day and slowly release it after sunset, which prevents the city from cooling.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "A second cause is the lack of vegetation. Trees and grass cool the air by releasing water vapour, a process that concrete cannot perform.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Planners are now trying several solutions, including painting roofs white, planting trees along streets and creating small parks. Early results suggest that even modest changes can lower temperatures noticeably.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-03-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is an urban heat island?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A city that is hotter than its surroundings."
+            },
+            {
+              "id": "b",
+              "text": "A city built on an island."
+            },
+            {
+              "id": "c",
+              "text": "A heating system for large buildings."
+            },
+            {
+              "id": "d",
+              "text": "A warm place in a city park."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Cities can be much hotter than the surrounding countryside.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-tk-03-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why do dark surfaces make cities hotter at night?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They store heat and release it slowly."
+            },
+            {
+              "id": "b",
+              "text": "They reflect the moon."
+            },
+            {
+              "id": "c",
+              "text": "They block the wind."
+            },
+            {
+              "id": "d",
+              "text": "They produce heat themselves."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "They absorb sunlight by day and release it after sunset.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-03-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What do trees do that concrete cannot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Release water vapour to cool the air."
+            },
+            {
+              "id": "b",
+              "text": "Absorb traffic fumes."
+            },
+            {
+              "id": "c",
+              "text": "Block sunlight."
+            },
+            {
+              "id": "d",
+              "text": "Reduce noise."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Trees cool the air by releasing water vapour.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-tk-03-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker say about the solutions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They only work in cold climates."
+            },
+            {
+              "id": "b",
+              "text": "They have not been tried yet."
+            },
+            {
+              "id": "c",
+              "text": "They are too expensive."
+            },
+            {
+              "id": "d",
+              "text": "Small changes can already help."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "Even modest changes can lower temperatures noticeably.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-04",
+      "taskType": "toefl_talk",
+      "title": "The economics of attention",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "In a world of unlimited information, the scarce resource is no longer content but attention. This observation, made by an economist several decades ago, has become the foundation of the business model of many online platforms.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "These companies do not usually charge for their services. Instead, they sell the attention of their users to advertisers, which gives them a powerful incentive to design products that keep people looking at the screen for as long as possible.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Critics argue that this arrangement quietly shifts the balance of power. Users believe that they are customers, whereas in economic terms they are closer to the product being sold.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Defenders respond that the model has made information and communication available to billions of people at no cost, and that users remain free to leave. The dispute, however, rests on a deeper question: whether a choice made under carefully engineered temptation is truly free.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-04-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the talk, what has become scarce?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Attention."
+            },
+            {
+              "id": "b",
+              "text": "Information."
+            },
+            {
+              "id": "c",
+              "text": "Money."
+            },
+            {
+              "id": "d",
+              "text": "Advertising space."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The scarce resource is attention, not content.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-tk-04-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How do many online platforms earn money?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By selling hardware."
+            },
+            {
+              "id": "b",
+              "text": "By selling attention to advertisers."
+            },
+            {
+              "id": "c",
+              "text": "By selling data to governments."
+            },
+            {
+              "id": "d",
+              "text": "By charging users a fee."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "They sell users' attention to advertisers.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-04-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the critics' main objection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Services are too expensive."
+            },
+            {
+              "id": "b",
+              "text": "Users have less power than they think."
+            },
+            {
+              "id": "c",
+              "text": "Advertisements are too frequent."
+            },
+            {
+              "id": "d",
+              "text": "Platforms are badly designed."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Users think they are customers but are closer to the product.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-tk-04-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What question does the speaker end with?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether platforms should be taxed."
+            },
+            {
+              "id": "b",
+              "text": "Whether advertising is effective."
+            },
+            {
+              "id": "c",
+              "text": "Whether a manipulated choice is genuinely free."
+            },
+            {
+              "id": "d",
+              "text": "Whether users can understand the terms."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The speaker asks whether a choice under engineered temptation is truly free.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-05",
+      "taskType": "toefl_talk",
+      "title": "Memory and sleep",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "For a long time, sleep was regarded as little more than a period of rest in which the brain simply switched off. Research over the past thirty years has overturned that view. During sleep the brain is highly active, and much of that activity appears to serve memory.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "One finding concerns the transfer of information. New experiences are first held in a temporary store, and during deep sleep they are replayed and gradually moved to longer-term storage. People who sleep after learning tend to remember more than people who stay awake for the same period.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "A further finding is that sleep does not merely preserve memories; it also reorganises them. Volunteers who slept after studying a set of puzzles were more likely to discover a hidden rule than those who did not, which suggests that sleep helps the brain detect patterns.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "These results have practical implications. Students who sacrifice sleep to study may well be undermining the very process that makes their studying effective.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-05-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How did scientists once view sleep?",
+          "options": [
+            {
+              "id": "a",
+              "text": "As a cause of forgetting."
+            },
+            {
+              "id": "b",
+              "text": "As a habit that can be trained."
+            },
+            {
+              "id": "c",
+              "text": "As a time when the brain is inactive."
+            },
+            {
+              "id": "d",
+              "text": "As a way to store energy."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Sleep was thought of as little more than rest when the brain switched off.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "toefl-tk-05-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What happens to new experiences during deep sleep?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are turned into dreams only."
+            },
+            {
+              "id": "b",
+              "text": "They are replayed and moved to long-term storage."
+            },
+            {
+              "id": "c",
+              "text": "They are protected from change."
+            },
+            {
+              "id": "d",
+              "text": "They are erased."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "They are replayed and gradually moved to longer-term storage.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-05-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What did the puzzle experiment suggest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Awake people learn rules faster."
+            },
+            {
+              "id": "b",
+              "text": "Sleep helps the brain notice patterns."
+            },
+            {
+              "id": "c",
+              "text": "Volunteers differ in memory ability."
+            },
+            {
+              "id": "d",
+              "text": "Puzzles are best solved quickly."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Those who slept were more likely to discover a hidden rule.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-tk-05-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the speaker's conclusion about students?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sleeping less may reduce the benefit of studying."
+            },
+            {
+              "id": "b",
+              "text": "They should study only in the morning."
+            },
+            {
+              "id": "c",
+              "text": "They should avoid puzzles."
+            },
+            {
+              "id": "d",
+              "text": "They need less sleep than adults."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Sacrificing sleep may undermine the process that makes studying effective.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toefl-tk-06",
+      "taskType": "toefl_talk",
+      "title": "Language revival",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "general"
+      ],
+      "transcript": [
+        {
+          "text": "Of the roughly seven thousand languages spoken today, linguists estimate that about half may disappear by the end of the century. Yet there are cases in which a nearly lost language has been brought back, and the most studied is probably Welsh.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "In the middle of the twentieth century, the number of Welsh speakers was declining steadily. The turning point came when the language was introduced into schools and given official status, so that children could learn it and use it in public life.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Success depended not only on laws but on everyday use. Television and radio programmes in Welsh created a sense that the language belonged to the modern world rather than the past.",
+          "speaker": "Speaker"
+        },
+        {
+          "text": "Even so, researchers caution that rising numbers of speakers do not guarantee a healthy language. If people learn it in school but rarely speak it at home or with friends, it risks becoming a subject to be studied rather than a language to be lived.",
+          "speaker": "Speaker"
+        }
+      ],
+      "questions": [
+        {
+          "id": "toefl-tk-06-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the talk mainly about?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How languages first appeared."
+            },
+            {
+              "id": "b",
+              "text": "How a declining language was revived."
+            },
+            {
+              "id": "c",
+              "text": "Why Welsh is difficult to learn."
+            },
+            {
+              "id": "d",
+              "text": "How many languages exist."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The talk uses Welsh as an example of a nearly lost language that was brought back.",
+          "evidenceLines": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-06-2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What helped Welsh recover?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Banning other languages."
+            },
+            {
+              "id": "b",
+              "text": "Paying people to speak it."
+            },
+            {
+              "id": "c",
+              "text": "Translating foreign books."
+            },
+            {
+              "id": "d",
+              "text": "Teaching it in schools and giving it official status."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "It was introduced into schools and given official status.",
+          "evidenceLines": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "toefl-tk-06-3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What was the role of television and radio?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They replaced school lessons."
+            },
+            {
+              "id": "b",
+              "text": "They taught grammar."
+            },
+            {
+              "id": "c",
+              "text": "They made Welsh seem modern."
+            },
+            {
+              "id": "d",
+              "text": "They recorded older speakers."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "They created a sense that the language belonged to the modern world.",
+          "evidenceLines": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "toefl-tk-06-4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What warning do researchers give?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Welsh will disappear soon."
+            },
+            {
+              "id": "b",
+              "text": "Languages cannot be saved by laws."
+            },
+            {
+              "id": "c",
+              "text": "Speaker numbers are always exaggerated."
+            },
+            {
+              "id": "d",
+              "text": "More speakers do not necessarily mean a living language."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "If people rarely use it outside school it risks becoming only a subject.",
+          "evidenceLines": [
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": []
+}

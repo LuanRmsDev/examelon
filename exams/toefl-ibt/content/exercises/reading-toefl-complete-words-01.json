@@ -1,0 +1,2020 @@
+{
+ "sets": [
+  {
+   "id": "cw-a2-01",
+   "skill": "reading",
+   "title": "Complete the words: Starting a new school",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Maria starts a new school next week. She is a little ner(1)___ because she does not know anyone th(2)___. Her mother bought her a new bag and some pen(3)___ yesterday. In the evening they wal(4)___ to the school together. The buil(5)___ was big and the garden looked very nice. Maria felt happier after that walk.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...is a little ner___ because she...",
+     "key": {
+      "slots": [
+       [
+        "vous",
+        "nervous"
+       ]
+      ]
+     },
+     "explanation": "The word is \"nervous\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...not know anyone th___. Her mother...",
+     "key": {
+      "slots": [
+       [
+        "ere",
+        "there"
+       ]
+      ]
+     },
+     "explanation": "The word is \"there\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...bag and some pen___ yesterday. In...",
+     "key": {
+      "slots": [
+       [
+        "cils",
+        "pencils"
+       ]
+      ]
+     },
+     "explanation": "The word is \"pencils\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...the evening they wal___ to the...",
+     "key": {
+      "slots": [
+       [
+        "ked",
+        "walked"
+       ]
+      ]
+     },
+     "explanation": "The word is \"walked\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...school together. The buil___ was big...",
+     "key": {
+      "slots": [
+       [
+        "ding",
+        "building"
+       ]
+      ]
+     },
+     "explanation": "The word is \"building\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-a2-02",
+   "skill": "reading",
+   "title": "Complete the words: A day at the market",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Every Saturday my father goes to the market near our house. He buys fresh veget(1)___ and some fruit for the week. Sometimes he ta(2)___ me with him and we eat a small breakfast th(3)___. The sellers are friendly and they of(4)___ give me an apple. I really like th(5)___ quiet mornings with my father.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...He buys fresh veget___ and some...",
+     "key": {
+      "slots": [
+       [
+        "ables",
+        "vegetables"
+       ]
+      ]
+     },
+     "explanation": "The word is \"vegetables\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...week. Sometimes he ta___ me with...",
+     "key": {
+      "slots": [
+       [
+        "kes",
+        "takes"
+       ]
+      ]
+     },
+     "explanation": "The word is \"takes\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...a small breakfast th___. The sellers...",
+     "key": {
+      "slots": [
+       [
+        "ere",
+        "there"
+       ]
+      ]
+     },
+     "explanation": "The word is \"there\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...friendly and they of___ give me...",
+     "key": {
+      "slots": [
+       [
+        "ten",
+        "often"
+       ]
+      ]
+     },
+     "explanation": "The word is \"often\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...I really like th___ quiet mornings...",
+     "key": {
+      "slots": [
+       [
+        "ese",
+        "these"
+       ]
+      ]
+     },
+     "explanation": "The word is \"these\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-a2-03",
+   "skill": "reading",
+   "title": "Complete the words: My new phone",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Last month I bought a new phone. The old one was slow and the screen was bro(1)___. The new phone has a very good cam(2)___, so I take many photos of my fri(3)___. The battery la(4)___ all day, which is use(5)___ when I travel. I am very happy with my choice.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...the screen was bro___. The new...",
+     "key": {
+      "slots": [
+       [
+        "ken",
+        "broken"
+       ]
+      ]
+     },
+     "explanation": "The word is \"broken\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...a very good cam___, so I...",
+     "key": {
+      "slots": [
+       [
+        "era",
+        "camera"
+       ]
+      ]
+     },
+     "explanation": "The word is \"camera\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...photos of my fri___. The battery...",
+     "key": {
+      "slots": [
+       [
+        "ends",
+        "friends"
+       ]
+      ]
+     },
+     "explanation": "The word is \"friends\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...friends. The battery la___ all day,...",
+     "key": {
+      "slots": [
+       [
+        "sts",
+        "lasts"
+       ]
+      ]
+     },
+     "explanation": "The word is \"lasts\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...day, which is use___ when I...",
+     "key": {
+      "slots": [
+       [
+        "ful",
+        "useful"
+       ]
+      ]
+     },
+     "explanation": "The word is \"useful\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-a2-04",
+   "skill": "reading",
+   "title": "Complete the words: The weather in spring",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Spring is my favourite time of the year. The days become lon(1)___ and the weather is warmer. Many flo(2)___ open in the parks and the trees turn gr(3)___ again. People sp(4)___ more time outside, and children play in the str(5)___ after school. I often go for a long walk in the evening.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...The days become lon___ and the...",
+     "key": {
+      "slots": [
+       [
+        "ger",
+        "longer"
+       ]
+      ]
+     },
+     "explanation": "The word is \"longer\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...is warmer. Many flo___ open in...",
+     "key": {
+      "slots": [
+       [
+        "wers",
+        "flowers"
+       ]
+      ]
+     },
+     "explanation": "The word is \"flowers\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...the trees turn gr___ again. People...",
+     "key": {
+      "slots": [
+       [
+        "een",
+        "green"
+       ]
+      ]
+     },
+     "explanation": "The word is \"green\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...green again. People sp___ more time...",
+     "key": {
+      "slots": [
+       [
+        "end",
+        "spend"
+       ]
+      ]
+     },
+     "explanation": "The word is \"spend\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...play in the str___ after school....",
+     "key": {
+      "slots": [
+       [
+        "eets",
+        "streets"
+       ]
+      ]
+     },
+     "explanation": "The word is \"streets\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-a2-05",
+   "skill": "reading",
+   "title": "Complete the words: A visit to the doctor",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Tom did not feel well on Monday morning. He had a headache and a sore thr(1)___, so he called the doc(2)___. The doctor loo(3)___ at his throat and as(4)___ him some questions. She told him to rest at home and dr(5)___ a lot of water. After two days Tom felt much better.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...and a sore thr___, so he...",
+     "key": {
+      "slots": [
+       [
+        "oat",
+        "throat"
+       ]
+      ]
+     },
+     "explanation": "The word is \"throat\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...he called the doc___. The doctor...",
+     "key": {
+      "slots": [
+       [
+        "tor",
+        "doctor"
+       ]
+      ]
+     },
+     "explanation": "The word is \"doctor\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...doctor. The doctor loo___ at his...",
+     "key": {
+      "slots": [
+       [
+        "ked",
+        "looked"
+       ]
+      ]
+     },
+     "explanation": "The word is \"looked\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...his throat and as___ him some...",
+     "key": {
+      "slots": [
+       [
+        "ked",
+        "asked"
+       ]
+      ]
+     },
+     "explanation": "The word is \"asked\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...at home and dr___ a lot...",
+     "key": {
+      "slots": [
+       [
+        "ink",
+        "drink"
+       ]
+      ]
+     },
+     "explanation": "The word is \"drink\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-a2-06",
+   "skill": "reading",
+   "title": "Complete the words: Learning to cook",
+   "topic": "complete_words",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "My sister is learning to cook this year. She watches vid(1)___ on the internet and tries a new rec(2)___ every weekend. Last Sun(3)___ she made a vegetable soup for the whole fam(4)___. It was a little salty, but ever(5)___ enjoyed it. She says that next time the soup will be perfect.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...She watches vid___ on the...",
+     "key": {
+      "slots": [
+       [
+        "eos",
+        "videos"
+       ]
+      ]
+     },
+     "explanation": "The word is \"videos\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...tries a new rec___ every weekend....",
+     "key": {
+      "slots": [
+       [
+        "ipe",
+        "recipe"
+       ]
+      ]
+     },
+     "explanation": "The word is \"recipe\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...every weekend. Last Sun___ she made...",
+     "key": {
+      "slots": [
+       [
+        "day",
+        "Sunday"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Sunday\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...for the whole fam___. It was...",
+     "key": {
+      "slots": [
+       [
+        "ily",
+        "family"
+       ]
+      ]
+     },
+     "explanation": "The word is \"family\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...little salty, but ever___ enjoyed it....",
+     "key": {
+      "slots": [
+       [
+        "yone",
+        "everyone"
+       ]
+      ]
+     },
+     "explanation": "The word is \"everyone\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-01",
+   "skill": "reading",
+   "title": "Complete the words: Working from home",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "More and more people now work from home for at least part of the week. This change has some clear advan(1)___, because workers save time and money on tra(2)___. However, many people say that they miss talking to th(3)___ colleagues during the day. Some companies ther(4)___ ask their staff to come to the office tw(5)___ a week. It seems that a balance between the two is the best solution.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...has some clear advan___, because workers...",
+     "key": {
+      "slots": [
+       [
+        "tages",
+        "advantages"
+       ]
+      ]
+     },
+     "explanation": "The word is \"advantages\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...and money on tra___. However, many...",
+     "key": {
+      "slots": [
+       [
+        "vel",
+        "travel"
+       ]
+      ]
+     },
+     "explanation": "The word is \"travel\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...miss talking to th___ colleagues during...",
+     "key": {
+      "slots": [
+       [
+        "eir",
+        "their"
+       ]
+      ]
+     },
+     "explanation": "The word is \"their\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...day. Some companies ther___ ask their...",
+     "key": {
+      "slots": [
+       [
+        "efore",
+        "therefore"
+       ]
+      ]
+     },
+     "explanation": "The word is \"therefore\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...to the office tw___ a week....",
+     "key": {
+      "slots": [
+       [
+        "ice",
+        "twice"
+       ]
+      ]
+     },
+     "explanation": "The word is \"twice\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-02",
+   "skill": "reading",
+   "title": "Complete the words: Cycling in the city",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Many cities are trying to encourage people to travel by bicycle. They build special la(1)___ so that cyclists can ride safely away from cars. Cycling is ch(2)___, healthy and good for the environment. Nevertheless, some peo(3)___ are afraid of busy roads and prefer to take the bus. Bet(4)___ lanes and more parking places for bicy(5)___ could change their minds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...They build special la___ so that...",
+     "key": {
+      "slots": [
+       [
+        "nes",
+        "lanes"
+       ]
+      ]
+     },
+     "explanation": "The word is \"lanes\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...cars. Cycling is ch___, healthy and...",
+     "key": {
+      "slots": [
+       [
+        "eap",
+        "cheap"
+       ]
+      ]
+     },
+     "explanation": "The word is \"cheap\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...environment. Nevertheless, some peo___ are afraid...",
+     "key": {
+      "slots": [
+       [
+        "ple",
+        "people"
+       ]
+      ]
+     },
+     "explanation": "The word is \"people\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...take the bus. Bet___ lanes and...",
+     "key": {
+      "slots": [
+       [
+        "ter",
+        "Better"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Better\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...parking places for bicy___ could change...",
+     "key": {
+      "slots": [
+       [
+        "cles",
+        "bicycles"
+       ]
+      ]
+     },
+     "explanation": "The word is \"bicycles\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-03",
+   "skill": "reading",
+   "title": "Complete the words: The value of sleep",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Scientists agree that sleep is essential for good health. During the night the body rep(1)___ itself and the brain organises what we learned dur(2)___ the day. People who sleep badly often find it diff(3)___ to concentrate at school or at work. Experts recommend go(4)___ to bed at the same time every evening. They also advise us to switch off scr(5)___ an hour before sleeping.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...night the body rep___ itself and...",
+     "key": {
+      "slots": [
+       [
+        "airs",
+        "repairs"
+       ]
+      ]
+     },
+     "explanation": "The word is \"repairs\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...what we learned dur___ the day....",
+     "key": {
+      "slots": [
+       [
+        "ing",
+        "during"
+       ]
+      ]
+     },
+     "explanation": "The word is \"during\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...often find it diff___ to concentrate...",
+     "key": {
+      "slots": [
+       [
+        "icult",
+        "difficult"
+       ]
+      ]
+     },
+     "explanation": "The word is \"difficult\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...work. Experts recommend go___ to bed...",
+     "key": {
+      "slots": [
+       [
+        "ing",
+        "going"
+       ]
+      ]
+     },
+     "explanation": "The word is \"going\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...to switch off scr___ an hour...",
+     "key": {
+      "slots": [
+       [
+        "eens",
+        "screens"
+       ]
+      ]
+     },
+     "explanation": "The word is \"screens\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-04",
+   "skill": "reading",
+   "title": "Complete the words: Volunteering abroad",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Each summer thousands of young people choose to volunteer in other countries. They help to build schools, te(1)___ children or protect wild animals. The exper(2)___ gives them new skills and a better unders(3)___ of other cultures. Of course, th(4)___ are also difficulties, such as homesickness and a different cli(5)___. Most volunteers, however, say that they would gladly do it again.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...to build schools, te___ children or...",
+     "key": {
+      "slots": [
+       [
+        "ach",
+        "teach"
+       ]
+      ]
+     },
+     "explanation": "The word is \"teach\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...wild animals. The exper___ gives them...",
+     "key": {
+      "slots": [
+       [
+        "ience",
+        "experience"
+       ]
+      ]
+     },
+     "explanation": "The word is \"experience\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...and a better unders___ of other...",
+     "key": {
+      "slots": [
+       [
+        "tanding",
+        "understanding"
+       ]
+      ]
+     },
+     "explanation": "The word is \"understanding\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...cultures. Of course, th___ are also...",
+     "key": {
+      "slots": [
+       [
+        "ere",
+        "there"
+       ]
+      ]
+     },
+     "explanation": "The word is \"there\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...and a different cli___. Most volunteers,...",
+     "key": {
+      "slots": [
+       [
+        "mate",
+        "climate"
+       ]
+      ]
+     },
+     "explanation": "The word is \"climate\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-05",
+   "skill": "reading",
+   "title": "Complete the words: Reading for pleasure",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Reading for pleasure has become less common among teenagers in recent years. Many of them spend their free time on soc(1)___ media or playing video ga(2)___ instead. Teachers worry bec(3)___ regular reading improves vocab(4)___ and imagination. Some schools now give students time to read in cl(5)___ every day. The results so far have been encouraging.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...free time on soc___ media or...",
+     "key": {
+      "slots": [
+       [
+        "ial",
+        "social"
+       ]
+      ]
+     },
+     "explanation": "The word is \"social\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...or playing video ga___ instead. Teachers...",
+     "key": {
+      "slots": [
+       [
+        "mes",
+        "games"
+       ]
+      ]
+     },
+     "explanation": "The word is \"games\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...instead. Teachers worry bec___ regular reading...",
+     "key": {
+      "slots": [
+       [
+        "ause",
+        "because"
+       ]
+      ]
+     },
+     "explanation": "The word is \"because\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...regular reading improves vocab___ and imagination....",
+     "key": {
+      "slots": [
+       [
+        "ulary",
+        "vocabulary"
+       ]
+      ]
+     },
+     "explanation": "The word is \"vocabulary\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...to read in cl___ every day....",
+     "key": {
+      "slots": [
+       [
+        "ass",
+        "class"
+       ]
+      ]
+     },
+     "explanation": "The word is \"class\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b1-06",
+   "skill": "reading",
+   "title": "Complete the words: A change in the high street",
+   "topic": "complete_words",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "In many towns the traditional shops in the high street are closing. Customers increasingly prefer to buy go(1)___ online, where prices are often lower. As a res(2)___, empty buildings appear in the centre and the streets feel less liv(3)___. Local councils are trying to attract new businesses, such as ca(4)___ and small studios. If they succeed, people may again en(5)___ shopping in the town centre.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...prefer to buy go___ online, where...",
+     "key": {
+      "slots": [
+       [
+        "ods",
+        "goods"
+       ]
+      ]
+     },
+     "explanation": "The word is \"goods\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...lower. As a res___, empty buildings...",
+     "key": {
+      "slots": [
+       [
+        "ult",
+        "result"
+       ]
+      ]
+     },
+     "explanation": "The word is \"result\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...streets feel less liv___. Local councils...",
+     "key": {
+      "slots": [
+       [
+        "ely",
+        "lively"
+       ]
+      ]
+     },
+     "explanation": "The word is \"lively\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...businesses, such as ca___ and small...",
+     "key": {
+      "slots": [
+       [
+        "fes",
+        "cafes"
+       ]
+      ]
+     },
+     "explanation": "The word is \"cafes\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...people may again en___ shopping in...",
+     "key": {
+      "slots": [
+       [
+        "joy",
+        "enjoy"
+       ]
+      ]
+     },
+     "explanation": "The word is \"enjoy\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-01",
+   "skill": "reading",
+   "title": "Complete the words: The rise of urban gardens",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Urban gardening has grown remarkably over the past decade. Residents of crowded cities now cult(1)___ vegetables on rooftops, balconies and unused plots of land. Bes(2)___ providing fresh food, these gardens strengthen comm(3)___ ties because neighbours must cooperate to maintain them. Critics ar(4)___ that the quantity produced is too small to make a real difference. Nevertheless, suppo(5)___ insist that the educational and social benefits justify the effort.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...crowded cities now cult___ vegetables on...",
+     "key": {
+      "slots": [
+       [
+        "ivate",
+        "cultivate"
+       ]
+      ]
+     },
+     "explanation": "The word is \"cultivate\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...plots of land. Bes___ providing fresh...",
+     "key": {
+      "slots": [
+       [
+        "ides",
+        "Besides"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Besides\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...these gardens strengthen comm___ ties because...",
+     "key": {
+      "slots": [
+       [
+        "unity",
+        "community"
+       ]
+      ]
+     },
+     "explanation": "The word is \"community\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...maintain them. Critics ar___ that the...",
+     "key": {
+      "slots": [
+       [
+        "gue",
+        "argue"
+       ]
+      ]
+     },
+     "explanation": "The word is \"argue\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...real difference. Nevertheless, suppo___ insist that...",
+     "key": {
+      "slots": [
+       [
+        "rters",
+        "supporters"
+       ]
+      ]
+     },
+     "explanation": "The word is \"supporters\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-02",
+   "skill": "reading",
+   "title": "Complete the words: Remote learning",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "The expansion of remote learning has transformed the way universities operate. Students can attend lectures from dis(1)___ countries without the expense of relocating. At the same time, institutions face the chal(2)___ of keeping learners motivated without regular pers(3)___ contact. Several studies suggest that completion ra(4)___ are lower for fully online courses. As a consequence, many univer(5)___ now favour a blended approach that combines both formats.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...attend lectures from dis___ countries without...",
+     "key": {
+      "slots": [
+       [
+        "tant",
+        "distant"
+       ]
+      ]
+     },
+     "explanation": "The word is \"distant\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...institutions face the chal___ of keeping...",
+     "key": {
+      "slots": [
+       [
+        "lenge",
+        "challenge"
+       ]
+      ]
+     },
+     "explanation": "The word is \"challenge\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...motivated without regular pers___ contact. Several...",
+     "key": {
+      "slots": [
+       [
+        "onal",
+        "personal"
+       ]
+      ]
+     },
+     "explanation": "The word is \"personal\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...suggest that completion ra___ are lower...",
+     "key": {
+      "slots": [
+       [
+        "tes",
+        "rates"
+       ]
+      ]
+     },
+     "explanation": "The word is \"rates\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...a consequence, many univer___ now favour...",
+     "key": {
+      "slots": [
+       [
+        "sities",
+        "universities"
+       ]
+      ]
+     },
+     "explanation": "The word is \"universities\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-03",
+   "skill": "reading",
+   "title": "Complete the words: Renewable energy",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Renewable sources now supply a growing share of the world's electricity. Solar panels have become consid(1)___ cheaper, which has encouraged both households and industry to ins(2)___ them. Yet the sun does not always shine and the wind does not always blow, so storage remains a ser(3)___ obstacle. Engineers are therefore developing larger batt(4)___ and smarter electricity networks. Experts predict that th(5)___ improvements will accelerate the transition within a few years.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...panels have become consid___ cheaper, which...",
+     "key": {
+      "slots": [
+       [
+        "erably",
+        "considerably"
+       ]
+      ]
+     },
+     "explanation": "The word is \"considerably\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...and industry to ins___ them. Yet...",
+     "key": {
+      "slots": [
+       [
+        "tall",
+        "install"
+       ]
+      ]
+     },
+     "explanation": "The word is \"install\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...storage remains a ser___ obstacle. Engineers...",
+     "key": {
+      "slots": [
+       [
+        "ious",
+        "serious"
+       ]
+      ]
+     },
+     "explanation": "The word is \"serious\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...therefore developing larger batt___ and smarter...",
+     "key": {
+      "slots": [
+       [
+        "eries",
+        "batteries"
+       ]
+      ]
+     },
+     "explanation": "The word is \"batteries\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...Experts predict that th___ improvements will...",
+     "key": {
+      "slots": [
+       [
+        "ese",
+        "these"
+       ]
+      ]
+     },
+     "explanation": "The word is \"these\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-04",
+   "skill": "reading",
+   "title": "Complete the words: The psychology of habits",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Psychologists have long studied how habits are formed and why they are so hard to break. A habit begins as a deliberate act(1)___ that gradually becomes automatic through repetition. The br(2)___ prefers this efficiency because it frees attention for more dema(3)___ tasks. Consequently, changing a routine requires cons(4)___ effort over a considerable period. Researchers recommend repl(5)___ an unwanted behaviour with a different one rather than simply trying to stop it.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...as a deliberate act___ that gradually...",
+     "key": {
+      "slots": [
+       [
+        "ion",
+        "action"
+       ]
+      ]
+     },
+     "explanation": "The word is \"action\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...through repetition. The br___ prefers this...",
+     "key": {
+      "slots": [
+       [
+        "ain",
+        "brain"
+       ]
+      ]
+     },
+     "explanation": "The word is \"brain\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...attention for more dema___ tasks. Consequently,...",
+     "key": {
+      "slots": [
+       [
+        "nding",
+        "demanding"
+       ]
+      ]
+     },
+     "explanation": "The word is \"demanding\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...a routine requires cons___ effort over...",
+     "key": {
+      "slots": [
+       [
+        "cious",
+        "conscious"
+       ]
+      ]
+     },
+     "explanation": "The word is \"conscious\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...period. Researchers recommend repl___ an unwanted...",
+     "key": {
+      "slots": [
+       [
+        "acing",
+        "replacing"
+       ]
+      ]
+     },
+     "explanation": "The word is \"replacing\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-05",
+   "skill": "reading",
+   "title": "Complete the words: Tourism and local communities",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Mass tourism brings undeniable economic benefits to the regions that receive visitors. Hotels, restaurants and guides all dep(1)___ on the steady arrival of travellers. On the other hand, rising re(2)___ often force local residents out of the very neighbourhoods that tour(3)___ admire. Some cities have introduced limits on short-term rentals to pro(4)___ their communities. The debate continues about how to sh(5)___ the advantages of tourism more fairly.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...and guides all dep___ on the...",
+     "key": {
+      "slots": [
+       [
+        "end",
+        "depend"
+       ]
+      ]
+     },
+     "explanation": "The word is \"depend\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...other hand, rising re___ often force...",
+     "key": {
+      "slots": [
+       [
+        "nts",
+        "rents"
+       ]
+      ]
+     },
+     "explanation": "The word is \"rents\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...very neighbourhoods that tour___ admire. Some...",
+     "key": {
+      "slots": [
+       [
+        "ists",
+        "tourists"
+       ]
+      ]
+     },
+     "explanation": "The word is \"tourists\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...short-term rentals to pro___ their communities....",
+     "key": {
+      "slots": [
+       [
+        "tect",
+        "protect"
+       ]
+      ]
+     },
+     "explanation": "The word is \"protect\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...about how to sh___ the advantages...",
+     "key": {
+      "slots": [
+       [
+        "are",
+        "share"
+       ]
+      ]
+     },
+     "explanation": "The word is \"share\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-b2-06",
+   "skill": "reading",
+   "title": "Complete the words: Artificial intelligence at work",
+   "topic": "complete_words",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Artificial intelligence is steadily entering the workplace, performing tasks that once required human judgement. Programs can now sort documents, tran(1)___ texts and even suggest medical diagnoses. Many empl(2)___ worry that such technology will eventually replace them. Econo(3)___, however, point out that earlier inventions also cre(4)___ new kinds of jobs. The outcome will probably depend on how well wor(5)___ are trained to use these tools.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...now sort documents, tran___ texts and...",
+     "key": {
+      "slots": [
+       [
+        "slate",
+        "translate"
+       ]
+      ]
+     },
+     "explanation": "The word is \"translate\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...medical diagnoses. Many empl___ worry that...",
+     "key": {
+      "slots": [
+       [
+        "oyees",
+        "employees"
+       ]
+      ]
+     },
+     "explanation": "The word is \"employees\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...eventually replace them. Econo___, however, point...",
+     "key": {
+      "slots": [
+       [
+        "mists",
+        "Economists"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Economists\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...earlier inventions also cre___ new kinds...",
+     "key": {
+      "slots": [
+       [
+        "ated",
+        "created"
+       ]
+      ]
+     },
+     "explanation": "The word is \"created\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...on how well wor___ are trained...",
+     "key": {
+      "slots": [
+       [
+        "kers",
+        "workers"
+       ]
+      ]
+     },
+     "explanation": "The word is \"workers\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-01",
+   "skill": "reading",
+   "title": "Complete the words: Language and thought",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "The relationship between language and thought has fascinated scholars for generations. Some argue that the vocabulary available to a spe(1)___ shapes the distinctions that person is able to perceive. Experiments on colour te(2)___, for instance, have produced intriguing though sometimes contradictory res(3)___. Most researchers now accept a moderate position, according to which lang(4)___ influences cognition without wholly determining it. The question rem(5)___ unsettled, which is precisely why it continues to attract attention.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...available to a spe___ shapes the...",
+     "key": {
+      "slots": [
+       [
+        "aker",
+        "speaker"
+       ]
+      ]
+     },
+     "explanation": "The word is \"speaker\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...Experiments on colour te___, for instance,...",
+     "key": {
+      "slots": [
+       [
+        "rms",
+        "terms"
+       ]
+      ]
+     },
+     "explanation": "The word is \"terms\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...though sometimes contradictory res___. Most researchers...",
+     "key": {
+      "slots": [
+       [
+        "ults",
+        "results"
+       ]
+      ]
+     },
+     "explanation": "The word is \"results\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...according to which lang___ influences cognition...",
+     "key": {
+      "slots": [
+       [
+        "uage",
+        "language"
+       ]
+      ]
+     },
+     "explanation": "The word is \"language\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...it. The question rem___ unsettled, which...",
+     "key": {
+      "slots": [
+       [
+        "ains",
+        "remains"
+       ]
+      ]
+     },
+     "explanation": "The word is \"remains\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-02",
+   "skill": "reading",
+   "title": "Complete the words: The ethics of data collection",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Companies routinely gather enormous quantities of information about the people who use their services. This data allows firms to refine prod(1)___, yet it also raises troubling questions about consent and surveillance. Indiv(2)___ rarely read the lengthy agreements that supposedly authorise such practices. Legis(3)___ in several countries have consequently imposed stricter obligations on organi(4)___ that store personal details. Whether these measures will pr(5)___ sufficient is still a matter of considerable controversy.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...firms to refine prod___, yet it...",
+     "key": {
+      "slots": [
+       [
+        "ucts",
+        "products"
+       ]
+      ]
+     },
+     "explanation": "The word is \"products\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...consent and surveillance. Indiv___ rarely read...",
+     "key": {
+      "slots": [
+       [
+        "iduals",
+        "Individuals"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Individuals\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...authorise such practices. Legis___ in several...",
+     "key": {
+      "slots": [
+       [
+        "lators",
+        "Legislators"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Legislators\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...stricter obligations on organi___ that store...",
+     "key": {
+      "slots": [
+       [
+        "sations",
+        "organisations"
+       ]
+      ]
+     },
+     "explanation": "The word is \"organisations\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...these measures will pr___ sufficient is...",
+     "key": {
+      "slots": [
+       [
+        "ove",
+        "prove"
+       ]
+      ]
+     },
+     "explanation": "The word is \"prove\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-03",
+   "skill": "reading",
+   "title": "Complete the words: Biodiversity and agriculture",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Modern agriculture has dramatically increased food production, but often at a serious ecological cost. Large fields planted with a sin(1)___ crop leave little room for the insects and birds that once thrived alongside far(2)___. The decline of pollinators, in particular, threatens the very harvests that depend on them. Sev(3)___ initiatives now encourage farmers to restore hedgerows and to reduce chem(4)___ inputs. Early evidence suggests that yields can be maintained wh(5)___ wildlife gradually recovers.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...planted with a sin___ crop leave...",
+     "key": {
+      "slots": [
+       [
+        "gle",
+        "single"
+       ]
+      ]
+     },
+     "explanation": "The word is \"single\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...once thrived alongside far___. The decline...",
+     "key": {
+      "slots": [
+       [
+        "ming",
+        "farming"
+       ]
+      ]
+     },
+     "explanation": "The word is \"farming\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...depend on them. Sev___ initiatives now...",
+     "key": {
+      "slots": [
+       [
+        "eral",
+        "Several"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Several\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...and to reduce chem___ inputs. Early...",
+     "key": {
+      "slots": [
+       [
+        "ical",
+        "chemical"
+       ]
+      ]
+     },
+     "explanation": "The word is \"chemical\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...can be maintained wh___ wildlife gradually...",
+     "key": {
+      "slots": [
+       [
+        "ile",
+        "while"
+       ]
+      ]
+     },
+     "explanation": "The word is \"while\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-04",
+   "skill": "reading",
+   "title": "Complete the words: The historian's dilemma",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Historians depend on sources that survive by chance and reflect the perspectives of those who produced them. Official records, for example, tend to pres(1)___ the voices of the powerful while neglecting ordinary peo(2)___. Scholars must therefore read documents critically, asking who wr(3)___ them and for what purpose. New methods, including the analysis of large dig(4)___ archives, have widened the range of evidence available. Even so, ev(5)___ interpretation of the past inevitably remains provisional.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...example, tend to pres___ the voices...",
+     "key": {
+      "slots": [
+       [
+        "erve",
+        "preserve"
+       ]
+      ]
+     },
+     "explanation": "The word is \"preserve\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...while neglecting ordinary peo___. Scholars must...",
+     "key": {
+      "slots": [
+       [
+        "ple",
+        "people"
+       ]
+      ]
+     },
+     "explanation": "The word is \"people\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...critically, asking who wr___ them and...",
+     "key": {
+      "slots": [
+       [
+        "ote",
+        "wrote"
+       ]
+      ]
+     },
+     "explanation": "The word is \"wrote\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...analysis of large dig___ archives, have...",
+     "key": {
+      "slots": [
+       [
+        "ital",
+        "digital"
+       ]
+      ]
+     },
+     "explanation": "The word is \"digital\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...available. Even so, ev___ interpretation of...",
+     "key": {
+      "slots": [
+       [
+        "ery",
+        "every"
+       ]
+      ]
+     },
+     "explanation": "The word is \"every\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-05",
+   "skill": "reading",
+   "title": "Complete the words: Urban planning and wellbeing",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "The design of a city exerts a subtle but powerful influence on the wellbeing of its inhabitants. Access to green spaces, for inst(1)___, has been linked to lower stress and improved physical health. Conve(2)___, noisy and congested districts can foster isolation and anxiety. Plan(3)___ are increasingly consulting residents before committing resources to la(4)___ projects. This participatory approach, though slower, tends to pro(5)___ neighbourhoods that people genuinely value.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...green spaces, for inst___, has been...",
+     "key": {
+      "slots": [
+       [
+        "ance",
+        "instance"
+       ]
+      ]
+     },
+     "explanation": "The word is \"instance\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...improved physical health. Conve___, noisy and...",
+     "key": {
+      "slots": [
+       [
+        "rsely",
+        "Conversely"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Conversely\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...isolation and anxiety. Plan___ are increasingly...",
+     "key": {
+      "slots": [
+       [
+        "ners",
+        "Planners"
+       ]
+      ]
+     },
+     "explanation": "The word is \"Planners\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...committing resources to la___ projects. This...",
+     "key": {
+      "slots": [
+       [
+        "rge",
+        "large"
+       ]
+      ]
+     },
+     "explanation": "The word is \"large\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...slower, tends to pro___ neighbourhoods that...",
+     "key": {
+      "slots": [
+       [
+        "duce",
+        "produce"
+       ]
+      ]
+     },
+     "explanation": "The word is \"produce\"."
+    }
+   ]
+  },
+  {
+   "id": "cw-c1-06",
+   "skill": "reading",
+   "title": "Complete the words: Scientific scepticism",
+   "topic": "complete_words",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Type the missing letters of each word that is marked with a number. The first sentence is complete.",
+   "passage": "Scepticism lies at the heart of the scientific method, since every claim must withstand rigorous testing. A finding is trusted not because an auth(1)___ announces it but because independent teams have reproduced it. When res(2)___ cannot be replicated, the original conclusion is quietly set as(3)___. The public, however, sometimes mistakes this self-correction for weakness. A cle(4)___ explanation of how research actually proceeds might res(5)___ confidence in expert advice.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 1: ...not because an auth___ announces it...",
+     "key": {
+      "slots": [
+       [
+        "ority",
+        "authority"
+       ]
+      ]
+     },
+     "explanation": "The word is \"authority\"."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 2: ...reproduced it. When res___ cannot be...",
+     "key": {
+      "slots": [
+       [
+        "ults",
+        "results"
+       ]
+      ]
+     },
+     "explanation": "The word is \"results\"."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 3: ...is quietly set as___. The public,...",
+     "key": {
+      "slots": [
+       [
+        "ide",
+        "aside"
+       ]
+      ]
+     },
+     "explanation": "The word is \"aside\"."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 4: ...for weakness. A cle___ explanation of...",
+     "key": {
+      "slots": [
+       [
+        "arer",
+        "clearer"
+       ]
+      ]
+     },
+     "explanation": "The word is \"clearer\"."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Word 5: ...actually proceeds might res___ confidence in...",
+     "key": {
+      "slots": [
+       [
+        "tore",
+        "restore"
+       ]
+      ]
+     },
+     "explanation": "The word is \"restore\"."
+    }
+   ]
+  }
+ ]
+}

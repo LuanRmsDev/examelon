@@ -1,0 +1,1759 @@
+{
+ "sets": [
+  {
+   "id": "bs-a2-01",
+   "skill": "grammar",
+   "title": "Build a sentence · A2 · 1",
+   "topic": "build_sentence",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "My brother"
+      },
+      {
+       "id": "p2",
+       "text": "every Saturday."
+      },
+      {
+       "id": "p3",
+       "text": "plays football"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: My brother plays football every Saturday."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "are going"
+      },
+      {
+       "id": "p2",
+       "text": "We"
+      },
+      {
+       "id": "p3",
+       "text": "to the beach"
+      },
+      {
+       "id": "p4",
+       "text": "tomorrow."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p3",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: We are going to the beach tomorrow."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "She"
+      },
+      {
+       "id": "p2",
+       "text": "cold coffee."
+      },
+      {
+       "id": "p3",
+       "text": "like"
+      },
+      {
+       "id": "p4",
+       "text": "does not"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p4",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: She does not like cold coffee."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "buy"
+      },
+      {
+       "id": "p2",
+       "text": "that jacket?"
+      },
+      {
+       "id": "p3",
+       "text": "Where"
+      },
+      {
+       "id": "p4",
+       "text": "did you"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p4",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: Where did you buy that jacket?"
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "at six o'clock."
+      },
+      {
+       "id": "p2",
+       "text": "The train"
+      },
+      {
+       "id": "p3",
+       "text": "leaves"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: The train leaves at six o'clock."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "have"
+      },
+      {
+       "id": "p2",
+       "text": "and a brother."
+      },
+      {
+       "id": "p3",
+       "text": "two sisters"
+      },
+      {
+       "id": "p4",
+       "text": "I"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: I have two sisters and a brother."
+    }
+   ]
+  },
+  {
+   "id": "bs-a2-02",
+   "skill": "grammar",
+   "title": "Build a sentence · A2 · 2",
+   "topic": "build_sentence",
+   "level": "A2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "carry"
+      },
+      {
+       "id": "p2",
+       "text": "Can you"
+      },
+      {
+       "id": "p3",
+       "text": "help me"
+      },
+      {
+       "id": "p4",
+       "text": "these boxes?"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Can you help me carry these boxes?"
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "have lived"
+      },
+      {
+       "id": "p2",
+       "text": "for five years."
+      },
+      {
+       "id": "p3",
+       "text": "here"
+      },
+      {
+       "id": "p4",
+       "text": "They"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: They have lived here for five years."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "does"
+      },
+      {
+       "id": "p2",
+       "text": "the shop"
+      },
+      {
+       "id": "p3",
+       "text": "open?"
+      },
+      {
+       "id": "p4",
+       "text": "What time"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: What time does the shop open?"
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "than his father."
+      },
+      {
+       "id": "p2",
+       "text": "He"
+      },
+      {
+       "id": "p3",
+       "text": "taller"
+      },
+      {
+       "id": "p4",
+       "text": "is"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: He is taller than his father."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "There"
+      },
+      {
+       "id": "p2",
+       "text": "a small park"
+      },
+      {
+       "id": "p3",
+       "text": "is"
+      },
+      {
+       "id": "p4",
+       "text": "near my house."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: There is a small park near my house."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "before you leave."
+      },
+      {
+       "id": "p2",
+       "text": "Please"
+      },
+      {
+       "id": "p3",
+       "text": "the window"
+      },
+      {
+       "id": "p4",
+       "text": "close"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: Please close the window before you leave."
+    }
+   ]
+  },
+  {
+   "id": "bs-b1-01",
+   "skill": "grammar",
+   "title": "Build a sentence · B1 · 1",
+   "topic": "build_sentence",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "stay at home."
+      },
+      {
+       "id": "p2",
+       "text": "If it rains"
+      },
+      {
+       "id": "p3",
+       "text": "tomorrow,"
+      },
+      {
+       "id": "p4",
+       "text": "we will"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: If it rains tomorrow, we will stay at home."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "this bag costs."
+      },
+      {
+       "id": "p2",
+       "text": "how much"
+      },
+      {
+       "id": "p3",
+       "text": "to know"
+      },
+      {
+       "id": "p4",
+       "text": "I would like"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p3",
+       "p2",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: I would like to know how much this bag costs."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "which"
+      },
+      {
+       "id": "p2",
+       "text": "The report"
+      },
+      {
+       "id": "p3",
+       "text": "she wrote"
+      },
+      {
+       "id": "p4",
+       "text": "was very clear."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p3",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: The report which she wrote was very clear."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "lost his keys."
+      },
+      {
+       "id": "p2",
+       "text": "He told me"
+      },
+      {
+       "id": "p3",
+       "text": "that"
+      },
+      {
+       "id": "p4",
+       "text": "he had"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: He told me that he had lost his keys."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "whether"
+      },
+      {
+       "id": "p2",
+       "text": "had started."
+      },
+      {
+       "id": "p3",
+       "text": "She asked"
+      },
+      {
+       "id": "p4",
+       "text": "the meeting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p4",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: She asked whether the meeting had started."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "such"
+      },
+      {
+       "id": "p2",
+       "text": "a beautiful city."
+      },
+      {
+       "id": "p3",
+       "text": "seen"
+      },
+      {
+       "id": "p4",
+       "text": "I have never"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: I have never seen such a beautiful city."
+    }
+   ]
+  },
+  {
+   "id": "bs-b1-02",
+   "skill": "grammar",
+   "title": "Build a sentence · B1 · 2",
+   "topic": "build_sentence",
+   "level": "B1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "that I fell asleep."
+      },
+      {
+       "id": "p2",
+       "text": "The film"
+      },
+      {
+       "id": "p3",
+       "text": "was so"
+      },
+      {
+       "id": "p4",
+       "text": "long"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: The film was so long that I fell asleep."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "where"
+      },
+      {
+       "id": "p2",
+       "text": "bank is?"
+      },
+      {
+       "id": "p3",
+       "text": "the nearest"
+      },
+      {
+       "id": "p4",
+       "text": "Do you know"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p1",
+       "p3",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: Do you know where the nearest bank is?"
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "was on the bus."
+      },
+      {
+       "id": "p2",
+       "text": "when I"
+      },
+      {
+       "id": "p3",
+       "text": "My phone"
+      },
+      {
+       "id": "p4",
+       "text": "was stolen"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p4",
+       "p2",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: My phone was stolen when I was on the bus."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "They have"
+      },
+      {
+       "id": "p2",
+       "text": "for more than"
+      },
+      {
+       "id": "p3",
+       "text": "been waiting"
+      },
+      {
+       "id": "p4",
+       "text": "an hour."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p3",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: They have been waiting for more than an hour."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "he was tired,"
+      },
+      {
+       "id": "p2",
+       "text": "he finished"
+      },
+      {
+       "id": "p3",
+       "text": "Although"
+      },
+      {
+       "id": "p4",
+       "text": "the work."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p2",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Although he was tired, he finished the work."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "continues."
+      },
+      {
+       "id": "p2",
+       "text": "You should"
+      },
+      {
+       "id": "p3",
+       "text": "see a doctor"
+      },
+      {
+       "id": "p4",
+       "text": "if the pain"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: You should see a doctor if the pain continues."
+    }
+   ]
+  },
+  {
+   "id": "bs-b2-01",
+   "skill": "grammar",
+   "title": "Build a sentence · B2 · 1",
+   "topic": "build_sentence",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "I would have"
+      },
+      {
+       "id": "p2",
+       "text": "known about"
+      },
+      {
+       "id": "p3",
+       "text": "Had I"
+      },
+      {
+       "id": "p4",
+       "text": "left earlier."
+      },
+      {
+       "id": "p5",
+       "text": "the delay,"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p5",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Had I known about the delay, I would have left earlier."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "should reschedule"
+      },
+      {
+       "id": "p2",
+       "text": "that we"
+      },
+      {
+       "id": "p3",
+       "text": "the meeting."
+      },
+      {
+       "id": "p4",
+       "text": "suggested"
+      },
+      {
+       "id": "p5",
+       "text": "The manager"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p2",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: The manager suggested that we should reschedule the meeting."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "but she also"
+      },
+      {
+       "id": "p2",
+       "text": "pass the exam,"
+      },
+      {
+       "id": "p3",
+       "text": "did she"
+      },
+      {
+       "id": "p4",
+       "text": "won a prize."
+      },
+      {
+       "id": "p5",
+       "text": "Not only"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p2",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Not only did she pass the exam, but she also won a prize."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "it becomes."
+      },
+      {
+       "id": "p2",
+       "text": "The more"
+      },
+      {
+       "id": "p3",
+       "text": "the easier"
+      },
+      {
+       "id": "p4",
+       "text": "you practise,"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: The more you practise, the easier it becomes."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "with my grandparents."
+      },
+      {
+       "id": "p2",
+       "text": "I wish"
+      },
+      {
+       "id": "p3",
+       "text": "spent more"
+      },
+      {
+       "id": "p4",
+       "text": "I had"
+      },
+      {
+       "id": "p5",
+       "text": "time"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p5",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: I wish I had spent more time with my grandparents."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "expected to"
+      },
+      {
+       "id": "p2",
+       "text": "which was"
+      },
+      {
+       "id": "p3",
+       "text": "The project,"
+      },
+      {
+       "id": "p4",
+       "text": "has been postponed."
+      },
+      {
+       "id": "p5",
+       "text": "finish in May,"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p1",
+       "p5",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: The project, which was expected to finish in May, has been postponed."
+    }
+   ]
+  },
+  {
+   "id": "bs-b2-02",
+   "skill": "grammar",
+   "title": "Build a sentence · B2 · 2",
+   "topic": "build_sentence",
+   "level": "B2",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "we arrived"
+      },
+      {
+       "id": "p2",
+       "text": "schedule."
+      },
+      {
+       "id": "p3",
+       "text": "Despite"
+      },
+      {
+       "id": "p4",
+       "text": "the heavy traffic,"
+      },
+      {
+       "id": "p5",
+       "text": "ahead of"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p4",
+       "p1",
+       "p5",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: Despite the heavy traffic, we arrived ahead of schedule."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "to have"
+      },
+      {
+       "id": "p2",
+       "text": "her first novel"
+      },
+      {
+       "id": "p3",
+       "text": "She is said"
+      },
+      {
+       "id": "p4",
+       "text": "written"
+      },
+      {
+       "id": "p5",
+       "text": "at the age of fifteen."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p4",
+       "p2",
+       "p5"
+      ]
+     },
+     "explanation": "The sentence is: She is said to have written her first novel at the age of fifteen."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "had already left."
+      },
+      {
+       "id": "p2",
+       "text": "By the time"
+      },
+      {
+       "id": "p3",
+       "text": "the station,"
+      },
+      {
+       "id": "p4",
+       "text": "the train"
+      },
+      {
+       "id": "p5",
+       "text": "we reached"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: By the time we reached the station, the train had already left."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "taken"
+      },
+      {
+       "id": "p2",
+       "text": "the documents"
+      },
+      {
+       "id": "p3",
+       "text": "from the office."
+      },
+      {
+       "id": "p4",
+       "text": "having"
+      },
+      {
+       "id": "p5",
+       "text": "He denied"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p1",
+       "p2",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: He denied having taken the documents from the office."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "the match"
+      },
+      {
+       "id": "p2",
+       "text": "the weather"
+      },
+      {
+       "id": "p3",
+       "text": "will be cancelled."
+      },
+      {
+       "id": "p4",
+       "text": "Unless"
+      },
+      {
+       "id": "p5",
+       "text": "improves,"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p4",
+       "p2",
+       "p5",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: Unless the weather improves, the match will be cancelled."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "only after"
+      },
+      {
+       "id": "p2",
+       "text": "my mistake."
+      },
+      {
+       "id": "p3",
+       "text": "It was"
+      },
+      {
+       "id": "p4",
+       "text": "that I realised"
+      },
+      {
+       "id": "p5",
+       "text": "she had left"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p1",
+       "p5",
+       "p4",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: It was only after she had left that I realised my mistake."
+    }
+   ]
+  },
+  {
+   "id": "bs-c1-01",
+   "skill": "grammar",
+   "title": "Build a sentence · C1 · 1",
+   "topic": "build_sentence",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "such"
+      },
+      {
+       "id": "p2",
+       "text": "a persuasive argument."
+      },
+      {
+       "id": "p3",
+       "text": "encountered"
+      },
+      {
+       "id": "p4",
+       "text": "have I"
+      },
+      {
+       "id": "p5",
+       "text": "Rarely"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p4",
+       "p3",
+       "p1",
+       "p2"
+      ]
+     },
+     "explanation": "The sentence is: Rarely have I encountered such a persuasive argument."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "understand the error."
+      },
+      {
+       "id": "p2",
+       "text": "did the team"
+      },
+      {
+       "id": "p3",
+       "text": "the results"
+      },
+      {
+       "id": "p4",
+       "text": "were published"
+      },
+      {
+       "id": "p5",
+       "text": "Only when"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p3",
+       "p4",
+       "p2",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: Only when the results were published did the team understand the error."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "to dismiss the claim."
+      },
+      {
+       "id": "p2",
+       "text": "The committee,"
+      },
+      {
+       "id": "p3",
+       "text": "all the evidence,"
+      },
+      {
+       "id": "p4",
+       "text": "decided"
+      },
+      {
+       "id": "p5",
+       "text": "having reviewed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p3",
+       "p4",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: The committee, having reviewed all the evidence, decided to dismiss the claim."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "the audience applauded."
+      },
+      {
+       "id": "p2",
+       "text": "No sooner"
+      },
+      {
+       "id": "p3",
+       "text": "finished"
+      },
+      {
+       "id": "p4",
+       "text": "had the speaker"
+      },
+      {
+       "id": "p5",
+       "text": "than"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p3",
+       "p5",
+       "p1"
+      ]
+     },
+     "explanation": "The sentence is: No sooner had the speaker finished than the audience applauded."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "how quickly"
+      },
+      {
+       "id": "p2",
+       "text": "What surprised"
+      },
+      {
+       "id": "p3",
+       "text": "the company recovered."
+      },
+      {
+       "id": "p4",
+       "text": "everyone"
+      },
+      {
+       "id": "p5",
+       "text": "was"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p5",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: What surprised everyone was how quickly the company recovered."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "support,"
+      },
+      {
+       "id": "p2",
+       "text": "Were it"
+      },
+      {
+       "id": "p3",
+       "text": "their generous"
+      },
+      {
+       "id": "p4",
+       "text": "the charity would have closed."
+      },
+      {
+       "id": "p5",
+       "text": "not for"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p5",
+       "p3",
+       "p1",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Were it not for their generous support, the charity would have closed."
+    }
+   ]
+  },
+  {
+   "id": "bs-c1-02",
+   "skill": "grammar",
+   "title": "Build a sentence · C1 · 2",
+   "topic": "build_sentence",
+   "level": "C1",
+   "exams": [
+    "toefl_ibt"
+   ],
+   "instructions": "Put the pieces in the right order to make a correct sentence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "circumstances"
+      },
+      {
+       "id": "p2",
+       "text": "Under no"
+      },
+      {
+       "id": "p3",
+       "text": "should"
+      },
+      {
+       "id": "p4",
+       "text": "be shared."
+      },
+      {
+       "id": "p5",
+       "text": "confidential files"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p1",
+       "p3",
+       "p5",
+       "p4"
+      ]
+     },
+     "explanation": "The sentence is: Under no circumstances should confidential files be shared."
+    },
+    {
+     "id": "q2",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "to which"
+      },
+      {
+       "id": "p2",
+       "text": "technology"
+      },
+      {
+       "id": "p3",
+       "text": "unclear."
+      },
+      {
+       "id": "p4",
+       "text": "sleep remains"
+      },
+      {
+       "id": "p5",
+       "text": "The extent"
+      },
+      {
+       "id": "p6",
+       "text": "affects"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p5",
+       "p1",
+       "p2",
+       "p6",
+       "p4",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: The extent to which technology affects sleep remains unclear."
+    },
+    {
+     "id": "q3",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "he nevertheless"
+      },
+      {
+       "id": "p2",
+       "text": "warned"
+      },
+      {
+       "id": "p3",
+       "text": "Having been"
+      },
+      {
+       "id": "p4",
+       "text": "repeatedly,"
+      },
+      {
+       "id": "p5",
+       "text": "ignored the advice."
+      }
+     ],
+     "key": {
+      "correct": [
+       "p3",
+       "p2",
+       "p4",
+       "p1",
+       "p5"
+      ]
+     },
+     "explanation": "The sentence is: Having been warned repeatedly, he nevertheless ignored the advice."
+    },
+    {
+     "id": "q4",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "Little"
+      },
+      {
+       "id": "p2",
+       "text": "did they"
+      },
+      {
+       "id": "p3",
+       "text": "offer was a trick."
+      },
+      {
+       "id": "p4",
+       "text": "that the"
+      },
+      {
+       "id": "p5",
+       "text": "suspect"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p1",
+       "p2",
+       "p5",
+       "p4",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: Little did they suspect that the offer was a trick."
+    },
+    {
+     "id": "q5",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "the theory,"
+      },
+      {
+       "id": "p2",
+       "text": "The findings,"
+      },
+      {
+       "id": "p3",
+       "text": "actually contradicted it."
+      },
+      {
+       "id": "p4",
+       "text": "far from"
+      },
+      {
+       "id": "p5",
+       "text": "confirming"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p4",
+       "p5",
+       "p1",
+       "p3"
+      ]
+     },
+     "explanation": "The sentence is: The findings, far from confirming the theory, actually contradicted it."
+    },
+    {
+     "id": "q6",
+     "engine": "ORDERING",
+     "prompt": "Put the pieces in order to make a correct sentence.",
+     "options": [
+      {
+       "id": "p1",
+       "text": "be informed"
+      },
+      {
+       "id": "p2",
+       "text": "It is"
+      },
+      {
+       "id": "p3",
+       "text": "that"
+      },
+      {
+       "id": "p4",
+       "text": "every employee"
+      },
+      {
+       "id": "p5",
+       "text": "of the changes."
+      },
+      {
+       "id": "p6",
+       "text": "essential"
+      }
+     ],
+     "key": {
+      "correct": [
+       "p2",
+       "p6",
+       "p3",
+       "p4",
+       "p1",
+       "p5"
+      ]
+     },
+     "explanation": "The sentence is: It is essential that every employee be informed of the changes."
+    }
+   ]
+  }
+ ]
+}

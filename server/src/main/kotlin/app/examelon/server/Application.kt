@@ -21,6 +21,9 @@ import app.examelon.server.domain.listening.ListeningService
 import app.examelon.server.domain.listenrepeat.ClipCatalog
 import app.examelon.server.domain.listenrepeat.ListenRepeatService
 import app.examelon.server.domain.listenrepeat.Transcriber
+import app.examelon.server.domain.mock.MockRepository
+import app.examelon.server.domain.mock.MockTestService
+import app.examelon.server.domain.mock.toefl.ToeflMock
 import app.examelon.server.domain.placement.PlacementRepository
 import app.examelon.server.domain.placement.PlacementService
 import app.examelon.server.domain.plan.NoPlans
@@ -42,6 +45,7 @@ import app.examelon.server.feature.billing.billingRoutes
 import app.examelon.server.feature.exercises.exerciseRoutes
 import app.examelon.server.feature.listening.listeningRoutes
 import app.examelon.server.feature.listenrepeat.listenRepeatRoutes
+import app.examelon.server.feature.mock.mockRoutes
 import app.examelon.server.feature.placement.placementRoutes
 import app.examelon.server.feature.plan.planRoutes
 import app.examelon.server.feature.profile.profileRoutes
@@ -89,7 +93,7 @@ fun main() {
     val transcriber = WhisperCliTranscriber.fromEnv()
     val wiring = Wiring.fromEnv(auth)
     auth.sessionCheck = wiring.sessions
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, profiles = wiring.profiles, usage = wiring.usage, results = wiring.results, testReviews = wiring.testReviews, placementSessions = wiring.placement, billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
+    embeddedServer(Netty, port = port, host = "0.0.0.0", module = { module(auth, wiring.catalog, transcriber, wiring.admin, listening = wiring.listening, speaking = wiring.speaking, exercises = wiring.exercises, plans = wiring.plans, profiles = wiring.profiles, usage = wiring.usage, results = wiring.results, testReviews = wiring.testReviews, placementSessions = wiring.placement, mockSessions = wiring.mock, mockPartial = System.getenv("MOCK_ALLOW_PARTIAL") == "true", billing = wiring.billing, billingEvents = wiring.billingEvents, cdnBaseUrl = wiring.cdnBaseUrl) })
         .start(wait = true)
 }
 
@@ -115,6 +119,10 @@ fun Application.module(
     billingEvents: BillingEventStore? = null,
     /** Open placement tests; null when there is no database (the test is then not offered). */
     placementSessions: PlacementRepository? = null,
+    /** Open mock tests; null when there is no database (mock tests are then not offered). */
+    mockSessions: MockRepository? = null,
+    /** Development only: build a mock test from whatever content exists, even when a task of the real exam has none. */
+    mockPartial: Boolean = false,
     /** Test results and levels; null when there is no database. */
     results: ResultsRepository? = null,
     /** The reviews of finished tests; in memory when there is no database. */
@@ -218,6 +226,15 @@ fun Application.module(
             if (resultsService != null && exercises != null && exerciseService != null && placementSessions != null) {
                 placementRoutes(PlacementService(exercises, exerciseService, placementSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService), limits)
             }
+            if (resultsService != null && exercises != null && exerciseService != null && mockSessions != null) {
+                mockRoutes(
+                    MockTestService(
+                        exercises, exerciseService, MOCK_EXAMS, mockSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService,
+                        speaking = speaking?.let { SpeakingService(it, transcriber, limits.scoringSlots, recordAttempts = recordAttempts) }, allowPartial = mockPartial, listening = listening, cdnBaseUrl = cdnBaseUrl,
+                    ),
+                    limits,
+                )
+            }
             authenticate(SUPABASE_AUTH) {
                 get("/me") {
                     val user = call.authUser
@@ -227,3 +244,6 @@ fun Application.module(
         }
     }
 }
+
+/** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
+private val MOCK_EXAMS = listOf(ToeflMock)
