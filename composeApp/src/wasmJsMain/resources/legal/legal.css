@@ -33,3 +33,14 @@ footer.site { border-top:1px solid var(--border); color:var(--ink-muted); font-s
 footer.site div { max-width:760px; margin:0 auto; padding:20px; }
 .btn { display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff; font-weight:600; text-decoration:none; }
 @media (prefers-color-scheme: dark) { .btn { color:#06180f; } }
+/* Menu: one dropdown on every screen size, no script. */
+details.menu { position:relative; }
+details.menu summary { list-style:none; cursor:pointer; padding:8px 14px; border:1px solid var(--border); border-radius:999px; font-size:14px; font-weight:600; color:var(--ink); user-select:none; }
+details.menu summary::-webkit-details-marker { display:none; }
+details.menu summary::after { content:"▾"; margin-left:8px; color:var(--ink-muted); }
+details.menu[open] summary::after { content:"▴"; }
+details.menu summary:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+details.menu nav { position:absolute; right:0; top:calc(100% + 8px); z-index:10; min-width:230px; max-width:calc(100vw - 40px); background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.14); display:flex; flex-direction:column; }
+details.menu nav a { padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink); }
+details.menu nav a:hover { background:var(--brand-soft); }
+details.menu nav a[aria-current="page"] { background:var(--brand-soft); color:var(--on-brand-soft); font-weight:600; }

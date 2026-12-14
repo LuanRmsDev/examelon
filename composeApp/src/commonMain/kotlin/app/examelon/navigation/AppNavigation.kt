@@ -262,6 +262,8 @@ internal fun NavHostController.openTabRoute(route: Any) {
 private fun legalUrl(label: String): String? = when (label) {
     "Terms of Service" -> AppConfig.TERMS_URL
     "Privacy Policy" -> AppConfig.PRIVACY_URL
+    "Subscription terms" -> "${AppConfig.LEGAL_URL}/subscriptions"
+    "Exams and scores" -> "${AppConfig.LEGAL_URL}/disclaimer"
     else -> null
 }
 
