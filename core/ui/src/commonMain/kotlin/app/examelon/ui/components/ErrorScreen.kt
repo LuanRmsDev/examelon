@@ -29,6 +29,7 @@ fun ErrorScreen(
     title: String = "Something went wrong",
     secondaryLabel: String? = null,
     onSecondary: (() -> Unit)? = null,
+    retryLabel: String = "Try again",
 ) {
     val c = Examelon.colors
     Box(modifier.fillMaxSize().safeDrawingPadding()) {
@@ -40,7 +41,7 @@ fun ErrorScreen(
         ) {
             Text(title, style = Examelon.type.heading2, color = c.ink, textAlign = TextAlign.Center)
             Text(message, style = Examelon.type.body, color = c.inkMuted, textAlign = TextAlign.Center)
-            PrimaryButton("Try again", onRetry)
+            PrimaryButton(retryLabel, onRetry)
             if (secondaryLabel != null && onSecondary != null) QuietAction(secondaryLabel, onSecondary)
         }
     }

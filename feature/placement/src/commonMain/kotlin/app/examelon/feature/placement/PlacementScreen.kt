@@ -98,6 +98,17 @@ fun PlacementContent(
             LoadingScreen(null)
             return
         }
+        // The server's own words say which limit it is (the free plan's one test, or today's); there is nothing to retry.
+        PlacementStep.LIMIT_REACHED -> {
+            ErrorScreen(
+                message = state.message ?: "Your free plan's placement test has been used.",
+                title = "Your free test is used",
+                onRetry = onBack,
+                onBack = onBack,
+                retryLabel = "Back",
+            )
+            return
+        }
         PlacementStep.START_FAILED, PlacementStep.SUBMIT_FAILED -> {
             val sending = state.step == PlacementStep.SUBMIT_FAILED
             ErrorScreen(

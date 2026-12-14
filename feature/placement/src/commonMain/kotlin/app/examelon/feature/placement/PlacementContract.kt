@@ -7,7 +7,8 @@ import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementTiming
 import app.examelon.shared.exercise.ExerciseAnswers
 
-enum class PlacementStep { INTRO, STARTING, START_FAILED, PLAYING, SUBMITTING, SUBMIT_FAILED, RESULT }
+/** [LIMIT_REACHED]: the free plan's test is used (or today's), which is not a failure: the screen explains it and offers no retry. */
+enum class PlacementStep { INTRO, STARTING, START_FAILED, LIMIT_REACHED, PLAYING, SUBMITTING, SUBMIT_FAILED, RESULT }
 
 /** One question of the test, whatever its kind. [seconds] is how long it lasts: the timer runs from the moment it is shown. */
 sealed interface PlacementQuestion {

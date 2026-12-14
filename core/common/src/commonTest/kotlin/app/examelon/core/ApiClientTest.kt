@@ -64,6 +64,14 @@ class ApiClientTest {
         assertEquals(false, assertFailsWith<ApiException> { broken.get("/v1/me/profile") }.sessionEnded)
     }
 
+    @Test
+    fun thePlansLimitsAreToldApartFromFailures() = runTest {
+        for ((status, limit) in listOf(403 to true, 429 to true, 401 to false, 500 to false, 404 to false)) {
+            val (api, _) = client { respondError(HttpStatusCode.fromValue(status)) }
+            assertEquals(limit, assertFailsWith<ApiException> { api.post("/v1/placement/start") }.planLimit, "status $status")
+        }
+    }
+
     @Serializable
     private class Thing(val name: String, val count: Int)
 
