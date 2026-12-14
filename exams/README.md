@@ -1,0 +1,36 @@
+# Exams
+
+One folder per exam, named by its exam code with hyphens (`toefl-ibt` is the code `toefl_ibt` used in the app and the API). Open the folder to find everything about that exam: how the real exam works, how Examelon models it, what content it needs, what is missing.
+
+| Exam | Folder | Mock test |
+| --- | --- | --- |
+| TOEFL iBT (2026 format) | [`toefl-ibt/`](toefl-ibt/README.md) | Built. Needs speaking content loaded in production. |
+| TOEIC Listening & Reading | `toeic-lr/` (not started) | Planned next (`docs/15-mock-tests-plan.md`). |
+| IELTS Academic, Cambridge C1, DET, PTE, SVAR | not started | Planned, in that order. |
+
+The cross-exam reference (all exams side by side, with sources) stays in [`docs/02-exams-reference.md`](../docs/02-exams-reference.md); the plan for the mock tests is [`docs/15-mock-tests-plan.md`](../docs/15-mock-tests-plan.md).
+
+## What lives in an exam's folder
+
+```
+exams/<exam>/
+  README.md              the real format (sections, timing, scoring), how Examelon models it, content map, known gaps, how to load it
+  content/exercises/     practice sets that ONLY this exam uses (same JSON as content/exercises)
+  content/listening/     listening recordings that ONLY this exam uses (listening.json; the audio is built, not committed)
+```
+
+Content that several exams use (general grammar, vocabulary, reading, speaking prompts) stays in `content/`, tagged with the exams it serves in each set's `exams` field. It is not copied into exam folders: a copy would drift, and moving it into one exam would make the others depend on that exam.
+
+## How exams stay independent
+
+- **Code.** Each exam owns three small things and nothing else: its profile and score conversion in `shared/.../exam/<exam>/`, its mock definition in `server/domain/.../mock/<exam>/` (which task takes its questions from where, and how skills become its scale), and its folder here. `MockTestService` knows only the interface `MockExamDefinition`; it never names an exam. The one place exams are listed is `MOCK_EXAMS` in `server/.../Application.kt`.
+- **Content.** Topic and task names that only one exam uses carry the exam's prefix (`toefl_conversation`), so two exams cannot take each other's sets by accident.
+- **No imports between exams.** An exam's package must not import another exam's package. If two exams need the same thing (a CEFR band table, a speaking scorer), it moves up into the generic code (`ExamProfile`, `LevelEstimator`, the scorers).
+
+## Adding an exam
+
+1. Copy `toefl-ibt/README.md` as the start of `exams/<exam>/README.md` and fill it from the official sources (`docs/02`).
+2. `shared/.../exam/<exam>/`: the `ExamProfile` and the conversion to the exam's scale, with tests.
+3. `server/domain/.../mock/<exam>/`: a `MockExamDefinition`. Add it to `MOCK_EXAMS`.
+4. Author the content that only this exam needs under `exams/<exam>/content/`. `./gradlew :server:test` checks it.
+5. Add the exam to `MOCK_EXAMS` in `composeApp/.../navigation/AppNavigation.kt` so its card opens the test.

@@ -9,7 +9,9 @@ import kotlin.test.assertTrue
 
 /** The sets kept in git must pass the same gate the dashboard applies on import, and fit its limits. */
 class ExerciseContentFileTest {
-    private val files = File("../content/exercises").listFiles { f -> f.extension == "json" }.orEmpty().sortedBy { it.name }
+    // Shared sets in content/exercises, and the sets only one exam uses in exams/<exam>/content/exercises.
+    private val files = (listOf(File("../content/exercises")) + File("../exams").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "content/exercises") })
+        .flatMap { dir -> dir.listFiles { f -> f.extension == "json" }.orEmpty().toList() }.sortedBy { it.name }
     private val sets get() = files.flatMap { ExerciseBundle.parse(it.readText()).sets }
 
     @Test

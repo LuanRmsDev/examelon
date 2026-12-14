@@ -18,6 +18,7 @@ import app.examelon.server.domain.listenrepeat.ListenRepeatService
 import app.examelon.server.domain.listenrepeat.Transcriber
 import app.examelon.server.domain.listenrepeat.WavAudio
 import app.examelon.server.domain.mock.MockTestService
+import app.examelon.server.domain.mock.toefl.ToeflMock
 import app.examelon.server.domain.plan.PlanService
 import app.examelon.server.domain.results.ResultsService
 import app.examelon.shared.api.AnswerKey
@@ -52,7 +53,7 @@ class MockTestServiceTest {
     private val results = ResultsService(JdbcResultsRepository(db), { clock.instant() })
     private var ids = 0
     private fun service(partial: Boolean = true) = MockTestService(
-        exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "mock-${ids++}" }, allowPartial = partial, listening = listeningRepo, cdnBaseUrl = "https://cdn.test",
+        exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), listOf(ToeflMock), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "mock-${ids++}" }, allowPartial = partial, listening = listeningRepo, cdnBaseUrl = "https://cdn.test",
     )
 
     private fun item(n: Int) = ItemFields("q$n", ExerciseEngine.MULTIPLE_CHOICE, "Question $n?", listOf(ChoiceOption("a", "wrong"), ChoiceOption("b", "right")), key = AnswerKey(correct = listOf("b")), explanation = "SECRET")
@@ -178,7 +179,7 @@ class MockTestServiceTest {
         val catalog = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i", voice = "synthetic") })
         val speech = ListenRepeatService(catalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
         val s = MockTestService(
-            exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "speak-${ids++}" },
+            exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), listOf(ToeflMock), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "speak-${ids++}" },
             clips = catalog, speech = speech, allowPartial = true, listening = listeningRepo, cdnBaseUrl = "https://cdn.test",
         )
         val session = s.start("u1", "toefl_ibt")

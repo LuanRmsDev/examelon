@@ -37,7 +37,7 @@ When a task conflicts with one of these, follow these rules and point out the co
 | File | What it covers |
 | --- | --- |
 | [01-product-overview.md](01-product-overview.md) | Vision, audience, brand, principles, scope, business model |
-| [02-exams-reference.md](02-exams-reference.md) | Supported exams: formats, score scales, task types, shared task map, sources |
+| [02-exams-reference.md](02-exams-reference.md) | Supported exams: formats, score scales, task types, shared task map, sources. One folder per exam, with its own README and content: [`../exams/`](../exams/README.md) |
 | [03-functional-requirements.md](03-functional-requirements.md) | All functional requirements by module, with IDs and priorities |
 | [04-user-experience.md](04-user-experience.md) | Navigation, screens, key user flows, UX rules |
 | [05-scoring-and-feedback.md](05-scoring-and-feedback.md) | Scoring system, criteria, CEFR, score estimates, disclaimers |

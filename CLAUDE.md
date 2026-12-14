@@ -2,6 +2,10 @@
 
 Product context starts at `docs/README.md`; how to run and operate things is in `README.md` and `docs/engineering/`. UI work follows `design-system/CLAUDE.md`.
 
+## Exams
+
+Each exam has its own folder, `exams/<code>/` (see `exams/README.md`): format, scoring, content map, gaps, and the content only that exam uses. Exams are independent: one exam's code or content never imports or refers to another's. Shared content stays in `content/`.
+
 ## Architecture
 
 Each area has its own definition. Read the file for the area you are changing; it overrides habits from other projects.

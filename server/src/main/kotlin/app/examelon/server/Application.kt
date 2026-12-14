@@ -23,6 +23,7 @@ import app.examelon.server.domain.listenrepeat.ListenRepeatService
 import app.examelon.server.domain.listenrepeat.Transcriber
 import app.examelon.server.domain.mock.MockRepository
 import app.examelon.server.domain.mock.MockTestService
+import app.examelon.server.domain.mock.toefl.ToeflMock
 import app.examelon.server.domain.placement.PlacementRepository
 import app.examelon.server.domain.placement.PlacementService
 import app.examelon.server.domain.plan.NoPlans
@@ -228,7 +229,7 @@ fun Application.module(
             if (resultsService != null && exercises != null && exerciseService != null && mockSessions != null) {
                 mockRoutes(
                     MockTestService(
-                        exercises, exerciseService, mockSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService,
+                        exercises, exerciseService, MOCK_EXAMS, mockSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService,
                         speaking = speaking?.let { SpeakingService(it, transcriber, limits.scoringSlots, recordAttempts = recordAttempts) }, allowPartial = mockPartial, listening = listening, cdnBaseUrl = cdnBaseUrl,
                     ),
                     limits,
@@ -243,3 +244,6 @@ fun Application.module(
         }
     }
 }
+
+/** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
+private val MOCK_EXAMS = listOf(ToeflMock)

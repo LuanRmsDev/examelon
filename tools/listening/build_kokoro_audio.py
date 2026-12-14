@@ -9,7 +9,7 @@ Setup, once (outside the repository; Python 3.10 to 3.12; espeak-ng for unknown 
     brew install python@3.12 espeak-ng
     /opt/homebrew/bin/python3.12 -m venv ~/kokoro-venv && ~/kokoro-venv/bin/pip install kokoro soundfile
 Run (macOS: it turns the WAV into AAC with `afconvert`; elsewhere change that one call to ffmpeg):
-    ~/kokoro-venv/bin/python build_kokoro_audio.py ../../content/listening/toefl-1 /path/to/out [only-id-prefix]
+    ~/kokoro-venv/bin/python build_kokoro_audio.py ../../exams/toefl-ibt/content/listening /path/to/out [only-id-prefix]
 """
 import json, subprocess, sys, tempfile, wave
 from pathlib import Path
