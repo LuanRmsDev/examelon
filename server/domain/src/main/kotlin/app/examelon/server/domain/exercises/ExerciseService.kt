@@ -64,8 +64,10 @@ class ExerciseService(
     }
 
     /** A published set as the learner sees it: **no answer keys or explanations**. */
-    fun set(id: String): ExerciseSet {
-        val s = published(id)
+    fun set(id: String): ExerciseSet = shown(published(id))
+
+    /** The same view of a set the caller has already read (and checked is published), so it is not read from the database again. */
+    fun shown(s: StoredSet): ExerciseSet {
         return ExerciseSet(
             summary = summary(s), instructions = s.instructions, passage = s.passage,
             items = s.items.map(::shown),

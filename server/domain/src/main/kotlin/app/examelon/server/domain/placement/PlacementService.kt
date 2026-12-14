@@ -73,6 +73,7 @@ class PlacementService(
     private val log = LoggerFactory.getLogger(PlacementService::class.java)
 
     fun start(userId: String): PlacementSession {
+        val began = System.nanoTime()
         if (!plans.isPremium(userId) && results.placementsTaken(userId) >= 1) {
             throw PremiumRequired("The free plan includes one placement test. Premium lets you take it again.")
         }
@@ -89,6 +90,8 @@ class PlacementService(
             val clip = clips!![c.clipId]!!
             PlacementClip(i, clips.audioUrl(c.clipId) ?: "/v1/listen-repeat/clips/${c.clipId}/audio", clip.durationMs)
         }
+        // The server logs no requests, so this line is how a slow start shows up: the database is remote and each read costs time.
+        log.info("Placement test built in {} ms ({} questions, {} speaking)", (System.nanoTime() - began) / 1_000_000, built.sumOf { it.part.set.items.size }, asked.size)
         return PlacementSession(id, built.map { it.part }, now.plus(OPEN_FOR).toString(), asked)
     }
 
@@ -213,12 +216,6 @@ class PlacementService(
         return first.take(a) + second.take(b)
     }
 
-    /** The stored sets read so far while one test is built, so a set is read from the database once however often it is looked at. */
-    private class SetCache(private val repository: ExerciseRepository) {
-        private val loaded = HashMap<String, StoredSet?>()
-        fun get(id: String): StoredSet? = loaded.getOrPut(id) { repository.set(id) }
-    }
-
     /** The ids of the listening items of [stored] that a generated voice says: their clip says so. Unknown clips count as real. */
     private fun syntheticItems(stored: StoredSet?): Set<String> {
         val catalog = clips ?: return emptySet()
@@ -234,34 +231,43 @@ class PlacementService(
     }
 
     /**
-     * A listening set that can give both voices is preferred. Only a few random sets are looked at ([MAX_SET_TRIES]): every look is a
-     * database read, and a catalogue has many sets per level, so looking at all of them made the test take a minute to start.
+     * A listening set that can give both voices is preferred. Only the few random sets in [tried] ([MAX_SET_TRIES] per level) are
+     * looked at, and they were all read together beforehand: the database is remote and every read costs time.
      */
-    private fun pickListeningSet(candidates: List<SetRow>, perBlock: Int, cache: SetCache): SetRow? {
-        val tried = candidates.shuffled(random).take(MAX_SET_TRIES)
-        return tried.firstOrNull { row ->
-            val stored = cache.get(row.id)
+    private fun pickListeningSet(tried: List<SetRow>, perBlock: Int, loaded: Map<String, StoredSet>): SetRow? =
+        tried.firstOrNull { row ->
+            val stored = loaded[row.id]
             val synthetic = syntheticItems(stored).size
             synthetic >= perBlock / 2 && (stored?.items?.size ?: 0) - synthetic >= perBlock - perBlock / 2
-        } ?: tried.firstOrNull()
-    }
+        } ?: tried.firstOrNull { loaded[it.id] != null }
 
     private class Built(val part: PlacementPart, val issued: IssuedPart)
 
-    /** One block per level for each skill that has content at two levels or more; fewer than that cannot place anyone. */
+    /**
+     * One block per level for each skill that has content at two levels or more; fewer than that cannot place anyone. Two reads
+     * in all: the rows of every skill, then every set that could be used (a few per level) together.
+     */
     private fun build(): List<Built> {
         val blocks = ArrayList<Built>()
-        val cache = SetCache(exerciseRepository)
-        for ((source, skill, perBlock) in SKILLS) {
-            val rows = exerciseRepository.publishedRows(source)
+        val rowsBySkill = exerciseRepository.publishedRows(SKILLS.map { it.source }).groupBy { it.skill }
+        // Decide which sets to look at first, then read them all in one go.
+        val looks = SKILLS.associateWith { spec ->
+            LADDER.map { level ->
+                val candidates = rowsBySkill[spec.source].orEmpty().filter { it.level == level.name && it.itemCount >= MIN_ITEMS }.shuffled(random)
+                if (spec.source == ExerciseSkill.LISTEN_WRITE) candidates.take(MAX_SET_TRIES) else candidates.take(1)
+            }
+        }
+        val loaded = exerciseRepository.sets(looks.values.flatten().flatten().map { it.id }.distinct()).filter { it.status == "published" }.associateBy { it.id }
+        for (spec in SKILLS) {
             val perSkill = ArrayList<Built>()
-            for (level in LADDER) {
-                val candidates = rows.filter { it.level == level.name && it.itemCount >= MIN_ITEMS }
-                val listening = source == ExerciseSkill.LISTEN_WRITE
-                val row = (if (listening) pickListeningSet(candidates, perBlock, cache) else candidates.randomOrNull(random)) ?: continue
-                val set = exercises.set(row.id)
-                val items = if (listening) mixedListening(cache.get(row.id), set.items, perBlock) else set.items.take(perBlock)
-                perSkill += Built(PlacementPart(skill, set.copy(items = items)), IssuedPart(skill, level.name, row.id, items.map { it.id }))
+            LADDER.forEachIndexed { i, level ->
+                val tried = looks.getValue(spec)[i]
+                val listening = spec.source == ExerciseSkill.LISTEN_WRITE
+                val row = (if (listening) pickListeningSet(tried, spec.itemsPerBlock, loaded) else tried.firstOrNull { loaded[it.id] != null }) ?: return@forEachIndexed
+                val stored = loaded.getValue(row.id)
+                val set = exercises.shown(stored)
+                val items = if (listening) mixedListening(stored, set.items, spec.itemsPerBlock) else set.items.take(spec.itemsPerBlock)
+                perSkill += Built(PlacementPart(spec.skill, set.copy(items = items)), IssuedPart(spec.skill, level.name, row.id, items.map { it.id }))
             }
             if (perSkill.size >= MIN_LEVELS) blocks += perSkill
         }
