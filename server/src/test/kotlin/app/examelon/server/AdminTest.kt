@@ -542,6 +542,23 @@ class AdminTest {
     }
 
     @Test
+    fun aClipIsARealRecordingUnlessSaidOtherwiseAndTheVoiceCanBeChanged() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals("human", w.catalog["lr-001"]!!.voice, "the seeded clips are real recordings")
+        val made = c.upload(mp3("lr-006"), "A generated sentence for the test.", extra = mapOf("voice" to "synthetic"))
+        assertEquals(HttpStatusCode.Created, made.status, made.bodyAsText())
+        val id = json.parseToJsonElement(made.bodyAsText()).jsonObject["id"]!!.jsonPrimitive.content
+        assertEquals("synthetic", json.parseToJsonElement(made.bodyAsText()).jsonObject["voice"]!!.jsonPrimitive.content)
+        assertTrue(w.catalog[id]!!.synthetic, "the apps and the placement test see it at once")
+        val back = c.patch("/admin/api/listen-repeat/clips/$id") { contentType(ContentType.Application.Json); setBody("""{"voice":"human"}""") }
+        assertEquals(HttpStatusCode.OK, back.status, back.bodyAsText())
+        assertEquals("human", w.catalog[id]!!.voice)
+        assertEquals(HttpStatusCode.BadRequest, c.patch("/admin/api/listen-repeat/clips/$id") { contentType(ContentType.Application.Json); setBody("""{"voice":"robot"}""") }.status)
+        assertEquals(HttpStatusCode.BadRequest, c.upload(mp3("lr-007"), "Another fine sentence here.", extra = mapOf("voice" to "robot")).status)
+    }
+
+    @Test
     fun editingRecomputesTheLengthAndIsVisibleToTheApps() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)

@@ -283,7 +283,7 @@ internal fun Route.dataRoutes(d: AdminDeps) {
                 val created = lr.create(
                     who.email, call.clientIp(),
                     NewClip(audio, form.fileName, form.fields["text"].orEmpty(), form.fields["accent"].orEmpty(), form.fields["license"]?.ifBlank { null },
-                        form.fields["source"]?.ifBlank { null }, form.fields["allowDuplicateText"] == "true"),
+                        form.fields["source"]?.ifBlank { null }, form.fields["allowDuplicateText"] == "true", form.fields["voice"]?.ifBlank { null }),
                 )
                 call.respond(HttpStatusCode.Created, created)
             }

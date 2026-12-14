@@ -124,6 +124,59 @@ class PlacementTest {
         }
     }
 
+    // Voices: the even clips are generated, the odd ones are real people.
+    private val voiceCatalog = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i", voice = if ((i + 1) % 2 == 0) "synthetic" else "human") })
+    private val voiceSpeech = ListenRepeatService(voiceCatalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
+    private fun voicePlacement(seed: Int) = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(seed), { "voice-$seed-${ids++}" }, voiceCatalog, voiceSpeech)
+    private fun clipNumber(url: String?) = url!!.substringAfterLast("clip-").toInt()
+
+    @Test
+    fun halfOfTheListeningAndHalfOfTheSpeakingAreGeneratedVoices() {
+        // Listening sets with eight items (four of each voice), so the test has a real choice to make.
+        for (level in listOf("A2", "B1", "B2", "C1")) exerciseRepo.saveSet(StoredSet(
+            "listening-$level", ExerciseSkill.LISTEN_WRITE, "Listening $level", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
+            (1..8).map { item(it, "clip-$it") }, "published",
+        ))
+        content(listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING))
+        for (seed in 1..6) {
+            val session = voicePlacement(seed).start("u$seed")
+            val listening = session.parts.filter { it.skill == "listening" }
+            assertEquals(4, listening.size)
+            for (part in listening) {
+                assertEquals(4, part.set.items.size)
+                assertEquals(2, part.set.items.count { clipNumber(it.audioUrl) % 2 == 0 }, "two generated voices and two real ones in a block")
+            }
+            val spoken = sessionsRepo.speaking("u$seed", session.id)
+            assertEquals(8, spoken.size)
+            spoken.groupBy { it.level }.values.forEach { two ->
+                assertEquals(1, two.count { voiceCatalog[it.clipId]!!.synthetic }, "one of each in a level: ${two.map { it.clipId }}")
+            }
+            assertEquals(4, spoken.count { voiceCatalog[it.clipId]!!.synthetic })
+        }
+    }
+
+    @Test
+    fun withoutGeneratedVoicesTheTestUsesTheRealOnesAndIsStillWhole() {
+        content()
+        val session = speakingPlacement.start("u1") // every clip is a real person
+        assertEquals(8, session.speaking.size)
+        assertEquals(16, session.parts.filter { it.skill == "listening" }.sumOf { it.set.items.size })
+    }
+
+    @Test
+    fun aSetWithTooFewOfOneVoiceIsFilledWithTheOther() {
+        for (level in listOf("A2", "B1")) exerciseRepo.saveSet(StoredSet(
+            "listening-$level", ExerciseSkill.LISTEN_WRITE, "Listening $level", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
+            (1..8).map { item(it, "clip-$it") }, "published",
+        ))
+        content(listOf(ExerciseSkill.GRAMMAR), levels = listOf("A2", "B1"))
+        // only clip-2 is generated: a block takes it and fills the rest with real voices
+        val one = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i", voice = if (i == 1) "synthetic" else "human") })
+        val service = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(3), { "few-${ids++}" }, one, ListenRepeatService(one, Transcriber { heard }, java.util.concurrent.Semaphore(2)))
+        val session = service.start("u1")
+        session.parts.filter { it.skill == "listening" }.forEach { assertEquals(4, it.set.items.size) }
+    }
+
     private fun premium(user: String) = plansRepo.save(StoredSubscription(user, "premium", "admin", "active", null, null, now))
 
     /** Answers every question right up to [passUpTo] (inclusive) and wrong above it. */

@@ -360,6 +360,7 @@ paths:
                 license: { type: string }
                 source: { type: string }
                 allowDuplicateText: { type: boolean }
+                voice: { type: string, enum: [human, synthetic], description: "Default human" }
       responses:
         '201':
           description: Created
@@ -1697,6 +1698,7 @@ components:
         createdAt: { type: string }
         updatedAt: { type: string }
         updatedBy: { type: string, nullable: true }
+        voice: { type: string, enum: [human, synthetic], description: A real recording or text-to-speech. The placement test uses half of each. }
     ClipPageDto:
       type: object
       properties:
@@ -1711,6 +1713,7 @@ components:
         accent: { type: string, nullable: true }
         license: { type: string, nullable: true }
         source: { type: string, nullable: true }
+        voice: { type: string, enum: [human, synthetic], nullable: true }
     BulkActiveRequest:
       type: object
       required: [ids, active]
