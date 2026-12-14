@@ -69,6 +69,8 @@ data class MockSectionStart(
     val endsAt: String,
     val parts: List<PlacementPart> = emptyList(),
     val speaking: List<MockSpeakingItem> = emptyList(),
+    /** How many seconds of the section are left when this was sent: the app counts down from it, so its own clock need not match the server's. */
+    val secondsLeft: Int = 0,
 )
 
 /** The answers of one stage. [PlacementAnswer.part] is an index in [MockSectionStart.parts]. */

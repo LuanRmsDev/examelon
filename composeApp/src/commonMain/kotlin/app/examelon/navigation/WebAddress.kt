@@ -26,6 +26,7 @@ fun webAddress(destination: NavDestination): String = when {
     destination.isRoute<SpeakingHistoryRoute>() -> "#/speaking-history"
     destination.isRoute<PracticeSettingsRoute>() -> "#/practice-settings"
     destination.isRoute<PlacementRoute>() -> "#/placement-test"
+    destination.isRoute<MockRoute>() -> "#/mock-test"
     destination.isRoute<ProgressRoute>() -> "#/progress"
     destination.isRoute<PaywallRoute>() -> "#/premium"
     destination.isRoute<DetailsRoute>() -> "#/details"

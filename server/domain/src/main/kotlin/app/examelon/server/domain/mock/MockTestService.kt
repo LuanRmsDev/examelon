@@ -374,7 +374,8 @@ class MockTestService(
                 MockSpeakingItem(i, REPEAT, null, clips?.let { it.audioUrl(slot.ref) ?: "/v1/listen-repeat/clips/${slot.ref}/audio" }, clip?.durationMs ?: 0, REPEAT_SECONDS)
             } else MockSpeakingItem(i, INTERVIEW, speaking?.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0)?.prompts?.firstOrNull { it.id == slot.ref }?.text, seconds = INTERVIEW_SECONDS)
         }
-        return MockSectionStart(index, state.stage, if (section.adaptive) 2 else 1, state.startedAt!!, state.endsAt!!, parts, items)
+        val left = Duration.between(clock.instant(), Instant.parse(state.endsAt)).seconds.toInt().coerceAtLeast(0)
+        return MockSectionStart(index, state.stage, if (section.adaptive) 2 else 1, state.startedAt!!, state.endsAt!!, parts, items, left)
     }
 
     // ---- content sources
@@ -473,8 +474,8 @@ class MockTestService(
     private companion object {
         const val REPEAT = "repeat"
         const val INTERVIEW = "interview"
-        const val REPEAT_SECONDS = 20
-        const val INTERVIEW_SECONDS = 45
+        const val REPEAT_SECONDS = 12
+        const val INTERVIEW_SECONDS = 30
         val LADDER = listOf("A2", "B1", "B2", "C1")
         val MIDDLE = listOf("B1", "B2")
         val HARD = listOf("B2", "C1")

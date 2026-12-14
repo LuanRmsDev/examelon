@@ -40,6 +40,7 @@ kotlin {
             implementation(projects.feature.exercises)
             implementation(projects.feature.listening)
             implementation(projects.feature.listenrepeat)
+            implementation(projects.feature.mocktest)
             implementation(projects.feature.placement)
             implementation(projects.feature.plan)
             implementation(projects.feature.profile)

@@ -18,6 +18,7 @@ import app.examelon.data.auth.createSupabase
 import app.examelon.data.exercises.ExerciseApi
 import app.examelon.data.listening.ListeningApi
 import app.examelon.data.listenrepeat.ListenRepeatApi
+import app.examelon.data.mock.MockApi
 import app.examelon.data.placement.PlacementApi
 import app.examelon.data.plan.PlanApi
 import app.examelon.data.profile.ProfileApi
@@ -31,6 +32,7 @@ import app.examelon.domain.billing.Purchases
 import app.examelon.domain.exercises.ExerciseBackend
 import app.examelon.domain.listening.ListeningBackend
 import app.examelon.domain.listenrepeat.ListenRepeatBackend
+import app.examelon.domain.mock.MockBackend
 import app.examelon.domain.placement.PlacementBackend
 import app.examelon.domain.plan.PlanBackend
 import app.examelon.domain.plan.PlanRepository
@@ -45,6 +47,7 @@ import app.examelon.feature.auth.SessionViewModel
 import app.examelon.feature.exercises.ExerciseViewModel
 import app.examelon.feature.listening.ListeningViewModel
 import app.examelon.feature.listenrepeat.ListenRepeatViewModel
+import app.examelon.feature.mocktest.MockViewModel
 import app.examelon.feature.placement.PlacementViewModel
 import app.examelon.feature.plan.PlanViewModel
 import app.examelon.feature.profile.ProfileViewModel
@@ -85,6 +88,7 @@ fun appModule(store: KeyValueStore) = module {
     single<ProgressBackend> { ProgressApi(get()) }
     single { ProgressRepository(get()) }
     single<PlacementBackend> { PlacementApi(get()) }
+    single<MockBackend> { MockApi(get()) }
     single<ReviewBackend> { ReviewApi(get()) }
     // Buying Premium: nothing yet, until the payment provider is set up (docs/engineering/payments.md).
     single<Purchases> { NoPurchases }
@@ -99,6 +103,7 @@ fun appModule(store: KeyValueStore) = module {
     viewModel { ProfileViewModel(get()) }
     viewModel { ProgressViewModel(get()) }
     viewModel { PlacementViewModel(get(), now = now) }
+    viewModel { params -> MockViewModel(params.get(), get(), now = now) }
     viewModel { (resultId: String) -> ReviewViewModel(resultId, get()) }
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { (exams: List<String>) -> ListeningViewModel(get(), exams) }
