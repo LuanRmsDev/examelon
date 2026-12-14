@@ -4,7 +4,7 @@ import app.examelon.core.ApiClient
 import app.examelon.shared.api.PlacementResult
 import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementSubmit
-import io.ktor.client.call.body
+import app.examelon.core.read
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -22,7 +22,7 @@ interface PlacementBackend {
 
 class PlacementApi(private val api: ApiClient) : PlacementBackend {
     override suspend fun start(): PlacementSession =
-        api.post("/v1/placement/start").body<PlacementSession>().let { s ->
+        api.post("/v1/placement/start").read<PlacementSession>().let { s ->
             // A path on the API (no CDN configured) becomes a full address for the player.
             s.copy(
                 parts = s.parts.map { p -> p.copy(set = p.set.copy(items = p.set.items.map { q -> q.audioUrl?.takeIf { it.startsWith("/") }?.let { q.copy(audioUrl = api.baseUrl + it) } ?: q })) },
@@ -34,7 +34,7 @@ class PlacementApi(private val api: ApiClient) : PlacementBackend {
         api.post("/v1/placement/$sessionId/submit") {
             contentType(ContentType.Application.Json)
             setBody(request)
-        }.body()
+        }.read()
 
     override suspend fun speak(sessionId: String, index: Int, wav: ByteArray) {
         api.post("/v1/placement/$sessionId/speaking/$index") {

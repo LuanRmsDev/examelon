@@ -3,7 +3,7 @@ package app.examelon.profile
 import app.examelon.core.ApiClient
 import app.examelon.shared.api.ProfileRequest
 import app.examelon.shared.api.ProfileResponse
-import io.ktor.client.call.body
+import app.examelon.core.read
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
@@ -15,11 +15,11 @@ interface ProfileBackend {
 }
 
 class ProfileApi(private val api: ApiClient) : ProfileBackend {
-    override suspend fun profile(): ProfileResponse = api.get("/v1/me/profile").body()
+    override suspend fun profile(): ProfileResponse = api.get("/v1/me/profile").read()
 
     override suspend fun save(request: ProfileRequest): ProfileResponse =
         api.put("/v1/me/profile") {
             contentType(ContentType.Application.Json)
             setBody(request)
-        }.body()
+        }.read()
 }

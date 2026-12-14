@@ -2,7 +2,7 @@ package app.examelon.progress
 
 import app.examelon.core.ApiClient
 import app.examelon.shared.api.ProgressResponse
-import io.ktor.client.call.body
+import app.examelon.core.read
 
 /** What the app needs from the server about the learner's level and tests. A fake stands in for it in tests. */
 interface ProgressBackend {
@@ -10,5 +10,5 @@ interface ProgressBackend {
 }
 
 class ProgressApi(private val api: ApiClient) : ProgressBackend {
-    override suspend fun progress(): ProgressResponse = api.get("/v1/me/progress").body()
+    override suspend fun progress(): ProgressResponse = api.get("/v1/me/progress").read()
 }

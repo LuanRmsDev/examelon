@@ -6,7 +6,7 @@ import app.examelon.shared.api.SpeakingFeedback
 import app.examelon.shared.api.SpeakingHistory
 import app.examelon.shared.api.SpeakingPromptList
 import app.examelon.shared.api.SpeakingTask
-import io.ktor.client.call.body
+import app.examelon.core.read
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.parameter
 import io.ktor.client.request.setBody
@@ -37,7 +37,7 @@ class SpeakingApi(private val api: ApiClient) : SpeakingBackend {
             parameter("limit", limit)
             parameter("offset", offset)
             seed?.let { parameter("seed", it) }
-        }.body()
+        }.read()
 
     override suspend fun attempt(promptId: String, wav: ByteArray): SpeakingFeedback =
         api.post("/v1/speaking/prompts/$promptId/attempt") {
@@ -48,9 +48,9 @@ class SpeakingApi(private val api: ApiClient) : SpeakingBackend {
                 socketTimeoutMillis = 240_000
                 requestTimeoutMillis = 260_000
             }
-        }.body()
+        }.read()
 
-    override suspend fun history(): List<SpeakingAttemptSummary> = api.get("/v1/speaking/attempts").body<SpeakingHistory>().attempts
+    override suspend fun history(): List<SpeakingAttemptSummary> = api.get("/v1/speaking/attempts").read<SpeakingHistory>().attempts
 
     override suspend fun deleteAttempt(id: String) {
         api.delete("/v1/speaking/attempts/$id")

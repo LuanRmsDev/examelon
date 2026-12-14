@@ -15,6 +15,7 @@ import io.ktor.http.contentType
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -51,6 +52,22 @@ class ApiClientTest {
 
         api.get("/v1/tests") { parameter("exam", "ielts"); parameter("exam", "toefl") }
         assertEquals(listOf("ielts", "toefl"), seen.last().url.parameters.getAll("exam"))
+    }
+
+    @Serializable
+    private class Thing(val name: String, val count: Int)
+
+    @Test
+    fun anAnswerTheAppCannotReadIsAnApiExceptionNotACrashOrAnEndlessWait() = runTest {
+        val json = headersOf(HttpHeaders.ContentType, "application/json")
+        // a field the app needs is missing, the text is not JSON, and the reply is cut off
+        for (body in listOf("""{"name":"x"}""", "<html>not json</html>", """{"name":"x","cou""")) {
+            val (api, _) = client { respond(body, HttpStatusCode.OK, json) }
+            val e = assertFailsWith<ApiException> { api.get("/v1/thing").read<Thing>() }
+            assertEquals(UNREADABLE_ANSWER, e.message)
+        }
+        val (ok, _) = client { respond("""{"name":"x","count":2,"extra":true}""", HttpStatusCode.OK, json) }
+        assertEquals(2, ok.get("/v1/thing").read<Thing>().count, "a field the app does not know is ignored")
     }
 
     @Test

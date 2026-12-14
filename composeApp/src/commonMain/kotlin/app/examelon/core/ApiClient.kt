@@ -1,6 +1,7 @@
 package app.examelon.core
 
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
@@ -90,4 +91,21 @@ fun defaultHttpClient(): HttpClient = HttpClient {
         socketTimeoutMillis = 30_000
         requestTimeoutMillis = 45_000
     }
+}
+
+/** What the learner reads when the server's answer is not in a form this version of the app understands. */
+const val UNREADABLE_ANSWER = "The server's answer could not be read. Reload the app to get the latest version, then try again."
+
+/**
+ * The body of a successful answer as [T]. An answer the app cannot read (an older app talking to a newer server, a reply cut off on the
+ * way) becomes an [ApiException] like every other failure, so a screen shows an error with "Try again" instead of waiting for ever.
+ */
+suspend inline fun <reified T> HttpResponse.read(): T = try {
+    body<T>()
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Throwable) {
+    // Throwable, not Exception: on the web a failed decode can arrive as a kotlin.Error.
+    println("Examelon API answer could not be read: $e")
+    throw ApiException(UNREADABLE_ANSWER)
 }

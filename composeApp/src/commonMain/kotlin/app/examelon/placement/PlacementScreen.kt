@@ -110,7 +110,13 @@ fun PlacementContent(
     // Leaving mid-test gives the attempt up (it was counted when it started), so ask first.
     val leave = { if (state.step == PlacementStep.PLAYING) confirmLeave = true else onBack() }
     when (state.step) {
-        PlacementStep.STARTING, PlacementStep.SUBMITTING -> {
+        PlacementStep.STARTING -> {
+            // Leaving is allowed while the test is being built: nothing of the learner's is lost yet.
+            LoadingScreen(onBack)
+            return
+        }
+        // The answers are on their way and must not be abandoned; a slow or failed send ends in the error below.
+        PlacementStep.SUBMITTING -> {
             LoadingScreen(null)
             return
         }
@@ -127,6 +133,11 @@ fun PlacementContent(
             return
         }
         else -> Unit
+    }
+    // A state that should not happen (a test with no question on screen, a finished test with no result) is an error, never a blank page.
+    if ((state.step == PlacementStep.PLAYING && state.current == null) || (state.step == PlacementStep.RESULT && state.result == null)) {
+        ErrorScreen("The test could not be shown.", onRetry = { onIntent(PlacementIntent.Retry) }, onBack = onBack, title = "Something went wrong")
+        return
     }
     FeatureScaffold(
         title = "Placement test",

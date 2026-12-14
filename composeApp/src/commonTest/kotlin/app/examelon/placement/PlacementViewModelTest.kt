@@ -47,12 +47,16 @@ private class FakeBackend : PlacementBackend {
     var speakGate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     val spoken = mutableListOf<Int>()
     var startFails: String? = null
+    var startBreaks = false
+    var startEmpty = false
     var submitFails: String? = null
     var starts = 0
     val submitted = mutableListOf<PlacementSubmit>()
     override suspend fun start(): PlacementSession {
         starts++
         startFails?.let { throw ApiException(it) }
+        if (startBreaks) throw IllegalStateException("cannot decode")
+        if (startEmpty) return PlacementSession("empty", emptyList(), "2999-01-01T00:00:00Z")
         return if (withSpeaking) SPEAKING_SESSION else SESSION
     }
     override suspend fun speak(sessionId: String, index: Int, wav: ByteArray) {
@@ -105,6 +109,43 @@ class PlacementViewModelTest {
         model.onIntent(PlacementIntent.Start)
         dispatcher.scheduler.runCurrent()
         assertEquals(1, backend.starts)
+    }
+
+    @Test
+    fun anAnswerTheAppCannotReadShowsAFailureInsteadOfLoadingForEver() {
+        backend.startBreaks = true
+        model.onIntent(PlacementIntent.Start)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.START_FAILED, model.state.value.step)
+        assertEquals("Something went wrong with the test. Try again.", model.state.value.message)
+        backend.startBreaks = false
+        model.onIntent(PlacementIntent.Retry)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.PLAYING, model.state.value.step)
+    }
+
+    @Test
+    fun aTestWithNoQuestionsIsAFailureNotABlankScreen() {
+        backend.startEmpty = true
+        model.onIntent(PlacementIntent.Start)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.START_FAILED, model.state.value.step)
+        assertTrue(model.state.value.message!!.contains("no questions"))
+        backend.startEmpty = false
+        model.onIntent(PlacementIntent.Retry)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.PLAYING, model.state.value.step)
+    }
+
+    @Test
+    fun retryFromABrokenStateBeginsAgainFromTheIntroduction() {
+        started()
+        assertEquals(PlacementStep.PLAYING, model.state.value.step)
+        model.onIntent(PlacementIntent.Retry)
+        dispatcher.scheduler.runCurrent()
+        assertEquals(PlacementStep.PLAYING, model.state.value.step)
+        assertEquals(0, model.state.value.position)
+        assertEquals(2, backend.starts)
     }
 
     @Test
