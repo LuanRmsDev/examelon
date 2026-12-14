@@ -28,7 +28,7 @@ Defined in `server/domain/.../mock/toefl/ToeflMock.kt` (`sources`).
 | Write an Email | read-and-write sets, topic `email_to_friend` | shared |
 | Write for an Academic Discussion | writing sets, topic `academic_discussion` | shared |
 | Listening, 4 tasks | listening recordings, task types `toefl_choose_response`, `toefl_conversation`, `toefl_announcement`, `toefl_talk` | `content/listening/listening.json` (42 recordings, 84 questions) |
-| Listen and Repeat | generated-voice listen-and-repeat clips | shared clips, needs the speech recognizer on the server |
+| Listen and Repeat | listen-and-repeat clips, short to long (generated voices are preferred when the catalogue has them) | shared clips; needs the speech recognizer on the server and at least 7 clips |
 | Take an Interview | interview prompts | shared `content/speaking` |
 
 (Paths above are relative to this folder, except where it says shared.)
@@ -43,6 +43,6 @@ Defined in `server/domain/.../mock/toefl/ToeflMock.kt` (`sources`).
 
 ## Content: loading and rebuilding
 
-- Exercises: dashboard import, or the import token (`docs/engineering/operations.md`); locally `./gradlew :server:loadExercises -Pdir=<folder>`.
+- Exercises: dashboard import, or the import token (`docs/engineering/operations.md`); locally `./gradlew :server:loadContent -Pexercises=<absolute folder>` (also `-Pspeaking=`, `-Pclips`).
 - Listening: the audio is built with Kokoro voices, not committed. `tools/listening/build_kokoro_audio.py exams/toefl-ibt/content/listening OUT_DIR`, then `tools/listening/import.sh OUT_DIR published` (or `./gradlew :server:loadListening -Pdir=OUT_DIR -PnoUpload` against a local database). Listen to it before publishing.
 - `./gradlew :server:test` runs the quality gate over this folder (`ExerciseContentFileTest`, `ListeningBundleTest`).

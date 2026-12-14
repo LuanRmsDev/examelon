@@ -78,11 +78,14 @@ tasks.register<JavaExec>("loadListening") {
     project.findProperty("dir")?.let { args("--dir", it.toString()) }
 }
 
-// Development only: loads a folder of exercise JSON files (content/exercises) into the database named by DATABASE_URL, as published.
-tasks.register<JavaExec>("loadExercises") {
+// Development only: fills a local database from the files in git (exercises, speaking prompts, the bundled clips). See tools/LoadContent.kt.
+tasks.register<JavaExec>("loadContent") {
     group = "application"
-    description = "Loads exercise sets from a folder of JSON files into the database (development)"
+    description = "Loads exercise sets, speaking prompts and clips from git into the database named by DATABASE_URL (development)"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("app.examelon.server.tools.LoadExercisesKt")
-    project.findProperty("dir")?.let { args("--dir", it.toString()) }
+    mainClass.set("app.examelon.server.tools.LoadContentKt")
+    project.findProperty("exercises")?.let { args("--exercises", it.toString()) }
+    project.findProperty("speaking")?.let { args("--speaking", it.toString()) }
+    if (project.hasProperty("clips")) args("--clips")
+    project.findProperty("audioTo")?.let { args("--audio-to", it.toString()) }
 }

@@ -272,7 +272,7 @@ class MockTestService(
     private suspend fun missing(def: MockExamDefinition, rows: List<SetRow>): List<String> = buildList {
         for (section in def.profile.sections) for (task in section.tasks) {
             val enough = when (task.type) {
-                "listen_repeat" -> speech?.canListen == true && (clips?.clips?.count { it.synthetic } ?: 0) >= task.items
+                "listen_repeat" -> speech?.canListen == true && (clips?.clips?.size ?: 0) >= task.items
                 "speak_interview" -> speaking != null && speaking.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0).total >= task.items
                 else -> def.sources[task.type]?.let { s -> rows.filter { usable(it, s) }.sumOf { it.itemCount } >= task.items } == true
             }
