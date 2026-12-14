@@ -1,0 +1,172 @@
+package app.examelon.ui.exercise
+
+import app.examelon.shared.api.ExerciseEngine
+import app.examelon.shared.api.ExerciseItem
+import app.examelon.shared.api.ItemReview
+import app.examelon.shared.exercise.ExerciseAnswers
+import app.examelon.shared.exercise.slotCount
+import app.examelon.shared.scoring.WritingScoring
+import app.examelon.ui.components.AnswerOption
+import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.ExTextField
+import app.examelon.ui.components.OptionState
+import app.examelon.ui.components.PrimaryButton
+import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Radius
+import app.examelon.ui.theme.Space
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, onPlay: (String) -> Unit) {
+    val c = Examelon.colors
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+        Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
+        item.audioUrl?.let { url -> PrimaryButton("Play the audio", { onPlay(url) }, Modifier.fillMaxWidth()) }
+        if (item.engine == ExerciseEngine.MULTIPLE_CHOICE && item.selectCount > 1) {
+            Text("Choose ${item.selectCount} answers.", style = Examelon.type.caption, color = c.inkMuted)
+        }
+        when (item.engine) {
+            ExerciseEngine.MULTIPLE_CHOICE, ExerciseEngine.TRUE_FALSE_NG ->
+                item.options.forEachIndexed { i, o ->
+                    AnswerOption(KEYS.getOrNull(i)?.toString() ?: "•", o.text, if (o.id in answer) OptionState.Selected else OptionState.Default, { actions.choose(item, o.id) })
+                }
+            ExerciseEngine.FILL_BLANKS ->
+                repeat(item.slotCount) { i ->
+                    ExTextField(answer.getOrNull(i).orEmpty(), { actions.setSlot(item, i, it) }, item.slotLabels.getOrNull(i) ?: "Your answer")
+                }
+            ExerciseEngine.MATCHING ->
+                repeat(item.slotCount) { i ->
+                    Text(item.slotLabels.getOrNull(i).orEmpty(), style = Examelon.type.label, color = c.ink)
+                    item.options.forEachIndexed { k, o ->
+                        AnswerOption(KEYS.getOrNull(k)?.toString() ?: "•", o.text, if (answer.getOrNull(i) == o.id) OptionState.Selected else OptionState.Default, { actions.setSlot(item, i, o.id) })
+                    }
+                }
+            ExerciseEngine.ORDERING -> Ordering(item, answer, actions)
+            ExerciseEngine.DICTATION -> ExTextField(answer.firstOrNull().orEmpty(), { actions.setSlot(item, 0, it) }, "Type what you hear", minLines = 3)
+            ExerciseEngine.WRITTEN_RESPONSE -> Writing(item, answer.firstOrNull().orEmpty()) { actions.setSlot(item, 0, it) }
+        }
+    }
+}
+
+private const val KEYS = "ABCDEFGH"
+
+/** What the learner can do to an item, as callbacks: the screen that shows the item turns them into its own intents. */
+class ItemActions(
+    val choose: (item: ExerciseItem, optionId: String) -> Unit,
+    val setSlot: (item: ExerciseItem, slot: Int, text: String) -> Unit,
+    val addPiece: (item: ExerciseItem, optionId: String) -> Unit,
+    val removePiece: (item: ExerciseItem, optionId: String) -> Unit,
+)
+
+/** A text area with a word counter that turns green inside the asked range. */
+@Composable
+private fun Writing(item: ExerciseItem, text: String, onChange: (String) -> Unit) {
+    val c = Examelon.colors
+    val words = WritingScoring.wordCount(text)
+    val inRange = words >= item.minWords && (item.maxWords == 0 || words <= item.maxWords)
+    Text("Write ${item.minWords} to ${item.maxWords} words.", style = Examelon.type.caption, color = c.inkMuted)
+    ExTextField(text, onChange, "Your text", minLines = 10)
+    Text("$words words", style = Examelon.type.label, color = if (inRange) c.success else c.inkMuted)
+}
+
+/** The pieces still to place, then the sentence so far: tap a piece to add it, tap it in the sentence to take it back. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Ordering(item: ExerciseItem, answer: List<String>, actions: ItemActions) {
+    val c = Examelon.colors
+    Text("Your sentence", style = Examelon.type.label, color = c.ink)
+    FlowRow(
+        Modifier.fillMaxWidth().defaultMinSize(minHeight = 56.dp).background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s2),
+        horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2),
+    ) {
+        answer.forEach { id ->
+            val text = item.options.firstOrNull { it.id == id }?.text ?: return@forEach
+            Piece(text, selected = true) { actions.removePiece(item, id) }
+        }
+    }
+    Text("Pieces", style = Examelon.type.label, color = c.ink)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+        item.options.filter { it.id !in answer }.forEach { o -> Piece(o.text, selected = false) { actions.addPiece(item, o.id) } }
+    }
+}
+
+@Composable
+private fun Piece(text: String, selected: Boolean, onClick: () -> Unit) {
+    val c = Examelon.colors
+    Text(
+        text,
+        Modifier
+            .defaultMinSize(minHeight = 44.dp)
+            .background(if (selected) c.brandSoft else c.surface, RoundedCornerShape(Radius.md))
+            .border(1.dp, if (selected) c.brand else c.borderStrong, RoundedCornerShape(Radius.md))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Space.s3, vertical = Space.s2),
+        style = Examelon.type.body, color = c.ink,
+    )
+}
+
+// ───────────────────────────── the result ─────────────────────────────
+
+@Composable
+fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
+    val c = Examelon.colors
+    val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
+    val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }
+    ExCard(spacing = Space.s4) {
+        // The question and how it went, then one labeled block per part, so each part is told apart by its label and box, not only by its tone.
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+            Text(if (review.correct) "Correct" else if (review.earned > 0) "Partly correct" else "Not quite", style = Examelon.type.label, color = if (review.correct) c.success else c.danger)
+            Text("$number. ${item.prompt}", style = Examelon.type.heading3, color = c.ink)
+        }
+        ReviewSection(if (written) "Your text" else "Your answer") { AnswerBox(given, c.surfaceSunken, c.ink) }
+        if (written) ReviewSection("Model answer") { AnswerBox(ExerciseAnswers.describeKey(item, review.key), c.brandSoft, c.ink) }
+        else if (!review.correct) ReviewSection("Right answer") { AnswerBox(ExerciseAnswers.describeKey(item, review.key), c.brandSoft, c.ink) }
+        if (review.feedback.isNotEmpty()) ReviewSection("Feedback") {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+                review.feedback.forEach {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                        Text("\u2022", style = Examelon.type.body, color = c.inkMuted)
+                        Text(it, Modifier.weight(1f), style = Examelon.type.body, color = c.ink)
+                    }
+                }
+            }
+        }
+        if (review.explanation.isNotBlank()) ReviewSection("Explanation") { Text(review.explanation, style = Examelon.type.body, color = c.inkMuted) }
+    }
+}
+
+/** A small label over its content. */
+@Composable
+private fun ReviewSection(label: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+        Text(label, style = Examelon.type.label, color = Examelon.colors.inkMuted)
+        content()
+    }
+}
+
+/** An answer shown apart from the text around it: a tinted box with `radius-md`. */
+@Composable
+private fun AnswerBox(text: String, fill: Color, ink: Color) {
+    Box(Modifier.fillMaxWidth().background(fill, RoundedCornerShape(Radius.md)).padding(Space.s3)) {
+        Text(text, style = Examelon.type.body, color = ink)
+    }
+}

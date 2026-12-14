@@ -1,8 +1,5 @@
 plugins {
-    alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ktor)
-    application
+    id("examelon.server-app")
 }
 
 group = "app.examelon"
@@ -23,7 +20,22 @@ ktor {
 }
 
 dependencies {
+    // The composition root: the only module that sees both the features and the data behind them.
     implementation(projects.shared)
+    implementation(projects.server.core)
+    implementation(projects.server.platform)
+    implementation(projects.server.domain)
+    implementation(projects.server.data)
+    implementation(projects.server.feature.admin)
+    implementation(projects.server.feature.billing)
+    implementation(projects.server.feature.exercises)
+    implementation(projects.server.feature.listening)
+    implementation(projects.server.feature.listenrepeat)
+    implementation(projects.server.feature.placement)
+    implementation(projects.server.feature.plan)
+    implementation(projects.server.feature.profile)
+    implementation(projects.server.feature.results)
+    implementation(projects.server.feature.speaking)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.netty)
     implementation(libs.ktor.server.content.negotiation)
@@ -35,14 +47,8 @@ dependencies {
     implementation(libs.ktor.server.auth.jwt)
     implementation(libs.logback)
     implementation(libs.postgresql)
-    implementation(libs.hikari)
     implementation(libs.flyway.core)
-    implementation(libs.flyway.postgresql)
-    // R2 speaks the S3 API. The URL-connection client keeps the AWS SDK from pulling in Apache and Netty HTTP clients.
     implementation(libs.aws.s3) { exclude(group = "software.amazon.awssdk", module = "apache-client"); exclude(group = "software.amazon.awssdk", module = "netty-nio-client") }
-    implementation(libs.aws.url.connection.client)
-    // Swagger UI for the admin dashboard's API docs, bundled so the pages load nothing from outside (the CSP forbids it).
-    implementation(libs.swagger.ui)
 
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test)
@@ -54,7 +60,7 @@ tasks.register<JavaExec>("migrateAudio") {
     group = "application"
     description = "Uploads the bundled listen & repeat audio to Cloudflare R2 and records the clips in the database"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("app.examelon.server.storage.MigrateAudioKt")
+    mainClass.set("app.examelon.server.tools.MigrateAudioKt")
     if (project.hasProperty("dryRun")) args("--dry-run")
     // -Pdir=/path/to/folder loads that folder's clips.json and audio/ instead of the bundled 200
     project.findProperty("dir")?.let { args("--dir", it.toString()) }
@@ -65,7 +71,7 @@ tasks.register<JavaExec>("loadListening") {
     group = "application"
     description = "Uploads listening recordings to Cloudflare R2 and records the tests in the database"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("app.examelon.server.storage.LoadListeningKt")
+    mainClass.set("app.examelon.server.tools.LoadListeningKt")
     if (project.hasProperty("dryRun")) args("--dry-run")
     project.findProperty("dir")?.let { args("--dir", it.toString()) }
 }

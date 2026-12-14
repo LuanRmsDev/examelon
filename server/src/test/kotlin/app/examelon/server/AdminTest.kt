@@ -1,33 +1,34 @@
+
 package app.examelon.server
 
-import app.examelon.server.admin.AdminConfig
-import app.examelon.server.admin.AdminDeps
-import app.examelon.server.admin.AdminSessions
-import app.examelon.server.admin.AdminTokenVerifier
-import app.examelon.server.admin.AttemptLimiter
-import app.examelon.server.admin.CheckDto
-import app.examelon.server.admin.Enrollment
-import app.examelon.server.admin.GoTrue
-import app.examelon.server.admin.GoTrueFactor
-import app.examelon.server.admin.GoTrueSession
-import app.examelon.server.admin.ImportToken
-import app.examelon.server.listenrepeat.ListenRepeatAdmin
-import app.examelon.server.listening.ListeningAdmin
-import app.examelon.server.db.JdbcSpeakingRepository
-import app.examelon.server.speaking.SpeakingAdmin
-import app.examelon.server.db.JdbcListeningRepository
-import app.examelon.server.admin.SystemDto
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcAuditLog
-import app.examelon.server.db.JdbcClipAdminRepository
-import app.examelon.server.db.JdbcClipRepository
-import app.examelon.server.listenrepeat.ClipCatalog
-import app.examelon.server.storage.Mp3
-import app.examelon.server.storage.ObjectStore
-import app.examelon.server.storage.ObjectUpload
-import app.examelon.server.storage.StorageUsage
-import app.examelon.server.storage.withAudioKey
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcAuditLog
+import app.examelon.server.data.jdbc.JdbcClipAdminRepository
+import app.examelon.server.data.jdbc.JdbcClipRepository
+import app.examelon.server.data.jdbc.JdbcListeningRepository
+import app.examelon.server.data.jdbc.JdbcSpeakingRepository
+import app.examelon.server.domain.admin.CheckDto
+import app.examelon.server.domain.admin.Enrollment
+import app.examelon.server.domain.admin.GoTrue
+import app.examelon.server.domain.admin.GoTrueFactor
+import app.examelon.server.domain.admin.GoTrueSession
+import app.examelon.server.domain.admin.SystemDto
+import app.examelon.server.domain.listening.ListeningAdmin
+import app.examelon.server.domain.listenrepeat.ClipCatalog
+import app.examelon.server.domain.listenrepeat.ListenRepeatAdmin
+import app.examelon.server.domain.speaking.SpeakingAdmin
+import app.examelon.server.domain.storage.Mp3
+import app.examelon.server.domain.storage.ObjectStore
+import app.examelon.server.domain.storage.ObjectUpload
+import app.examelon.server.domain.storage.StorageUsage
+import app.examelon.server.domain.storage.withAudioKey
+import app.examelon.server.feature.admin.AdminConfig
+import app.examelon.server.feature.admin.AdminDeps
+import app.examelon.server.feature.admin.AdminSessions
+import app.examelon.server.feature.admin.AdminTokenVerifier
+import app.examelon.server.feature.admin.AttemptLimiter
+import app.examelon.server.feature.admin.ImportToken
+import app.examelon.server.platform.SupabaseAuthConfig
 import com.auth0.jwk.Jwk
 import com.auth0.jwk.JwkProvider
 import com.auth0.jwt.JWT
@@ -35,16 +36,16 @@ import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.delete
+import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.forms.formData
 import io.ktor.client.request.forms.submitFormWithBinaryData
-import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.patch
-import io.ktor.client.request.request
-import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.post
-import io.ktor.client.request.delete
+import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -56,11 +57,6 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.int
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -79,6 +75,11 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 private const val ISSUER = "https://test-project.supabase.co/auth/v1"
 private const val CDN = "https://cdn.test"
@@ -147,7 +148,7 @@ class AdminTest {
             .withClaim("amr", if (aal == "aal2") listOf(mapOf("method" to "totp", "timestamp" to 1), mapOf("method" to "password", "timestamp" to 0)) else listOf(mapOf("method" to "password", "timestamp" to 0)))
             .withExpiresAt(expires).sign(Algorithm.ECDSA256(publicKey, privateKey))
 
-    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository, val plans: app.examelon.server.db.JdbcPlanRepository, val accounts: FakeAccounts, val profiles: app.examelon.server.db.JdbcProfileRepository, val results: app.examelon.server.db.JdbcResultsRepository)
+    private class World(val gotrue: FakeGoTrue, val store: FakeStore, val catalog: ClipCatalog, val deps: AdminDeps, val clips: JdbcClipAdminRepository, val listening: JdbcListeningRepository, val speaking: JdbcSpeakingRepository, val plans: app.examelon.server.data.jdbc.JdbcPlanRepository, val accounts: FakeAccounts, val profiles: app.examelon.server.data.jdbc.JdbcProfileRepository, val results: app.examelon.server.data.jdbc.JdbcResultsRepository)
 
     private fun world(clock: Clock = Clock.systemUTC(), limiter: AttemptLimiter = AttemptLimiter(), importToken: ImportToken? = null): World {
         val db = Database.dataSource("jdbc:h2:mem:${UUID.randomUUID()};MODE=PostgreSQL;DB_CLOSE_DELAY=-1", null, null)
@@ -166,15 +167,15 @@ class AdminTest {
         val sessions = AdminSessions(clock)
         val listening = JdbcListeningRepository(db)
         val speaking = JdbcSpeakingRepository(db)
-        val plans = app.examelon.server.db.JdbcPlanRepository(db)
+        val plans = app.examelon.server.data.jdbc.JdbcPlanRepository(db)
         val accounts = FakeAccounts()
-        val profiles = app.examelon.server.db.JdbcProfileRepository(db)
-        val results = app.examelon.server.db.JdbcResultsRepository(db)
-        val planAdmin = app.examelon.server.plan.PlanAdmin(plans, audit, accounts)
+        val profiles = app.examelon.server.data.jdbc.JdbcProfileRepository(db)
+        val results = app.examelon.server.data.jdbc.JdbcResultsRepository(db)
+        val planAdmin = app.examelon.server.domain.plan.PlanAdmin(plans, audit, accounts)
         val adminConfig = AdminConfig.parse(ADMIN_EMAIL)
         val deps = AdminDeps(
             config = adminConfig, gotrue = gotrue, verifier = AdminTokenVerifier(auth), sessions = sessions, loginLimiter = limiter,
-            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = planAdmin, users = app.examelon.server.users.UserAdmin(accounts, planAdmin, profiles, results, audit, FakeAccountAdmin(accounts), adminConfig::isAdmin), audit = audit,
+            listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = planAdmin, users = app.examelon.server.domain.users.UserAdmin(accounts, planAdmin, profiles, results, audit, FakeAccountAdmin(accounts), adminConfig::isAdmin), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN, importToken = importToken,
         )
@@ -374,7 +375,7 @@ class AdminTest {
 
     @Test
     fun aMistypedBucketNameIsRecognised() {
-        val valid = app.examelon.server.storage.R2Storage.BUCKET_NAME
+        val valid = app.examelon.server.data.storage.R2Storage.BUCKET_NAME
         assertTrue(valid.matches("examelon-content"))
         assertTrue(valid.matches("a1b"))
         for (bad in listOf("examelon-content)", "Examelon", "examelon content", "ab", "-abc", "abc-", "exa_melon", "")) assertFalse(valid.matches(bad), "[$bad]")
@@ -924,7 +925,7 @@ class AdminTest {
         val c = browser(); c.signInAsAdmin(w)
         c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(extraQuestion = true), mapOf("n.m4a" to m4a(1)))
         c.sendJson(HttpMethod.Post, "/admin/api/listening/tests", testJson())
-        w.listening.saveAttempt("learner-1", "t9", "practice", 0, 10, listOf(app.examelon.server.db.AnswerRecord("p9-2", listOf("t"), 1.0, 1.0)))
+        w.listening.saveAttempt("learner-1", "t9", "practice", 0, 10, listOf(app.examelon.server.domain.listening.AnswerRecord("p9-2", listOf("t"), 1.0, 1.0)))
         assertEquals(HttpStatusCode.Conflict, c.savePassage(HttpMethod.Put, "/admin/api/listening/passages/p9", passageJson().replace("\"audio\":\"n.m4a\"", "\"audio\":\"keep\"")).status)
         assertEquals(2, w.listening.questionsOf(listOf("p9")).size)
         c.setStatus("tests", "t9", "retired")
@@ -1202,20 +1203,20 @@ class AdminTest {
     private val someone = "3f2b8c1e-0000-4000-8000-000000000001"
 
     /** The accounts Supabase would list; [broken] makes the read fail as a database error would. */
-    class FakeAccounts(var broken: Boolean = false) : app.examelon.server.plan.AccountDirectory {
-        val all = mutableListOf<app.examelon.server.plan.AccountInfo>()
-        override fun findByEmail(email: String) = all.firstOrNull { it.email.equals(email, true) }?.let { app.examelon.server.plan.AccountRef(it.id, it.email) }
+    class FakeAccounts(var broken: Boolean = false) : app.examelon.server.domain.plan.AccountDirectory {
+        val all = mutableListOf<app.examelon.server.domain.plan.AccountInfo>()
+        override fun findByEmail(email: String) = all.firstOrNull { it.email.equals(email, true) }?.let { app.examelon.server.domain.plan.AccountRef(it.id, it.email) }
         override fun emailsOf(ids: Collection<String>) = all.filter { it.id in ids }.associate { it.id to it.email }
-        override fun list(query: String, limit: Int, offset: Int): app.examelon.server.plan.AccountPage {
-            if (broken) throw app.examelon.server.plan.AccountsUnavailable("The list of learners could not be read from the database.")
+        override fun list(query: String, limit: Int, offset: Int): app.examelon.server.domain.plan.AccountPage {
+            if (broken) throw app.examelon.server.domain.plan.AccountsUnavailable("The list of learners could not be read from the database.")
             val found = all.filter { it.email.lowercase().contains(query.lowercase()) }.sortedByDescending { it.createdAt }
-            return app.examelon.server.plan.AccountPage(found.size, found.drop(offset).take(limit))
+            return app.examelon.server.domain.plan.AccountPage(found.size, found.drop(offset).take(limit))
         }
         override fun find(id: String) = all.firstOrNull { it.id == id }
     }
 
     /** Changes the fake account list the way the database adapter changes Supabase's. */
-    class FakeAccountAdmin(private val accounts: FakeAccounts) : app.examelon.server.users.AccountAdmin {
+    class FakeAccountAdmin(private val accounts: FakeAccounts) : app.examelon.server.domain.users.AccountAdmin {
         val deleted = mutableListOf<String>()
         override fun setSuspended(id: String, suspended: Boolean): Boolean {
             val i = accounts.all.indexOfFirst { it.id == id }
@@ -1226,7 +1227,7 @@ class AdminTest {
         override fun delete(id: String): Boolean { deleted += id; return accounts.all.removeAll { it.id == id } }
     }
 
-    private fun account(n: Int, email: String) = app.examelon.server.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000%02x".format(n), email, "2026-12-0${n}T10:00:00Z", null)
+    private fun account(n: Int, email: String) = app.examelon.server.domain.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000%02x".format(n), email, "2026-12-0${n}T10:00:00Z", null)
 
     @Test
     fun theUsersPageNeedsAnAdminSession() = testApplication {
@@ -1245,7 +1246,7 @@ class AdminTest {
         w.accounts.all += listOf(account(1, "ana@example.com"), account(2, "bia@example.com"), account(3, "caio@other.org"))
         val ana = w.accounts.all[0].id
         w.profiles.save(ana, app.examelon.shared.api.ProfileRequest("pt", listOf("exam"), "ielts_academic", 30, "Ana Souza", 1998, "BR"))
-        w.plans.save(app.examelon.server.plan.StoredSubscription(ana, "premium", "admin", "active", null, "gift", Instant.now()))
+        w.plans.save(app.examelon.server.domain.plan.StoredSubscription(ana, "premium", "admin", "active", null, "gift", Instant.now()))
         val skills = listOf(app.examelon.shared.api.SkillLevel("speaking", "B1", 41))
         val overall = app.examelon.shared.api.SkillLevel("overall", "B1", 41)
         w.results.saveResult(ana, app.examelon.shared.api.TestResult("t1", "placement", "2026-12-12T10:00:00Z", overall, skills, 600), Instant.parse("2026-12-12T10:00:00Z"))
@@ -1310,7 +1311,7 @@ class AdminTest {
     fun anAdministratorAccountIsNeverSuspendedOrDeletedFromTheDashboard() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
-        w.accounts.all += app.examelon.server.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000ff", ADMIN_EMAIL, null, null)
+        w.accounts.all += app.examelon.server.domain.plan.AccountInfo("3f2b8c1e-0000-4000-8000-0000000000ff", ADMIN_EMAIL, null, null)
         val id = w.accounts.all[0].id
         assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/users/$id/suspended", """{"suspended":true}""").status)
         assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/users/$id/delete", """{"confirmEmail":"$ADMIN_EMAIL"}""").status)
@@ -1328,7 +1329,7 @@ class AdminTest {
         assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Post, "/admin/api/users/$ana/delete", "{}").status)
         assertEquals(2, w.accounts.all.size)
         // a learner who pays through a store must cancel there first
-        w.plans.save(app.examelon.server.plan.StoredSubscription(bia, "premium", "store", "active", null, null, Instant.now()))
+        w.plans.save(app.examelon.server.domain.plan.StoredSubscription(bia, "premium", "store", "active", null, null, Instant.now()))
         assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Post, "/admin/api/users/$bia/delete", """{"confirmEmail":"bia@example.com"}""").status)
         assertEquals(2, w.accounts.all.size)
         // the typed address is compared without regard to case and spaces
@@ -1408,7 +1409,7 @@ class AdminTest {
     @Test
     fun aPlanFromAStoreIsNotChangedByHand() = testApplication {
         val w = world(); start(w)
-        w.plans.save(app.examelon.server.plan.StoredSubscription(someone, "premium", "store", "active", null, null, Instant.now()))
+        w.plans.save(app.examelon.server.domain.plan.StoredSubscription(someone, "premium", "store", "active", null, null, Instant.now()))
         val c = browser(); c.signInAsAdmin(w)
         assertEquals(HttpStatusCode.Conflict, c.sendJson(HttpMethod.Put, "/admin/api/plans/$someone", "{}").status)
         assertEquals(HttpStatusCode.Conflict, c.delete("/admin/api/plans/$someone").status)

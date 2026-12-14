@@ -9,30 +9,29 @@ This is the standard shape for a service this size: thin HTTP layer, a service l
 ```
 HTTP request
    ▼
-routes/      Ktor only: authenticate, parse, validate shape and size, call a service, map the result to a DTO and a status.
-   ▼          No SQL, no scoring, no business decisions.
-service/     The rules: what is allowed, in what order, in which transaction. Plain Kotlin, no `io.ktor` imports.
-   ▼
-ports        Interfaces the service needs (`ListeningRepository`, `ObjectStore`, `Transcriber`, `GoTrue`), named in business terms.
-   ▼
-adapters     JDBC (`db/`), R2 (`storage/`), Supabase Auth HTTP (`admin/GoTrue`), whisper.cpp (`listenrepeat/Transcriber`).
+:server:feature:<x>   Ktor only: authenticate, parse, validate shape and size, call a service, map the result to a DTO and a status.
+   ▼                  No SQL, no scoring, no business decisions.
+:server:domain        The rules (services) and the interfaces they need (ports: `ListeningRepository`, `ObjectStore`,
+   ▼                  `Transcriber`, `GoTrue`), in business terms. Plain Kotlin: no Ktor, JDBC or S3 on its classpath.
+:server:data          Adapters: JDBC, R2, Supabase Auth over HTTP, whisper.cpp. Implements the ports. Owns the SQL migrations.
 ```
 
-Dependency rule: arrows only point down. A route never imports a JDBC class; a service never imports Ktor; an adapter never imports a route. Tests replace any port with a fake.
+Dependency rule: arrows only point down, and **Gradle enforces it** because each module declares what it may see. A route cannot import a JDBC class (a feature does not depend on `data`), a service cannot import Ktor (`domain` does not depend on it), an adapter cannot import a route. Only `:server` (the app) sees everything and wires it together. Tests replace any port with a fake.
 
-### Layout (target)
+### Modules
 
-```
-app/examelon/server/
-  Application.kt, Wiring.kt          startup, plugins, manual constructor wiring (no framework needed at this size)
-  platform/                          cross-cutting: auth/, ratelimit/, errors (StatusPages), security headers, config
-  <feature>/                         listening/, listenrepeat/, admin/
-      <Feature>Routes.kt             HTTP
-      <Feature>Service.kt            rules
-      <Feature>Repository.kt         port (interface) + the types it returns
-  db/                                JDBC implementations of the ports, Database.kt
-  storage/                           R2 and audio file helpers
-```
+| Module | What it is | Depends on |
+| --- | --- | --- |
+| `:server` (app) | `Application.kt`, `Wiring.kt` (the composition root), `tools/` (`MigrateAudio`, `LoadListening`), `logback.xml`, **all tests** | everything |
+| `:server:core` | Pure Kotlin used by every module: `ApiError`, the domain exceptions, `AuthUser`, `SessionCheck` | `kotlinx-serialization` |
+| `:server:platform` | Ktor plumbing shared by the route modules: the Supabase sign-in check (`SUPABASE_AUTH`, `authUser`), `RateLimiter` | core, Ktor |
+| `:server:domain` | Per feature (`domain/<feature>/`): models, ports, services, the `*Admin` services. Also `domain/storage` (`ObjectStore`, key helpers) and `domain/admin` (admin DTOs, `AuditLog`, `GoTrue`) | core, shared |
+| `:server:data` | `data/jdbc` (every `Jdbc*` class, `Database`, `JdbcSessionCheck`), `data/storage` (R2), `data/speech` (whisper), `data/auth` (`HttpGoTrue`). Resources: `db/migration`, `db/migration-postgres`, `listen-repeat/` | domain |
+| `:server:feature:<x>` | `admin`, `billing`, `exercises`, `listening`, `listenrepeat`, `placement`, `plan`, `profile`, `results`, `speaking`: the `*Routes.kt` of one feature (the admin one also has the dashboard files in `src/main/resources/admin/`) | domain, platform |
+
+Where does a new class go? A rule or a model: `domain/<feature>`. An interface the rule needs: beside it in `domain`. The code that talks to PostgreSQL, R2 or another service: `data`. An endpoint: its `feature` module. A new feature is a new `:server:feature:<name>` module (add it to `settings.gradle.kts` and to the app's dependencies) plus its folder in `domain`. A new table also adds a migration in `data` (see Security rules).
+
+`domain` types are public (modules cannot see `internal`). Keep the surface small by putting helpers `private` in the file that uses them.
 
 ### Rules
 
@@ -66,7 +65,7 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 - Exam answers are scored on the server; the server never sends an answer key before the learner has answered.
 
 **Data**
-- Every table in `public` gets `ENABLE ROW LEVEL SECURITY` with no policies in a Postgres migration (`db/migration-postgres/`), in the same version as the table. Supabase exposes `public` through its REST API to the publishable key that ships in every app; RLS is what keeps the tables closed. The server connects as the table owner and bypasses RLS.
+- Every table in `public` gets `ENABLE ROW LEVEL SECURITY` with no policies in a Postgres migration (`server/data/.../db/migration-postgres/`), in the same version as the table. Supabase exposes `public` through its REST API to the publishable key that ships in every app; RLS is what keeps the tables closed. The server connects as the table owner and bypasses RLS.
 - A `SECURITY DEFINER` function sets `search_path = ''`, uses fully qualified names, checks `auth.uid()`, and is `REVOKE`d from `PUBLIC` and `anon` before it is granted to `authenticated`.
 - Personal data of a learner is deleted by `delete_own_account` in the same transaction; a new table with a user id adds its delete there.
 - Migrations are forward-only and never edited after they have run in production.
@@ -83,14 +82,14 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 - Dependabot is enabled (`../.github/dependabot.yml`); security updates are merged promptly.
 - The container runs as a non-root user.
 
-**Admin dashboard front end** (`src/main/resources/admin/`): plain HTML, CSS and JavaScript. Text is inserted with `textContent` only, never `innerHTML`; no inline scripts or styles (the CSP forbids them); all calls go through the one `fetch` wrapper that adds the CSRF header; nothing is stored in `localStorage` except the theme.
+**Admin dashboard front end** (`server/feature/admin/src/main/resources/admin/`): plain HTML, CSS and JavaScript. Text is inserted with `textContent` only, never `innerHTML`; no inline scripts or styles (the CSP forbids them); all calls go through the one `fetch` wrapper that adds the CSRF header; nothing is stored in `localStorage` except the theme.
 
 ## Known deviations and open items
 
 Tracked with severity in `../docs/engineering/security-review.md`. Architecture deviations:
 
 1. ~~Routes held business logic~~ **Done** for listening and list-and-repeat: `ListeningService` and `ListenRepeatService` hold the rules and the `*Routes.kt` files only translate HTTP. Copy this split.
-2. ~~`ApiError` in `listenrepeat/`~~ **Done**: `platform/Errors.kt` has `ApiError` and the domain exceptions (`NotFound`, `InvalidInput`, `ServerProblem`) that `StatusPages` maps to statuses.
+2. ~~`ApiError` in `listenrepeat/`~~ **Done**: `:server:core` (`Errors.kt`) has `ApiError` and the domain exceptions (`NotFound`, `InvalidInput`, `ServerProblem`) that `StatusPages` maps to statuses.
 3. ~~`admin/AdminRoutes.kt` was one 480-line file~~ **Done**: `AdminRoutes` (pages, headers), `AdminAuthRoutes`, `AdminDataRoutes`, `AdminCall` (cookies, CSRF, the `admin { }` guard) and `MultipartForms`.
 4. ~~Admin services lived in `admin/`~~ **Done**: `ListenRepeatAdmin` is in `listenrepeat/`, `ListeningAdmin` in `listening/`. Still named `*Admin`, not yet behind repository ports of their own.
 5. ~~No request id~~ **Done**: Ktor `CallId` sets `X-Request-Id` on every answer (a client's own id is kept only if short and plain) and the unhandled-error logs carry it. The `ApiError` body does not include it yet.

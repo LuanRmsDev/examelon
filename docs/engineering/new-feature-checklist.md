@@ -43,7 +43,7 @@ If the feature has content (exercises, clips, tests, questions), the people who 
 - [ ] Rate limit anything that costs CPU, money or writes rows.
 - [ ] **CORS and methods.** A browser sends `Origin` on its own PUT, PATCH and DELETE. The CORS plugin must allow the methods the feature uses. [The editor's saves failed with a 403 and a log line about headers already completed.]
 - [ ] New settings: read once at startup, fail fast or switch the feature off visibly; add the variable to `.github/workflows/backend.yml` (the file that writes the server's `.env`), or it never reaches the server.
-- [ ] OpenAPI (`server/src/main/resources/admin/openapi.yaml`) describes every admin endpoint; `docs/engineering/security-review.md` has a row for each public route, table, upload or new service.
+- [ ] OpenAPI (`server/feature/admin/src/main/resources/admin/openapi.yaml`) describes every admin endpoint; `docs/engineering/security-review.md` has a row for each public route, table, upload or new service.
 
 ## 5. Client (Android, iOS, web)
 

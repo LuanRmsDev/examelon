@@ -1,8 +1,9 @@
+
 package app.examelon.di
 
-import app.examelon.storage.KeyValueStore
-import org.koin.mp.KoinPlatform
+import app.examelon.core.storage.KeyValueStore
 import org.koin.core.context.startKoin
+import org.koin.mp.KoinPlatform
 
 /**
  * Starts the app's dependency container, once per process. Each platform calls it from its entry point (Android's

@@ -1,23 +1,22 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.RateLimiter
-import app.examelon.server.auth.RateLimits
-import app.examelon.server.auth.SessionCheck
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.JdbcSessionCheck
-import app.examelon.server.listenrepeat.ClipCatalog
-import app.examelon.server.listenrepeat.Transcriber
-import app.examelon.server.storage.asciiSafe
-import app.examelon.server.storage.withAudioKey
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcClipRepository
-import app.examelon.server.storage.objectMetadata
+import app.examelon.server.core.SessionCheck
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcClipRepository
+import app.examelon.server.data.jdbc.JdbcSessionCheck
+import app.examelon.server.domain.listenrepeat.ClipCatalog
+import app.examelon.server.domain.listenrepeat.Transcriber
+import app.examelon.server.domain.storage.asciiSafe
+import app.examelon.server.domain.storage.objectMetadata
+import app.examelon.server.domain.storage.withAudioKey
+import app.examelon.server.platform.RateLimiter
+import app.examelon.server.platform.RateLimits
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AttemptResponse
 import app.examelon.shared.api.ClipListResponse
-import app.examelon.shared.api.Rating
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
 import app.examelon.shared.api.MeResponse
+import app.examelon.shared.api.Rating
 import com.auth0.jwk.Jwk
 import com.auth0.jwk.JwkProvider
 import com.auth0.jwt.JWT
@@ -25,12 +24,13 @@ import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
 import io.ktor.client.request.header
-import io.ktor.http.HttpHeaders
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -41,6 +41,7 @@ import java.util.Base64
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 private const val ISSUER = "https://test-project.supabase.co/auth/v1"
 private const val KID = "test-key"

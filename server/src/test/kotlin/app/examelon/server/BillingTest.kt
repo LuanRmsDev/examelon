@@ -1,16 +1,17 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.billing.BillingConfig
-import app.examelon.server.billing.BillingOutcome
-import app.examelon.server.billing.BillingService
-import app.examelon.server.billing.InMemoryBillingEventStore
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcBillingEventStore
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.plan.PlanService
-import app.examelon.server.plan.StoredSubscription
-import app.examelon.server.platform.InvalidInput
+import app.examelon.server.core.InvalidInput
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcBillingEventStore
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.domain.billing.BillingOutcome
+import app.examelon.server.domain.billing.BillingService
+import app.examelon.server.domain.billing.InMemoryBillingEventStore
+import app.examelon.server.domain.plan.PlanService
+import app.examelon.server.domain.plan.StoredSubscription
+import app.examelon.server.feature.billing.BillingConfig
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.PlanResponse
 import com.auth0.jwk.Jwk
 import com.auth0.jwk.JwkProvider
@@ -26,7 +27,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -41,6 +41,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 class BillingTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
@@ -146,7 +147,7 @@ class BillingTest {
 
     @Test
     fun aFailedSaveLetsTheProviderRetry() {
-        val broken = object : app.examelon.server.plan.PlanRepository by plans {
+        val broken = object : app.examelon.server.domain.plan.PlanRepository by plans {
             override fun save(subscription: StoredSubscription) = error("database down")
         }
         val flaky = BillingService(broken, events, clock = clock)

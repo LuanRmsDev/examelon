@@ -1,5 +1,6 @@
 @file:OptIn(ExperimentalWasmJsInterop::class, ExperimentalBrowserHistoryApi::class)
 
+
 package app.examelon.navigation
 
 import androidx.compose.runtime.Composable

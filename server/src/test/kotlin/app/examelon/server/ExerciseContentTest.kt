@@ -1,9 +1,10 @@
+
 package app.examelon.server
 
-import app.examelon.server.exercises.ExerciseBundle
-import app.examelon.server.exercises.ExerciseContent
-import app.examelon.server.exercises.ItemFields
-import app.examelon.server.exercises.SetFields
+import app.examelon.server.domain.exercises.ExerciseBundle
+import app.examelon.server.domain.exercises.ExerciseContent
+import app.examelon.server.domain.exercises.ItemFields
+import app.examelon.server.domain.exercises.SetFields
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine

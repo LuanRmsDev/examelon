@@ -1,14 +1,15 @@
+
 package app.examelon.server
 
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcListeningRepository
-import app.examelon.server.db.StoredPart
-import app.examelon.server.db.StoredPassage
-import app.examelon.server.db.StoredQuestion
-import app.examelon.server.db.StoredTest
-import app.examelon.server.listening.ListeningService
-import app.examelon.server.platform.InvalidInput
-import app.examelon.server.platform.NotFound
+import app.examelon.server.core.InvalidInput
+import app.examelon.server.core.NotFound
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcListeningRepository
+import app.examelon.server.domain.listening.ListeningService
+import app.examelon.server.domain.listening.StoredPart
+import app.examelon.server.domain.listening.StoredPassage
+import app.examelon.server.domain.listening.StoredQuestion
+import app.examelon.server.domain.listening.StoredTest
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.AnswerSubmission
 import app.examelon.shared.api.ChoiceOption
@@ -16,12 +17,12 @@ import app.examelon.shared.api.Evidence
 import app.examelon.shared.api.ListeningEngine
 import app.examelon.shared.api.SubmitRequest
 import app.examelon.shared.api.TranscriptSegment
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 /** The listening rules without HTTP: the service on a real (in-memory) database. */
 class ListeningServiceTest {

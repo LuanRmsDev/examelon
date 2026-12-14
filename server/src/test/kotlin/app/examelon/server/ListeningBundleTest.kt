@@ -1,6 +1,7 @@
+
 package app.examelon.server
 
-import app.examelon.server.listening.ListeningBundle
+import app.examelon.server.domain.listening.ListeningBundle
 import app.examelon.shared.scoring.ListeningScoring
 import java.io.File
 import kotlin.test.Test

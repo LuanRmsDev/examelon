@@ -1,5 +1,21 @@
+
 package app.examelon.screens
 
+import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.ExIconView
+import app.examelon.ui.components.ExIcons
+import app.examelon.ui.components.Eyebrow
+import app.examelon.ui.components.IconTile
+import app.examelon.ui.components.LevelBadge
+import app.examelon.ui.components.ListGroup
+import app.examelon.ui.components.ListRow
+import app.examelon.ui.components.LoadingSpinner
+import app.examelon.ui.components.PrimaryButton
+import app.examelon.ui.components.SectionHeader
+import app.examelon.ui.components.SkillKind
+import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Space
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,21 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import app.examelon.ui.components.Eyebrow
-import app.examelon.ui.components.ExButton
-import app.examelon.ui.components.ExCard
-import app.examelon.ui.components.ExIconView
-import app.examelon.ui.components.ExIcons
-import app.examelon.ui.components.IconTile
-import app.examelon.ui.components.LevelBadge
-import app.examelon.ui.components.ListGroup
-import app.examelon.ui.components.ListRow
-import app.examelon.ui.components.LoadingSpinner
-import app.examelon.ui.components.PrimaryButton
-import app.examelon.ui.components.SectionHeader
-import app.examelon.ui.components.SkillKind
-import app.examelon.ui.theme.Examelon
-import app.examelon.ui.theme.Space
 
 /** "Good morning, Maya": by local hour, with the name only when we know it. */
 fun greetingFor(hour: Int, firstName: String?): String {

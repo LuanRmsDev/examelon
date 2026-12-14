@@ -1,12 +1,13 @@
+
 package app.examelon.server
 
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcAccountAdmin
-import app.examelon.server.db.JdbcAccountDirectory
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.db.JdbcProfileRepository
-import app.examelon.server.db.JdbcResultsRepository
-import app.examelon.server.plan.StoredSubscription
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcAccountAdmin
+import app.examelon.server.data.jdbc.JdbcAccountDirectory
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.data.jdbc.JdbcProfileRepository
+import app.examelon.server.data.jdbc.JdbcResultsRepository
+import app.examelon.server.domain.plan.StoredSubscription
 import app.examelon.shared.api.ProfileRequest
 import app.examelon.shared.api.SkillLevel
 import app.examelon.shared.api.TestResult
@@ -78,7 +79,7 @@ class JdbcAccountAdminTest {
     @Test
     fun theDashboardDeletesExactlyWhatTheLearnerOwnDeleteFunctionDeletes() {
         // delete_own_account is the newest definition in the Postgres migrations; the two lists must never drift apart.
-        val latest = File("src/main/resources/db/migration-postgres").listFiles { f -> f.extension == "sql" && "delete_own_account" in f.readText() }!!
+        val latest = File("data/src/main/resources/db/migration-postgres").listFiles { f -> f.extension == "sql" && "delete_own_account" in f.readText() }!!
             .maxBy { it.name.substringBefore("__").removePrefix("V").toInt() }
         val inFunction = Regex("DELETE FROM public\\.(\\w+) WHERE user_id").findAll(latest.readText()).map { it.groupValues[1] }.toSet()
         assertEquals(inFunction, JdbcAccountAdmin.LEARNER_TABLES.toSet(), "compare with ${latest.name}")

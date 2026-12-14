@@ -1,9 +1,10 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcResultsRepository
-import app.examelon.server.results.ResultsService
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcResultsRepository
+import app.examelon.server.domain.results.ResultsService
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.PlanResponse
 import app.examelon.shared.api.ProgressResponse
 import app.examelon.shared.api.TestKinds
@@ -19,7 +20,6 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -32,6 +32,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 class ResultsTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()

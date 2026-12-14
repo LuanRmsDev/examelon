@@ -1,14 +1,15 @@
+
 package app.examelon.di
 
 import app.examelon.core.ApiClient
-import app.examelon.listening.ListeningBackend
-import app.examelon.listenrepeat.ListenRepeatBackend
-import app.examelon.settings.SettingsStorage
-import app.examelon.speaking.SpeakingBackend
-import app.examelon.storage.KeyValueStore
-import org.koin.dsl.koinApplication
+import app.examelon.core.storage.KeyValueStore
+import app.examelon.domain.listening.ListeningBackend
+import app.examelon.domain.listenrepeat.ListenRepeatBackend
+import app.examelon.domain.settings.SettingsStorage
+import app.examelon.domain.speaking.SpeakingBackend
 import kotlin.test.Test
 import kotlin.test.assertSame
+import org.koin.dsl.koinApplication
 
 /** The module is the app's wiring: a missing or misspelled binding shows up here, not on a user's phone. */
 class AppModuleTest {

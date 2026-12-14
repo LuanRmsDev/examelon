@@ -1,8 +1,9 @@
+
 package app.examelon
 
-import androidx.compose.ui.window.ComposeUIViewController
+import app.examelon.core.storage.DefaultsStore
 import app.examelon.di.initKoin
-import app.examelon.storage.DefaultsStore
+import androidx.compose.ui.window.ComposeUIViewController
 import platform.UIKit.UIViewController
 
 /** Entry point called from the Swift wrapper in iosApp/. The container starts once, however often the controller is made. */

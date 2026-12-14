@@ -1,0 +1,1847 @@
+openapi: 3.0.3
+info:
+  title: Examelon API
+  version: 0.1.0
+  description: |
+    The server behind the Examelon apps and the admin dashboard.
+
+    * **App API** (`/v1`, `/health`): used by the mobile and web apps. Endpoints marked with a lock need a Supabase access token (`Authorize` > `bearerAuth`).
+    * **Admin API** (`/admin/api`): used by the dashboard. It authenticates with the dashboard's own cookies, so
+      *Try it out* works for these once you are signed in to the dashboard in this browser. Changes made here are real and are written to the audit log.
+
+    This file is maintained by hand in `server/feature/admin/src/main/resources/admin/openapi.yaml`. Update it together with the routes.
+servers:
+  - url: /
+tags:
+  - name: App
+    description: Public and signed-in endpoints used by the apps
+  - name: Listen & repeat
+    description: Clips and attempts for the listen & repeat feature
+  - name: Admin session
+    description: Sign in to the dashboard (password, then authenticator code)
+  - name: Admin
+    description: Dashboard data and system status
+  - name: Admin clips
+    description: Manage listen & repeat clips
+  - name: Admin listening
+    description: Import, publish and retire listening tests
+  - name: Speaking
+    description: Prompts, answers and the learner's own history
+  - name: Exercises
+    description: Grammar, vocabulary, reading and writing sets for signed-in learners
+  - name: Admin exercises
+    description: Manage, import, publish and retire exercise sets
+  - name: Profile
+    description: What the learner says about themselves after signing up
+  - name: Plans
+    description: What the signed-in learner's plan allows
+  - name: Placement
+    description: 'The placement test, built and scored on the server'
+  - name: Billing
+    description: The payment provider's webhook
+  - name: Progress
+    description: The learner's level, its history and their test results
+  - name: Admin users
+    description: The Users page of the dashboard
+  - name: Admin plans
+    description: See who is premium and give or remove premium by hand
+  - name: Admin speaking
+    description: Manage, import, publish and retire speaking prompts
+
+paths:
+  /health:
+    get:
+      tags: [App]
+      summary: Is the server up?
+      responses:
+        '200':
+          description: The server is running
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+
+  /v1/me:
+    get:
+      tags: [App]
+      summary: The signed-in user
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Who the token belongs to
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MeResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/listen-repeat/filters:
+    get:
+      tags: [Listen & repeat]
+      summary: Accents and lengths available, with clip counts
+      description: 'Cacheable for 5 minutes (`Cache-Control: public, max-age=300`).'
+      responses:
+        '200':
+          description: Filter options
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FilterOptions' }
+
+  /v1/listen-repeat/clips:
+    get:
+      tags: [Listen & repeat]
+      summary: A small batch of clips for a practice session
+      description: |
+        Ids, durations and audio URLs only. The transcript is withheld until the learner answers.
+
+        Served in batches to keep requests small. Call once without `seed` to start a random order (the answer carries its `seed`),
+        then call again with that `seed` and `offset = nextOffset` until `nextOffset` is null.
+      parameters:
+        - { name: limit, in: query, description: Clips per batch (1 to 50), schema: { type: integer, default: 10, minimum: 1, maximum: 50 } }
+        - { name: offset, in: query, description: Where this batch starts in the order, schema: { type: integer, default: 0, minimum: 0 } }
+        - { name: seed, in: query, description: Fixes the random order. Omit to start a new one, schema: { type: integer, format: int64 } }
+        - name: accent
+          in: query
+          description: Repeat to allow several accents
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: length
+          in: query
+          description: Repeat to allow several lengths
+          schema: { type: array, items: { $ref: '#/components/schemas/ClipLength' } }
+          style: form
+          explode: true
+      responses:
+        '200':
+          description: The clips
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipListResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /v1/listen-repeat/clips/{id}/audio:
+    get:
+      tags: [Listen & repeat]
+      summary: The clip's audio
+      description: Redirects to the CDN. When no CDN is configured the MP3 is served directly. Public, because `<audio>` cannot send a token.
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+      responses:
+        '200':
+          description: The MP3
+          content:
+            audio/mpeg:
+              schema: { type: string, format: binary }
+        '302': { description: Redirect to the audio on the CDN }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/listen-repeat/clips/{id}/attempt:
+    post:
+      tags: [Listen & repeat]
+      summary: Score a recording
+      description: Send a short 16 kHz mono WAV recording (1 KB to 1 MB). Needs speech recognition configured on the server.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+          audio/wav:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: The score and a word-by-word breakdown
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Error' }
+        '502': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/login:
+    post:
+      tags: [Admin session]
+      summary: Step 1, e-mail and password
+      description: Always answers 401 "Wrong e-mail or password" for any refusal. Rate limited.
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Next step
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/mfa/enroll:
+    post:
+      tags: [Admin session]
+      summary: Start setting up the authenticator app
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: QR code and secret to scan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EnrollResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/mfa/verify:
+    post:
+      tags: [Admin session]
+      summary: Step 2, the 6-digit code
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Signed in. The session cookies are set.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/refresh:
+    post:
+      tags: [Admin session]
+      summary: Renew the session using the refresh cookie
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: Renewed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/logout:
+    post:
+      tags: [Admin session]
+      summary: Sign out and end the session
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '204': { description: Signed out }
+
+  /admin/api/session:
+    get:
+      tags: [Admin]
+      summary: The current dashboard session
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Signed-in admin
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SessionResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/features:
+    get:
+      tags: [Admin]
+      summary: Feature cards for the hub page
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: One card per feature
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/FeatureCard' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/system:
+    get:
+      tags: [Admin]
+      summary: Health of the database, storage, speech recognition and catalog
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: System status
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SystemDto' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/audit:
+    get:
+      tags: [Admin]
+      summary: The audit log, newest first
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 50 } }
+        - { name: action, in: query, description: 'Only this action, e.g. clip.delete', schema: { type: string, maxLength: 64 } }
+      responses:
+        '200':
+          description: A page of entries
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditPageDto' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/summary:
+    get:
+      tags: [Admin clips]
+      summary: Totals, breakdowns and storage use
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Feature summary
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeatureSummary' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/accents:
+    get:
+      tags: [Admin clips]
+      summary: Accents in use, with counts
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: Accents
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips:
+    get:
+      tags: [Admin clips]
+      summary: Search and page through clips
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: q, in: query, description: Text search, schema: { type: string, maxLength: 100 } }
+        - { name: accent, in: query, schema: { type: string } }
+        - { name: length, in: query, schema: { type: string, enum: [short, medium, long] } }
+        - { name: active, in: query, schema: { type: boolean } }
+        - { name: sort, in: query, description: Sort column (unknown values fall back to ID), schema: { type: string, default: ID } }
+        - { name: dir, in: query, schema: { type: string, enum: [asc, desc], default: asc } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 25 } }
+      responses:
+        '200':
+          description: A page of clips
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipPageDto' }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin clips]
+      summary: Upload a new clip
+      description: Multipart form with an MP3 (up to 2 MB). The clip is checked, stored in R2 and recorded in the database.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, text, accent]
+              properties:
+                file: { type: string, format: binary }
+                text: { type: string }
+                accent: { type: string }
+                license: { type: string }
+                source: { type: string }
+                allowDuplicateText: { type: boolean }
+                voice: { type: string, enum: [human, synthetic], description: "Default human" }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/{id}:
+    patch:
+      tags: [Admin clips]
+      summary: Edit a clip's text, accent, license or source
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EditRequest' }
+      responses:
+        '200':
+          description: The updated clip
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin clips]
+      summary: Delete a clip and its audio file
+      description: Final. Removes the database row and the file in the bucket. The id must be repeated in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The clip id again, schema: { type: string } }
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeleteResponse' }
+        '401': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/{id}/audio:
+    put:
+      tags: [Admin clips]
+      summary: Replace a clip's audio
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ClipId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200':
+          description: The updated clip
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClipDto' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/clips/active:
+    post:
+      tags: [Admin clips]
+      summary: Show or hide several clips at once
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BulkActiveRequest' }
+      responses:
+        '200':
+          description: How many clips changed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BulkActiveResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listen-repeat/refresh:
+    post:
+      tags: [Admin clips]
+      summary: Reload the clip catalog from the database now
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: Number of clips loaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clips: { type: integer }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/tests:
+    get:
+      tags: [Admin listening]
+      summary: Every listening test, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: The tests
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ListeningTestDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin listening]
+      summary: Create a test from existing recordings
+      description: Starts as a `draft`. Every part names an existing recording. 409 if the id exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/passages:
+    get:
+      tags: [Admin listening]
+      summary: Every recording, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: The recordings
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ListeningPassageDto' } }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin listening]
+      summary: Create one recording (the dashboard's editor)
+      description: |
+        Same checks as the import, for one recording. `bundle` is a `listening.json` holding exactly one passage and no tests (with the line timings and
+        evidence spans in milliseconds); `audio` is its `.mp3` or `.m4a` file (up to 8 MB), named as in the passage's `audio` field. It starts as a `draft`.
+        409 if the id, or any question id, already exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle, audio]
+              properties:
+                bundle: { type: string, format: binary, description: A listening.json with one passage and no tests }
+                audio: { type: string, format: binary }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/import:
+    post:
+      tags: [Admin listening]
+      summary: Import a folder of listening content
+      description: |
+        The same content `:server:loadListening` reads: `listening.json` (recordings with their questions, and tests) plus the audio files it names.
+        See `tools/listening/README.md` for how the folder is made.
+
+        The whole import is checked first and **nothing is stored if anything is wrong**: every recording needs its audio, transcript, timings, and every
+        question a key, an explanation and an evidence span. Audio is `.mp3` (its real length is checked) or `.m4a`, up to 8 MB each, at most 40 files and 50 MB in all.
+        Tests may only use recordings that are in the same import. New content starts as a `draft`, which learners cannot see.
+        Importing an id again updates it; a changed recording is stored under a new name and the old file is deleted.
+
+        Also accepts `Authorization: Bearer <import token>` (see `tools/listening/README.md`); that token works only on this route and the listening status routes.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle, audio]
+              properties:
+                bundle: { type: string, format: binary, description: The listening.json file }
+                audio:
+                  type: array
+                  description: One part per recording; the file name must match the `audio` field in listening.json
+                  items: { type: string, format: binary }
+                status: { type: string, enum: [draft, in_review, published, retired], default: draft }
+            encoding:
+              audio: { style: form, explode: true }
+      responses:
+        '201':
+          description: Imported
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListeningImportResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+
+  /admin/api/listening/passages/{id}:
+    get:
+      tags: [Admin listening]
+      summary: One recording with its transcript, questions, keys and explanations
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The recording, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin listening]
+      summary: Change a recording
+      description: |
+        Same body as creating. The `audio` part is optional: without it the stored file and length stay (use any `audio` name in the passage). A new file is stored
+        under a new name and the old one is deleted. Status is kept. Questions left out are deleted, unless learners have answered them (409).
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [bundle]
+              properties:
+                bundle: { type: string, format: binary }
+                audio: { type: string, format: binary }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningPassageDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin listening]
+      summary: Delete a recording, its questions and its audio file
+      description: Refused (409) while a test uses it or learners have answered its questions. Send the id in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The id again, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+
+  /admin/api/listening/tests/{id}:
+    get:
+      tags: [Admin listening]
+      summary: One test with its parts
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The test, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin listening]
+      summary: Change a test
+      description: Status is kept. A published test can only use published recordings.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ListeningTestWrite' }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/ListeningTestWrite' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin listening]
+      summary: Delete a test
+      description: Refused (409) while it is published or if learners have taken it; retire it instead. Send the id in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, description: The id again, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/tests/{id}/status:
+    patch:
+      tags: [Admin listening]
+      summary: Publish or retire a test
+      description: Learners see published tests only. A test can be published only when all its recordings are.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/listening/passages/{id}/status:
+    patch:
+      tags: [Admin listening]
+      summary: Publish or retire a recording
+      description: A recording that a published test uses cannot be unpublished; retire the test first.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/{skill}/sets:
+    get:
+      tags: [Exercises]
+      summary: A random page of published sets for one skill
+      description: Narrow with topic, level and exam. Send the returned seed back with offset = nextOffset to continue the same random order.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing, listen_write, read_write] } }
+        - { name: topic, in: query, required: false, schema: { type: string } }
+        - { name: level, in: query, required: false, schema: { type: string, enum: [A2, B1, B2, C1, C2] } }
+        - { name: exam, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 30, default: 10 } }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: seed, in: query, required: false, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: The sets, content: { application/json: { schema: { type: object } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/{skill}/facets:
+    get:
+      tags: [Exercises]
+      summary: Topics, levels and exams that have published sets, with counts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: skill, in: path, required: true, schema: { type: string, enum: [grammar, vocabulary, reading, writing, listen_write, read_write] } }
+      responses:
+        '200': { description: The facets, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/sets/{id}:
+    get:
+      tags: [Exercises]
+      summary: A published set with its items. No answer keys or explanations.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The set, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/sets/{id}/submit:
+    post:
+      tags: [Exercises]
+      summary: Send every answer; the server scores them and returns the review
+      description: Scored on the server with the shared scorer. 30 a hour per account. The attempt is saved.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [mode, answers], properties: { mode: { type: string, enum: [practice, exam] }, answers: { type: array, items: { type: object, properties: { questionId: { type: string }, answer: { type: array, items: { type: string } } } } }, durationSec: { type: integer } } }
+      responses:
+        '200': { description: The score and the review, content: { application/json: { schema: { type: object } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/exercises/history:
+    get:
+      tags: [Exercises]
+      summary: The signed-in learner's own attempts, newest first
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The attempts, content: { application/json: { schema: { type: object } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/prompts:
+    get:
+      tags: [Speaking]
+      summary: Published speaking prompts
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: task, in: query, required: false, schema: { type: string, enum: [read_aloud, speak_topic, interview, cue_card, situation, short_answer, opposite, sentence_build, retell] } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: seed, in: query, required: false, description: Fixes the random order. Omit to start a new one; the answer carries it with nextOffset, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: The prompts, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptList' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/prompts/{id}/attempt:
+    post:
+      tags: [Speaking]
+      summary: Send a recording, get measured feedback
+      description: |
+        A 16 kHz mono 16-bit WAV of up to two minutes (4,000,000 bytes at most). The recording is analysed in memory and **not kept**;
+        the transcript and scores are saved to the learner's history. Too little speech is a 400 and is not saved.
+        Rate limited per account; 503 with `Retry-After` when the server is busy.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      requestBody:
+        required: true
+        content:
+          audio/wav:
+            schema: { type: string, format: binary }
+      responses:
+        '200': { description: The feedback, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingFeedback' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/attempts:
+    get:
+      tags: [Speaking]
+      summary: The signed-in learner's own speaking history, newest first
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The history, content: { application/json: { schema: { type: object, properties: { attempts: { type: array, items: { type: object } } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /v1/speaking/attempts/{id}:
+    get:
+      tags: [Speaking]
+      summary: One of the learner's own attempts with its full feedback
+      description: Someone else's attempt answers 404, like one that does not exist.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The feedback, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingFeedback' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Speaking]
+      summary: Erase one of the learner's own attempts
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '204': { description: Erased }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts:
+    get:
+      tags: [Admin speaking]
+      summary: Every speaking prompt, whatever its status
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The prompts, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Admin speaking]
+      summary: Create a prompt
+      description: Starts as a `draft`. The same quality gate as the import. 409 if the id exists.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SpeakingPromptWrite' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/{id}:
+    get:
+      tags: [Admin speaking]
+      summary: One prompt
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }]
+      responses:
+        '200': { description: The prompt, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin speaking]
+      summary: Change a prompt
+      description: Status is kept. The id in the body must match the address.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SpeakingPromptWrite' }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/SpeakingPromptAdminDto' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin speaking]
+      summary: Delete a prompt
+      description: |
+        Refused while the prompt is published or learners have answered it (retire it instead).
+        Send the prompt id back in `X-Confirm-Delete`.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ContentId' }
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: X-Confirm-Delete, in: header, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Deleted, content: { application/json: { schema: { $ref: '#/components/schemas/ContentDeleted' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/{id}/status:
+    patch:
+      tags: [Admin speaking]
+      summary: Publish, send to review, retire or return to draft
+      description: 'Publishing checks the quality gate again. Also accepts the import token (an `Authorization: Bearer` header).'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContentId' }, { $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusRequest' }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/StatusResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/prompts/status:
+    post:
+      tags: [Admin speaking]
+      summary: Change the status of many prompts at once
+      description: 'Up to 500 ids. All or nothing: every id must exist and, to publish, pass the quality gate. Also accepts the import token (an `Authorization: Bearer` header).'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [ids, status], properties: { ids: { type: array, maxItems: 500, items: { type: string } }, status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { type: object, properties: { status: { type: string }, changed: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /admin/api/speaking/import:
+    post:
+      tags: [Admin speaking]
+      summary: Import content/speaking/speaking.json
+      description: |
+        The body is the bundle (`{"prompts":[...]}`, up to 500,000 bytes and 200 prompts). The whole bundle is checked first and **nothing is stored if anything is wrong**.
+        New prompts start as `draft` unless `status` says otherwise; importing an id again updates its text and keeps its status.
+        Also accepts `Authorization: Bearer <import token>`; that token works only on the import and status routes.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: status, in: query, required: false, schema: { type: string, enum: [draft, in_review, published, retired], default: draft } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { prompts: { type: array, items: { $ref: '#/components/schemas/SpeakingPromptWrite' } } } }
+      responses:
+        '201': { description: Imported, content: { application/json: { schema: { type: object, properties: { status: { type: string }, created: { type: integer }, updated: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets:
+    get:
+      tags: [Admin exercises]
+      summary: Every set, whatever its status, without items
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The sets, content: { application/json: { schema: { type: array, items: { type: object } } } } }
+    post:
+      tags: [Admin exercises]
+      summary: Create a set (starts as a draft)
+      description: The same quality gate as the import; the answer says what is wrong.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/{id}:
+    get:
+      tags: [Admin exercises]
+      summary: One set with its items, keys and explanations
+      security: [{ adminCookie: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The set, content: { application/json: { schema: { type: object } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin exercises]
+      summary: Change a set (keeps its status)
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '200': { description: Saved }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin exercises]
+      summary: Delete a set
+      description: Refused while it is published or learners have answered it. Needs the header X-Confirm-Delete with the id.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Deleted }
+        '409': { $ref: '#/components/responses/Error' }
+        '412': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/{id}/status:
+    patch:
+      tags: [Admin exercises]
+      summary: Change a set's status
+      description: Publishing re-checks the quality gate. Also accepts the import token.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }, { name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [status], properties: { status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/sets/status:
+    post:
+      tags: [Admin exercises]
+      summary: Change the status of many sets at once
+      description: Up to 500 ids. All or nothing. Also accepts the import token.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [ids, status], properties: { ids: { type: array, maxItems: 500, items: { type: string } }, status: { type: string, enum: [draft, in_review, published, retired] } } }
+      responses:
+        '200': { description: Changed }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /admin/api/exercises/import:
+    post:
+      tags: [Admin exercises]
+      summary: Import a bundle from content/exercises
+      description: |
+        The body is the bundle (`{"sets":[...]}`, up to 500,000 bytes and 100 sets). The whole bundle is checked first and **nothing is stored if anything is wrong**.
+        New sets start as `draft` unless `status` says otherwise; importing an id again updates it and keeps its status.
+        Also accepts `Authorization: Bearer <import token>`; that token works only on the import and status routes.
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/AdminHeader' }
+        - { name: status, in: query, required: false, schema: { type: string, enum: [draft, in_review, published, retired], default: draft } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object } } } }
+      responses:
+        '201': { description: Imported }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+
+  /v1/me/plan:
+    get:
+      tags: [Plans]
+      summary: The signed-in learner's plan and its limits
+      description: 'The plan is decided on the server from the learner''s own record; the app only displays it. `null` in `limits` means no limit. `usage` says what a free learner has used since 00:00 UTC. Never cached. Practice (opening a set or test, one recorded answer) and tests count when they start; at the limit those endpoints answer `429` with `LimitReached` and a `Retry-After` header.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/me/profile:
+    get:
+      tags: [Profile]
+      summary: What the learner said about themselves
+      description: '`completed` is false until the learner has answered once; the app then asks the questions before anything else. Only the learner''s own answers (the id comes from the token). Never cached.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The answers, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Profile]
+      summary: Save the learner's answers (the first time, and when they change them). The name and the year of birth are kept as first given; later values for them are ignored
+      description: 'All fields are required and every value must come from the fixed lists the app shows (`ProfileOptions` in the shared module); anything else is a `400`. Up to three goals. `none` is a valid target exam and `unknown` a valid level.'
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProfileRequest' } } }
+      responses:
+        '200': { description: The saved answers, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/placement/start:
+    post:
+      tags: [Placement]
+      summary: Start the placement test
+      description: 'Builds the test from published exercise sets (grammar, vocabulary, reading, listening; a block per level A2 to C1) with **no answer keys**, at most 50 questions in all. When a speech recognizer is set up it also has speaking questions (`speaking`: eight clips, easier to harder; the sentence is not sent). Each question has its own time (`PlacementTiming` in the shared module); the app counts it down. It counts as the day''s test for a free learner from this moment, and a free learner may take it once (`403` after that). `429` `limit_reached` when the day''s test is used. Never cached.'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The test, content: { application/json: { schema: { $ref: '#/components/schemas/PlacementSession' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { description: The day's test is used (limit_reached) or too many requests, content: { application/json: { schema: { $ref: '#/components/schemas/LimitReached' } } } }
+        '500': { $ref: '#/components/responses/Error' }
+
+  /v1/placement/{id}/submit:
+    post:
+      tags: [Placement]
+      summary: Send the answers of a placement test
+      description: 'Works once per test and only for the learner who started it, within three hours. Answers must be for questions that were asked. The server scores them, estimates the level and saves the outcome and a review of every question (`GET /v1/me/tests/{id}/review`); recordings are never kept. Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/PlacementSubmit' } } }
+      responses:
+        '200': { description: The estimated level, content: { application/json: { schema: { $ref: '#/components/schemas/PlacementResult' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/placement/{id}/speaking/{index}:
+    post:
+      tags: [Placement]
+      summary: Send the recording of one speaking question
+      description: 'Body: a WAV recording, 16 kHz mono, at most 1 MB. It is analysed and the result is kept with the test for the review; nothing is told to the learner now. A question is answered once (`400` after that); a recording that cannot be analysed does not use it up. Only for the learner who started the test. Limited like Listen & repeat attempts. Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: index, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content: { audio/wav: { schema: { type: string, format: binary } } }
+      responses:
+        '200': { description: Kept, content: { application/json: { schema: { type: object, properties: { index: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /v1/billing/revenuecat:
+    post:
+      tags: [Billing]
+      summary: The payment provider's webhook (RevenueCat)
+      description: 'A **public route** for the provider, not for the apps. It exists only when `REVENUECAT_WEBHOOK_SECRET` is set. The call must carry `Authorization: Bearer <secret>` (constant-time check). The body is at most 64 KiB. Each event id is applied once; events for other entitlements or users that are not Supabase ids are accepted and ignored so the provider stops retrying. A purchase becomes the learner''s Premium row; an event older than the last applied one is ignored.'
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, description: 'RevenueCat webhook body: `{ api_version, event: { id, type, app_user_id, entitlement_ids, event_timestamp_ms, expiration_at_ms, store } }`' } } }
+      responses:
+        '200': { description: Applied, ignored or already applied }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/me/progress:
+    get:
+      tags: [Progress]
+      summary: The signed-in learner's level, its history and their test results
+      description: 'Estimates from tests only (never an official score). Only the learner''s own data; never cached. Practice answers are not stored; a test keeps its outcome and a review (`hasReview`).'
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: The progress, content: { application/json: { schema: { $ref: '#/components/schemas/ProgressResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /v1/me/tests/{id}/review:
+    get:
+      tags: [Progress]
+      summary: A finished test, question by question
+      description: 'Every question as it was asked, what the learner answered, the right answer and the explanation; for speaking the sentence, what was heard and the word results. Only the learner''s own test (`404` for anyone else''s or one without a review). Never cached.'
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: The test result id, schema: { type: string } }
+      responses:
+        '200': { description: The review, content: { application/json: { schema: { type: object, description: TestReview (resultId, kind, takenAt, questions) } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users:
+    get:
+      tags: [Admin users]
+      summary: Every learner who signed up, newest first
+      description: 'The Users page. Reads Supabase''s account list (read only). `q` is part of an e-mail address (at most 100 characters). Each row has the plan, the level from their last test and how many tests they took. If the list cannot be read the answer is `503` with the reason, never an empty list.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 25 } }
+      responses:
+        '200': { description: 'A page: total, page, pageSize and users (id, email, createdAt, lastSignInAt, name, plan, level, tests)' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}:
+    get:
+      tags: [Admin users]
+      summary: One learner in full
+      description: 'Account, what they told the app about themselves (fixed codes), plan, level and the outcome of each test. Never their answers, reviews or recordings. Opening a learner is written to the audit log (`user.view`). Premium is given and removed with `PUT` and `DELETE /admin/api/plans/{userId}`.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 'The learner: id, email, createdAt, lastSignInAt, profile, plan, level, tests' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}/suspended:
+    put:
+      tags: [Admin users]
+      summary: Suspend or reactivate a learner
+      description: 'Body `{"suspended": true|false}`. Suspending sets `banned_until` on the account in Supabase and ends their sessions, so they cannot sign in or refresh; an access token they already hold works until it expires (at most an hour). Never an administrator account or your own (`400`). Audited (`user.suspend`, `user.unsuspend`). Answers the learner as `GET` does.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [suspended], properties: { suspended: { type: boolean } } } } }
+      responses:
+        '200': { description: The learner after the change }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/users/{userId}/delete:
+    post:
+      tags: [Admin users]
+      summary: Delete a learner's account and everything stored about them
+      description: 'Body `{"confirmEmail": "..."}` must be the learner''s e-mail (case and surrounding spaces ignored). One transaction removes the same data as the learner''s own account deletion, then the account. Refused (`409`) while they pay through a store or a card: the server cannot cancel that subscription. Never an administrator account or your own (`400`). Audited as `user.delete` with the id only. Cannot be undone.'
+      security: [{ adminCookie: [] }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [confirmEmail], properties: { confirmEmail: { type: string } } } } }
+      responses:
+        '204': { description: Deleted }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans:
+    get:
+      tags: [Admin plans]
+      summary: How many learners have a premium record, and the latest changes
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The overview, content: { application/json: { schema: { $ref: '#/components/schemas/PlanOverview' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans/by-email:
+    get:
+      tags: [Admin plans]
+      summary: Find a learner by the e-mail they signed up with
+      description: 'The e-mail is compared without regard to case against Supabase''s user list (read only). `404` when nobody signed up with it, `400` when it is not an e-mail. Answers like the lookup by id.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ name: email, in: query, required: true, schema: { type: string, maxLength: 254 } }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /admin/api/plans/{userId}:
+    parameters:
+      - { name: userId, in: path, required: true, description: The Supabase user id (a UUID), schema: { type: string } }
+    get:
+      tags: [Admin plans]
+      summary: One learner's plan
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin plans]
+      summary: Give premium for a number of days, or with no end
+      description: 'Audited as `plan.grant`. Refused (409) for a learner whose plan comes from a store or a card: change it there.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GrantRequest' }
+      responses:
+        '200': { description: The new plan, content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Admin plans]
+      summary: Remove premium that an administrator gave
+      description: 'Audited as `plan.revoke`. 404 when there is no record, 409 for a store or card plan.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200': { description: The plan after the change (free), content: { application/json: { schema: { $ref: '#/components/schemas/PlanAdmin' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase access token of the signed-in learner
+    adminCookie:
+      type: apiKey
+      in: cookie
+      name: exl_admin
+      description: Set by the dashboard sign-in. Nothing to fill in here, just be signed in to the dashboard in this browser.
+  parameters:
+    ClipId:
+      name: id
+      in: path
+      required: true
+      description: Clip id, e.g. lr-001
+      schema: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+    ContentId:
+      name: id
+      in: path
+      required: true
+      description: Test or recording id, e.g. ielts-listening-sample-1
+      schema: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+    AdminHeader:
+      name: X-Examelon-Admin
+      in: header
+      required: true
+      description: Must be `1` on every change. Added automatically by this page.
+      schema: { type: string, enum: ['1'], default: '1' }
+  responses:
+    Error:
+      description: The request was refused
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Missing or invalid token
+  schemas:
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    HealthResponse:
+      type: object
+      required: [status, version]
+      properties:
+        status: { type: string, example: ok }
+        version: { type: string }
+    MeResponse:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        email: { type: string, nullable: true }
+    ClipLength:
+      type: string
+      enum: [SHORT, MEDIUM, LONG]
+      description: Up to 5 words is short, 6 to 8 medium, 9 or more long
+    ClipSummary:
+      type: object
+      required: [id, durationMs]
+      properties:
+        id: { type: string }
+        durationMs: { type: integer }
+        audioUrl: { type: string, nullable: true, description: 'Null when the server serves the audio itself: use the clip''s /audio endpoint' }
+    ClipListResponse:
+      type: object
+      required: [clips]
+      properties:
+        clips: { type: array, items: { $ref: '#/components/schemas/ClipSummary' } }
+        seed: { type: integer, format: int64, description: Send it back to continue the same random order }
+        total: { type: integer, description: Clips matching the filters in all }
+        nextOffset: { type: integer, nullable: true, description: Offset of the next batch, null on the last one }
+    AccentOption:
+      type: object
+      properties:
+        name: { type: string }
+        count: { type: integer }
+    LengthOption:
+      type: object
+      properties:
+        length: { $ref: '#/components/schemas/ClipLength' }
+        count: { type: integer }
+    FilterOptions:
+      type: object
+      properties:
+        accents: { type: array, items: { $ref: '#/components/schemas/AccentOption' } }
+        lengths: { type: array, items: { $ref: '#/components/schemas/LengthOption' } }
+    WordResult:
+      type: object
+      required: [word, status]
+      properties:
+        word: { type: string }
+        status: { type: string, enum: [CORRECT, CLOSE, WRONG, MISSED] }
+        heard: { type: string, nullable: true }
+    AttemptResponse:
+      type: object
+      properties:
+        clipId: { type: string }
+        referenceText: { type: string }
+        transcript: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        rating: { type: string, enum: [EXCELLENT, GOOD, ALMOST, RETRY] }
+        words: { type: array, items: { $ref: '#/components/schemas/WordResult' } }
+        extraWords: { type: integer }
+        accent: { type: string }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+    LoginResponse:
+      type: object
+      properties:
+        next: { type: string, enum: [mfa_verify, mfa_enroll] }
+        factorId: { type: string, nullable: true }
+    EnrollResponse:
+      type: object
+      properties:
+        factorId: { type: string }
+        qrCode: { type: string }
+        secret: { type: string }
+    VerifyRequest:
+      type: object
+      required: [factorId, code]
+      properties:
+        factorId: { type: string }
+        code: { type: string, pattern: '^\d{6}$' }
+    SessionResponse:
+      type: object
+      properties:
+        email: { type: string }
+        expiresAt: { type: integer, format: int64, description: Unix seconds }
+    ListeningTestDto:
+      type: object
+      properties:
+        id: { type: string }
+        exam: { type: string, description: Exam code, e.g. ielts_academic }
+        title: { type: string }
+        kind: { type: string, enum: [full, mini] }
+        status: { type: string, enum: [draft, in_review, published, retired] }
+        timeLimitSec: { type: integer, nullable: true }
+        parts: { type: integer }
+        questions: { type: integer }
+    ListeningPassageDto:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        taskType: { type: string }
+        accent: { type: string }
+        cefrLevel: { type: string }
+        status: { type: string, enum: [draft, in_review, published, retired] }
+        durationMs: { type: integer }
+        questions: { type: integer }
+        audioUrl: { type: string }
+    ListeningPassageDetail:
+      type: object
+      description: A recording as `listening.json` describes it, plus its status, audio address and the tests that use it.
+      properties:
+        id: { type: string }
+        taskType: { type: string }
+        title: { type: string }
+        accent: { type: string }
+        cefrLevel: { type: string }
+        topics: { type: array, items: { type: string } }
+        status: { type: string }
+        durationMs: { type: integer }
+        audioUrl: { type: string }
+        transcript: { type: array, items: { type: object, properties: { text: { type: string }, speaker: { type: string }, startMs: { type: integer }, endMs: { type: integer } } } }
+        questions: { type: array, items: { type: object, description: 'A question with its options, key, explanation and evidence span (see listening.json)' } }
+        usedBy: { type: array, items: { type: string } }
+    ListeningTestWrite:
+      type: object
+      required: [exam, title, kind, parts]
+      properties:
+        id: { type: string, description: Needed when creating }
+        exam: { type: string, example: ielts_academic }
+        title: { type: string }
+        kind: { type: string, enum: [mini, full] }
+        timeLimitSec: { type: integer, nullable: true }
+        formatVersion: { type: string, nullable: true }
+        parts:
+          type: array
+          items:
+            type: object
+            required: [passageId, title]
+            properties:
+              passageId: { type: string }
+              title: { type: string }
+              instructions: { type: string }
+              replayLimit: { type: integer, nullable: true, description: Empty means unlimited }
+    ContentDeleted:
+      type: object
+      properties:
+        id: { type: string }
+        audioDeleted: { type: boolean }
+    ListeningImportResult:
+      type: object
+      properties:
+        status: { type: string }
+        passages: { type: integer }
+        questions: { type: integer }
+        tests: { type: integer }
+        audioBytes: { type: integer, format: int64 }
+    StatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [draft, in_review, published, retired] }
+    PlanLimits:
+      type: object
+      description: '`null` is no limit.'
+      properties:
+        testsPerDay: { type: integer, nullable: true }
+        practicePerDay: { type: integer, nullable: true }
+        placementTests: { type: integer, nullable: true, description: How many placement tests in total }
+    PlanResponse:
+      type: object
+      required: [plan, limits]
+      properties:
+        plan: { type: string, enum: [free, premium] }
+        source: { type: string, nullable: true, enum: [admin, store, stripe] }
+        renewsAt: { type: string, format: date-time, nullable: true }
+        limits: { $ref: '#/components/schemas/PlanLimits' }
+        usage: { $ref: '#/components/schemas/PlanUsage', nullable: true, description: What a free learner has used today; absent for premium. }
+        placementsTaken: { type: integer, description: How many placement tests the learner has taken }
+    PlacementSession:
+      type: object
+      required: [id, parts, expiresAt]
+      properties:
+        id: { type: string }
+        parts: { type: array, items: { type: object, properties: { skill: { type: string }, set: { type: object, description: An exercise set without answer keys } } } }
+        expiresAt: { type: string, format: date-time }
+        speaking: { type: array, description: 'The speaking questions (empty without a speech recognizer)', items: { type: object, properties: { index: { type: integer }, audioUrl: { type: string }, durationMs: { type: integer } } } }
+    PlacementSubmit:
+      type: object
+      required: [answers]
+      properties:
+        answers: { type: array, maxItems: 200, items: { type: object, required: [part, itemId, answer], properties: { part: { type: integer }, itemId: { type: string }, answer: { type: array, items: { type: string } } } } }
+        durationSec: { type: integer }
+    PlacementResult:
+      type: object
+      required: [result, answered, total]
+      properties:
+        result: { $ref: '#/components/schemas/TestResult' }
+        answered: { type: integer }
+        total: { type: integer }
+    SkillLevel:
+      type: object
+      required: [skill, cefr, score]
+      properties:
+        skill: { type: string, description: 'overall, listening, reading, speaking, writing, grammar or vocabulary' }
+        cefr: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        score: { type: integer, minimum: 0, maximum: 100, description: Examelon's internal scale }
+    TestResult:
+      type: object
+      required: [id, kind, takenAt, overall, skills]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [placement, mock] }
+        takenAt: { type: string, format: date-time }
+        overall: { $ref: '#/components/schemas/SkillLevel' }
+        skills: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
+        durationSec: { type: integer }
+        hasReview: { type: boolean, description: 'Whether GET /v1/me/tests/{id}/review has this test' }
+    LevelSnapshot:
+      type: object
+      required: [changedAt, overall, skills]
+      properties:
+        changedAt: { type: string, format: date-time }
+        overall: { $ref: '#/components/schemas/SkillLevel' }
+        skills: { type: array, items: { $ref: '#/components/schemas/SkillLevel' } }
+    ProgressResponse:
+      type: object
+      properties:
+        current: { $ref: '#/components/schemas/LevelSnapshot', nullable: true }
+        history: { type: array, description: Oldest first, items: { $ref: '#/components/schemas/LevelSnapshot' } }
+        results: { type: array, description: Newest first, items: { $ref: '#/components/schemas/TestResult' } }
+        placementsTaken: { type: integer }
+    PlanUsage:
+      type: object
+      required: [practiceToday, testsToday, resetsAt]
+      properties:
+        practiceToday: { type: integer }
+        testsToday: { type: integer }
+        resetsAt: { type: string, format: date-time, description: The next 00:00 UTC }
+    LimitReached:
+      type: object
+      required: [error, code, metric, resetsAt]
+      properties:
+        error: { type: string, description: A message the learner can read }
+        code: { type: string, enum: [limit_reached] }
+        metric: { type: string, enum: [practice_started, test_started] }
+        resetsAt: { type: string, format: date-time }
+    ProfileRequest:
+      type: object
+      required: [nativeLanguage, goals, targetExam, dailyMinutes, birthYear]
+      properties:
+        nativeLanguage: { type: string, example: pt }
+        goals: { type: array, maxItems: 3, items: { type: string, enum: [exam, study, work, job, travel, improve] } }
+        targetExam: { type: string, description: 'An exam code such as `ielts_academic`, or `none`', example: ielts_academic }
+        dailyMinutes: { type: integer, enum: [10, 20, 30, 60] }
+        displayName: { type: string, nullable: true, maxLength: 60, description: What to call the learner. Optional }
+        birthYear: { type: integer, description: 'The year of birth. The learner must be 13 or over, else `400`', example: 1998 }
+        country: { type: string, nullable: true, description: 'Where the learner lives: an ISO code from the list, or `other`. Optional' }
+    ProfileResponse:
+      type: object
+      properties:
+        completed: { type: boolean }
+        nativeLanguage: { type: string, nullable: true }
+        goals: { type: array, items: { type: string } }
+        targetExam: { type: string, nullable: true }
+        dailyMinutes: { type: integer, nullable: true }
+        displayName: { type: string, nullable: true }
+        birthYear: { type: integer, nullable: true }
+        country: { type: string, nullable: true }
+    PlanAdmin:
+      type: object
+      properties:
+        userId: { type: string }
+        plan: { type: string, enum: [free, premium] }
+        source: { type: string, nullable: true }
+        status: { type: string, nullable: true, enum: [active, grace, canceled, expired] }
+        endsAt: { type: string, format: date-time, nullable: true }
+        note: { type: string, nullable: true }
+        updatedAt: { type: string, format: date-time, nullable: true }
+        email: { type: string, nullable: true, description: The e-mail the learner signed up with, when it can be read }
+    PlanOverview:
+      type: object
+      properties:
+        total: { type: integer }
+        activeNow: { type: integer }
+        recent: { type: array, items: { $ref: '#/components/schemas/PlanAdmin' } }
+    GrantRequest:
+      type: object
+      properties:
+        days: { type: integer, minimum: 1, maximum: 3650, nullable: true, description: Empty or null means no end }
+        note: { type: string, maxLength: 200, nullable: true, description: Why. Never personal data. }
+    StatusResponse:
+      type: object
+      properties:
+        id: { type: string }
+        status: { type: string }
+    ClipDto:
+      type: object
+      properties:
+        id: { type: string }
+        text: { type: string }
+        accent: { type: string }
+        length: { type: string }
+        wordCount: { type: integer }
+        durationMs: { type: integer }
+        audioUrl: { type: string }
+        source: { type: string }
+        sourceClip: { type: string }
+        license: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        updatedBy: { type: string, nullable: true }
+        voice: { type: string, enum: [human, synthetic], description: A real recording or text-to-speech. The placement test uses half of each. }
+    ClipPageDto:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/ClipDto' } }
+        total: { type: integer }
+        page: { type: integer }
+        pageSize: { type: integer }
+    EditRequest:
+      type: object
+      properties:
+        text: { type: string, nullable: true }
+        accent: { type: string, nullable: true }
+        license: { type: string, nullable: true }
+        source: { type: string, nullable: true }
+        voice: { type: string, enum: [human, synthetic], nullable: true }
+    BulkActiveRequest:
+      type: object
+      required: [ids, active]
+      properties:
+        ids: { type: array, items: { type: string } }
+        active: { type: boolean }
+    BulkActiveResponse:
+      type: object
+      properties:
+        changed: { type: integer }
+    DeleteResponse:
+      type: object
+      properties:
+        id: { type: string }
+        objectDeleted: { type: boolean }
+    CountDto:
+      type: object
+      properties:
+        name: { type: string }
+        count: { type: integer }
+    FeatureCard:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        skill: { type: string }
+        total: { type: integer }
+        active: { type: integer }
+    FeatureSummary:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        skill: { type: string }
+        total: { type: integer }
+        active: { type: integer }
+        inactive: { type: integer }
+        byAccent: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        byLength: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        byLicense: { type: array, items: { $ref: '#/components/schemas/CountDto' } }
+        avgDurationMs: { type: integer, nullable: true }
+        lastUpdated: { type: string, nullable: true }
+        storageObjects: { type: integer, format: int64, nullable: true }
+        storageBytes: { type: integer, format: int64, nullable: true }
+        catalogClips: { type: integer }
+        catalogLoadedAt: { type: string }
+        publicBaseUrl: { type: string }
+        rules: { type: array, items: { type: string } }
+    AuditEntryDto:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        at: { type: string }
+        actor: { type: string }
+        action: { type: string }
+        target: { type: string, nullable: true }
+        detail: { type: string, nullable: true }
+        ip: { type: string, nullable: true }
+    AuditPageDto:
+      type: object
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/AuditEntryDto' } }
+        total: { type: integer }
+        page: { type: integer }
+        pageSize: { type: integer }
+    CheckDto:
+      type: object
+      properties:
+        ok: { type: boolean }
+        detail: { type: string, nullable: true }
+    SystemDto:
+      type: object
+      properties:
+        version: { type: string }
+        startedAt: { type: string }
+        uptimeSeconds: { type: integer, format: int64 }
+        heapUsedMb: { type: integer, format: int64 }
+        heapMaxMb: { type: integer, format: int64 }
+        database: { $ref: '#/components/schemas/CheckDto' }
+        storage: { $ref: '#/components/schemas/CheckDto' }
+        whisper: { $ref: '#/components/schemas/CheckDto' }
+        catalog: { $ref: '#/components/schemas/CheckDto' }
+        admins: { type: integer }
+        activeSessions: { type: integer }
+        mfaRequired: { type: boolean }
+    SpeakingPromptWrite:
+      type: object
+      required: [id, task, title, text, level, responseSeconds]
+      properties:
+        id: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,63}$' }
+        task: { type: string, enum: [read_aloud, speak_topic, interview, cue_card, situation, short_answer, opposite, sentence_build, retell] }
+        title: { type: string, maxLength: 120 }
+        text: { type: string, maxLength: 1000, description: 'The word range depends on the task (read aloud 8 to 80, topic 5 to 60, interview 5 to 40, cue card 20 to 80, situation 15 to 70, short answer 3 to 25, opposite 1 to 3, sentence build 4 to 25 with parts separated by " / ", re-tell 25 to 80)' }
+        level: { type: string, enum: [A2, B1, B2, C1, C2] }
+        exams: { type: array, maxItems: 12, items: { type: string, pattern: '^[a-z0-9_]{1,40}$' } }
+        prepSeconds: { type: integer, minimum: 0, maximum: 60 }
+        responseSeconds: { type: integer, minimum: 5, maximum: 120 }
+        answers:
+          type: array
+          maxItems: 8
+          items: { type: string, maxLength: 200 }
+          description: 'The answer key, by task. Short answer and opposite: accepted answers. Sentence build: model sentences. Re-tell: key ideas written "what it says :: keyword|another". Never sent to learners before they answer.'
+    SpeakingPromptAdminDto:
+      allOf:
+        - { $ref: '#/components/schemas/SpeakingPromptWrite' }
+        - type: object
+          properties:
+            status: { type: string, enum: [draft, in_review, published, retired] }
+            attempts: { type: integer }
+    SpeakingPromptList:
+      type: object
+      properties:
+        prompts: { type: array, items: { type: object } }
+        total: { type: integer }
+        seed: { type: integer, format: int64 }
+        nextOffset: { type: integer, nullable: true }
+    SpeakingFeedback:
+      type: object
+      description: An estimate from speed, pauses, word variety and amount said (and accuracy for read aloud). No language model is involved yet.
+      properties:
+        attemptId: { type: string }
+        promptId: { type: string }
+        task: { type: string }
+        transcript: { type: string }
+        overall: { type: integer, minimum: 0, maximum: 100 }
+        level: { type: string, description: 'CEFR band, uncalibrated' }
+        criteria: { type: array, items: { type: object, properties: { key: { type: string }, label: { type: string }, score: { type: integer }, note: { type: string } } } }
+        wordsPerMinute: { type: integer }
+        limits: { type: array, items: { type: string } }

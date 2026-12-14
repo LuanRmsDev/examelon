@@ -1,6 +1,5 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.compose.compiler)
+    id("examelon.android-app")
 }
 
 android {
@@ -33,5 +32,6 @@ android {
 
 dependencies {
     implementation(projects.composeApp)
+    implementation(projects.core.common)
     implementation(libs.androidx.activity.compose)
 }

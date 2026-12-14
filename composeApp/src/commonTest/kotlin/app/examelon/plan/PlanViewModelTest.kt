@@ -1,15 +1,15 @@
+
 package app.examelon.plan
 
 import app.examelon.core.ApiException
+import app.examelon.di.ServerEntitlements
+import app.examelon.domain.plan.PlanBackend
+import app.examelon.domain.plan.PlanRepository
+import app.examelon.feature.plan.PlanIntent
+import app.examelon.feature.plan.PlanViewModel
 import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanNames
 import app.examelon.shared.api.PlanResponse
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.coroutines.test.setMain
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -17,6 +17,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.setMain
 
 private val FREE = PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))
 private val PREMIUM = PlanResponse(PlanNames.PREMIUM, "admin", null, PlanLimits())

@@ -1,29 +1,30 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcExerciseRepository
-import app.examelon.server.db.JdbcPlacementRepository
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.db.JdbcResultsRepository
-import app.examelon.server.db.JdbcUsageRepository
-import app.examelon.server.exercises.ExerciseService
-import app.examelon.server.listenrepeat.Clip
-import app.examelon.server.listenrepeat.ClipCatalog
-import app.examelon.server.listenrepeat.ListenRepeatService
-import app.examelon.server.listenrepeat.Transcriber
-import app.examelon.server.exercises.ItemFields
-import app.examelon.server.exercises.StoredSet
-import app.examelon.server.limits.UsageService
-import app.examelon.server.plan.PlanService
-import app.examelon.server.plan.StoredSubscription
-import app.examelon.server.placement.PlacementService
-import app.examelon.server.platform.NotFound
-import app.examelon.server.platform.InvalidInput
-import app.examelon.server.platform.LimitReached
-import app.examelon.server.platform.PremiumRequired
-import app.examelon.server.platform.ServerProblem
-import app.examelon.server.results.ResultsService
+import app.examelon.server.core.InvalidInput
+import app.examelon.server.core.LimitReached
+import app.examelon.server.core.NotFound
+import app.examelon.server.core.PremiumRequired
+import app.examelon.server.core.ServerProblem
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcExerciseRepository
+import app.examelon.server.data.jdbc.JdbcPlacementRepository
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.data.jdbc.JdbcResultsRepository
+import app.examelon.server.data.jdbc.JdbcUsageRepository
+import app.examelon.server.domain.exercises.ExerciseService
+import app.examelon.server.domain.exercises.ItemFields
+import app.examelon.server.domain.exercises.StoredSet
+import app.examelon.server.domain.limits.UsageService
+import app.examelon.server.domain.listenrepeat.Clip
+import app.examelon.server.domain.listenrepeat.ClipCatalog
+import app.examelon.server.domain.listenrepeat.ListenRepeatService
+import app.examelon.server.domain.listenrepeat.Transcriber
+import app.examelon.server.domain.placement.PlacementService
+import app.examelon.server.domain.plan.PlanService
+import app.examelon.server.domain.plan.StoredSubscription
+import app.examelon.server.domain.results.ResultsService
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine
@@ -39,16 +40,14 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import io.ktor.client.request.header
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -64,6 +63,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 class PlacementTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
@@ -83,7 +84,7 @@ class PlacementTest {
     private val now = Instant.parse("2026-12-12T12:00:00Z")
     private val clock = Clock.fixed(now, ZoneOffset.UTC)
     private val planService = PlanService(plansRepo, clock)
-    private val reviewsRepo = app.examelon.server.db.JdbcTestReviewRepository(db)
+    private val reviewsRepo = app.examelon.server.data.jdbc.JdbcTestReviewRepository(db)
     private val results = ResultsService(resultsRepo, { now }, reviews = reviewsRepo)
     private val exerciseService = ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" })
     private val usage = UsageService(planService, usageRepo, clock)
@@ -99,7 +100,7 @@ class PlacementTest {
     /** A recording of tone (speech) and silence in turn, in milliseconds: speech first. */
     private fun recording(vararg ms: Int): ByteArray {
         val samples = ms.flatMapIndexed { i, n -> List(16 * n) { k -> if (i % 2 == 0) (8000 * kotlin.math.sin(k * 0.3)).toInt().toShort() else 0.toShort() } }
-        return app.examelon.server.listenrepeat.WavAudio(samples.toShortArray(), 16_000).toWav()
+        return app.examelon.server.domain.listenrepeat.WavAudio(samples.toShortArray(), 16_000).toWav()
     }
     private val wav = recording(3000) // as long as the test clips, with no pause
 
@@ -166,7 +167,7 @@ class PlacementTest {
         ))
         content(listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING))
         var reads = 0
-        val counting = object : app.examelon.server.exercises.ExerciseRepository by exerciseRepo {
+        val counting = object : app.examelon.server.domain.exercises.ExerciseRepository by exerciseRepo {
             override fun set(id: String): StoredSet? { reads++; return exerciseRepo.set(id) }
         }
         val service = PlacementService(counting, exerciseService, sessionsRepo, results, planService, usage, clock, Random(5), { "count-${ids++}" }, voiceCatalog, voiceSpeech)
@@ -396,9 +397,9 @@ class PlacementTest {
 
     @Test
     fun theRealContentBuildsATestThatEveryAnswerStyleCanScore() {
-        val admin = app.examelon.server.exercises.ExerciseAdmin(exerciseRepo, app.examelon.server.db.JdbcAuditLog(db))
+        val admin = app.examelon.server.domain.exercises.ExerciseAdmin(exerciseRepo, app.examelon.server.data.jdbc.JdbcAuditLog(db))
         val ids = java.io.File("../content/exercises").listFiles { f -> f.extension == "json" }.orEmpty().flatMap { f ->
-            app.examelon.server.exercises.ExerciseBundle.parse(f.readText()).sets.filter { it.skill in setOf("grammar", "vocabulary", "reading", "listen_write") }
+            app.examelon.server.domain.exercises.ExerciseBundle.parse(f.readText()).sets.filter { it.skill in setOf("grammar", "vocabulary", "reading", "listen_write") }
                 .onEach { admin.save("a", null, null, it) }.map { it.id }
         }
         ids.chunked(400).forEach { admin.setStatusBulk("a", null, it, "published") }

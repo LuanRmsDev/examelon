@@ -1,14 +1,15 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.admin.AdminException
-import app.examelon.server.db.AuditLog
-import app.examelon.server.db.JdbcProfileRepository
-import app.examelon.server.plan.AccountDirectory
-import app.examelon.server.plan.AccountRef
-import app.examelon.server.plan.PlanAdmin
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.data.jdbc.JdbcProfileRepository
+import app.examelon.server.domain.admin.AdminException
+import app.examelon.server.domain.admin.AuditLog
+import app.examelon.server.domain.plan.AccountDirectory
+import app.examelon.server.domain.plan.AccountRef
+import app.examelon.server.domain.plan.PlanAdmin
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.ProfileOptions
 import app.examelon.shared.api.ProfileRequest
 import app.examelon.shared.api.ProfileResponse
@@ -26,7 +27,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -39,6 +39,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 class ProfileTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
@@ -178,8 +179,8 @@ class ProfileTest {
 
     @Test
     fun anUnknownOrMalformedEmailIsRefused() {
-        assertEquals(404, assertFailsWith<AdminException> { admin.lookupByEmail("nobody@example.com") }.status.value)
-        for (bad in listOf("", "no-at-sign", "a b@example.com", "x".repeat(250) + "@e.com")) assertEquals(400, assertFailsWith<AdminException>(bad) { admin.lookupByEmail(bad) }.status.value)
+        assertEquals(404, assertFailsWith<AdminException> { admin.lookupByEmail("nobody@example.com") }.status)
+        for (bad in listOf("", "no-at-sign", "a b@example.com", "x".repeat(250) + "@e.com")) assertEquals(400, assertFailsWith<AdminException>(bad) { admin.lookupByEmail(bad) }.status)
     }
 
     @Test

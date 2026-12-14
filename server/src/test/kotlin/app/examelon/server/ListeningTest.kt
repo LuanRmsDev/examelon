@@ -1,14 +1,15 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.RateLimiter
-import app.examelon.server.auth.RateLimits
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcListeningRepository
-import app.examelon.server.db.StoredPart
-import app.examelon.server.db.StoredPassage
-import app.examelon.server.db.StoredQuestion
-import app.examelon.server.db.StoredTest
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcListeningRepository
+import app.examelon.server.domain.listening.StoredPart
+import app.examelon.server.domain.listening.StoredPassage
+import app.examelon.server.domain.listening.StoredQuestion
+import app.examelon.server.domain.listening.StoredTest
+import app.examelon.server.platform.RateLimiter
+import app.examelon.server.platform.RateLimits
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.AnswerSubmission
 import app.examelon.shared.api.CheckRequest
@@ -37,8 +38,6 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -51,6 +50,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 private const val ISSUER = "https://test-project.supabase.co/auth/v1"
 private const val KID = "test-key"

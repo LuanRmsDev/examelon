@@ -11,6 +11,6 @@ Needs Python 3.9+ with `pyarrow mutagen requests imageio-ffmpeg` (ffmpeg comes w
    - 75% United States and England (half each), the rest spread over the other accents (capped each), at most 4 clips per speaker per accent, and a spare 20% for clips that fail the audio checks.
 4. `python extract.py selection.json mp3/`: downloads only the needed row groups, cuts silence at both ends and encodes MP3 32 kHz mono 48 kbit/s, like the first 200. It checks that the audio at each position is the clip it expects and keeps 1.5 to 5.5 s. Safe to stop and run again.
 5. `python build_catalog.py selection.json mp3/ OUT_DIR`: writes `OUT_DIR/clips.json` and `OUT_DIR/audio/lr-NNN.mp3`.
-6. Load it: `./gradlew :server:migrateAudio -Pdir=OUT_DIR` (add `-PdryRun` first), or on the server `MigrateAudioKt --dir OUT_DIR`. See `docs/engineering/environment-setup.md`.
+6. Load it: `./gradlew :server:migrateAudio -Pdir=OUT_DIR` (add `-PdryRun` first), or on the server `app.examelon.server.tools.MigrateAudioKt --dir OUT_DIR`. See `docs/engineering/environment-setup.md`.
 
 Keep `OUT_DIR` outside the repository: 2,256 clips are about 53 MB and would bloat the server's jar.
