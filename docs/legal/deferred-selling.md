@@ -10,7 +10,8 @@ Subscriptions are **not on sale**, so the Subscription Terms page and every paym
 4. **Privacy Policy**: add the three rows in section 5 below (processors, payment events retention, records kept by law), and reword the Plan row to "You subscribe, or we grant it".
 5. **App:** add a "Subscription terms" row to Profile > Legal (`ProfileScreen.kt`) and its URL in `legalUrl` (`AppNavigation.kt`). The paywall must show the same terms, a link to Terms and Privacy, and Restore Purchases (Apple 3.1.2).
 6. **Stores:** Data safety "Purchase history", App Privacy "Purchases", and the paid-app trader details. Update `PrivacyInfo.xcprivacy` if needed.
-7. Run `tools/check-legal-placeholders.sh --pages-only`.
+7. Add the operator's **CPF or CNPJ and postal address** back to the privacy page's controller line ("Who we are") and to section 1 of the terms: `, [[FILL: CPF or CNPJ]], [[FILL: postal address]]` after the operator's name.
+8. Run `tools/check-legal-placeholders.sh --pages-only`.
 
 ## 2. Subscription Terms page (body)
 

@@ -4,7 +4,7 @@ One row per kind of personal data. Satisfies LGPD Art. 37 and GDPR Art. 30. Upda
 
 ## Controller
 
-[[FILL: legal name]], contact `privacy@examelon.app`, person in charge (*encarregado*): [[FILL]]. Processing is by one person; no staff have access other than the operator.
+Luan Ramos (an individual, no company yet), contact `privacy@examelon.app`, person in charge (*encarregado*): Luan Ramos. Processing is by one person; no staff have access other than the operator.
 
 ## What we hold
 
@@ -19,12 +19,12 @@ One row per kind of personal data. Satisfies LGPD Art. 37 and GDPR Art. 30. Upda
 | Daily usage counters (numbers only) | Postgres | `usage_counters` | Free-plan limits | Contract; legitimate interest | About a week | Purge job; `delete_own_account` |
 | Plan: plan, source, status, end date | Postgres | `subscriptions` | Entitlements | Contract | Until deletion | `delete_own_account` |
 | Payment event ids (no learner data) | Postgres | `billing_events` | Idempotent webhooks | Legitimate interest | 30 days | Purge job |
-| Admin audit log: administrator actions with user ids only | Postgres | admin audit table | Security, accountability | Legitimate interest; legal obligation | Append-only; [[FILL: retention, suggest 24 months]] | Not deleted with the learner (it holds ids, not content) |
+| Admin audit log: administrator actions with user ids only | Postgres | admin audit table | Security, accountability | Legitimate interest; legal obligation | Append-only; 24 months | Not deleted with the learner (it holds ids, not content) |
 | Voice audio | Server memory (Whisper), temp file deleted in `finally` | none | Score speaking | Consent | Seconds | Automatic |
-| Server logs (IP, time, route, status) | Oracle VM, Docker/Caddy logs | `docker compose logs` | Security, debugging; Marco Civil Art. 15 | Legitimate interest; legal obligation | [[FILL]] | Log rotation (to configure) |
+| Server logs (IP, time, route, status) | Oracle VM, Docker logs | `docker compose logs` | Security, debugging | Legitimate interest | 30 days at most | Rotation by size (`deploy/docker-compose.yml`) plus the monthly clean-up in `operations.md` |
 | Session token and settings on the device | Browser local storage, app storage | n/a | Sign-in, preferences | Necessary | Until sign-out | User |
-| Support emails | Gmail through Cloudflare Email Routing | Mailbox | Support, requests | Contract; legitimate interest | [[FILL]] | Manual |
-| Authentication emails (address, message) | Resend | Resend logs | Send mail | Contract | Per Resend plan, [[FILL: check]] | Resend retention |
+| Support emails | Gmail through Cloudflare Email Routing | Mailbox | Support, requests | Contract; legitimate interest | 24 months after the request closes | Manual |
+| Authentication emails (address, message) | Resend | Resend logs | Send mail | Contract | Per Resend plan (check the retention setting in Resend) | Resend retention |
 | Ad data (future) | AdMob / AdSense | Provider | Ads | Consent | Provider | Provider; consent withdrawal |
 | Purchase state (future) | RevenueCat, Apple, Google, Stripe | Providers | Subscriptions | Contract; legal obligation (tax) | Provider and tax law | Providers; tax records stay |
 
@@ -34,8 +34,8 @@ One row per kind of personal data. Satisfies LGPD Art. 37 and GDPR Art. 30. Upda
 
 | Processor | Role | Agreement to accept or sign | Region |
 | --- | --- | --- | --- |
-| Supabase | Auth and database | Data Processing Addendum (dashboard > Legal) | [[FILL]] |
-| Oracle Cloud | Compute | Oracle data processing agreement in the cloud services contract | [[FILL]] |
+| Supabase | Auth and database | Data Processing Addendum (dashboard > Legal) | AWS us-east-2 (Ohio, United States). For Brazilian and EU users this is an international transfer: accept the DPA, which includes the standard contractual clauses |
+| Oracle Cloud | Compute | Oracle data processing agreement in the cloud services contract | Brazil East (São Paulo, `sa-saopaulo-1`): voice analysis and logs stay in Brazil |
 | Cloudflare | Web, CDN, R2, email routing | Cloudflare DPA (self-serve, covers SCCs) | Global |
 | Resend | Email | Resend DPA | US |
 | RevenueCat | Subscriptions | RevenueCat DPA | US |

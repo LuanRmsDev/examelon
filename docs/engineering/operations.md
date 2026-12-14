@@ -88,3 +88,14 @@ Containers restart on their own after a reboot, and the VM keeps nothing irrepla
 | `/v1/listen-repeat/clips` shows `"audioUrl":null` | The server is on the bundled clips: `DATABASE_URL` and `R2_PUBLIC_BASE_URL` are not set |
 | Scoring answers 503 | Whisper is not configured (local runs: set `WHISPER_MODEL`). In the image it is built in, so check the System page |
 | Scoring is slow | Whisper runs on the VM's CPU. Give the instance more OCPUs |
+
+## Log retention (privacy policy: 30 days at most)
+
+Container logs hold IP addresses, so the privacy policy promises they are kept 30 days at most. `deploy/docker-compose.yml` rotates them by size (10 MB, 3 files), which alone does not bound the time on a quiet server. **Once, on the VM**, add a monthly job that recreates the containers (Docker deletes a removed container's logs):
+
+```
+crontab -e
+0 4 1 * *  cd ~/examelon && docker compose up -d --force-recreate >/dev/null 2>&1
+```
+
+Every deploy also recreates the containers, which clears the logs too. Check with `docker inspect --format '{{.State.StartedAt}}' examelon-api-1` that the container is younger than 30 days.

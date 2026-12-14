@@ -74,8 +74,8 @@ The public pages promise these. Each is a work item; none should ship before the
 | Microphone permission is asked before recording, with a clear reason | Android runtime permission, iOS `NSMicrophoneUsageDescription` | Exists; reword the iOS text to say the audio is not stored (below in store-policies) |
 | Consent screen before any ad request; a way to change the choice | Ads | Build with the ad SDK (Google's UMP for AdMob, a certified CMP for AdSense). Add a "Privacy choices" row in Profile > Legal |
 | GPC honoured on the web | Ads on web | Build with the web ad isolation described in `ads.md` |
-| Server logs kept for a fixed time | `deploy/docker-compose.yml` | Add `logging: driver: json-file, options: max-size, max-file` and a retention job so the number in the policy is true |
+| Server logs kept 30 days at most | `deploy/docker-compose.yml` | **Done in code** (size rotation). **You, once on the VM:** the monthly recreate job in `docs/engineering/operations.md`, otherwise the 30 days is not guaranteed |
 | Deleting an account warns about store subscriptions | Delete dialog | Build when purchases exist (already noted in `payments.md`) |
 | A person can ask for a copy of their data | `privacy@` | Manual runbook today ([requests-and-incidents.md](requests-and-incidents.md)); an in-app export is optional |
 | "Generated voice" label | Exercises with synthetic audio | Build if the lawyer confirms AI Act Art. 50 applies |
-| Support and security mailboxes | Cloudflare Email Routing | Create `security@` |
+| Support mailbox for security reports | `support@`, subject "Security" | Nothing; add `security@` later if you want it |
