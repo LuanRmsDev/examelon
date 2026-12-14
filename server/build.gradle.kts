@@ -31,6 +31,7 @@ dependencies {
     implementation(projects.server.feature.exercises)
     implementation(projects.server.feature.listening)
     implementation(projects.server.feature.listenrepeat)
+    implementation(projects.server.feature.mock)
     implementation(projects.server.feature.placement)
     implementation(projects.server.feature.plan)
     implementation(projects.server.feature.profile)

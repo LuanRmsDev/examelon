@@ -12,6 +12,7 @@ import app.examelon.server.data.jdbc.JdbcClipAdminRepository
 import app.examelon.server.data.jdbc.JdbcClipRepository
 import app.examelon.server.data.jdbc.JdbcExerciseRepository
 import app.examelon.server.data.jdbc.JdbcListeningRepository
+import app.examelon.server.data.jdbc.JdbcMockRepository
 import app.examelon.server.data.jdbc.JdbcPlacementRepository
 import app.examelon.server.data.jdbc.JdbcPlanRepository
 import app.examelon.server.data.jdbc.JdbcProfileRepository
@@ -32,6 +33,8 @@ import app.examelon.server.domain.listening.ListeningAdmin
 import app.examelon.server.domain.listening.ListeningRepository
 import app.examelon.server.domain.listenrepeat.ClipCatalog
 import app.examelon.server.domain.listenrepeat.ListenRepeatAdmin
+import app.examelon.server.domain.mock.InMemoryMockRepository
+import app.examelon.server.domain.mock.MockRepository
 import app.examelon.server.domain.placement.InMemoryPlacementRepository
 import app.examelon.server.domain.placement.PlacementRepository
 import app.examelon.server.domain.plan.PlanAdmin
@@ -78,6 +81,8 @@ class Wiring(
     val billingEvents: BillingEventStore? = null,
     /** Open placement tests. */
     val placement: PlacementRepository = InMemoryPlacementRepository(),
+    /** Open mock tests. */
+    val mock: MockRepository = InMemoryMockRepository(),
     /** What learners say about themselves: in the database in production, in memory when there is none. */
     val profiles: ProfileRepository = InMemoryProfileRepository(),
 ) {
@@ -112,7 +117,7 @@ class Wiring(
             return Wiring(
                 catalog, adminOrNull(auth, db, catalog, cdn, listening, speaking, exercises, plans), JdbcSessionCheck(db), listening, speaking, exercises, plans, cdn,
                 usage = JdbcUsageRepository(db), results = JdbcResultsRepository(db), testReviews = JdbcTestReviewRepository(db), billing = billing, billingEvents = JdbcBillingEventStore(db),
-                placement = JdbcPlacementRepository(db), profiles = JdbcProfileRepository(db),
+                placement = JdbcPlacementRepository(db), mock = JdbcMockRepository(db), profiles = JdbcProfileRepository(db),
             )
         }
 

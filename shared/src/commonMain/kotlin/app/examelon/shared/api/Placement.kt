@@ -8,6 +8,8 @@ data class PlacementPart(
     /** `grammar`, `vocabulary`, `reading` or `listening`. */
     val skill: String,
     val set: ExerciseSet,
+    /** Mock tests: the exam's own name for the task this block belongs to ("Read in Daily Life"); empty in the placement test. */
+    val task: String = "",
 )
 
 /** What `POST /v1/placement/start` answers: the whole test, built on the server. */
