@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,24 +69,36 @@ fun ListRow(
     val c = Examelon.colors
     val source = remember { MutableInteractionSource() }
     val focused = source.keyboardFocused()
-    Row(
-        modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .then(if (onClick != null) Modifier.clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick) else Modifier)
-            .then(if (focused) Modifier.background(c.brandSoft) else Modifier)
-            .padding(horizontal = Space.s4, vertical = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(Space.s3),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        leading?.invoke()
-        Column(Modifier.weight(1f)) {
-            Text(title, style = Examelon.type.bodyStrong, color = c.ink)
-            if (description != null) Text(description, style = Examelon.type.caption, color = c.inkMuted)
+    // A row's parts share one line, so each needs a say in the width. A long value must never squeeze the title into a sliver (the title
+    // then broke letter by letter): with a value, the title keeps what it needs up to 60% of the row, and the value takes the rest and wraps.
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val titleMax = maxWidth * 0.6f
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .then(if (onClick != null) Modifier.clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick) else Modifier)
+                .then(if (focused) Modifier.background(c.brandSoft) else Modifier)
+                .padding(horizontal = Space.s4, vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(Space.s3),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            leading?.invoke()
+            val titles: @Composable (Modifier) -> Unit = { m ->
+                Column(m) {
+                    Text(title, style = Examelon.type.bodyStrong, color = c.ink)
+                    if (description != null) Text(description, style = Examelon.type.caption, color = c.inkMuted)
+                }
+            }
+            if (value != null) {
+                titles(Modifier.widthIn(max = titleMax))
+                Text(value, Modifier.weight(1f), style = Examelon.type.body, color = c.inkMuted, textAlign = TextAlign.End)
+            } else {
+                titles(Modifier.weight(1f))
+            }
+            trailing?.invoke()
+            if (chevron) ExIconView(ExIcons.Chevron, c.inkSubtle, size = 20.dp)
         }
-        if (value != null) Text(value, style = Examelon.type.body, color = c.inkMuted)
-        trailing?.invoke()
-        if (chevron) ExIconView(ExIcons.Chevron, c.inkSubtle, size = 20.dp)
     }
 }
 
