@@ -37,15 +37,19 @@ class ResultsService(
 
     /**
      * Saves a test's outcome and, when a level changed, a new snapshot. [evidence] is the scored items per skill, each tagged with
-     * its CEFR level. Returns null when there was nothing to estimate (no skill had a scored item): nothing is saved then.
+     * its CEFR level. [exam] and [examScore] (the exam's own scale, from the measured skills) are kept for a mock test so Home can show a level per exam. Returns null when there was nothing to estimate (no skill had a scored item): nothing is saved then.
      */
-    fun record(userId: String, kind: String, evidence: Map<String, List<Evidence>>, durationSec: Int): TestResult? {
+    fun record(
+        userId: String, kind: String, evidence: Map<String, List<Evidence>>, durationSec: Int,
+        exam: String? = null, examScore: (Map<String, SkillEstimate>) -> String? = { null },
+    ): TestResult? {
         val measured = evidence.mapNotNull { (skill, items) -> LevelEstimator.estimateSkill(items)?.let { skill to it } }.toMap()
         val overall = LevelEstimator.overall(measured) ?: return null
         val at = now()
         val result = TestResult(
             newId(), kind, at.toString(), level("overall", overall),
             measured.entries.sortedBy { it.key }.map { (skill, e) -> level(skill, e) }, durationSec.coerceAtLeast(0),
+            exam = exam, examScore = examScore(measured),
         )
         repository.saveResult(userId, result, at)
         updateLevels(userId, measured, at)

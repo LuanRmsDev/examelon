@@ -18,12 +18,13 @@ class JdbcResultsRepository(private val dataSource: DataSource) : ResultsReposit
     override fun saveResult(userId: String, result: TestResult, takenAt: Instant) {
         dataSource.connection.use { conn ->
             conn.prepareStatement(
-                "INSERT INTO test_results (id, user_id, kind, taken_at, overall_cefr, overall_score, skills, duration_sec) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO test_results (id, user_id, kind, taken_at, overall_cefr, overall_score, skills, duration_sec, exam, exam_score) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             ).use { st ->
                 st.setString(1, result.id); st.setString(2, userId); st.setString(3, result.kind)
                 st.setTimestamp(4, Timestamp.from(takenAt))
                 st.setString(5, result.overall.cefr); st.setInt(6, result.overall.score)
                 st.setString(7, json.encodeToString(skillsSerializer, result.skills)); st.setInt(8, result.durationSec)
+                st.setString(9, result.exam); st.setString(10, result.examScore)
                 st.executeUpdate()
             }
         }
@@ -61,7 +62,7 @@ class JdbcResultsRepository(private val dataSource: DataSource) : ResultsReposit
 
     override fun results(userId: String, limit: Int): List<TestResult> = dataSource.connection.use { conn ->
         conn.prepareStatement(
-            "SELECT id, kind, taken_at, overall_cefr, overall_score, skills, duration_sec FROM test_results WHERE user_id = ? ORDER BY taken_at DESC, id LIMIT ?",
+            "SELECT id, kind, taken_at, overall_cefr, overall_score, skills, duration_sec, exam, exam_score FROM test_results WHERE user_id = ? ORDER BY taken_at DESC, id LIMIT ?",
         ).use { st ->
             st.setString(1, userId); st.setInt(2, limit)
             st.executeQuery().use { rs ->
@@ -72,6 +73,7 @@ class JdbcResultsRepository(private val dataSource: DataSource) : ResultsReposit
                                 rs.getString(1), rs.getString(2), rs.getTimestamp(3).toInstant().toString(),
                                 SkillLevel("overall", rs.getString(4), rs.getInt(5)),
                                 json.decodeFromString(skillsSerializer, rs.getString(6)), rs.getInt(7),
+                                exam = rs.getString(8), examScore = rs.getString(9),
                             ),
                         )
                     }

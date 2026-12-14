@@ -24,6 +24,10 @@ data class TestResult(
     val durationSec: Int = 0,
     /** Whether `GET /v1/me/tests/{id}/review` has the questions of this test. Older tests have none. */
     val hasReview: Boolean = false,
+    /** The exam code for a mock test (`toefl_ibt`); null for the placement test. */
+    val exam: String? = null,
+    /** The score on that exam's own scale ("2.5" for TOEFL iBT), when the exam has one. */
+    val examScore: String? = null,
 )
 
 /** The learner's level at one moment; a new one is kept each time a level changes. */

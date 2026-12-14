@@ -37,7 +37,7 @@ private val exams = listOf(
 
 @Composable
 fun TestsScreen(targetExam: String?, onOpenExam: (String) -> Unit) {
-    ScreenScaffold("Tests", subtitle = "Mock tests that follow each exam’s format.") {
+    ScreenScaffold("Exams", subtitle = "Mock tests that follow each exam’s format.") {
         if (LocalWideLayout.current) {
             Grid(exams) { exam -> ExamCard(exam, exam.name == targetExam) { onOpenExam(exam.name) } }
         } else {

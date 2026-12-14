@@ -280,7 +280,8 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
         Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
     }
     if (!state.isLastQuestion) {
-        PrimaryButton("Next", { onIntent(MockIntent.Next) }, Modifier.fillMaxWidth(), enabled = !recording)
+        // Going on needs an answer: a choice or text for a question, a recording the server has finished processing for speaking.
+        if (state.isAnswered(q)) PrimaryButton("Next", { onIntent(MockIntent.Next) }, Modifier.fillMaxWidth(), enabled = !recording)
     } else {
         val label = when {
             stage.stage < stage.stages -> "Go on to part ${stage.stage + 1}"

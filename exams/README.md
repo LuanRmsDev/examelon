@@ -33,4 +33,5 @@ Content that several exams use (general grammar, vocabulary, reading, speaking p
 2. `shared/.../exam/<exam>/`: the `ExamProfile` and the conversion to the exam's scale, with tests.
 3. `server/domain/.../mock/<exam>/`: a `MockExamDefinition`. Add it to `MOCK_EXAMS`.
 4. Author the content that only this exam needs under `exams/<exam>/content/`. `./gradlew :server:test` checks it.
-5. Add the exam to `MOCK_EXAMS` in `composeApp/.../navigation/AppNavigation.kt` so its card opens the test.
+5. Check the flow rules in a browser (shared by every exam, so no exception per exam): Next appears only after an answer, or once the server has processed a spoken answer; the menu says "Exams".
+6. Add the exam to `MOCK_EXAMS` in `composeApp/.../navigation/AppNavigation.kt` so its card opens the test.

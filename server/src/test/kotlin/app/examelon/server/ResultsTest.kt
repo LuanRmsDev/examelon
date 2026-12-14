@@ -73,6 +73,15 @@ class ResultsTest {
     }
 
     @Test
+    fun aMockTestKeepsItsExamAndItsScoreOnTheExamsScale() {
+        service.record("u1", TestKinds.MOCK, ladder("reading" to 3), 0, exam = "toefl_ibt", examScore = { "4.5" })
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
+        val results = service.progress("u1").results
+        assertEquals("toefl_ibt" to "4.5", results.single { it.kind == TestKinds.MOCK }.let { it.exam to it.examScore })
+        assertEquals(null to null, results.single { it.kind == TestKinds.PLACEMENT }.let { it.exam to it.examScore })
+    }
+
+    @Test
     fun aLaterTestMovesALevelByOneStepAtMost() {
         service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2
         clock = clock.plusSeconds(86_400)
