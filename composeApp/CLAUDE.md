@@ -18,9 +18,49 @@ Repository (interface)  ◀── implemented in data/ (Ktor client, Supabase, p
 
 Why MVI here: the existing screens are already state machines (`Stage`, `Step`), an exam has a timer and answers that must survive rotation, and the same UI runs on three platforms. One immutable `State` makes each screen testable without a UI and restorable after Android recreates the activity.
 
+### Modules
+
+The client is split by what a piece of code is. Gradle enforces the arrows: a module can only import what it declares.
+
+```
+:composeApp          the shell: App(), navigation, Koin wiring (di/), the tab screens (screens/), platform entry points
+   │
+   ├── :feature:<x>  auth, exercises, listening, listenrepeat, placement, plan (with the paywall), profile, progress, review,
+   │                 settings, speaking: Contract + ViewModel + Screen of ONE feature
+   │      └──▶ :domain, :core:common, :core:ui
+   ├── :data         implements the domain's interfaces: the Examelon API (Ktor) and Supabase sign-in
+   │      └──▶ :domain
+   └── :core:ads     the ad manager and the platform ad networks
+:domain              the rules and the interfaces they need (`XBackend`, `AuthRepository`, `PlanRepository`...), by feature
+   └──▶ :core:common, :shared
+:core:ui             the design system: theme, components, fonts, and the item widgets every exercise screen shares
+:core:common         ApiClient, ApiException, AppConfig, and the contracts with platform code (audio, key-value storage)
+:shared              the API types, validation and scoring, used by the server too
+```
+
+| Module | Holds | May depend on |
+| --- | --- | --- |
+| `:shared` | API contract, scoring, validation, level rules | nothing |
+| `:core:common` | `ApiClient`, `ApiException`, `AppConfig`, `AudioPlayer`/`AudioRecorder`/`AudioCache`, `KeyValueStore` and their Android/iOS/web code | `shared` |
+| `:core:ui` | `Examelon` theme, `ui/components`, `ItemBlock`/`Review` for exercise items, fonts | `shared` |
+| `:core:ads` | `AdManager`, `AdPolicy`, `AdBanner`, the platform networks | `core:common` |
+| `:domain` | Per feature (`domain/<feature>`): the `XBackend` interfaces, repositories that hold state (`PlanRepository`), session rules (`ListeningSession`), `SettingsStorage`, `Purchases` | `shared`, `core:common` |
+| `:data` | Per feature (`data/<feature>`): `XApi` classes (Ktor), `SupabaseAuthRepository`, `SupabaseSessionRepository`, `createSupabase()` | `domain` |
+| `:feature:<x>` | `XContract`, `XViewModel`, `XScreen` in `app.examelon.feature.<x>` | `domain`, `core:common`, `core:ui` |
+| `:composeApp` | Everything that needs to know several features at once | all of them |
+
+Rules that follow from the arrows:
+
+- **A feature never imports `:data` or another feature.** If two features need the same thing, it is not a feature's: a widget goes to `:core:ui`, a rule or an interface goes to `:domain`, a pure function over API types goes to `:shared`. The shell is the only place that connects features (navigation lambdas, Koin).
+- **`:domain` has no Compose, no Ktor client calls and no Supabase.** It is what tests fake. `:data` is the only module that knows how the server is called.
+- **Where does a new class go?** What the screen shows and does: the feature. What the rules say or an interface the ViewModel needs: `domain`. How it is fetched or stored: `data`. A button or a card with no feature words in it: `core:ui`.
+- **A new feature** is a new `:feature:<name>` module (copy the `build.gradle.kts` of a small one such as `:feature:plan`, add it to `settings.gradle.kts` and to `composeApp/build.gradle.kts`), a package `app.examelon.domain.<name>` for its interface, `app.examelon.data.<name>` for the implementation, a Koin line in `di/AppModule.kt`, and a route.
+- **Everything shared by the build** (Kotlin targets, Android setup, Compose) is in `build-logic/` as two convention plugins, `examelon.client-module` and `examelon.client-compose`. A module's `build.gradle.kts` only lists its own namespace and dependencies.
+- **`internal` does not cross modules.** A declaration another module needs is public; a helper stays `private` in its file.
+
 ### The four pieces of a feature
 
-Each feature is a package (`listening/`, `listenrepeat/`, `settings/`, `auth/`) with these files:
+Each feature is a module (`:feature:listening`, `:feature:settings`...) whose package `app.examelon.feature.<name>` has these files; the interface and the implementation sit in `:domain` and `:data`:
 
 | File | Contains | May import |
 | --- | --- | --- |
@@ -50,7 +90,7 @@ MVI is the default. A screen may use plain MVVM (a ViewModel exposing `StateFlow
 
 ### Navigation
 
-JetBrains **Navigation Compose** with type-safe `@Serializable` routes: one back stack for Android, iOS and the browser (on the web `BindBrowserHistory` ties it to the address bar, so Back and refresh work; the address is readable, `https://examelon.app/#/listen-repeat`, and comes from `navigation/WebAddress.kt`). Routes are declared in `navigation/Routes.kt`, the graph is `navigation/AppNavigation.kt`. Screens never see the controller: the graph gives each one lambdas (`onBack`, `onOpenX`). A ViewModel asks to navigate with an Effect; the Route composable turns it into a lambda call. A tab is a destination wrapped in `AppShell`; "coming soon" is a dialog destination. A new screen is a new route plus one `composable<>` entry, never a boolean in `remember`, and a line in `WebAddress.kt` (`webAddress` and `routeForAddress`) so the browser shows a name for it; arguments are not in the address.
+JetBrains **Navigation Compose** with type-safe `@Serializable` routes: one back stack for Android, iOS and the browser (on the web `BindBrowserHistory` ties it to the address bar, so Back and refresh work; the address is readable, `https://examelon.app/#/listen-repeat`, and comes from `navigation/WebAddress.kt`). Routes are declared in `navigation/Routes.kt` (in `:composeApp`), the graph is `navigation/AppNavigation.kt`. Screens never see the controller: the graph gives each one lambdas (`onBack`, `onOpenX`). A ViewModel asks to navigate with an Effect; the Route composable turns it into a lambda call. A tab is a destination wrapped in `AppShell`; "coming soon" is a dialog destination. A new screen is a new route plus one `composable<>` entry, never a boolean in `remember`, and a line in `WebAddress.kt` (`webAddress` and `routeForAddress`) so the browser shows a name for it; arguments are not in the address.
 
 ### Dependency injection
 

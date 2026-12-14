@@ -1,12 +1,13 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.RateLimiter
-import app.examelon.server.auth.RateLimits
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.plan.PlanService
-import app.examelon.server.plan.StoredSubscription
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.domain.plan.PlanService
+import app.examelon.server.domain.plan.StoredSubscription
+import app.examelon.server.platform.RateLimiter
+import app.examelon.server.platform.RateLimits
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.PlanResponse
 import com.auth0.jwk.Jwk
 import com.auth0.jwk.JwkProvider
@@ -19,7 +20,6 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -35,6 +35,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 class PlanTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()

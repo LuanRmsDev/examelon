@@ -1,6 +1,7 @@
+
 package app.examelon.screens
 
-import app.examelon.auth.Account
+import app.examelon.domain.auth.Account
 import app.examelon.ui.components.initialsOf
 import kotlin.test.Test
 import kotlin.test.assertEquals

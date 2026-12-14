@@ -1,8 +1,9 @@
+
 package app.examelon.server
 
-import app.examelon.server.speaking.PromptFields
-import app.examelon.server.speaking.SpeakingBundle
-import app.examelon.server.speaking.SpeakingContent
+import app.examelon.server.domain.speaking.PromptFields
+import app.examelon.server.domain.speaking.SpeakingBundle
+import app.examelon.server.domain.speaking.SpeakingContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

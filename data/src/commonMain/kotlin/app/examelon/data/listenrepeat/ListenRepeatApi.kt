@@ -1,0 +1,108 @@
+package app.examelon.data.listenrepeat
+
+import app.examelon.core.ApiClient
+import app.examelon.core.ApiException
+import app.examelon.core.read
+import app.examelon.core.storage.KeyValueStore
+import app.examelon.domain.listenrepeat.ListenRepeatBackend
+import app.examelon.shared.api.AttemptResponse
+import app.examelon.shared.api.ClipLength
+import app.examelon.shared.api.ClipListResponse
+import app.examelon.shared.api.ClipSummary
+import app.examelon.shared.api.FilterOptions
+import io.ktor.client.plugins.timeout
+import io.ktor.client.request.parameter
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import kotlin.time.Clock
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+
+class ListenRepeatApi(
+    private val api: ApiClient,
+    /** Where answers are kept between launches. Null caches nothing. */
+    private val store: KeyValueStore? = null,
+) : ListenRepeatBackend {
+    /** The CDN URL the server gave for the clip, or the server's own audio endpoint when it has none. */
+    override fun audioUrl(clip: ClipSummary) = clip.audioUrl ?: "${api.baseUrl}/v1/listen-repeat/clips/${clip.id}/audio"
+
+    /**
+     * The accents and lengths on offer. Fresh for an hour; when the server cannot be reached the last answer is used
+     * however old it is, so Settings and the filters still work offline.
+     */
+    override suspend fun filterOptions(): FilterOptions {
+        cached<FilterOptions>(FILTERS_KEY, maxAgeMs = FILTERS_TTL_MS)?.let { return it }
+        return try {
+            api.get("/v1/listen-repeat/filters", auth = false).read<FilterOptions>().also { remember(FILTERS_KEY, it) }
+        } catch (e: ApiException) {
+            cached<FilterOptions>(FILTERS_KEY, maxAgeMs = null) ?: throw e
+        }
+    }
+
+    /**
+     * One small batch of clips from a random order. The first call (`seed` null) starts a new order and the answer carries
+     * its seed; send that seed back with `offset = nextOffset` for the following batch.
+     * Without a connection the last first batch for the same filters is shown instead, so practice can start offline.
+     */
+    override suspend fun clips(
+        accents: Set<String>,
+        lengths: Set<ClipLength>,
+        seed: Long?,
+        offset: Int,
+        limit: Int,
+    ): ClipListResponse {
+        val key = "cache.clips." + accents.sorted().joinToString("|") + "." + lengths.map { it.name }.sorted().joinToString("|")
+        return try {
+            api.get("/v1/listen-repeat/clips", auth = false) {
+                accents.forEach { parameter("accent", it) }
+                lengths.forEach { parameter("length", it.name.lowercase()) }
+                parameter("limit", limit)
+                parameter("offset", offset)
+                seed?.let { parameter("seed", it) }
+            }.read<ClipListResponse>().also { if (seed == null) remember(key, it) }
+        } catch (e: ApiException) {
+            if (seed == null) cached<ClipListResponse>(key, maxAgeMs = null) ?: throw e else throw e
+        }
+    }
+
+    private inline fun <reified T> cached(key: String, maxAgeMs: Long?): T? {
+        val text = store?.getString(key) ?: return null
+        return runCatching {
+            val entry = api.json.parseToJsonElement(text).jsonObject
+            val savedAt = entry["at"]!!.jsonPrimitive.content.toLong()
+            if (maxAgeMs != null && Clock.System.now().toEpochMilliseconds() - savedAt > maxAgeMs) null
+            else api.json.decodeFromJsonElement<T>(entry["value"]!!)
+        }.getOrNull()
+    }
+
+    private inline fun <reified T> remember(key: String, value: T) {
+        val target = store ?: return
+        runCatching {
+            target.putString(key, buildJsonObject {
+                put("at", Clock.System.now().toEpochMilliseconds().toString())
+                put("value", api.json.encodeToJsonElement(value))
+            }.toString())
+        }
+    }
+
+    override suspend fun attempt(clipId: String, wav: ByteArray): AttemptResponse {
+        return api.post("/v1/listen-repeat/clips/$clipId/attempt") {
+            contentType(ContentType.parse("audio/wav"))
+            setBody(wav)
+            // Scoring runs speech recognition on the server, which can take well over the 10 seconds some engines allow by default.
+            timeout {
+                socketTimeoutMillis = 60_000
+                requestTimeoutMillis = 75_000
+            }
+        }.read()
+    }
+}
+
+private const val FILTERS_KEY = "cache.filters"
+
+private const val FILTERS_TTL_MS = 60 * 60 * 1000L

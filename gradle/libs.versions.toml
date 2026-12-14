@@ -7,6 +7,7 @@ androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.0"
 ktor = "3.6.2"
 logback = "1.6.8"
+slf4j = "2.0.17"
 kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-coroutines = "1.11.0"
@@ -27,6 +28,7 @@ android-minSdk = "26"
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
@@ -75,6 +77,7 @@ flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", versio
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
 swagger-ui = { module = "org.webjars:swagger-ui", version.ref = "swagger-ui" }
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

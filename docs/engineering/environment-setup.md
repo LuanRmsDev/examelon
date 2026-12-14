@@ -169,8 +169,8 @@ On the server, inside the running container (it already has `DATABASE_*` and `R2
 
 ```sh
 cd ~/examelon
-docker compose exec -T api java -cp /app/examelon-server.jar app.examelon.server.storage.MigrateAudioKt --dry-run   # list only
-docker compose exec -T api java -cp /app/examelon-server.jar app.examelon.server.storage.MigrateAudioKt             # upload and record (about 5 minutes)
+docker compose exec -T api java -cp /app/examelon-server.jar app.examelon.server.tools.MigrateAudioKt --dry-run   # list only
+docker compose exec -T api java -cp /app/examelon-server.jar app.examelon.server.tools.MigrateAudioKt             # upload and record (about 5 minutes)
 ```
 
 Then make the server read it: Actions → Backend → Run workflow, or `docker compose restart api`, or wait for the 5-minute refresh. Check:
@@ -184,4 +184,4 @@ From a development machine, with the same variables exported: `./gradlew :server
 
 **Bigger sets.** To load clips kept in a folder (`clips.json` and `audio/<id>.mp3`, for example the 2,256 built by `tools/listen-repeat`), add `--dir FOLDER` to the command, or `-Pdir=FOLDER` to the Gradle task. On the server, copy the folder in first and mount it into the container (or run the Gradle task from your machine). Ids already in the table are updated, new ones added.
 
-After this the dashboard is how you add, edit or remove clips. Provenance of the data: `server/src/main/resources/listen-repeat/README.md`.
+After this the dashboard is how you add, edit or remove clips. Provenance of the data: `server/data/src/main/resources/listen-repeat/README.md`.

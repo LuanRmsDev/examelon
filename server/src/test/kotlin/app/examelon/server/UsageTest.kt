@@ -1,23 +1,24 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcExerciseRepository
-import app.examelon.server.db.JdbcPlanRepository
-import app.examelon.server.db.JdbcUsageRepository
-import app.examelon.server.exercises.ExerciseAdmin
-import app.examelon.server.exercises.ItemFields
-import app.examelon.server.exercises.SetFields
-import app.examelon.server.db.JdbcAuditLog
-import app.examelon.server.limits.InMemoryUsageRepository
-import app.examelon.server.limits.Metrics
-import app.examelon.server.limits.UsageRepository
-import app.examelon.server.limits.UsageService
-import app.examelon.server.limits.practice
-import app.examelon.server.plan.PlanService
-import app.examelon.server.plan.StoredSubscription
-import app.examelon.server.platform.InvalidInput
-import app.examelon.server.platform.LimitReached
+import app.examelon.server.core.InvalidInput
+import app.examelon.server.core.LimitReached
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcAuditLog
+import app.examelon.server.data.jdbc.JdbcExerciseRepository
+import app.examelon.server.data.jdbc.JdbcPlanRepository
+import app.examelon.server.data.jdbc.JdbcUsageRepository
+import app.examelon.server.domain.exercises.ExerciseAdmin
+import app.examelon.server.domain.exercises.ItemFields
+import app.examelon.server.domain.exercises.SetFields
+import app.examelon.server.domain.limits.InMemoryUsageRepository
+import app.examelon.server.domain.limits.Metrics
+import app.examelon.server.domain.limits.UsageRepository
+import app.examelon.server.domain.limits.UsageService
+import app.examelon.server.domain.limits.practice
+import app.examelon.server.domain.plan.PlanService
+import app.examelon.server.domain.plan.StoredSubscription
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine
@@ -33,8 +34,6 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -54,6 +53,8 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
 
 class UsageTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()

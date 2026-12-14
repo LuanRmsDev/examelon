@@ -1,6 +1,7 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.RateLimiter
+import app.examelon.server.platform.RateLimiter
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant

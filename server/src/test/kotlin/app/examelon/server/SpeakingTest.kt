@@ -1,14 +1,15 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.RateLimiter
-import app.examelon.server.auth.RateLimits
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcSpeakingRepository
-import app.examelon.server.listenrepeat.Transcriber
-import app.examelon.server.listenrepeat.TranscriptionException
-import app.examelon.server.listenrepeat.WavAudio
-import app.examelon.server.speaking.StoredPrompt
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcSpeakingRepository
+import app.examelon.server.domain.listenrepeat.Transcriber
+import app.examelon.server.domain.listenrepeat.TranscriptionException
+import app.examelon.server.domain.listenrepeat.WavAudio
+import app.examelon.server.domain.speaking.StoredPrompt
+import app.examelon.server.platform.RateLimiter
+import app.examelon.server.platform.RateLimits
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.SpeakingFeedback
 import app.examelon.shared.api.SpeakingHistory
 import app.examelon.shared.api.SpeakingPromptList
@@ -30,7 +31,6 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -47,6 +47,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 class SpeakingTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()

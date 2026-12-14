@@ -1,6 +1,7 @@
+
 package app.examelon.server
 
-import app.examelon.server.exercises.ExerciseBundle
+import app.examelon.server.domain.exercises.ExerciseBundle
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals

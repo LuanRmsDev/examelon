@@ -1,5 +1,32 @@
+
 package app.examelon.screens
 
+import app.examelon.data.auth.authMessage
+import app.examelon.domain.auth.Account
+import app.examelon.domain.profile.OnboardingStep
+import app.examelon.domain.profile.countryLabel
+import app.examelon.domain.profile.examLabelText
+import app.examelon.domain.profile.goalsLabel
+import app.examelon.domain.profile.languageLabel
+import app.examelon.domain.profile.timeLabel
+import app.examelon.domain.settings.ThemeMode
+import app.examelon.feature.plan.PlanState
+import app.examelon.feature.progress.ProgressState
+import app.examelon.feature.settings.ThemeSelector
+import app.examelon.shared.api.PlanLimits
+import app.examelon.shared.api.PlanNames
+import app.examelon.shared.api.PlanResponse
+import app.examelon.shared.api.ProfileResponse
+import app.examelon.ui.components.Avatar
+import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.ListGroup
+import app.examelon.ui.components.ListRow
+import app.examelon.ui.components.QuietAction
+import app.examelon.ui.components.SectionHeader
+import app.examelon.ui.components.initialsOf
+import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Space
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,45 +34,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import app.examelon.auth.authMessage
-import app.examelon.ui.components.QuietAction
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import app.examelon.auth.Account
-import app.examelon.plan.PlanState
-import app.examelon.progress.ProgressState
-import app.examelon.shared.api.PlanLimits
-import app.examelon.shared.api.PlanNames
-import app.examelon.shared.api.PlanResponse
-import app.examelon.shared.api.ProfileResponse
-import app.examelon.profile.OnboardingStep
-import app.examelon.profile.countryLabel
-import app.examelon.profile.examLabelText
-import app.examelon.profile.goalsLabel
-import app.examelon.profile.languageLabel
-import app.examelon.profile.timeLabel
-import app.examelon.settings.ThemeMode
-import app.examelon.ui.components.Avatar
-import app.examelon.ui.components.ExButton
-import app.examelon.ui.components.ExCard
-import app.examelon.ui.components.ListGroup
-import app.examelon.ui.components.ListRow
-import app.examelon.ui.components.SectionHeader
-import app.examelon.ui.components.ThemeSelector
-import app.examelon.ui.components.initialsOf
-import app.examelon.ui.theme.Examelon
-import app.examelon.ui.theme.Space
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 /** What the learner said about themselves, as words for the "Your details" rows. A row stays "Not set" until it is answered. */
 data class YourDetails(
@@ -183,8 +184,8 @@ private fun AccountCard(account: Account) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s4), verticalAlignment = Alignment.CenterVertically) {
             Avatar(initialsOf(account.name, account.email))
             Column(Modifier.weight(1f)) {
-                if (account.name != null) Text(account.name, style = Examelon.type.heading2, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (account.email != null) Text(account.email, style = Examelon.type.body, color = c.inkMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                account.name?.let { Text(it, style = Examelon.type.heading2, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                account.email?.let { Text(it, style = Examelon.type.body, color = c.inkMuted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             }
         }
     }

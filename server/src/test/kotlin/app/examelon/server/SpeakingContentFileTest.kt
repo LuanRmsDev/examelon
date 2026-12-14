@@ -1,6 +1,7 @@
+
 package app.examelon.server
 
-import app.examelon.server.speaking.SpeakingBundle
+import app.examelon.server.domain.speaking.SpeakingBundle
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals

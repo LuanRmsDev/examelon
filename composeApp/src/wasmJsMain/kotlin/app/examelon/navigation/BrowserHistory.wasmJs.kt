@@ -1,5 +1,6 @@
 @file:OptIn(ExperimentalWasmJsInterop::class, ExperimentalBrowserHistoryApi::class)
 
+
 package app.examelon.navigation
 
 import androidx.compose.runtime.Composable
@@ -11,6 +12,11 @@ import kotlin.js.ExperimentalWasmJsInterop
 
 @JsFun("() => window.location.hash")
 private external fun currentHash(): String
+
+@JsFun("() => window.history.replaceState(null, '', window.location.pathname + window.location.search)")
+private external fun clearHash()
+
+actual fun resetBrowserAddress() = clearHash()
 
 @Composable
 actual fun BindBrowserHistory(navController: NavHostController) {

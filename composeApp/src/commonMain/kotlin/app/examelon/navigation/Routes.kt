@@ -1,3 +1,4 @@
+
 package app.examelon.navigation
 
 import app.examelon.ui.components.Tab
@@ -26,7 +27,7 @@ import kotlinx.serialization.Serializable
 /** The review of a finished test: [resultId] is the test result's id. */
 @Serializable data class ReviewRoute(val resultId: String)
 @Serializable data object PaywallRoute
-/** One question of "Your details", by [app.examelon.profile.OnboardingStep] name. */
+/** One question of "Your details", by [app.examelon.domain.profile.OnboardingStep] name. */
 @Serializable data class DetailsRoute(val step: String)
 
 /** Something the design gives no next screen yet (design-spec "Open items"): say so instead of doing nothing. */

@@ -1,15 +1,6 @@
+
 package app.examelon.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.tooling.preview.Preview
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
@@ -20,6 +11,16 @@ import app.examelon.ui.components.SkillKind
 import app.examelon.ui.components.SkillTile
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 
 /** One kind of practice: a skill, or two skills together. [id] tells the app what to open. */
 class PracticeType(val id: String, val skills: List<SkillKind>, val name: String, val examples: String)

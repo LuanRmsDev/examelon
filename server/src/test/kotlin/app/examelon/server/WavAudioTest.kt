@@ -1,7 +1,8 @@
+
 package app.examelon.server
 
-import app.examelon.server.listenrepeat.WavAudio
-import app.examelon.server.listenrepeat.WhisperCliTranscriber
+import app.examelon.server.data.speech.WhisperCliTranscriber
+import app.examelon.server.domain.listenrepeat.WavAudio
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.test.Test

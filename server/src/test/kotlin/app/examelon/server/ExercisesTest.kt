@@ -1,13 +1,14 @@
+
 package app.examelon.server
 
-import app.examelon.server.auth.SupabaseAuthConfig
-import app.examelon.server.db.Database
-import app.examelon.server.db.JdbcAuditLog
-import app.examelon.server.db.JdbcExerciseRepository
-import app.examelon.server.exercises.ExerciseAdmin
-import app.examelon.server.exercises.ExerciseBundle
-import app.examelon.server.exercises.ItemFields
-import app.examelon.server.exercises.SetFields
+import app.examelon.server.data.jdbc.Database
+import app.examelon.server.data.jdbc.JdbcAuditLog
+import app.examelon.server.data.jdbc.JdbcExerciseRepository
+import app.examelon.server.domain.exercises.ExerciseAdmin
+import app.examelon.server.domain.exercises.ExerciseBundle
+import app.examelon.server.domain.exercises.ItemFields
+import app.examelon.server.domain.exercises.SetFields
+import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.AnswerSubmission
 import app.examelon.shared.api.ChoiceOption
@@ -32,8 +33,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import java.math.BigInteger
 import java.security.KeyPairGenerator
 import java.security.interfaces.ECPrivateKey
@@ -47,6 +46,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 class ExercisesTest {
     private val keyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
