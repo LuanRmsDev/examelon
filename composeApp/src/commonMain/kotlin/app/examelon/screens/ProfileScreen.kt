@@ -116,7 +116,7 @@ fun ProfileScreen(
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Legal")
-                ListGroup(listOf("Terms of Service", "Privacy Policy", "Open-source licenses")) { ListRow(it, onClick = { onOpenLegal(it) }) }
+                ListGroup(listOf("Terms of Service", "Privacy Policy", "Exams and scores", "Open-source licenses")) { ListRow(it, onClick = { onOpenLegal(it) }) }
             }
             ExButton("Log out", onLogOut)
             QuietAction("Delete account", onClick = { confirmDelete = true }, modifier = Modifier.align(Alignment.CenterHorizontally))

@@ -1,6 +1,15 @@
 # The API behind Caddy, which gets and renews the HTTPS certificate on its own.
+# Container logs hold IP addresses and request details. The privacy policy says server logs are kept 30 days at most:
+# rotating files of limited size, and docs/engineering/operations.md has the monthly clean-up that makes the 30 days true.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   api:
+    logging: *logging
     # Built and pushed by CI (.github/workflows/backend.yml); the sha tag is set at deploy time.
     image: ${API_IMAGE:-ghcr.io/luanrmsdev/examelon-api:latest}
     restart: unless-stopped
@@ -19,6 +28,7 @@ services:
 
   caddy:
     image: caddy:2
+    logging: *logging
     restart: unless-stopped
     depends_on:
       - api

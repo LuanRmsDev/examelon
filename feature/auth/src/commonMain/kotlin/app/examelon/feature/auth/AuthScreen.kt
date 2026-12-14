@@ -1,6 +1,7 @@
 package app.examelon.feature.auth
 
 import app.examelon.shared.auth.CredentialsError
+import app.examelon.core.AppConfig
 import app.examelon.shared.auth.MIN_PASSWORD_LENGTH
 import app.examelon.ui.components.AlertMark
 import app.examelon.ui.components.ExTextField
@@ -53,9 +54,16 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
@@ -139,6 +147,9 @@ fun AuthContent(state: AuthState, onIntent: (AuthIntent) -> Unit) {
                 Banner(state.error, isError = true)
                 Banner(state.notice, isError = false)
 
+                if (isSignUp) {
+                    Text(termsNotice(c.brand), style = Examelon.type.caption, color = c.inkSubtle)
+                }
                 Spacer(Modifier.height(Space.s1))
                 PrimaryButton(text = if (isForgot) "Send reset link" else if (isSignUp) "Create account" else "Sign in", onClick = submit, loading = loading)
                 QuietAction(
@@ -149,6 +160,18 @@ fun AuthContent(state: AuthState, onIntent: (AuthIntent) -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** "By creating an account you accept the Terms and Privacy Policy", with both names opening the web pages. */
+private fun termsNotice(linkColor: Color): AnnotatedString {
+    val link = TextLinkStyles(style = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline))
+    return buildAnnotatedString {
+        append("By creating an account you accept the ")
+        withLink(LinkAnnotation.Url(AppConfig.TERMS_URL, link)) { append("Terms of Service") }
+        append(" and the ")
+        withLink(LinkAnnotation.Url(AppConfig.PRIVACY_URL, link)) { append("Privacy Policy") }
+        append(".")
     }
 }
 

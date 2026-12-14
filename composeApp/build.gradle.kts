@@ -58,6 +58,7 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.browser)
         }
         wasmJsTest.dependencies {
             implementation(libs.compose.ui.test)

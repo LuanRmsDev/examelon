@@ -18,6 +18,11 @@ object AppConfig {
     /** Where the link in the password-reset e-mail lands: a static page in the web build (`reset-password.html`). */
     const val PASSWORD_RESET_URL = "$WEB_URL/reset-password"
 
+    /** The public legal pages (static files in the web build, `composeApp/src/wasmJsMain/resources/legal`). Stores link to the same addresses. */
+    const val LEGAL_URL = "$WEB_URL/legal"
+    const val TERMS_URL = "$LEGAL_URL/terms"
+    const val PRIVACY_URL = "$LEGAL_URL/privacy"
+
     /** The deployed backend. */
     private const val PRODUCTION_API = "https://api.examelon.app"
 

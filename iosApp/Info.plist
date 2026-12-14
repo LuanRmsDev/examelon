@@ -5,8 +5,11 @@
 	<!-- Lets Compose render at 120 Hz on ProMotion displays -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- The app only uses standard HTTPS, which is exempt: App Store Connect stops asking about export compliance on each upload -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Examelon listens to you repeat sentences so it can tell you how clearly you were understood.</string>
+	<string>Examelon listens while you speak so it can tell you how clearly you were understood. The recording is analysed and not stored.</string>
 	<!-- Lets debug builds reach the backend on this Mac (http://localhost:8080) -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

@@ -52,6 +52,7 @@ When a task conflicts with one of these, follow these rules and point out the co
 | Where | What |
 | --- | --- |
 | [engineering/](engineering/local-development.md) | Engineering guides: [local development](engineering/local-development.md), [environment setup](engineering/environment-setup.md), [operations](engineering/operations.md), [new feature checklist](engineering/new-feature-checklist.md) |
+| [legal/](legal/README.md) | Legal and compliance: laws, Google Play and App Store policies, data inventory, request and breach runbooks. The public pages (privacy, terms, ...) live in `composeApp/src/wasmJsMain/resources/legal/` |
 | [../design-system/](../design-system/CLAUDE.md) | The design source the UI is built from: tokens, components, screens, logos, icons |
 | [../deploy/](../deploy) | The production server's Dockerfile, Compose file and Caddyfile (CI reads them, so they stay next to the code) |
 

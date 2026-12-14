@@ -18,6 +18,7 @@ import app.examelon.feature.settings.SettingsViewModel
 import app.examelon.navigation.SignedInActions
 import app.examelon.navigation.SignedInNavHost
 import app.examelon.navigation.resetBrowserAddress
+import app.examelon.navigation.rememberAppUriHandler
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExamelonMark
 import app.examelon.ui.components.LoadingScreen
@@ -32,6 +33,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +42,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
@@ -80,48 +83,50 @@ fun App() {
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    ExamelonTheme(darkTheme = dark) {
-        Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) {
-            when (val s = sessionState) {
-                SessionState.Initializing -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ExamelonMark(Modifier.height(48.dp))
-                }
-                is SessionState.SignedIn -> {
-                    CacheSpaceDialog()
-                    // Until the learner has answered the questions about themselves, nothing else is shown.
-                    when {
-                        profile.profile == null && profile.failed ->
-                            ErrorScreen(
-                                "We could not load your account. ${profile.failure ?: "Check your connection and try again."}",
-                                onRetry = { profileModel.onIntent(ProfileIntent.Load) }, onBack = null,
-                                // Never a dead end: signing out leads back to the sign-in screen.
-                                secondaryLabel = "Sign out", onSecondary = session::signOut,
-                            )
-                        profile.profile == null -> LoadingScreen(onBack = null)
-                        profile.needsOnboarding ->
-                            OnboardingScreen(initial = null, saving = profile.saving, error = profile.saveError, onSave = { profileModel.onIntent(ProfileIntent.Save(it)) })
-                        else -> SignedInNavHost(
-                            signedInAccount = s.account,
-                            settings = settings,
-                            plan = plan,
-                            progress = progress,
-                            profile = profile,
-                            actions = SignedInActions(
-                                onSettings = settingsModel::onIntent,
-                                onLogOut = session::signOut,
-                                onDeleteAccount = session::deleteAccount,
-                                purchases = purchases,
-                                onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
-                                onSaveProfile = { profileModel.onIntent(ProfileIntent.Save(it)) },
-                                onRefreshAccount = {
-                                    planModel.onIntent(PlanIntent.Load)
-                                    progressModel.onIntent(ProgressIntent.Load)
-                                },
-                            ),
-                        )
+    CompositionLocalProvider(LocalUriHandler provides rememberAppUriHandler()) {
+        ExamelonTheme(darkTheme = dark) {
+            Box(Modifier.fillMaxSize().background(Examelon.colors.canvas)) {
+                when (val s = sessionState) {
+                    SessionState.Initializing -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        ExamelonMark(Modifier.height(48.dp))
                     }
+                    is SessionState.SignedIn -> {
+                        CacheSpaceDialog()
+                        // Until the learner has answered the questions about themselves, nothing else is shown.
+                        when {
+                            profile.profile == null && profile.failed ->
+                                ErrorScreen(
+                                    "We could not load your account. ${profile.failure ?: "Check your connection and try again."}",
+                                    onRetry = { profileModel.onIntent(ProfileIntent.Load) }, onBack = null,
+                                    // Never a dead end: signing out leads back to the sign-in screen.
+                                    secondaryLabel = "Sign out", onSecondary = session::signOut,
+                                )
+                            profile.profile == null -> LoadingScreen(onBack = null)
+                            profile.needsOnboarding ->
+                                OnboardingScreen(initial = null, saving = profile.saving, error = profile.saveError, onSave = { profileModel.onIntent(ProfileIntent.Save(it)) })
+                            else -> SignedInNavHost(
+                                signedInAccount = s.account,
+                                settings = settings,
+                                plan = plan,
+                                progress = progress,
+                                profile = profile,
+                                actions = SignedInActions(
+                                    onSettings = settingsModel::onIntent,
+                                    onLogOut = session::signOut,
+                                    onDeleteAccount = session::deleteAccount,
+                                    purchases = purchases,
+                                    onRetryPlan = { planModel.onIntent(PlanIntent.Load) },
+                                    onSaveProfile = { profileModel.onIntent(ProfileIntent.Save(it)) },
+                                    onRefreshAccount = {
+                                        planModel.onIntent(PlanIntent.Load)
+                                        progressModel.onIntent(ProgressIntent.Load)
+                                    },
+                                ),
+                            )
+                        }
+                    }
+                    SessionState.SignedOut -> AuthScreen()
                 }
-                SessionState.SignedOut -> AuthScreen()
             }
         }
     }
