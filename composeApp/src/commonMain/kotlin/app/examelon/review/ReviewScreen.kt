@@ -16,7 +16,6 @@ import app.examelon.audio.rememberAudioPlayer
 import app.examelon.exercises.Review
 import app.examelon.placement.skillKindOf
 import app.examelon.progress.dateOf
-import app.examelon.shared.api.Rating
 import app.examelon.shared.api.SpeakingReview
 import app.examelon.shared.api.WordStatus
 import app.examelon.ui.components.ErrorScreen
@@ -91,8 +90,8 @@ private fun SpeakingCard(number: Int, s: SpeakingReview, earned: Double, onPlay:
     val c = Examelon.colors
     val label = when {
         !s.recorded -> "Not answered"
-        s.rating == Rating.EXCELLENT || s.rating == Rating.GOOD -> "Well said"
-        s.rating == Rating.ALMOST -> "Almost"
+        earned >= 0.75 -> "Well said"
+        earned >= 0.5 -> "Almost"
         else -> "Not quite"
     }
     ExCard(spacing = Space.s3) {
@@ -117,7 +116,21 @@ private fun SpeakingCard(number: Int, s: SpeakingReview, earned: Double, onPlay:
                     Text(text, style = Examelon.type.body, color = if (w.status == WordStatus.CORRECT) c.success else if (w.status == WordStatus.CLOSE) c.inkMuted else c.danger)
                 }
             }
-            Text("Score ${s.score} of 100. An estimate of how clear it was, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Pronunciation", style = Examelon.type.bodyStrong, color = c.ink)
+                Text("${s.pronunciation} of 100", style = Examelon.type.body, color = c.ink)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Fluency", style = Examelon.type.bodyStrong, color = c.ink)
+                Text("${s.fluency} of 100", style = Examelon.type.body, color = c.ink)
+            }
+            s.notes.forEach { note ->
+                Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                    Text("\u2022", style = Examelon.type.body, color = c.inkMuted)
+                    Text(note, Modifier.weight(1f), style = Examelon.type.body, color = c.ink)
+                }
+            }
+            Text("Estimates from what the recording shows, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
         } else {
             Text("There was no recording for this question.", style = Examelon.type.body, color = c.inkMuted)
         }

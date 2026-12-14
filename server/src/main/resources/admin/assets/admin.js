@@ -324,6 +324,7 @@ function renderClips(box, bulk, data, accents, reload) {
     h('td', { class: 'mono', text: c.id }),
     h('td', { class: 'sentence', text: c.text }),
     h('td', { text: c.accent }),
+    h('td', {}, h('span', { class: c.voice === 'synthetic' ? 'chip' : 'chip ok', text: c.voice === 'synthetic' ? 'Generated' : 'Real' })),
     h('td', {}, h('span', { class: 'chip', text: cap(c.length) }), ' ', h('span', { class: 'small muted', text: c.wordCount + ' words' })),
     h('td', { text: fmtSeconds(c.durationMs) }),
     h('td', {}, h('span', { class: 'chip ' + (c.active ? 'ok' : 'warn'), text: c.active ? 'Live' : 'Hidden' })),
@@ -338,7 +339,7 @@ function renderClips(box, bulk, data, accents, reload) {
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
   box.replaceChildren(
     h('div', { class: 'scroll' }, h('table', {},
-      h('thead', {}, h('tr', {}, h('th', {}, all), ['Id', 'Sentence', 'Accent', 'Length', 'Duration', 'Status', 'Changed', ''].map((t) => h('th', { text: t })))),
+      h('thead', {}, h('tr', {}, h('th', {}, all), ['Id', 'Sentence', 'Accent', 'Voice', 'Length', 'Duration', 'Status', 'Changed', ''].map((t) => h('th', { text: t })))),
       h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: '9', class: 'muted', text: 'No clips match these filters.' }))))),
     h('div', { class: 'pager' },
       h('span', { class: 'small muted', text: 'Page ' + data.page + ' of ' + pages }),
@@ -401,23 +402,29 @@ async function runWithProgress(title, ids, send, size = 25) {
   return { done, failure };
 }
 
+/** Real recording or text-to-speech: the placement test uses half of each. */
+function voiceSelect(value) {
+  return h('select', {}, [['human', 'Real person (recording)'], ['synthetic', 'Generated (text-to-speech)']].map(([v, t]) => h('option', { value: v, text: t, selected: v === value })));
+}
+
 function editDialog(clip, accents, reload) {
   const text = h('textarea', { maxlength: '300', required: true, value: clip.text });
   const accent = h('input', { list: 'accent-options', maxlength: '64', required: true, value: clip.accent });
   const license = h('input', { maxlength: '32', required: true, value: clip.license });
   const source = h('input', { maxlength: '64', required: true, value: clip.source });
+  const voice = voiceSelect(clip.voice);
   const error = h('div', { class: 'error', role: 'alert', hidden: true });
   const save = h('button', { class: 'btn primary', type: 'submit', text: 'Save' });
   const d = dialog('Edit ' + clip.id,
     h('datalist', { id: 'accent-options' }, accents.map((a) => h('option', { value: a }))),
     h('label', {}, 'Transcript (exactly what is said)', text), h('label', {}, 'Accent', accent),
-    h('div', { class: 'upfields' }, h('label', {}, 'License', license), h('label', {}, 'Source', source)),
+    h('div', { class: 'upfields' }, h('label', {}, 'License', license), h('label', {}, 'Source', source), h('label', {}, 'Voice', voice)),
     h('p', { class: 'small muted', text: 'The length (short, medium, long) follows the word count.' }), error,
     h('div', { class: 'row' }, save, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
   d.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault(); save.disabled = true; error.hidden = true;
     try {
-      await api('/listen-repeat/clips/' + clip.id, { method: 'PATCH', json: { text: text.value, accent: accent.value, license: license.value, source: source.value } });
+      await api('/listen-repeat/clips/' + clip.id, { method: 'PATCH', json: { text: text.value, accent: accent.value, license: license.value, source: source.value, voice: voice.value } });
       d.close(); toast(clip.id + ' saved'); await reload(false);
     } catch (err) { error.textContent = err.message; error.hidden = false; save.disabled = false; }
   });
@@ -492,6 +499,7 @@ function uploadCard(file, accents) {
   const accent = h('input', { list: 'accent-options', maxlength: '64', placeholder: 'e.g. Scotland' });
   const license = h('input', { maxlength: '32', value: 'CC0-1.0' });
   const source = h('input', { maxlength: '64', value: 'manual' });
+  const voice = voiceSelect('human');
   const dup = h('input', { type: 'checkbox' });
   const status = h('div', { class: 'small', role: 'status' });
   const button = h('button', { class: 'btn primary', type: 'button', text: 'Upload' });
@@ -499,7 +507,7 @@ function uploadCard(file, accents) {
     h('div', { class: 'row between' }, h('b', { class: 'mono', text: file.name }), h('span', { class: 'small muted', text: fmtBytes(file.size) })),
     h('audio', { controls: true, src: url, preload: 'metadata' }),
     h('div', { class: 'upfields' },
-      h('label', { class: 'wide' }, 'Transcript', text), h('label', {}, 'Accent', accent), h('label', {}, 'License', license), h('label', {}, 'Source', source),
+      h('label', { class: 'wide' }, 'Transcript', text), h('label', {}, 'Accent', accent), h('label', {}, 'License', license), h('label', {}, 'Source', source), h('label', {}, 'Voice', voice),
       h('label', { class: 'check' }, dup, 'Allow a sentence that already exists')),
     status, h('div', { class: 'row' }, button));
   const card = { el, done: false, submit };
@@ -509,12 +517,12 @@ function uploadCard(file, accents) {
     button.disabled = true; status.className = 'small muted'; status.textContent = 'Uploading…';
     const form = new FormData();
     form.append('file', file); form.append('text', text.value); form.append('accent', accent.value);
-    form.append('license', license.value); form.append('source', source.value); form.append('allowDuplicateText', dup.checked ? 'true' : 'false');
+    form.append('license', license.value); form.append('source', source.value); form.append('voice', voice.value); form.append('allowDuplicateText', dup.checked ? 'true' : 'false');
     try {
       const c = await api('/listen-repeat/clips', { method: 'POST', form });
       card.done = true;
       status.className = 'small'; status.replaceChildren(h('span', { class: 'chip ok', text: 'Created ' + c.id }), ' ', fmtSeconds(c.durationMs), ' · ', cap(c.length), ' · live in the apps');
-      [text, accent, license, source, dup].forEach((x) => { x.disabled = true; });
+      [text, accent, license, source, voice, dup].forEach((x) => { x.disabled = true; });
       button.remove(); URL.revokeObjectURL(url);
     } catch (err) { status.className = 'small error'; status.textContent = err.message; button.disabled = false; }
   }

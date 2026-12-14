@@ -51,8 +51,8 @@ object LevelEstimator {
         return SkillEstimate(score, Cefr.from(score))
     }
 
-    /** The skills counted in the overall level, from `docs/05`: the four core skills. Grammar and vocabulary are shown but not averaged. */
-    val CORE = setOf("listening", "reading", "speaking", "writing")
+    /** The skills counted in the overall level, from `docs/05`: the core skills (speaking is now measured as fluency and pronunciation). Grammar and vocabulary are shown but not averaged. */
+    val CORE = setOf("listening", "reading", "speaking", "writing", "fluency", "pronunciation")
 
     /** Average of the core skills that were assessed; falls back to every skill when none of the core ones was (a test with grammar only). */
     fun overall(skills: Map<String, SkillEstimate>): SkillEstimate? {

@@ -41,7 +41,8 @@ class PlacementViewModel(
             is PlacementIntent.SetSlot -> answer(intent.part, intent.item.id) { ExerciseAnswers.setSlot(intent.item, it, intent.slot, intent.text) }
             is PlacementIntent.AddPiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.addPiece(it, intent.optionId) }
             is PlacementIntent.RemovePiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.removePiece(it, intent.optionId) }
-            PlacementIntent.Next, PlacementIntent.TimeUp -> if (_state.value.isLast) submit() else move(1)
+            PlacementIntent.Next -> if (_state.value.canContinue) advance()
+            PlacementIntent.TimeUp -> advance()
             is PlacementIntent.Speak -> speak(intent.index, intent.wav)
             PlacementIntent.Submit -> submit()
             PlacementIntent.KeepEditing -> _state.update { if (it.step == PlacementStep.SUBMIT_FAILED) it.copy(step = PlacementStep.PLAYING, message = null) else it }
@@ -72,6 +73,8 @@ class PlacementViewModel(
         val key = answerKey(part, itemId)
         _state.update { it.copy(answers = it.answers + (key to change(it.answers[key].orEmpty()))) }
     }
+
+    private fun advance() { if (_state.value.isLast) submit() else move(1) }
 
     /** On to the next question, whose time starts now. Never back. */
     private fun move(by: Int) {

@@ -22,6 +22,7 @@ data class ClipRow(
     val createdAt: Instant,
     val updatedAt: Instant,
     val updatedBy: String?,
+    val voice: String = "human",
 )
 
 enum class ClipSort(val column: String) {
@@ -59,7 +60,7 @@ interface ClipAdminRepository {
     fun get(id: String): ClipRow?
     fun all(exercise: String): List<ClipRow>
     fun insert(row: ClipRow)
-    fun updateDetails(id: String, text: String, accent: String, length: String, wordCount: Int, license: String, source: String, by: String): Boolean
+    fun updateDetails(id: String, text: String, accent: String, length: String, wordCount: Int, license: String, source: String, voice: String, by: String): Boolean
     fun replaceAudio(id: String, audioKey: String, durationMs: Int, checksum: String, by: String): Boolean
     fun setActive(ids: List<String>, active: Boolean, by: String): Int
     fun delete(id: String): Boolean
@@ -70,7 +71,7 @@ interface ClipAdminRepository {
 
 class JdbcClipAdminRepository(private val dataSource: DataSource) : ClipAdminRepository {
     private val columns = "id, exercise, text, accent, length, word_count, duration_ms, audio_key, source, source_clip, " +
-        "license, active, checksum_sha256, created_at, updated_at, updated_by"
+        "license, active, checksum_sha256, created_at, updated_at, updated_by, voice"
 
     override fun list(exercise: String, query: ClipQuery): Page<ClipRow> {
         val where = StringBuilder("exercise = ?")
@@ -116,18 +117,18 @@ class JdbcClipAdminRepository(private val dataSource: DataSource) : ClipAdminRep
         dataSource.connection.use { conn ->
             conn.prepareStatement(
                 """INSERT INTO clips (id, exercise, skill, language, text, accent, length, word_count, duration_ms, audio_key,
-                   source, source_clip, license, active, checksum_sha256, updated_by) VALUES (?, ?, 'speaking', 'en', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   source, source_clip, license, active, checksum_sha256, updated_by, voice) VALUES (?, ?, 'speaking', 'en', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             ).use { st ->
                 bind(st, listOf(row.id, row.exercise, row.text, row.accent, row.length, row.wordCount, row.durationMs, row.audioKey,
-                    row.source, row.sourceClip, row.license, row.active, row.checksum ?: NULL, row.updatedBy ?: NULL))
+                    row.source, row.sourceClip, row.license, row.active, row.checksum ?: NULL, row.updatedBy ?: NULL, row.voice))
                 st.executeUpdate()
             }
         }
     }
 
-    override fun updateDetails(id: String, text: String, accent: String, length: String, wordCount: Int, license: String, source: String, by: String) =
-        update("UPDATE clips SET text = ?, accent = ?, length = ?, word_count = ?, license = ?, source = ?, updated_by = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
-            listOf(text, accent, length, wordCount, license, source, by, id)) > 0
+    override fun updateDetails(id: String, text: String, accent: String, length: String, wordCount: Int, license: String, source: String, voice: String, by: String) =
+        update("UPDATE clips SET text = ?, accent = ?, length = ?, word_count = ?, license = ?, source = ?, voice = ?, updated_by = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+            listOf(text, accent, length, wordCount, license, source, voice, by, id)) > 0
 
     override fun replaceAudio(id: String, audioKey: String, durationMs: Int, checksum: String, by: String) =
         update("UPDATE clips SET audio_key = ?, duration_ms = ?, checksum_sha256 = ?, updated_by = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
@@ -195,7 +196,7 @@ class JdbcClipAdminRepository(private val dataSource: DataSource) : ClipAdminRep
         audioKey = rs.getString("audio_key"), source = rs.getString("source"), sourceClip = rs.getString("source_clip"),
         license = rs.getString("license"), active = rs.getBoolean("active"), checksum = rs.getString("checksum_sha256"),
         createdAt = rs.getTimestamp("created_at").toInstant(), updatedAt = rs.getTimestamp("updated_at").toInstant(),
-        updatedBy = rs.getString("updated_by"),
+        updatedBy = rs.getString("updated_by"), voice = rs.getString("voice"),
     )
 }
 

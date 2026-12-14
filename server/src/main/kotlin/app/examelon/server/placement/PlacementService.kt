@@ -2,6 +2,8 @@ package app.examelon.server.placement
 
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.exercises.ExerciseService
+import app.examelon.server.exercises.SetRow
+import app.examelon.server.listenrepeat.Clip
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.ListenRepeatService
 import app.examelon.server.limits.Metrics
@@ -13,6 +15,7 @@ import app.examelon.server.platform.PremiumRequired
 import app.examelon.server.platform.ServerProblem
 import app.examelon.server.results.ResultsService
 import app.examelon.shared.api.AttemptResponse
+import app.examelon.shared.api.ExerciseItem
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.PlacementClip
 import app.examelon.shared.api.PlacementPart
@@ -24,6 +27,10 @@ import app.examelon.shared.api.PlacementSession
 import app.examelon.shared.api.PlacementSubmit
 import app.examelon.shared.api.TestKinds
 import app.examelon.shared.level.Cefr
+import app.examelon.shared.scoring.FluencyScoring
+import app.examelon.shared.scoring.PronunciationScoring
+import app.examelon.shared.scoring.SpeechTiming
+import app.examelon.server.listenrepeat.WavAudio
 import app.examelon.shared.level.Evidence
 import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
@@ -36,7 +43,10 @@ import kotlin.random.Random
 /**
  * The placement test: a ladder of short blocks (A2, B1, B2, C1) in grammar, vocabulary, reading and listening, built on the server
  * from published exercise sets, plus speaking (listen to a sentence and say it back, from the Listen & repeat clips, easier to
- * harder) when a speech recognizer is set up. At most [MAX_QUESTIONS] questions. It is the first form of the test in
+ * harder) when a speech recognizer is set up. Half of the listening and of the speaking questions are in a generated (text-to-speech) voice
+ * and half in a real person's, because learners hear generated voices all day and real ones in the exam; a clip's `voice` says which.
+ * Without clips of both kinds the test uses what it has. Speaking is not one level: it gives two, **pronunciation** (how clearly the words came
+ * out) and **fluency** (pace, pauses and completeness), so a test measures six skills. At most [MAX_QUESTIONS] questions. It is the first form of the test in
  * `docs/14-plans-limits-and-progress-plan.md`: fixed, not adaptive, and it leaves writing out for now. The server remembers which
  * questions it handed out, scores the answers with the shared scorer, and gives the evidence to [ResultsService], the one place
  * that sets a level. When the test is sent the server keeps a review of every question (what was asked, answered and the right
@@ -91,10 +101,22 @@ class PlacementService(
         val slot = sessions.speaking(userId, sessionId).getOrNull(index) ?: throw NotFound("There is no such speaking question.")
         if (slot.result != null) throw InvalidInput("This speaking question was already answered")
         val attempt = speech.attempt(slot.clipId, wav)
-        if (!sessions.recordSpeaking(userId, sessionId, index, Json.encodeToString(AttemptResponse.serializer(), attempt))) {
+        val spoken = measure(attempt, wav, clips?.get(slot.clipId)?.durationMs ?: 0)
+        if (!sessions.recordSpeaking(userId, sessionId, index, Json.encodeToString(SpokenAttempt.serializer(), spoken))) {
             throw InvalidInput("This speaking question was already answered")
         }
         return PlacementSpeakingAck(index)
+    }
+
+    /** What the recording shows (pace and pauses, from the audio) and what the recognizer understood, as the two scores. */
+    private fun measure(attempt: AttemptResponse, wav: ByteArray, referenceMs: Int): SpokenAttempt {
+        val audio = WavAudio.parse(wav)?.trimmed(paddingMs = 0)
+        val timing = if (audio == null || audio.samples.isEmpty()) SpeechTiming(0, 0, 0)
+        else audio.pauses(FluencyScoring.PAUSE_MS).let { (count, longest) -> SpeechTiming((audio.seconds * 1000).toInt(), count, longest) }
+        return SpokenAttempt(
+            attempt, PronunciationScoring.score(attempt.words), FluencyScoring.score(timing, referenceMs, attempt.words),
+            FluencyScoring.notes(timing, referenceMs, attempt.words),
+        )
     }
 
     fun submit(userId: String, sessionId: String, request: PlacementSubmit): PlacementResult {
@@ -126,17 +148,17 @@ class PlacementService(
         }
         // Speaking: a question that was not recorded scores nothing, but when nothing at all was recorded (no microphone) the skill is left unmeasured.
         val slots = sessions.speaking(userId, sessionId)
-        val attempts = slots.map { it.result?.let { json -> Json.decodeFromString(AttemptResponse.serializer(), json) } }
+        val attempts = slots.map { it.result?.let { json -> Json.decodeFromString(SpokenAttempt.serializer(), json) } }
         if (attempts.any { it != null }) {
             slots.forEachIndexed { i, slot ->
                 val level = Cefr.fromCode(slot.level) ?: throw ServerProblem("This test could not be scored. Try again later.")
                 val attempt = attempts[i]
-                val score = (attempt?.score ?: 0) / 100.0
-                evidence.getOrPut("speaking") { ArrayList() } += Evidence(level, score, 1.0)
-                questions += speakingReview(slot.clipId, slot.level, attempt, score)
+                evidence.getOrPut("pronunciation") { ArrayList() } += Evidence(level, (attempt?.pronunciation ?: 0) / 100.0, 1.0)
+                evidence.getOrPut("fluency") { ArrayList() } += Evidence(level, (attempt?.fluency ?: 0) / 100.0, 1.0)
+                questions += speakingReview(slot.clipId, slot.level, attempt)
             }
         } else {
-            slots.forEach { questions += speakingReview(it.clipId, it.level, null, 0.0) }
+            slots.forEach { questions += speakingReview(it.clipId, it.level, null) }
         }
         answered += attempts.count { it != null }
         total += slots.size
@@ -149,15 +171,19 @@ class PlacementService(
         return PlacementResult(result.copy(hasReview = kept), answered, total)
     }
 
-    private fun speakingReview(clipId: String, level: String, attempt: AttemptResponse?, score: Double) = ReviewQuestion(
-        "speaking", level,
-        speaking = SpeakingReview(
-            referenceText = attempt?.referenceText ?: clips?.get(clipId)?.text.orEmpty(), transcript = attempt?.transcript, score = attempt?.score ?: 0,
-            rating = attempt?.rating ?: app.examelon.shared.api.Rating.RETRY, words = attempt?.words.orEmpty(),
-            audioUrl = clips?.let { it.audioUrl(clipId) ?: "/v1/listen-repeat/clips/$clipId/audio" }, recorded = attempt != null,
-        ),
-        earned = score, max = 1.0,
-    )
+    private fun speakingReview(clipId: String, level: String, spoken: SpokenAttempt?): ReviewQuestion {
+        val attempt = spoken?.attempt
+        return ReviewQuestion(
+            "speaking", level,
+            speaking = SpeakingReview(
+                referenceText = attempt?.referenceText ?: clips?.get(clipId)?.text.orEmpty(), transcript = attempt?.transcript, score = attempt?.score ?: 0,
+                rating = attempt?.rating ?: app.examelon.shared.api.Rating.RETRY, words = attempt?.words.orEmpty(),
+                audioUrl = clips?.let { it.audioUrl(clipId) ?: "/v1/listen-repeat/clips/$clipId/audio" }, recorded = attempt != null,
+                pronunciation = spoken?.pronunciation ?: 0, fluency = spoken?.fluency ?: 0, notes = spoken?.notes.orEmpty(),
+            ),
+            earned = ((spoken?.pronunciation ?: 0) + (spoken?.fluency ?: 0)) / 200.0, max = 1.0,
+        )
+    }
 
     /** Speaking questions from the clips, easier to harder: the clips sorted by length are cut into four bands, one per level. */
     private fun buildSpeaking(): List<IssuedClip> {
@@ -167,7 +193,48 @@ class PlacementService(
         if (sorted.size < SPEAKING_PER_LEVEL * MIN_LEVELS) return emptyList()
         val bands = sorted.chunked(ceil(sorted.size / LADDER.size.toDouble()).toInt())
         if (bands.size < MIN_LEVELS) return emptyList()
-        return bands.flatMapIndexed { i, band -> band.shuffled(random).take(SPEAKING_PER_LEVEL).map { IssuedClip(it.id, LADDER[i].name) } }
+        return bands.flatMapIndexed { i, band -> pickMixed(band, SPEAKING_PER_LEVEL).map { IssuedClip(it.id, LADDER[i].name) } }
+    }
+
+    /** [n] clips from [band], half in a generated voice and half in a real one when the band has both (otherwise whatever it has). */
+    private fun pickMixed(band: List<Clip>, n: Int): List<Clip> {
+        val synthetic = band.filter { it.synthetic }.shuffled(random)
+        val human = band.filterNot { it.synthetic }.shuffled(random)
+        return mixHalf(synthetic, human, n).shuffled(random)
+    }
+
+    /** Half from each list (the extra one of an odd number from [second]); when one list is short the other fills the rest. */
+    private fun <T> mixHalf(first: List<T>, second: List<T>, n: Int): List<T> {
+        var a = minOf(n / 2, first.size)
+        var b = minOf(n - n / 2, second.size)
+        a += minOf(n - a - b, first.size - a)
+        b += minOf(n - a - b, second.size - b)
+        return first.take(a) + second.take(b)
+    }
+
+    /** Whether a generated voice says the listening item [itemId] of [setId]: its clip says so. Unknown clips count as real. */
+    private fun syntheticItems(setId: String): Set<String> {
+        val catalog = clips ?: return emptySet()
+        return exerciseRepository.set(setId)?.items.orEmpty()
+            .filter { q -> q.audioClipId?.let { catalog[it]?.synthetic } == true }.map { it.id }.toSet()
+    }
+
+    /** [n] listening items of a set, half in a generated voice and half in a real one when the set has both, in the set's own order. */
+    private fun mixedListening(setId: String, shown: List<ExerciseItem>, n: Int): List<ExerciseItem> {
+        val synthetic = syntheticItems(setId)
+        val chosen = mixHalf(shown.filter { it.id in synthetic }.shuffled(random), shown.filter { it.id !in synthetic }.shuffled(random), n)
+            .map { it.id }.toSet()
+        return shown.filter { it.id in chosen }
+    }
+
+    /** A listening set that can give both voices is preferred; otherwise any set will do. */
+    private fun pickListeningSet(candidates: List<SetRow>, perBlock: Int): SetRow? {
+        val both = candidates.filter { row ->
+            val synthetic = syntheticItems(row.id)
+            val total = exerciseRepository.set(row.id)?.items?.size ?: 0
+            synthetic.size >= perBlock / 2 && total - synthetic.size >= perBlock - perBlock / 2
+        }
+        return (both.ifEmpty { candidates }).randomOrNull(random)
     }
 
     private class Built(val part: PlacementPart, val issued: IssuedPart)
@@ -180,9 +247,10 @@ class PlacementService(
             val perSkill = ArrayList<Built>()
             for (level in LADDER) {
                 val candidates = rows.filter { it.level == level.name && it.itemCount >= MIN_ITEMS }
-                val row = candidates.randomOrNull(random) ?: continue
+                val listening = source == ExerciseSkill.LISTEN_WRITE
+                val row = (if (listening) pickListeningSet(candidates, perBlock) else candidates.randomOrNull(random)) ?: continue
                 val set = exercises.set(row.id)
-                val items = set.items.take(perBlock)
+                val items = if (listening) mixedListening(row.id, set.items, perBlock) else set.items.take(perBlock)
                 perSkill += Built(PlacementPart(skill, set.copy(items = items)), IssuedPart(skill, level.name, row.id, items.map { it.id }))
             }
             if (perSkill.size >= MIN_LEVELS) blocks += perSkill

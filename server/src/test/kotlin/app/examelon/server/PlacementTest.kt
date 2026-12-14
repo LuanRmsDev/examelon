@@ -96,7 +96,12 @@ class PlacementTest {
     private var heard = ""
     private val speech = ListenRepeatService(catalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
     private val speakingPlacement = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(1), { "speak-${ids++}" }, catalog, speech)
-    private val wav = ByteArray(2000).also { "RIFF".encodeToByteArray().copyInto(it); "WAVE".encodeToByteArray().copyInto(it, 8) }
+    /** A recording of tone (speech) and silence in turn, in milliseconds: speech first. */
+    private fun recording(vararg ms: Int): ByteArray {
+        val samples = ms.flatMapIndexed { i, n -> List(16 * n) { k -> if (i % 2 == 0) (8000 * kotlin.math.sin(k * 0.3)).toInt().toShort() else 0.toShort() } }
+        return app.examelon.server.listenrepeat.WavAudio(samples.toShortArray(), 16_000).toWav()
+    }
+    private val wav = recording(3000) // as long as the test clips, with no pause
 
     private fun token(subject: String): String = JWT.create()
         .withKeyId("k").withIssuer(issuer).withAudience("authenticated").withSubject(subject)
@@ -117,6 +122,59 @@ class PlacementTest {
                 ),
             )
         }
+    }
+
+    // Voices: the even clips are generated, the odd ones are real people.
+    private val voiceCatalog = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i", voice = if ((i + 1) % 2 == 0) "synthetic" else "human") })
+    private val voiceSpeech = ListenRepeatService(voiceCatalog, Transcriber { heard }, java.util.concurrent.Semaphore(2))
+    private fun voicePlacement(seed: Int) = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(seed), { "voice-$seed-${ids++}" }, voiceCatalog, voiceSpeech)
+    private fun clipNumber(url: String?) = url!!.substringAfterLast("clip-").toInt()
+
+    @Test
+    fun halfOfTheListeningAndHalfOfTheSpeakingAreGeneratedVoices() {
+        // Listening sets with eight items (four of each voice), so the test has a real choice to make.
+        for (level in listOf("A2", "B1", "B2", "C1")) exerciseRepo.saveSet(StoredSet(
+            "listening-$level", ExerciseSkill.LISTEN_WRITE, "Listening $level", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
+            (1..8).map { item(it, "clip-$it") }, "published",
+        ))
+        content(listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING))
+        for (seed in 1..6) {
+            val session = voicePlacement(seed).start("u$seed")
+            val listening = session.parts.filter { it.skill == "listening" }
+            assertEquals(4, listening.size)
+            for (part in listening) {
+                assertEquals(4, part.set.items.size)
+                assertEquals(2, part.set.items.count { clipNumber(it.audioUrl) % 2 == 0 }, "two generated voices and two real ones in a block")
+            }
+            val spoken = sessionsRepo.speaking("u$seed", session.id)
+            assertEquals(8, spoken.size)
+            spoken.groupBy { it.level }.values.forEach { two ->
+                assertEquals(1, two.count { voiceCatalog[it.clipId]!!.synthetic }, "one of each in a level: ${two.map { it.clipId }}")
+            }
+            assertEquals(4, spoken.count { voiceCatalog[it.clipId]!!.synthetic })
+        }
+    }
+
+    @Test
+    fun withoutGeneratedVoicesTheTestUsesTheRealOnesAndIsStillWhole() {
+        content()
+        val session = speakingPlacement.start("u1") // every clip is a real person
+        assertEquals(8, session.speaking.size)
+        assertEquals(16, session.parts.filter { it.skill == "listening" }.sumOf { it.set.items.size })
+    }
+
+    @Test
+    fun aSetWithTooFewOfOneVoiceIsFilledWithTheOther() {
+        for (level in listOf("A2", "B1")) exerciseRepo.saveSet(StoredSet(
+            "listening-$level", ExerciseSkill.LISTEN_WRITE, "Listening $level", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
+            (1..8).map { item(it, "clip-$it") }, "published",
+        ))
+        content(listOf(ExerciseSkill.GRAMMAR), levels = listOf("A2", "B1"))
+        // only clip-2 is generated: a block takes it and fills the rest with real voices
+        val one = ClipCatalog(sentences.mapIndexed { i, t -> Clip("clip-${i + 1}", t, "us", 3000, "test", "src-$i", voice = if (i == 1) "synthetic" else "human") })
+        val service = PlacementService(exerciseRepo, exerciseService, sessionsRepo, results, planService, usage, clock, Random(3), { "few-${ids++}" }, one, ListenRepeatService(one, Transcriber { heard }, java.util.concurrent.Semaphore(2)))
+        val session = service.start("u1")
+        session.parts.filter { it.skill == "listening" }.forEach { assertEquals(4, it.set.items.size) }
     }
 
     private fun premium(user: String) = plansRepo.save(StoredSubscription(user, "premium", "admin", "active", null, null, now))
@@ -174,9 +232,27 @@ class PlacementTest {
         assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("someone-else", session.id, 1, wav) } }
         assertFailsWith<NotFound> { kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, 8, wav) } }
         val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
-        val speaking = out.result.skills.first { it.skill == "speaking" }
-        assertTrue(speaking.cefr in setOf("B2", "C1", "C2"), "all eight said back right: ${speaking.cefr}")
+        assertFalse(out.result.skills.any { it.skill == "speaking" }, "speaking is measured as two skills")
+        for (skill in listOf("pronunciation", "fluency")) {
+            assertTrue(out.result.skills.first { it.skill == skill }.cefr in setOf("B2", "C1", "C2"), "all eight said back right and smoothly: $skill")
+        }
+        assertEquals(6, out.result.skills.size, "grammar, vocabulary, reading, listening, fluency and pronunciation")
         assertEquals(session.parts.sumOf { it.set.items.size } + 8, out.total)
+        val spoken = results.review("u1", out.result.id).questions.filter { it.skill == "speaking" }.map { it.speaking!! }
+        assertTrue(spoken.all { it.recorded && it.pronunciation == 100 && it.fluency == 100 }, spoken.toString())
+    }
+
+    @Test
+    fun hesitatingLowersFluencyButNotPronunciation() {
+        content()
+        val session = speakingPlacement.start("u1")
+        val halting = recording(1000, 800, 1000, 800, 1000) // two pauses and 4.6 s for a 3 s clip
+        sessionsRepo.speaking("u1", session.id).forEach { slot -> heard = catalog[slot.clipId]!!.text; kotlinx.coroutines.runBlocking { speakingPlacement.speak("u1", session.id, slot.index, halting) } }
+        val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "C1")))
+        val spoken = results.review("u1", out.result.id).questions.filter { it.skill == "speaking" }.map { it.speaking!! }
+        assertTrue(spoken.all { it.pronunciation == 100 && it.fluency in 40..80 }, spoken.map { it.fluency }.toString())
+        assertTrue(spoken.first().notes.any { "paused 2 times" in it }, spoken.first().notes.toString())
+        assertTrue(out.result.skills.any { it.skill == "fluency" } && out.result.skills.any { it.skill == "pronunciation" })
     }
 
     @Test
@@ -184,7 +260,7 @@ class PlacementTest {
         content()
         val session = speakingPlacement.start("u1")
         val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
-        assertFalse(out.result.skills.any { it.skill == "speaking" })
+        assertFalse(out.result.skills.any { it.skill in setOf("speaking", "fluency", "pronunciation") })
         val review = results.review("u1", out.result.id)
         assertEquals(session.parts.sumOf { it.set.items.size } + 8, review.questions.size)
         assertTrue(review.questions.filter { it.skill == "speaking" }.none { it.speaking!!.recorded })

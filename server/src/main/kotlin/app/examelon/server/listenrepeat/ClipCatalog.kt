@@ -23,10 +23,17 @@ data class Clip(
     val sourceClip: String,
     /** Object key in the bucket. Null for the bundled clips, whose key follows from the id. */
     val audioKey: String? = null,
+    /** [VOICE_HUMAN] (a recording of a real person) or [VOICE_SYNTHETIC] (text-to-speech). */
+    val voice: String = VOICE_HUMAN,
 ) {
+    val synthetic: Boolean get() = voice == VOICE_SYNTHETIC
     val wordCount: Int get() = text.split(' ').count { it.isNotBlank() }
     val length: ClipLength get() = ClipLength.ofWordCount(wordCount)
 }
+
+const val VOICE_HUMAN = "human"
+const val VOICE_SYNTHETIC = "synthetic"
+val VOICES = setOf(VOICE_HUMAN, VOICE_SYNTHETIC)
 
 private val lenientJson = Json { ignoreUnknownKeys = true }
 

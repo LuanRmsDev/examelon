@@ -24,10 +24,12 @@ data class ClipDto(
     val createdAt: String,
     val updatedAt: String,
     val updatedBy: String?,
+    /** "human" (a real recording) or "synthetic" (text-to-speech). */
+    val voice: String = "human",
 )
 
 @Serializable data class ClipPageDto(val items: List<ClipDto>, val total: Int, val page: Int, val pageSize: Int)
-@Serializable data class EditRequest(val text: String? = null, val accent: String? = null, val license: String? = null, val source: String? = null)
+@Serializable data class EditRequest(val text: String? = null, val accent: String? = null, val license: String? = null, val source: String? = null, val voice: String? = null)
 @Serializable data class BulkActiveRequest(val ids: List<String>, val active: Boolean)
 @Serializable data class BulkActiveResponse(val changed: Int)
 @Serializable data class DeleteResponse(val id: String, val objectDeleted: Boolean)

@@ -1,5 +1,6 @@
 package app.examelon.placement
 
+import app.examelon.exercises.ExerciseAnswers
 import app.examelon.shared.api.ExerciseItem
 import app.examelon.shared.api.PlacementClip
 import app.examelon.shared.api.PlacementTiming
@@ -56,9 +57,16 @@ data class PlacementState(
     }.orEmpty()
     val current: PlacementQuestion? get() = questions.getOrNull(position)
     val isLast: Boolean get() = questions.isNotEmpty() && position == questions.lastIndex
-    val unanswered: Int get() = questions.count { q ->
-        if (q is SpeakingQuestion) speak[q.clip.index] != SpeakStatus.SENT else answers[q.key].orEmpty().none { it.isNotBlank() }
+    val unanswered: Int get() = questions.count { !isAnswered(it) }
+
+    /** Whether the question has its answer: a choice or text given, an order completed, or a recording kept by the server. */
+    fun isAnswered(q: PlacementQuestion): Boolean = when (q) {
+        is SpeakingQuestion -> speak[q.clip.index] == SpeakStatus.SENT
+        is ExerciseQuestion -> ExerciseAnswers.answered(q.item, answers[q.key])
     }
+
+    /** The question on screen has its answer, so the learner may go on. Only the timer moves a test on without one. */
+    val canContinue: Boolean get() = current?.let(::isAnswered) == true
 }
 
 sealed interface PlacementIntent {
@@ -69,7 +77,7 @@ sealed interface PlacementIntent {
     data class SetSlot(val part: Int, val item: ExerciseItem, val slot: Int, val text: String) : PlacementIntent
     data class AddPiece(val part: Int, val item: ExerciseItem, val optionId: String) : PlacementIntent
     data class RemovePiece(val part: Int, val item: ExerciseItem, val optionId: String) : PlacementIntent
-    /** Moves on, by the learner's choice. There is no going back: every question has its own time. */
+    /** Moves on, by the learner's choice, once the question is answered (ignored before). There is no going back: every question has its own time. */
     data object Next : PlacementIntent
 
     /** The question's time ran out: whatever was answered stays, and the test moves on (or is sent, after the last one). */

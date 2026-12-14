@@ -42,6 +42,7 @@ class NewClip(
     val license: String?,
     val source: String?,
     val allowDuplicateText: Boolean,
+    val voice: String? = null,
 )
 
 /** Everything the dashboard can do to the listen & repeat content. Each change is audited and reaches the apps at once. */
@@ -98,6 +99,7 @@ class ListenRepeatAdmin(
         val accent = cleanAccent(input.accent)
         val license = cleanLicense(input.license ?: DEFAULT_LICENSE)
         val source = cleanSource(input.source ?: DEFAULT_SOURCE)
+        val voice = cleanVoice(input.voice ?: VOICE_HUMAN)
         val file = checkAudio(input.audio)
         val existing = clips.all(exercise)
         existing.firstOrNull { it.checksum == file.checksum }?.let { conflict("This exact audio is already in the catalog as ${it.id}") }
@@ -110,7 +112,7 @@ class ListenRepeatAdmin(
         val row = ClipRow(
             id = id, exercise = exercise, text = text, accent = accent, length = ClipLength.ofWordCount(words).name.lowercase(),
             wordCount = words, durationMs = file.durationMs, audioKey = key, source = source, sourceClip = safeFileName(input.fileName),
-            license = license, active = true, checksum = file.checksum, createdAt = clock.instant(), updatedAt = clock.instant(), updatedBy = actor,
+            license = license, active = true, checksum = file.checksum, createdAt = clock.instant(), updatedAt = clock.instant(), updatedBy = actor, voice = voice,
         )
         putAudio(key, input.audio, row)
         try {
@@ -121,7 +123,7 @@ class ListenRepeatAdmin(
             throw AdminException(HttpStatusCode.InternalServerError, "The clip could not be saved. Try again")
         }
         catalog.refresh()
-        audit.record(actor, "clip.create", id, """{"accent":${js(accent)},"license":${js(license)},"durationMs":${file.durationMs},"bytes":${input.audio.size}}""", ip)
+        audit.record(actor, "clip.create", id, """{"accent":${js(accent)},"voice":${js(voice)},"license":${js(license)},"durationMs":${file.durationMs},"bytes":${input.audio.size}}""", ip)
         return dto(clips.get(row.id) ?: row)
     }
 
@@ -131,15 +133,16 @@ class ListenRepeatAdmin(
         val accent = edit.accent?.let(::cleanAccent) ?: current.accent
         val license = edit.license?.let(::cleanLicense) ?: current.license
         val source = edit.source?.let(::cleanSource) ?: current.source
+        val voice = edit.voice?.let(::cleanVoice) ?: current.voice
         if (text != current.text) clips.all(exercise).firstOrNull { it.id != id && normalize(it.text) == normalize(text) }
             ?.let { conflict("The same sentence already exists as ${it.id}") }
         val words = wordCount(text)
         val length = ClipLength.ofWordCount(words).name.lowercase()
-        clips.updateDetails(id, text, accent, length, words, license, source, actor)
+        clips.updateDetails(id, text, accent, length, words, license, source, voice, actor)
         catalog.refresh()
         val changed = listOfNotNull(
             "text".takeIf { text != current.text }, "accent".takeIf { accent != current.accent },
-            "license".takeIf { license != current.license }, "source".takeIf { source != current.source },
+            "license".takeIf { license != current.license }, "source".takeIf { source != current.source }, "voice".takeIf { voice != current.voice },
         )
         audit.record(actor, "clip.edit", id, """{"changed":[${changed.joinToString(",") { js(it) }}],"before":${js(current.text)},"after":${js(text)}}""", ip)
         return dto(clips.get(id) ?: missing())
@@ -197,7 +200,7 @@ class ListenRepeatAdmin(
     }
 
     private fun putAudio(key: String, audio: ByteArray, row: ClipRow) {
-        val asClip = Clip(row.id, row.text, row.accent, row.durationMs, row.source, row.sourceClip, key)
+        val asClip = Clip(row.id, row.text, row.accent, row.durationMs, row.source, row.sourceClip, key, row.voice)
         try {
             store.put(ObjectUpload(key, audio, "audio/mpeg", IMMUTABLE, asClip.objectMetadata(row.license)))
         } catch (e: Exception) {
@@ -221,7 +224,7 @@ class ListenRepeatAdmin(
 
     private fun dto(r: ClipRow) = ClipDto(
         r.id, r.text, r.accent, r.length, r.wordCount, r.durationMs, "${publicBaseUrl.trimEnd('/')}/${r.audioKey}", r.source, r.sourceClip,
-        r.license, r.active, r.createdAt.toString(), r.updatedAt.toString(), r.updatedBy,
+        r.license, r.active, r.createdAt.toString(), r.updatedAt.toString(), r.updatedBy, r.voice,
     )
 
     companion object {
@@ -257,6 +260,12 @@ class ListenRepeatAdmin(
             val license = raw.trim()
             if (!Regex("^[A-Za-z0-9][A-Za-z0-9.+ -]{1,31}$").matches(license)) bad("The license must be 2 to 32 letters, digits, spaces, . + or -")
             return license
+        }
+
+        fun cleanVoice(raw: String): String {
+            val voice = raw.trim().lowercase()
+            if (voice !in VOICES) bad("The voice must be human (a real recording) or synthetic (text-to-speech)")
+            return voice
         }
 
         fun cleanSource(raw: String): String {
