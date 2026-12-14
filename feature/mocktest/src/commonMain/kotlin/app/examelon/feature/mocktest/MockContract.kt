@@ -103,6 +103,6 @@ sealed interface MockIntent {
     /** The section's time ran out: whatever was answered is sent. */
     data object TimeUp : MockIntent
 
-    /** After sending failed again and again: leaves this section's answers and goes on. */
+    /** After sending (or opening) failed again and again: leaves this section behind and goes on. */
     data object SkipSection : MockIntent
 }

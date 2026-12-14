@@ -100,7 +100,10 @@ fun MockContent(
             return
         }
         MockStep.OPEN_FAILED -> {
-            ErrorScreen(state.message ?: "The section could not start.", title = "We couldn't open this section", onRetry = { onIntent(MockIntent.Retry) }, onBack = null)
+            ErrorScreen(
+                state.message ?: "The section could not start.", title = "We couldn't open this section", onRetry = { onIntent(MockIntent.Retry) }, onBack = null,
+                secondaryLabel = "Skip this section", onSecondary = { onIntent(MockIntent.SkipSection) },
+            )
             return
         }
         MockStep.SUBMIT_FAILED -> {

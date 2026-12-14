@@ -28,6 +28,8 @@ private fun contentType(name: String) = when (name.substringAfterLast('.').lower
  */
 fun main(args: Array<String>) {
     val dryRun = "--dry-run" in args
+    // Development: record the rows only; the audio is served from wherever CDN_BASE_URL points (for example a local folder).
+    val noUpload = "--no-upload" in args
     val folder = args.indexOf("--dir").takeIf { it >= 0 }?.let { args.getOrNull(it + 1) }?.let(::File)
     if (folder == null || !File(folder, "listening.json").isFile) {
         System.err.println("Usage: --dir FOLDER [--dry-run]; the folder needs listening.json and audio/")
@@ -50,7 +52,7 @@ fun main(args: Array<String>) {
         System.err.println("Missing environment variables: DATABASE_URL (and DATABASE_USER, DATABASE_PASSWORD)")
         exitProcess(1)
     }
-    val storage = try {
+    val storage = if (noUpload) null else try {
         R2Storage.fromEnv()
     } catch (e: IllegalArgumentException) {
         System.err.println(e.message)
@@ -58,7 +60,7 @@ fun main(args: Array<String>) {
     }
     Database.migrate(db)
     val repository = JdbcListeningRepository(db)
-    storage.use {
+    storage?.use {
         bundle.passages.forEach { p ->
             val bytes = File(folder, "audio/${p.audio}").readBytes()
             val audio = p.audio!!

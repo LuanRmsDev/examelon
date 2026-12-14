@@ -44,6 +44,7 @@ private class FakeBackend : MockBackend {
     var exam = EXAM
     var startStatus: Int? = null
     var submitFails = 0
+    var openFails = false
     var finishes = 0
     val opened = mutableListOf<Int>()
     val submitted = mutableListOf<Pair<Int, MockSubmit>>()
@@ -52,7 +53,7 @@ private class FakeBackend : MockBackend {
         startStatus?.let { throw ApiException("Today's free test is used.", it) }
         return MockSession("m1", exam, "TOEFL iBT", SECTIONS, "2026-12-14T12:00:00Z")
     }
-    override suspend fun startSection(sessionId: String, section: Int): MockSectionStart { opened += section; return stage(section, 1, stages = if (section == 0) 2 else 1) }
+    override suspend fun startSection(sessionId: String, section: Int): MockSectionStart { if (openFails) throw ApiException("Not ready"); opened += section; return stage(section, 1, stages = if (section == 0) 2 else 1) }
     override suspend fun submit(sessionId: String, section: Int, request: MockSubmit): MockSubmitted {
         if (submitFails > 0) { submitFails--; throw ApiException("No connection.") }
         submitted += section to request
@@ -146,6 +147,17 @@ class MockViewModelTest {
         val vm = model(backend); dispatcher.scheduler.runCurrent()
         vm.send(MockIntent.Start, MockIntent.BeginSection, MockIntent.FinishStage)
         assertEquals(MockStep.SUBMIT_FAILED, vm.state.value.step)
+        vm.send(MockIntent.SkipSection)
+        assertEquals(MockStep.SECTION_INTRO, vm.state.value.step)
+        assertEquals(1, vm.state.value.section)
+    }
+
+    @Test
+    fun aSectionThatCannotOpenCanBeSkipped() {
+        val backend = FakeBackend().apply { openFails = true }
+        val vm = model(backend); dispatcher.scheduler.runCurrent()
+        vm.send(MockIntent.Start, MockIntent.BeginSection)
+        assertEquals(MockStep.OPEN_FAILED, vm.state.value.step)
         vm.send(MockIntent.SkipSection)
         assertEquals(MockStep.SECTION_INTRO, vm.state.value.step)
         assertEquals(1, vm.state.value.section)

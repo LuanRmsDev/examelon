@@ -323,6 +323,14 @@ class MockTestService(
             chosen += row
             have += row.itemCount
         }
+        // A level's sets can run out (the second stage of an adaptive section draws from two levels): top up from any other level.
+        if (have < share) {
+            for (row in rows.filter { usable(it, source) && it.id !in used && chosen.none { c -> c.id == it.id } }.shuffled(random)) {
+                if (have >= share) break
+                chosen += row
+                have += row.itemCount
+            }
+        }
         used += chosen.map { it.id }
         var left = share
         val out = ArrayList<Pair<StoredSet, List<ItemFields>>>()
@@ -340,6 +348,7 @@ class MockTestService(
             "listen_repeat" -> {
                 val catalog = clips ?: continue
                 val sorted = catalog.clips.sortedWith(compareBy({ it.wordCount }, { it.id }))
+                if (sorted.isEmpty()) continue
                 val bands = sorted.chunked(ceil(sorted.size / LADDER.size.toDouble()).toInt().coerceAtLeast(1))
                 for (n in 0 until task.items) {
                     val band = bands[(n * bands.size / task.items).coerceAtMost(bands.lastIndex)]
@@ -418,6 +427,10 @@ class MockTestService(
         val url = "${audioBase ?: ""}/${recording.audioKey}"
         return view.copy(items = view.items.map { it.copy(audioUrl = url) })
     }
+
+    /** The clip behind speaking question [index], for tests that must say what the recording should contain. */
+    fun speakingClip(userId: String, id: String, index: Int): String =
+        openMock(userId, id).state.sections.flatMap { it.speaking }[index].ref
 
     // ---- state
 
