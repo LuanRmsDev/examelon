@@ -5,6 +5,7 @@ import app.examelon.shared.api.SkillLevel
 import app.examelon.shared.api.TestResult
 import app.examelon.shared.level.Cefr
 import app.examelon.ui.components.ErrorScreen
+import app.examelon.shared.api.TestKinds
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LevelBadge
@@ -77,6 +78,42 @@ fun ProgressContent(state: ProgressState, onBack: () -> Unit, onStartPlacement: 
         }
     }
 }
+
+/** Every time the learner took one kind of test, newest first: [exam] is `placement` or an exam code. Each one with a review opens it. */
+@Composable
+fun PastTestsScreen(exam: String, name: String, onBack: () -> Unit, onOpenReview: (String) -> Unit) {
+    val model = koinViewModel<ProgressViewModel>()
+    val state by model.state.collectAsStateWithLifecycle()
+    val progress = state.progress
+    if (progress == null) {
+        if (state.failed) ErrorScreen("Your tests could not load.", onRetry = { model.onIntent(ProgressIntent.Load) }, onBack = onBack, title = "We couldn't load your tests")
+        else LoadingScreen(onBack)
+        return
+    }
+    val tests = progress.results.filter { isPastTestOf(it, exam) }
+    FeatureScaffold(title = name, subtitle = "Your past tests, newest first", onBack = onBack) {
+        if (tests.isEmpty()) {
+            Text("You have not taken this test yet.", style = Examelon.type.body, color = Examelon.colors.inkMuted)
+        } else {
+            ListGroup(tests) { r ->
+                ListRow(
+                    dateOf(r.takenAt),
+                    description = listOfNotNull(
+                        r.durationSec.takeIf { it > 0 }?.let { "${(it + 59) / 60} min" },
+                        r.examScore?.let { "Estimated score $it" },
+                        "Answers not kept".takeIf { !r.hasReview },
+                    ).joinToString(" · "),
+                    value = r.overall.cefr,
+                    onClick = if (r.hasReview) ({ onOpenReview(r.id) }) else null,
+                )
+            }
+        }
+    }
+}
+
+/** True when [result] is of the kind [exam] names: `placement` for the placement test, otherwise an exam code for that exam's mock test. */
+fun isPastTestOf(result: TestResult, exam: String): Boolean =
+    if (exam == TestKinds.PLACEMENT) result.kind == TestKinds.PLACEMENT else result.kind == TestKinds.MOCK && result.exam == exam
 
 @Composable
 private fun Empty(onStart: () -> Unit) {

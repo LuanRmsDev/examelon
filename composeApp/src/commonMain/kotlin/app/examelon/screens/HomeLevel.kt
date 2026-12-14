@@ -16,15 +16,16 @@ fun LevelSnapshot.toPlacement(): Placement = Placement(
 )
 
 /** The level a learner got the last time they took the placement test, or one exam's mock test. */
-data class ExamLevel(val name: String, val cefr: String, val score: String?, val date: String)
+/** [key] is `placement` or the exam code: what the past-tests screen needs to list this kind of test. */
+data class ExamLevel(val key: String, val name: String, val cefr: String, val score: String?, val date: String)
 
 /**
  * One row per kind of test the learner has taken: the placement test first, then each exam in the order of [examNames] (exam code to
  * the name shown). Only the newest result of each counts. [results] is newest first, as the server sends it; exams without a name here are left out.
  */
 fun List<TestResult>.toExamLevels(examNames: Map<String, String>): List<ExamLevel> {
-    fun of(name: String, r: TestResult?) = r?.let { ExamLevel(name, it.overall.cefr, it.examScore, dateOf(it.takenAt)) }
-    val placement = of("Placement test", firstOrNull { it.kind == TestKinds.PLACEMENT })
-    val exams = examNames.map { (code, name) -> of(name, firstOrNull { it.kind == TestKinds.MOCK && it.exam == code }) }
+    fun of(key: String, name: String, r: TestResult?) = r?.let { ExamLevel(key, name, it.overall.cefr, it.examScore, dateOf(it.takenAt)) }
+    val placement = of(TestKinds.PLACEMENT, "Placement test", firstOrNull { it.kind == TestKinds.PLACEMENT })
+    val exams = examNames.map { (code, name) -> of(code, name, firstOrNull { it.kind == TestKinds.MOCK && it.exam == code }) }
     return listOfNotNull(placement) + exams.filterNotNull()
 }

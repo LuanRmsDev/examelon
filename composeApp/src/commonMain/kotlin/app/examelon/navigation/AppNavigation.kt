@@ -15,6 +15,7 @@ import app.examelon.feature.plan.PaywallScreen
 import app.examelon.feature.plan.PlanState
 import app.examelon.feature.profile.OnboardingScreen
 import app.examelon.feature.profile.ProfileState
+import app.examelon.feature.progress.PastTestsScreen
 import app.examelon.feature.progress.ProgressScreen
 import app.examelon.feature.progress.ProgressState
 import app.examelon.feature.review.ReviewScreen
@@ -119,6 +120,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 greeting = greetingFor(hour, account.firstName),
                 placement = progress.progress?.current?.toPlacement(),
                 loadingLevel = progress.waiting,
+                onOpenExamLevel = { nav.navigate(PastTestsRoute(it.key, it.name)) },
                 examLevels = progress.progress?.results.orEmpty().toExamLevels(MOCK_EXAMS.entries.associate { (name, code) -> code to name }),
                 goal = Goal(),
                 onStartPlacement = { nav.navigate(PlacementRoute) },
@@ -206,6 +208,10 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 entry.toRoute<MockRoute>().exam, onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
                 onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<MockRoute> { inclusive = true } } },
             )
+        }
+        flow<PastTestsRoute> { entry ->
+            val route = entry.toRoute<PastTestsRoute>()
+            PastTestsScreen(route.exam, route.name, onBack = { nav.popBackStack() }, onOpenReview = { nav.navigate(ReviewRoute(it)) })
         }
         flow<ReviewRoute> { entry -> ReviewScreen(entry.toRoute<ReviewRoute>().resultId, onBack = { nav.popBackStack() }) }
         flow<DetailsRoute> { entry ->
