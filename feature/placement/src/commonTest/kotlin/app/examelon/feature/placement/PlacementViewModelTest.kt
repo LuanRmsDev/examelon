@@ -48,6 +48,7 @@ private class FakeBackend : PlacementBackend {
     var speakGate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     val spoken = mutableListOf<Int>()
     var startFails: String? = null
+    var startStatus: Int? = null
     var startBreaks = false
     var startEmpty = false
     var submitFails: String? = null
@@ -55,7 +56,7 @@ private class FakeBackend : PlacementBackend {
     val submitted = mutableListOf<PlacementSubmit>()
     override suspend fun start(): PlacementSession {
         starts++
-        startFails?.let { throw ApiException(it) }
+        startFails?.let { throw ApiException(it, startStatus) }
         if (startBreaks) throw IllegalStateException("cannot decode")
         if (startEmpty) return PlacementSession("empty", emptyList(), "2999-01-01T00:00:00Z")
         return if (withSpeaking) SPEAKING_SESSION else SESSION
@@ -147,6 +148,25 @@ class PlacementViewModelTest {
         assertEquals(PlacementStep.PLAYING, model.state.value.step)
         assertEquals(0, model.state.value.position)
         assertEquals(2, backend.starts)
+    }
+
+    @Test
+    fun theFreePlansLimitIsExplainedNotOfferedAsARetry() {
+        for (status in listOf(403, 429)) {
+            val limited = FakeBackend()
+            limited.startFails = "The free plan includes one placement test. Premium lets you take it again."
+            limited.startStatus = status
+            val vm = PlacementViewModel(limited)
+            vm.onIntent(PlacementIntent.Start)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(PlacementStep.LIMIT_REACHED, vm.state.value.step, "status $status")
+            assertEquals("The free plan includes one placement test. Premium lets you take it again.", vm.state.value.message)
+            // asking again changes nothing: no request is made
+            vm.onIntent(PlacementIntent.Retry)
+            dispatcher.scheduler.runCurrent()
+            assertEquals(PlacementStep.LIMIT_REACHED, vm.state.value.step)
+            assertEquals(1, limited.starts)
+        }
     }
 
     @Test

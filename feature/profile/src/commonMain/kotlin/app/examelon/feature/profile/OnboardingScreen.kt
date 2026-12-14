@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +41,7 @@ private class Question(val title: String, val hint: String?)
 
 private fun question(step: OnboardingStep) = when (step) {
     OnboardingStep.About -> Question("About you", "Examelon is for learners aged ${ProfileOptions.MINIMUM_AGE} and over, so we ask for your year of birth. Your name is optional: it is only used to greet you.")
-    OnboardingStep.Country -> Question("Where do you live?", "Optional. Tap your country, or continue without one.")
+    OnboardingStep.Country -> Question("Where do you live?", "Optional. Search or scroll to find your country, or continue without one.")
     OnboardingStep.Language -> Question("What is your native language?", "We use it to focus on the mistakes learners like you make. The app stays in English.")
     OnboardingStep.Goals -> Question("Why are you learning English?", "Choose up to ${ProfileOptions.MAX_GOALS}.")
     OnboardingStep.Exam -> Question("Which exam are you preparing for?", "You can change it later.")
@@ -80,7 +83,7 @@ fun OnboardingScreen(
                     error = draft.birthYearProblem(year), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
             }
-            OnboardingStep.Country -> Choices(ProfileOptions.countries, setOf(draft.country)) { draft = draft.chooseCountry(it) }
+            OnboardingStep.Country -> CountryChoices(draft.country) { draft = draft.chooseCountry(it) }
             OnboardingStep.Language -> Choices(ProfileOptions.languages, setOf(draft.nativeLanguage)) { draft = draft.chooseLanguage(it) }
             OnboardingStep.Goals -> Choices(ProfileOptions.goals, draft.goals.toSet()) { draft = draft.toggleGoal(it) }
             OnboardingStep.Exam -> Choices(ProfileOptions.exams, setOf(draft.targetExam)) { draft = draft.chooseExam(it) }
@@ -97,6 +100,27 @@ fun OnboardingScreen(
             )
         }
         if (onBack != null && (only != null || stepIndex == 0)) QuietAction("Cancel", onBack)
+    }
+}
+
+/**
+ * Every country, with a search on top. The list scrolls inside its own frame, so the button below stays within reach however long it is,
+ * and the country already chosen comes first so the learner sees it.
+ */
+@Composable
+private fun CountryChoices(selected: String?, onChoose: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    val found = ProfileOptions.search(ProfileOptions.countries, query)
+    val shown = if (query.isBlank() && selected != null) found.filter { it.code == selected } + found.filter { it.code != selected } else found
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+        ExTextField(query, { query = it }, "Search countries", Modifier.fillMaxWidth())
+        if (shown.isEmpty()) {
+            Text("No country matches \"${query.trim()}\". Try another spelling, or choose \"Another country\".", style = Examelon.type.caption, color = Examelon.colors.inkMuted)
+            // "Another country" stays one tap away whatever was typed.
+            Choices(ProfileOptions.countries.filter { it.code == ProfileOptions.OTHER_COUNTRY }, setOf(selected), onChoose)
+        } else {
+            Column(Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState())) { Choices(shown, setOf(selected), onChoose) }
+        }
     }
 }
 

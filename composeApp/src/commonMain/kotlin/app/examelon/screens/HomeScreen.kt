@@ -70,7 +70,7 @@ fun HomeScreen(
             Box(Modifier.fillMaxWidth().padding(vertical = Space.s8), contentAlignment = Alignment.Center) { LoadingSpinner() }
         } else if (placement == null) {
             val start = @Composable { GetStarted(onOpenTests, onOpenPractice) }
-            if (wide) {
+            if (hasRoomForTwoColumns()) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
                     Column(Modifier.weight(2f)) { PlacementCard(onStartPlacement) }
                     Column(Modifier.weight(1f)) { start() }
@@ -86,7 +86,7 @@ fun HomeScreen(
                     if (wide) GoalCard(goal)
                 }
             }
-            if (wide) {
+            if (hasRoomForTwoColumns()) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
                     Column(Modifier.weight(2f)) { LevelCard(placement) }
                     Column(Modifier.weight(1f)) { side() }
@@ -152,7 +152,7 @@ private fun LevelCard(p: Placement) {
                 Text("Estimated level · ${p.source}", style = Examelon.type.caption, color = c.inkMuted)
             }
         }
-        Grid(p.levels, columns = if (LocalWideLayout.current) 3 else 1) { (skill, level) ->
+        Grid(p.levels, minCell = 220.dp) { (skill, level) ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
                 IconTile(skill.soft(c), size = 36.dp) { ExIconView(skill.icon, skill.color(c), size = 20.dp) }
                 Text(skill.label, Modifier.weight(1f), style = Examelon.type.bodyStrong, color = c.ink)

@@ -124,7 +124,7 @@ fun ProfileScreen(
     }
     if (confirmDelete) DeleteAccountDialog(account, onDelete = onDeleteAccount, onDismiss = { confirmDelete = false })
     ScreenScaffold("Profile") {
-        if (LocalWideLayout.current) {
+        if (hasRoomForTwoColumns()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
                 Column(Modifier.weight(1f)) { accountCard() }
                 Column(Modifier.weight(2f)) { rest() }

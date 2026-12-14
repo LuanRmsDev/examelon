@@ -43,10 +43,11 @@ import org.slf4j.LoggerFactory
 
 /**
  * The placement test: a ladder of short blocks (A2, B1, B2, C1) in grammar, vocabulary, reading and listening, built on the server
- * from published exercise sets, plus speaking (listen to a sentence and say it back, from the Listen & repeat clips, easier to
- * harder) when a speech recognizer is set up. Half of the listening and of the speaking questions are in a generated (text-to-speech) voice
- * and half in a real person's, because learners hear generated voices all day and real ones in the exam; a clip's `voice` says which.
- * Without clips of both kinds the test uses what it has. Speaking is not one level: it gives two, **pronunciation** (how clearly the words came
+ * from published exercise sets, plus speaking (four sentences to listen to and say back, one per level, easier to harder, from the Listen & repeat
+ * clips) when a speech recognizer is set up. The speaking sentences are in a generated (text-to-speech) voice, which is clear and
+ * easy to follow; half of the listening questions are in a generated voice and half in a real person's, because learners hear
+ * generated voices all day and real ones in the exam; a clip's `voice` says which. Without clips of the wanted kind the test uses
+ * what it has. Speaking is not one level: it gives two, **pronunciation** (how clearly the words came
  * out) and **fluency** (pace, pauses and completeness), so a test measures six skills. At most [MAX_QUESTIONS] questions. It is the first form of the test in
  * `docs/14-plans-limits-and-progress-plan.md`: fixed, not adaptive, and it leaves writing out for now. The server remembers which
  * questions it handed out, scores the answers with the shared scorer, and gives the evidence to [ResultsService], the one place
@@ -197,15 +198,15 @@ class PlacementService(
         if (sorted.size < SPEAKING_PER_LEVEL * MIN_LEVELS) return emptyList()
         val bands = sorted.chunked(ceil(sorted.size / LADDER.size.toDouble()).toInt())
         if (bands.size < MIN_LEVELS) return emptyList()
-        return bands.flatMapIndexed { i, band -> pickMixed(band, SPEAKING_PER_LEVEL).map { IssuedClip(it.id, LADDER[i].name) } }
+        return bands.flatMapIndexed { i, band -> pickGenerated(band, SPEAKING_PER_LEVEL).map { IssuedClip(it.id, LADDER[i].name) } }
     }
 
-    /** [n] clips from [band], half in a generated voice and half in a real one when the band has both (otherwise whatever it has). */
-    private fun pickMixed(band: List<Clip>, n: Int): List<Clip> {
-        val synthetic = band.filter { it.synthetic }.shuffled(random)
-        val human = band.filterNot { it.synthetic }.shuffled(random)
-        return mixHalf(synthetic, human, n).shuffled(random)
-    }
+    /**
+     * [n] clips from [band], in a generated (text-to-speech) voice: a learner repeating a sentence is helped by hearing it clearly, so the
+     * speaking questions use generated voices. A band with too few of them is filled with real ones, so the test is never short.
+     */
+    private fun pickGenerated(band: List<Clip>, n: Int): List<Clip> =
+        (band.filter { it.synthetic }.shuffled(random) + band.filterNot { it.synthetic }.shuffled(random)).take(n)
 
     /** Half from each list (the extra one of an odd number from [second]); when one list is short the other fills the rest. */
     private fun <T> mixHalf(first: List<T>, second: List<T>, n: Int): List<T> {
@@ -293,8 +294,8 @@ class PlacementService(
             Spec(ExerciseSkill.READING, "reading", 2),
             Spec(ExerciseSkill.LISTEN_WRITE, "listening", 4),
         )
-        /** Per level: 2 speaking questions, so the whole test is 8 + 8 + 8 + 16 + 8 = 48 questions. */
-        const val SPEAKING_PER_LEVEL = 2
+        /** Per level: 1 speaking question, so the whole test is 8 + 8 + 8 + 16 + 4 = 44 questions. */
+        const val SPEAKING_PER_LEVEL = 1
         const val MAX_QUESTIONS = 50
         const val MIN_ITEMS = 2
         /** How many random sets of a level are looked at for one that has both voices. */

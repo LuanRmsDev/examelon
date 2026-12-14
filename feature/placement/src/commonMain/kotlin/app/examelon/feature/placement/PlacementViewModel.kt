@@ -37,6 +37,8 @@ class PlacementViewModel(
             PlacementIntent.Retry -> when (_state.value.step) {
                 PlacementStep.SUBMIT_FAILED -> submit()
                 PlacementStep.INTRO, PlacementStep.START_FAILED -> start()
+                // The plan's limit does not change by asking again.
+                PlacementStep.LIMIT_REACHED -> Unit
                 // A state the screen reports as broken: begin again from the introduction, with nothing carried over.
                 else -> { job?.cancel(); uploads.clear(); _state.value = PlacementState(); start() }
             }
@@ -71,7 +73,7 @@ class PlacementViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {
-                _state.update { it.copy(step = PlacementStep.START_FAILED, message = e.message) }
+                _state.update { it.copy(step = if (e.planLimit) PlacementStep.LIMIT_REACHED else PlacementStep.START_FAILED, message = e.message) }
             } catch (e: Exception) {
                 // An answer the app cannot read must not leave the screen loading for ever.
                 _state.update { it.copy(step = PlacementStep.START_FAILED, message = UNEXPECTED) }
