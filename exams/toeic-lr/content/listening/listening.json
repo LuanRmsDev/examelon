@@ -1,0 +1,6665 @@
+{
+ "passages": [
+  {
+   "id": "toeic-qr-01",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 1",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Where can I find the printer paper?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, it prints very fast.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "In the supply cabinet.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Around two o'clock.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The question asks where; only the first answer names a place.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-02",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 2",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "When does the sales meeting start?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "In the main conference room.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, I met him yesterday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "At nine thirty.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks when; only the first answer gives a time.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-03",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 3",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Who is organizing the company picnic?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Natalia from Human Resources.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Next to the parking lot.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "About two hundred people.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-03-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks who; only the first answer names a person.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-04",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 4",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Do you need help with those boxes?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I bought them last week.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Thanks, they're quite heavy.",
+     "speaker": "Man"
+    },
+    {
+     "text": "No, the office is on the left.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-04-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The speaker offers help, and the first answer accepts it.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-05",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 5",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "How much does the monthly parking pass cost?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Every Monday morning.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "In the visitor lot.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Forty dollars.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-05-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks for a price; only the first answer gives one.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-06",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 6",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Is this seat taken?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "No, please sit down.",
+     "speaker": "Man"
+    },
+    {
+     "text": "It's a comfortable chair.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, at three o'clock.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-06-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "This is a yes-or-no question about a seat; the first answer replies and invites the speaker to sit.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-07",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 7",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Why was the train delayed?",
+     "speaker": "Man"
+    },
+    {
+     "text": "It leaves from platform four.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "There was a problem with the signals.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "For about twenty minutes.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-07-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The question asks for a reason; only the first answer gives one.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-08",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 8",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Which folder has the invoices?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Twice a month.",
+     "speaker": "Man"
+    },
+    {
+     "text": "They invoiced me yesterday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "The blue one on your desk.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-08-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks which folder; the second and third answers only repeat a similar sound.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-09",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 9",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Would you like to review the budget now or after lunch?",
+     "speaker": "Man"
+    },
+    {
+     "text": "After lunch would be better.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The review was very helpful.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, I had a sandwich.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-09-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A choice question: only the first answer chooses one of the two times.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-10",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 10",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Haven't you received the updated schedule yet?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I scheduled it last year.",
+     "speaker": "Man"
+    },
+    {
+     "text": "No, I'll check my e-mail again.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Because the printer is broken.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-10-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The first answer says no and says what the speaker will do.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-11",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 11",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Could you send me the sales figures by Friday?",
+     "speaker": "Man"
+    },
+    {
+     "text": "The figures are very high.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, I filled out the form.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Sure, I'll e-mail them on Thursday.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-11-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A request: only the first answer agrees and gives a day.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-12",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 12",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Why don't we move the deadline to next week?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That would give the team more time.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I didn't see the weekly report.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Last week was very busy for me.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-12-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A suggestion: only the first answer reacts to it.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-13",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 13",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "The new printer is working now, isn't it?",
+     "speaker": "Man"
+    },
+    {
+     "text": "It's on the second floor.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, the technician fixed it this morning.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'll print it in color.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-13-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The tag question asks for confirmation; the first answer confirms and adds who fixed it.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-14",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 14",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "What time does the shipment usually arrive?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "It's from the warehouse in Dallas.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, I signed for it.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Before noon, most days.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-14-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks about time; only the first answer gives one.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-15",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 15",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Who should I talk to about my vacation request?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Your department manager can approve it.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, I'll take a vacation in July.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "At the travel agency downtown.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-15-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks who; only the first answer names a person.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-16",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 16",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "How about holding the training session online?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I trained for the marathon.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That would save us the travel costs.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Online shopping is very popular.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-16-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A suggestion: only the first answer reacts to it.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-17",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 17",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Is the client coming to the office, or are we meeting at the restaurant?",
+     "speaker": "Man"
+    },
+    {
+     "text": "She works in the office next door.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, the clients were pleased.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The restaurant, at one o'clock.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-17-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A choice question: only the first answer chooses.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-18",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 18",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I'm having trouble logging in to the system.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Let me reset your password.",
+     "speaker": "Man"
+    },
+    {
+     "text": "The log is in the storage room.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'm having a wonderful time.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-18-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A problem is stated; only the first answer offers a solution.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-19",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 19",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "You've already booked the conference room, haven't you?",
+     "speaker": "Man"
+    },
+    {
+     "text": "The room has a large window.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, for Tuesday afternoon.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "No, the book isn't mine.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-19-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The tag question asks for confirmation; the first answer confirms and gives the day.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-20",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 20",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Where did you put the sample products?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "About fifty dollars each.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, I'd like to sample them.",
+     "speaker": "Man"
+    },
+    {
+     "text": "They're still in my car.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-20-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks where; only the first answer names a place.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-21",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 21",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "When will the new employees get their security badges?",
+     "speaker": "Man"
+    },
+    {
+     "text": "They'll pick them up on their first day.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The security guard is at the front desk.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The badges are blue and white.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-21-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks when; only the first answer says when.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-22",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 22",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Why is the cafeteria closed today?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Because lunch is at noon.",
+     "speaker": "Man"
+    },
+    {
+     "text": "They're repainting the kitchen.",
+     "speaker": "Man"
+    },
+    {
+     "text": "It closes at four.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-22-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The question asks for a reason; only the first answer gives one.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-23",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 23",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Could I borrow your laptop charger?",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'll charge you for it.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The battery lasts ten hours.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Of course, it's in my bag.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-23-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "A request: only the first answer agrees and says where it is.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-24",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 24",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "What did you think of the product presentation?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "It was clear, but a little long.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I presented it to Ms Park.",
+     "speaker": "Man"
+    },
+    {
+     "text": "At the product launch in March.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-24-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks for an opinion; only the first answer gives one.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-25",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 25",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Would you mind covering my shift on Saturday?",
+     "speaker": "Man"
+    },
+    {
+     "text": "I covered the table with a cloth.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Not at all, as long as I can leave by four.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Shifts are posted on the board.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-25-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A polite request: only the first answer agrees, with a condition.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-26",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 26",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Weren't the quarterly results supposed to be out by now?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The quarter is worth twenty-five cents.",
+     "speaker": "Man"
+    },
+    {
+     "text": "No, I don't have any questions.",
+     "speaker": "Man"
+    },
+    {
+     "text": "They're being checked one more time.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-26-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The first answer explains why they are late.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-27",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 27",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I'd suggest hiring a consultant for the software upgrade.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Let's see if the budget allows it.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The upgrade to first class was expensive.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "She consulted a dictionary.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-27-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A suggestion: only the first answer reacts to it.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-28",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 28",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Do you know if the supplier has confirmed the order?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I ordered the chicken, thank you.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Not yet, I'm waiting for their reply.",
+     "speaker": "Man"
+    },
+    {
+     "text": "The supplier is very kind.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-28-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The first answer says no and why.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-29",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 29",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Why hasn't the maintenance crew fixed the elevator?",
+     "speaker": "Man"
+    },
+    {
+     "text": "It's on the sixth floor.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, the crew is very large.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "They're waiting for a replacement part.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-29-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks for a reason; only the first answer gives one.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-30",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 30",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Shall we go over the contract before the call?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I've marked the sections that need changes.",
+     "speaker": "Man"
+    },
+    {
+     "text": "The call was made on Monday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, the contractor is outside.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-30-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The first answer agrees by saying the speaker has prepared.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-31",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 31",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Are you attending the marketing workshop, or do you have a client visit?",
+     "speaker": "Man"
+    },
+    {
+     "text": "The workshop was held on the third floor.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'm still waiting for my schedule to be confirmed.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, it's a very large client.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-31-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "An indirect answer: the speaker does not know yet.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-32",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 32",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "How soon can we expect the revised proposal?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I propose we leave at five.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Revised editions are on sale.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Probably by the end of the week.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-32-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The question asks how soon; only the first answer gives a time.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-33",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 33",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "What's causing the delay in the production line?",
+     "speaker": "Man"
+    },
+    {
+     "text": "A shortage of raw materials, I believe.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The line for lunch is long.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, it's been delayed twice.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-33-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks for a cause; only the first answer gives one.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-34",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 34",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I thought the invoice had already been paid.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The paid parking is on Main Street.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Accounting says it's still pending.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I thought so too, in the morning.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-34-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The first answer corrects the speaker's belief.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-35",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 35",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Can't we just ask the landlord to lower the rent?",
+     "speaker": "Man"
+    },
+    {
+     "text": "The land is quite flat here.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Thanks, I rented a car last week.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "We tried, but he refused.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-35-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The first answer says it was already tried.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-36",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 36",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Which branch is handling the customer complaints now?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The one in the Chicago office.",
+     "speaker": "Man"
+    },
+    {
+     "text": "He complained about the weather.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Complaints are down by ten percent.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-36-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The question asks which branch; only the first answer names one.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-37",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 37",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I wasn't aware that the merger had been announced.",
+     "speaker": "Man"
+    },
+    {
+     "text": "She announced the winners yesterday.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "It was in this morning's press release.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "No, the emerging markets are growing.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-37-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The first answer says where the news appeared.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-38",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 38",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Shouldn't we have gotten the client's approval before printing the brochures?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The brochures are in color, as usual.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'll approve the proposal tomorrow.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Yes, but the deadline left us no choice.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-38-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The first answer agrees and explains why it was not done.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-39",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 39",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "If the audit goes well, will the board reconsider the budget cuts?",
+     "speaker": "Man"
+    },
+    {
+     "text": "That's what the director implied last week.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The audit was conducted by an outside firm.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, I cut the cake into eight pieces.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-39-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The first answer reports what was implied about the board.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-qr-40",
+   "taskType": "toeic_question_response",
+   "title": "Question and response 40",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Would it be possible to extend the warranty for another year?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I wouldn't know how to extend the ladder.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That depends on the terms of your contract.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Another year has passed quickly.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-qr-40-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Mark your answer.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The first answer neither agrees nor refuses; it says it depends.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-01",
+   "taskType": "toeic_conversation",
+   "title": "Lunch plans",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Hi Tom, are you free for lunch today?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'd love to, but I have a meeting with a client at noon.",
+     "speaker": "Man"
+    },
+    {
+     "text": "What about one thirty? The new Italian restaurant opened on Pine Street.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That sounds great. The meeting should be over by one.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Perfect. I'll make a reservation for two.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man say he has to do at noon?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Visit a restaurant"
+      },
+      {
+       "id": "b",
+       "text": "Call his manager"
+      },
+      {
+       "id": "c",
+       "text": "Meet a client"
+      },
+      {
+       "id": "d",
+       "text": "Interview a candidate"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He says he has a meeting with a client at noon.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What time will they have lunch?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Twelve"
+      },
+      {
+       "id": "b",
+       "text": "One"
+      },
+      {
+       "id": "c",
+       "text": "Two"
+      },
+      {
+       "id": "d",
+       "text": "One thirty"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The woman suggests one thirty and the man agrees.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-cv-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the woman do next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Reserve a table"
+      },
+      {
+       "id": "b",
+       "text": "Cancel a meeting"
+      },
+      {
+       "id": "c",
+       "text": "Call the client"
+      },
+      {
+       "id": "d",
+       "text": "Order a pizza"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She says she will make a reservation for two.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-02",
+   "taskType": "toeic_conversation",
+   "title": "A broken printer",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "The printer on the second floor isn't working.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I know. I called the repair company this morning.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "When will they come?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Tomorrow afternoon. Until then, please use the printer in the mail room.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "OK. Where is that?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Next to the elevator on the first floor.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What problem are the speakers discussing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A phone line is down."
+      },
+      {
+       "id": "b",
+       "text": "An elevator is stuck."
+      },
+      {
+       "id": "c",
+       "text": "A computer is slow."
+      },
+      {
+       "id": "d",
+       "text": "A printer is broken."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The man says the printer is not working.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When will the repair company come?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Tomorrow afternoon"
+      },
+      {
+       "id": "b",
+       "text": "This morning"
+      },
+      {
+       "id": "c",
+       "text": "Tomorrow morning"
+      },
+      {
+       "id": "d",
+       "text": "Next week"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The woman says they will come tomorrow afternoon.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where is the mail room printer?",
+     "options": [
+      {
+       "id": "a",
+       "text": "On the second floor"
+      },
+      {
+       "id": "b",
+       "text": "Near the elevator on the first floor"
+      },
+      {
+       "id": "c",
+       "text": "In the manager's office"
+      },
+      {
+       "id": "d",
+       "text": "Next to the cafeteria"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The woman says it is next to the elevator on the first floor.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-03",
+   "taskType": "toeic_conversation",
+   "title": "Checking in",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, I have a reservation under the name Garcia.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, Ms Garcia. A single room for three nights.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That's right. Is breakfast included?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, from six thirty to ten in the dining room on the ground floor.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Wonderful. And could I have a late checkout on Sunday?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Certainly. I'll note it on your booking.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-03-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where does the conversation most likely take place?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At a hotel"
+      },
+      {
+       "id": "b",
+       "text": "At a bank"
+      },
+      {
+       "id": "c",
+       "text": "At an airport"
+      },
+      {
+       "id": "d",
+       "text": "At a restaurant"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A guest has a room reservation and asks about breakfast and checkout.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-03-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long will the woman stay?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One night"
+      },
+      {
+       "id": "b",
+       "text": "Three nights"
+      },
+      {
+       "id": "c",
+       "text": "Two nights"
+      },
+      {
+       "id": "d",
+       "text": "A week"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The man says the room is for three nights.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-03-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman ask for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A larger room"
+      },
+      {
+       "id": "b",
+       "text": "A taxi"
+      },
+      {
+       "id": "c",
+       "text": "A late checkout"
+      },
+      {
+       "id": "d",
+       "text": "A wake-up call"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She asks for a late checkout on Sunday.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-04",
+   "taskType": "toeic_conversation",
+   "title": "A late delivery",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning, Fresh Foods. How can I help you?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Hi, I ordered vegetables for the restaurant, but the delivery hasn't arrived.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Let me check. Your order was sent at eight. The driver is stuck in traffic.",
+     "speaker": "Man"
+    },
+    {
+     "text": "We open at eleven. Will it arrive before then?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I think so. I'll call the driver and phone you back in ten minutes.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Thank you very much.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-04-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the woman calling?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An order is wrong."
+      },
+      {
+       "id": "b",
+       "text": "A delivery is late."
+      },
+      {
+       "id": "c",
+       "text": "A bill is too high."
+      },
+      {
+       "id": "d",
+       "text": "A product is damaged."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She says the delivery hasn't arrived.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-04-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What caused the delay?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bad weather"
+      },
+      {
+       "id": "b",
+       "text": "A broken truck"
+      },
+      {
+       "id": "c",
+       "text": "Traffic"
+      },
+      {
+       "id": "d",
+       "text": "A wrong address"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The man says the driver is stuck in traffic.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-cv-04-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the man do next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Send a refund"
+      },
+      {
+       "id": "b",
+       "text": "Change the order"
+      },
+      {
+       "id": "c",
+       "text": "Visit the restaurant"
+      },
+      {
+       "id": "d",
+       "text": "Call the driver"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says he will call the driver and phone her back.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-05",
+   "taskType": "toeic_conversation",
+   "title": "A job interview",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Mr Santos, thank you for coming in. I'm Linda Park, the human resources manager.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Nice to meet you. I'm excited about the sales position.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Your résumé is impressive. You spent five years at a software company, correct?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, and I managed a team of six people during the last two years.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Good. Before we continue, the director would like to meet you. She's finishing a call and will join us in a few minutes.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "No problem. I brought some examples of my work, if you'd like to see them.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-05-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is Ms Park?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A sales director"
+      },
+      {
+       "id": "b",
+       "text": "A software engineer"
+      },
+      {
+       "id": "c",
+       "text": "A human resources manager"
+      },
+      {
+       "id": "d",
+       "text": "A client"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She introduces herself as the human resources manager.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-05-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What experience does the man mention?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Teaching at a college"
+      },
+      {
+       "id": "b",
+       "text": "Designing software"
+      },
+      {
+       "id": "c",
+       "text": "Training new drivers"
+      },
+      {
+       "id": "d",
+       "text": "Managing a team"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says he managed a team of six people.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-05-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man offer to show?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Examples of his work"
+      },
+      {
+       "id": "b",
+       "text": "A reference letter"
+      },
+      {
+       "id": "c",
+       "text": "A list of clients"
+      },
+      {
+       "id": "d",
+       "text": "A company brochure"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says he brought examples of his work.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-06",
+   "taskType": "toeic_conversation",
+   "title": "A trade show in Berlin",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I just got the e-mail about the trade show in Berlin. Are you going?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'd like to, but my manager hasn't approved the travel budget yet.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I booked my flight already. The price goes up after Friday.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Hmm. Maybe I can ask for approval today. Would it be possible to book the same flight as yours?",
+     "speaker": "Man"
+    },
+    {
+     "text": "Sure, it leaves at seven fifteen on Monday morning. I'll send you the details.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-06-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What event are the speakers discussing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A product training"
+      },
+      {
+       "id": "b",
+       "text": "A company party"
+      },
+      {
+       "id": "c",
+       "text": "A job fair"
+      },
+      {
+       "id": "d",
+       "text": "A trade show"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The woman mentions the trade show in Berlin.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-06-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the man's concern?",
+     "options": [
+      {
+       "id": "a",
+       "text": "His travel budget is not approved."
+      },
+      {
+       "id": "b",
+       "text": "He has no passport."
+      },
+      {
+       "id": "c",
+       "text": "He dislikes flying."
+      },
+      {
+       "id": "d",
+       "text": "The flight is full."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says his manager hasn't approved the travel budget.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-06-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why should the man decide soon?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The show may be canceled."
+      },
+      {
+       "id": "b",
+       "text": "Ticket prices will go up."
+      },
+      {
+       "id": "c",
+       "text": "The hotel is almost full."
+      },
+      {
+       "id": "d",
+       "text": "A visa deadline is near."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The woman says the price goes up after Friday.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-07",
+   "taskType": "toeic_conversation",
+   "title": "Running out of supplies",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Our team is running out of folders and pens. Can you place an order?",
+     "speaker": "Man"
+    },
+    {
+     "text": "I usually order on the first of the month. Can it wait until then?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "It's only the twentieth. We'll run out before that.",
+     "speaker": "Man"
+    },
+    {
+     "text": "OK. I'll submit a small order today. Do you need anything else?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "A few notebooks, and maybe a new stapler for the front desk.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Got it. They should arrive in two days.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-07-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the man's problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Office supplies are low."
+      },
+      {
+       "id": "b",
+       "text": "A meeting room is full."
+      },
+      {
+       "id": "c",
+       "text": "An invoice is missing."
+      },
+      {
+       "id": "d",
+       "text": "A deadline was missed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says the team is running out of folders and pens.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-07-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman usually do on the first of the month?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pay invoices"
+      },
+      {
+       "id": "b",
+       "text": "Order supplies"
+      },
+      {
+       "id": "c",
+       "text": "Train new staff"
+      },
+      {
+       "id": "d",
+       "text": "Update the website"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She says she usually orders on the first of the month.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-07-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man want for the front desk?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A telephone"
+      },
+      {
+       "id": "b",
+       "text": "A lamp"
+      },
+      {
+       "id": "c",
+       "text": "A stapler"
+      },
+      {
+       "id": "d",
+       "text": "A plant"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He asks for a new stapler for the front desk.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-08",
+   "taskType": "toeic_conversation",
+   "title": "Joining a gym",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Hi, I'd like to sign up for a membership.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Great. We have two options: a monthly plan for forty dollars, or an annual plan for four hundred.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Which one is cheaper in the long run?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The annual plan saves you eighty dollars a year, but it can't be refunded.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'm moving next spring, so I'll take the monthly plan.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Understood. I just need your ID and a payment card.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-08-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much is the annual plan?",
+     "options": [
+      {
+       "id": "a",
+       "text": "$40"
+      },
+      {
+       "id": "b",
+       "text": "$400"
+      },
+      {
+       "id": "c",
+       "text": "$80"
+      },
+      {
+       "id": "d",
+       "text": "$480"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The man says the annual plan costs four hundred dollars.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-08-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the woman choose the monthly plan?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It includes more classes."
+      },
+      {
+       "id": "b",
+       "text": "It costs less per month."
+      },
+      {
+       "id": "c",
+       "text": "She may move soon."
+      },
+      {
+       "id": "d",
+       "text": "She has a discount."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She says she is moving next spring.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "toeic-cv-08-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man ask the woman to provide?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A doctor's note"
+      },
+      {
+       "id": "b",
+       "text": "A signed contract"
+      },
+      {
+       "id": "c",
+       "text": "A reference"
+      },
+      {
+       "id": "d",
+       "text": "An ID and a payment card"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says he needs her ID and a payment card.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-09",
+   "taskType": "toeic_conversation",
+   "title": "A closed parking lot",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Excuse me, I got a notice that the north parking lot will be closed next week.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes, the pavement is being repaired from Monday to Wednesday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Where should employees park?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "You can use the visitor lot, or take the shuttle from the train station. It runs every fifteen minutes.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'll take the shuttle. Is there a schedule I can look at?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'll e-mail it to everyone this afternoon.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-09-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why will the parking lot be closed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is being sold."
+      },
+      {
+       "id": "b",
+       "text": "A festival is planned."
+      },
+      {
+       "id": "c",
+       "text": "It is being repaired."
+      },
+      {
+       "id": "d",
+       "text": "It is too crowded."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The man says the pavement is being repaired.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-09-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman decide to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Park in the visitor lot"
+      },
+      {
+       "id": "b",
+       "text": "Work from home"
+      },
+      {
+       "id": "c",
+       "text": "Drive to the station"
+      },
+      {
+       "id": "d",
+       "text": "Take the shuttle"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She says she will take the shuttle.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-09-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the man do this afternoon?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Send a schedule"
+      },
+      {
+       "id": "b",
+       "text": "Fix the pavement"
+      },
+      {
+       "id": "c",
+       "text": "Call the train station"
+      },
+      {
+       "id": "d",
+       "text": "Hold a meeting"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says he will e-mail the schedule to everyone.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-10",
+   "taskType": "toeic_conversation",
+   "title": "Software training",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Did you sign up for the new accounting software training?",
+     "speaker": "Man"
+    },
+    {
+     "text": "I tried, but both sessions this week were full.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "There's another one next Thursday. It's run by the vendor, so it's more detailed.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Next Thursday I'm at a conference in Denver.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Then you could watch the recorded version. It's on the company intranet.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That works. I'll watch it over the weekend.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-10-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What problem does the woman mention?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Her software is outdated."
+      },
+      {
+       "id": "b",
+       "text": "Her manager refused."
+      },
+      {
+       "id": "c",
+       "text": "The trainer was late."
+      },
+      {
+       "id": "d",
+       "text": "The training sessions were full."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She says both sessions this week were full.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-10-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why can't the woman attend next Thursday's session?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She will be at a conference."
+      },
+      {
+       "id": "b",
+       "text": "She will be on vacation."
+      },
+      {
+       "id": "c",
+       "text": "She has a client visit."
+      },
+      {
+       "id": "d",
+       "text": "She is moving offices."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She says she is at a conference in Denver.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-10-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the woman do over the weekend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Attend a workshop"
+      },
+      {
+       "id": "b",
+       "text": "Watch a recording"
+      },
+      {
+       "id": "c",
+       "text": "Install new software"
+      },
+      {
+       "id": "d",
+       "text": "Meet the vendor"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She says she will watch the recorded version.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-11",
+   "taskType": "toeic_conversation",
+   "title": "Catering an anniversary",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I'm calling about catering for our company anniversary on the twelfth.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "How many guests are you expecting?",
+     "speaker": "Man"
+    },
+    {
+     "text": "About eighty. Some of them are vegetarian.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "No problem. We can prepare a vegetarian menu, and I recommend adding a dessert table.",
+     "speaker": "Man"
+    },
+    {
+     "text": "How much extra would that be?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Five dollars per person. I'll e-mail you the full quote.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-11-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What event is the woman planning?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A company anniversary"
+      },
+      {
+       "id": "b",
+       "text": "A product launch"
+      },
+      {
+       "id": "c",
+       "text": "A retirement party"
+      },
+      {
+       "id": "d",
+       "text": "A training day"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She says it is for the company anniversary.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-11-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man recommend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Choosing a larger venue"
+      },
+      {
+       "id": "b",
+       "text": "Adding a dessert table"
+      },
+      {
+       "id": "c",
+       "text": "Hiring more staff"
+      },
+      {
+       "id": "d",
+       "text": "Starting earlier"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "He recommends adding a dessert table.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-11-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the man send?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A seating chart"
+      },
+      {
+       "id": "b",
+       "text": "A guest list"
+      },
+      {
+       "id": "c",
+       "text": "A price quote"
+      },
+      {
+       "id": "d",
+       "text": "A contract"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He says he will e-mail the full quote.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-12",
+   "taskType": "toeic_conversation",
+   "title": "Shifting the advertising budget",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "The marketing team wants to shift part of the advertising budget to social media.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That's a sizable change. Do we have data showing it'll pay off?",
+     "speaker": "Man"
+    },
+    {
+     "text": "We ran a small campaign last quarter. Customer inquiries rose by thirty percent.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Impressive, but print ads still bring in our older customers. I'd rather not cut them completely.",
+     "speaker": "Man"
+    },
+    {
+     "text": "We could reduce print by a quarter and test the results for three months.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That's reasonable. Draft a proposal and I'll present it at Friday's meeting.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-12-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the marketing team want to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cancel all print ads"
+      },
+      {
+       "id": "b",
+       "text": "Move money to social media"
+      },
+      {
+       "id": "c",
+       "text": "Hire a new agency"
+      },
+      {
+       "id": "d",
+       "text": "Lower product prices"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The woman says they want to shift part of the budget to social media.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-12-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the man worried about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Missing the deadline"
+      },
+      {
+       "id": "b",
+       "text": "A lack of data"
+      },
+      {
+       "id": "c",
+       "text": "Losing older customers"
+      },
+      {
+       "id": "d",
+       "text": "Higher printing costs"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He says print ads still bring in older customers.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-12-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the woman do next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Run a survey"
+      },
+      {
+       "id": "b",
+       "text": "Present at a meeting"
+      },
+      {
+       "id": "c",
+       "text": "Contact the printer"
+      },
+      {
+       "id": "d",
+       "text": "Write a proposal"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The man asks her to draft a proposal.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-13",
+   "taskType": "toeic_conversation",
+   "title": "Stuck at customs",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Our shipment from Vietnam is stuck at customs because of missing paperwork.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I thought the supplier had submitted everything.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "They did, but one form wasn't signed. They're sending a corrected copy today.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That could delay the product launch. What's the earliest we could get the goods?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "If the form is accepted tomorrow, probably Thursday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Let's inform the sales team now so they can adjust the promotion dates.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-13-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the shipment delayed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A truck broke down."
+      },
+      {
+       "id": "b",
+       "text": "The goods were damaged."
+      },
+      {
+       "id": "c",
+       "text": "A form was not signed."
+      },
+      {
+       "id": "d",
+       "text": "The supplier closed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The man says one form wasn't signed.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-cv-13-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman worry about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The shipping cost"
+      },
+      {
+       "id": "b",
+       "text": "The supplier's quality"
+      },
+      {
+       "id": "c",
+       "text": "A staff shortage"
+      },
+      {
+       "id": "d",
+       "text": "The product launch"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She says it could delay the product launch.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-13-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman suggest doing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Telling the sales team"
+      },
+      {
+       "id": "b",
+       "text": "Changing the supplier"
+      },
+      {
+       "id": "c",
+       "text": "Calling customs"
+      },
+      {
+       "id": "d",
+       "text": "Canceling the order"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She suggests informing the sales team now.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-14",
+   "taskType": "toeic_conversation",
+   "title": "The new office",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Have you seen the floor plans for the new office?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Yes. The open layout seems nice, but I'm worried about the noise.",
+     "speaker": "Man"
+    },
+    {
+     "text": "There'll be quiet rooms on every floor for calls and focused work.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That's a relief. When will the move take place?",
+     "speaker": "Man"
+    },
+    {
+     "text": "The movers come over the weekend of the fourteenth, so we'll work from home that Monday.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'd better start packing my files then.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-14-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the man concerned about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The commute"
+      },
+      {
+       "id": "b",
+       "text": "The rent"
+      },
+      {
+       "id": "c",
+       "text": "The parking"
+      },
+      {
+       "id": "d",
+       "text": "The noise level"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says he is worried about the noise.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-14-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the quiet rooms be used for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Calls and focused work"
+      },
+      {
+       "id": "b",
+       "text": "Client lunches"
+      },
+      {
+       "id": "c",
+       "text": "Staff training"
+      },
+      {
+       "id": "d",
+       "text": "Storing files"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The woman says they are for calls and focused work.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-cv-14-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will employees do on the Monday after the move?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Meet the movers"
+      },
+      {
+       "id": "b",
+       "text": "Work from home"
+      },
+      {
+       "id": "c",
+       "text": "Visit the new office"
+      },
+      {
+       "id": "d",
+       "text": "Take a day off"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The woman says they will work from home that Monday.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-15",
+   "taskType": "toeic_conversation",
+   "title": "A broken blender",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I bought this blender two weeks ago, and it stopped working yesterday.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'm sorry to hear that. Do you have your receipt?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "Not with me, but I paid by credit card.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That should be fine; I can look up the purchase. Would you like a replacement or a refund?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "A replacement, if you have the same model.",
+     "speaker": "Man"
+    },
+    {
+     "text": "We do, but it's in our other store. I can have it here by Friday at no charge.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-15-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the man's problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A product stopped working."
+      },
+      {
+       "id": "b",
+       "text": "A price is too high."
+      },
+      {
+       "id": "c",
+       "text": "A delivery was late."
+      },
+      {
+       "id": "d",
+       "text": "A card was declined."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says the blender stopped working.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-15-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can the woman find the purchase?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By checking the warranty"
+      },
+      {
+       "id": "b",
+       "text": "By using his credit card"
+      },
+      {
+       "id": "c",
+       "text": "By phoning the factory"
+      },
+      {
+       "id": "d",
+       "text": "By asking the manager"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She says paying by credit card is fine, so she can look it up.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-15-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman offer?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To refund the card"
+      },
+      {
+       "id": "b",
+       "text": "To repair it on site"
+      },
+      {
+       "id": "c",
+       "text": "To bring a replacement from another store"
+      },
+      {
+       "id": "d",
+       "text": "To give a coupon"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She can have the replacement here by Friday at no charge.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-16",
+   "taskType": "toeic_conversation",
+   "title": "A hiring freeze",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Human Resources announced a hiring freeze until the end of the year.",
+     "speaker": "Man"
+    },
+    {
+     "text": "But we need two more developers to finish the app on schedule.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I know. I'll request an exception, though it's unlikely to be approved.",
+     "speaker": "Man"
+    },
+    {
+     "text": "In that case, could we bring in freelancers instead?",
+     "speaker": "Woman"
+    },
+    {
+     "text": "That might work because freelancers come from a separate budget. Let me check with finance.",
+     "speaker": "Man"
+    },
+    {
+     "text": "I'll prepare a list of the skills we need.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-16-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What has been announced?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A salary increase"
+      },
+      {
+       "id": "b",
+       "text": "A hiring freeze"
+      },
+      {
+       "id": "c",
+       "text": "A new project"
+      },
+      {
+       "id": "d",
+       "text": "A department merger"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The man says Human Resources announced a hiring freeze.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-16-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the woman suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Delaying the app"
+      },
+      {
+       "id": "b",
+       "text": "Working overtime"
+      },
+      {
+       "id": "c",
+       "text": "Using freelancers"
+      },
+      {
+       "id": "d",
+       "text": "Training interns"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She suggests bringing in freelancers.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-16-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why might the suggestion work?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Freelancers work for free."
+      },
+      {
+       "id": "b",
+       "text": "The app is nearly finished."
+      },
+      {
+       "id": "c",
+       "text": "Developers are easy to find."
+      },
+      {
+       "id": "d",
+       "text": "Freelancers are paid from a different budget."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The man says freelancers come from a separate budget.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-17",
+   "taskType": "toeic_conversation",
+   "title": "Merging two databases",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Now that the acquisition is final, we have to decide how to merge the two customer databases.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The biggest risk is duplicate records. If we simply combine them, customers will get two of everything.",
+     "speaker": "Man"
+    },
+    {
+     "text": "The vendor claims its tool can match records automatically.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'd want a manual review of at least a sample before trusting it. Errors at this scale could damage our credibility.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Agreed. Let's run a pilot on the smaller database and compare the results before the full merge.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I'll put together the criteria for evaluating the pilot.",
+     "speaker": "Man"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-17-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are the speakers mainly discussing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Buying a software company"
+      },
+      {
+       "id": "b",
+       "text": "Training new staff"
+      },
+      {
+       "id": "c",
+       "text": "Combining customer databases"
+      },
+      {
+       "id": "d",
+       "text": "Choosing a vendor"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "They discuss how to merge the two customer databases.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-17-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the man see as the biggest risk?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A high price"
+      },
+      {
+       "id": "b",
+       "text": "Slow software"
+      },
+      {
+       "id": "c",
+       "text": "Lost employees"
+      },
+      {
+       "id": "d",
+       "text": "Duplicate records"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He says the biggest risk is duplicate records.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-cv-17-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the man do next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Set criteria for a pilot"
+      },
+      {
+       "id": "b",
+       "text": "Contact the vendor"
+      },
+      {
+       "id": "c",
+       "text": "Merge the databases"
+      },
+      {
+       "id": "d",
+       "text": "Review a sample by hand"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says he will put together the criteria for evaluating the pilot.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-cv-18",
+   "taskType": "toeic_conversation",
+   "title": "A gap in a policy",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "The auditors flagged a gap in our data-retention policy.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Which part? We updated it in March.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "The policy covers customer data but doesn't say how long employee records are kept.",
+     "speaker": "Man"
+    },
+    {
+     "text": "That's an oversight. Legal will want it fixed before the next inspection in October.",
+     "speaker": "Woman"
+    },
+    {
+     "text": "I can draft an amendment, but it needs sign-off from three departments.",
+     "speaker": "Man"
+    },
+    {
+     "text": "Send it to me first; I'll try to get the approvals in parallel rather than one by one.",
+     "speaker": "Woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-cv-18-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the auditors find?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A data breach"
+      },
+      {
+       "id": "b",
+       "text": "A late payment"
+      },
+      {
+       "id": "c",
+       "text": "A missing contract"
+      },
+      {
+       "id": "d",
+       "text": "An incomplete policy"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They flagged a gap in the data-retention policy.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-cv-18-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is the matter urgent?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An inspection is coming in October."
+      },
+      {
+       "id": "b",
+       "text": "A client complained."
+      },
+      {
+       "id": "c",
+       "text": "The law changed in March."
+      },
+      {
+       "id": "d",
+       "text": "A manager is leaving."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The woman says it must be fixed before the inspection in October.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-cv-18-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How does the woman plan to save time?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By skipping Legal"
+      },
+      {
+       "id": "b",
+       "text": "By getting approvals at the same time"
+      },
+      {
+       "id": "c",
+       "text": "By hiring auditors"
+      },
+      {
+       "id": "d",
+       "text": "By shortening the policy"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She says she will get the approvals in parallel.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-01",
+   "taskType": "toeic_talk",
+   "title": "A dentist's reminder",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, this is Dr Alvarez's dental office calling for Maria Lopez.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Your appointment is tomorrow at ten thirty.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Please arrive fifteen minutes early to fill out some forms.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "If you need to reschedule, call us at five five five, zero one four eight before five o'clock today.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is calling?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A pharmacy"
+      },
+      {
+       "id": "b",
+       "text": "A hospital"
+      },
+      {
+       "id": "c",
+       "text": "A school"
+      },
+      {
+       "id": "d",
+       "text": "A dental office"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The speaker says it is Dr Alvarez's dental office.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the speaker ask Ms Lopez to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Arrive early"
+      },
+      {
+       "id": "b",
+       "text": "Bring a payment"
+      },
+      {
+       "id": "c",
+       "text": "Call a doctor"
+      },
+      {
+       "id": "d",
+       "text": "Send some forms"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She is asked to arrive fifteen minutes early.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "By when should Ms Lopez call to reschedule?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ten thirty tomorrow"
+      },
+      {
+       "id": "b",
+       "text": "Five o'clock today"
+      },
+      {
+       "id": "c",
+       "text": "Noon tomorrow"
+      },
+      {
+       "id": "d",
+       "text": "Five o'clock tomorrow"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She should call before five o'clock today.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-02",
+   "taskType": "toeic_talk",
+   "title": "Closing time at the market",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Attention shoppers.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Greenfield Market will close in thirty minutes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Please bring your items to the checkout counters.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Today only, all fruit is half price after seven p.m.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Thank you for shopping with us.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where is the announcement being made?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At a grocery store"
+      },
+      {
+       "id": "b",
+       "text": "At a bank"
+      },
+      {
+       "id": "c",
+       "text": "At a library"
+      },
+      {
+       "id": "d",
+       "text": "At a theater"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "It is a market, and shoppers are asked to go to the checkout counters.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen in thirty minutes?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A sale will begin."
+      },
+      {
+       "id": "b",
+       "text": "The store will close."
+      },
+      {
+       "id": "c",
+       "text": "A manager will speak."
+      },
+      {
+       "id": "d",
+       "text": "A delivery will arrive."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The speaker says the market will close in thirty minutes.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is discounted?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Vegetables"
+      },
+      {
+       "id": "b",
+       "text": "Bread"
+      },
+      {
+       "id": "c",
+       "text": "Fruit"
+      },
+      {
+       "id": "d",
+       "text": "Drinks"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "All fruit is half price after seven p.m.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-03",
+   "taskType": "toeic_talk",
+   "title": "A gate change",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Passengers for flight two one eight to Boston, we have a gate change.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The flight will now leave from gate fourteen instead of gate nine.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Boarding begins at four fifty.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Please have your boarding pass and passport ready.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-03-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What has changed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The destination"
+      },
+      {
+       "id": "b",
+       "text": "The departure gate"
+      },
+      {
+       "id": "c",
+       "text": "The flight number"
+      },
+      {
+       "id": "d",
+       "text": "The airline"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The flight will now leave from gate fourteen instead of gate nine.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-03-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When will boarding begin?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At 2:18"
+      },
+      {
+       "id": "b",
+       "text": "At 9:00"
+      },
+      {
+       "id": "c",
+       "text": "At 4:50"
+      },
+      {
+       "id": "d",
+       "text": "At 2:14"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Boarding begins at four fifty.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-03-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should passengers have ready?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A luggage tag"
+      },
+      {
+       "id": "b",
+       "text": "A credit card"
+      },
+      {
+       "id": "c",
+       "text": "A ticket receipt"
+      },
+      {
+       "id": "d",
+       "text": "A boarding pass and a passport"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They are asked to have a boarding pass and passport ready.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-04",
+   "taskType": "toeic_talk",
+   "title": "A real estate ad",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Looking for a new home?",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Sunrise Realty has over two hundred houses for sale in the Oak Valley area.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "This weekend only, visit our open house on Maple Street between ten and four and enter to win a free kitchen makeover.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Call five five five, zero one nine two to reserve a tour.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-04-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is being advertised?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Kitchen equipment"
+      },
+      {
+       "id": "b",
+       "text": "Moving services"
+      },
+      {
+       "id": "c",
+       "text": "Houses for sale"
+      },
+      {
+       "id": "d",
+       "text": "Bank loans"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Sunrise Realty has houses for sale.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-04-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is happening this weekend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A building contest"
+      },
+      {
+       "id": "b",
+       "text": "A street fair"
+      },
+      {
+       "id": "c",
+       "text": "A job fair"
+      },
+      {
+       "id": "d",
+       "text": "An open house"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "There is an open house on Maple Street.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-04-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What can listeners win?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A kitchen makeover"
+      },
+      {
+       "id": "b",
+       "text": "A new house"
+      },
+      {
+       "id": "c",
+       "text": "A vacation"
+      },
+      {
+       "id": "d",
+       "text": "A car"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They can enter to win a free kitchen makeover.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-05",
+   "taskType": "toeic_talk",
+   "title": "Thanking the team",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning, everyone.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Before we start, I want to thank the team for finishing the Henderson project two days early.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The client was very pleased and has asked us to bid on their next project.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "To prepare, I'd like each department to send me a list of the resources you can spare by Wednesday.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "We'll review them in next Thursday's planning meeting.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-05-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the speaker thank the team?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A client signed a contract."
+      },
+      {
+       "id": "b",
+       "text": "Sales were high."
+      },
+      {
+       "id": "c",
+       "text": "A new office opened."
+      },
+      {
+       "id": "d",
+       "text": "A project was finished early."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "She thanks them for finishing the Henderson project two days early.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-05-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What has the client asked the company to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bid on another project"
+      },
+      {
+       "id": "b",
+       "text": "Lower its prices"
+      },
+      {
+       "id": "c",
+       "text": "Visit its office"
+      },
+      {
+       "id": "d",
+       "text": "Hire more staff"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The client asked them to bid on their next project.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-05-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are departments asked to send by Wednesday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Budget reports"
+      },
+      {
+       "id": "b",
+       "text": "Lists of available resources"
+      },
+      {
+       "id": "c",
+       "text": "Meeting minutes"
+      },
+      {
+       "id": "d",
+       "text": "Employee schedules"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They should send lists of the resources they can spare.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-06",
+   "taskType": "toeic_talk",
+   "title": "A museum tour",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Welcome to the City History Museum.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "My name is Ravi, and I'll be your guide today.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Our tour takes about ninety minutes and begins in the Ancient Trade gallery.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Please remember that photographs are allowed, but flash is not.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "If you're interested in the gift shop, it closes at five, so I suggest visiting it after the tour.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-06-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A tour guide"
+      },
+      {
+       "id": "b",
+       "text": "A museum director"
+      },
+      {
+       "id": "c",
+       "text": "A shop owner"
+      },
+      {
+       "id": "d",
+       "text": "A photographer"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says he will be the guide today.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-06-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is not allowed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Taking photographs"
+      },
+      {
+       "id": "b",
+       "text": "Using a flash"
+      },
+      {
+       "id": "c",
+       "text": "Bringing bags"
+      },
+      {
+       "id": "d",
+       "text": "Asking questions"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Photographs are allowed, but flash is not.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-tk-06-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the speaker suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Buying tickets online"
+      },
+      {
+       "id": "b",
+       "text": "Arriving early"
+      },
+      {
+       "id": "c",
+       "text": "Visiting the gift shop after the tour"
+      },
+      {
+       "id": "d",
+       "text": "Joining a later tour"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He suggests visiting the gift shop after the tour.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-07",
+   "taskType": "toeic_talk",
+   "title": "A supplier's voicemail",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, Ms Ortega.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "This is Ken Walsh from Bright Office Supplies.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "I'm calling about your order of two hundred notebooks.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Unfortunately, the blue ones are out of stock until the twentieth.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "We have green notebooks available now at the same price.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Please call me back by noon tomorrow to let me know which you'd prefer; otherwise I'll send the green ones.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-07-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "An invoice is wrong."
+      },
+      {
+       "id": "b",
+       "text": "Some notebooks are out of stock."
+      },
+      {
+       "id": "c",
+       "text": "A delivery was lost."
+      },
+      {
+       "id": "d",
+       "text": "A price has risen."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The blue notebooks are out of stock until the twentieth.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-tk-07-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the speaker offer?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A discount on blue notebooks"
+      },
+      {
+       "id": "b",
+       "text": "Free delivery"
+      },
+      {
+       "id": "c",
+       "text": "Green notebooks at the same price"
+      },
+      {
+       "id": "d",
+       "text": "A refund"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He has green notebooks available now at the same price.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "toeic-tk-07-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen if Ms Ortega does not call back?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The order will be canceled."
+      },
+      {
+       "id": "b",
+       "text": "Blue notebooks will be sent."
+      },
+      {
+       "id": "c",
+       "text": "A manager will call her."
+      },
+      {
+       "id": "d",
+       "text": "Green notebooks will be sent."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "He will send the green ones.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-08",
+   "taskType": "toeic_talk",
+   "title": "A safety inspection",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "This is a reminder that the annual safety inspection will take place on Tuesday.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "All employees must remove personal items from the walkways and keep the emergency exits clear.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Inspectors will visit each floor between nine and noon, starting with the third floor.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Questions can be sent to the facilities office.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-08-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen on Tuesday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A fire drill"
+      },
+      {
+       "id": "b",
+       "text": "A staff meeting"
+      },
+      {
+       "id": "c",
+       "text": "A safety inspection"
+      },
+      {
+       "id": "d",
+       "text": "A building repair"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The annual safety inspection will take place on Tuesday.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-08-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are employees asked to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Work from home"
+      },
+      {
+       "id": "b",
+       "text": "Sign a form"
+      },
+      {
+       "id": "c",
+       "text": "Attend a class"
+      },
+      {
+       "id": "d",
+       "text": "Clear the walkways"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They must remove personal items from the walkways.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-08-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which floor will be inspected first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The third floor"
+      },
+      {
+       "id": "b",
+       "text": "The first floor"
+      },
+      {
+       "id": "c",
+       "text": "The second floor"
+      },
+      {
+       "id": "d",
+       "text": "The top floor"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Inspectors will start with the third floor.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-09",
+   "taskType": "toeic_talk",
+   "title": "Traffic and transit",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning, commuters.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Construction on Riverside Bridge continues, and the right lane will be closed until six this evening.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Drivers are advised to take Highway Nine instead, though traffic there is moving slowly near the airport exit.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The subway is running normally, and extra trains have been added during rush hour.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-09-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is the report for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Airline passengers"
+      },
+      {
+       "id": "b",
+       "text": "Construction workers"
+      },
+      {
+       "id": "c",
+       "text": "Tourists"
+      },
+      {
+       "id": "d",
+       "text": "People traveling to work"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The speaker addresses commuters.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-09-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are drivers advised to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Use Highway Nine"
+      },
+      {
+       "id": "b",
+       "text": "Wait until six"
+      },
+      {
+       "id": "c",
+       "text": "Take the subway"
+      },
+      {
+       "id": "d",
+       "text": "Avoid the airport"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Drivers are advised to take Highway Nine.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-09-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is said about the subway?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is closed."
+      },
+      {
+       "id": "b",
+       "text": "More trains are running."
+      },
+      {
+       "id": "c",
+       "text": "It is delayed."
+      },
+      {
+       "id": "d",
+       "text": "It is free today."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Extra trains have been added during rush hour.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-10",
+   "taskType": "toeic_talk",
+   "title": "A new laptop",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "I'm excited to introduce our newest laptop, the Aero Slim.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "It weighs just one kilogram, and the battery lasts up to fourteen hours.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Orders placed before the end of the month receive a free carrying case.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The Aero Slim will be in stores on the first of March, but you can reserve one online today.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-10-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is being introduced?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A laptop"
+      },
+      {
+       "id": "b",
+       "text": "A phone"
+      },
+      {
+       "id": "c",
+       "text": "A tablet"
+      },
+      {
+       "id": "d",
+       "text": "A camera"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The speaker introduces the Aero Slim laptop.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-10-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What feature does the speaker mention?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A large screen"
+      },
+      {
+       "id": "b",
+       "text": "Long battery life"
+      },
+      {
+       "id": "c",
+       "text": "Low price"
+      },
+      {
+       "id": "d",
+       "text": "Fast delivery"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The battery lasts up to fourteen hours.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-10-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can listeners get a free carrying case?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By visiting a store"
+      },
+      {
+       "id": "b",
+       "text": "By joining a club"
+      },
+      {
+       "id": "c",
+       "text": "By ordering before the end of the month"
+      },
+      {
+       "id": "d",
+       "text": "By writing a review"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Orders placed before the end of the month receive one.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-11",
+   "taskType": "toeic_talk",
+   "title": "A company update",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Over the past year, our company has faced rising costs and stronger competition.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Instead of cutting jobs, we chose to invest in training so that every employee could take on new responsibilities.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "As a result, productivity is up eight percent and customer satisfaction has reached an all-time high.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Next year, we'll extend this program to our overseas offices.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-11-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the company do instead of cutting jobs?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It raised prices."
+      },
+      {
+       "id": "b",
+       "text": "It invested in training."
+      },
+      {
+       "id": "c",
+       "text": "It closed an office."
+      },
+      {
+       "id": "d",
+       "text": "It hired consultants."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The speaker says they chose to invest in training.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-11-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What was one result?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Costs fell."
+      },
+      {
+       "id": "b",
+       "text": "Sales doubled."
+      },
+      {
+       "id": "c",
+       "text": "Productivity increased."
+      },
+      {
+       "id": "d",
+       "text": "Competition ended."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Productivity is up eight percent.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-11-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen next year?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Jobs will be cut."
+      },
+      {
+       "id": "b",
+       "text": "A new product will launch."
+      },
+      {
+       "id": "c",
+       "text": "A new office will open."
+      },
+      {
+       "id": "d",
+       "text": "The program will expand overseas."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They will extend the program to overseas offices.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-12",
+   "taskType": "toeic_talk",
+   "title": "Cutting shipping costs",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Good afternoon.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "In this session, I'll explain how small businesses can reduce shipping costs without slowing down delivery.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "First, consolidate orders so that you send fewer, larger shipments.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Second, negotiate rates with carriers once your volume grows.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Finally, consider regional warehouses, which shorten delivery distances.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Handouts with examples are on the table by the door.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-12-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who is the talk for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Truck drivers"
+      },
+      {
+       "id": "b",
+       "text": "Warehouse inspectors"
+      },
+      {
+       "id": "c",
+       "text": "Owners of small businesses"
+      },
+      {
+       "id": "d",
+       "text": "Government officials"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The speaker addresses small businesses.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "toeic-tk-12-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the first suggestion?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Change carriers"
+      },
+      {
+       "id": "b",
+       "text": "Use faster trucks"
+      },
+      {
+       "id": "c",
+       "text": "Open a store"
+      },
+      {
+       "id": "d",
+       "text": "Combine orders"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The first suggestion is to consolidate orders.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-12-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where can listeners find the handouts?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By the door"
+      },
+      {
+       "id": "b",
+       "text": "On a website"
+      },
+      {
+       "id": "c",
+       "text": "At the front desk"
+      },
+      {
+       "id": "d",
+       "text": "In their e-mail"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The handouts are on the table by the door.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-13",
+   "taskType": "toeic_talk",
+   "title": "A utility phone menu",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "Thank you for calling Metro Utilities.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "For billing questions, press one.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "To report a power outage, press two.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "If you're calling about a gas smell, hang up and call the emergency number on your bill immediately.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "For all other inquiries, stay on the line, and a representative will assist you.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Our average wait time is currently eight minutes.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-13-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which button should a caller press to report a power outage?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One"
+      },
+      {
+       "id": "b",
+       "text": "Three"
+      },
+      {
+       "id": "c",
+       "text": "Zero"
+      },
+      {
+       "id": "d",
+       "text": "Two"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The message says to press two to report an outage.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-13-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should callers do if they smell gas?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Call an emergency number"
+      },
+      {
+       "id": "b",
+       "text": "Stay on the line"
+      },
+      {
+       "id": "c",
+       "text": "Press one"
+      },
+      {
+       "id": "d",
+       "text": "Visit the office"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They should hang up and call the emergency number.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "toeic-tk-13-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How long is the current wait?",
+     "options": [
+      {
+       "id": "a",
+       "text": "About two minutes"
+      },
+      {
+       "id": "b",
+       "text": "About eight minutes"
+      },
+      {
+       "id": "c",
+       "text": "About fifteen minutes"
+      },
+      {
+       "id": "d",
+       "text": "About an hour"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The average wait time is eight minutes.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-tk-14",
+   "taskType": "toeic_talk",
+   "title": "A council decision",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "transcript": [
+    {
+     "text": "The city council voted last night to approve a plan to turn the old textile factory into affordable housing.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The project, which will include a daycare center and a small park, is expected to be completed in two years.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some residents have raised concerns about traffic, and the council has promised a traffic study before construction starts.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The developer will hold a public meeting on the twentieth to answer questions.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-tk-14-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the council approve?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Turning a factory into housing"
+      },
+      {
+       "id": "b",
+       "text": "Building a new school"
+      },
+      {
+       "id": "c",
+       "text": "Closing a park"
+      },
+      {
+       "id": "d",
+       "text": "Selling a daycare"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "They approved a plan to turn the old factory into affordable housing.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "toeic-tk-14-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are some residents worried about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Noise from the park"
+      },
+      {
+       "id": "b",
+       "text": "Traffic"
+      },
+      {
+       "id": "c",
+       "text": "Rising rents"
+      },
+      {
+       "id": "d",
+       "text": "Lost jobs"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "They have raised concerns about traffic.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "toeic-tk-14-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen on the twentieth?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A vote"
+      },
+      {
+       "id": "b",
+       "text": "The start of construction"
+      },
+      {
+       "id": "c",
+       "text": "A public meeting"
+      },
+      {
+       "id": "d",
+       "text": "A traffic study"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The developer will hold a public meeting on the twentieth.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": []
+}

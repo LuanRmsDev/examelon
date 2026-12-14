@@ -24,6 +24,7 @@ import app.examelon.server.domain.listenrepeat.Transcriber
 import app.examelon.server.domain.mock.MockRepository
 import app.examelon.server.domain.mock.MockTestService
 import app.examelon.server.domain.mock.toefl.ToeflMock
+import app.examelon.server.domain.mock.toeic.ToeicMock
 import app.examelon.server.domain.placement.PlacementRepository
 import app.examelon.server.domain.placement.PlacementService
 import app.examelon.server.domain.plan.NoPlans
@@ -246,4 +247,4 @@ fun Application.module(
 }
 
 /** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
-private val MOCK_EXAMS = listOf(ToeflMock)
+private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock)

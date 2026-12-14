@@ -5,8 +5,8 @@ One folder per exam, named by its exam code with hyphens (`toefl-ibt` is the cod
 | Exam | Folder | Mock test |
 | --- | --- | --- |
 | TOEFL iBT (2026 format) | [`toefl-ibt/`](toefl-ibt/README.md) | Built. Needs speaking content loaded in production. |
-| TOEIC Listening & Reading | `toeic-lr/` (not started) | Planned next (`docs/15-mock-tests-plan.md`). |
-| IELTS Academic, Cambridge C1, DET, PTE, SVAR | not started | Planned, in that order. |
+| TOEIC Listening & Reading | [`toeic-lr/`](toeic-lr/README.md) | Built except Part 1 (photographs); not offered until it exists. |
+| IELTS Academic, Cambridge C1, DET, PTE, SVAR | not started | Planned, in that order (`docs/15-mock-tests-plan.md`). |
 
 The cross-exam reference (all exams side by side, with sources) stays in [`docs/02-exams-reference.md`](../docs/02-exams-reference.md); the plan for the mock tests is [`docs/15-mock-tests-plan.md`](../docs/15-mock-tests-plan.md).
 

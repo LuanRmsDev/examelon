@@ -1,0 +1,964 @@
+{
+ "sets": [
+  {
+   "id": "toeic-mp-01",
+   "skill": "reading",
+   "title": "Office assistant vacancy",
+   "topic": "toeic_multiple_passages",
+   "level": "B1",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "JOB POSTING: Office Assistant, Harbor Logistics\nHarbor Logistics is looking for a full-time office assistant for its Seattle team. Duties include answering phones, scheduling appointments and preparing shipping documents. Applicants need one year of office experience and good computer skills. Spanish is helpful but not required. Salary: $34,000 to $38,000 a year. Send a résumé and cover letter to jobs@harborlogistics.example by June 15.\n\nE-MAIL\nFrom: Priya Nair\nTo: jobs@harborlogistics.example\nSubject: Office assistant position\nDate: June 9\nDear Hiring Manager,\nI am writing to apply for the office assistant position advertised on your website. For the past two years I have worked at a dental clinic, where I scheduled appointments and managed patient records. I also speak Spanish fluently. My résumé is attached. My cover letter will follow tomorrow, because I am still updating it. I am available for an interview any weekday after 2 p.m.\nSincerely,\nPriya Nair",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is one duty of the office assistant?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Driving delivery trucks"
+      },
+      {
+       "id": "b",
+       "text": "Preparing shipping documents"
+      },
+      {
+       "id": "c",
+       "text": "Training new employees"
+      },
+      {
+       "id": "d",
+       "text": "Negotiating contracts"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The posting lists answering phones, scheduling and preparing shipping documents."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Ms Nair say about her experience?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She has worked for Harbor Logistics."
+      },
+      {
+       "id": "b",
+       "text": "She has managed a shipping company."
+      },
+      {
+       "id": "c",
+       "text": "She has handled scheduling at a clinic."
+      },
+      {
+       "id": "d",
+       "text": "She has taught Spanish."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She scheduled appointments at a dental clinic."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What skill of Ms Nair's does the posting call helpful?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Typing quickly"
+      },
+      {
+       "id": "b",
+       "text": "Driving a truck"
+      },
+      {
+       "id": "c",
+       "text": "Managing money"
+      },
+      {
+       "id": "d",
+       "text": "Speaking Spanish"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The posting says Spanish is helpful, and Ms Nair speaks it fluently."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What has Ms Nair not yet sent?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A cover letter"
+      },
+      {
+       "id": "b",
+       "text": "A résumé"
+      },
+      {
+       "id": "c",
+       "text": "A reference"
+      },
+      {
+       "id": "d",
+       "text": "A salary request"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She says the cover letter will follow tomorrow."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "By when must applications arrive?",
+     "options": [
+      {
+       "id": "a",
+       "text": "June 9"
+      },
+      {
+       "id": "b",
+       "text": "June 15"
+      },
+      {
+       "id": "c",
+       "text": "June 10"
+      },
+      {
+       "id": "d",
+       "text": "The end of the month"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The posting asks for documents by June 15."
+    }
+   ]
+  },
+  {
+   "id": "toeic-mp-02",
+   "skill": "reading",
+   "title": "Office closure",
+   "topic": "toeic_multiple_passages",
+   "level": "B1",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "NOTICE TO ALL STAFF\nThe Fairview office will be closed on Friday, March 7, so that the carpets can be cleaned. Employees should take home any personal items and laptops on Thursday. The building will be locked from 6 p.m. on Thursday until Monday morning. Staff who cannot work from home on Friday should speak to their manager about taking a vacation day.\n\nE-MAIL\nFrom: Dennis Cho\nTo: Facilities Office\nSubject: Friday closure\nDate: March 3\nHello,\nI read the notice about Friday. I have a client presentation on Monday morning, and my files are stored on the desktop computer in my office, which does not leave the building. Could someone let me in on Saturday to pick up my notes? I would only need about twenty minutes.\nThank you,\nDennis Cho\n\nREPLY\nFrom: Facilities Office\nHi Dennis, we cannot open the building on Saturday, but our staff will be here until 6 p.m. on Thursday. If you come before then, we can arrange for your files to be copied to a drive. Please tell us what you need by Wednesday noon.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why will the office be closed on Friday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The roof will be repaired."
+      },
+      {
+       "id": "b",
+       "text": "The staff will attend a training."
+      },
+      {
+       "id": "c",
+       "text": "The carpets will be cleaned."
+      },
+      {
+       "id": "d",
+       "text": "The power will be turned off."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The notice says the carpets will be cleaned."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are employees asked to do on Thursday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Clean their desks"
+      },
+      {
+       "id": "b",
+       "text": "Lock their offices"
+      },
+      {
+       "id": "c",
+       "text": "Move their computers"
+      },
+      {
+       "id": "d",
+       "text": "Take their personal items home"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They should take home personal items and laptops."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Mr Cho's concern?",
+     "options": [
+      {
+       "id": "a",
+       "text": "His files are on a computer he cannot take home."
+      },
+      {
+       "id": "b",
+       "text": "His laptop is broken."
+      },
+      {
+       "id": "c",
+       "text": "He has no manager."
+      },
+      {
+       "id": "d",
+       "text": "He will be on vacation."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "His files are on the desktop computer that stays in the building."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the Facilities Office say about Saturday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Staff will be available."
+      },
+      {
+       "id": "b",
+       "text": "The building cannot be opened."
+      },
+      {
+       "id": "c",
+       "text": "The carpets will be dry."
+      },
+      {
+       "id": "d",
+       "text": "Mr Cho may enter at noon."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The reply says they cannot open the building on Saturday."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the Facilities Office ask Mr Cho to do by Wednesday noon?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Visit the office"
+      },
+      {
+       "id": "b",
+       "text": "Speak to his manager"
+      },
+      {
+       "id": "c",
+       "text": "Tell them what he needs"
+      },
+      {
+       "id": "d",
+       "text": "Buy a drive"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "They ask him to tell them what he needs by Wednesday noon."
+    }
+   ]
+  },
+  {
+   "id": "toeic-mp-03",
+   "skill": "reading",
+   "title": "A late order",
+   "topic": "toeic_multiple_passages",
+   "level": "B2",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "ORDER CONFIRMATION\nCustomer: Greenleaf Café\nOrder no. 4471, placed May 2\nItems: 6 espresso cups (white), 6 saucers, 2 milk jugs\nTotal: $138.00 (shipping included)\nEstimated delivery: May 6\nTo change an order, contact customer service within 24 hours.\n\nE-MAIL\nFrom: Hana Berg, Greenleaf Café\nTo: Customer Service, Tabletop Supply\nSubject: Order 4471\nDate: May 9\nTo whom it may concern,\nOur order was due to arrive on May 6, and we still have not received it. We are opening a second branch on May 15 and need the cups before then. Please tell me where the package is. If it cannot arrive by May 13, I would like to cancel the order and receive a full refund.\nHana Berg\n\nE-MAIL\nFrom: Customer Service, Tabletop Supply\nTo: Hana Berg\nSubject: RE: Order 4471\nDate: May 9\nDear Ms Berg,\nWe apologize for the delay. Your package was held at our warehouse because one of the milk jugs was damaged. We are sending a replacement today by express delivery, so everything should reach you by May 11. We have also removed the shipping charge from your order and will refund it to your card.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the confirmation say about the delivery date?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It would be May 15."
+      },
+      {
+       "id": "b",
+       "text": "It could not be changed."
+      },
+      {
+       "id": "c",
+       "text": "It depended on the weather."
+      },
+      {
+       "id": "d",
+       "text": "It was estimated to be May 6."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The confirmation gives May 6 as the estimated delivery."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does Ms Berg need the order by May 13?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She is opening a second branch."
+      },
+      {
+       "id": "b",
+       "text": "She is going on vacation."
+      },
+      {
+       "id": "c",
+       "text": "She is changing suppliers."
+      },
+      {
+       "id": "d",
+       "text": "She is hosting a tasting."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She needs the cups before the new branch opens on May 15."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Ms Berg say she may do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Change the items"
+      },
+      {
+       "id": "b",
+       "text": "Cancel the order"
+      },
+      {
+       "id": "c",
+       "text": "Order more cups"
+      },
+      {
+       "id": "d",
+       "text": "Visit the warehouse"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She would cancel and ask for a full refund if the order cannot arrive by May 13."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What caused the delay?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A wrong address"
+      },
+      {
+       "id": "b",
+       "text": "A strike"
+      },
+      {
+       "id": "c",
+       "text": "A damaged item"
+      },
+      {
+       "id": "d",
+       "text": "A lost payment"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "One of the milk jugs was damaged."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will Tabletop Supply do for Ms Berg?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Send a gift card"
+      },
+      {
+       "id": "b",
+       "text": "Cancel the order"
+      },
+      {
+       "id": "c",
+       "text": "Lower the price of the cups"
+      },
+      {
+       "id": "d",
+       "text": "Refund the shipping charge"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "They removed the shipping charge and will refund it."
+    }
+   ]
+  },
+  {
+   "id": "toeic-mp-04",
+   "skill": "reading",
+   "title": "A conference change",
+   "topic": "toeic_multiple_passages",
+   "level": "B2",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "CAREER SUMMIT, Day 2 schedule\n9:00 Opening address: Hiring in a changing market\n10:30 Workshop A: Writing a strong résumé (Room 1) / Workshop B: Negotiating a salary (Room 2)\n12:00 Lunch for registered attendees\n1:30 Panel: Working across borders\n3:00 Closing remarks\nWorkshop places are limited. Register at the front desk by 9 a.m.\n\nE-MAIL\nFrom: Alberto Reyes\nTo: Summit Organizers\nSubject: Workshop B\nDate: October 11\nHello,\nI would like to attend Workshop B but I will be arriving from the airport at about 10:15. Is there any chance of reserving a place in advance? I am also vegetarian. Could you please make sure there is a meal for me at lunch?\nThank you,\nAlberto Reyes\n\nE-MAIL\nFrom: Summit Organizers\nTo: Alberto Reyes\nSubject: RE: Workshop B\nDate: October 11\nDear Mr Reyes,\nWe have reserved a place for you in Workshop B and noted your meal request. Please note that the workshop has been moved to Room 3 because of the number of participants. Your badge will be waiting at the front desk, so you do not need to queue to register.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the topic of the 10:30 workshop in Room 2?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Negotiating a salary"
+      },
+      {
+       "id": "b",
+       "text": "Writing a résumé"
+      },
+      {
+       "id": "c",
+       "text": "Working abroad"
+      },
+      {
+       "id": "d",
+       "text": "Hiring staff"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Workshop B in Room 2 is about negotiating a salary."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When does lunch start?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At 10:30"
+      },
+      {
+       "id": "b",
+       "text": "At 12:00"
+      },
+      {
+       "id": "c",
+       "text": "At 1:30"
+      },
+      {
+       "id": "d",
+       "text": "At 3:00"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The schedule shows lunch at 12:00."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does Mr Reyes write?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To cancel his registration"
+      },
+      {
+       "id": "b",
+       "text": "To propose a workshop"
+      },
+      {
+       "id": "c",
+       "text": "To reserve a place and ask for a meal"
+      },
+      {
+       "id": "d",
+       "text": "To change his flight"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "He asks for a workshop place and a vegetarian lunch."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is indicated about Workshop B?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was canceled."
+      },
+      {
+       "id": "b",
+       "text": "It starts earlier."
+      },
+      {
+       "id": "c",
+       "text": "It is free."
+      },
+      {
+       "id": "d",
+       "text": "It will be in a different room."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The reply says it has moved to Room 3."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the reply say about registration?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mr Reyes's badge will be ready."
+      },
+      {
+       "id": "b",
+       "text": "He must register at 9 a.m."
+      },
+      {
+       "id": "c",
+       "text": "He cannot register online."
+      },
+      {
+       "id": "d",
+       "text": "He must pay a late fee."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "His badge will be waiting at the front desk."
+    }
+   ]
+  },
+  {
+   "id": "toeic-mp-05",
+   "skill": "reading",
+   "title": "A product recall",
+   "topic": "toeic_multiple_passages",
+   "level": "B2",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "SAFETY NOTICE\nBrightHome Appliances is recalling the Model T200 kettle, sold between January and June. In rare cases the lid can become loose while the kettle is hot. No injuries have been reported. Customers should stop using the kettle and visit www.brighthome.example/recall to request a free replacement. Proof of purchase is not needed. Replacements will be shipped within ten days.\n\nE-MAIL\nFrom: Marcus Tan\nTo: BrightHome Customer Care\nSubject: Recall of my kettle\nDate: July 8\nDear Sir or Madam,\nI bought a T200 kettle in March as a gift for my mother. I filled in the form on your website two weeks ago, but no replacement has arrived and I have received no confirmation. My mother lives alone and is without a kettle. Could you tell me when to expect the replacement?\nMarcus Tan",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the problem with the kettle?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It leaks cold water."
+      },
+      {
+       "id": "b",
+       "text": "Its lid may come loose."
+      },
+      {
+       "id": "c",
+       "text": "It stops working suddenly."
+      },
+      {
+       "id": "d",
+       "text": "It uses too much power."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The notice says the lid can become loose while the kettle is hot."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What should customers do first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Return it to the store"
+      },
+      {
+       "id": "b",
+       "text": "Send a photo"
+      },
+      {
+       "id": "c",
+       "text": "Stop using the kettle"
+      },
+      {
+       "id": "d",
+       "text": "Pay a fee"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Customers should stop using the kettle."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is stated about proof of purchase?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It must be e-mailed."
+      },
+      {
+       "id": "b",
+       "text": "It must be a receipt."
+      },
+      {
+       "id": "c",
+       "text": "It is needed for a refund."
+      },
+      {
+       "id": "d",
+       "text": "It is not necessary."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The notice says proof of purchase is not needed."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When did Mr Tan buy the kettle?",
+     "options": [
+      {
+       "id": "a",
+       "text": "In March"
+      },
+      {
+       "id": "b",
+       "text": "In January"
+      },
+      {
+       "id": "c",
+       "text": "In June"
+      },
+      {
+       "id": "d",
+       "text": "In July"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "He says he bought it in March."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is Mr Tan writing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To report an injury"
+      },
+      {
+       "id": "b",
+       "text": "To ask about a late replacement"
+      },
+      {
+       "id": "c",
+       "text": "To request a refund"
+      },
+      {
+       "id": "d",
+       "text": "To buy another kettle"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "He filled in the form two weeks ago and has not received a replacement."
+    }
+   ]
+  },
+  {
+   "id": "toeic-mp-06",
+   "skill": "reading",
+   "title": "A new expense policy",
+   "topic": "toeic_multiple_passages",
+   "level": "C1",
+   "exams": [
+    "toeic_lr"
+   ],
+   "instructions": "Read the texts, then answer the questions.",
+   "passage": "MEMO\nTo: All employees\nFrom: Finance Department\nDate: September 2\nStarting October 1, all travel expenses must be submitted through the new online system within fourteen days of the trip. Claims submitted later will be reviewed only with written approval from a department head. Receipts for any amount over $25 must be uploaded as images. Meals are reimbursed up to $60 a day; exceptions require approval before travel.\n\nE-MAIL\nFrom: Julia Moreno, Sales\nTo: Finance Department\nSubject: Question about the new policy\nDate: September 5\nHello,\nI will be at a client conference in Lisbon from September 28 to October 3 and will return on a Friday. Under the new rules, I am not sure which system I should use for the early part of the trip, or whether the fourteen days run from the date I leave or the date I return. In addition, the conference dinner on October 1 costs about $90. Is it possible to be reimbursed for it?\nThank you,\nJulia Moreno\n\nE-MAIL\nFrom: Finance Department\nTo: Julia Moreno\nSubject: RE: Question about the new policy\nDate: September 6\nDear Ms Moreno,\nThe new system applies to expenses incurred from October 1, so the early part of your trip can still be submitted on paper. The fourteen days run from the date you return. The dinner exceeds the daily limit, so you will need approval before you travel. Please send us the invitation and a short explanation, and we will respond by September 20.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the purpose of the memo?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To reduce travel budgets"
+      },
+      {
+       "id": "b",
+       "text": "To hire an accountant"
+      },
+      {
+       "id": "c",
+       "text": "To announce a new way to submit expenses"
+      },
+      {
+       "id": "d",
+       "text": "To cancel a conference"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The memo explains the new online system for travel expenses."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "According to the memo, when are late claims reviewed?",
+     "options": [
+      {
+       "id": "a",
+       "text": "When they are under $25"
+      },
+      {
+       "id": "b",
+       "text": "When they are sent on paper"
+      },
+      {
+       "id": "c",
+       "text": "When Finance requests them"
+      },
+      {
+       "id": "d",
+       "text": "When a department head approves in writing"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Late claims need written approval from a department head."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Ms Moreno unsure about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "When the fourteen days begin"
+      },
+      {
+       "id": "b",
+       "text": "How much a hotel costs"
+      },
+      {
+       "id": "c",
+       "text": "Which airline to use"
+      },
+      {
+       "id": "d",
+       "text": "Who her manager is"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She asks whether the days run from leaving or returning."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Finance say about the early part of her trip?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It will not be reimbursed."
+      },
+      {
+       "id": "b",
+       "text": "It can be submitted on paper."
+      },
+      {
+       "id": "c",
+       "text": "It must use the new system."
+      },
+      {
+       "id": "d",
+       "text": "It needs a receipt over $90."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The new system applies only from October 1."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must Ms Moreno do to be reimbursed for the dinner?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Upload an image of the menu"
+      },
+      {
+       "id": "b",
+       "text": "Pay with a company card"
+      },
+      {
+       "id": "c",
+       "text": "Get approval before traveling"
+      },
+      {
+       "id": "d",
+       "text": "Reduce the cost to $60"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The dinner exceeds the daily limit, so approval is required before travel."
+    }
+   ]
+  }
+ ]
+}

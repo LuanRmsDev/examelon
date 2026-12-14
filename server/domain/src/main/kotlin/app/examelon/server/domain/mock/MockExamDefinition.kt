@@ -6,8 +6,11 @@ import app.examelon.shared.api.MockScore
 import app.examelon.shared.exam.ExamProfile
 import app.examelon.shared.level.SkillEstimate
 
-/** Where the questions of one task type come from: published sets of these skills and topics (and, when given, only items of these engines). */
-class TaskSource(val skills: List<ExerciseSkill>, val topics: Set<String>, val engines: Set<ExerciseEngine>? = null)
+/**
+ * Where the questions of one task type come from: published sets of these skills and topics (and, when given, only items of these engines).
+ * [taggedFor] limits it to sets that name the exam in their `exams`: shared grammar or reading content is used only where it was written for the exam.
+ */
+class TaskSource(val skills: List<ExerciseSkill>, val topics: Set<String>, val engines: Set<ExerciseEngine>? = null, val taggedFor: String? = null)
 
 /** What a finished mock test says about the learner on the exam's own scale. [overall] and [sections] are empty when a section was not taken. */
 class MockScoreReport(val scale: String, val overall: MockScore?, val sections: List<MockScore>, val notes: List<String>)
