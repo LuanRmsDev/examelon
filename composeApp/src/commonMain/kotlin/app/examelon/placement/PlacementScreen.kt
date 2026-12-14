@@ -1,10 +1,12 @@
 package app.examelon.placement
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.examelon.audio.rememberAudioPlayer
@@ -49,7 +52,9 @@ import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
 import app.examelon.ui.components.SkillChip
 import app.examelon.ui.components.SkillKind
+import app.examelon.ui.components.ThemesSideBySide
 import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -207,12 +212,7 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         skillKindOf(q.skill)?.let { SkillChip(it) }
-        val seconds = ((remainingMs + 999) / 1000).toInt()
-        Text(
-            "Time left ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}", style = Examelon.type.label,
-            color = if (seconds <= 10) c.danger else c.inkMuted,
-            modifier = Modifier.semantics { contentDescription = "$seconds seconds left" },
-        )
+        TimeLeft(((remainingMs + 999) / 1000).toInt())
     }
     ProgressTrack((state.position + 1f) / state.questions.size, c.brand, "Progress", state.position + 1, state.questions.size)
     when (q) {
@@ -310,4 +310,32 @@ private fun Result(out: PlacementResult, onFinished: () -> Unit, onOpenReview: (
         if (out.result.hasReview) PrimaryButton("See what was right and wrong", { onOpenReview(out.result.id) }, Modifier.fillMaxWidth())
         if (out.result.hasReview) ExButton("Done", onFinished, Modifier.fillMaxWidth()) else PrimaryButton("Done", onFinished, Modifier.fillMaxWidth())
     }
+}
+
+/**
+ * The question's time as a large pill. It starts green, turns amber for the last 20 seconds and red for the last 10, so a glance
+ * says how much is left without reading the number.
+ */
+@Composable
+private fun TimeLeft(seconds: Int) {
+    val c = Examelon.colors
+    val (background, text) = when {
+        seconds <= 10 -> c.dangerSoft to c.danger
+        seconds <= 20 -> c.warningSoft to c.warning
+        else -> c.brandSoft to c.onBrandSoft
+    }
+    Row(
+        Modifier.background(background, RoundedCornerShape(Radius.md)).padding(horizontal = Space.s3, vertical = Space.s1)
+            .semantics { contentDescription = "$seconds seconds left" },
+        horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Time left", style = Examelon.type.label, color = text)
+        Text("${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}", style = Examelon.type.scoreM, color = text)
+    }
+}
+
+@Preview
+@Composable
+private fun TimeLeftPreview() = ThemesSideBySide {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) { listOf(45, 18, 7).forEach { TimeLeft(it) } }
 }
