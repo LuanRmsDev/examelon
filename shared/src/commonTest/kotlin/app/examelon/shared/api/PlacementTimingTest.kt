@@ -24,8 +24,8 @@ class PlacementTimingTest {
 
     @Test
     fun theWholeTestFitsInAboutThirtyFiveMinutesAtMost() {
-        // 8 grammar, 8 vocabulary, 8 reading, 16 listening, 8 speaking: the longest the test can take.
-        val worst = 8 * 30 + 8 * 30 + 8 * 60 + 16 * 50 + 8 * PlacementTiming.SPEAKING_SEC
+        // 8 grammar, 8 vocabulary, 8 reading, 16 listening, 4 speaking: the longest the test can take.
+        val worst = 8 * 30 + 8 * 30 + 8 * 60 + 16 * 50 + 4 * PlacementTiming.SPEAKING_SEC
         assertTrue(worst <= 36 * 60, "worst case is $worst seconds")
     }
 }

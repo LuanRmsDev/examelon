@@ -132,7 +132,7 @@ class PlacementTest {
     private fun clipNumber(url: String?) = url!!.substringAfterLast("clip-").toInt()
 
     @Test
-    fun halfOfTheListeningAndHalfOfTheSpeakingAreGeneratedVoices() {
+    fun halfOfTheListeningIsGeneratedVoicesAndTheSpeakingAllIs() {
         // Listening sets with eight items (four of each voice), so the test has a real choice to make.
         for (level in listOf("A2", "B1", "B2", "C1")) exerciseRepo.saveSet(StoredSet(
             "listening-$level", ExerciseSkill.LISTEN_WRITE, "Listening $level", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
@@ -148,11 +148,9 @@ class PlacementTest {
                 assertEquals(2, part.set.items.count { clipNumber(it.audioUrl) % 2 == 0 }, "two generated voices and two real ones in a block")
             }
             val spoken = sessionsRepo.speaking("u$seed", session.id)
-            assertEquals(8, spoken.size)
-            spoken.groupBy { it.level }.values.forEach { two ->
-                assertEquals(1, two.count { voiceCatalog[it.clipId]!!.synthetic }, "one of each in a level: ${two.map { it.clipId }}")
-            }
-            assertEquals(4, spoken.count { voiceCatalog[it.clipId]!!.synthetic })
+            assertEquals(4, spoken.size)
+            assertEquals(listOf("A2", "B1", "B2", "C1"), spoken.map { it.level }, "one per level")
+            assertTrue(spoken.all { voiceCatalog[it.clipId]!!.synthetic }, "every speaking question is a generated voice: ${spoken.map { it.clipId }}")
         }
     }
 
@@ -187,8 +185,8 @@ class PlacementTest {
     @Test
     fun withoutGeneratedVoicesTheTestUsesTheRealOnesAndIsStillWhole() {
         content()
-        val session = speakingPlacement.start("u1") // every clip is a real person
-        assertEquals(8, session.speaking.size)
+        val session = speakingPlacement.start("u1") // every clip is a real person: the speaking questions use them rather than none
+        assertEquals(4, session.speaking.size)
         assertEquals(16, session.parts.filter { it.skill == "listening" }.sumOf { it.set.items.size })
     }
 
@@ -232,15 +230,15 @@ class PlacementTest {
     fun theTestAsksSpeakingEasyToHardAndNeverMoreThanFiftyQuestions() {
         content()
         val session = speakingPlacement.start("u1")
-        assertEquals(8, session.speaking.size)
-        assertEquals(48, session.parts.sumOf { it.set.items.size } + session.speaking.size)
+        assertEquals(4, session.speaking.size)
+        assertEquals(44, session.parts.sumOf { it.set.items.size } + session.speaking.size)
         assertTrue(session.parts.sumOf { it.set.items.size } + session.speaking.size <= 50)
         // the recorded sentences are never sent, only the audio
         assertFalse("word" in json.encodeToString(session))
         val slots = sessionsRepo.speaking("u1", session.id)
-        assertEquals(listOf("A2", "A2", "B1", "B1", "B2", "B2", "C1", "C1"), slots.map { it.level })
+        assertEquals(listOf("A2", "B1", "B2", "C1"), slots.map { it.level })
         val words = slots.map { sentences.indexOf(catalog[it.clipId]!!.text) }
-        words.chunked(2).zipWithNext().forEach { (easier, harder) -> assertTrue(easier.max() < harder.min(), "harder sentences come later: $words") }
+        assertEquals(words.sorted(), words, "harder sentences come later: $words")
     }
 
     @Test
@@ -266,7 +264,7 @@ class PlacementTest {
             assertTrue(out.result.skills.first { it.skill == skill }.cefr in setOf("B2", "C1", "C2"), "all eight said back right and smoothly: $skill")
         }
         assertEquals(6, out.result.skills.size, "grammar, vocabulary, reading, listening, fluency and pronunciation")
-        assertEquals(session.parts.sumOf { it.set.items.size } + 8, out.total)
+        assertEquals(session.parts.sumOf { it.set.items.size } + 4, out.total)
         val spoken = results.review("u1", out.result.id).questions.filter { it.skill == "speaking" }.map { it.speaking!! }
         assertTrue(spoken.all { it.recorded && it.pronunciation == 100 && it.fluency == 100 }, spoken.toString())
     }
@@ -291,7 +289,7 @@ class PlacementTest {
         val out = speakingPlacement.submit("u1", session.id, PlacementSubmit(answers(session, "B1")))
         assertFalse(out.result.skills.any { it.skill in setOf("speaking", "fluency", "pronunciation") })
         val review = results.review("u1", out.result.id)
-        assertEquals(session.parts.sumOf { it.set.items.size } + 8, review.questions.size)
+        assertEquals(session.parts.sumOf { it.set.items.size } + 4, review.questions.size)
         assertTrue(review.questions.filter { it.skill == "speaking" }.none { it.speaking!!.recorded })
     }
 
