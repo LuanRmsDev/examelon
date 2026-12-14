@@ -47,20 +47,32 @@ class MockTestServiceTest {
     private val results = ResultsService(JdbcResultsRepository(db), { clock.instant() })
     private var ids = 0
     private fun service(partial: Boolean = true) = MockTestService(
-        exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "mock-${ids++}" }, allowPartial = partial,
+        exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), JdbcMockRepository(db), results, plans, null, clock, Random(3), { "mock-${ids++}" }, allowPartial = partial, listening = listeningRepo, cdnBaseUrl = "https://cdn.test",
     )
 
-    private fun item(n: Int, audio: String? = null) = ItemFields("q$n", ExerciseEngine.MULTIPLE_CHOICE, "Question $n?", listOf(ChoiceOption("a", "wrong"), ChoiceOption("b", "right")), key = AnswerKey(correct = listOf("b")), explanation = "SECRET", audioClipId = audio)
+    private fun item(n: Int) = ItemFields("q$n", ExerciseEngine.MULTIPLE_CHOICE, "Question $n?", listOf(ChoiceOption("a", "wrong"), ChoiceOption("b", "right")), key = AnswerKey(correct = listOf("b")), explanation = "SECRET")
 
     private fun content() {
+        recordings()
         val topics = mapOf(
             ExerciseSkill.READING to listOf("complete_words", "notices_and_ads", "academic_texts"),
             ExerciseSkill.WRITING to listOf("academic_discussion"),
-            ExerciseSkill.LISTEN_WRITE to listOf("choose_response", "listen_conversation"),
         )
         for ((skill, list) in topics) for (topic in list) for (level in listOf("A2", "B1", "B2", "C1")) for (n in 1..6) exerciseRepo.saveSet(
-            StoredSet("$topic-$level-$n", skill, "T", topic, level, listOf("toefl_ibt"), "Read.", if (skill == ExerciseSkill.READING) "A passage." else null, null, (1..8).map { item(it, if (skill == ExerciseSkill.LISTEN_WRITE) "clip-$it" else null) }, "published"),
+            StoredSet("$topic-$level-$n", skill, "T", topic, level, listOf("toefl_ibt"), "Read.", if (skill == ExerciseSkill.READING) "A passage." else null, null, (1..8).map(::item), "published"),
         )
+    }
+
+    private val listeningRepo = app.examelon.server.data.jdbc.JdbcListeningRepository(db)
+
+    private fun recordings() {
+        for (task in listOf("toefl_choose_response", "toefl_conversation", "toefl_announcement", "toefl_talk")) for (level in listOf("A2", "B1", "B2", "C1")) for (n in 1..6) {
+            val id = "$task-$level-$n"
+            listeningRepo.savePassage(app.examelon.server.domain.listening.StoredPassage(id, task, "R $id", "US", level, emptyList(),
+                listOf(app.examelon.shared.api.TranscriptSegment(0, 1000, "SECRET TRANSCRIPT")), "audio/$id.m4a", 1000, "published"))
+            for (q in 1..3) listeningRepo.saveQuestion(app.examelon.server.domain.listening.StoredQuestion("$id-$q", id, q, app.examelon.shared.api.ListeningEngine.MULTIPLE_CHOICE,
+                "Question $q?", listOf(ChoiceOption("a", "wrong"), ChoiceOption("b", "right")), emptyList(), 1, AnswerKey(correct = listOf("b")), "SECRET", null, 1))
+        }
     }
 
     private fun answerAll(parts: List<app.examelon.shared.api.PlacementPart>, right: Boolean) = MockSubmit(
@@ -91,6 +103,12 @@ class MockTestServiceTest {
         assertTrue(reading.parts.all { it.task.isNotBlank() })
         // Asking again hands out the same stage: an app that lost its place can carry on.
         assertEquals(reading.parts.map { it.set.summary.id }, s.startSection("u1", session.id, 0).parts.map { it.set.summary.id })
+        // Listening: the recording's audio comes with every question, once, and the transcript does not come at all.
+        s.submit("u1", session.id, 0, MockSubmit(emptyList())).next!!.let { s.submit("u1", session.id, 0, MockSubmit(emptyList())) }
+        val listeningStart = s.startSection("u1", session.id, 1)
+        assertTrue(listeningStart.parts.flatMap { it.set.items }.all { it.audioUrl?.startsWith("https://cdn.test/audio/") == true })
+        assertTrue(listeningStart.parts.all { it.set.passage == null })
+        assertEquals(1, session.sections[1].audioPlays)
     } }
 
     @Test

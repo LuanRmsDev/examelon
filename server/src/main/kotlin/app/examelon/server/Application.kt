@@ -229,7 +229,7 @@ fun Application.module(
                 mockRoutes(
                     MockTestService(
                         exercises, exerciseService, mockSessions, resultsService, planService, usageService, clips = clips, speech = listenRepeatService,
-                        speaking = speaking?.let { SpeakingService(it, transcriber, limits.scoringSlots, recordAttempts = recordAttempts) }, allowPartial = mockPartial,
+                        speaking = speaking?.let { SpeakingService(it, transcriber, limits.scoringSlots, recordAttempts = recordAttempts) }, allowPartial = mockPartial, listening = listening, cdnBaseUrl = cdnBaseUrl,
                     ),
                     limits,
                 )

@@ -11,6 +11,7 @@ import app.examelon.server.domain.exercises.SetRow
 import app.examelon.server.domain.exercises.StoredSet
 import app.examelon.server.domain.limits.Metrics
 import app.examelon.server.domain.limits.UsageService
+import app.examelon.server.domain.listening.ListeningRepository
 import app.examelon.server.domain.listenrepeat.ClipCatalog
 import app.examelon.server.domain.listenrepeat.ListenRepeatService
 import app.examelon.server.domain.listenrepeat.WavAudio
@@ -83,12 +84,16 @@ class MockTestService(
     private val speech: ListenRepeatService? = null,
     private val speaking: SpeakingService? = null,
     private val allowPartial: Boolean = false,
+    /** The long recordings (conversations, talks) of the listening feature, and where their audio is served from. */
+    private val listening: ListeningRepository? = null,
+    cdnBaseUrl: String? = null,
 ) {
+    private val audioBase = cdnBaseUrl?.trimEnd('/')
     private val profiles = listOf(ToeflIbt.profile).associateBy { it.code }
 
     /** The exams on offer, each with what is missing when it cannot be built yet. */
     suspend fun exams(): MockExamList {
-        val rows = exerciseRepository.publishedRows(ExerciseSkill.entries)
+        val rows = allRows()
         return MockExamList(profiles.values.map { p ->
             val missing = missing(p, rows)
             MockExam(p.code, p.title, p.totalSeconds, p.sections.map(::info), available = missing.isEmpty() || allowPartial,
@@ -98,7 +103,7 @@ class MockTestService(
 
     suspend fun start(userId: String, examCode: String): MockSession {
         val profile = profiles[examCode] ?: throw NotFound("There is no mock test for that exam.")
-        val rows = exerciseRepository.publishedRows(ExerciseSkill.entries)
+        val rows = allRows()
         if (missing(profile, rows).isNotEmpty() && !allowPartial) throw Unavailable("This mock test is not ready yet.")
         // Counted when it starts, like the placement test; nothing is built until each section is started, so nothing can fail after this.
         usage?.consume(userId, Metrics.TEST)
@@ -157,12 +162,12 @@ class MockTestService(
         val scored = ArrayList<ScoredItem>()
         val review = ArrayList<ReviewQuestion>()
         state.parts.forEachIndexed { pi, part ->
-            val stored = exerciseRepository.set(part.setId) ?: throw ServerProblem("This test could not be scored. Try again later.")
+            val stored = loadSet(part.setId) ?: throw ServerProblem("This test could not be scored. Try again later.")
             for (itemId in part.itemIds) {
                 val item = stored.items.firstOrNull { it.id == itemId } ?: throw ServerProblem("This test could not be scored. Try again later.")
                 val r = exercises.scoreItem(item, given[pi to itemId].orEmpty())
                 scored += ScoredItem(section.skill, part.level, r.earned, r.max)
-                review += ReviewQuestion(section.skill, part.level, stored.instructions, stored.passage, item = exercises.shown(item), review = r, earned = r.earned, max = r.max)
+                review += ReviewQuestion(section.skill, part.level, stored.instructions, stored.passage ?: transcriptOf(part.setId), item = exercises.shown(item), review = r, earned = r.earned, max = r.max)
             }
         }
         val all = state.scored + scored
@@ -290,7 +295,7 @@ class MockTestService(
             firstStage <= EASY_AT -> EASY
             else -> MIDDLE
         }
-        val rows = exerciseRepository.publishedRows(ExerciseSkill.entries)
+        val rows = allRows()
         val used = HashSet<String>()
         val parts = ArrayList<IssuedPart>()
         val shown = ArrayList<PlacementPart>()
@@ -298,7 +303,7 @@ class MockTestService(
             val source = sourceOf(task) ?: continue
             val share = if (!section.adaptive) task.items else if (stage == 1) ceil(task.items / 2.0).toInt() else task.items - ceil(task.items / 2.0).toInt()
             for ((set, items) in pick(rows, source, share, levels, used)) {
-                val view = exercises.shown(set)
+                val view = view(set)
                 val ids = items.map { it.id }.toSet()
                 shown += PlacementPart(section.skill, view.copy(items = view.items.filter { it.id in ids }), task.label)
                 parts += IssuedPart(section.skill, set.level, set.id, view.items.filter { it.id in ids }.map { it.id })
@@ -321,7 +326,7 @@ class MockTestService(
         used += chosen.map { it.id }
         var left = share
         val out = ArrayList<Pair<StoredSet, List<ItemFields>>>()
-        for (set in exerciseRepository.sets(chosen.map { it.id }).filter { it.status == "published" }) {
+        for (set in loadSets(chosen.map { it.id }).filter { it.status == "published" }) {
             if (left <= 0) break
             val items = set.items.filter { source.engines == null || it.engine in source.engines }.take(left)
             if (items.isNotEmpty()) { out += set to items; left -= items.size }
@@ -358,8 +363,8 @@ class MockTestService(
 
     private suspend fun handOut(section: ExamSection, index: Int, state: SectionState): MockSectionStart {
         val parts = state.parts.map { part ->
-            val stored = exerciseRepository.set(part.setId) ?: throw ServerProblem("This section could not be built. Try again later.")
-            val view = exercises.shown(stored)
+            val stored = loadSet(part.setId) ?: throw ServerProblem("This section could not be built. Try again later.")
+            val view = view(stored)
             val taskLabel = section.tasks.firstOrNull { sourceOf(it)?.let { s -> stored.skill in s.skills && stored.topic in s.topics } == true }?.label.orEmpty()
             PlacementPart(section.skill, view.copy(items = view.items.filter { it.id in part.itemIds }), taskLabel)
         }
@@ -370,6 +375,47 @@ class MockTestService(
             } else MockSpeakingItem(i, INTERVIEW, speaking?.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0)?.prompts?.firstOrNull { it.id == slot.ref }?.text, seconds = INTERVIEW_SECONDS)
         }
         return MockSectionStart(index, state.stage, if (section.adaptive) 2 else 1, state.startedAt!!, state.endsAt!!, parts, items)
+    }
+
+    // ---- content sources
+
+    /** Every published set the exam may draw from: practice sets and the listening recordings, both as rows. */
+    private fun allRows(): List<SetRow> {
+        val sets = exerciseRepository.publishedRows(ExerciseSkill.entries)
+        val repo = listening ?: return sets
+        val counts = repo.allPassages().filter { it.status == "published" && it.taskType in LISTENING_TASKS }
+        if (counts.isEmpty()) return sets
+        val questions = repo.questionsOf(counts.map { it.id }).groupingBy { it.passageId }.eachCount()
+        return sets + counts.map { SetRow(it.id, ExerciseSkill.LISTEN_WRITE, it.title, it.taskType, it.cefrLevel, listOf(ToeflIbt.CODE), false, null, questions[it.id] ?: 0, "published") }
+    }
+
+    private fun loadSet(id: String): StoredSet? = exerciseRepository.set(id) ?: passageSet(id)
+
+    private fun loadSets(ids: List<String>): List<StoredSet> {
+        val found = exerciseRepository.sets(ids)
+        val have = found.map { it.id }.toSet()
+        return found + ids.filter { it !in have }.mapNotNull(::passageSet)
+    }
+
+    /** A recording with its questions as a set, so the same scorer and the same learner view serve both. The transcript is not in it. */
+    private fun passageSet(id: String): StoredSet? {
+        val repo = listening ?: return null
+        val p = repo.passage(id)?.takeIf { it.status == "published" } ?: return null
+        val items = repo.questionsOf(listOf(id)).sortedBy { it.order }.map { q ->
+            ItemFields(q.id, ExerciseEngine.valueOf(q.engine.name), q.prompt, q.options, q.slotLabels, q.selectCount, q.maxScore, key = q.key, explanation = q.explanation)
+        }
+        return StoredSet(p.id, ExerciseSkill.LISTEN_WRITE, p.title, p.taskType, p.cefrLevel, listOf(ToeflIbt.CODE), "Listen, then answer. You hear the recording once.", null, null, items, "published")
+    }
+
+    private fun transcriptOf(id: String): String? =
+        listening?.passage(id)?.transcript?.joinToString("\n") { l -> if (l.speaker != null && l.speaker != "Speaker") "${l.speaker}: ${l.text}" else l.text }
+
+    /** What the learner is shown: the set without keys, and for a recording, the audio on every question. */
+    private fun view(set: StoredSet): app.examelon.shared.api.ExerciseSet {
+        val view = exercises.shown(set)
+        val recording = listening?.passage(set.id)?.takeIf { it.status == "published" } ?: return view
+        val url = "${audioBase ?: ""}/${recording.audioKey}"
+        return view.copy(items = view.items.map { it.copy(audioUrl = url) })
     }
 
     // ---- state
@@ -442,6 +488,7 @@ class MockTestService(
         val BREAKS: Duration = Duration.ofMinutes(30)
         val KEEP: Duration = Duration.ofDays(2)
         val MAX_OPEN: Duration = Duration.ofHours(6)
+        val LISTENING_TASKS = setOf("toefl_choose_response", "toefl_conversation", "toefl_announcement", "toefl_talk")
 
         /** Where each task of TOEFL iBT gets its questions from. A task with no content here is reported as missing. */
         val SOURCES: Map<String, Source> = mapOf(
@@ -451,10 +498,10 @@ class MockTestService(
             "build_sentence" to Source(listOf(ExerciseSkill.GRAMMAR), setOf("build_sentence"), setOf(ExerciseEngine.ORDERING)),
             "write_email" to Source(listOf(ExerciseSkill.READ_WRITE), setOf("email_to_friend")),
             "write_discussion" to Source(listOf(ExerciseSkill.WRITING), setOf("academic_discussion")),
-            "choose_response" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("choose_response"), setOf(ExerciseEngine.MULTIPLE_CHOICE)),
-            "listen_conversation" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("listen_conversation"), setOf(ExerciseEngine.MULTIPLE_CHOICE)),
-            "listen_announcement" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("listen_announcement"), setOf(ExerciseEngine.MULTIPLE_CHOICE)),
-            "listen_talk" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("listen_talk"), setOf(ExerciseEngine.MULTIPLE_CHOICE)),
+            "choose_response" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toefl_choose_response")),
+            "listen_conversation" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toefl_conversation")),
+            "listen_announcement" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toefl_announcement")),
+            "listen_talk" to Source(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toefl_talk")),
         )
     }
 }
