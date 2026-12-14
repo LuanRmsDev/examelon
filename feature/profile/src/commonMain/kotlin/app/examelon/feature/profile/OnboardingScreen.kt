@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -100,11 +103,15 @@ fun OnboardingScreen(
     }
 }
 
-/** Every country, with a search on top: the list is long, so a few letters of the name find it. */
+/**
+ * Every country, with a search on top. The list scrolls inside its own frame, so the button below stays within reach however long it is,
+ * and the country already chosen comes first so the learner sees it.
+ */
 @Composable
 private fun CountryChoices(selected: String?, onChoose: (String) -> Unit) {
     var query by remember { mutableStateOf("") }
-    val shown = ProfileOptions.search(ProfileOptions.countries, query)
+    val found = ProfileOptions.search(ProfileOptions.countries, query)
+    val shown = if (query.isBlank() && selected != null) found.filter { it.code == selected } + found.filter { it.code != selected } else found
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         ExTextField(query, { query = it }, "Search countries", Modifier.fillMaxWidth())
         if (shown.isEmpty()) {
@@ -112,7 +119,7 @@ private fun CountryChoices(selected: String?, onChoose: (String) -> Unit) {
             // "Another country" stays one tap away whatever was typed.
             Choices(ProfileOptions.countries.filter { it.code == ProfileOptions.OTHER_COUNTRY }, setOf(selected), onChoose)
         } else {
-            Choices(shown, setOf(selected), onChoose)
+            Column(Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState())) { Choices(shown, setOf(selected), onChoose) }
         }
     }
 }
