@@ -46,6 +46,12 @@ interface ExerciseRepository {
     /** The published sets without items, for one skill, in id order. */
     fun publishedRows(skill: ExerciseSkill): List<SetRow>
 
+    /** The published sets without items of several skills, in one read (the database is remote, so each read costs time). */
+    fun publishedRows(skills: List<ExerciseSkill>): List<SetRow> = skills.flatMap(::publishedRows)
+
+    /** Several sets with their items, in one read. Ids that do not exist are left out; the order is not promised. */
+    fun sets(ids: List<String>): List<StoredSet> = ids.mapNotNull(::set)
+
     /** Every set whatever its status, without items, for the dashboard. */
     fun allRows(): List<SetRow>
     fun set(id: String): StoredSet?

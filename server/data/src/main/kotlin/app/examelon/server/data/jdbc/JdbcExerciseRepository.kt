@@ -20,6 +20,24 @@ class JdbcExerciseRepository(private val dataSource: DataSource) : ExerciseRepos
 
     override fun publishedRows(skill: ExerciseSkill): List<SetRow> = rows("WHERE status = 'published' AND skill = ?") { it.setString(1, skill.wire) }
 
+    override fun publishedRows(skills: List<ExerciseSkill>): List<SetRow> {
+        if (skills.isEmpty()) return emptyList()
+        return rows("WHERE status = 'published' AND skill IN (${placeholders(skills.size)})") { st -> skills.forEachIndexed { i, k -> st.setString(i + 1, k.wire) } }
+    }
+
+    override fun sets(ids: List<String>): List<StoredSet> {
+        if (ids.isEmpty()) return emptyList()
+        return dataSource.connection.use { conn ->
+            conn.prepareStatement("SELECT id, skill, title, topic, level, exams, instructions, passage, time_limit_sec, items, status FROM exercise_sets WHERE id IN (${placeholders(ids.size)})").use { st ->
+                ids.forEachIndexed { i, id -> st.setString(i + 1, id) }
+                st.executeQuery().use { rs -> buildList { while (rs.next()) add(stored(rs)) } }
+            }
+        }
+    }
+
+    /** `?, ?, ?`: the number comes from the code, the values are always bound. */
+    private fun placeholders(n: Int) = List(n) { "?" }.joinToString(", ")
+
     override fun allRows(): List<SetRow> = rows("") {}
 
     private fun rows(where: String, bind: (java.sql.PreparedStatement) -> Unit): List<SetRow> = dataSource.connection.use { conn ->

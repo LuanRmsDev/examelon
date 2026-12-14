@@ -166,13 +166,20 @@ class PlacementTest {
             (1..8).map { item(it, "clip-${2 * it - 1}") }, "published",
         ))
         content(listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING))
-        var reads = 0
+        var reads = 0       // trips to the database
+        var setsRead = 0    // sets that came back
         val counting = object : app.examelon.server.domain.exercises.ExerciseRepository by exerciseRepo {
-            override fun set(id: String): StoredSet? { reads++; return exerciseRepo.set(id) }
+            override fun set(id: String): StoredSet? { reads++; setsRead++; return exerciseRepo.set(id) }
+            override fun sets(ids: List<String>): List<StoredSet> { reads++; return exerciseRepo.sets(ids).also { setsRead += it.size } }
+            override fun publishedRows(skill: ExerciseSkill) = run { reads++; exerciseRepo.publishedRows(skill) }
+            override fun publishedRows(skills: List<ExerciseSkill>) = run { reads++; exerciseRepo.publishedRows(skills) }
         }
         val service = PlacementService(counting, exerciseService, sessionsRepo, results, planService, usage, clock, Random(5), { "count-${ids++}" }, voiceCatalog, voiceSpeech)
         val session = service.start("u1")
-        assertTrue(reads <= 16, "read $reads sets to build one test")
+        // The database is remote, so what counts is the trips: the rows of every skill, then every set that may be used, together.
+        assertTrue(reads <= 2, "$reads trips to the database to build one test")
+        // At most 4 tries per level for listening (16) plus the one set of each other block (12); the catalogue has 240.
+        assertTrue(setsRead <= 28, "read $setsRead sets to build one test")
         // no set could give both voices, so the test uses what it has and is still whole
         session.parts.filter { it.skill == "listening" }.forEach { assertEquals(4, it.set.items.size) }
     }
