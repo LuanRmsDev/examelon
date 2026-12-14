@@ -8,7 +8,7 @@ import app.examelon.shared.api.ClipListResponse
 import app.examelon.shared.api.ClipSummary
 import app.examelon.shared.api.FilterOptions
 import app.examelon.storage.KeyValueStore
-import io.ktor.client.call.body
+import app.examelon.core.read
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.parameter
 import io.ktor.client.request.setBody
@@ -51,7 +51,7 @@ class ListenRepeatApi(
     override suspend fun filterOptions(): FilterOptions {
         cached<FilterOptions>(FILTERS_KEY, maxAgeMs = FILTERS_TTL_MS)?.let { return it }
         return try {
-            api.get("/v1/listen-repeat/filters", auth = false).body<FilterOptions>().also { remember(FILTERS_KEY, it) }
+            api.get("/v1/listen-repeat/filters", auth = false).read<FilterOptions>().also { remember(FILTERS_KEY, it) }
         } catch (e: ApiException) {
             cached<FilterOptions>(FILTERS_KEY, maxAgeMs = null) ?: throw e
         }
@@ -77,7 +77,7 @@ class ListenRepeatApi(
                 parameter("limit", limit)
                 parameter("offset", offset)
                 seed?.let { parameter("seed", it) }
-            }.body<ClipListResponse>().also { if (seed == null) remember(key, it) }
+            }.read<ClipListResponse>().also { if (seed == null) remember(key, it) }
         } catch (e: ApiException) {
             if (seed == null) cached<ClipListResponse>(key, maxAgeMs = null) ?: throw e else throw e
         }
@@ -112,6 +112,6 @@ class ListenRepeatApi(
                 socketTimeoutMillis = 60_000
                 requestTimeoutMillis = 75_000
             }
-        }.body()
+        }.read()
     }
 }

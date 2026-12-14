@@ -35,7 +35,9 @@ class PlacementViewModel(
             PlacementIntent.Start -> start()
             PlacementIntent.Retry -> when (_state.value.step) {
                 PlacementStep.SUBMIT_FAILED -> submit()
-                else -> start()
+                PlacementStep.INTRO, PlacementStep.START_FAILED -> start()
+                // A state the screen reports as broken: begin again from the introduction, with nothing carried over.
+                else -> { job?.cancel(); uploads.clear(); _state.value = PlacementState(); start() }
             }
             is PlacementIntent.Choose -> answer(intent.part, intent.item.id) { ExerciseAnswers.choose(intent.item, it, intent.optionId) }
             is PlacementIntent.SetSlot -> answer(intent.part, intent.item.id) { ExerciseAnswers.setSlot(intent.item, it, intent.slot, intent.text) }
@@ -59,11 +61,19 @@ class PlacementViewModel(
                 val session = backend.start()
                 startedAt = now()
                 val first = PlacementState(step = PlacementStep.PLAYING, session = session)
-                _state.update { first.copy(deadlineMs = startedAt + (first.current?.seconds ?: 0) * 1000L) }
+                // A test with nothing to ask cannot be played: say so instead of showing an empty screen.
+                if (first.current == null) {
+                    _state.update { it.copy(step = PlacementStep.START_FAILED, message = EMPTY) }
+                } else {
+                    _state.update { first.copy(deadlineMs = startedAt + first.current!!.seconds * 1000L) }
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {
                 _state.update { it.copy(step = PlacementStep.START_FAILED, message = e.message) }
+            } catch (e: Exception) {
+                // An answer the app cannot read must not leave the screen loading for ever.
+                _state.update { it.copy(step = PlacementStep.START_FAILED, message = UNEXPECTED) }
             }
         }
     }
@@ -99,6 +109,8 @@ class PlacementViewModel(
                 throw e
             } catch (e: ApiException) {
                 _state.update { it.copy(speak = it.speak + (index to SpeakStatus.FAILED), speakMessage = e.message) }
+            } catch (e: Exception) {
+                _state.update { it.copy(speak = it.speak + (index to SpeakStatus.FAILED), speakMessage = UNEXPECTED) }
             }
         }
     }
@@ -124,7 +136,14 @@ class PlacementViewModel(
             } catch (e: ApiException) {
                 // The answers stay, so the learner can send them again.
                 _state.update { it.copy(step = PlacementStep.SUBMIT_FAILED, message = e.message) }
+            } catch (e: Exception) {
+                _state.update { it.copy(step = PlacementStep.SUBMIT_FAILED, message = UNEXPECTED) }
             }
         }
+    }
+
+    private companion object {
+        const val UNEXPECTED = "Something went wrong with the test. Try again."
+        const val EMPTY = "The test has no questions yet. Try again in a little while."
     }
 }

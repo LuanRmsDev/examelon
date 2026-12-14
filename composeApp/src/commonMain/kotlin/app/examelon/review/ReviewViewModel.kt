@@ -36,6 +36,8 @@ class ReviewViewModel(private val resultId: String, private val backend: ReviewB
                 throw e
             } catch (e: ApiException) {
                 _state.update { it.copy(loading = false, error = e.message ?: "We could not load this test.") }
+            } catch (e: Exception) {
+                _state.update { it.copy(loading = false, error = "We could not load this test. Try again.") }
             }
         }
     }
