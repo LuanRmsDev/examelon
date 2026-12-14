@@ -23,7 +23,7 @@ h2 = "2.5.252"
 swagger-ui = "5.36.0"
 
 android-compileSdk = "37"
-android-targetSdk = "36"
+android-targetSdk = "37"
 android-minSdk = "26"
 
 [libraries]
