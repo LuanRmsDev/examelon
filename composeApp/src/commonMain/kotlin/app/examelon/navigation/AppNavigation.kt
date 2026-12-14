@@ -1,6 +1,7 @@
 
 package app.examelon.navigation
 
+import app.examelon.core.AppConfig
 import app.examelon.domain.auth.Account
 import app.examelon.domain.billing.NoPurchases
 import app.examelon.domain.billing.Purchases
@@ -62,6 +63,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavBackStackEntry
@@ -151,6 +153,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             })
         }
         tab<ProfileRoute>(nav, Tab.Profile) {
+            val uriHandler = LocalUriHandler.current
             ProfileScreen(
                 account = account,
                 details = YourDetails.of(profile.profile),
@@ -158,7 +161,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 themeMode = settings.themeMode,
                 onThemeChange = { actions.onSettings(SettingsIntent.ChooseTheme(it)) },
                 onOpenPracticeSettings = { nav.navigate(PracticeSettingsRoute) },
-                onOpenLegal = { nav.comingSoon(it) },
+                onOpenLegal = { label -> legalUrl(label)?.let(uriHandler::openUri) ?: nav.comingSoon(label) },
                 plan = plan,
                 onRetryPlan = actions.onRetryPlan,
                 onShown = actions.onRefreshAccount,
@@ -253,6 +256,13 @@ internal fun NavHostController.openTabRoute(route: Any) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/** The web page behind a row of Profile > Legal, or null while that document has no page yet. */
+private fun legalUrl(label: String): String? = when (label) {
+    "Terms of Service" -> AppConfig.TERMS_URL
+    "Privacy Policy" -> AppConfig.PRIVACY_URL
+    else -> null
 }
 
 private fun NavHostController.comingSoon(name: String) = navigate(ComingSoonRoute(name))
