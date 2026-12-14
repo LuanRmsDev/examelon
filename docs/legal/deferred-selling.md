@@ -1,23 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Prices, renewal, cancellation and refunds for Examelon Premium.">
-<title>Subscription Terms · Examelon</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/legal/legal.css">
-</head>
-<body>
-<header class="site"><div>
-<a href="/" aria-label="Examelon home"><img class="light" src="/logo.svg" alt="Examelon"><img class="dark" src="/logo-dark.svg" alt=""></a>
-<details class="menu"><summary>All legal pages</summary><nav aria-label="Legal pages"><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/subscriptions" aria-current="page">Subscriptions</a><a href="/legal/delete-account">Delete account</a><a href="/legal/disclaimer">Exams & scores</a><a href="/legal/storage">Cookies & storage</a><a href="/legal/acceptable-use">Acceptable use</a><a href="/legal/copyright">Copyright</a><a href="/legal/accessibility">Accessibility</a></nav></details>
-</div></header>
-<main>
-<h1>Subscription Terms</h1>
-<p class="meta">Last updated: 14 December 2026</p>
+# Selling Premium: legal text to bring back
 
+Subscriptions are **not on sale**, so the Subscription Terms page and every payment mention were removed from the public legal pages on 2026-12-14 (a policy must describe what really happens). **Before the first paid sale, put all of this back**, then re-read [laws.md](laws.md) (consumer, auto-renewal, tax sections) and [store-policies.md](store-policies.md) (subscription rules). Also: ask a lawyer to review it, ask an accountant about invoices and VAT, and decide the open question of a merchant of record for web sales.
+
+## 1. Restore, in order
+
+1. **Page** `composeApp/src/wasmJsMain/resources/legal/subscriptions.html`: recreate from section 2 below (same layout as the other pages). Add `subscriptions` to the menu list in every page's `<details class="menu">`, and add a line to `legal/index.html`.
+2. **Terms of Service** (`terms.html`): add back section 8 "Paid plans" (section 3 below), and renumber the sections after it. Re-add "and, if you buy Premium, the Subscription Terms" to section 1; in section 3 mention that Premium removes limits and ads and that paid-for periods are protected; in section 8 (availability) the refund of any prepaid period; in section 9 (suspension) the refund for an account closed through no fault of the user; in the changes section the right to cancel Premium for a refund of the unused period.
+3. **Delete account page**: add back section 4 below ("Before you delete: subscriptions").
+4. **Privacy Policy**: add the three rows in section 5 below (processors, payment events retention, records kept by law), and reword the Plan row to "You subscribe, or we grant it".
+5. **App:** add a "Subscription terms" row to Profile > Legal (`ProfileScreen.kt`) and its URL in `legalUrl` (`AppNavigation.kt`). The paywall must show the same terms, a link to Terms and Privacy, and Restore Purchases (Apple 3.1.2).
+6. **Stores:** Data safety "Purchase history", App Privacy "Purchases", and the paid-app trader details. Update `PrivacyInfo.xcprivacy` if needed.
+7. Run `tools/check-legal-placeholders.sh --pages-only`.
+
+## 2. Subscription Terms page (body)
+
+```html
 <p class="note">Premium is not on sale yet. These terms apply from the day it is.</p>
 <h2>What Premium is</h2>
 <p>Examelon Premium is an auto-renewing subscription. It removes ads and the free plan's daily limits on practice and tests, and lets you retake the placement test. It is available per month or per year [[FILL: confirm plans and prices; the price shown by the store or checkout before you pay is the price you pay, taxes included where the law requires]].</p>
@@ -54,8 +51,26 @@
 
 <h2>If your Premium ends</h2>
 <p>You move to the free plan. Your account, level, results and reviews stay, and the free plan's limits and ads return.</p>
+```
 
-</main>
-<footer class="site"><div>Examelon is operated by [[FILL: legal name of the operator]]. Questions: <a href="mailto:support@examelon.app">support@examelon.app</a> · Privacy: <a href="mailto:privacy@examelon.app">privacy@examelon.app</a></div></footer>
-</body>
-</html>
+## 3. Terms of Service, "Paid plans" section
+
+```html
+<h2>8. Paid plans</h2>
+<p>Premium is a paid subscription sold through Google Play, the Apple App Store or our website. Prices, billing, renewal, cancellation and refunds are in the <a href="/legal/subscriptions">Subscription Terms</a>.</p>
+```
+
+## 4. Delete account page, subscriptions section
+
+```html
+<h2>Before you delete: subscriptions</h2>
+<p>Deleting the account does <strong>not</strong> cancel a Premium subscription bought through Google Play or the Apple App Store. Cancel it there first (see <a href="/legal/subscriptions">Subscription Terms</a>). If you paid on our website, we cancel it for you when the account is deleted.</p>
+```
+
+## 5. Privacy Policy rows
+
+```html
+<tr><td>Google Play, Apple App Store, RevenueCat, Stripe <em>(when Premium is on sale)</em></td><td>Take payment, manage subscriptions</td><td>Purchase status and an anonymous account id. Card details go only to the store or Stripe, never to us</td><td>United States and others</td></tr>
+<tr><td>Payment events from our subscription provider (ids only)</td><td>30 days</td></tr>
+<tr><td>Records we must keep by law (for example tax records of a paid subscription)</td><td>As long as the law requires (in Brazil usually five years)</td></tr>
+```

@@ -8,6 +8,7 @@ What Examelon owes users, regulators and the app stores, and where each piece li
 
 | File | What it is |
 | --- | --- |
+| [deferred-selling.md](deferred-selling.md) | The subscription and payment text taken out until Premium goes on sale, and the steps to put it back |
 | [laws.md](laws.md) | Every law and regulation that plausibly applies, what it demands, and the state of Examelon against it |
 | [store-policies.md](store-policies.md) | Google Play and Apple App Store: checklists, the Data safety and App Privacy answers, what to paste in the consoles |
 | [data-inventory.md](data-inventory.md) | Record of processing: every piece of personal data, where it lives, who handles it, how long, and the deletion path |
@@ -23,7 +24,6 @@ Static HTML in `composeApp/src/wasmJsMain/resources/legal/`, served by the same 
 | `https://examelon.app/legal` | Index |
 | `/legal/privacy` | Privacy Policy (the URL for both stores) |
 | `/legal/terms` | Terms of Service |
-| `/legal/subscriptions` | Subscription Terms (Apple and Google require terms near the purchase) |
 | `/legal/delete-account` | Account deletion (Google Play requires a **web** URL for this) |
 | `/legal/disclaimer` | Not affiliated with any exam; scores are estimates; trademark notice |
 | `/legal/storage` | Cookies and local storage |
