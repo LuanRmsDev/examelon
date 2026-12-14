@@ -20,10 +20,10 @@ import kotlin.test.assertTrue
 
 private val ANSWERS = ProfileRequest("pt", listOf("exam"), "ielts_academic", 20, "Ana", 1998, "BR")
 
-private class FakeBackend(var stored: ProfileResponse = ProfileResponse(), var fails: Boolean = false) : ProfileBackend {
+private class FakeBackend(var stored: ProfileResponse = ProfileResponse(), var fails: Boolean = false, var status: Int? = null) : ProfileBackend {
     var saved: ProfileRequest? = null
     override suspend fun profile(): ProfileResponse {
-        if (fails) throw ApiException("offline")
+        if (fails) throw ApiException("offline", status)
         return stored
     }
 
@@ -51,6 +51,24 @@ class ProfileViewModelTest {
         model.onIntent(ProfileIntent.Load)
         dispatcher.scheduler.runCurrent()
         assertTrue(model.state.value.needsOnboarding)
+    }
+
+    @Test
+    fun aFailedLoadSaysWhyAndASessionTheServerRejectsEndsTheSignIn() {
+        backend.fails = true
+        model.onIntent(ProfileIntent.Load)
+        dispatcher.scheduler.runCurrent()
+        assertEquals("offline", model.state.value.failure)
+        assertFalse(model.state.value.sessionEnded, "an offline phone keeps its sign-in")
+        backend.status = 401
+        model.onIntent(ProfileIntent.Load)
+        dispatcher.scheduler.runCurrent()
+        assertTrue(model.state.value.sessionEnded)
+        backend.fails = false; backend.status = null
+        model.onIntent(ProfileIntent.Load)
+        dispatcher.scheduler.runCurrent()
+        assertFalse(model.state.value.sessionEnded)
+        assertNull(model.state.value.failure)
     }
 
     @Test

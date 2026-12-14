@@ -3,6 +3,7 @@ package app.examelon.server.placement
 import app.examelon.server.exercises.ExerciseRepository
 import app.examelon.server.exercises.ExerciseService
 import app.examelon.server.exercises.SetRow
+import app.examelon.server.exercises.StoredSet
 import app.examelon.server.listenrepeat.Clip
 import app.examelon.server.listenrepeat.ClipCatalog
 import app.examelon.server.listenrepeat.ListenRepeatService
@@ -212,29 +213,37 @@ class PlacementService(
         return first.take(a) + second.take(b)
     }
 
-    /** Whether a generated voice says the listening item [itemId] of [setId]: its clip says so. Unknown clips count as real. */
-    private fun syntheticItems(setId: String): Set<String> {
+    /** The stored sets read so far while one test is built, so a set is read from the database once however often it is looked at. */
+    private class SetCache(private val repository: ExerciseRepository) {
+        private val loaded = HashMap<String, StoredSet?>()
+        fun get(id: String): StoredSet? = loaded.getOrPut(id) { repository.set(id) }
+    }
+
+    /** The ids of the listening items of [stored] that a generated voice says: their clip says so. Unknown clips count as real. */
+    private fun syntheticItems(stored: StoredSet?): Set<String> {
         val catalog = clips ?: return emptySet()
-        return exerciseRepository.set(setId)?.items.orEmpty()
-            .filter { q -> q.audioClipId?.let { catalog[it]?.synthetic } == true }.map { it.id }.toSet()
+        return stored?.items.orEmpty().filter { q -> q.audioClipId?.let { catalog[it]?.synthetic } == true }.map { it.id }.toSet()
     }
 
     /** [n] listening items of a set, half in a generated voice and half in a real one when the set has both, in the set's own order. */
-    private fun mixedListening(setId: String, shown: List<ExerciseItem>, n: Int): List<ExerciseItem> {
-        val synthetic = syntheticItems(setId)
+    private fun mixedListening(stored: StoredSet?, shown: List<ExerciseItem>, n: Int): List<ExerciseItem> {
+        val synthetic = syntheticItems(stored)
         val chosen = mixHalf(shown.filter { it.id in synthetic }.shuffled(random), shown.filter { it.id !in synthetic }.shuffled(random), n)
             .map { it.id }.toSet()
         return shown.filter { it.id in chosen }
     }
 
-    /** A listening set that can give both voices is preferred; otherwise any set will do. */
-    private fun pickListeningSet(candidates: List<SetRow>, perBlock: Int): SetRow? {
-        val both = candidates.filter { row ->
-            val synthetic = syntheticItems(row.id)
-            val total = exerciseRepository.set(row.id)?.items?.size ?: 0
-            synthetic.size >= perBlock / 2 && total - synthetic.size >= perBlock - perBlock / 2
-        }
-        return (both.ifEmpty { candidates }).randomOrNull(random)
+    /**
+     * A listening set that can give both voices is preferred. Only a few random sets are looked at ([MAX_SET_TRIES]): every look is a
+     * database read, and a catalogue has many sets per level, so looking at all of them made the test take a minute to start.
+     */
+    private fun pickListeningSet(candidates: List<SetRow>, perBlock: Int, cache: SetCache): SetRow? {
+        val tried = candidates.shuffled(random).take(MAX_SET_TRIES)
+        return tried.firstOrNull { row ->
+            val stored = cache.get(row.id)
+            val synthetic = syntheticItems(stored).size
+            synthetic >= perBlock / 2 && (stored?.items?.size ?: 0) - synthetic >= perBlock - perBlock / 2
+        } ?: tried.firstOrNull()
     }
 
     private class Built(val part: PlacementPart, val issued: IssuedPart)
@@ -242,15 +251,16 @@ class PlacementService(
     /** One block per level for each skill that has content at two levels or more; fewer than that cannot place anyone. */
     private fun build(): List<Built> {
         val blocks = ArrayList<Built>()
+        val cache = SetCache(exerciseRepository)
         for ((source, skill, perBlock) in SKILLS) {
             val rows = exerciseRepository.publishedRows(source)
             val perSkill = ArrayList<Built>()
             for (level in LADDER) {
                 val candidates = rows.filter { it.level == level.name && it.itemCount >= MIN_ITEMS }
                 val listening = source == ExerciseSkill.LISTEN_WRITE
-                val row = (if (listening) pickListeningSet(candidates, perBlock) else candidates.randomOrNull(random)) ?: continue
+                val row = (if (listening) pickListeningSet(candidates, perBlock, cache) else candidates.randomOrNull(random)) ?: continue
                 val set = exercises.set(row.id)
-                val items = if (listening) mixedListening(row.id, set.items, perBlock) else set.items.take(perBlock)
+                val items = if (listening) mixedListening(cache.get(row.id), set.items, perBlock) else set.items.take(perBlock)
                 perSkill += Built(PlacementPart(skill, set.copy(items = items)), IssuedPart(skill, level.name, row.id, items.map { it.id }))
             }
             if (perSkill.size >= MIN_LEVELS) blocks += perSkill
@@ -281,6 +291,8 @@ class PlacementService(
         const val SPEAKING_PER_LEVEL = 2
         const val MAX_QUESTIONS = 50
         const val MIN_ITEMS = 2
+        /** How many random sets of a level are looked at for one that has both voices. */
+        const val MAX_SET_TRIES = 4
         const val MIN_LEVELS = 2
         const val MAX_SLOTS = 40
         const val MAX_DURATION_SEC = 6 * 3600

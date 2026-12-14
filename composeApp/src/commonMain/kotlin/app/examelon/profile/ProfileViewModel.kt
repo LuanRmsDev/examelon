@@ -35,8 +35,10 @@ class ProfileViewModel(private val backend: ProfileBackend) : ViewModel() {
             try {
                 _state.value = ProfileState(profile = backend.profile())
             } catch (e: ApiException) {
-                // Keep what we knew; with nothing known the app shows "Try again".
-                _state.update { it.copy(loading = false, failed = it.profile == null) }
+                // Keep what we knew; with nothing known the app shows "Try again", with the reason.
+                _state.update { it.copy(loading = false, failed = it.profile == null, failure = e.message, sessionEnded = e.sessionEnded) }
+            } catch (e: Exception) {
+                _state.update { it.copy(loading = false, failed = it.profile == null, failure = "Something unexpected happened.") }
             }
         }
     }

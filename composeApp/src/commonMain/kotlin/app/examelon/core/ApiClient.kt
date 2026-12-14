@@ -74,7 +74,7 @@ class ApiClient(
         }
         if (!response.status.isSuccess()) {
             val message = runCatching { json.parseToJsonElement(response.bodyAsText()).jsonObject["error"]?.jsonPrimitive?.content }.getOrNull()
-            throw ApiException(message ?: "Something went wrong (${response.status.value}). Try again.")
+            throw ApiException(message ?: "Something went wrong (${response.status.value}). Try again.", response.status.value)
         }
         return response
     }

@@ -156,6 +156,27 @@ class PlacementTest {
     }
 
     @Test
+    fun startingATestDoesNotReadTheWholeCatalogue() {
+        // A real catalogue has many listening sets per level and the database is remote: every read costs time, and a test that read
+        // them all once took longer than the app waits.
+        // Real voices only (odd clips): no set can give a generated one, so every look at a set fails and all the tries are used.
+        for (level in listOf("A2", "B1", "B2", "C1")) for (n in 1..60) exerciseRepo.saveSet(StoredSet(
+            "listening-$level-$n", ExerciseSkill.LISTEN_WRITE, "Listening $level $n", "topic", level, listOf("toeic_lr"), "Listen.", null, null,
+            (1..8).map { item(it, "clip-${2 * it - 1}") }, "published",
+        ))
+        content(listOf(ExerciseSkill.GRAMMAR, ExerciseSkill.VOCABULARY, ExerciseSkill.READING))
+        var reads = 0
+        val counting = object : app.examelon.server.exercises.ExerciseRepository by exerciseRepo {
+            override fun set(id: String): StoredSet? { reads++; return exerciseRepo.set(id) }
+        }
+        val service = PlacementService(counting, exerciseService, sessionsRepo, results, planService, usage, clock, Random(5), { "count-${ids++}" }, voiceCatalog, voiceSpeech)
+        val session = service.start("u1")
+        assertTrue(reads <= 16, "read $reads sets to build one test")
+        // no set could give both voices, so the test uses what it has and is still whole
+        session.parts.filter { it.skill == "listening" }.forEach { assertEquals(4, it.set.items.size) }
+    }
+
+    @Test
     fun withoutGeneratedVoicesTheTestUsesTheRealOnesAndIsStillWhole() {
         content()
         val session = speakingPlacement.start("u1") // every clip is a real person

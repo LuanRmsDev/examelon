@@ -54,6 +54,16 @@ class ApiClientTest {
         assertEquals(listOf("ielts", "toefl"), seen.last().url.parameters.getAll("exam"))
     }
 
+    @Test
+    fun theStatusIsKeptSoARejectedSignInCanBeTold() = runTest {
+        val (unauthorized, _) = client { respondError(HttpStatusCode.Unauthorized) }
+        val e = assertFailsWith<ApiException> { unauthorized.get("/v1/me/profile") }
+        assertEquals(401, e.status)
+        assertEquals(true, e.sessionEnded)
+        val (broken, _) = client { respondError(HttpStatusCode.InternalServerError) }
+        assertEquals(false, assertFailsWith<ApiException> { broken.get("/v1/me/profile") }.sessionEnded)
+    }
+
     @Serializable
     private class Thing(val name: String, val count: Int)
 

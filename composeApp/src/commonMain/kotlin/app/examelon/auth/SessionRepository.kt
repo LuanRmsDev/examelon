@@ -48,7 +48,14 @@ class SupabaseSessionRepository(private val supabase: SupabaseClient) : SessionR
         } catch (e: CancellationException) {
             throw e
         } catch (_: Throwable) {
-            // Offline: nothing to tell the learner that they can act on.
+            // The server could not be told (offline, or it already refuses this session): drop the session on this device anyway,
+            // so a sign-in the server rejects cannot be loaded again on the next visit.
+            try {
+                supabase.auth.clearSession()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+            }
         }
     }
 

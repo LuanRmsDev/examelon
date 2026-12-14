@@ -12,6 +12,10 @@ data class ProfileState(
     val loading: Boolean = false,
     /** The first load failed, so nothing is known: the app shows a "Try again" screen. */
     val failed: Boolean = false,
+    /** Why the first load failed, in words for the learner, so the screen can say more than "try again". */
+    val failure: String? = null,
+    /** The server no longer accepts this sign-in: the app signs out so the learner can sign in again instead of retrying for ever. */
+    val sessionEnded: Boolean = false,
     val saving: Boolean = false,
     /** Why the last save did not go through, in words for the learner. */
     val saveError: String? = null,
