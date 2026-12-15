@@ -31,8 +31,12 @@ class ListeningService(
     private val audioBase = cdnBaseUrl.trimEnd('/')
 
     /** The published tests, narrowed to the given exam codes when there are any. */
-    fun tests(exams: List<String>): ListeningTestList =
-        ListeningTestList(repository.publishedTests(exams.filter { it.isNotBlank() }).map(::summary))
+    fun tests(exams: List<String>): ListeningTestList {
+        val tests = repository.publishedTests(exams.filter { it.isNotBlank() })
+        // One query for every test's questions: a query per test is slow when the database is a network hop away.
+        val perPassage = repository.questionsOf(tests.flatMap { t -> t.parts.map { it.passageId } }.distinct()).groupingBy { it.passageId }.eachCount()
+        return ListeningTestList(tests.map { summary(it, it.parts.sumOf { part -> perPassage[part.passageId] ?: 0 }) })
+    }
 
     /** A published test as the learner sees it: **no answer keys, explanations or transcripts**. */
     fun test(id: String): ListeningTest {
@@ -86,10 +90,8 @@ class ListeningService(
         repository.passage(q.passageId)?.status == "published" &&
             repository.publishedTests().any { test -> test.parts.any { it.passageId == q.passageId } }
 
-    private fun summary(test: StoredTest) = ListeningTestSummary(
-        id = test.id, exam = test.exam, title = test.title, kind = test.kind,
-        questionCount = repository.questionsOf(test.parts.map { it.passageId }).size,
-        timeLimitSec = test.timeLimitSec,
+    private fun summary(test: StoredTest, questionCount: Int) = ListeningTestSummary(
+        id = test.id, exam = test.exam, title = test.title, kind = test.kind, questionCount = questionCount, timeLimitSec = test.timeLimitSec,
     )
 
     /** Builds the learner's view of a test. Null when a part's recording is missing. */
