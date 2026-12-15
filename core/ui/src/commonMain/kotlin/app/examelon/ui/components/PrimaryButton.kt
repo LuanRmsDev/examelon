@@ -43,6 +43,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             .fillMaxWidth()
             .height(SizeTap)
             .focusRing(focused, c.focusRing, Radius.md)
+            .tactile(c.brandStrong, pressed && enabled && !loading, enabled, RoundedCornerShape(Radius.md))
             .background(fill, RoundedCornerShape(Radius.md))
             .clickable(
                 interactionSource = source,

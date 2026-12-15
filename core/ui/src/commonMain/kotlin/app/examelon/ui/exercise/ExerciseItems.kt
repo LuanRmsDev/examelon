@@ -12,12 +12,14 @@ import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.OptionState
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.RemoteImage
+import app.examelon.ui.components.tactile
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -114,13 +117,17 @@ private fun Ordering(item: ExerciseItem, answer: List<String>, actions: ItemActi
 @Composable
 private fun Piece(text: String, selected: Boolean, onClick: () -> Unit) {
     val c = Examelon.colors
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val shape = RoundedCornerShape(Radius.md)
     Text(
         text,
         Modifier
             .defaultMinSize(minHeight = 44.dp)
-            .background(if (selected) c.brandSoft else c.surface, RoundedCornerShape(Radius.md))
-            .border(1.dp, if (selected) c.brand else c.borderStrong, RoundedCornerShape(Radius.md))
-            .clickable(role = Role.Button, onClick = onClick)
+            .tactile(if (selected) c.brand else c.borderStrong, pressed, true, shape, 3.dp)
+            .background(if (selected) c.brandSoft else c.surface, shape)
+            .border(1.dp, if (selected) c.brand else c.borderStrong, shape)
+            .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = Space.s3, vertical = Space.s2),
         style = Examelon.type.body, color = c.ink,
     )

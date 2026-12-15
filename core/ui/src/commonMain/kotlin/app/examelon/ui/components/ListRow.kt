@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,6 +71,7 @@ fun ListRow(
     val c = Examelon.colors
     val source = remember { MutableInteractionSource() }
     val focused = source.keyboardFocused()
+    val pressed by source.collectIsPressedAsState()
     // A row's parts share one line, so each needs a say in the width. A long value must never squeeze the title into a sliver (the title
     // then broke letter by letter): with a value, the title keeps what it needs up to 60% of the row, and the value takes the rest and wraps.
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -78,7 +81,7 @@ fun ListRow(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .then(if (onClick != null) Modifier.clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick) else Modifier)
-                .then(if (focused) Modifier.background(c.brandSoft) else Modifier)
+                .then(if (focused) Modifier.background(c.brandSoft) else if (pressed) Modifier.background(c.surfaceSunken) else Modifier)
                 .padding(horizontal = Space.s4, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(Space.s3),
             verticalAlignment = Alignment.CenterVertically,
@@ -102,12 +105,12 @@ fun ListRow(
     }
 }
 
-/** Rows in one rounded container with hairline dividers, `radius-lg`. */
+/** Rows in one rounded container with hairline dividers, `radius-lg`, a 2dp outline and the solid bottom edge of an `ExCard`. */
 @Composable
 fun <T> ListGroup(items: List<T>, modifier: Modifier = Modifier, row: @Composable (T) -> Unit) {
     val c = Examelon.colors
     val shape = RoundedCornerShape(Radius.lg)
-    Column(modifier.fillMaxWidth().clip(shape).background(c.surface, shape).border(1.dp, c.border, shape)) {
+    Column(modifier.fillMaxWidth().tactile(c.border, false, true, shape).clip(shape).background(c.surface, shape).border(2.dp, c.border, shape)) {
         items.forEachIndexed { i, item ->
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.border))
             row(item)

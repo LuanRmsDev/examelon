@@ -19,6 +19,8 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import androidx.compose.ui.unit.dp
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
 import app.examelon.ui.components.ExTextField
@@ -40,7 +42,6 @@ import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -58,7 +59,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -129,6 +129,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
             title = title,
             subtitle = "Practice with recordings and questions in each exam\u2019s format.",
             onBack = onBack,
+            maxWidth = WidePageWidth,
             titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
         ) { TestList(state, onIntent) }
         Stage.RUNNING -> if (session != null) {
@@ -153,7 +154,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
                 } else null,
             ) { Running(state, session, playing, onIntent) }
         }
-        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave) { Result(state, it, onIntent) } }
+        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave, maxWidth = WidePageWidth) { Result(state, it, onIntent) } }
     }
 }
 
@@ -177,21 +178,23 @@ private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit)
     if (state.tests.isEmpty()) {
         Message("No listening tests for this exam yet. More are on the way.")
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) { state.tests.forEach { TestCard(it) { onIntent(ListeningIntent.Start(it)) } } }
+        Grid(state.tests, minCell = 300.dp) { TestCard(it) { onIntent(ListeningIntent.Start(it)) } }
     }
 }
 
 @Composable
 private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s2) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
-            Text(test.title, Modifier.weight(1f), style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+    ExCard(onClick = onClick) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+                Text(test.title, style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+                val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
+                Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
+                PreparesFor(listOf(examLabel(test.exam)))
+            }
             ExIconView(ExIcons.Chevron, c.inkSubtle, size = Space.s5)
         }
-        val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
-        Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
-        PreparesFor(listOf(examLabel(test.exam)))
     }
 }
 
@@ -350,8 +353,7 @@ private fun Result(state: ListeningState, result: ListeningResult, onIntent: (Li
     session?.test?.parts?.forEach { part ->
         Text(part.title, style = Examelon.type.heading2, color = c.ink)
         part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
-        part.questions.forEach { q ->
-            val review = reviews[q.id] ?: return@forEach
+        Grid(part.questions.mapNotNull { q -> reviews[q.id]?.let { q to it } }, minCell = 440.dp, maxColumns = 2) { (q, review) ->
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 ResultQuestion(q, review)
                 Explanation(review, transcripts[part.passageId])

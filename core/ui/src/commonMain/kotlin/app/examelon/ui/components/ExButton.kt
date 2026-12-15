@@ -60,6 +60,7 @@ fun ExButton(
             .fillMaxWidth()
             .height(SizeTap)
             .focusRing(focused, c.focusRing, Radius.md)
+            .tactile(if (kind == ButtonKind.Exam) c.examRaised else c.borderStrong, pressed && enabled, enabled, shape)
             .background(fill, shape)
             .then(if (kind == ButtonKind.Secondary && enabled) Modifier.border(1.dp, c.borderStrong, shape) else Modifier)
             .clickable(interactionSource = source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),

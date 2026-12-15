@@ -1,17 +1,16 @@
 
 package app.examelon.screens
 
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
-import app.examelon.ui.components.ListGroup
-import app.examelon.ui.components.ListRow
 import app.examelon.ui.components.SectionHeader
 import app.examelon.ui.components.SkillKind
 import app.examelon.ui.components.SkillTile
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 
 /** One kind of practice: a skill, or two skills together. [id] tells the app what to open. */
@@ -57,24 +55,22 @@ fun PracticeScreen(onOpen: (PracticeType) -> Unit) {
 private fun Section(title: String, types: List<PracticeType>, onOpen: (PracticeType) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         SectionHeader(title)
-        if (LocalWideLayout.current) {
-            Grid(types) { PracticeCard(it) { onOpen(it) } }
-        } else {
-            ListGroup(types) { ListRow(it.name, description = it.examples, leading = { SkillTile(it.skills) }, onClick = { onOpen(it) }) }
-        }
+        Grid(types) { PracticeCard(it) { onOpen(it) } }
     }
 }
 
 @Composable
 private fun PracticeCard(type: PracticeType, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s3) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
+    ExCard(onClick = onClick) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s3)) {
             SkillTile(type.skills)
-            Text(type.name, Modifier.weight(1f), style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+                Text(type.name, style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+                Text(type.examples, style = Examelon.type.caption, color = c.inkMuted)
+            }
             ExIconView(ExIcons.Chevron, c.inkSubtle, size = Space.s5)
         }
-        Text(type.examples, style = Examelon.type.caption, color = c.inkMuted)
     }
 }
 

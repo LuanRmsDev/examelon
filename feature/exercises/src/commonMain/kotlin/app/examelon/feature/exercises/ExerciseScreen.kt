@@ -5,8 +5,9 @@ import app.examelon.shared.api.ExerciseSetSummary
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExCard
+import androidx.compose.foundation.layout.widthIn
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.FeatureScaffold
-import app.examelon.ui.components.FeatureColumnWidth
 import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LoadingScreen
@@ -116,7 +117,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     }
     val inList = state.step == ExerciseStep.CHOOSE
     FeatureScaffold(
-        maxWidth = if (state.step == ExerciseStep.PLAYING) WidePageWidth else FeatureColumnWidth,
+        maxWidth = WidePageWidth,
         title = kind.label,
         subtitle = state.skill.subtitle(),
         onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
@@ -156,7 +157,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
-            state.sets.forEach { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
+            Grid(state.sets, minCell = 300.dp) { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
             if (state.canLoadMore) PrimaryButton("Show more sets", { onIntent(ExerciseIntent.LoadMore) }, Modifier.fillMaxWidth(), loading = state.loadingList)
         }
     }
@@ -165,7 +166,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
 @Composable
 private fun SetCard(set: ExerciseSetSummary, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s2) {
+    ExCard(spacing = Space.s2, onClick = onClick) {
         Text(set.title, style = Examelon.type.heading3, color = c.ink)
         Text("${topicLabel(set.topic)} · Level ${set.level} · ${set.itemCount} questions", style = Examelon.type.caption, color = c.inkMuted)
         PreparesFor(app.examelon.shared.examLabels(set.exams))
@@ -243,8 +244,8 @@ private fun Result(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
         Text("A raw score on this set, not an official exam score.", style = Examelon.type.caption, color = c.inkMuted)
     }
     val reviews = result.items.associateBy { it.itemId }
-    set.items.forEachIndexed { i, item -> reviews[item.id]?.let { Review(i + 1, item, it) } }
-    PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.fillMaxWidth())
+    Grid(set.items.mapIndexedNotNull { i, item -> reviews[item.id]?.let { Triple(i + 1, item, it) } }, minCell = 440.dp, maxColumns = 2) { (n, item, review) -> Review(n, item, review) }
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.widthIn(max = 420.dp).fillMaxWidth()) }
 }
 
 private fun fmt(v: Double) = if (v == v.toLong().toDouble()) v.toLong().toString() else ((v * 10).toLong() / 10.0).toString()

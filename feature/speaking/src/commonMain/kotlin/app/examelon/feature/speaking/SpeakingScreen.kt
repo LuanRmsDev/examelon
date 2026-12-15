@@ -9,8 +9,9 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
-import app.examelon.ui.components.FeatureColumnWidth
 import app.examelon.ui.components.FeatureScaffold
+import androidx.compose.ui.unit.dp
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.LoadingScreen
@@ -27,7 +28,6 @@ import app.examelon.ui.components.WordChips
 import app.examelon.ui.components.formatTime
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,7 +43,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -89,7 +88,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
     FeatureScaffold(
         title = "Speaking",
         subtitle = "Record an answer and see how you did.",
-        maxWidth = if (state.step == SpeakingStep.CHOOSE) FeatureColumnWidth else WidePageWidth,
+        maxWidth = WidePageWidth,
         onBack = if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } },
         backEnabled = state.step != SpeakingStep.SCORING,
         headerTrailing = {
@@ -117,7 +116,7 @@ private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
     taskGroups.forEach { (heading, tasks) ->
         Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
             Text(heading, style = Examelon.type.heading2, color = c.ink)
-            tasks.forEach { TaskCard(it, onIntent) }
+            Grid(tasks, minCell = 300.dp, maxColumns = 2) { TaskCard(it, onIntent) }
         }
     }
 }
@@ -126,7 +125,7 @@ private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
 private fun TaskCard(task: SpeakingTask, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
     val info = task.info()
-    ExCard(Modifier.clickable(role = Role.Button, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }), spacing = Space.s2) {
+    ExCard(spacing = Space.s2, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }) {
         Text(info.title, style = Examelon.type.heading3, color = c.ink)
         Text(info.description, style = Examelon.type.body, color = c.inkMuted)
         PreparesFor(examLabels(info.exams))
