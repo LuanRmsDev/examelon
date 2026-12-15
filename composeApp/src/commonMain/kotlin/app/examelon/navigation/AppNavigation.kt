@@ -207,6 +207,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             MockScreen(
                 entry.toRoute<MockRoute>().exam, onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
                 onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<MockRoute> { inclusive = true } } },
+                onHome = { nav.openTab(Tab.Home) },
             )
         }
         flow<PastTestsRoute> { entry ->
