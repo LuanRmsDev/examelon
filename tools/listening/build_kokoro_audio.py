@@ -11,7 +11,7 @@ Setup, once (outside the repository; Python 3.10 to 3.12; espeak-ng for unknown 
 Run (macOS: it turns the WAV into AAC with `afconvert`; elsewhere change that one call to ffmpeg):
     ~/kokoro-venv/bin/python build_kokoro_audio.py ../../exams/toefl-ibt/content/listening /path/to/out [only-id-prefix]
 """
-import json, subprocess, sys, tempfile, wave
+import json, shutil, subprocess, sys, tempfile, wave
 from pathlib import Path
 
 import numpy as np
@@ -64,6 +64,9 @@ def main(src, out, only=""):
         print(p["id"], t_ms // 1000, "s", flush=True)
     data["passages"] = [p for p in data["passages"] if p["id"].startswith(only)]
     (out / "listening.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    # Pictures named by the recordings go along, so the output folder is ready for import.sh.
+    if (src / "images").is_dir():
+        shutil.copytree(src / "images", out / "images", dirs_exist_ok=True)
     print(f"{len(data['passages'])} recordings written to {out}")
 
 

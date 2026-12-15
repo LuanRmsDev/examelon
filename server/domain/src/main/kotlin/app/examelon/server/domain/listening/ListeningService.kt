@@ -102,6 +102,7 @@ class ListeningService(
                 passageId = passage.id, title = part.title, instructions = part.instructions, accent = passage.accent,
                 durationMs = passage.durationMs, audioUrl = "$audioBase/${passage.audioKey}", replayLimit = part.replayLimit,
                 questions = questions[passage.id].orEmpty().map { it.forLearner() },
+                imageUrl = passage.imageKey?.let { "$audioBase/$it" }, imageAlt = passage.imageAlt.takeIf { passage.imageKey != null },
             )
         }
         return ListeningTest(

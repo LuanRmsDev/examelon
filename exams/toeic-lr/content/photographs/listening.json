@@ -1,0 +1,3983 @@
+{
+ "passages": [
+  {
+   "id": "toeic-ph-01",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 1",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "kitchen-table.jpg",
+   "imageAlt": "A wooden table seen from above, with a cutting board, a black frying pan, small bowls of spices, a stone mortar and two kitchen knives.",
+   "transcript": [
+    {
+     "text": "A chef is chopping vegetables.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A pot is boiling on the stove.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some bowls have been placed near a pan.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The table is being cleared.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Some bowls have been placed near a pan.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-02",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 2",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "station-platform.jpg",
+   "imageAlt": "A railway platform with a roof. A white high-speed train is far away on the tracks, and one man stands on the platform.",
+   "transcript": [
+    {
+     "text": "Passengers are boarding a bus.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is buying a ticket.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The tracks are covered with snow.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A train is approaching the platform.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A train is approaching the platform.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-03",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 3",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "parked-bicycles.jpg",
+   "imageAlt": "A row of bicycles parked on the sidewalk in front of shops in an old brick building.",
+   "transcript": [
+    {
+     "text": "Some bicycles are parked in front of the shops.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Cyclists are waiting at a traffic light.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A truck is unloading boxes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "People are racing along the street.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-03-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Some bicycles are parked in front of the shops.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-04",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 4",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "table-meeting.jpg",
+   "imageAlt": "Close view of a wooden table with a notebook, a cup of coffee, a glass of water, two phones, a tablet and a leather bag. Only the hands of two people are visible.",
+   "transcript": [
+    {
+     "text": "A woman is typing on a computer.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some devices have been placed on a table.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Two people are shaking hands.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A waiter is serving a meal.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-04-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"Some devices have been placed on a table.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-05",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 5",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "market-stall.jpg",
+   "imageAlt": "A market stall with crates of green peppers, potatoes, onions and eggplants, and a pile of cabbages.",
+   "transcript": [
+    {
+     "text": "A customer is paying the cashier.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Fruit is being loaded onto a truck.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Vegetables are displayed in crates.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Shelves are being stocked with cans.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-05-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Vegetables are displayed in crates.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-06",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 6",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "baggage-belt.jpg",
+   "imageAlt": "An airport apron with a conveyor ramp carrying some suitcases, an airplane in the background and a worker walking nearby.",
+   "transcript": [
+    {
+     "text": "Passengers are walking through a terminal.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A plane is taking off from the runway.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Workers are washing the airplane.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some luggage is on a conveyor near an airplane.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-06-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"Some luggage is on a conveyor near an airplane.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-07",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 7",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "bus-shelter.jpg",
+   "imageAlt": "A bus shelter with a curved blue roof beside an empty road. Nobody is waiting under it.",
+   "transcript": [
+    {
+     "text": "A shelter stands beside a road.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bus is stopped at the curb.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Passengers are waiting under the roof.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Snow is covering the sidewalk.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-07-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"A shelter stands beside a road.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-08",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 8",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "office-orchid.jpg",
+   "imageAlt": "An office corner with a white orchid in a pot on a glass shelf next to a stack of books. An empty desk chair stands in the background.",
+   "transcript": [
+    {
+     "text": "A man is seated at a desk.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A plant is next to some books.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The books are being packed into boxes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is watering the flowers.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-08-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A plant is next to some books.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-09",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 9",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "office-lounge.jpg",
+   "imageAlt": "A large open-plan office with a sofa arranged around a low table in the foreground and desks with chairs near the windows.",
+   "transcript": [
+    {
+     "text": "Employees are having a meeting.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A receptionist is answering the phone.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some sofas are arranged around a table.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some curtains are being hung.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-09-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Some sofas are arranged around a table.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-10",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 10",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "office-kitchen.jpg",
+   "imageAlt": "A break area with a wooden table and high orange stools, and a wooden cabinet with two small refrigerators. Nobody is there.",
+   "transcript": [
+    {
+     "text": "A man is pouring a drink.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The refrigerators are being delivered.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Dishes are being washed in a sink.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some stools are placed at a table.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-10-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"Some stools are placed at a table.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-11",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 11",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "steel-beams.jpg",
+   "imageAlt": "A worker in dark clothes sits on a steel beam high above the ground, seen from below against a clear blue sky.",
+   "transcript": [
+    {
+     "text": "A worker is sitting on a metal structure.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A crane is lifting a container.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is climbing a ladder.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Workers are pouring concrete.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-11-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"A worker is sitting on a metal structure.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-12",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 12",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "street-bike-lane.jpg",
+   "imageAlt": "A city street corner with traffic lights, a green bicycle lane with painted bicycle symbols and red brick buildings. Nobody is in the bicycle lane.",
+   "transcript": [
+    {
+     "text": "Some cyclists are crossing the street.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bicycle lane has been painted on the road.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Workers are repainting the crosswalk.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A traffic jam is blocking the intersection.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-12-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A bicycle lane has been painted on the road.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-13",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 13",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "bicycle-shelter.jpg",
+   "imageAlt": "An old stone passage with many bicycles parked along the far side, and windows that look out on trees.",
+   "transcript": [
+    {
+     "text": "Cyclists are riding through a tunnel.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is repairing a bicycle.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Bicycles are parked in a covered area.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some bicycles are for sale in a shop.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-13-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Bicycles are parked in a covered area.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-14",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 14",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "bicycle-basket.jpg",
+   "imageAlt": "A bicycle with a front basket parked at a metal rack next to a building wall.",
+   "transcript": [
+    {
+     "text": "A woman is riding a bicycle.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bicycle is being repaired.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some bicycles are lined up for sale.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bicycle is parked next to a rack.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-14-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A bicycle is parked next to a rack.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-15",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 15",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "bicycle-post.jpg",
+   "imageAlt": "A light blue city bicycle with a rack on the front, locked to a post on a paved sidewalk.",
+   "transcript": [
+    {
+     "text": "A bicycle is locked to a post.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is pushing a bicycle.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bicycle is leaning against a tree.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The sidewalk is being repaired.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-15-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"A bicycle is locked to a post.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-16",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 16",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "cooking-together.jpg",
+   "imageAlt": "A man and a woman stand side by side in a kitchen. The man is cutting vegetables on a board while the woman looks at a pot. A glass of wine and some spaghetti are on the counter.",
+   "transcript": [
+    {
+     "text": "They are washing the dishes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "They are preparing a meal together.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is setting the table.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "They are ordering food from a menu.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-16-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"They are preparing a meal together.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-17",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 17",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "restaurant-hall.jpg",
+   "imageAlt": "A large, almost empty restaurant with rows of square tables and chairs. A few customers sit far away.",
+   "transcript": [
+    {
+     "text": "A waiter is carrying a tray.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Customers are lining up at the counter.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Tables and chairs are arranged in a restaurant.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The restaurant is crowded with diners.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-17-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Tables and chairs are arranged in a restaurant.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-18",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 18",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "restaurant-booths.jpg",
+   "imageAlt": "Square tables with wooden chairs and a bench along a wall decorated with colorful patterns. Nobody is seated.",
+   "transcript": [
+    {
+     "text": "A cleaner is mopping the floor.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "People are waiting to be seated.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some customers are paying the bill.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some chairs are placed around the tables.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-18-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"Some chairs are placed around the tables.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-19",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 19",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "handbag-display.jpg",
+   "imageAlt": "A black leather handbag and an orange leather wallet displayed on shelves in a store.",
+   "transcript": [
+    {
+     "text": "Some bags are on display.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A customer is trying on a coat.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A saleswoman is wrapping a gift.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some luggage is being loaded onto a cart.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-19-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Some bags are on display.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-20",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 20",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "shoe-display.jpg",
+   "imageAlt": "A shop display with a tan handbag on top and two pairs of flat shoes on glass shelves below.",
+   "transcript": [
+    {
+     "text": "A man is polishing his shoes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Shoes are displayed beside a handbag.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Customers are lining up to pay.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Boxes are stacked near the door.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-20-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"Shoes are displayed beside a handbag.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-21",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 21",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "sewing-machines.jpg",
+   "imageAlt": "A shop window and wooden shelves full of sewing machines.",
+   "transcript": [
+    {
+     "text": "A tailor is measuring a customer.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is sewing a dress.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Many machines are displayed on shelves.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Fabric is being cut on a table.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-21-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Many machines are displayed on shelves.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-22",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 22",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "library-shelves.jpg",
+   "imageAlt": "Rows of wooden bookshelves full of books in a library.",
+   "transcript": [
+    {
+     "text": "Students are studying at a desk.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A librarian is returning a book.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some books are being packed into boxes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Books are arranged on shelves.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-22-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"Books are arranged on shelves.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-23",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 23",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "library-aisle.jpg",
+   "imageAlt": "A narrow aisle between tall bookshelves in a library, with carpet on the floor and lights on the ceiling.",
+   "transcript": [
+    {
+     "text": "Rows of shelves line both sides of an aisle.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is reading in the aisle.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A cart of books is blocking the way.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The lights are being replaced.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-23-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Rows of shelves line both sides of an aisle.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-24",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 24",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "meeting-room-long-table.jpg",
+   "imageAlt": "A bright meeting room with a long white table, black chairs and tall windows.",
+   "transcript": [
+    {
+     "text": "Employees are attending a presentation.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A table is surrounded by chairs.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is writing on the whiteboard.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some papers are scattered across the table.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-24-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A table is surrounded by chairs.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-25",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 25",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "meeting-room-white.jpg",
+   "imageAlt": "An empty room with a white table, white chairs, a whiteboard on the wall and a wooden floor.",
+   "transcript": [
+    {
+     "text": "A woman is cleaning the whiteboard.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "People are eating lunch.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Chairs are placed around a table.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A projector is being installed.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-25-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Chairs are placed around a table.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-26",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 26",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "delivery-truck.jpg",
+   "imageAlt": "A red truck with a white trailer parked in a loading area with a yellow line on the ground.",
+   "transcript": [
+    {
+     "text": "A driver is unloading boxes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A truck is crossing a bridge.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Trucks are lined up at a gas station.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A truck is parked in a loading area.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-26-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A truck is parked in a loading area.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-27",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 27",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "platform-tracks.jpg",
+   "imageAlt": "A railway platform with a blue roof next to train tracks. A few people walk along the platform.",
+   "transcript": [
+    {
+     "text": "Some people are walking on a platform.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A train is leaving the station.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Passengers are buying tickets.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Workers are repairing the tracks.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-27-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Some people are walking on a platform.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-28",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 28",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "covered-platform.jpg",
+   "imageAlt": "A long covered railway platform with columns and a brick floor. A man stands on it with his back to the camera.",
+   "transcript": [
+    {
+     "text": "A train is pulling in.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is standing on a platform.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Passengers are boarding a train.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is sweeping the floor.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-28-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A man is standing on a platform.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-29",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 29",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "train-in-station.jpg",
+   "imageAlt": "A yellow and blue train stopped at an indoor station platform, with several passengers and a worker in a yellow vest.",
+   "transcript": [
+    {
+     "text": "Passengers are climbing the stairs.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is buying a ticket.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A train is stopped at a station.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The platform is empty.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-29-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"A train is stopped at a station.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-30",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 30",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "colorful-bus.jpg",
+   "imageAlt": "A bus with a colorful red, blue and white design parked at a bus terminal.",
+   "transcript": [
+    {
+     "text": "Passengers are getting off a bus.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A driver is washing a bus.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Several buses are driving along a highway.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bus is parked at a terminal.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-30-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A bus is parked at a terminal.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-31",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 31",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "airport-concourse.jpg",
+   "imageAlt": "A bright airport concourse with many travelers walking and standing, some pulling suitcases.",
+   "transcript": [
+    {
+     "text": "Travelers are gathered in an airport.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A plane is landing.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Passengers are boarding a plane.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Luggage is circling on a belt.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-31-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Travelers are gathered in an airport.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-32",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 32",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "airport-kiosks.jpg",
+   "imageAlt": "A modern airport hall with a row of self-service kiosks and a few travelers, one with a suitcase.",
+   "transcript": [
+    {
+     "text": "Travelers are standing in a long line.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some kiosks are lined up in an airport.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A worker is carrying luggage.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Passengers are boarding a shuttle.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-32-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"Some kiosks are lined up in an airport.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-33",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 33",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "river-bridge.jpg",
+   "imageAlt": "A wide river with a road bridge in the distance under a cloudy sky.",
+   "transcript": [
+    {
+     "text": "A boat is passing under the bridge.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "People are fishing from the shore.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bridge crosses a river.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Cars are stopped on the bridge.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-33-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"A bridge crosses a river.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-34",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 34",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "bridge-at-night.jpg",
+   "imageAlt": "A suspension bridge lit up at night over a river, with city buildings on the far bank.",
+   "transcript": [
+    {
+     "text": "Boats are crowded along the dock.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A crowd is crossing the bridge.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Fireworks are exploding over the river.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bridge is lit up at night.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-34-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A bridge is lit up at night.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-35",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 35",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "gas-station-canopy.jpg",
+   "imageAlt": "A gas station with a green and red canopy. Some vehicles are parked behind it.",
+   "transcript": [
+    {
+     "text": "A canopy covers the gas pumps.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A driver is filling a tank.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A car is being washed.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Customers are lining up at the pumps.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-35-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"A canopy covers the gas pumps.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-36",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 36",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "gas-station-open-lot.jpg",
+   "imageAlt": "A gas station with a blue and white canopy on a wide, open lot. A man stands in the foreground.",
+   "transcript": [
+    {
+     "text": "A woman is pumping gas.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is standing in an open area near a gas station.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Cars are waiting in a line.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A truck is crossing a bridge.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-36-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A man is standing in an open area near a gas station.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-37",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 37",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "garage-front.jpg",
+   "imageAlt": "A white and blue one-story garage building with red signs and red doors, facing an empty street.",
+   "transcript": [
+    {
+     "text": "A mechanic is repairing a car.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Cars are parked in front of the building.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A shop front faces an empty street.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A customer is entering the building.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-37-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"A shop front faces an empty street.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-38",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 38",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "drilling-worker.jpg",
+   "imageAlt": "A worker in orange work clothes and a white helmet operates a drilling machine at a construction site. Metal pipes are piled behind him.",
+   "transcript": [
+    {
+     "text": "A man is painting a wall.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some workers are eating lunch.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A crane is lifting a steel beam.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A worker is operating some machinery.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-38-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A worker is operating some machinery.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-39",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 39",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "site-plans.jpg",
+   "imageAlt": "Four workers in yellow vests and hard hats stand around a table looking at plans at a construction site.",
+   "transcript": [
+    {
+     "text": "Some workers are looking at documents.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some workers are climbing a ladder.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is driving a truck.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The workers are shaking hands.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-39-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Some workers are looking at documents.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-40",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 40",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "lawn-mowing.jpg",
+   "imageAlt": "A man in a white shirt walks behind a lawn mower across a large green field with trees in the distance.",
+   "transcript": [
+    {
+     "text": "A woman is watering plants.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is mowing a lawn.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A gardener is planting a tree.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some children are playing soccer.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-40-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A man is mowing a lawn.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-41",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 41",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "rowboats-dock.jpg",
+   "imageAlt": "Several rowboats tied up along a wooden dock beside a lake with a forest behind it.",
+   "transcript": [
+    {
+     "text": "People are swimming in the lake.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is fishing from a boat.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some boats are tied to a dock.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A boat is leaving the harbor.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-41-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Some boats are tied to a dock.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-42",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 42",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "fishing-boat-pier.jpg",
+   "imageAlt": "A blue fishing boat docked beside a wooden pier with nets and ropes on it.",
+   "transcript": [
+    {
+     "text": "Some fishermen are unloading their catch.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A sailor is repairing the nets.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A boat is sailing out to sea.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A boat is docked beside a pier.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-42-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A boat is docked beside a pier.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-43",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 43",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "hotel-bed.jpg",
+   "imageAlt": "A hotel room with a large bed with white sheets, two lamps turned on and an armchair.",
+   "transcript": [
+    {
+     "text": "Lamps are lit on both sides of a bed.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A guest is unpacking a suitcase.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A maid is making the bed.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A television is mounted on the wall.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-43-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Lamps are lit on both sides of a bed.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-44",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 44",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "indoor-pool.jpg",
+   "imageAlt": "A large indoor swimming pool with lane lines, a few swimmers and big windows.",
+   "transcript": [
+    {
+     "text": "A lifeguard is sitting on a chair.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some people are swimming in a pool.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Children are jumping into the water.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The pool is being cleaned.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-44-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"Some people are swimming in a pool.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-45",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 45",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "crowded-beach.jpg",
+   "imageAlt": "An aerial view of a sandy beach with many people lying on the sand.",
+   "transcript": [
+    {
+     "text": "Some swimmers are diving into waves.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Boats are lined up along the shore.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Many people are relaxing on a beach.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A crowd is watching a game.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-45-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Many people are relaxing on a beach.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-46",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 46",
+   "accent": "UK",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "park-bench.jpg",
+   "imageAlt": "A black metal bench beside a path under autumn trees, with fallen leaves on the grass.",
+   "transcript": [
+    {
+     "text": "A woman is jogging on the path.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some people are having a picnic.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is raking leaves.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A bench is placed next to a path.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-46-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A bench is placed next to a path.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-47",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 47",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "playground.jpg",
+   "imageAlt": "A playground with climbing frames and slides, surrounded by a fence, grass and trees.",
+   "transcript": [
+    {
+     "text": "There is a playground in a park.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Children are playing soccer.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is pushing a swing.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some workers are painting a fence.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-47-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"There is a playground in a park.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-48",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 48",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "street-musician.jpg",
+   "imageAlt": "A seated man in a denim shirt plays a stringed instrument that lies across his lap, sitting on a wooden box.",
+   "transcript": [
+    {
+     "text": "A man is tuning a piano.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is playing a musical instrument.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A musician is carrying a case.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A band is performing on a stage.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-48-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"A man is playing a musical instrument.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-49",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 49",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "fish-stall.jpg",
+   "imageAlt": "A vendor in a white apron works at a market stall with fish and shellfish. Scales hang above the stall.",
+   "transcript": [
+    {
+     "text": "A customer is weighing some fruit.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A fisherman is mending a net.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is working at a market stall.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A waiter is serving seafood.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-49-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"A man is working at a market stall.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-50",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 50",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "farm-stand.jpg",
+   "imageAlt": "A farm stand table with vegetables, jars and packages of meat. A woman stands behind it and vehicles are parked behind her.",
+   "transcript": [
+    {
+     "text": "A farmer is driving a tractor.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is picking fruit from a tree.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some customers are paying at a register.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Food is being sold at an outdoor stand.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-50-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"Food is being sold at an outdoor stand.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-51",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 51",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "barber-hair-dryer.jpg",
+   "imageAlt": "A barber dries a seated man's hair with a hair dryer.",
+   "transcript": [
+    {
+     "text": "A man is drying another man's hair.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is shaving his beard.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A customer is paying a barber.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A woman is cutting a child's hair.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-51-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"A man is drying another man's hair.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-52",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 52",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "hospital-stretcher.jpg",
+   "imageAlt": "Medical staff in blue uniforms push a patient on a stretcher down a hospital corridor. The picture is blurred by their movement.",
+   "transcript": [
+    {
+     "text": "A doctor is examining an X-ray.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Medical staff are pushing a stretcher.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A nurse is writing a report.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Patients are waiting in a waiting room.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-52-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Only the statement \"Medical staff are pushing a stretcher.\" matches the picture.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-53",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 53",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "workplace"
+   ],
+   "image": "shoe-shelves.jpg",
+   "imageAlt": "Shelves stacked with white shoe boxes with price labels, and high-heeled shoes on display on top.",
+   "transcript": [
+    {
+     "text": "A customer is trying on a pair of shoes.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A clerk is packing a box.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Shoes are displayed on a shelf.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Some boxes are being delivered.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-53-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Only the statement \"Shoes are displayed on a shelf.\" matches the picture.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-54",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 54",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "kiosk-ladder.jpg",
+   "imageAlt": "A glass kiosk with a sign on top. A man stands on a stepladder at its left side.",
+   "transcript": [
+    {
+     "text": "Customers are lining up at a kiosk.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A worker is painting the roof.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A truck is delivering newspapers.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A man is standing on a ladder beside a kiosk.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-54-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Only the statement \"A man is standing on a ladder beside a kiosk.\" matches the picture.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toeic-ph-55",
+   "taskType": "toeic_photographs",
+   "title": "Photograph 55",
+   "accent": "US",
+   "cefrLevel": "A2",
+   "topics": [
+    "workplace"
+   ],
+   "image": "river-city.jpg",
+   "imageAlt": "A calm river between two banks with trees. Tall buildings are reflected in the water.",
+   "transcript": [
+    {
+     "text": "Buildings are reflected in the water.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "A ferry is crossing the river.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Tourists are riding in a boat.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Fishermen are standing on the bank.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "toeic-ph-55-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Look at the picture. Which statement best describes it?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Answer A"
+      },
+      {
+       "id": "b",
+       "text": "Answer B"
+      },
+      {
+       "id": "c",
+       "text": "Answer C"
+      },
+      {
+       "id": "d",
+       "text": "Answer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Only the statement \"Buildings are reflected in the water.\" matches the picture.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "toeic-part1-practice-01",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 1",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-01",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-07",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-09",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-11",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-29",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-35",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-36",
+     "title": "Photograph 7",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-02",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 2",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-02",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-10",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-13",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-31",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-38",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-43",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-03",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 3",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-03",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-16",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-18",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-37",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-39",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-46",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-04",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 4",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-12",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-17",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-21",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-40",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-42",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-47",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-05",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 5",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-14",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-19",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-24",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-41",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-45",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-51",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-06",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 6",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-15",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-20",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-27",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-44",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-48",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-55",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-07",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 7",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-04",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-22",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-23",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-28",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-49",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-50",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-08",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 8",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-05",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-25",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-30",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-32",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-52",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-53",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-part1-practice-09",
+   "exam": "toeic_lr",
+   "title": "TOEIC Part 1: Photographs, practice 9",
+   "kind": "mini",
+   "parts": [
+    {
+     "passageId": "toeic-ph-06",
+     "title": "Photograph 1",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-08",
+     "title": "Photograph 2",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-26",
+     "title": "Photograph 3",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-33",
+     "title": "Photograph 4",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-34",
+     "title": "Photograph 5",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-ph-54",
+     "title": "Photograph 6",
+     "instructions": "Look at the picture, then listen to the four statements. Choose the one that best describes it.",
+     "replayLimit": 1
+    }
+   ]
+  }
+ ]
+}

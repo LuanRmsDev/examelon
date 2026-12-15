@@ -45,7 +45,7 @@ class ToeicMockTest {
         for (file in folders.flatMap { it.listFiles { f -> f.extension == "json" }.orEmpty().toList() }) for (f in ExerciseBundle.parse(file.readText()).sets) {
             exerciseRepo.saveSet(StoredSet(f.id, requireNotNull(ExerciseSkill.fromWire(f.skill)), f.title, f.topic, f.level, f.exams, f.instructions, f.passage, f.timeLimitSec, f.items, "published"))
         }
-        val bundle = ListeningBundle.parse(File("../exams/toeic-lr/content/listening/listening.json").readText())
+        val bundle = ListeningBundle(listOf("listening", "photographs").flatMap { ListeningBundle.parse(File("../exams/toeic-lr/content/$it/listening.json").readText()).passages }, emptyList())
         val kept = ListeningBundle(bundle.passages.filter { withPhotographs || it.taskType != "toeic_photographs" }, emptyList())
         kept.storedPassages(imageKey = { it.image?.let { name -> "listening/images/$name" } }) { "audio/${it.id}.m4a" }.forEach(listeningRepo::savePassage)
         kept.storedQuestions().forEach(listeningRepo::saveQuestion)
@@ -58,6 +58,25 @@ class ToeicMockTest {
     )
 
     private fun byTask(start: MockSectionStart) = start.parts.groupBy { it.task }.mapValues { (_, parts) -> parts.sumOf { it.set.items.size } }
+
+    @Test
+    fun everyPhotographHasItsFileItsLicenseRowAndAPracticeTest() {
+        val folder = File("../exams/toeic-lr/content/photographs")
+        val bundle = ListeningBundle.parse(File(folder, "listening.json").readText())
+        val photos = bundle.passages.filter { it.taskType == "toeic_photographs" }
+        assertTrue(photos.size >= 50, "Part 1 needs a pool of at least 50 pictures, has ${photos.size}")
+        val sources = File(folder, "images/SOURCES.md").readText()
+        for (p in photos) {
+            val image = requireNotNull(p.image) { "${p.id} has no picture" }
+            val file = File(folder, "images/$image")
+            assertTrue(file.isFile && file.length() in 1_000..600_000, "$image is missing or the wrong size")
+            assertTrue("`$image`" in sources && sources.lineSequence().first { "`$image`" in it }.contains("| CC0 |"), "$image has no CC0 row in SOURCES.md")
+        }
+        assertEquals(photos.size, photos.map { it.image }.toSet().size, "a picture is used by one recording only")
+        val used = bundle.tests.flatMap { t -> t.parts.map { it.passageId } }
+        assertEquals(photos.map { it.id }.toSet(), used.toSet(), "every photograph is in a practice test")
+        assertTrue(bundle.tests.all { it.exam == "toeic_lr" })
+    }
 
     @Test
     fun withoutPhotographsTheExamIsNotOfferedAndSaysWhy() {

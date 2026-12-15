@@ -332,7 +332,7 @@ class ListeningAdmin(
         val STATUSES = setOf("draft", "in_review", "published", "retired")
         const val MAX_AUDIO_BYTES = 8_000_000
         const val MAX_IMAGE_BYTES = 600_000
-        const val MAX_FILES = 40
+        const val MAX_FILES = 60
 
         /** All the audio of one import. Caddy allows 60 MB for this endpoint, which leaves room for the form's own overhead. */
         const val MAX_TOTAL_AUDIO_BYTES = 50_000_000L

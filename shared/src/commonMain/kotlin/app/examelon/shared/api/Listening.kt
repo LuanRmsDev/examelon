@@ -69,6 +69,9 @@ data class ListeningPart(
     /** Most plays allowed in exam mode for this part. Null means no limit. */
     val replayLimit: Int? = null,
     val questions: List<ListeningQuestion>,
+    /** A picture the recording is about, with its description in words. Null when there is none. */
+    val imageUrl: String? = null,
+    val imageAlt: String? = null,
 )
 
 @Serializable
