@@ -68,13 +68,15 @@ import org.koin.core.parameter.parametersOf
 private const val MAX_ANSWER_MS = 30_000
 
 @Composable
-fun MockScreen(exam: String, onBack: () -> Unit, onFinished: () -> Unit, onOpenReview: (String) -> Unit = {}, onHome: () -> Unit = onBack) {
+fun MockScreen(exam: String, onBack: () -> Unit, onFinished: () -> Unit, onOpenReview: (String) -> Unit = {}, onHome: () -> Unit = onBack, browserBack: Int = 0) {
     val viewModel = koinViewModel<MockViewModel>(key = exam) { parametersOf(exam) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
     DisposableEffect(player, recorder) { onDispose { player.stop(); recorder.cancel() } }
-    MockContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) }, recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview, onHome = onHome)
+    // A recording never carries over to the next question, section or screen.
+    LaunchedEffect(state.step, state.section, state.stage?.stage, state.position) { player.stop() }
+    MockContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) }, recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview, onHome = onHome, browserBack = browserBack)
 }
 
 @Composable
@@ -90,11 +92,21 @@ fun MockContent(
     onOpenReview: (String) -> Unit = {},
     /** Where "leave the test" goes: Home. Before the test has started, Back goes one step back instead. */
     onHome: () -> Unit = onBack,
+    /** Counts presses of the browser's Back button (web); each one asks to leave, like the screen's own Back. */
+    browserBack: Int = 0,
 ) {
     var confirmLeave by remember { mutableStateOf(false) }
     // Once the test has started it was counted, so leaving gives it up: ask first.
     val started = state.session != null && state.step != MockStep.RESULT && state.step != MockStep.LIMIT_REACHED
     val leave = { if (started) confirmLeave = true else onBack() }
+    LaunchedEffect(browserBack) {
+        if (browserBack == 0) return@LaunchedEffect
+        when (state.step) {
+            MockStep.SUBMITTING, MockStep.FINISHING -> Unit // no way out while the answers are being sent
+            MockStep.RESULT -> onBack()
+            else -> leave()
+        }
+    }
     // Shown on every screen that offers a way out, including the ones that replace the whole page.
     val leaveDialog: @Composable () -> Unit = {
         if (confirmLeave) {
@@ -301,17 +313,18 @@ private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay
             val context: @Composable ColumnScope.() -> Unit = {
                 part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
                 q.item.imageUrl?.let { RemoteImage(it, q.item.imageAlt.orEmpty()) }
+            }
+            val hasContext = part.set.passage != null || q.item.imageUrl != null
+            // The Listen button leads the answer side, centered, above the question.
+            val answer: @Composable ColumnScope.() -> Unit = {
                 q.item.audioUrl?.let { url ->
                     Once(url in state.played, enabled = true) { onIntent(MockIntent.Played(url)); onPlay(url) }
                 }
-            }
-            val hasContext = part.set.passage != null || q.item.imageUrl != null || q.item.audioUrl != null
-            val answer: @Composable ColumnScope.() -> Unit = {
                 ItemBlock(q.item.copy(audioUrl = null, imageUrl = null), state.answers[q.key].orEmpty(), actions = actions, onPlay = {})
             }
             if (wide && hasContext) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s8)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), content = context)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally, content = context)
                     ExCard(Modifier.weight(1f), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
                 }
             } else if (wide) {
@@ -320,7 +333,7 @@ private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay
                     ExCard(Modifier.widthIn(max = 640.dp), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) { context(); answer() }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally) { context(); answer() }
             }
         }
         is SpeakQuestion -> SpeakingBlock(
@@ -365,7 +378,7 @@ private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay
 /** A recording button that works once: a second press is not allowed, as in the exam. */
 @Composable
 private fun Once(played: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s1)) {
         ListenButton(if (played) ListenState.Done else ListenState.Ready, onClick, enabled = enabled && !played)
         Text(if (played) "You have heard this recording." else "You hear it once.", style = Examelon.type.caption, color = Examelon.colors.inkMuted)
     }

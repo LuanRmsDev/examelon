@@ -59,6 +59,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -204,11 +205,14 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             )
         }
         flow<MockRoute> { entry ->
+            var browserBack by remember { mutableIntStateOf(0) }
+            BrowserBackGuard(enabled = true) { browserBack++ }
             MockScreen(
                 entry.toRoute<MockRoute>().exam, onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
                 onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<MockRoute> { inclusive = true } } },
                 // Pop the flow off: switching tab would save its state, and the Exams tab would bring the abandoned test back.
                 onHome = { nav.popBackStack(HomeRoute, inclusive = false) },
+                browserBack = browserBack,
             )
         }
         flow<PastTestsRoute> { entry ->
