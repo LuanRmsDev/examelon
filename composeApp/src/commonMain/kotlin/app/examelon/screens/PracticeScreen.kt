@@ -4,8 +4,6 @@ package app.examelon.screens
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
-import app.examelon.ui.components.ListGroup
-import app.examelon.ui.components.ListRow
 import app.examelon.ui.components.SectionHeader
 import app.examelon.ui.components.SkillKind
 import app.examelon.ui.components.SkillTile
@@ -56,11 +54,7 @@ fun PracticeScreen(onOpen: (PracticeType) -> Unit) {
 private fun Section(title: String, types: List<PracticeType>, onOpen: (PracticeType) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         SectionHeader(title)
-        if (LocalWideLayout.current) {
-            Grid(types) { PracticeCard(it) { onOpen(it) } }
-        } else {
-            ListGroup(types) { ListRow(it.name, description = it.examples, leading = { SkillTile(it.skills) }, onClick = { onOpen(it) }) }
-        }
+        Grid(types) { PracticeCard(it) { onOpen(it) } }
     }
 }
 

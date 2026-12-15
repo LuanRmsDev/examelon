@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,10 +21,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+
+/** Set by grids so the cards in one row stretch to the same height. */
+val LocalFillCellHeight = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /**
  * `ex-card`: `surface`, `radius-lg`, padding `space-4` unless told otherwise. Given [onClick] it is a button in the Lingo style: a 2dp
@@ -50,8 +55,8 @@ fun ExCard(
             .background(c.surface, shape).border(1.dp, c.border, shape)
     }
     Column(
-        modifier.fillMaxWidth().then(frame).padding(padding),
-        verticalArrangement = Arrangement.spacedBy(spacing),
+        modifier.fillMaxWidth().then(if (LocalFillCellHeight.current) Modifier.fillMaxHeight() else Modifier).then(frame).padding(padding),
+        verticalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterVertically),
         content = content,
     )
 }

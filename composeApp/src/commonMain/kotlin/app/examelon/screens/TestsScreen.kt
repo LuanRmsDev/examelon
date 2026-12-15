@@ -4,8 +4,6 @@ package app.examelon.screens
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
-import app.examelon.ui.components.ListGroup
-import app.examelon.ui.components.ListRow
 import app.examelon.ui.components.TargetExamTag
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
@@ -38,18 +36,7 @@ private val exams = listOf(
 @Composable
 fun TestsScreen(targetExam: String?, onOpenExam: (String) -> Unit) {
     ScreenScaffold("Exams", subtitle = "Mock tests that follow each exam’s format.") {
-        if (LocalWideLayout.current) {
-            Grid(exams) { exam -> ExamCard(exam, exam.name == targetExam) { onOpenExam(exam.name) } }
-        } else {
-            ListGroup(exams) { exam ->
-                ListRow(
-                    exam.name,
-                    description = exam.details,
-                    trailing = if (exam.name == targetExam) ({ TargetExamTag("Target") }) else null,
-                    onClick = { onOpenExam(exam.name) },
-                )
-            }
-        }
+        Grid(exams) { exam -> ExamCard(exam, exam.name == targetExam) { onOpenExam(exam.name) } }
     }
 }
 

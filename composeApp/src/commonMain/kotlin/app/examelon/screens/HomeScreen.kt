@@ -1,7 +1,6 @@
 
 package app.examelon.screens
 
-import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
@@ -190,7 +189,7 @@ private fun Recommendation(skill: SkillKind, onPractice: () -> Unit) {
     ExCard(padding = Space.s5) {
         Eyebrow("Recommended")
         Text("${skill.label} is your lowest skill", style = Examelon.type.heading2, color = Examelon.colors.ink)
-        ExButton("Practice ${skill.label.lowercase()}", onPractice)
+        PrimaryButton("Practice ${skill.label.lowercase()}", onPractice)
     }
 }
 

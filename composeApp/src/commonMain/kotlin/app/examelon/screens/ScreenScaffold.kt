@@ -1,6 +1,7 @@
 
 package app.examelon.screens
 
+import app.examelon.ui.components.LocalFillCellHeight
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -90,8 +94,11 @@ fun <T> Grid(items: List<T>, modifier: Modifier = Modifier, minCell: Dp = 260.dp
         val columns = gridColumns(maxWidth, minCell, gap, maxColumns)
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
             items.chunked(columns).forEach { rowItems ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    rowItems.forEach { Box(Modifier.weight(1f)) { item(it) } }
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    // Cards in one row share the tallest one's height.
+                    CompositionLocalProvider(LocalFillCellHeight provides true) {
+                        rowItems.forEach { Box(Modifier.weight(1f).fillMaxHeight()) { item(it) } }
+                    }
                     repeat(columns - rowItems.size) { Box(Modifier.weight(1f)) }
                 }
             }

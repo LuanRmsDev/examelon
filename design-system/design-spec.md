@@ -70,7 +70,7 @@ Home greets the user by name ("Good afternoon, Maya") and has two states, depend
 
 - Subtitle: "Here’s where you’re starting from."
 - Level card: a large B2 badge with "Upper intermediate" and "Initial level · Placement test, Nov 18", then one row per skill, then the note "Provisional until you practice more. Levels update as you go."
-- Recommendation card: "Speaking is your lowest skill" with the secondary button "Practice speaking".
+- Recommendation card: "Speaking is your lowest skill" with the primary button "Practice speaking" (it is the one main action on Home; changed from secondary in the Lingo pass).
 
 | Skill | Initial level (sample) |
 | --- | --- |
