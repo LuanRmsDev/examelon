@@ -35,6 +35,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import app.examelon.shared.api.PlanLimits
 import kotlinx.serialization.json.Json
 
 class PlanTest {
@@ -64,8 +65,28 @@ class PlanTest {
         assertEquals("free", plan.plan)
         assertNull(plan.source)
         assertEquals(1, plan.limits.testsPerDay)
-        assertEquals(30, plan.limits.practicePerDay)
+        assertNull(plan.limits.practicePerDay) // practice is unlimited for free learners
         assertEquals(1, plan.limits.placementTests)
+    }
+
+    @Test
+    fun theDashboardsLimitsReplaceTheDefaultsAfterTheCacheTime() {
+        var at = now
+        val moving = object : Clock() {
+            override fun getZone() = ZoneOffset.UTC
+            override fun withZone(zone: java.time.ZoneId?) = this
+            override fun instant(): Instant = at
+        }
+        val service = PlanService(repository, moving, Duration.ofSeconds(15))
+        assertEquals(1, service.freeLimits().testsPerDay)
+        repository.saveFreeLimits(PlanLimits(testsPerDay = 4, practicePerDay = 20, placementTests = null), "a@x.test")
+        assertEquals(1, service.freeLimits().testsPerDay, "read again only after the cache time")
+        at = now.plusSeconds(16)
+        assertEquals(PlanLimits(4, 20, null), service.freeLimits())
+        assertEquals(PlanLimits(4, 20, null), service.planOf("nobody").limits)
+        repository.saveFreeLimits(PlanLimits(null, null, null), "a@x.test") // saving again replaces the one row
+        at = now.plusSeconds(40)
+        assertNull(service.freeLimits().testsPerDay)
     }
 
     @Test

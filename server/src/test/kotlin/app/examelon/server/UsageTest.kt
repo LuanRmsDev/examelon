@@ -22,7 +22,7 @@ import app.examelon.server.platform.SupabaseAuthConfig
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine
-import app.examelon.shared.api.LimitReachedError
+import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanResponse
 import com.auth0.jwk.Jwk
 import com.auth0.jwk.JwkProvider
@@ -31,7 +31,6 @@ import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
 import java.math.BigInteger
@@ -50,7 +49,6 @@ import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
@@ -86,13 +84,31 @@ class UsageTest {
     private fun premium(user: String) = plans.save(StoredSubscription(user, "premium", "admin", "active", null, null, noon))
 
     @Test
-    fun aFreeLearnerGetsThirtyPracticeStartsAndThenIsRefused() {
+    fun practiceIsUnlimitedForAFreeLearnerAndIsNotCounted() {
         val usage = service()
-        repeat(30) { usage.consume("u1", Metrics.PRACTICE) }
+        repeat(100) { usage.consume("u1", Metrics.PRACTICE) }
+        assertEquals(0, usage.usageOf("u1")!!.practiceToday)
+        assertTrue(usageRepository.counts("u1", LocalDate.of(2026, 12, 12)).isEmpty())
+    }
+
+    @Test
+    fun aPracticeLimitSetInTheDashboardIsEnforced() {
+        plans.saveFreeLimits(PlanLimits(testsPerDay = 1, practicePerDay = 3, placementTests = 1), "admin@x.test")
+        val usage = service()
+        repeat(3) { usage.consume("u1", Metrics.PRACTICE) }
         val e = assertFailsWith<LimitReached> { usage.consume("u1", Metrics.PRACTICE) }
         assertEquals(Metrics.PRACTICE, e.metric)
-        assertEquals(Instant.parse("2026-12-13T00:00:00Z"), e.resetsAt)
         usage.consume("u2", Metrics.PRACTICE) // another learner is not affected
+    }
+
+    @Test
+    fun aFreeLearnerIsRefusedAfterTheDaysTestAndToldWhenItComesBack() {
+        val usage = service()
+        usage.consume("u1", Metrics.TEST)
+        val e = assertFailsWith<LimitReached> { usage.consume("u1", Metrics.TEST) }
+        assertEquals(Metrics.TEST, e.metric)
+        assertEquals(Instant.parse("2026-12-13T00:00:00Z"), e.resetsAt)
+        usage.consume("u2", Metrics.TEST) // another learner is not affected
     }
 
     @Test
@@ -100,7 +116,7 @@ class UsageTest {
         val usage = service()
         usage.consume("u1", Metrics.TEST)
         assertFailsWith<LimitReached> { usage.consume("u1", Metrics.TEST) }
-        usage.consume("u1", Metrics.PRACTICE) // practice has its own counter
+        usage.consume("u1", Metrics.PRACTICE) // practice is separate, and unlimited
     }
 
     @Test
@@ -125,20 +141,20 @@ class UsageTest {
     @Test
     fun theSameStartAgainSoonCountsOnce() {
         val usage = service()
-        repeat(5) { usage.consume("u1", Metrics.PRACTICE, "set:s1") }
-        assertEquals(1, usage.usageOf("u1")!!.practiceToday)
+        repeat(5) { usage.consume("u1", Metrics.TEST, "test:t1") }
+        assertEquals(1, usage.usageOf("u1")!!.testsToday)
         clock = Clock.fixed(noon.plusSeconds(16 * 60), ZoneOffset.UTC)
-        usage.consume("u1", Metrics.PRACTICE, "set:s1")
-        assertEquals(2, usage.usageOf("u1")!!.practiceToday)
+        // Past the window it is a new start, and the day's one test is already used.
+        assertFailsWith<LimitReached> { usage.consume("u1", Metrics.TEST, "test:t1") }
     }
 
     @Test
     fun aStartThatFailsBeforeDoingWorkIsGivenBack() = runBlocking {
         val usage = service()
-        assertFailsWith<InvalidInput> { usage.practice("u1") { throw InvalidInput("not a wav") } }
-        assertEquals(0, usage.usageOf("u1")!!.practiceToday)
-        usage.practice("u1") { "scored" }
-        assertEquals(1, usage.usageOf("u1")!!.practiceToday)
+        assertFailsWith<InvalidInput> { usage.counted("u1", Metrics.TEST) { throw InvalidInput("not a wav") } }
+        assertEquals(0, usage.usageOf("u1")!!.testsToday)
+        usage.counted("u1", Metrics.TEST) { "scored" }
+        assertEquals(1, usage.usageOf("u1")!!.testsToday)
     }
 
     @Test
@@ -183,33 +199,29 @@ class UsageTest {
     }
 
     @Test
-    fun openingASetCountsAndThe31stDifferentSetIsAnswered429WithTheResetTime() = testApplication {
-        // 30 distinct "sets" cannot be built cheaply, so the counter is filled first and the route is the 31st start.
+    fun aFreeLearnerCanOpenSetsAsOftenAsTheyLikeAndNothingIsCounted() = testApplication {
         exerciseSet()
+        // Even with a counter already "full" from before the limit was lifted, practice is never refused.
         repeat(30) { usageRepository.tryConsume("learner", Metrics.PRACTICE, LocalDate.now(ZoneOffset.UTC), 30) }
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = exercises, plans = plans, usage = usageRepository) }
-        val refused = client.get("/v1/exercises/sets/s1") { bearerAuth(token("learner")) }
-        assertEquals(HttpStatusCode.TooManyRequests, refused.status)
-        assertNotNull(refused.headers[HttpHeaders.RetryAfter])
-        val body = json.decodeFromString<LimitReachedError>(refused.bodyAsText())
-        assertEquals("limit_reached", body.code)
-        assertEquals(Metrics.PRACTICE, body.metric)
-        assertTrue(body.resetsAt.endsWith("T00:00:00Z"), body.resetsAt)
-        // a wrong id costs nothing and other learners are unaffected
-        assertEquals(HttpStatusCode.OK, client.get("/v1/exercises/sets/s1") { bearerAuth(token("other")) }.status)
+        for (id in listOf("s1", "s2", "s1", "s2", "s1")) {
+            assertEquals(HttpStatusCode.OK, client.get("/v1/exercises/sets/$id") { bearerAuth(token("learner")) }.status)
+        }
+        // a wrong id still costs nothing
         assertEquals(HttpStatusCode.NotFound, client.get("/v1/exercises/sets/nope") { bearerAuth(token("other")) }.status)
-        assertEquals(1, usageRepository.counts("other", LocalDate.now(ZoneOffset.UTC))[Metrics.PRACTICE])
+        assertNull(usageRepository.counts("other", LocalDate.now(ZoneOffset.UTC))[Metrics.PRACTICE])
     }
 
     @Test
-    fun theSameSetOpenedAgainDoesNotUseAnotherSlotAndPremiumSeesNoUsage() = testApplication {
+    fun freePracticeIsNotCountedAndPremiumSeesNoUsage() = testApplication {
         exerciseSet()
         premium("vip")
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = exercises, plans = plans, usage = usageRepository) }
         repeat(3) { assertEquals(HttpStatusCode.OK, client.get("/v1/exercises/sets/s1") { bearerAuth(token("free")) }.status) }
         val free = json.decodeFromString<PlanResponse>(client.get("/v1/me/plan") { bearerAuth(token("free")) }.bodyAsText())
-        assertEquals(1, free.usage!!.practiceToday)
+        assertEquals(0, free.usage!!.practiceToday)
         assertEquals(0, free.usage!!.testsToday)
+        assertNull(free.limits.practicePerDay)
         val vip = json.decodeFromString<PlanResponse>(client.get("/v1/me/plan") { bearerAuth(token("vip")) }.bodyAsText())
         assertNull(vip.usage)
     }

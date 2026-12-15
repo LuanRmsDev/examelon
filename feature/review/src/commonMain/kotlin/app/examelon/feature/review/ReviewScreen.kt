@@ -79,11 +79,14 @@ fun ReviewContent(state: ReviewState, onIntent: (ReviewIntent) -> Unit, onBack: 
                 // A reading text is shown once for the questions that follow it.
                 q.passage?.takeIf { it != lastPassage }?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
                 lastPassage = q.passage
+                val speaking = q.speaking
+                val item = q.item
+                val review = q.review
                 when {
-                    q.speaking != null -> SpeakingCard(number, q.speaking!!, q.earned, onPlay)
-                    q.item != null && q.review != null -> {
-                        q.item!!.audioUrl?.let { url -> QuietAction("Listen to the recording", { onPlay(url) }) }
-                        Review(number, q.item!!, q.review!!)
+                    speaking != null -> SpeakingCard(number, speaking, q.earned, onPlay)
+                    item != null && review != null -> {
+                        item.audioUrl?.let { url -> QuietAction("Listen to the recording", { onPlay(url) }) }
+                        Review(number, item, review)
                     }
                 }
             }

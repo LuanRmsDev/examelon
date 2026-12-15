@@ -2,7 +2,6 @@ package app.examelon.server.domain.limits
 
 import app.examelon.server.core.DomainException
 import app.examelon.server.core.LimitReached
-import app.examelon.server.domain.plan.PlanRules
 import app.examelon.server.domain.plan.PlanService
 import app.examelon.shared.api.PlanUsage
 import java.time.Clock
@@ -64,12 +63,14 @@ class UsageService(
     fun resetsAt(): Instant = today().plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC)
 
     private fun limitOf(userId: String, metric: String): Int? {
-        if (plans.isPremium(userId)) return null
-        return when (metric) {
-            Metrics.PRACTICE -> PlanRules.FREE.practicePerDay
-            Metrics.TEST -> PlanRules.FREE.testsPerDay
+        // The cheap, cached check first: with no limit on this metric, who is premium does not matter and costs no query.
+        val limit = when (metric) {
+            Metrics.PRACTICE -> plans.freeLimits().practicePerDay // null while free practice is unlimited: such a start is not counted at all
+            Metrics.TEST -> plans.freeLimits().testsPerDay
             else -> error("Unknown metric $metric")
         }
+        if (limit == null || plans.isPremium(userId)) return null
+        return limit
     }
 
     private fun today(): LocalDate = LocalDate.ofInstant(clock.instant(), ZoneOffset.UTC)

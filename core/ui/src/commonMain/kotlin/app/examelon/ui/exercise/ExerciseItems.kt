@@ -15,6 +15,7 @@ import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.tactile
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
+import app.examelon.ui.theme.SizeTap
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,9 +41,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, onPlay: (String) -> Unit) {
+fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, onPlay: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = Examelon.colors
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
         item.imageUrl?.let { RemoteImage(it, item.imageAlt.orEmpty()) }
         item.audioUrl?.let { url -> PrimaryButton("Play the audio", { onPlay(url) }, Modifier.fillMaxWidth()) }
@@ -123,7 +124,7 @@ private fun Piece(text: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         text,
         Modifier
-            .defaultMinSize(minHeight = 44.dp)
+            .defaultMinSize(minHeight = SizeTap)
             .tactile(if (selected) c.brand else c.borderStrong, pressed, true, shape, 3.dp)
             .background(if (selected) c.brandSoft else c.surface, shape)
             .border(1.dp, if (selected) c.brand else c.borderStrong, shape)
@@ -136,11 +137,11 @@ private fun Piece(text: String, selected: Boolean, onClick: () -> Unit) {
 // ───────────────────────────── the result ─────────────────────────────
 
 @Composable
-fun Review(number: Int, item: ExerciseItem, review: ItemReview) {
+fun Review(number: Int, item: ExerciseItem, review: ItemReview, modifier: Modifier = Modifier) {
     val c = Examelon.colors
     val written = item.engine == ExerciseEngine.WRITTEN_RESPONSE
     val given = ExerciseAnswers.describe(item, review.answer).ifBlank { "No answer" }
-    ExCard(spacing = Space.s4) {
+    ExCard(modifier, spacing = Space.s4) {
         // The question and how it went, then one labeled block per part, so each part is told apart by its label and box, not only by its tone.
         Column(verticalArrangement = Arrangement.spacedBy(Space.s1)) {
             Text(if (review.correct) "Correct" else if (review.earned > 0) "Partly correct" else "Not quite", style = Examelon.type.label, color = if (review.correct) c.success else c.danger)

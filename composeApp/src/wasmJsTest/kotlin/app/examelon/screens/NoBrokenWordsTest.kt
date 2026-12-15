@@ -52,7 +52,7 @@ class NoBrokenWordsTest {
                 Account("Maximilian Alexander", longEmail),
                 YourDetails("Maximilian Alexander", "1993", "Portuguese", "Saint Vincent and the Grenadines", longGoals, "Cambridge C2 Proficiency", "30 minutes a day"),
                 ThemeMode.System, {}, {}, {}, {},
-                plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))),
+                plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = null, placementTests = 1))),
             )
         },
         "list row, long value" to {

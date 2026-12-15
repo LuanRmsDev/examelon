@@ -10,13 +10,16 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
 class PaywallTest {
-    private val free = PlanResponse(PlanNames.FREE, limits = PlanLimits(1, 30, 1))
+    private val free = PlanResponse(PlanNames.FREE, limits = PlanLimits(1, null, 1))
 
     @Test
     fun theBenefitsQuoteTheLimitsTheServerSent() {
         val benefits = premiumBenefits(free)
         assertEquals("Unlimited tests (free plan: 1 a day)", benefits[0])
-        assertEquals("Unlimited practice (free plan: 30 exercises a day)", benefits[1])
+        // Free practice is unlimited, so Premium does not advertise it.
+        assertEquals(listOf("Unlimited tests (free plan: 1 a day)", "Retake the placement test whenever you want", "No ads"), benefits)
+        val capped = premiumBenefits(PlanResponse(PlanNames.FREE, limits = PlanLimits(1, 30, 1)))
+        assertEquals("Unlimited practice (free plan: 30 exercises a day)", capped[1])
     }
 
     @Test

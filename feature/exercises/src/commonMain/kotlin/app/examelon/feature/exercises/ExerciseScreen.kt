@@ -23,6 +23,7 @@ import app.examelon.ui.exercise.ItemBlock
 import app.examelon.ui.exercise.Review
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
+import app.examelon.ui.theme.SizeTap
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -183,7 +184,7 @@ private fun Chips(values: List<String?>, selected: String?, label: (String?) -> 
             Text(
                 label(v),
                 Modifier
-                    .defaultMinSize(minHeight = 40.dp)
+                    .defaultMinSize(minHeight = SizeTap)
                     .background(if (on) c.brandSoft else c.surface, RoundedCornerShape(Radius.md))
                     .border(1.dp, if (on) c.brand else c.borderStrong, RoundedCornerShape(Radius.md))
                     .clickable(role = Role.Button) { onSelect(v) }
@@ -205,10 +206,11 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     val c = Examelon.colors
     ProgressTrack((state.index + 1f) / set.items.size, c.brand, "Progress", state.index + 1, set.items.size)
     // A passage goes on the left. Short instructions alone stay with the question, so the left column is never nearly empty.
-    val left: (@Composable ColumnScope.() -> Unit)? = if (set.passage == null) null else {
+    val passage = set.passage
+    val left: (@Composable ColumnScope.() -> Unit)? = if (passage == null) null else {
         {
             if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.body, color = c.inkMuted)
-            ExCard { Text(set.passage!!, style = Examelon.type.body, color = c.ink) }
+            ExCard { Text(passage, style = Examelon.type.body, color = c.ink) }
         }
     }
     SplitPage(left = left) {

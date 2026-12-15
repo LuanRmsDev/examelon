@@ -1422,6 +1422,37 @@ class AdminTest {
     }
 
     @Test
+    fun limitsNeedAnAdminSessionAndAnAdminSetsTheFreePlansLimits() = testApplication {
+        val w = world(); start(w)
+        assertEquals(HttpStatusCode.Unauthorized, browser().get("/admin/api/plans/limits").status)
+        assertEquals(HttpStatusCode.Unauthorized, browser().sendJson(HttpMethod.Put, "/admin/api/plans/limits", """{"testsPerDay":5}""").status)
+        val c = browser(); c.signInAsAdmin(w)
+        // Nothing set yet: the defaults of the code.
+        assertEquals("""{"testsPerDay":1,"practicePerDay":null,"placementTests":1}""", c.get("/admin/api/plans/limits").bodyAsText())
+        val saved = c.sendJson(HttpMethod.Put, "/admin/api/plans/limits", """{"testsPerDay":3,"practicePerDay":50}""")
+        assertEquals(HttpStatusCode.OK, saved.status, saved.bodyAsText())
+        assertEquals(app.examelon.shared.api.PlanLimits(3, 50, null), w.plans.freeLimits())
+        // A learner sees the new limits on their plan.
+        val learner = "3f2b8c1e-0000-4000-8000-0000000000bb"
+        val plan = json.decodeFromString<app.examelon.shared.api.PlanResponse>(
+            createClient {}.get("/v1/me/plan") { header(HttpHeaders.Authorization, "Bearer ${sign(learner, "l@example.com", "aal1", "s")}") }.bodyAsText(),
+        )
+        assertEquals(app.examelon.shared.api.PlanLimits(3, 50, null), plan.limits)
+        assertTrue(c.get("/admin/api/audit").bodyAsText().contains("plan.limits"))
+    }
+
+    @Test
+    fun theLimitsAreChecked() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        for (body in listOf("""{"testsPerDay":-1}""", """{"practicePerDay":10001}""", "nonsense", """{"testsPerDay":"many"}""")) {
+            assertEquals(HttpStatusCode.BadRequest, c.sendJson(HttpMethod.Put, "/admin/api/plans/limits", body).status, body)
+        }
+        assertNull(w.plans.freeLimits(), "a refused change stores nothing")
+        assertEquals(HttpStatusCode.OK, c.sendJson(HttpMethod.Put, "/admin/api/plans/limits", """{"testsPerDay":0}""").status, "0 is allowed: none")
+    }
+
+    @Test
     fun grantingChecksTheUserIdTheDaysAndTheNote() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)

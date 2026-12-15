@@ -24,7 +24,7 @@ Requirement ids: this plan fills `ONB-06` (diagnostic), `PRG-02`, `PRG-09`, `PRG
 - **The placement test (v2, 2026-12-13):** at most 50 questions (8 grammar, 8 vocabulary, 8 reading, 16 listening, 4 speaking), a countdown per question (`PlacementTiming`), no going back, a level for speaking.
 - **Fluency and pronunciation instead of speaking (2026-12-13, owner decision):** the placement test measures six skills: grammar, vocabulary, reading, listening, fluency and pronunciation. The speaking questions (listen and say it back) stay, since 2026-12-14 four of them, one per level, all in a generated voice, but report two levels, from `PronunciationScoring` and `FluencyScoring` in `shared/`; the server measures pace and pauses from the recording (the recording itself is still never stored). The old single `speaking` level stops counting once a test measures the new two, and fluency and pronunciation count towards the overall level. Next is disabled until a question is answered; the timer still moves on.
 - **Half generated voices, half real (2026-12-13, owner decision):** learners are used to generated voices, so the placement test takes half of its listening and speaking questions from clips whose voice is *synthetic* and half from *human* ones (`clips.voice`, migration V29, default human; the 200 bundled Common Voice clips are all human). A listening block takes 2 + 2 items from a set that has both, a speaking level takes 1 + 1 clips. **Needs content:** upload generated-voice clips (Voice = Generated in the Listen & repeat page) and listening sets whose items use them; until then the test is all real voices.
-- **Free users: 30 practice exercises a day in total** (speech-processed ones included). **Premium: no caps at all for now** (a speech cap can be added later if the cost of speech scoring requires it).
+- **Free users: unlimited practice** (owner decision 2026-12-15; it was 30 exercises a day, speech-processed ones included). The 1 test a day and 1 placement test stay. `PlanRules.FREE.practicePerDay` is `null`, so a practice start is not counted. The three free limits (tests a day, practice a day, placement tests in total) are set in the admin dashboard under **Plan limits** (table `plan_settings`, audited as `plan.limits`); the code's `PlanRules.FREE` is only the default until the first save. A change reaches learners within 15 seconds. **Premium: no caps at all for now** (a speech cap can be added later if the cost of speech scoring requires it).
 - **The day resets at 00:00 UTC** for every limit. The app shows the reset in the user's local time.
 - **Payments: RevenueCat** for Google Play and the App Store, with **Stripe** for the web, and our own `subscription` table as the source of truth.
 - **A test counts when it starts** (refunded if the server fails).
@@ -52,11 +52,11 @@ All numbers live in one place on the server (`PlanLimits`, a constants object fi
 | --- | --- | --- |
 | Placement test | 1 in total | Unlimited, from Profile |
 | Tests (placement counts as one) | 1 per day | Unlimited |
-| Practice exercises in total, any kind (Grammar, Vocabulary, Reading, Writing, Listening, Listen & write, Read & write, Listen & repeat, Speaking) | **30 per day** | Unlimited |
+| Practice exercises in total, any kind (Grammar, Vocabulary, Reading, Writing, Listening, Listen & write, Read & write, Listen & repeat, Speaking) | ~~30 per day~~ **Unlimited** (since 2026-12-15) | Unlimited |
 | Ads | Yes | None |
 | Extra attempts from a rewarded ad | Later | Not needed |
 
-- **Decided: free practice.** 30 exercises a day in total for free users. An "exercise" is one set or one clip started (a set of questions counts once, not per question).
+- **Decided: free practice.** Unlimited for free users since 2026-12-15 (it was 30 a day). An "exercise" is one set or one clip started (a set of questions counts once, not per question).
 - **Decided: premium has no caps** for now, speech-processed practice included. The `speech_attempt` metric and the rewarded-ad credits are kept in the design so a speech cap can be switched on later without a rewrite.
 - **Decided: a test counts when it starts**, so quitting and restarting is not a loophole; it is refunded automatically if the server fails to build the test.
 - **Decided: the day resets at 00:00 UTC**, and the app says the local time ("resets at 9 pm"). A per-user time zone is friendlier but easy to game from the client.

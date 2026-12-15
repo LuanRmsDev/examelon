@@ -75,8 +75,12 @@ class PlacementService(
 
     fun start(userId: String): PlacementSession {
         val began = System.nanoTime()
-        if (!plans.isPremium(userId) && results.placementsTaken(userId) >= 1) {
-            throw PremiumRequired("The free plan includes one placement test. Premium lets you take it again.")
+        val allowed = plans.freeLimits().placementTests
+        if (allowed != null && !plans.isPremium(userId) && results.placementsTaken(userId) >= allowed) {
+            throw PremiumRequired(
+                if (allowed == 1) "The free plan includes one placement test. Premium lets you take it again."
+                else "The free plan includes $allowed placement tests. Premium lets you take it again.",
+            )
         }
         val built = build()
         val speaking = buildSpeaking()

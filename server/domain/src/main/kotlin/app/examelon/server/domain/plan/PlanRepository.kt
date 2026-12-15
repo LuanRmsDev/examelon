@@ -1,5 +1,6 @@
 package app.examelon.server.domain.plan
 
+import app.examelon.shared.api.PlanLimits
 import java.time.Instant
 
 /** One row of `subscriptions`. A learner with none is on the free plan. */
@@ -30,6 +31,12 @@ interface PlanRepository {
     fun recent(limit: Int): List<StoredSubscription>
 
     fun count(): Int
+
+    /** The free plan's limits as set in the dashboard, or `null` when none were set (the defaults in [PlanRules] apply). */
+    fun freeLimits(): PlanLimits? = null
+
+    /** Replaces the free plan's limits. [by] is the admin's e-mail, kept with the row. */
+    fun saveFreeLimits(limits: PlanLimits, by: String) = Unit
 }
 
 /** Used when the server runs without a database (local development): nobody has a premium record, so everyone is on the free plan. */
