@@ -35,9 +35,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -160,7 +160,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
 @Composable
 private fun SetCard(set: ExerciseSetSummary, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s2) {
+    ExCard(spacing = Space.s2, onClick = onClick) {
         Text(set.title, style = Examelon.type.heading3, color = c.ink)
         Text("${topicLabel(set.topic)} · Level ${set.level} · ${set.itemCount} questions", style = Examelon.type.caption, color = c.inkMuted)
         PreparesFor(app.examelon.shared.examLabels(set.exams))

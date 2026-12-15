@@ -1,10 +1,9 @@
 package app.examelon.ui.theme
 
 import app.examelon.ui.resources.Res
-import app.examelon.ui.resources.bricolage_grotesque_bold
-import app.examelon.ui.resources.bricolage_grotesque_semibold
-import app.examelon.ui.resources.instrument_sans_regular
-import app.examelon.ui.resources.instrument_sans_semibold
+import app.examelon.ui.resources.nunito_extrabold
+import app.examelon.ui.resources.nunito_regular
+import app.examelon.ui.resources.nunito_semibold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
@@ -17,7 +16,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 
-/** Type styles from tokens.json. Display is Bricolage Grotesque, everything people read is Instrument Sans. */
+/** Type styles from tokens.json. Lingo direction: everything is Nunito, ExtraBold for display and headings. */
 @Immutable
 class ExamelonType(
     val displayXl: TextStyle,
@@ -37,12 +36,13 @@ class ExamelonType(
 @Composable
 fun rememberExamelonType(): ExamelonType {
     val display = FontFamily(
-        Font(Res.font.bricolage_grotesque_semibold, FontWeight.SemiBold),
-        Font(Res.font.bricolage_grotesque_bold, FontWeight.Bold),
+        Font(Res.font.nunito_semibold, FontWeight.SemiBold),
+        Font(Res.font.nunito_extrabold, FontWeight.Bold),
+        Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
     )
     val text = FontFamily(
-        Font(Res.font.instrument_sans_regular, FontWeight.Normal),
-        Font(Res.font.instrument_sans_semibold, FontWeight.SemiBold),
+        Font(Res.font.nunito_regular, FontWeight.Normal),
+        Font(Res.font.nunito_semibold, FontWeight.SemiBold),
     )
     return remember(display, text) {
         ExamelonType(
@@ -52,8 +52,8 @@ fun rememberExamelonType(): ExamelonType {
             scoreXl = style(display, FontWeight.Bold, 64, 64, (-0.03).em).copy(fontFeatureSettings = "tnum"),
             scoreM = style(display, FontWeight.Bold, 28, 32, (-0.01).em).copy(fontFeatureSettings = "tnum"),
             heading1 = style(display, FontWeight.Bold, 26, 32, (-0.01).em),
-            heading2 = style(display, FontWeight.SemiBold, 20, 26),
-            heading3 = style(text, FontWeight.SemiBold, 17, 22),
+            heading2 = style(display, FontWeight.Bold, 20, 26),
+            heading3 = style(display, FontWeight.Bold, 17, 22),
             bodyL = style(text, FontWeight.Normal, 17, 27),
             body = style(text, FontWeight.Normal, 15, 22),
             bodyStrong = style(text, FontWeight.SemiBold, 15, 22),

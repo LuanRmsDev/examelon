@@ -9,14 +9,14 @@ import app.examelon.ui.components.ListRow
 import app.examelon.ui.components.TargetExamTag
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 
 private class Exam(val name: String, val details: String)
@@ -56,13 +56,15 @@ fun TestsScreen(targetExam: String?, onOpenExam: (String) -> Unit) {
 @Composable
 private fun ExamCard(exam: Exam, isTarget: Boolean, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s2) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
-            Text(exam.name, Modifier.weight(1f), style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+    ExCard(onClick = onClick) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+                Text(exam.name, style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+                Text(exam.details, style = Examelon.type.caption, color = c.inkMuted)
+            }
             if (isTarget) TargetExamTag("Target")
             ExIconView(ExIcons.Chevron, c.inkSubtle, size = Space.s5)
         }
-        Text(exam.details, style = Examelon.type.caption, color = c.inkMuted)
     }
 }
 

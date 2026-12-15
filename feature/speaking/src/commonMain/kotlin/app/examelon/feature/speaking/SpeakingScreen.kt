@@ -24,7 +24,6 @@ import app.examelon.ui.components.WordChips
 import app.examelon.ui.components.formatTime
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,13 +32,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -121,7 +119,7 @@ private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
 private fun TaskCard(task: SpeakingTask, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
     val info = task.info()
-    ExCard(Modifier.clickable(role = Role.Button, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }), spacing = Space.s2) {
+    ExCard(spacing = Space.s2, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }) {
         Text(info.title, style = Examelon.type.heading3, color = c.ink)
         Text(info.description, style = Examelon.type.body, color = c.inkMuted)
         PreparesFor(examLabels(info.exams))

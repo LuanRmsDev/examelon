@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,12 +24,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +58,7 @@ fun RecordButton(
     val c = Examelon.colors
     val source = remember { MutableInteractionSource() }
     val focused = source.keyboardFocused()
+    val pressed by source.collectIsPressedAsState()
     val pulse = if (state == RecordState.Recording && !reduceMotion) {
         val t = rememberInfiniteTransition()
         t.animateFloat(0f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse)).value
@@ -83,7 +84,7 @@ fun RecordButton(
                 .focusRing(focused, c.focusRing, 36.dp)
                 .then(
                     if (state == RecordState.Recording) Modifier.drawHalo(c.dangerSoft, 6.dp + 3.dp * pulse)
-                    else if (state == RecordState.Ready && !locked) Modifier.shadow(6.dp, CircleShape, ambientColor = c.shadowKey.copy(alpha = 0.1f), spotColor = c.shadowKey.copy(alpha = 0.1f))
+                    else if (state == RecordState.Ready && !locked) Modifier.tactile(c.brandStrong, pressed, true, CircleShape)
                     else Modifier,
                 )
                 .background(fill, CircleShape)

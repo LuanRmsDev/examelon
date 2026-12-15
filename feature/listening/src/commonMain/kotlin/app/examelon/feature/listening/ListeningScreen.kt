@@ -38,7 +38,6 @@ import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,12 +49,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -180,14 +178,16 @@ private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit)
 @Composable
 private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
     val c = Examelon.colors
-    ExCard(Modifier.clickable(role = Role.Button, onClick = onClick), spacing = Space.s2) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
-            Text(test.title, Modifier.weight(1f), style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+    ExCard(onClick = onClick) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+                Text(test.title, style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
+                val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
+                Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
+                PreparesFor(listOf(examLabel(test.exam)))
+            }
             ExIconView(ExIcons.Chevron, c.inkSubtle, size = Space.s5)
         }
-        val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
-        Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
-        PreparesFor(listOf(examLabel(test.exam)))
     }
 }
 
