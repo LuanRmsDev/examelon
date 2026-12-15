@@ -6,10 +6,10 @@ import app.examelon.shared.api.ExerciseSkill
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExCard
 import androidx.compose.foundation.layout.widthIn
-import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.Grid
-import app.examelon.ui.components.ContextAnswer
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.PreparesFor
@@ -30,6 +30,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -39,9 +40,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -116,10 +117,10 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     }
     val inList = state.step == ExerciseStep.CHOOSE
     FeatureScaffold(
+        maxWidth = WidePageWidth,
         title = kind.label,
         subtitle = state.skill.subtitle(),
         onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
-        maxWidth = WidePageWidth,
         headerTrailing = {
             state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
                 Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
@@ -203,10 +204,15 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     val item = state.item ?: return
     val c = Examelon.colors
     ProgressTrack((state.index + 1f) / set.items.size, c.brand, "Progress", state.index + 1, set.items.size)
-    if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-    // A text to read goes beside the question on a wide window; with none, the question is one centered card.
-    val passage = set.passage
-    ContextAnswer(passage?.let { text -> { ExCard { Text(text, style = Examelon.type.body, color = c.ink) } } }) {
+    // A passage goes on the left. Short instructions alone stay with the question, so the left column is never nearly empty.
+    val left: (@Composable ColumnScope.() -> Unit)? = if (set.passage == null) null else {
+        {
+            if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.body, color = c.inkMuted)
+            ExCard { Text(set.passage!!, style = Examelon.type.body, color = c.ink) }
+        }
+    }
+    SplitPage(left = left) {
+        if (left == null && set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.body, color = c.inkMuted)
         ItemBlock(
             item, state.answers[item.id].orEmpty(),
             ItemActions(
@@ -217,15 +223,11 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
             ),
             onPlay,
         )
-    }
-    state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-        if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
-        // A reasonable width at the end of the row on a wide window; the whole row on a phone.
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-            val go = Modifier.widthIn(max = 420.dp).fillMaxWidth()
-            if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, go)
-            else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, go)
+        state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
+            if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
+            if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, Modifier.weight(1f))
+            else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, Modifier.weight(1f))
         }
     }
 }

@@ -20,15 +20,14 @@ import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.widthIn
-import app.examelon.ui.components.WidePageWidth
-import app.examelon.ui.components.SidePanelPage
 import app.examelon.ui.components.Grid
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.ExamHeader
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.SplitPage
+import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
 import app.examelon.ui.components.LoadingScreen
@@ -45,6 +44,7 @@ import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -54,9 +54,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -135,9 +135,9 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
         Stage.RUNNING -> if (session != null) {
             val practice = session.mode == TestMode.PRACTICE
             FeatureScaffold(
+                maxWidth = WidePageWidth,
                 title = if (practice) session.test.summary.title else null,
                 onBack = if (practice) leave else null,
-                maxWidth = WidePageWidth,
                 headerTrailing = { Text("Part ${session.partIndex + 1} of ${session.test.parts.size}", style = Examelon.type.label, color = c.inkMuted) },
                 pinnedHeader = if (inExam) {
                     {
@@ -205,31 +205,31 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
     val c = Examelon.colors
     val part = session.part
     val practice = session.mode == TestMode.PRACTICE
-    SidePanelPage(side = {
-        ExCard(spacing = Space.s3) {
-            Text(part.title, style = Examelon.type.heading3, color = c.ink)
-            if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
-            part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-                val canStart = playing || session.canPlay(part)
-                ListenButton(
-                    state = when {
-                        playing -> ListenState.Playing
-                        session.playsOf(part) > 0 -> ListenState.Done
-                        else -> ListenState.Ready
-                    },
-                    onClick = { onIntent(ListeningIntent.TogglePlay(playing)) },
-                    enabled = canStart,
+    // Left: what the part is about and its picture. Right: the recording, the questions and the buttons.
+    val left: @Composable ColumnScope.() -> Unit = {
+        Text(part.title, style = Examelon.type.heading3, color = c.ink, modifier = Modifier.fillMaxWidth())
+        if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted, modifier = Modifier.fillMaxWidth())
+        part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
+    }
+    SplitPage(left = left) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+            val canStart = playing || session.canPlay(part)
+            ListenButton(
+                state = when {
+                    playing -> ListenState.Playing
+                    session.playsOf(part) > 0 -> ListenState.Done
+                    else -> ListenState.Ready
+                },
+                onClick = { onIntent(ListeningIntent.TogglePlay(playing)) },
+                enabled = canStart,
+            )
+            session.playsLeft(part)?.let {
+                Text(
+                    if (it == 0) "No plays left" else if (it == 1) "1 play left" else "$it plays left",
+                    style = Examelon.type.caption, color = c.inkMuted,
                 )
-                session.playsLeft(part)?.let {
-                    Text(
-                        if (it == 0) "No plays left" else if (it == 1) "1 play left" else "$it plays left",
-                        style = Examelon.type.caption, color = c.inkMuted,
-                    )
-                }
             }
         }
-    }) {
         part.questions.forEach { q ->
             QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
             if (practice) {
@@ -245,7 +245,7 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
         }
         state.message?.let { Message(it) }
         if (session.expired) Message("Time is up. Send your answers to see your score.")
-        Column(Modifier.widthIn(max = 420.dp).align(Alignment.End), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             when {
                 session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
                 session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })

@@ -11,19 +11,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-
-/** The widest a full-screen feature grows on a big screen when it uses two columns; a phone keeps [FeatureColumnWidth]. */
-val WidePageWidth = 1040.dp
-
-/** Room needed to put two columns side by side. Below it the page is one column. */
-val TwoColumnsFrom = 720.dp
 
 /**
  * [items] in as many equal columns as fit: each is at least [minCell] wide, up to [maxColumns]. It measures the room it is given (a card
@@ -51,35 +43,6 @@ fun <T> Grid(items: List<T>, modifier: Modifier = Modifier, minCell: Dp = 260.dp
 fun gridColumns(width: Dp, minCell: Dp, gap: Dp, maxColumns: Int): Int = ((width + gap) / (minCell + gap)).toInt().coerceIn(1, maxColumns)
 
 /**
- * A question page: what to read, look at or hear ([context]) beside what to do about it ([answer]). With room (a wide window) they are two
- * columns, the answer in a card; with no [context] the answer is one centered card instead of a thin column in a wide page; on a phone
- * they stack. The screen's frame must allow the width (`maxWidth = WidePageWidth`).
- */
-@Composable
-fun ContextAnswer(
-    context: (@Composable ColumnScope.() -> Unit)?,
-    modifier: Modifier = Modifier,
-    answer: @Composable ColumnScope.() -> Unit,
-) {
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val wide = maxWidth >= TwoColumnsFrom
-        when {
-            wide && context != null -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s8)) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally, content = context)
-                ExCard(Modifier.weight(1f), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
-            }
-            wide -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                ExCard(Modifier.widthIn(max = 640.dp), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
-            }
-            else -> Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally) {
-                context?.invoke(this)
-                answer()
-            }
-        }
-    }
-}
-
-/**
  * A [side] panel (the recording, the picture, the prompt) beside the [main] column (the questions) with room; stacked on a phone.
  * The main column is a little wider, since it holds the work.
  */
@@ -90,7 +53,7 @@ fun SidePanelPage(
     main: @Composable ColumnScope.() -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (maxWidth >= TwoColumnsFrom) {
+        if (maxWidth >= SplitFrom) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), content = side)
                 Column(Modifier.weight(1.3f), verticalArrangement = Arrangement.spacedBy(Space.s6), content = main)
