@@ -30,6 +30,12 @@ import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.RemoteImage
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -145,6 +151,7 @@ fun MockContent(
         return
     }
     FeatureScaffold(
+        maxWidth = if (state.step == MockStep.PLAYING) MockPageWidth else FeatureColumnWidth,
         title = state.exam?.title ?: state.session?.title ?: "Mock test",
         subtitle = when (state.step) {
             MockStep.RESULT -> "Your estimated score"
@@ -220,8 +227,24 @@ private fun SectionIntro(info: MockSectionInfo, index: Int, total: Int, onBegin:
     }
 }
 
+/** From this width a question is shown in two columns: what to read or hear on the left, what to answer on the right. */
+private val TwoColumnsFrom = 720.dp
+
+/** The widest the test page grows on a big screen (a phone and the rest of the app keep the narrow column). */
+val MockPageWidth = 1040.dp
+
 @Composable
 private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val wide = this.maxWidth >= TwoColumnsFrom
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
+            PlayingBody(state, onIntent, onPlay, recorder, nowMs, wide)
+        }
+    }
+}
+
+@Composable
+private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long, wide: Boolean) {
     val q = state.current ?: return
     val stage = state.stage ?: return
     val c = Examelon.colors
@@ -268,21 +291,37 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
             val part = stage.parts[q.part]
             if (q.task.isNotBlank()) Text(q.task, style = Examelon.type.label, color = c.inkMuted)
             if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-            part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-            q.item.audioUrl?.let { url ->
-                Once(url in state.played, enabled = true) { onIntent(MockIntent.Played(url)); onPlay(url) }
-            }
-            // The recording is played by the button above, once; the item itself carries no play button.
-            ItemBlock(
-                q.item.copy(audioUrl = null), state.answers[q.key].orEmpty(),
-                actions = ItemActions(
-                    choose = { item, id -> onIntent(MockIntent.Choose(q.part, item, id)) },
-                    setSlot = { item, slot, text -> onIntent(MockIntent.SetSlot(q.part, item, slot, text)) },
-                    addPiece = { item, id -> onIntent(MockIntent.AddPiece(q.part, item, id)) },
-                    removePiece = { item, id -> onIntent(MockIntent.RemovePiece(q.part, item, id)) },
-                ),
-                onPlay = {},
+            val actions = ItemActions(
+                choose = { item, id -> onIntent(MockIntent.Choose(q.part, item, id)) },
+                setSlot = { item, slot, text -> onIntent(MockIntent.SetSlot(q.part, item, slot, text)) },
+                addPiece = { item, id -> onIntent(MockIntent.AddPiece(q.part, item, id)) },
+                removePiece = { item, id -> onIntent(MockIntent.RemovePiece(q.part, item, id)) },
             )
+            // What to read or look at or hear, and what to answer. The recording is played by its button, once; the item has no play button.
+            val context: @Composable ColumnScope.() -> Unit = {
+                part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
+                q.item.imageUrl?.let { RemoteImage(it, q.item.imageAlt.orEmpty()) }
+                q.item.audioUrl?.let { url ->
+                    Once(url in state.played, enabled = true) { onIntent(MockIntent.Played(url)); onPlay(url) }
+                }
+            }
+            val hasContext = part.set.passage != null || q.item.imageUrl != null || q.item.audioUrl != null
+            val answer: @Composable ColumnScope.() -> Unit = {
+                ItemBlock(q.item.copy(audioUrl = null, imageUrl = null), state.answers[q.key].orEmpty(), actions = actions, onPlay = {})
+            }
+            if (wide && hasContext) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s8)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), content = context)
+                    ExCard(Modifier.weight(1f), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
+                }
+            } else if (wide) {
+                // Nothing to read or hear with it (a sentence to complete): one centered card, not a thin column in a wide page.
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    ExCard(Modifier.widthIn(max = 640.dp), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) { context(); answer() }
+            }
         }
         is SpeakQuestion -> SpeakingBlock(
             q, state.speak[q.item.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.item.index] == SpeakStatus.FAILED }, recording, recordedMs, limitMs,
@@ -297,19 +336,20 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
             },
         )
     }
+    val controls = Modifier.widthIn(max = 420.dp).fillMaxWidth()
     if (state.isLastQuestion && state.unanswered > 0) {
         Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
     }
     if (!state.isLastQuestion) {
         // Going on needs an answer: a choice or text for a question, a recording the server has finished processing for speaking.
-        if (state.isAnswered(q)) PrimaryButton("Next", { onIntent(MockIntent.Next) }, Modifier.fillMaxWidth(), enabled = !recording)
+        if (state.isAnswered(q)) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { PrimaryButton("Next", { onIntent(MockIntent.Next) }, controls, enabled = !recording) }
     } else {
         val label = when {
             stage.stage < stage.stages -> "Go on to part ${stage.stage + 1}"
             state.isLastSection -> "Finish the test"
             else -> "Finish this section"
         }
-        PrimaryButton(label, { asked = true }, Modifier.fillMaxWidth(), enabled = !recording)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { PrimaryButton(label, { asked = true }, controls, enabled = !recording) }
     }
     if (asked) {
         AlertDialog(
