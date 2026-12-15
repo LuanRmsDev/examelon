@@ -50,7 +50,11 @@ data class OnboardingDraft(
     /** What to send, or null while a question is unanswered. */
     fun toRequest(currentYear: Int): ProfileRequest? {
         if (OnboardingStep.entries.any { !answered(it, currentYear) }) return null
-        return ProfileRequest(nativeLanguage!!, goals, targetExam!!, dailyMinutes!!, ProfileOptions.cleanName(displayName), birthYear.toInt(), country)
+        // `answered` has just said these are set; reading them as non-null here keeps the compiler honest instead of `!!`.
+        val language = nativeLanguage ?: return null
+        val exam = targetExam ?: return null
+        val minutes = dailyMinutes ?: return null
+        return ProfileRequest(language, goals, exam, minutes, ProfileOptions.cleanName(displayName), birthYear.toInt(), country)
     }
 
     companion object {

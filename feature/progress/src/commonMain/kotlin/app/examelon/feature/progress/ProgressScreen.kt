@@ -19,6 +19,7 @@ import app.examelon.ui.components.dateOf
 import app.examelon.ui.components.skillKindOf
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
+import app.examelon.ui.theme.SizeTap
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -163,7 +164,7 @@ private fun History(history: List<LevelSnapshot>) {
                     val on = o == selected
                     Text(
                         skillLabel(o),
-                        Modifier.defaultMinSize(minHeight = 40.dp)
+                        Modifier.defaultMinSize(minHeight = SizeTap)
                             .background(if (on) c.brandSoft else c.surface, RoundedCornerShape(Radius.md))
                             .border(1.dp, if (on) c.brand else c.borderStrong, RoundedCornerShape(Radius.md))
                             .clickable(role = Role.Button) { series = o }

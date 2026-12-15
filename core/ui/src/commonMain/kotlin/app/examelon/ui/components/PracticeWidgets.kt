@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 
 /** A filter toggle. Selected is `brand-soft` with a `brand` outline and a check, so color is never the only signal. */
 @Composable
-fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+fun FilterChip(text: String, selected: Boolean, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val c = Examelon.colors
     val shape = RoundedCornerShape(Radius.md)
     Box(
-        Modifier
+        modifier
             .defaultMinSize(minHeight = SizeTap)
             .background(if (selected) c.brandSoft else c.surface, shape)
             .border(if (selected) 2.dp else 1.dp, if (selected) c.brand else c.borderStrong, shape)
@@ -54,10 +54,10 @@ fun FilterChip(text: String, selected: Boolean, enabled: Boolean, onClick: () ->
 
 /** A problem to fix, with the same icon and word treatment as field errors, so it does not rely on color. */
 @Composable
-fun Message(text: String) {
+fun Message(text: String, modifier: Modifier = Modifier) {
     val c = Examelon.colors
     Row(
-        Modifier.fillMaxWidth().background(c.dangerSoft, RoundedCornerShape(Radius.md)).padding(Space.s4).semantics { liveRegion = LiveRegionMode.Polite },
+        modifier.fillMaxWidth().background(c.dangerSoft, RoundedCornerShape(Radius.md)).padding(Space.s4).semantics { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(Space.s2),
     ) {
         AlertMark(c.danger, Modifier.padding(top = 3.dp))
@@ -68,8 +68,8 @@ fun Message(text: String) {
 /** The original sentence, word by word. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun WordChips(words: List<WordResult>) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+fun WordChips(words: List<WordResult>, modifier: Modifier = Modifier) {
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         words.forEach { w ->
             val feedback = when (w.status) {
                 WordStatus.CORRECT -> WordFeedback.Correct

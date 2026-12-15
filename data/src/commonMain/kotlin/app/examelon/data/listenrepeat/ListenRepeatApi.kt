@@ -74,9 +74,10 @@ class ListenRepeatApi(
         val text = store?.getString(key) ?: return null
         return runCatching {
             val entry = api.json.parseToJsonElement(text).jsonObject
-            val savedAt = entry["at"]!!.jsonPrimitive.content.toLong()
+            val savedAt = entry["at"]?.jsonPrimitive?.content?.toLong() ?: return@runCatching null
+            val value = entry["value"] ?: return@runCatching null
             if (maxAgeMs != null && Clock.System.now().toEpochMilliseconds() - savedAt > maxAgeMs) null
-            else api.json.decodeFromJsonElement<T>(entry["value"]!!)
+            else api.json.decodeFromJsonElement<T>(value)
         }.getOrNull()
     }
 

@@ -65,10 +65,11 @@ class PlacementViewModel(
                 startedAt = now()
                 val first = PlacementState(step = PlacementStep.PLAYING, session = session)
                 // A test with nothing to ask cannot be played: say so instead of showing an empty screen.
-                if (first.current == null) {
+                val firstQuestion = first.current
+                if (firstQuestion == null) {
                     _state.update { it.copy(step = PlacementStep.START_FAILED, message = EMPTY) }
                 } else {
-                    _state.update { first.copy(deadlineMs = startedAt + first.current!!.seconds * 1000L) }
+                    _state.update { first.copy(deadlineMs = startedAt + firstQuestion.seconds * 1000L) }
                 }
             } catch (e: CancellationException) {
                 throw e
