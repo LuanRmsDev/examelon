@@ -5,6 +5,10 @@ import app.examelon.shared.api.ExerciseSetSummary
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExCard
+import androidx.compose.foundation.layout.widthIn
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.Grid
+import app.examelon.ui.components.ContextAnswer
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.LoadingSpinner
@@ -115,6 +119,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         title = kind.label,
         subtitle = state.skill.subtitle(),
         onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
+        maxWidth = WidePageWidth,
         headerTrailing = {
             state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
                 Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
@@ -151,7 +156,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
-            state.sets.forEach { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
+            Grid(state.sets, minCell = 300.dp) { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
             if (state.canLoadMore) PrimaryButton("Show more sets", { onIntent(ExerciseIntent.LoadMore) }, Modifier.fillMaxWidth(), loading = state.loadingList)
         }
     }
@@ -199,22 +204,29 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     val c = Examelon.colors
     ProgressTrack((state.index + 1f) / set.items.size, c.brand, "Progress", state.index + 1, set.items.size)
     if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-    set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-    ItemBlock(
-        item, state.answers[item.id].orEmpty(),
-        ItemActions(
-            choose = { i, id -> onIntent(ExerciseIntent.Choose(i, id)) },
-            setSlot = { i, slot, text -> onIntent(ExerciseIntent.SetSlot(i, slot, text)) },
-            addPiece = { i, id -> onIntent(ExerciseIntent.AddPiece(i, id)) },
-            removePiece = { i, id -> onIntent(ExerciseIntent.RemovePiece(i, id)) },
-        ),
-        onPlay,
-    )
+    // A text to read goes beside the question on a wide window; with none, the question is one centered card.
+    val passage = set.passage
+    ContextAnswer(passage?.let { text -> { ExCard { Text(text, style = Examelon.type.body, color = c.ink) } } }) {
+        ItemBlock(
+            item, state.answers[item.id].orEmpty(),
+            ItemActions(
+                choose = { i, id -> onIntent(ExerciseIntent.Choose(i, id)) },
+                setSlot = { i, slot, text -> onIntent(ExerciseIntent.SetSlot(i, slot, text)) },
+                addPiece = { i, id -> onIntent(ExerciseIntent.AddPiece(i, id)) },
+                removePiece = { i, id -> onIntent(ExerciseIntent.RemovePiece(i, id)) },
+            ),
+            onPlay,
+        )
+    }
     state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
         if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
-        if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, Modifier.weight(1f))
-        else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, Modifier.weight(1f))
+        // A reasonable width at the end of the row on a wide window; the whole row on a phone.
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+            val go = Modifier.widthIn(max = 420.dp).fillMaxWidth()
+            if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, go)
+            else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, go)
+        }
     }
 }
 
@@ -230,8 +242,8 @@ private fun Result(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
         Text("A raw score on this set, not an official exam score.", style = Examelon.type.caption, color = c.inkMuted)
     }
     val reviews = result.items.associateBy { it.itemId }
-    set.items.forEachIndexed { i, item -> reviews[item.id]?.let { Review(i + 1, item, it) } }
-    PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.fillMaxWidth())
+    Grid(set.items.mapIndexedNotNull { i, item -> reviews[item.id]?.let { Triple(i + 1, item, it) } }, minCell = 440.dp, maxColumns = 2) { (n, item, review) -> Review(n, item, review) }
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.widthIn(max = 420.dp).fillMaxWidth()) }
 }
 
 private fun fmt(v: Double) = if (v == v.toLong().toDouble()) v.toLong().toString() else ((v * 10).toLong() / 10.0).toString()

@@ -8,6 +8,13 @@ import app.examelon.shared.api.PlacementResult
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Box
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.RemoteImage
+import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.ContextAnswer
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.ListenButton
@@ -132,6 +139,7 @@ fun PlacementContent(
         title = "Placement test",
         subtitle = if (state.step == PlacementStep.RESULT) "Your estimated level" else null,
         onBack = if (state.step == PlacementStep.RESULT) null else leave,
+        maxWidth = if (state.step == PlacementStep.PLAYING) WidePageWidth else FeatureColumnWidth,
         headerTrailing = {
             if (state.step == PlacementStep.PLAYING) {
                 Text("Question ${state.position + 1} of ${state.questions.size}", style = Examelon.type.label, color = Examelon.colors.inkMuted)
@@ -219,28 +227,39 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
         is ExerciseQuestion -> {
             val part = session.parts[q.part]
             if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-            part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-            ItemBlock(
-                q.item, state.answers[q.key].orEmpty(),
-                actions = ItemActions(
-                    choose = { item, id -> onIntent(PlacementIntent.Choose(q.part, item, id)) },
-                    setSlot = { item, slot, text -> onIntent(PlacementIntent.SetSlot(q.part, item, slot, text)) },
-                    addPiece = { item, id -> onIntent(PlacementIntent.AddPiece(q.part, item, id)) },
-                    removePiece = { item, id -> onIntent(PlacementIntent.RemovePiece(q.part, item, id)) },
-                ),
-                onPlay = onPlay,
-            )
+            // What to read or look at beside what to answer; on a wide window they are two columns.
+            val hasContext = part.set.passage != null || q.item.imageUrl != null
+            val context: @Composable ColumnScope.() -> Unit = {
+                part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
+                q.item.imageUrl?.let { RemoteImage(it, q.item.imageAlt.orEmpty()) }
+            }
+            ContextAnswer(if (hasContext) context else null) {
+                ItemBlock(
+                    q.item.copy(imageUrl = null), state.answers[q.key].orEmpty(),
+                    actions = ItemActions(
+                        choose = { item, id -> onIntent(PlacementIntent.Choose(q.part, item, id)) },
+                        setSlot = { item, slot, text -> onIntent(PlacementIntent.SetSlot(q.part, item, slot, text)) },
+                        addPiece = { item, id -> onIntent(PlacementIntent.AddPiece(q.part, item, id)) },
+                        removePiece = { item, id -> onIntent(PlacementIntent.RemovePiece(q.part, item, id)) },
+                    ),
+                    onPlay = onPlay,
+                )
+            }
         }
-        is SpeakingQuestion -> SpeakingBlock(
-            q, state.speak[q.clip.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.clip.index] == SpeakStatus.FAILED }, recording, recordedMs, onPlay,
-            onRecord = {
-                scope.launch {
-                    if (recording) stopAndSend()
-                    else if (recorder?.start() == true) { recordedMs = 0; micMessage = null; recording = true }
-                    else micMessage = "We could not use the microphone. Allow it in your settings, then try again."
-                }
-            },
-        )
+        is SpeakingQuestion -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = 640.dp)) {
+                SpeakingBlock(
+                    q, state.speak[q.clip.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.clip.index] == SpeakStatus.FAILED }, recording, recordedMs, onPlay,
+                    onRecord = {
+                        scope.launch {
+                            if (recording) stopAndSend()
+                            else if (recorder?.start() == true) { recordedMs = 0; micMessage = null; recording = true }
+                            else micMessage = "We could not use the microphone. Allow it in your settings, then try again."
+                        }
+                    },
+                )
+            }
+        }
     }
     if (state.isLast && state.unanswered > 0) {
         Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
@@ -250,8 +269,12 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
         if (q is SpeakingQuestion) "Record your answer to go on. If the time runs out, the test moves on." else "Answer to go on. If the time runs out, the test moves on.",
         style = Examelon.type.caption, color = c.inkMuted,
     )
-    if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
-    else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
+    // On a wide window the button keeps a reasonable width at the end of the row, as in the mock test.
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        val go = Modifier.widthIn(max = 420.dp).fillMaxWidth()
+        if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, go, enabled = state.canContinue)
+        else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, go, enabled = state.canContinue)
+    }
 }
 
 /** Listen to the sentence, then say it back. The sentence is not written here: it is in the review afterwards. */

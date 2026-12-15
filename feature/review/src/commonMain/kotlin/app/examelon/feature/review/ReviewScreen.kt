@@ -7,6 +7,8 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SidePanelPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.components.SkillChip
@@ -55,30 +57,34 @@ fun ReviewContent(state: ReviewState, onIntent: (ReviewIntent) -> Unit, onBack: 
         }
     }
     val c = Examelon.colors
-    FeatureScaffold(title = "Your test", subtitle = "${if (review.kind == "placement") "Placement test" else "Mock test"} · ${dateOf(review.takenAt)}", onBack = onBack) {
-        ExCard(spacing = Space.s2) {
-            Text("${state.correctCount} of ${review.questions.size} right", style = Examelon.type.heading2, color = c.ink)
-            state.bySkill.forEach { (skill, right, all) ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(skillKindOf(skill)?.label ?: skill.replaceFirstChar { it.uppercase() }, style = Examelon.type.bodyStrong, color = c.ink)
-                    Text("$right of $all", style = Examelon.type.body, color = c.inkMuted)
+    FeatureScaffold(title = "Your test", subtitle = "${if (review.kind == "placement") "Placement test" else "Mock test"} · ${dateOf(review.takenAt)}", onBack = onBack, maxWidth = WidePageWidth) {
+        // The summary stays on the left of a wide window; the questions run down the right.
+        SidePanelPage(side = {
+            ExCard(spacing = Space.s2) {
+                Text("${state.correctCount} of ${review.questions.size} right", style = Examelon.type.heading2, color = c.ink)
+                state.bySkill.forEach { (skill, right, all) ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(skillKindOf(skill)?.label ?: skill.replaceFirstChar { it.uppercase() }, style = Examelon.type.bodyStrong, color = c.ink)
+                        Text("$right of $all", style = Examelon.type.body, color = c.inkMuted)
+                    }
                 }
+                Text("An estimate from one test, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
             }
-            Text("An estimate from one test, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
-        }
-        ExButton(if (state.onlyMistakes) "Show every question" else "Show only what was not right", { onIntent(ReviewIntent.ToggleMistakes) }, Modifier.fillMaxWidth())
-        if (state.shown.isEmpty()) Text("Everything was right. Well done!", style = Examelon.type.body, color = c.inkMuted)
-        var lastPassage: String? = null
-        state.shown.forEach { (number, q) ->
-            q.skill.let { skillKindOf(it) }?.let { Row { SkillChip(it) } }
-            // A reading text is shown once for the questions that follow it.
-            q.passage?.takeIf { it != lastPassage }?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-            lastPassage = q.passage
-            when {
-                q.speaking != null -> SpeakingCard(number, q.speaking!!, q.earned, onPlay)
-                q.item != null && q.review != null -> {
-                    q.item!!.audioUrl?.let { url -> QuietAction("Listen to the recording", { onPlay(url) }) }
-                    Review(number, q.item!!, q.review!!)
+            ExButton(if (state.onlyMistakes) "Show every question" else "Show only what was not right", { onIntent(ReviewIntent.ToggleMistakes) }, Modifier.fillMaxWidth())
+        }) {
+            if (state.shown.isEmpty()) Text("Everything was right. Well done!", style = Examelon.type.body, color = c.inkMuted)
+            var lastPassage: String? = null
+            state.shown.forEach { (number, q) ->
+                q.skill.let { skillKindOf(it) }?.let { Row { SkillChip(it) } }
+                // A reading text is shown once for the questions that follow it.
+                q.passage?.takeIf { it != lastPassage }?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
+                lastPassage = q.passage
+                when {
+                    q.speaking != null -> SpeakingCard(number, q.speaking!!, q.earned, onPlay)
+                    q.item != null && q.review != null -> {
+                        q.item!!.audioUrl?.let { url -> QuietAction("Listen to the recording", { onPlay(url) }) }
+                        Review(number, q.item!!, q.review!!)
+                    }
                 }
             }
         }

@@ -19,6 +19,11 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.widthIn
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SidePanelPage
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
 import app.examelon.ui.components.ExTextField
@@ -124,6 +129,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
             title = title,
             subtitle = "Practice with recordings and questions in each exam\u2019s format.",
             onBack = onBack,
+            maxWidth = WidePageWidth,
             titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
         ) { TestList(state, onIntent) }
         Stage.RUNNING -> if (session != null) {
@@ -131,6 +137,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
             FeatureScaffold(
                 title = if (practice) session.test.summary.title else null,
                 onBack = if (practice) leave else null,
+                maxWidth = WidePageWidth,
                 headerTrailing = { Text("Part ${session.partIndex + 1} of ${session.test.parts.size}", style = Examelon.type.label, color = c.inkMuted) },
                 pinnedHeader = if (inExam) {
                     {
@@ -147,7 +154,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
                 } else null,
             ) { Running(state, session, playing, onIntent) }
         }
-        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave) { Result(state, it, onIntent) } }
+        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave, maxWidth = WidePageWidth) { Result(state, it, onIntent) } }
     }
 }
 
@@ -171,7 +178,7 @@ private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit)
     if (state.tests.isEmpty()) {
         Message("No listening tests for this exam yet. More are on the way.")
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) { state.tests.forEach { TestCard(it) { onIntent(ListeningIntent.Start(it)) } } }
+        Grid(state.tests, minCell = 300.dp) { TestCard(it) { onIntent(ListeningIntent.Start(it)) } }
     }
 }
 
@@ -198,51 +205,54 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
     val c = Examelon.colors
     val part = session.part
     val practice = session.mode == TestMode.PRACTICE
-    ExCard(spacing = Space.s3) {
-        Text(part.title, style = Examelon.type.heading3, color = c.ink)
-        if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
-        part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-            val canStart = playing || session.canPlay(part)
-            ListenButton(
-                state = when {
-                    playing -> ListenState.Playing
-                    session.playsOf(part) > 0 -> ListenState.Done
-                    else -> ListenState.Ready
-                },
-                onClick = { onIntent(ListeningIntent.TogglePlay(playing)) },
-                enabled = canStart,
-            )
-            session.playsLeft(part)?.let {
-                Text(
-                    if (it == 0) "No plays left" else if (it == 1) "1 play left" else "$it plays left",
-                    style = Examelon.type.caption, color = c.inkMuted,
+    SidePanelPage(side = {
+        ExCard(spacing = Space.s3) {
+            Text(part.title, style = Examelon.type.heading3, color = c.ink)
+            if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
+            part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+                val canStart = playing || session.canPlay(part)
+                ListenButton(
+                    state = when {
+                        playing -> ListenState.Playing
+                        session.playsOf(part) > 0 -> ListenState.Done
+                        else -> ListenState.Ready
+                    },
+                    onClick = { onIntent(ListeningIntent.TogglePlay(playing)) },
+                    enabled = canStart,
                 )
+                session.playsLeft(part)?.let {
+                    Text(
+                        if (it == 0) "No plays left" else if (it == 1) "1 play left" else "$it plays left",
+                        style = Examelon.type.caption, color = c.inkMuted,
+                    )
+                }
             }
         }
-    }
-    part.questions.forEach { q ->
-        QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
-        if (practice) {
-            if (state.feedback[q.id] == null) {
-                ExButton(
-                    if (state.checking == q.id) "Checking…" else "Check answer", { onIntent(ListeningIntent.Check(q)) },
-                    enabled = session.isAnswered(q) && state.checking == null,
-                )
-            } else {
-                Explanation(state.feedback.getValue(q.id), null)
+    }) {
+        part.questions.forEach { q ->
+            QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
+            if (practice) {
+                if (state.feedback[q.id] == null) {
+                    ExButton(
+                        if (state.checking == q.id) "Checking…" else "Check answer", { onIntent(ListeningIntent.Check(q)) },
+                        enabled = session.isAnswered(q) && state.checking == null,
+                    )
+                } else {
+                    Explanation(state.feedback.getValue(q.id), null)
+                }
             }
         }
-    }
-    state.message?.let { Message(it) }
-    if (session.expired) Message("Time is up. Send your answers to see your score.")
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        when {
-            session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
-            session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })
-            else -> ExButton("Next part", { onIntent(ListeningIntent.NextPart) }, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
+        state.message?.let { Message(it) }
+        if (session.expired) Message("Time is up. Send your answers to see your score.")
+        Column(Modifier.widthIn(max = 420.dp).align(Alignment.End), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+            when {
+                session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
+                session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })
+                else -> ExButton("Next part", { onIntent(ListeningIntent.NextPart) }, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
+            }
+            if (practice && session.partIndex > 0) QuietAction("Previous part", { onIntent(ListeningIntent.PreviousPart) })
         }
-        if (practice && session.partIndex > 0) QuietAction("Previous part", { onIntent(ListeningIntent.PreviousPart) })
     }
 }
 
@@ -343,8 +353,7 @@ private fun Result(state: ListeningState, result: ListeningResult, onIntent: (Li
     session?.test?.parts?.forEach { part ->
         Text(part.title, style = Examelon.type.heading2, color = c.ink)
         part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
-        part.questions.forEach { q ->
-            val review = reviews[q.id] ?: return@forEach
+        Grid(part.questions.mapNotNull { q -> reviews[q.id]?.let { q to it } }, minCell = 440.dp, maxColumns = 2) { (q, review) ->
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 ResultQuestion(q, review)
                 Explanation(review, transcripts[part.passageId])

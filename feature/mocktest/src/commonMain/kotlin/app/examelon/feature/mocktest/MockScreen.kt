@@ -8,7 +8,9 @@ import app.examelon.shared.api.MockScore
 import app.examelon.shared.api.MockSectionInfo
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
+import app.examelon.ui.components.ContextAnswer
 import app.examelon.ui.components.ExCard
+import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.ListenButton
@@ -34,7 +36,6 @@ import app.examelon.ui.components.FeatureColumnWidth
 import app.examelon.ui.components.RemoteImage
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -163,7 +164,7 @@ fun MockContent(
         return
     }
     FeatureScaffold(
-        maxWidth = if (state.step == MockStep.PLAYING) MockPageWidth else FeatureColumnWidth,
+        maxWidth = if (state.step == MockStep.PLAYING) WidePageWidth else FeatureColumnWidth,
         title = state.exam?.title ?: state.session?.title ?: "Mock test",
         subtitle = when (state.step) {
             MockStep.RESULT -> "Your estimated score"
@@ -240,23 +241,16 @@ private fun SectionIntro(info: MockSectionInfo, index: Int, total: Int, onBegin:
 }
 
 /** From this width a question is shown in two columns: what to read or hear on the left, what to answer on the right. */
-private val TwoColumnsFrom = 720.dp
-
-/** The widest the test page grows on a big screen (a phone and the rest of the app keep the narrow column). */
-val MockPageWidth = 1040.dp
 
 @Composable
 private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long) {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val wide = this.maxWidth >= TwoColumnsFrom
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-            PlayingBody(state, onIntent, onPlay, recorder, nowMs, wide)
-        }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
+        PlayingBody(state, onIntent, onPlay, recorder, nowMs)
     }
 }
 
 @Composable
-private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long, wide: Boolean) {
+private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (String) -> Unit, recorder: AudioRecorder?, nowMs: () -> Long) {
     val q = state.current ?: return
     val stage = state.stage ?: return
     val c = Examelon.colors
@@ -322,19 +316,7 @@ private fun PlayingBody(state: MockState, onIntent: (MockIntent) -> Unit, onPlay
                 }
                 ItemBlock(q.item.copy(audioUrl = null, imageUrl = null), state.answers[q.key].orEmpty(), actions = actions, onPlay = {})
             }
-            if (wide && hasContext) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s8)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally, content = context)
-                    ExCard(Modifier.weight(1f), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
-                }
-            } else if (wide) {
-                // Nothing to read or hear with it (a sentence to complete): one centered card, not a thin column in a wide page.
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                    ExCard(Modifier.widthIn(max = 640.dp), spacing = Space.s4) { Column(verticalArrangement = Arrangement.spacedBy(Space.s4), content = answer) }
-                }
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.CenterHorizontally) { context(); answer() }
-            }
+            ContextAnswer(if (hasContext) context else null, answer = answer)
         }
         is SpeakQuestion -> SpeakingBlock(
             q, state.speak[q.item.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.item.index] == SpeakStatus.FAILED }, recording, recordedMs, limitMs,

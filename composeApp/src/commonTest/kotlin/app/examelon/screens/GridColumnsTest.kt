@@ -1,6 +1,7 @@
 package app.examelon.screens
 
 import androidx.compose.ui.unit.dp
+import app.examelon.ui.components.gridColumns
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -10,6 +10,11 @@ import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
 import app.examelon.ui.components.FeatureScaffold
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.ColumnScope
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SidePanelPage
+import app.examelon.ui.components.Grid
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.Message
 import app.examelon.ui.components.PreparesFor
@@ -84,6 +89,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
         title = "Speaking",
         subtitle = "Record an answer and see how you did.",
         onBack = if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } },
+        maxWidth = WidePageWidth,
         backEnabled = state.step != SpeakingStep.SCORING,
         headerTrailing = {
             if (state.step == SpeakingStep.CHOOSE) { if (SHOW_HISTORY) QuietAction("My answers", onOpenHistory) }
@@ -110,7 +116,7 @@ private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
     taskGroups.forEach { (heading, tasks) ->
         Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
             Text(heading, style = Examelon.type.heading2, color = c.ink)
-            tasks.forEach { TaskCard(it, onIntent) }
+            Grid(tasks, minCell = 300.dp, maxColumns = 2) { TaskCard(it, onIntent) }
         }
     }
 }
@@ -131,8 +137,7 @@ private fun Practice(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
     val prompt = state.prompt ?: return
     val step = state.step
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-        if (step != SpeakingStep.RESULT) PromptCard(prompt, hideText = prompt.task.hidesTextWhileAnswering && (step == SpeakingStep.RECORDING || step == SpeakingStep.SCORING))
+    val controls: @Composable ColumnScope.() -> Unit = {
         when (step) {
             SpeakingStep.READY -> {
                 if (prompt.task.recordsDirectly) {
@@ -164,6 +169,12 @@ private fun Practice(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit) {
         } else if (step == SpeakingStep.READY || step == SpeakingStep.PREPARING) {
             ExButton("Skip this prompt", { onIntent(SpeakingIntent.Next) })
         }
+    }
+    if (step == SpeakingStep.RESULT) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6), content = controls)
+    } else {
+        // The prompt stays on the left of a wide window while the recording controls and feedback are on the right.
+        SidePanelPage(side = { PromptCard(prompt, hideText = prompt.task.hidesTextWhileAnswering && (step == SpeakingStep.RECORDING || step == SpeakingStep.SCORING)) }, main = controls)
     }
 }
 
