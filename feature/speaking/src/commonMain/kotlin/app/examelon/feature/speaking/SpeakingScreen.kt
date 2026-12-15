@@ -9,7 +9,10 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
+import app.examelon.ui.components.FeatureColumnWidth
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.SplitPage
+import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.Message
 import app.examelon.ui.components.PreparesFor
@@ -28,6 +31,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -85,6 +89,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
     FeatureScaffold(
         title = "Speaking",
         subtitle = "Record an answer and see how you did.",
+        maxWidth = if (state.step == SpeakingStep.CHOOSE) FeatureColumnWidth else WidePageWidth,
         onBack = if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } },
         backEnabled = state.step != SpeakingStep.SCORING,
         headerTrailing = {
@@ -133,8 +138,11 @@ private fun Practice(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
     val prompt = state.prompt ?: return
     val step = state.step
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s6)) {
-        if (step != SpeakingStep.RESULT) PromptCard(prompt, hideText = prompt.task.hidesTextWhileAnswering && (step == SpeakingStep.RECORDING || step == SpeakingStep.SCORING))
+    // Left: the prompt. Right: recording, feedback and the buttons.
+    val left: (@Composable ColumnScope.() -> Unit)? = if (step == SpeakingStep.RESULT) null else {
+        { PromptCard(prompt, hideText = prompt.task.hidesTextWhileAnswering && (step == SpeakingStep.RECORDING || step == SpeakingStep.SCORING)) }
+    }
+    SplitPage(left = left) {
         when (step) {
             SpeakingStep.READY -> {
                 if (prompt.task.recordsDirectly) {
