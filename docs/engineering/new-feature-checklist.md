@@ -28,7 +28,7 @@ If the feature has content (exercises, clips, tests, questions), the people who 
 ## 3. Data
 
 - [ ] Forward-only Flyway migration; never edit one that has run in production. Do not alter Flyway's own history table inside a migration (it holds a lock; do it after migrate).
-- [ ] Every new `public` table: row level security in `db/migration-postgres/`, in the same version as the table.
+- [ ] Every new `public` table: row level security in `db/migration-postgres/`, in the next version after the table's (a version number can be used only once across `migration` and `migration-postgres`; a test checks it).
 - [ ] Learner data: add its delete to `delete_own_account` in the same transaction.
 - [ ] Look at the foreign keys before you write delete or edit features: attempts point at tests, answers at questions, so those rows cannot simply be removed.
 - [ ] Ids from clients match a strict pattern; one record's id cannot be taken over by another's save.
