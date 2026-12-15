@@ -65,7 +65,7 @@ Based on the OWASP API Security Top 10 and ASVS. Tick each that applies before o
 - Exam answers are scored on the server; the server never sends an answer key before the learner has answered.
 
 **Data**
-- Every table in `public` gets `ENABLE ROW LEVEL SECURITY` with no policies in a Postgres migration (`server/data/.../db/migration-postgres/`), in the same version as the table. Supabase exposes `public` through its REST API to the publishable key that ships in every app; RLS is what keeps the tables closed. The server connects as the table owner and bypasses RLS.
+- Every table in `public` gets `ENABLE ROW LEVEL SECURITY` with no policies in a Postgres migration (`server/data/.../db/migration-postgres/`), in the next version after the table's. The two folders are one list to Flyway: a version number used in both stops the server from starting (`MigrationVersionsTest` checks it). Supabase exposes `public` through its REST API to the publishable key that ships in every app; RLS is what keeps the tables closed. The server connects as the table owner and bypasses RLS.
 - A `SECURITY DEFINER` function sets `search_path = ''`, uses fully qualified names, checks `auth.uid()`, and is `REVOKE`d from `PUBLIC` and `anon` before it is granted to `authenticated`.
 - Personal data of a learner is deleted by `delete_own_account` in the same transaction; a new table with a user id adds its delete there.
 - Migrations are forward-only and never edited after they have run in production.
