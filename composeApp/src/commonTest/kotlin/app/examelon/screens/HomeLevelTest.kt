@@ -20,7 +20,7 @@ class HomeLevelTest {
             result("placement", "2026-12-11T10:00:00Z", "A2"),
         )
         assertEquals(
-            listOf(ExamLevel("Placement test", "B1", null, "2026-12-13"), ExamLevel("TOEFL iBT", "B2", "4.0", "2026-12-14")),
+            listOf(ExamLevel("placement", "Placement test", "B1", null, "2026-12-13"), ExamLevel("toefl_ibt", "TOEFL iBT", "B2", "4.0", "2026-12-14")),
             results.toExamLevels(names),
         )
     }

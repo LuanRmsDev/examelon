@@ -61,6 +61,7 @@ fun HomeScreen(
     loadingLevel: Boolean = false,
     /** The level from the placement test and from each exam's mock test the learner has taken. */
     examLevels: List<ExamLevel> = emptyList(),
+    onOpenExamLevel: (ExamLevel) -> Unit = {},
 ) {
     val wide = LocalWideLayout.current
     ScreenScaffold(
@@ -90,12 +91,12 @@ fun HomeScreen(
             }
             if (hasRoomForTwoColumns()) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
-                    Column(Modifier.weight(2f), verticalArrangement = Arrangement.spacedBy(Space.s6)) { LevelCard(placement); ExamLevelsCard(examLevels) }
+                    Column(Modifier.weight(2f), verticalArrangement = Arrangement.spacedBy(Space.s6)) { LevelCard(placement); ExamLevelsCard(examLevels, onOpenExamLevel) }
                     Column(Modifier.weight(1f)) { side() }
                 }
             } else {
                 LevelCard(placement)
-                ExamLevelsCard(examLevels)
+                ExamLevelsCard(examLevels, onOpenExamLevel)
                 side()
             }
         }
@@ -166,23 +167,21 @@ private fun LevelCard(p: Placement) {
     }
 }
 
-/** A level for the placement test and one per exam taken, so a learner sees where they stand on each. Shown only once there is something to compare. */
+/** A level for the placement test and one per exam taken, so a learner sees where they stand on each; a row opens that test's past results. */
 @Composable
-private fun ExamLevelsCard(levels: List<ExamLevel>) {
+private fun ExamLevelsCard(levels: List<ExamLevel>, onOpen: (ExamLevel) -> Unit) {
     if (levels.isEmpty()) return
-    val c = Examelon.colors
-    ExCard(padding = Space.s5) {
-        Text("Your level by exam", style = Examelon.type.heading3, color = c.ink)
-        levels.forEach { l ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(l.name, style = Examelon.type.bodyStrong, color = c.ink)
-                    Text(listOfNotNull(l.date, l.score?.let { "Estimated score $it" }).joinToString(" · "), style = Examelon.type.caption, color = c.inkMuted)
-                }
-                LevelBadge(l.cefr)
-            }
+    Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+        SectionHeader("Your level by exam")
+        ListGroup(levels) { l ->
+            ListRow(
+                l.name,
+                description = listOfNotNull(l.date, l.score?.let { "Estimated score $it" }).joinToString(" · "),
+                trailing = { LevelBadge(l.cefr) },
+                onClick = { onOpen(l) },
+            )
         }
-        Text("Each is from the last time you took that test.", style = Examelon.type.caption, color = c.inkMuted)
+        Text("Each is from the last time you took that test. Open one to see your past tests.", style = Examelon.type.caption, color = Examelon.colors.inkMuted)
     }
 }
 

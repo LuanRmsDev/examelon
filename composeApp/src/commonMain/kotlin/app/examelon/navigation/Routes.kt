@@ -28,6 +28,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object ProgressRoute
 /** The review of a finished test: [resultId] is the test result's id. */
 @Serializable data class ReviewRoute(val resultId: String)
+
+/** The past tests of one kind: [exam] is `placement` or an exam code, [name] the title shown. */
+@Serializable data class PastTestsRoute(val exam: String, val name: String)
 @Serializable data object PaywallRoute
 /** One question of "Your details", by [app.examelon.domain.profile.OnboardingStep] name. */
 @Serializable data class DetailsRoute(val step: String)
