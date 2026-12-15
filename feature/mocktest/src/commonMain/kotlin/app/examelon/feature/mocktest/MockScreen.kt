@@ -62,13 +62,13 @@ import org.koin.core.parameter.parametersOf
 private const val MAX_ANSWER_MS = 30_000
 
 @Composable
-fun MockScreen(exam: String, onBack: () -> Unit, onFinished: () -> Unit, onOpenReview: (String) -> Unit = {}) {
+fun MockScreen(exam: String, onBack: () -> Unit, onFinished: () -> Unit, onOpenReview: (String) -> Unit = {}, onHome: () -> Unit = onBack) {
     val viewModel = koinViewModel<MockViewModel>(key = exam) { parametersOf(exam) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
     DisposableEffect(player, recorder) { onDispose { player.stop(); recorder.cancel() } }
-    MockContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) }, recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview)
+    MockContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) }, recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview, onHome = onHome)
 }
 
 @Composable
@@ -82,13 +82,28 @@ fun MockContent(
     /** The clock the ViewModel's deadline is in. */
     nowMs: () -> Long = { 0L },
     onOpenReview: (String) -> Unit = {},
+    /** Where "leave the test" goes: Home. Before the test has started, Back goes one step back instead. */
+    onHome: () -> Unit = onBack,
 ) {
     var confirmLeave by remember { mutableStateOf(false) }
     // Once the test has started it was counted, so leaving gives it up: ask first.
     val started = state.session != null && state.step != MockStep.RESULT && state.step != MockStep.LIMIT_REACHED
     val leave = { if (started) confirmLeave = true else onBack() }
+    // Shown on every screen that offers a way out, including the ones that replace the whole page.
+    val leaveDialog: @Composable () -> Unit = {
+        if (confirmLeave) {
+            AlertDialog(
+                onDismissRequest = { confirmLeave = false },
+                title = { Text("Leave the test?") },
+                text = { Text("Your answers will be lost. The test was counted when you started it, and a section's clock does not stop.") },
+                confirmButton = { TextButton({ confirmLeave = false; onHome() }) { Text("Leave") } },
+                dismissButton = { TextButton({ confirmLeave = false }) { Text("Keep going") } },
+            )
+        }
+    }
     when (state.step) {
-        MockStep.LOADING, MockStep.STARTING, MockStep.OPENING -> { LoadingScreen(if (started) null else onBack); return }
+        // A section that never opens must not trap the learner: the way out is always there (asking first once the test was counted).
+        MockStep.LOADING, MockStep.STARTING, MockStep.OPENING -> { LoadingScreen(leave); leaveDialog(); return }
         // The answers are on their way and must not be abandoned; a slow or failed send ends in the error below.
         MockStep.SUBMITTING, MockStep.FINISHING -> { LoadingScreen(null); return }
         MockStep.LIMIT_REACHED -> {
@@ -101,20 +116,26 @@ fun MockContent(
         }
         MockStep.OPEN_FAILED -> {
             ErrorScreen(
-                state.message ?: "The section could not start.", title = "We couldn't open this section", onRetry = { onIntent(MockIntent.Retry) }, onBack = null,
+                state.message ?: "The section could not start.", title = "We couldn't open this section", onRetry = { onIntent(MockIntent.Retry) }, onBack = leave,
                 secondaryLabel = "Skip this section", onSecondary = { onIntent(MockIntent.SkipSection) },
             )
+            leaveDialog()
             return
         }
         MockStep.SUBMIT_FAILED -> {
             ErrorScreen(
-                state.message ?: "Your answers could not be sent.", title = "We couldn't send your answers", onRetry = { onIntent(MockIntent.Retry) }, onBack = null,
+                state.message ?: "Your answers could not be sent.", title = "We couldn't send your answers", onRetry = { onIntent(MockIntent.Retry) }, onBack = leave,
                 secondaryLabel = "Go on without them", onSecondary = { onIntent(MockIntent.SkipSection) },
             )
+            leaveDialog()
             return
         }
         MockStep.FINISH_FAILED -> {
-            ErrorScreen(state.message ?: "The result could not be worked out.", title = "We couldn't finish the test", onRetry = { onIntent(MockIntent.Retry) }, onBack = null)
+            ErrorScreen(
+                state.message ?: "The result could not be worked out.", title = "We couldn't finish the test", onRetry = { onIntent(MockIntent.Retry) }, onBack = leave,
+                secondaryLabel = "Back to Home", onSecondary = leave,
+            )
+            leaveDialog()
             return
         }
         else -> Unit
@@ -143,15 +164,7 @@ fun MockContent(
             else -> Unit
         }
     }
-    if (confirmLeave) {
-        AlertDialog(
-            onDismissRequest = { confirmLeave = false },
-            title = { Text("Leave the test?") },
-            text = { Text("Your answers will be lost. The test was counted when you started it, and a section's clock does not stop.") },
-            confirmButton = { TextButton({ confirmLeave = false; onBack() }) { Text("Leave") } },
-            dismissButton = { TextButton({ confirmLeave = false }) { Text("Keep going") } },
-        )
-    }
+    leaveDialog()
 }
 
 private fun minutes(seconds: Int) = if (seconds % 60 == 0) "${seconds / 60} min" else "${seconds / 60} min ${seconds % 60} s"
