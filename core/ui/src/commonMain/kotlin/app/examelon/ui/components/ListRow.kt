@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.examelon.ui.theme.surfacePressed
 
 /** Rounded icon tile (`radius-md`): a skill's soft tint with its color, or `brand-soft` for navigation rows. */
 @Composable
@@ -81,7 +82,7 @@ fun ListRow(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .then(if (onClick != null) Modifier.clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick) else Modifier)
-                .then(if (focused) Modifier.background(c.brandSoft) else if (pressed) Modifier.background(c.surfaceSunken) else Modifier)
+                .then(if (focused) Modifier.background(c.brandSoft) else if (pressed) Modifier.background(c.surfacePressed) else Modifier)
                 .padding(horizontal = Space.s4, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(Space.s3),
             verticalAlignment = Alignment.CenterVertically,

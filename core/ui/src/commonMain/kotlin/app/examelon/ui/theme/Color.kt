@@ -3,6 +3,7 @@ package app.examelon.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 
 /**
  * Examelon color tokens, mapped one-to-one from design-system/tokens.json.
@@ -202,3 +203,6 @@ val DarkColors = ExamelonColors(
 )
 
 val LocalExamelonColors = staticCompositionLocalOf { LightColors }
+
+/** The fill of a surface while it is pressed: a step darker in the light theme; in the dark one a green wash of the brand color (darker there reads as switched off). */
+val ExamelonColors.surfacePressed: Color get() = if (isDark) brand.copy(alpha = 0.22f).compositeOver(surface) else surfaceSunken

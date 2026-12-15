@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.examelon.ui.theme.surfacePressed
 
 enum class ButtonKind { Secondary, Exam }
 
@@ -47,7 +48,7 @@ fun ExButton(
     val fill = when {
         !enabled -> c.surfaceSunken
         kind == ButtonKind.Exam -> c.exam
-        pressed -> c.surfaceSunken
+        pressed -> c.surfacePressed
         else -> c.surface
     }
     val content = when {
