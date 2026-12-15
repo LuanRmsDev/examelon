@@ -42,17 +42,18 @@ suspend fun ApplicationCall.readForm(): Form {
     return Form(fields, file, fileName)
 }
 
-class BundleForm(val bundle: String?, val audio: Map<String, ByteArray>, val status: String)
+class BundleForm(val bundle: String?, val audio: Map<String, ByteArray>, val status: String, val images: Map<String, ByteArray> = emptyMap())
 
 /** `bundle` is listening.json, each `audio` part is a recording, and `status` (optional) is where new content starts. */
 suspend fun ApplicationCall.readBundleForm(): BundleForm {
     var bundle: String? = null
     val audio = mutableMapOf<String, ByteArray>()
+    val images = mutableMapOf<String, ByteArray>()
     var status = "draft"
     var total = 0L
     try {
         // A ceiling for the parser; the checks below enforce the real limits as each part is read.
-        receiveMultipart(formFieldLimit = ListeningAdmin.MAX_BUNDLE_BYTES + ListeningAdmin.MAX_FILES * ListeningAdmin.MAX_AUDIO_BYTES.toLong()).forEachPart { part ->
+        receiveMultipart(formFieldLimit = ListeningAdmin.MAX_BUNDLE_BYTES + ListeningAdmin.MAX_FILES * (ListeningAdmin.MAX_AUDIO_BYTES + ListeningAdmin.MAX_IMAGE_BYTES).toLong()).forEachPart { part ->
             when (part) {
                 is PartData.FormItem -> if (part.name == "status") status = part.value.trim()
                 is PartData.FileItem -> when (part.name) {
@@ -69,6 +70,13 @@ suspend fun ApplicationCall.readBundleForm(): BundleForm {
                         if (total > ListeningAdmin.MAX_TOTAL_AUDIO_BYTES) throw AdminException(AdminStatus.PayloadTooLarge, "The audio files add up to more than ${ListeningAdmin.MAX_TOTAL_AUDIO_BYTES / 1_000_000} MB. Import fewer recordings at a time")
                         audio[name] = bytes
                     }
+                    "image" -> {
+                        val name = part.originalFileName.orEmpty()
+                        if (images.size >= ListeningAdmin.MAX_FILES) throw AdminException(AdminStatus.PayloadTooLarge, "At most ${ListeningAdmin.MAX_FILES} images per import")
+                        val bytes = part.provider().readRemaining(ListeningAdmin.MAX_IMAGE_BYTES + 1L).readByteArray()
+                        if (bytes.size > ListeningAdmin.MAX_IMAGE_BYTES) throw AdminException(AdminStatus.PayloadTooLarge, "An image is larger than ${ListeningAdmin.MAX_IMAGE_BYTES / 1_000} KB")
+                        images[name] = bytes
+                    }
                 }
                 else -> {}
             }
@@ -77,5 +85,5 @@ suspend fun ApplicationCall.readBundleForm(): BundleForm {
     } catch (e: java.io.IOException) {
         throw AdminException(AdminStatus.PayloadTooLarge, "The upload is too large")
     }
-    return BundleForm(bundle, audio, status)
+    return BundleForm(bundle, audio, status, images)
 }

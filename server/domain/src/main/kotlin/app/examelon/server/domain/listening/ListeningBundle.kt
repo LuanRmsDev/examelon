@@ -17,6 +17,7 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
     companion object {
         val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
         val TASK_TYPE = Regex("^[a-z][a-z_]{0,39}$")
+        val IMAGE_FILE = Regex("^[a-z0-9][a-z0-9-]{0,63}\\.(jpg|png|webp)$")
         val LEVELS = setOf("A1", "A2", "B1", "B2", "C1", "C2")
         const val MAX_PASSAGES = 100
         private val json = Json { ignoreUnknownKeys = false }
@@ -47,6 +48,9 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
             if (p.questions.size > 40) add("$at has more than 40 questions")
             if (p.transcript.isEmpty() || p.transcript.any { it.text.isBlank() }) add("$at has no transcript or a blank line")
             if (p.questions.isEmpty()) add("$at has no questions")
+            if ((p.image == null) != (p.imageAlt.isNullOrBlank())) add("$at needs both an image and its imageAlt text, or neither")
+            if (p.image != null && !IMAGE_FILE.matches(p.image)) add("$at has an image name that is not lowercase letters, digits and hyphens ending in .jpg, .png or .webp")
+            if ((p.imageAlt?.length ?: 0) > 300) add("$at has an imageAlt of more than 300 characters")
             if (built) {
                 if (p.audio.isNullOrBlank()) add("$at has no audio file")
                 if (p.durationMs <= 0) add("$at has no duration")
@@ -88,8 +92,11 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         }
     }
 
-    fun storedPassages(status: String = "published", audioKey: (BundlePassage) -> String): List<StoredPassage> = passages.map {
-        StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript.map { l -> TranscriptSegment(l.startMs, l.endMs, l.text, l.speaker) }, audioKey(it), it.durationMs, status)
+    fun storedPassages(status: String = "published", imageKey: (BundlePassage) -> String? = { null }, audioKey: (BundlePassage) -> String): List<StoredPassage> = passages.map {
+        StoredPassage(
+            it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript.map { l -> TranscriptSegment(l.startMs, l.endMs, l.text, l.speaker) },
+            audioKey(it), it.durationMs, status, imageKey(it), it.imageAlt.takeIf { _ -> it.image != null },
+        )
     }
 
     fun storedQuestions(): List<StoredQuestion> = passages.flatMap { p ->
@@ -116,6 +123,9 @@ class BundlePassage(
     val audio: String? = null,
     val durationMs: Int = 0,
     val questions: List<BundleQuestion>,
+    /** File name inside the bundle's `images` folder, and what the picture shows in words. Both or neither. */
+    val image: String? = null,
+    val imageAlt: String? = null,
 )
 
 /** One line of a recording. The audio step fills in the timings. */

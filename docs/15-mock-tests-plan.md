@@ -1,6 +1,6 @@
 # 15 — Mock tests (plan)
 
-Status: **2026-12-14. Built: the mock test engine, TOEFL iBT, and TOEIC Listening & Reading (except Part 1, photographs). Next: IELTS Academic.** Each exam's own notes, content and gaps are in `exams/<code>/README.md`. One mock test per exam, built one at a time, each as close to the real exam as our content and engines allow: the same sections in the same order, the same time limits, the same rules (how many times audio plays, whether you can go back), the same kind of marking, and a result on the exam's own scale shown as an **estimate**.
+Status: **2026-12-14. Built: the mock test engine, TOEFL iBT, and TOEIC Listening & Reading (with Part 1 pictures: image support added). Next: IELTS Academic.** Each exam's own notes, content and gaps are in `exams/<code>/README.md`. One mock test per exam, built one at a time, each as close to the real exam as our content and engines allow: the same sections in the same order, the same time limits, the same rules (how many times audio plays, whether you can go back), the same kind of marking, and a result on the exam's own scale shown as an **estimate**.
 
 This fills step 8 of [14-plans-limits-and-progress-plan.md](14-plans-limits-and-progress-plan.md) and `SIM-01` to `SIM-11` in [03-functional-requirements.md](03-functional-requirements.md). Exam facts are in [02-exams-reference.md](02-exams-reference.md); this file adds what the November and December 2026 research changed, and how to build it.
 
@@ -46,7 +46,7 @@ Our content today (counted from `content/`): Grammar 62 sets / 531 items, Vocabu
 | IELTS Listening (4 parts, once only, 30 min) | **No** | 4 recordings of 5–8 minutes (monologues and conversations) |
 | IELTS Writing Task 1 (graph, table, process) | **No** | images or charts, and a marking model for Task 1 |
 | IELTS Speaking (live examiner) | Partly | three-part AI interview is a new engine |
-| TOEIC Parts 1 (photographs) | **No** | images and licences |
+| TOEIC Part 1 (photographs) | **Yes**, 11 CC0 pictures | grow the pool; pictures need the CDN's CORS policy on web |
 | TOEIC Parts 2–4, 5–7 | Partly | many short audio items; Part 5 is our grammar MCQ; Part 7 passages |
 | Cambridge Use of English, long listening | **No** | key word transformation and word formation item types |
 | DET adaptive item types | Partly | a continuous adaptive engine; photo tasks need images |

@@ -5,6 +5,7 @@ import app.examelon.server.domain.listenrepeat.Clip
 /** Bucket layout of the listening recordings. */
 object ListeningKeys {
     fun audio(fileName: String) = "listening/audio/$fileName"
+    fun image(fileName: String) = "listening/images/$fileName"
 }
 
 /** Bucket layout shared by the loader and the dashboard. */

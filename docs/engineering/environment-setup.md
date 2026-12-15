@@ -71,7 +71,7 @@ Use the **session pooler** (port 5432). The direct host is IPv6-only and the VM 
 2. R2 → Create bucket, e.g. `examelon-content` (location: automatic). Do **not** enable the `r2.dev` URL: it is rate-limited and not for production.
 3. Bucket → Settings → Custom Domains → add `cdn.<domain>`. Wait for *Active*. This is what `R2_PUBLIC_BASE_URL` points at.
 4. R2 → Manage API tokens → Create API token: permission **Object Read & Write**, scope **this bucket only**. Copy the *Access Key ID* and *Secret Access Key* (shown once; ignore the "Token value"). The Account ID is on the R2 overview.
-5. Only if the web app will `fetch` audio from the CDN: bucket → Settings → CORS policy allowing `GET`/`HEAD` from the web app's origin. A plain `<audio>` tag does not need it.
+5. Bucket → Settings → CORS policy allowing `GET`/`HEAD` from the web app's origin (`https://examelon.app`). **Needed for pictures** (TOEIC Part 1): the web app downloads them with `fetch`, and the browser blocks that without the policy; the mobile apps do not need it. A plain `<audio>` tag does not need it either.
 
 ### 3. Oracle Cloud VM
 

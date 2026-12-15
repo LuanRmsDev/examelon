@@ -64,7 +64,7 @@ class ListeningAdmin(
      * Checks the whole bundle first and stores nothing unless all of it is fine. [audio] holds the uploaded files by
      * file name; each recording names its file in `listening.json`. New content starts as a draft unless [status] says otherwise.
      */
-    fun import(actor: String, ip: String?, bundleText: String, audio: Map<String, ByteArray>, status: String): ListeningImportResult {
+    fun import(actor: String, ip: String?, bundleText: String, audio: Map<String, ByteArray>, status: String, images: Map<String, ByteArray> = emptyMap()): ListeningImportResult {
         if (status !in STATUSES) bad("status must be one of ${STATUSES.joinToString()}")
         val bundle = parseBundle(bundleText)
         val problems = bundle.problems(built = true).toMutableList()
@@ -76,20 +76,33 @@ class ListeningAdmin(
             val checked = checkAudio(name, bytes, p.durationMs)
             if (checked.problem != null) problems += "Passage ${p.id}: ${checked.problem}" else files[p.id] = checked
         }
+        val pictures = mutableMapOf<String, Checked>()
+        for (p in bundle.passages) {
+            val name = p.image ?: continue
+            val bytes = images[name]
+            if (bytes == null) { problems += "Passage ${p.id}: the image $name was not uploaded"; continue }
+            val checked = checkImage(name, bytes)
+            if (checked.problem != null) problems += "Passage ${p.id}: ${checked.problem}" else pictures[p.id] = checked
+        }
         if (problems.isNotEmpty()) {
             bad("Nothing was imported. " + problems.take(8).joinToString("; ") + if (problems.size > 8) "; and ${problems.size - 8} more" else "")
         }
 
         val oldKeys = bundle.passages.mapNotNull { p -> repository.passage(p.id)?.audioKey?.let { p.id to it } }.toMap()
         val newKeys = bundle.passages.associate { it.id to files.getValue(it.id).key(it.id) }
+        val oldImages = bundle.passages.mapNotNull { p -> repository.passage(p.id)?.imageKey?.let { p.id to it } }.toMap()
+        val newImages = pictures.mapValues { (id, f) -> f.imageKey(id) }
         val uploaded = mutableListOf<String>()
         try {
             for (p in bundle.passages) {
                 val f = files.getValue(p.id)
                 store.put(ObjectUpload(newKeys.getValue(p.id), f.bytes, f.contentType, IMMUTABLE, mapOf("passage-id" to p.id, "accent" to asciiSafe(p.accent))))
                 uploaded += newKeys.getValue(p.id)
+                val picture = pictures[p.id] ?: continue
+                store.put(ObjectUpload(newImages.getValue(p.id), picture.bytes, picture.contentType, IMMUTABLE, mapOf("passage-id" to p.id)))
+                uploaded += newImages.getValue(p.id)
             }
-            bundle.storedPassages(status) { newKeys.getValue(it.id) }.forEach(repository::savePassage)
+            bundle.storedPassages(status, imageKey = { newImages[it.id] }) { newKeys.getValue(it.id) }.forEach(repository::savePassage)
             bundle.storedQuestions().forEach(repository::saveQuestion)
             bundle.storedTests(status).forEach(repository::saveTest)
         } catch (e: Exception) {
@@ -99,9 +112,10 @@ class ListeningAdmin(
         }
         // The files are cached for a year, so a replaced recording lives under a new name; the old one is now unused.
         oldKeys.forEach { (id, old) -> if (old != newKeys[id] && old.startsWith("listening/audio/")) runCatching { store.delete(old) } }
+        oldImages.forEach { (id, old) -> if (old != newImages[id] && old.startsWith("listening/images/")) runCatching { store.delete(old) } }
 
         val questions = bundle.passages.sumOf { it.questions.size }
-        val bytes = files.values.sumOf { it.bytes.size.toLong() }
+        val bytes = files.values.sumOf { it.bytes.size.toLong() } + pictures.values.sumOf { it.bytes.size.toLong() }
         audit.record(actor, "listening.import", "${bundle.passages.size} recordings, ${bundle.tests.size} tests",
             """{"status":"$status","questions":$questions,"bytes":$bytes}""", ip)
         return ListeningImportResult(status, bundle.passages.size, questions, bundle.tests.size, bytes)
@@ -153,7 +167,7 @@ class ListeningAdmin(
         if (checked == null && existing == null) bad("Choose the audio file for this recording")
         // Without a new file the stored one stays, and its length is the one the timings are checked against.
         val effective = if (checked != null) sent else BundlePassage(sent.id, sent.taskType, sent.title, sent.accent, sent.cefrLevel, sent.topics,
-            sent.transcript, "kept.m4a", existing!!.durationMs, sent.questions)
+            sent.transcript, "kept.m4a", existing!!.durationMs, sent.questions, sent.image, sent.imageAlt)
         val check = ListeningBundle(listOf(effective), emptyList())
         val problems = check.problems(built = true)
         if (problems.isNotEmpty()) bad("Not saved. " + problems.take(8).joinToString("; ") + if (problems.size > 8) "; and ${problems.size - 8} more" else "")
@@ -174,7 +188,8 @@ class ListeningAdmin(
                 store.put(ObjectUpload(key, checked.bytes, checked.contentType, IMMUTABLE, mapOf("passage-id" to sent.id, "accent" to asciiSafe(sent.accent))))
                 uploaded = true
             }
-            check.storedPassages(status) { key }.forEach(repository::savePassage)
+            // The picture is not edited here (the dashboard has no upload for it): a recording keeps the one it has.
+            check.storedPassages(status) { key }.map { StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript, it.audioKey, it.durationMs, it.status, existing?.imageKey, existing?.imageAlt) }.forEach(repository::savePassage)
             check.storedQuestions().forEach(repository::saveQuestion)
             dropped.forEach(repository::deleteQuestion)
         } catch (e: Exception) {
@@ -277,6 +292,22 @@ class ListeningAdmin(
 
     private class Checked(val bytes: ByteArray, val contentType: String, val extension: String, val problem: String? = null) {
         fun key(passageId: String): String = "listening/audio/$passageId-${sha256(bytes).take(8)}.$extension"
+        fun imageKey(passageId: String): String = "listening/images/$passageId-${sha256(bytes).take(8)}.$extension"
+    }
+
+    /** A picture is checked by its first bytes, never by its name or the type the client declared. */
+    private fun checkImage(name: String, bytes: ByteArray): Checked {
+        val ext = name.substringAfterLast('.', "").lowercase()
+        fun fail(why: String) = Checked(bytes, "", ext, why)
+        if (!ListeningBundle.IMAGE_FILE.matches(name)) return fail("the image name $name must be lowercase letters, digits and hyphens, ending in .jpg, .png or .webp")
+        if (bytes.size < 1_000) return fail("$name is too small to be a picture")
+        if (bytes.size > MAX_IMAGE_BYTES) return fail("$name is larger than ${MAX_IMAGE_BYTES / 1_000} KB")
+        fun starts(vararg b: Int) = bytes.size > b.size && b.indices.all { (bytes[it].toInt() and 0xFF) == b[it] }
+        return when (ext) {
+            "jpg" -> if (starts(0xFF, 0xD8, 0xFF)) Checked(bytes, "image/jpeg", "jpg") else fail("$name is not a valid JPEG")
+            "png" -> if (starts(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) Checked(bytes, "image/png", "png") else fail("$name is not a valid PNG")
+            else -> if (bytes.size > 12 && String(bytes, 0, 4, Charsets.ISO_8859_1) == "RIFF" && String(bytes, 8, 4, Charsets.ISO_8859_1) == "WEBP") Checked(bytes, "image/webp", "webp") else fail("$name is not a valid WebP")
+        }
     }
 
     private fun checkAudio(name: String, bytes: ByteArray, declaredMs: Int): Checked {
@@ -300,6 +331,7 @@ class ListeningAdmin(
     companion object {
         val STATUSES = setOf("draft", "in_review", "published", "retired")
         const val MAX_AUDIO_BYTES = 8_000_000
+        const val MAX_IMAGE_BYTES = 600_000
         const val MAX_FILES = 40
 
         /** All the audio of one import. Caddy allows 60 MB for this endpoint, which leaves room for the form's own overhead. */

@@ -1,6 +1,6 @@
 # TOEIC Listening & Reading
 
-Code `toeic_lr`. Status: mock test built except Part 1 (see "Known gaps"); not offered to learners until Part 1 exists. Official sources: the IIBC and ETS format pages and ETS's "Mapping the TOEIC Tests on the CEFR" (2025); `docs/02-exams-reference.md` lists them.
+Code `toeic_lr`. Status: mock test complete; needs the content loaded in production and the bucket's CORS policy (pictures) before it is offered. Official sources: the IIBC and ETS format pages and ETS's "Mapping the TOEIC Tests on the CEFR" (2025); `docs/02-exams-reference.md` lists them.
 
 ## The real exam, as modelled
 
@@ -19,7 +19,7 @@ Defined in `server/domain/.../mock/toeic/ToeicMock.kt` (`sources`).
 
 | Part | Source | Content |
 | --- | --- | --- |
-| 1 Photographs | recordings of topic `toeic_photographs` | **none yet** |
+| 1 Photographs | recordings of topic `toeic_photographs`, each with a picture | `content/listening/listening.json`: 11 recordings (ids `toeic-ph-NN`), pictures in `content/images/` (CC0, each in `images/SOURCES.md`) |
 | 2 Question-Response | recordings `toeic_question_response` | `content/listening/listening.json`: 40 recordings |
 | 3 Conversations | recordings `toeic_conversation` | same file: 18 conversations, 3 questions each |
 | 4 Talks | recordings `toeic_talk` | same file: 14 talks, 3 questions each |
@@ -32,7 +32,7 @@ Defined in `server/domain/.../mock/toeic/ToeicMock.kt` (`sources`).
 
 ## Known gaps against the real exam
 
-- **Part 1 has no content.** It needs photographs, and an exam must not be offered with a part missing. The server says so (`GET /v1/mock/exams`: "Part 1: Photographs"). See the open question below.
+- Part 1 has 11 photographs for 6 questions a test, all CC0 scenes and objects with few or no identifiable people. The real part shows more people doing things; the pool needs growing.
 - The pool is small: a test draws 25 of 40 question-responses, 13 of 18 conversations and 10 of 14 talks, so a second test repeats a lot.
 - Reading passages are shorter than the real ones (shared single passages average under 100 words); Part 6 has word-level gaps only (the real part also has "insert the sentence" questions); Part 7 has no text-message chains or charts.
 - Part 3 has two speakers (the real part sometimes has three) and no questions about a graphic or about a speaker's intention; accents are US and UK only (the real test also uses Canadian and Australian).
@@ -43,5 +43,6 @@ Defined in `server/domain/.../mock/toeic/ToeicMock.kt` (`sources`).
 ## Content: loading and rebuilding
 
 - Exercises: dashboard import or the import token (`docs/engineering/operations.md`), status `published`; locally `./gradlew :server:loadContent -Pexercises=<absolute folder>`.
+- Pictures: `content/images/<name>.jpg` (at most 600 KB, about 860 px wide), named in `listening.json` as `image` with `imageAlt`; `import.sh` sends the folder's `images/` too. Only CC0, public domain or our own work, with a row in `SOURCES.md`. Locally the CDN must send CORS headers for the web app.
 - Listening: `tools/listening/build_kokoro_audio.py exams/toeic-lr/content/listening OUT_DIR`, then `tools/listening/import.sh OUT_DIR published`. An import takes at most 40 recordings, so split the folder in two. Listen before publishing.
 - `./gradlew :server:test` runs the quality gate over this folder, and `ToeicMockTest` builds a whole test from these files.

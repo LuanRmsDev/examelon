@@ -432,7 +432,8 @@ class MockTestService(
         val view = exercises.shown(set)
         val recording = listening?.passage(set.id)?.takeIf { it.status == "published" } ?: return view
         val url = "${audioBase ?: ""}/${recording.audioKey}"
-        return view.copy(items = view.items.map { it.copy(audioUrl = url) })
+        val image = recording.imageKey?.let { "${audioBase ?: ""}/$it" }
+        return view.copy(items = view.items.map { it.copy(audioUrl = url, imageUrl = image, imageAlt = recording.imageAlt.takeIf { _ -> image != null }) })
     }
 
     /** The clip behind speaking question [index], for tests that must say what the recording should contain. */

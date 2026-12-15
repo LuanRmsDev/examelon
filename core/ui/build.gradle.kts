@@ -17,6 +17,7 @@ kotlin {
             api(libs.compose.ui.tooling.preview)
             api(projects.shared)
             implementation(libs.compose.resources)
+            api(libs.ktor.client.core)
         }
     }
 }

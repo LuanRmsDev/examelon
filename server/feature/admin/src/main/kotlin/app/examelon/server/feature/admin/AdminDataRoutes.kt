@@ -72,7 +72,7 @@ fun Route.dataRoutes(d: AdminDeps) {
                 call.adminOrImportToken(d) { actor ->
                     val form = call.readBundleForm()
                     val bundle = form.bundle ?: throw AdminException(AdminStatus.BadRequest, "Choose listening.json")
-                    call.respond(HttpStatusCode.Created, la.import(actor, call.clientIp(), bundle, form.audio, form.status))
+                    call.respond(HttpStatusCode.Created, la.import(actor, call.clientIp(), bundle, form.audio, form.status, form.images))
                 }
             }
 

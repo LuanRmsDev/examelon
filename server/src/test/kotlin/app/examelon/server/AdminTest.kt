@@ -819,6 +819,35 @@ class AdminTest {
         assertEquals(second, w.listening.passage("p1")!!.audioKey)
     }
 
+    private fun withImage(name: String = "pic.jpg", alt: String? = "A bus shelter beside a road.") =
+        bundleJson().replace(""""durationMs":2000,""", """"durationMs":2000,"image":"$name",${alt?.let { """"imageAlt":"$it",""" } ?: ""}""")
+
+    private fun jpeg(size: Int = 2000) = ByteArray(size) { it.toByte() }.also { it[0] = 0xFF.toByte(); it[1] = 0xD8.toByte(); it[2] = 0xFF.toByte() }
+
+    private suspend fun HttpClient.importWithImage(bundle: String, images: Map<String, ByteArray>): HttpResponse =
+        submitFormWithBinaryData("/admin/api/listening/import", formData {
+            append("bundle", bundle.encodeToByteArray(), Headers.build { append(HttpHeaders.ContentType, "application/json"); append(HttpHeaders.ContentDisposition, "filename=\"listening.json\"") })
+            append("audio", m4a(1), Headers.build { append(HttpHeaders.ContentType, "audio/mp4"); append(HttpHeaders.ContentDisposition, "filename=\"a.m4a\"") })
+            images.forEach { (name, bytes) -> append("image", bytes, Headers.build { append(HttpHeaders.ContentType, "image/jpeg"); append(HttpHeaders.ContentDisposition, "filename=\"$name\"") }) }
+        })
+
+    @Test
+    fun aPictureIsStoredUnderAServerNameAndCheckedByItsBytes() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.BadRequest, c.importWithImage(withImage(alt = null), mapOf("pic.jpg" to jpeg())).status, "a picture needs its description")
+        assertEquals(HttpStatusCode.BadRequest, c.importWithImage(withImage(), emptyMap()).status, "the file must be sent")
+        assertEquals(HttpStatusCode.BadRequest, c.importWithImage(withImage(), mapOf("pic.jpg" to ByteArray(2000) { 0x41 })).status, "text renamed .jpg is not a picture")
+        assertEquals(HttpStatusCode.BadRequest, c.importWithImage(withImage("../x.jpg"), mapOf("../x.jpg" to jpeg())).status, "the name is checked")
+        assertTrue(w.store.objects.keys.none { it.startsWith("listening/") }, "nothing is stored when a check fails: ${w.store.objects.keys}")
+
+        assertEquals(HttpStatusCode.Created, c.importWithImage(withImage(), mapOf("pic.jpg" to jpeg())).status)
+        val key = w.store.objects.keys.single { it.startsWith("listening/images/p1-") }
+        assertEquals(key, w.listening.passage("p1")!!.imageKey)
+        assertEquals("A bus shelter beside a road.", w.listening.passage("p1")!!.imageAlt)
+        assertEquals(HttpStatusCode.PayloadTooLarge, c.importWithImage(withImage(), mapOf("pic.jpg" to jpeg(700_000))).status)
+    }
+
     // ───────────── the listening editor ─────────────
 
     private fun passageJson(id: String = "p9", audio: String = "n.m4a", durationMs: Int = 2000, extraQuestion: Boolean = false, title: String = "New recording") =

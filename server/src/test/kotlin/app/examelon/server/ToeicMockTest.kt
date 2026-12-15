@@ -40,14 +40,15 @@ class ToeicMockTest {
     private val listeningRepo = JdbcListeningRepository(db)
     private var ids = 0
 
-    private fun load() {
+    private fun load(withPhotographs: Boolean = true) {
         val folders = listOf(File("../content/exercises"), File("../exams/toeic-lr/content/exercises"))
         for (file in folders.flatMap { it.listFiles { f -> f.extension == "json" }.orEmpty().toList() }) for (f in ExerciseBundle.parse(file.readText()).sets) {
             exerciseRepo.saveSet(StoredSet(f.id, requireNotNull(ExerciseSkill.fromWire(f.skill)), f.title, f.topic, f.level, f.exams, f.instructions, f.passage, f.timeLimitSec, f.items, "published"))
         }
         val bundle = ListeningBundle.parse(File("../exams/toeic-lr/content/listening/listening.json").readText())
-        bundle.storedPassages { "audio/${it.id}.m4a" }.forEach(listeningRepo::savePassage)
-        bundle.storedQuestions().forEach(listeningRepo::saveQuestion)
+        val kept = ListeningBundle(bundle.passages.filter { withPhotographs || it.taskType != "toeic_photographs" }, emptyList())
+        kept.storedPassages(imageKey = { it.image?.let { name -> "listening/images/$name" } }) { "audio/${it.id}.m4a" }.forEach(listeningRepo::savePassage)
+        kept.storedQuestions().forEach(listeningRepo::saveQuestion)
     }
 
     private fun service(partial: Boolean) = MockTestService(
@@ -61,7 +62,7 @@ class ToeicMockTest {
     @Test
     fun withoutPhotographsTheExamIsNotOfferedAndSaysWhy() {
         kotlinx.coroutines.runBlocking {
-            load()
+            load(withPhotographs = false)
             val exam = service(partial = false).exams().exams.single()
             assertTrue(!exam.available)
             assertTrue("Part 1: Photographs" in exam.note.orEmpty(), exam.note.orEmpty())
@@ -78,9 +79,12 @@ class ToeicMockTest {
             assertEquals(listOf(45 * 60, 75 * 60), session.sections.map { it.seconds })
 
             val listening = s.startSection("u1", session.id, 0)
-            assertEquals(mapOf("Part 2: Question-Response" to 25, "Part 3: Conversations" to 39, "Part 4: Talks" to 30), byTask(listening))
+            assertEquals(mapOf("Part 1: Photographs" to 6, "Part 2: Question-Response" to 25, "Part 3: Conversations" to 39, "Part 4: Talks" to 30), byTask(listening))
             assertTrue(listening.parts.flatMap { it.set.items }.all { it.audioUrl?.startsWith("https://cdn.test/audio/") == true })
             assertTrue(listening.parts.all { it.set.passage == null }, "a recording's transcript is never sent")
+            val photos = listening.parts.filter { it.task.startsWith("Part 1") }.flatMap { it.set.items }
+            assertTrue(photos.all { it.imageUrl?.startsWith("https://cdn.test/listening/images/") == true && !it.imageAlt.isNullOrBlank() }, "Part 1 shows a picture with its description")
+            assertTrue(listening.parts.filter { !it.task.startsWith("Part 1") }.flatMap { it.set.items }.all { it.imageUrl == null })
             assertEquals(1, listening.stages, "TOEIC is not adaptive")
             s.submit("u1", session.id, 0, MockSubmit(emptyList()))
 
