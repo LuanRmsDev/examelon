@@ -1,0 +1,61 @@
+# Pictures: sources and licenses
+
+Every picture here is CC0 1.0 (public domain dedication), checked on its Wikimedia Commons page on 2026-12-15. Files are re-encoded as JPEG, 860 px wide at most, to keep the download small; nothing else was changed. Add a row, with the source page and the license you saw there, before adding a picture. Only CC0, public domain or our own work is allowed.
+
+| File | Original | Author | License | Source page |
+| --- | --- | --- | --- | --- |
+| `kitchen-table.jpg` | Chef's Station (Unsplash).jpg | Todd Quackenbush toddquackenbush | CC0 | <https://commons.wikimedia.org/wiki/File:Chef%27s_Station_(Unsplash).jpg> |
+| `station-platform.jpg` | Platform at Mishima Station, with arriving Tōkaidō Shinkansen train, Mishima, 2016.jpg | DimiTalen | CC0 | <https://commons.wikimedia.org/wiki/File:Platform_at_Mishima_Station,_with_arriving_T%C5%8Dkaid%C5%8D_Shinkansen_train,_Mishima,_2016.jpg> |
+| `parked-bicycles.jpg` | Bicycles parked in Amsterdam.jpg | WCmmns | CC0 | <https://commons.wikimedia.org/wiki/File:Bicycles_parked_in_Amsterdam.jpg> |
+| `table-meeting.jpg` | Two people meeting with iphone and ipad (Unsplash).jpg | Alejandro Escamilla alejandroescamilla | CC0 | <https://commons.wikimedia.org/wiki/File:Two_people_meeting_with_iphone_and_ipad_(Unsplash).jpg> |
+| `market-stall.jpg` | Stall at the market of Struga, 2026 1.jpg | Bdx | CC0 | <https://commons.wikimedia.org/wiki/File:Stall_at_the_market_of_Struga,_2026_1.jpg> |
+| `baggage-belt.jpg` | Unloading luggage with aircraft belt loader in Tbilisi airport0278.jpg | יעקב | CC0 | <https://commons.wikimedia.org/wiki/File:Unloading_luggage_with_aircraft_belt_loader_in_Tbilisi_airport0278.jpg> |
+| `bus-shelter.jpg` | CARTA bus stop - October 2025 - Sarah Stierch.jpg | Missvain | CC0 | <https://commons.wikimedia.org/wiki/File:CARTA_bus_stop_-_October_2025_-_Sarah_Stierch.jpg> |
+| `office-orchid.jpg` | Office with orchid.jpg | Siobhan Leachman | CC0 | <https://commons.wikimedia.org/wiki/File:Office_with_orchid.jpg> |
+| `office-lounge.jpg` | LOOM office seating.jpg | Loominade | CC0 | <https://commons.wikimedia.org/wiki/File:LOOM_office_seating.jpg> |
+| `office-kitchen.jpg` | Wikimedia Deutschland Office 2024-03-15 1.jpg | Eugene Ormandy | CC0 | <https://commons.wikimedia.org/wiki/File:Wikimedia_Deutschland_Office_2024-03-15_1.jpg> |
+| `steel-beams.jpg` | Construction workers in Iran 09.jpg | Mostafameraji | CC0 | <https://commons.wikimedia.org/wiki/File:Construction_workers_in_Iran_09.jpg> |
+| `shoe-shelves.jpg` | 20190914 132403 Shoe store in Piotrkowska street, Lodz.jpg | Rakoon | CC0 | <https://commons.wikimedia.org/wiki/File:20190914_132403_Shoe_store_in_Piotrkowska_street,_Lodz.jpg> |
+| `drilling-worker.jpg` | 2025 - free image of a building worker at a construction site - drilling rusty piles in the peat soil for the foundation. Construction photography Amsterdam city by Fons Heijnsbroek; free download urban photo, The Netherlands.tif | Fons Heijnsbroek | CC0 | <https://commons.wikimedia.org/wiki/File:2025_-_free_image_of_a_building_worker_at_a_construction_site_-_drilling_rusty_piles_in_the_peat_soil_for_the_foundation._Construction_photography_Amsterdam_city_by_Fons_Heijnsbroek;_free_download_urban_photo,_The_Netherlands.tif> |
+| `park-bench.jpg` | A bench at Hove Park 2026-11-03.jpg | Andy Li | CC0 | <https://commons.wikimedia.org/wiki/File:A_bench_at_Hove_Park_2026-11-03.jpg> |
+| `barber-hair-dryer.jpg` | Barbershop In Iran - Barber, Hairdresser 14.jpg | Mostafameraji | CC0 | <https://commons.wikimedia.org/wiki/File:Barbershop_In_Iran_-_Barber,_Hairdresser_14.jpg> |
+| `hotel-bed.jpg` | Bed in hotel room 2.jpg | Kurt Kaiser | CC0 | <https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg> |
+| `street-bike-lane.jpg` | Bicycle Signal along Commercial Street, Boston.jpg | Toni.lg | CC0 | <https://commons.wikimedia.org/wiki/File:Bicycle_Signal_along_Commercial_Street,_Boston.jpg> |
+| `bicycle-shelter.jpg` | Bicycle parking in Deutsches Museum - Building.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | <https://commons.wikimedia.org/wiki/File:Bicycle_parking_in_Deutsches_Museum_-_Building.jpg> |
+| `bicycle-basket.jpg` | Bicycle parking lemonjellos.jpg | Mitchelldirt | CC0 | <https://commons.wikimedia.org/wiki/File:Bicycle_parking_lemonjellos.jpg> |
+| `rowboats-dock.jpg` | Boat dock Clear Lake, Oregon.jpg | Bonnie Moreland | CC0 | <https://commons.wikimedia.org/wiki/File:Boat_dock_Clear_Lake,_Oregon.jpg> |
+| `library-shelves.jpg` | Books on library shelves, Davison Building, Royal Holloway University of London, Surrey - September 2026 - 01.jpg | Mertbiol | CC0 | <https://commons.wikimedia.org/wiki/File:Books_on_library_shelves,_Davison_Building,_Royal_Holloway_University_of_London,_Surrey_-_September_2026_-_01.jpg> |
+| `river-bridge.jpg` | Bridge across the Teriberka River.jpg | Vsatinet | CC0 | <https://commons.wikimedia.org/wiki/File:Bridge_across_the_Teriberka_River.jpg> |
+| `playground.jpg` | Children's playground, Mid Street Recreation Ground, Nutfield, Surrey - May 2026.jpg | Mertbiol | CC0 | <https://commons.wikimedia.org/wiki/File:Children%27s_playground,_Mid_Street_Recreation_Ground,_Nutfield,_Surrey_-_May_2026.jpg> |
+| `site-plans.jpg` | Construction Workers Staffing.png | StaffingAgency | CC0 | <https://commons.wikimedia.org/wiki/File:Construction_Workers_Staffing.png> |
+| `platform-tracks.jpg` | Dattapukur railway station platform 2 looking east.jpg | Projjalm | CC0 | <https://commons.wikimedia.org/wiki/File:Dattapukur_railway_station_platform_2_looking_east.jpg> |
+| `farm-stand.jpg` | Farmers market vendor, Richfield, MN.jpg | Myotus | CC0 | <https://commons.wikimedia.org/wiki/File:Farmers_market_vendor,_Richfield,_MN.jpg> |
+| `bicycle-post.jpg` | Fixed bollard bicycle stand.jpg | Jeroen Hoek | CC0 | <https://commons.wikimedia.org/wiki/File:Fixed_bollard_bicycle_stand.jpg> |
+| `handbag-display.jpg` | HK Central Chater House main lobby shop window display handbags September 2026 N13P 03.jpg | YaEeBondZ 002 | CC0 | <https://commons.wikimedia.org/wiki/File:HK_Central_Chater_House_main_lobby_shop_window_display_handbags_September_2026_N13P_03.jpg> |
+| `restaurant-hall.jpg` | HK SKD Sai Kung Po Lam MCP One Shopping Mall 大快活 Fairwood Restaurant interior furniture tables n chairs July 2026 N13P 04.jpg | HSOMIOA IWK maoowndy MMAP | CC0 | <https://commons.wikimedia.org/wiki/File:HK_SKD_Sai_Kung_Po_Lam_MCP_One_Shopping_Mall_%E5%A4%A7%E5%BF%AB%E6%B4%BB_Fairwood_Restaurant_interior_furniture_tables_n_chairs_July_2026_N13P_04.jpg> |
+| `restaurant-booths.jpg` | HK SKD Sai Kung Po Lam MCP One Shopping Mall 大快活 Fairwood Restaurant interior furniture tables n chairs July 2026 N13P 08.jpg | HSOMIOA IWK maoowndy MMAP | CC0 | <https://commons.wikimedia.org/wiki/File:HK_SKD_Sai_Kung_Po_Lam_MCP_One_Shopping_Mall_%E5%A4%A7%E5%BF%AB%E6%B4%BB_Fairwood_Restaurant_interior_furniture_tables_n_chairs_July_2026_N13P_08.jpg> |
+| `shoe-display.jpg` | HK SW 上環 Sheung Wan 德輔道中 Des Voeux Road Central Wing On Store shop window display female goods March 2026 N13P 01.jpg | Homm BoUretak BAORP | CC0 | <https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Wing_On_Store_shop_window_display_female_goods_March_2026_N13P_01.jpg> |
+| `hospital-stretcher.jpg` | Hospital-patient-doctor-emergency-gurney-stretcher-1457247-pxhere.jpg | Photo by gcasasola form PxHere | CC0 | <https://commons.wikimedia.org/wiki/File:Hospital-patient-doctor-emergency-gurney-stretcher-1457247-pxhere.jpg> |
+| `colorful-bus.jpg` | Intercity bus at Asunción bus terminal.jpg | Blervis | CC0 | <https://commons.wikimedia.org/wiki/File:Intercity_bus_at_Asunci%C3%B3n_bus_terminal.jpg> |
+| `airport-concourse.jpg` | Interior of John F. Kennedy International Airport terminal 1, New York, 2007.jpg | DimiTalen | CC0 | <https://commons.wikimedia.org/wiki/File:Interior_of_John_F._Kennedy_International_Airport_terminal_1,_New_York,_2007.jpg> |
+| `library-aisle.jpg` | International books at Kent Library.jpg | Roc0ast3r | CC0 | <https://commons.wikimedia.org/wiki/File:International_books_at_Kent_Library.jpg> |
+| `cooking-together.jpg` | Kochendes Paar in einer Küche 2017-01-15.jpg | Werner Heiber | CC0 | <https://commons.wikimedia.org/wiki/File:Kochendes_Paar_in_einer_K%C3%BCche_2017-01-15.jpg> |
+| `lawn-mowing.jpg` | Lawn mower mowing The Ellipse in front of the White House, Washington, D.C., 2007.jpg | DimiTalen | CC0 | <https://commons.wikimedia.org/wiki/File:Lawn_mower_mowing_The_Ellipse_in_front_of_the_White_House,_Washington,_D.C.,_2007.jpg> |
+| `river-city.jpg` | Looking up the Kyobashi River from Inario Bridge, Hiroshima, 2016.jpg | DimiTalen | CC0 | <https://commons.wikimedia.org/wiki/File:Looking_up_the_Kyobashi_River_from_Inario_Bridge,_Hiroshima,_2016.jpg> |
+| `fishing-boat-pier.jpg` | Martha's Vineyard fishing boat and dock 2.jpg | Kurt Kaiser | CC0 | <https://commons.wikimedia.org/wiki/File:Martha%27s_Vineyard_fishing_boat_and_dock_2.jpg> |
+| `meeting-room-long-table.jpg` | Minimalist meeting room (Unsplash).jpg | Breather breather | CC0 | <https://commons.wikimedia.org/wiki/File:Minimalist_meeting_room_(Unsplash).jpg> |
+| `kiosk-ladder.jpg` | Moscow, temporary bookstore at Kransnopresnenskaya metro, June 2026 01.jpg | Retired electrician | CC0 | <https://commons.wikimedia.org/wiki/File:Moscow,_temporary_bookstore_at_Kransnopresnenskaya_metro,_June_2026_01.jpg> |
+| `crowded-beach.jpg` | People at Bondi Beach, Sydney, Australia.jpg | Mike Wilson mkwlsn | CC0 | <https://commons.wikimedia.org/wiki/File:People_at_Bondi_Beach,_Sydney,_Australia.jpg> |
+| `gas-station-canopy.jpg` | Puma-Gas-Station1.jpg | Irvias | CC0 | <https://commons.wikimedia.org/wiki/File:Puma-Gas-Station1.jpg> |
+| `garage-front.jpg` | Rieker-garage-ritzville-washington-2026.jpg | Guywelch2000 | CC0 | <https://commons.wikimedia.org/wiki/File:Rieker-garage-ritzville-washington-2026.jpg> |
+| `covered-platform.jpg` | Ruse Central train station, platform 1.jpg | Gymate | CC0 | <https://commons.wikimedia.org/wiki/File:Ruse_Central_train_station,_platform_1.jpg> |
+| `indoor-pool.jpg` | Sias Swimming Pool.jpg | Gary Todd | CC0 | <https://commons.wikimedia.org/wiki/File:Sias_Swimming_Pool.jpg> |
+| `delivery-truck.jpg` | Southeastern Freight Lines truck.jpg | Indy beetle | CC0 | <https://commons.wikimedia.org/wiki/File:Southeastern_Freight_Lines_truck.jpg> |
+| `street-musician.jpg` | Street performer playing a lap steel guitar and harmonica with microphone, sitting on a cajon, beside a 3 string instrument (piqsels.com en).jpg | Unknown authorUnknown author | CC0 | <https://commons.wikimedia.org/wiki/File:Street_performer_playing_a_lap_steel_guitar_and_harmonica_with_microphone,_sitting_on_a_cajon,_beside_a_3_string_instrument_(piqsels.com_en).jpg> |
+| `fish-stall.jpg` | Street vendor market.jpg | unknown | CC0 | <https://commons.wikimedia.org/wiki/File:Street_vendor_market.jpg> |
+| `gas-station-open-lot.jpg` | Suntaal Filling Station Esure.jpg | Ourlib | CC0 | <https://commons.wikimedia.org/wiki/File:Suntaal_Filling_Station_Esure.jpg> |
+| `bridge-at-night.jpg` | Széchenyi Chain Bridge in Budapest at night.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | <https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg> |
+| `airport-kiosks.jpg` | Vilnius International Airport Departure Terminal, June 2026.jpg | Bdx | CC0 | <https://commons.wikimedia.org/wiki/File:Vilnius_International_Airport_Departure_Terminal,_June_2026.jpg> |
+| `meeting-room-white.jpg` | White conference room (Unsplash).jpg | Breather breather | CC0 | <https://commons.wikimedia.org/wiki/File:White_conference_room_(Unsplash).jpg> |
+| `sewing-machines.jpg` | Window display of Gillies Fabrics Peter Lane York Nov25.jpg | Malcolmxl5 | CC0 | <https://commons.wikimedia.org/wiki/File:Window_display_of_Gillies_Fabrics_Peter_Lane_York_Nov25.jpg> |
+| `train-in-station.jpg` | Yellow train arrived at platform 2 in Central Station Amsterdam, free photo Fons Heijnsbroek, 11 April 2022.tif | Fons Heijnsbroek | CC0 | <https://commons.wikimedia.org/wiki/File:Yellow_train_arrived_at_platform_2_in_Central_Station_Amsterdam,_free_photo_Fons_Heijnsbroek,_11_April_2022.tif> |

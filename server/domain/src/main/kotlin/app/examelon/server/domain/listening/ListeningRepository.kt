@@ -18,6 +18,9 @@ class StoredPassage(
     val audioKey: String,
     val durationMs: Int,
     val status: String,
+    /** Object key of the picture this recording is about, with its alt text; null when it has none. */
+    val imageKey: String? = null,
+    val imageAlt: String? = null,
 )
 
 class StoredQuestion(

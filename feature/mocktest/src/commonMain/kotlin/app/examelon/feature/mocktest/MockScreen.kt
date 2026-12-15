@@ -174,7 +174,15 @@ private fun Intro(state: MockState, onIntent: (MockIntent) -> Unit) {
             }
         }
         Text("• Each section has its own clock. When it runs out, the section ends and what you answered is sent. You cannot go back.", style = Examelon.type.body, color = c.inkMuted)
-        Text("• Find a quiet place and use headphones. Listening recordings play once. Speaking uses your microphone.", style = Examelon.type.body, color = c.inkMuted)
+        val sectionSkills = exam.sections.map { it.skill }
+        val tips = buildList {
+            add("Find a quiet place")
+            if ("listening" in sectionSkills || "speaking" in sectionSkills) add("use headphones")
+        }.joinToString(" and ") + "."
+        Text(
+            "• $tips" + (if ("listening" in sectionSkills) " Listening recordings play once." else "") + (if ("speaking" in sectionSkills) " Speaking uses your microphone." else ""),
+            style = Examelon.type.body, color = c.inkMuted,
+        )
         Text("• It counts as your free test for today from the moment you start. Afterwards you can go through every question.", style = Examelon.type.body, color = c.inkMuted)
         Text("The result is an Examelon estimate, shown as a range, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
         if (!exam.available) Message(exam.note ?: "This test is not available yet.")

@@ -266,7 +266,8 @@ class MockTestService(
 
     // ---- building
 
-        private fun usable(r: SetRow, source: TaskSource) = r.skill in source.skills && r.topic in source.topics
+        private fun usable(r: SetRow, source: TaskSource) =
+        r.skill in source.skills && r.topic in source.topics && (source.taggedFor == null || source.taggedFor in r.exams)
 
     /** The task types of [profile] that the published content cannot fill, by the exam's own name. Empty when the test can be built to the real format. */
     private suspend fun missing(def: MockExamDefinition, rows: List<SetRow>): List<String> = buildList {
@@ -328,10 +329,22 @@ class MockTestService(
         used += chosen.map { it.id }
         var left = share
         val out = ArrayList<Pair<StoredSet, List<ItemFields>>>()
-        for (set in loadSets(chosen.map { it.id }).filter { it.status == "published" }) {
-            if (left <= 0) break
-            val items = set.items.filter { source.engines == null || it.engine in source.engines }.take(left)
-            if (items.isNotEmpty()) { out += set to items; left -= items.size }
+        fun take(sets: List<StoredSet>) {
+            for (set in sets.filter { it.status == "published" }) {
+                if (left <= 0) break
+                val items = set.items.filter { source.engines == null || it.engine in source.engines }.take(left)
+                if (items.isNotEmpty()) { out += set to items; left -= items.size }
+            }
+        }
+        take(loadSets(chosen.map { it.id }))
+        // A source that keeps only some of a set's items (one engine) can come up short of what the row counts promised: read on from the other sets.
+        if (left > 0 && source.engines != null) {
+            val more = rows.filter { usable(it, source) && it.id !in used }.shuffled(random)
+            for (batch in more.chunked(5)) {
+                if (left <= 0) break
+                used += batch.map { it.id }
+                take(loadSets(batch.map { it.id }))
+            }
         }
         return out
     }
@@ -419,7 +432,8 @@ class MockTestService(
         val view = exercises.shown(set)
         val recording = listening?.passage(set.id)?.takeIf { it.status == "published" } ?: return view
         val url = "${audioBase ?: ""}/${recording.audioKey}"
-        return view.copy(items = view.items.map { it.copy(audioUrl = url) })
+        val image = recording.imageKey?.let { "${audioBase ?: ""}/$it" }
+        return view.copy(items = view.items.map { it.copy(audioUrl = url, imageUrl = image, imageAlt = recording.imageAlt.takeIf { _ -> image != null }) })
     }
 
     /** The clip behind speaking question [index], for tests that must say what the recording should contain. */

@@ -48,6 +48,9 @@ data class ExerciseItem(
     val maxWords: Int = 0,
     /** Listening & writing: where the audio is (a CDN address, or a path on the API). Null when the item has no audio. */
     val audioUrl: String? = null,
+    /** A picture the question is about, and a plain description of it for people who cannot see it. Null when the item has none. */
+    val imageUrl: String? = null,
+    val imageAlt: String? = null,
 )
 
 /** What the list and the cards show about a set, a short test on one topic or on one text. */

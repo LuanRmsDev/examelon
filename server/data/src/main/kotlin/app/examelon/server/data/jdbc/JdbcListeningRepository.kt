@@ -98,6 +98,7 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
             "topics" to json.encodeToString(strings, p.topics),
             "transcript" to json.encodeToString(ListSerializer(TranscriptSegment.serializer()), p.transcript),
             "audio_key" to p.audioKey, "duration_ms" to p.durationMs, "status" to p.status,
+            "image_key" to p.imageKey, "image_alt" to p.imageAlt,
         ),
     )
 
@@ -217,6 +218,7 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
         cefrLevel = rs.getString(5), topics = json.decodeFromString(strings, rs.getString(6)),
         transcript = json.decodeFromString(ListSerializer(TranscriptSegment.serializer()), rs.getString(7)),
         audioKey = rs.getString(8), durationMs = rs.getInt(9), status = rs.getString(10),
+        imageKey = rs.getString(11), imageAlt = rs.getString(12),
     )
 
     private fun question(rs: ResultSet) = StoredQuestion(
@@ -230,7 +232,7 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
 
     private companion object {
         const val TEST_COLUMNS = "id, exam, title, kind, time_limit_sec, format_version, parts, status"
-        const val PASSAGE_COLUMNS = "id, task_type, title, accent, cefr_level, topics, transcript, audio_key, duration_ms, status"
+        const val PASSAGE_COLUMNS = "id, task_type, title, accent, cefr_level, topics, transcript, audio_key, duration_ms, status, image_key, image_alt"
         const val QUESTION_COLUMNS =
             "id, passage_id, ord, engine, prompt, options, slot_labels, select_count, answer_key, explanation, evidence, max_score"
     }

@@ -5,8 +5,8 @@ One folder per exam, named by its exam code with hyphens (`toefl-ibt` is the cod
 | Exam | Folder | Mock test |
 | --- | --- | --- |
 | TOEFL iBT (2026 format) | [`toefl-ibt/`](toefl-ibt/README.md) | Built. Needs speaking content loaded in production. |
-| TOEIC Listening & Reading | `toeic-lr/` (not started) | Planned next (`docs/15-mock-tests-plan.md`). |
-| IELTS Academic, Cambridge C1, DET, PTE, SVAR | not started | Planned, in that order. |
+| TOEIC Listening & Reading | [`toeic-lr/`](toeic-lr/README.md) | Built, including Part 1 (pictures); content still to load in production. |
+| IELTS Academic, Cambridge C1, DET, PTE, SVAR | not started | Planned, in that order (`docs/15-mock-tests-plan.md`). |
 
 The cross-exam reference (all exams side by side, with sources) stays in [`docs/02-exams-reference.md`](../docs/02-exams-reference.md); the plan for the mock tests is [`docs/15-mock-tests-plan.md`](../docs/15-mock-tests-plan.md).
 
@@ -26,6 +26,10 @@ Content that several exams use (general grammar, vocabulary, reading, speaking p
 - **Code.** Each exam owns three small things and nothing else: its profile and score conversion in `shared/.../exam/<exam>/`, its mock definition in `server/domain/.../mock/<exam>/` (which task takes its questions from where, and how skills become its scale), and its folder here. `MockTestService` knows only the interface `MockExamDefinition`; it never names an exam. The one place exams are listed is `MOCK_EXAMS` in `server/.../Application.kt`.
 - **Content.** Topic and task names that only one exam uses carry the exam's prefix (`toefl_conversation`), so two exams cannot take each other's sets by accident.
 - **No imports between exams.** An exam's package must not import another exam's package. If two exams need the same thing (a CEFR band table, a speaking scorer), it moves up into the generic code (`ExamProfile`, `LevelEstimator`, the scorers).
+
+## Content must be copyright free
+
+Use only public domain, CC0 or our own work: texts, pictures, audio and voices. Never copy from a real exam. Keep the source page, author and license of every outside asset next to it (for pictures, `content/images/SOURCES.md`), and check the license on the source page, not in a search result. CC0 does not cover people's privacy: prefer scenes and objects to identifiable faces. Voices are Kokoro-82M (Apache-2.0).
 
 ## Adding an exam
 

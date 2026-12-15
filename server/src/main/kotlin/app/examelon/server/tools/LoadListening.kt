@@ -16,6 +16,9 @@ private fun contentType(name: String) = when (name.substringAfterLast('.').lower
     "m4a", "mp4" -> "audio/mp4"
     "ogg", "opus" -> "audio/ogg"
     "wav" -> "audio/wav"
+    "jpg", "jpeg" -> "image/jpeg"
+    "png" -> "image/png"
+    "webp" -> "image/webp"
     else -> "application/octet-stream"
 }
 
@@ -37,7 +40,8 @@ fun main(args: Array<String>) {
     }
     val bundle = ListeningBundle.parse(File(folder, "listening.json").readText())
     val problems = bundle.problems(built = true) +
-        bundle.passages.mapNotNull { p -> p.audio?.takeIf { !File(folder, "audio/$it").isFile }?.let { "Passage ${p.id}: audio/$it is missing" } }
+        bundle.passages.mapNotNull { p -> p.audio?.takeIf { !File(folder, "audio/$it").isFile }?.let { "Passage ${p.id}: audio/$it is missing" } } +
+        bundle.passages.mapNotNull { p -> p.image?.takeIf { !File(folder, "images/$it").isFile }?.let { "Passage ${p.id}: images/$it is missing" } }
     if (problems.isNotEmpty()) {
         problems.forEach { System.err.println("- $it") }
         System.err.println("Not loaded: ${problems.size} problem(s).")
@@ -67,9 +71,14 @@ fun main(args: Array<String>) {
             val key = ListeningKeys.audio(audio)
             println("$key (${bytes.size / 1024} KB)")
             storage.put(ObjectUpload(key, bytes, contentType(audio), IMMUTABLE, mapOf("passage-id" to p.id, "accent" to asciiSafe(p.accent))))
+            p.image?.let { img ->
+                val imageKey = ListeningKeys.image(img)
+                println(imageKey)
+                storage.put(ObjectUpload(imageKey, File(folder, "images/$img").readBytes(), contentType(img), IMMUTABLE, mapOf("passage-id" to p.id)))
+            }
         }
     }
-    bundle.storedPassages { ListeningKeys.audio(it.audio!!) }.forEach(repository::savePassage)
+    bundle.storedPassages(imageKey = { p -> p.image?.let(ListeningKeys::image) }) { ListeningKeys.audio(it.audio!!) }.forEach(repository::savePassage)
     bundle.storedQuestions().forEach(repository::saveQuestion)
     bundle.storedTests().forEach(repository::saveTest)
     db.close()

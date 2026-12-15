@@ -16,6 +16,7 @@ import app.examelon.shared.examLabel
 import app.examelon.ui.components.AnswerOption
 import app.examelon.ui.components.ButtonKind
 import app.examelon.ui.components.ErrorScreen
+import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
@@ -200,6 +201,7 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
     ExCard(spacing = Space.s3) {
         Text(part.title, style = Examelon.type.heading3, color = c.ink)
         if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
+        part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             val canStart = playing || session.canPlay(part)
             ListenButton(
@@ -340,6 +342,7 @@ private fun Result(state: ListeningState, result: ListeningResult, onIntent: (Li
     val reviews = result.questions.associateBy { it.questionId }
     session?.test?.parts?.forEach { part ->
         Text(part.title, style = Examelon.type.heading2, color = c.ink)
+        part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
         part.questions.forEach { q ->
             val review = reviews[q.id] ?: return@forEach
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {

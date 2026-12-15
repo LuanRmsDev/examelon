@@ -11,6 +11,7 @@ import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.OptionState
 import app.examelon.ui.components.PrimaryButton
+import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
@@ -40,6 +41,7 @@ fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, on
     val c = Examelon.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
+        item.imageUrl?.let { RemoteImage(it, item.imageAlt.orEmpty()) }
         item.audioUrl?.let { url -> PrimaryButton("Play the audio", { onPlay(url) }, Modifier.fillMaxWidth()) }
         if (item.engine == ExerciseEngine.MULTIPLE_CHOICE && item.selectCount > 1) {
             Text("Choose ${item.selectCount} answers.", style = Examelon.type.caption, color = c.inkMuted)

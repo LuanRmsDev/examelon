@@ -14,7 +14,7 @@ class ListeningBundleTest {
 
     // Shared recordings in content/listening/<set>/, and the ones only one exam uses in exams/<exam>/content/listening/.
     private fun bundles() = (contentRoot.listFiles { f -> f.isDirectory }.orEmpty().toList() +
-        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "content/listening") })
+        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().flatMap { listOf(File(it, "content/listening"), File(it, "content/photographs")) })
         .map { it to File(it, "listening.json") }.filter { it.second.isFile }
 
     @Test
