@@ -9,6 +9,9 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
@@ -30,6 +33,7 @@ import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -129,6 +133,7 @@ fun PlacementContent(
         return
     }
     FeatureScaffold(
+        maxWidth = if (state.step == PlacementStep.PLAYING) WidePageWidth else FeatureColumnWidth,
         title = "Placement test",
         subtitle = if (state.step == PlacementStep.RESULT) "Your estimated level" else null,
         onBack = if (state.step == PlacementStep.RESULT) null else leave,
@@ -210,17 +215,24 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
             if (recordedMs >= MAX_RECORDING_MS) stopAndSend()
         }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        skillKindOf(q.skill)?.let { SkillChip(it) }
-        TimeLeft(((remainingMs + 999) / 1000).toInt())
+    // Left: the clock and what to read. Right: what to answer and the button to go on.
+    val itemPart = (q as? ExerciseQuestion)?.let { session.parts[it.part] }
+    val left: @Composable ColumnScope.() -> Unit = {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s4)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                skillKindOf(q.skill)?.let { SkillChip(it) }
+                TimeLeft(((remainingMs + 999) / 1000).toInt())
+            }
+            ProgressTrack((state.position + 1f) / state.questions.size, c.brand, "Progress", state.position + 1, state.questions.size)
+            itemPart?.let { part ->
+                if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.body, color = c.inkMuted)
+                part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
+            }
+        }
     }
-    ProgressTrack((state.position + 1f) / state.questions.size, c.brand, "Progress", state.position + 1, state.questions.size)
-    when (q) {
-        is ExerciseQuestion -> {
-            val part = session.parts[q.part]
-            if (part.set.instructions.isNotBlank()) Text(part.set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-            part.set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-            ItemBlock(
+    val right: @Composable ColumnScope.() -> Unit = {
+        when (q) {
+            is ExerciseQuestion -> ItemBlock(
                 q.item, state.answers[q.key].orEmpty(),
                 actions = ItemActions(
                     choose = { item, id -> onIntent(PlacementIntent.Choose(q.part, item, id)) },
@@ -230,28 +242,29 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
                 ),
                 onPlay = onPlay,
             )
+            is SpeakingQuestion -> SpeakingBlock(
+                q, state.speak[q.clip.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.clip.index] == SpeakStatus.FAILED }, recording, recordedMs, onPlay,
+                onRecord = {
+                    scope.launch {
+                        if (recording) stopAndSend()
+                        else if (recorder?.start() == true) { recordedMs = 0; micMessage = null; recording = true }
+                        else micMessage = "We could not use the microphone. Allow it in your settings, then try again."
+                    }
+                },
+            )
         }
-        is SpeakingQuestion -> SpeakingBlock(
-            q, state.speak[q.clip.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.clip.index] == SpeakStatus.FAILED }, recording, recordedMs, onPlay,
-            onRecord = {
-                scope.launch {
-                    if (recording) stopAndSend()
-                    else if (recorder?.start() == true) { recordedMs = 0; micMessage = null; recording = true }
-                    else micMessage = "We could not use the microphone. Allow it in your settings, then try again."
-                }
-            },
+        if (state.isLast && state.unanswered > 0) {
+            Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
+        }
+        // Going on needs an answer; only the timer moves a test on without one.
+        if (!state.canContinue) Text(
+            if (q is SpeakingQuestion) "Record your answer to go on. If the time runs out, the test moves on." else "Answer to go on. If the time runs out, the test moves on.",
+            style = Examelon.type.caption, color = c.inkMuted,
         )
+        if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
+        else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
     }
-    if (state.isLast && state.unanswered > 0) {
-        Text("You left ${state.unanswered} ${if (state.unanswered == 1) "question" else "questions"} blank.", style = Examelon.type.caption, color = c.inkMuted)
-    }
-    // Going on needs an answer; only the timer moves a test on without one.
-    if (!state.canContinue) Text(
-        if (q is SpeakingQuestion) "Record your answer to go on. If the time runs out, the test moves on." else "Answer to go on. If the time runs out, the test moves on.",
-        style = Examelon.type.caption, color = c.inkMuted,
-    )
-    if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
-    else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
+    SplitPage(left = left, right = right)
 }
 
 /** Listen to the sentence, then say it back. The sentence is not written here: it is in the review afterwards. */

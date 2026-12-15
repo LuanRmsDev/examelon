@@ -24,6 +24,8 @@ import app.examelon.ui.components.ExIcons
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.ExamHeader
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.SplitPage
+import app.examelon.ui.components.WidePageWidth
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
 import app.examelon.ui.components.LoadingScreen
@@ -41,6 +43,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -131,6 +134,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
         Stage.RUNNING -> if (session != null) {
             val practice = session.mode == TestMode.PRACTICE
             FeatureScaffold(
+                maxWidth = WidePageWidth,
                 title = if (practice) session.test.summary.title else null,
                 onBack = if (practice) leave else null,
                 headerTrailing = { Text("Part ${session.partIndex + 1} of ${session.test.parts.size}", style = Examelon.type.label, color = c.inkMuted) },
@@ -198,10 +202,13 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
     val c = Examelon.colors
     val part = session.part
     val practice = session.mode == TestMode.PRACTICE
-    ExCard(spacing = Space.s3) {
-        Text(part.title, style = Examelon.type.heading3, color = c.ink)
-        if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted)
+    // Left: what the part is about and its picture. Right: the recording, the questions and the buttons.
+    val left: @Composable ColumnScope.() -> Unit = {
+        Text(part.title, style = Examelon.type.heading3, color = c.ink, modifier = Modifier.fillMaxWidth())
+        if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted, modifier = Modifier.fillMaxWidth())
         part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
+    }
+    SplitPage(left = left) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             val canStart = playing || session.canPlay(part)
             ListenButton(
@@ -220,29 +227,29 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
                 )
             }
         }
-    }
-    part.questions.forEach { q ->
-        QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
-        if (practice) {
-            if (state.feedback[q.id] == null) {
-                ExButton(
-                    if (state.checking == q.id) "Checking…" else "Check answer", { onIntent(ListeningIntent.Check(q)) },
-                    enabled = session.isAnswered(q) && state.checking == null,
-                )
-            } else {
-                Explanation(state.feedback.getValue(q.id), null)
+        part.questions.forEach { q ->
+            QuestionBlock(q, session, state.feedback[q.id], enabled = !session.expired, onIntent = onIntent)
+            if (practice) {
+                if (state.feedback[q.id] == null) {
+                    ExButton(
+                        if (state.checking == q.id) "Checking…" else "Check answer", { onIntent(ListeningIntent.Check(q)) },
+                        enabled = session.isAnswered(q) && state.checking == null,
+                    )
+                } else {
+                    Explanation(state.feedback.getValue(q.id), null)
+                }
             }
         }
-    }
-    state.message?.let { Message(it) }
-    if (session.expired) Message("Time is up. Send your answers to see your score.")
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
-        when {
-            session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
-            session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })
-            else -> ExButton("Next part", { onIntent(ListeningIntent.NextPart) }, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
+        state.message?.let { Message(it) }
+        if (session.expired) Message("Time is up. Send your answers to see your score.")
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
+            when {
+                session.expired -> PrimaryButton("Send answers", { onIntent(ListeningIntent.Submit) })
+                session.isLastPart -> PrimaryButton(if (practice) "Finish and see results" else "Finish test", { onIntent(ListeningIntent.Submit) })
+                else -> ExButton("Next part", { onIntent(ListeningIntent.NextPart) }, kind = if (practice) ButtonKind.Secondary else ButtonKind.Exam)
+            }
+            if (practice && session.partIndex > 0) QuietAction("Previous part", { onIntent(ListeningIntent.PreviousPart) })
         }
-        if (practice && session.partIndex > 0) QuietAction("Previous part", { onIntent(ListeningIntent.PreviousPart) })
     }
 }
 

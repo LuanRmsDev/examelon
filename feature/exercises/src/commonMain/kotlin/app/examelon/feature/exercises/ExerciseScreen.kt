@@ -6,6 +6,9 @@ import app.examelon.shared.api.ExerciseSkill
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
+import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.PreparesFor
@@ -26,6 +29,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -112,6 +116,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     }
     val inList = state.step == ExerciseStep.CHOOSE
     FeatureScaffold(
+        maxWidth = if (state.step == ExerciseStep.PLAYING) WidePageWidth else FeatureColumnWidth,
         title = kind.label,
         subtitle = state.skill.subtitle(),
         onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
@@ -198,23 +203,31 @@ private fun Playing(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     val item = state.item ?: return
     val c = Examelon.colors
     ProgressTrack((state.index + 1f) / set.items.size, c.brand, "Progress", state.index + 1, set.items.size)
-    if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.caption, color = c.inkMuted)
-    set.passage?.let { ExCard { Text(it, style = Examelon.type.body, color = c.ink) } }
-    ItemBlock(
-        item, state.answers[item.id].orEmpty(),
-        ItemActions(
-            choose = { i, id -> onIntent(ExerciseIntent.Choose(i, id)) },
-            setSlot = { i, slot, text -> onIntent(ExerciseIntent.SetSlot(i, slot, text)) },
-            addPiece = { i, id -> onIntent(ExerciseIntent.AddPiece(i, id)) },
-            removePiece = { i, id -> onIntent(ExerciseIntent.RemovePiece(i, id)) },
-        ),
-        onPlay,
-    )
-    state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
-        if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
-        if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, Modifier.weight(1f))
-        else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, Modifier.weight(1f))
+    // A passage goes on the left. Short instructions alone stay with the question, so the left column is never nearly empty.
+    val left: (@Composable ColumnScope.() -> Unit)? = if (set.passage == null) null else {
+        {
+            if (set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.body, color = c.inkMuted)
+            ExCard { Text(set.passage!!, style = Examelon.type.body, color = c.ink) }
+        }
+    }
+    SplitPage(left = left) {
+        if (left == null && set.instructions.isNotBlank()) Text(set.instructions, style = Examelon.type.body, color = c.inkMuted)
+        ItemBlock(
+            item, state.answers[item.id].orEmpty(),
+            ItemActions(
+                choose = { i, id -> onIntent(ExerciseIntent.Choose(i, id)) },
+                setSlot = { i, slot, text -> onIntent(ExerciseIntent.SetSlot(i, slot, text)) },
+                addPiece = { i, id -> onIntent(ExerciseIntent.AddPiece(i, id)) },
+                removePiece = { i, id -> onIntent(ExerciseIntent.RemovePiece(i, id)) },
+            ),
+            onPlay,
+        )
+        state.message?.let { Text(it, style = Examelon.type.body, color = c.danger) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
+            if (state.index > 0) QuietAction("Previous", { onIntent(ExerciseIntent.Previous) })
+            if (state.isLast) PrimaryButton("Check my answers", { onIntent(ExerciseIntent.Submit) }, Modifier.weight(1f))
+            else PrimaryButton("Next", { onIntent(ExerciseIntent.Next) }, Modifier.weight(1f))
+        }
     }
 }
 
