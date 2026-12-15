@@ -25,10 +25,13 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsBytes
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 private val images = HttpClient()
 private const val MAX_IMAGE_BYTES = 2_000_000
+private const val LOAD_TIMEOUT_MS = 20_000L
 
 private sealed interface Loaded {
     data object Loading : Loaded
@@ -41,13 +44,17 @@ private sealed interface Loaded {
 fun RemoteImage(url: String, description: String, modifier: Modifier = Modifier) {
     var loaded by remember(url) { mutableStateOf<Loaded>(Loaded.Loading) }
     LaunchedEffect(url) {
+        // On the web a blocked or failed fetch is a JS error, which Kotlin/Wasm does not make an Exception: catch every Throwable.
+        // The timeout makes sure the learner never waits on "Loading" for ever.
         loaded = try {
-            val response = images.get(url)
-            val bytes = if (response.status.isSuccess()) response.bodyAsBytes() else null
-            if (bytes == null || bytes.size > MAX_IMAGE_BYTES) Loaded.Failed else Loaded.Done(bytes.decodeToImageBitmap())
-        } catch (e: kotlinx.coroutines.CancellationException) {
+            withTimeoutOrNull(LOAD_TIMEOUT_MS) {
+                val response = images.get(url)
+                val bytes = if (response.status.isSuccess()) response.bodyAsBytes() else null
+                if (bytes == null || bytes.size > MAX_IMAGE_BYTES) Loaded.Failed else Loaded.Done(bytes.decodeToImageBitmap())
+            } ?: Loaded.Failed
+        } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Loaded.Failed
         }
     }
