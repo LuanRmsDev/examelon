@@ -207,7 +207,8 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
             MockScreen(
                 entry.toRoute<MockRoute>().exam, onBack = { nav.popBackStack() }, onFinished = { actions.onRefreshAccount(); nav.popBackStack() },
                 onOpenReview = { id -> actions.onRefreshAccount(); nav.navigate(ReviewRoute(id)) { popUpTo<MockRoute> { inclusive = true } } },
-                onHome = { nav.openTab(Tab.Home) },
+                // Pop the flow off: switching tab would save its state, and the Exams tab would bring the abandoned test back.
+                onHome = { nav.popBackStack(HomeRoute, inclusive = false) },
             )
         }
         flow<PastTestsRoute> { entry ->
