@@ -216,7 +216,7 @@ The user needs to see whether they are really improving.
 | ACC-04 | Payments with Google Play Billing, App Store in-app purchase and card on the web. | P4 |
 | ACC-05 | Premium content. | P4 |
 | ACC-06 | A plan for schools and teachers: classes, assignments, student progress. | Later |
-| ACC-07 | Plan limits per plan: tests per day, practice exercises per day, placement tests in total. Free: 1 test a day, 30 practice exercises a day, 1 placement test. Premium: no caps. The day resets at 00:00 UTC. | P4 |
+| ACC-07 | Plan limits per plan: tests per day, practice exercises per day, placement tests in total. Free: 1 test a day, unlimited practice exercises (changed 2026-12-15, was 30 a day), 1 placement test. Premium: no caps. The day resets at 00:00 UTC. | P4 |
 | ACC-08 | The server enforces every limit and the app shows the usage and when it resets. A limit applies when something starts, never in the middle of a test or a recording. | P4 |
 | ACC-09 | An administrator can give or remove premium by hand (support, gifts, testing), with an audit entry. The administrator finds the learner by e-mail. | P4 |
 | ACC-10 | Restore purchases, and a subscription valid on every platform of the same account. | P4 |

@@ -5,6 +5,7 @@ import app.examelon.server.domain.admin.AdminStatus
 import app.examelon.server.domain.admin.AuditLog
 import app.examelon.server.domain.admin.PlanAdminDto
 import app.examelon.server.domain.admin.PlanOverviewDto
+import app.examelon.shared.api.PlanLimits
 import app.examelon.shared.api.PlanNames
 import java.time.Clock
 import java.time.Duration
@@ -74,6 +75,29 @@ class PlanAdmin(
         return lookup(id)
     }
 
+    /** The free plan's limits as learners get them now (the dashboard's setting, or the defaults). */
+    fun freeLimits(): PlanLimits = repository.freeLimits() ?: PlanRules.FREE
+
+    /** Sets the free plan's limits. `null` is no limit, `0` is none allowed. Takes effect for learners within seconds. */
+    fun setFreeLimits(actor: String, ip: String?, limits: PlanLimits): PlanLimits {
+        listOf("testsPerDay" to limits.testsPerDay, "practicePerDay" to limits.practicePerDay, "placementTests" to limits.placementTests).forEach { (name, v) ->
+            if (v != null && v !in 0..MAX_LIMIT) bad("$name must be between 0 and $MAX_LIMIT, or empty for no limit")
+        }
+        val before = freeLimits()
+        repository.saveFreeLimits(limits, actor)
+        audit.record(
+            actor, "plan.limits", "free",
+            buildJsonObject {
+                fun field(name: String, was: Int?, now: Int?) = put(name, buildJsonObject { put("from", was?.let { JsonPrimitive(it) } ?: JsonNull); put("to", now?.let { JsonPrimitive(it) } ?: JsonNull) })
+                field("testsPerDay", before.testsPerDay, limits.testsPerDay)
+                field("practicePerDay", before.practicePerDay, limits.practicePerDay)
+                field("placementTests", before.placementTests, limits.placementTests)
+            }.toString(),
+            ip,
+        )
+        return freeLimits()
+    }
+
     private fun checkId(userId: String): String {
         if (!USER_ID.matches(userId)) bad("That is not a user id (it looks like 3f2b8c1e-0000-4000-8000-000000000000)")
         return userId.lowercase()
@@ -88,6 +112,7 @@ class PlanAdmin(
         const val SOURCE_ADMIN = "admin"
         const val MAX_LIST = 200
         const val MAX_DAYS = 3650
+        const val MAX_LIMIT = 10_000
         const val MAX_NOTE = 200
         const val MAX_EMAIL = 254
         val USER_ID = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")

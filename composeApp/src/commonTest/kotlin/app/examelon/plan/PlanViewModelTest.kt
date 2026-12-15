@@ -24,7 +24,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.setMain
 
-private val FREE = PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))
+private val FREE = PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = null, placementTests = 1))
 private val PREMIUM = PlanResponse(PlanNames.PREMIUM, "admin", null, PlanLimits())
 
 private class FakeBackend(var answer: PlanResponse = FREE, var fails: Boolean = false) : PlanBackend {

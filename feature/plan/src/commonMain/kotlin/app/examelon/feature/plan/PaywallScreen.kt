@@ -19,8 +19,9 @@ import androidx.compose.ui.Modifier
 /** What Premium gives, in the order the screen lists it. The free limits come from the server's answer, never from a copy here. */
 fun premiumBenefits(free: PlanResponse?): List<String> {
     val tests = free?.limits?.testsPerDay?.let { "Unlimited tests (free plan: $it a day)" } ?: "Unlimited tests"
-    val practice = free?.limits?.practicePerDay?.let { "Unlimited practice (free plan: $it exercises a day)" } ?: "Unlimited practice"
-    return listOf(tests, practice, "Retake the placement test whenever you want", "No ads")
+    // Only listed while the free plan caps practice; with unlimited free practice it is not something Premium adds.
+    val practice = free?.limits?.practicePerDay?.let { "Unlimited practice (free plan: $it exercises a day)" }
+    return listOfNotNull(tests, practice, "Retake the placement test whenever you want", "No ads")
 }
 
 /** What the learner is told about their own plan on this screen. */
@@ -34,7 +35,7 @@ fun planLine(plan: PlanResponse?): String? = when {
 fun PaywallScreen(plan: PlanState, purchases: Purchases, onBack: () -> Unit) {
     val c = Examelon.colors
     val current = plan.plan
-    FeatureScaffold(title = "Examelon Premium", subtitle = "Practice and test without limits", onBack = onBack) {
+    FeatureScaffold(title = "Examelon Premium", subtitle = "Take tests without limits", onBack = onBack) {
         ExCard(padding = Space.s5) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                 premiumBenefits(current).forEach { Text("•  $it", style = Examelon.type.body, color = c.ink) }

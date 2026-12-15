@@ -166,6 +166,13 @@ fun Route.dataRoutes(d: AdminDeps) {
     d.plans?.let { pa ->
         route("/plans") {
             get { call.admin(d) { call.respond(pa.overview()) } }
+            get("/limits") { call.admin(d) { call.respond(pa.freeLimits()) } }
+            put("/limits") {
+                call.admin(d) { who ->
+                    val body = runCatching { call.receive<app.examelon.shared.api.PlanLimits>() }.getOrNull() ?: throw AdminException(AdminStatus.BadRequest, "Invalid request")
+                    call.respond(pa.setFreeLimits(who.email, call.clientIp(), body))
+                }
+            }
             get("/by-email") { call.admin(d) { call.respond(pa.lookupByEmail(call.request.queryParameters["email"].orEmpty())) } }
             get("/{userId}") { call.admin(d) { call.respond(pa.lookup(call.parameters["userId"].orEmpty())) } }
             put("/{userId}") {

@@ -2,6 +2,7 @@ package app.examelon.server.data.jdbc
 
 import app.examelon.server.domain.plan.PlanRepository
 import app.examelon.server.domain.plan.StoredSubscription
+import app.examelon.shared.api.PlanLimits
 import java.sql.ResultSet
 import java.sql.Timestamp
 import javax.sql.DataSource
@@ -50,6 +51,36 @@ class JdbcPlanRepository(private val dataSource: DataSource) : PlanRepository {
     override fun count(): Int = dataSource.connection.use { conn ->
         conn.prepareStatement("SELECT COUNT(*) FROM subscriptions").use { st -> st.executeQuery().use { rs -> rs.next(); rs.getInt(1) } }
     }
+
+    override fun freeLimits(): PlanLimits? = dataSource.connection.use { conn ->
+        conn.prepareStatement("SELECT tests_per_day, practice_per_day, placement_tests FROM plan_settings WHERE plan = 'free'").use { st ->
+            st.executeQuery().use { rs ->
+                if (!rs.next()) null else PlanLimits(rs.nullableInt("tests_per_day"), rs.nullableInt("practice_per_day"), rs.nullableInt("placement_tests"))
+            }
+        }
+    }
+
+    override fun saveFreeLimits(limits: PlanLimits, by: String) {
+        dataSource.connection.use { conn ->
+            val updated = conn.prepareStatement(
+                "UPDATE plan_settings SET tests_per_day = ?, practice_per_day = ?, placement_tests = ?, updated_by = ?, updated_at = CURRENT_TIMESTAMP WHERE plan = 'free'",
+            ).use { st -> bindLimits(st, limits, by); st.executeUpdate() }
+            if (updated == 0) {
+                conn.prepareStatement(
+                    "INSERT INTO plan_settings (tests_per_day, practice_per_day, placement_tests, updated_by, plan) VALUES (?, ?, ?, ?, 'free')",
+                ).use { st -> bindLimits(st, limits, by); st.executeUpdate() }
+            }
+        }
+    }
+
+    private fun bindLimits(st: java.sql.PreparedStatement, limits: PlanLimits, by: String) {
+        listOf(limits.testsPerDay, limits.practicePerDay, limits.placementTests).forEachIndexed { i, v ->
+            if (v == null) st.setNull(i + 1, java.sql.Types.INTEGER) else st.setInt(i + 1, v)
+        }
+        st.setString(4, by)
+    }
+
+    private fun ResultSet.nullableInt(column: String): Int? = getInt(column).takeUnless { wasNull() }
 
     private fun bind(st: java.sql.PreparedStatement, s: StoredSubscription) {
         st.setString(1, s.plan)

@@ -196,7 +196,7 @@ private fun AccountCard(account: Account) {
 private fun ProfilePreview() = PhoneScreens {
     ProfileScreen(
         Account("Alex Doe", "alex@example.com"), YourDetails(), ThemeMode.System, {}, {}, {}, {},
-        plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = 30, placementTests = 1))),
+        plan = PlanState(PlanResponse(PlanNames.FREE, limits = PlanLimits(testsPerDay = 1, practicePerDay = null, placementTests = 1))),
     )
 }
 
@@ -254,12 +254,20 @@ internal fun planDescription(plan: PlanResponse): String {
     val usage = plan.usage
     val practiceLimit = plan.limits.practicePerDay
     val testLimit = plan.limits.testsPerDay
-    if (usage != null && practiceLimit != null && testLimit != null) {
-        val practiceLeft = (practiceLimit - usage.practiceToday).coerceAtLeast(0)
+    if (usage != null && testLimit != null) {
         val testsLeft = (testLimit - usage.testsToday).coerceAtLeast(0)
-        return "$testsLeft ${if (testsLeft == 1) "test" else "tests"} and $practiceLeft practice exercises left today"
+        val tests = "$testsLeft ${if (testsLeft == 1) "test" else "tests"}"
+        // Practice is unlimited while the server sends no practice limit: say so instead of counting it.
+        if (practiceLimit == null) return "$tests left today and unlimited practice"
+        val practiceLeft = (practiceLimit - usage.practiceToday).coerceAtLeast(0)
+        return "$tests and $practiceLeft practice exercises left today"
     }
     val tests = testLimit?.let { "$it ${if (it == 1) "test" else "tests"}" }
     val practice = practiceLimit?.let { "$it practice exercises" }
-    return listOfNotNull(tests, practice).joinToString(" and ").let { if (it.isEmpty()) "No limits" else "$it a day" }
+    val limited = listOfNotNull(tests, practice).joinToString(" and ")
+    return when {
+        limited.isEmpty() -> "No limits"
+        practiceLimit == null -> "$limited a day and unlimited practice"
+        else -> "$limited a day"
+    }
 }

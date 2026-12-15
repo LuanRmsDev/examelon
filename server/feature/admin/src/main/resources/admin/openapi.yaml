@@ -1294,6 +1294,31 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
 
+  /admin/api/plans/limits:
+    get:
+      tags: [Admin plans]
+      summary: The free plan's limits
+      description: What a free learner may do each day, as learners get it now. `null` is no limit.
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: The limits, content: { application/json: { schema: { $ref: '#/components/schemas/PlanLimits' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Admin plans]
+      summary: Set the free plan's limits
+      description: 'Each value is 0 to 10000, or `null` for no limit. Audited as `plan.limits` with the old and new values. Learners see the change within about 15 seconds.'
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlanLimits' }
+      responses:
+        '200': { description: The limits now in force, content: { application/json: { schema: { $ref: '#/components/schemas/PlanLimits' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
   /admin/api/plans/{userId}:
     parameters:
       - { name: userId, in: path, required: true, description: The Supabase user id (a UUID), schema: { type: string } }
