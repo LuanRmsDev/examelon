@@ -1,0 +1,394 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r1-01",
+   "skill": "reading",
+   "title": "A buzz above the city",
+   "topic": "ielts_passage_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "A buzz above the city\n\nBeekeeping used to be a country activity. Over the past twenty years, however, hives have appeared on the roofs of offices, hotels, libraries and even opera houses in cities around the world. Paris was among the first major capitals to take the idea seriously, with hives on the roof of its opera house since the 1980s, and today many large cities have hundreds of registered colonies.\n\nThe reasons are partly practical. A city is warmer than the surrounding countryside, which allows bees to start foraging earlier in spring and to continue later in autumn. Parks, gardens, street trees and balconies provide a surprising variety of flowers, and because different plants bloom at different times, there is often something in flower from March to October. In farming areas the opposite can be true: a single crop such as oilseed rape may flower for a few weeks and then leave the bees with almost nothing. Beekeepers in some regions report that their city colonies produce more honey per hive than colonies kept in the countryside a few kilometres away.\n\nThere is also a social reason. Many people who live in cities feel cut off from nature, and a hive on a rooftop is a way of watching a natural system at work. Companies have been quick to see the appeal. Some install hives as part of an environmental programme, and employees are invited to taste the honey or to join a beekeeper on inspection days. Schools use the hives to teach children how food is produced and why pollinating insects matter.\n\nNot everyone is convinced, though. Some ecologists argue that the rapid growth of urban beekeeping may harm the very insects it is meant to help. Honey bees are managed animals, they point out, and they compete for flowers with wild bees, hoverflies and other pollinators, many of which are in decline. When a large number of hives are crowded into a small area, the available nectar and pollen may be shared out too thinly, and wild species with narrow diets can lose out. These critics do not oppose beekeeping as such. They suggest that cities should first plant more flowers, especially native species, and that the number of hives in any district should be limited until there is evidence of how much food it can support.\n\nA study carried out in a European capital illustrates the problem. Researchers counted flower visits by wild bees in parks with and without nearby hives. Where hives were close, wild bees were seen on fewer than half as many flowers. The researchers stressed that the study was small and covered one summer only, and they did not conclude that beekeeping is harmful in every situation. Their advice was practical: before adding a hive, check how many are already in the neighbourhood.\n\nBeekeepers themselves are divided. Many are careful, well-informed amateurs who plant flowers around their hives and welcome wild bees. Others admit that they began keeping bees because honey sold well at local markets, and that they gave little thought to the surrounding wildlife. Training courses now teach new keepers to treat the hive as part of a larger ecosystem, and some city councils require a registration number and an annual inspection.\n\nThe most promising developments are those that combine both goals. In several cities, roofs that carry hives are also planted with low-growing flowers and herbs, giving the bees food within a few metres and providing a home for solitary bees as well. Some of these green roofs also cool the building below and absorb rainwater, which reduces the pressure on drains during storms. A hive, in this view, is not an end in itself but one element of a wider effort to make cities better places for people and insects alike.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hives have been kept on the roof of the Paris opera house since the 1980s.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 1: Paris has had hives on the roof of its opera house since the 1980s."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Bees in cities can start collecting food earlier in spring than bees in the countryside.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: a city is warmer, so bees can start foraging earlier in spring."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Every beekeeper has found that city hives produce more honey than country hives.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2 says only that beekeepers in some regions report this."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Honey from rooftop hives is sold in supermarkets.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "The passage mentions local markets, not supermarkets, and never says where rooftop honey is sold."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Schools use rooftop hives to teach children about food production.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: schools use the hives to teach how food is produced."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "In farming areas, a crop such as oilseed rape may flower for only a few ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "weeks"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: a single crop may flower for a few weeks."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some ecologists say that honey bees compete with ___ bees for flowers.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "wild"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 4: honey bees compete with wild bees, hoverflies and other pollinators."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "In the study, researchers counted flower ___ by wild bees.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "visits"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: researchers counted flower visits by wild bees."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some city councils require a registration number and an annual ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "inspection"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: some councils require a registration number and an annual inspection."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "According to paragraph 2, why can bees in cities collect food for longer in the year?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Cities have fewer storms."
+      },
+      {
+       "id": "b",
+       "text": "Cities are warmer than the countryside."
+      },
+      {
+       "id": "c",
+       "text": "City gardens are watered every day."
+      },
+      {
+       "id": "d",
+       "text": "Fewer insects live in cities."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The paragraph says a city is warmer, so foraging starts earlier and ends later."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do some ecologists think about the growth of urban beekeeping?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It teaches people too little about nature."
+      },
+      {
+       "id": "b",
+       "text": "It produces too much honey for local markets."
+      },
+      {
+       "id": "c",
+       "text": "It may leave less food for wild pollinators."
+      },
+      {
+       "id": "d",
+       "text": "It should be stopped completely."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: crowding hives may leave nectar and pollen shared too thinly, so wild species can lose out. The critics do not oppose beekeeping as such."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the researchers conclude about their study?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It proved that hives harm wild bees everywhere."
+      },
+      {
+       "id": "b",
+       "text": "It showed that wild bees prefer parks without flowers."
+      },
+      {
+       "id": "c",
+       "text": "Its results were limited and should be treated with care."
+      },
+      {
+       "id": "d",
+       "text": "It should be repeated every summer."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: they stressed the study was small and covered one summer, and did not conclude that beekeeping is harmful in every situation."
+    },
+    {
+     "id": "q13",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's view in the final paragraph?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Green roofs are too expensive for most cities."
+      },
+      {
+       "id": "b",
+       "text": "Hives work best as part of a wider effort to improve the city."
+      },
+      {
+       "id": "c",
+       "text": "Beekeepers should avoid planting herbs near hives."
+      },
+      {
+       "id": "d",
+       "text": "Rooftop hives are mainly useful for cooling buildings."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The last sentence says a hive is one element of a wider effort to make cities better for people and insects."
+    }
+   ]
+  }
+ ]
+}

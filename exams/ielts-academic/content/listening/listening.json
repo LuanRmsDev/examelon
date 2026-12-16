@@ -1,0 +1,1257 @@
+{
+ "passages": [
+  {
+   "id": "ielts-l1-01",
+   "taskType": "ielts_part_one",
+   "title": "Enquiry about an evening course",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning, Riverside Community Centre, how can I help?",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Hello, I'd like some information about the evening photography course, please.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Of course. That's our Beginners' Photography course. It starts on the fifth of March and runs for eight weeks.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "What day is it on?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Thursdays, from seven until nine in the evening. The classes are held in Room 4, on the first floor.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "And how much does it cost?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "It's ninety-five pounds for the whole course, but there's a reduction for students and for people over sixty-five, who pay seventy pounds.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "I'm a student, so that's good news. Do I need to bring my own camera?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Yes, but it doesn't have to be an expensive one. Most people use the camera on their phone for the first two weeks. The teacher, Mr Adeyemi, will explain what you need at the first class.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Is there anything else I should buy?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Just a notebook. There's a small charge of ten pounds for printing, which you pay in the third week.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Right. And how do I book a place?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "You can book on our website, or I can take your details now. Could I have your surname?",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "It's Hargreaves. That's H-A-R-G-R-E-A-V-E-S.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Thank you. And a contact number?",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Zero seven seven nine, five five one, two three eight.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Lovely. I should say that we ask everyone to arrive ten minutes early on the first night, so that we can check names. The car park behind the centre is free after six o'clock.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Great, thank you very much.",
+     "speaker": "Caller"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l1-01-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The course starts on the ___ of March.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "fifth",
+        "5th",
+        "5"
+       ]
+      ]
+     },
+     "explanation": "The receptionist says it starts on the fifth of March.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l1-01-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The course runs for ___ weeks.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "eight",
+        "8"
+       ]
+      ]
+     },
+     "explanation": "It runs for eight weeks.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l1-01-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The class is on ___ evenings.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Thursday",
+        "Thursdays"
+       ]
+      ]
+     },
+     "explanation": "Thursdays, from seven until nine.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l1-01-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The class is in Room ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "4",
+        "four"
+       ]
+      ]
+     },
+     "explanation": "Room 4, on the first floor.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l1-01-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "A student pays £___ for the course.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "70",
+        "seventy"
+       ]
+      ]
+     },
+     "explanation": "Students pay seventy pounds.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l1-01-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The teacher is Mr ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Adeyemi"
+       ]
+      ]
+     },
+     "explanation": "The teacher is Mr Adeyemi.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l1-01-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "The caller's surname is ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Hargreaves"
+       ]
+      ]
+     },
+     "explanation": "The caller spells H-A-R-G-R-E-A-V-E-S.",
+     "evidenceLines": [
+      13,
+      13
+     ]
+    },
+    {
+     "id": "ielts-l1-01-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the caller need to bring to the class?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A professional camera"
+      },
+      {
+       "id": "b",
+       "text": "Any camera, even a phone"
+      },
+      {
+       "id": "c",
+       "text": "A tripod"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Any camera will do; most people use a phone for the first two weeks.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l1-01-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must students pay for in the third week?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The course fee"
+      },
+      {
+       "id": "b",
+       "text": "Printing"
+      },
+      {
+       "id": "c",
+       "text": "Camera hire"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "There is a charge of ten pounds for printing, paid in the third week.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l1-01-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are learners asked to do on the first night?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Arrive ten minutes early"
+      },
+      {
+       "id": "b",
+       "text": "Bring a notebook and a camera"
+      },
+      {
+       "id": "c",
+       "text": "Park behind the centre before six"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "They are asked to arrive ten minutes early.",
+     "evidenceLines": [
+      16,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l2-01",
+   "taskType": "ielts_part_two",
+   "title": "A walk round a nature reserve",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Welcome to Hollins Lake nature reserve. My name is Carla and I'll be your guide this morning. Before we set off, a few practical points.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "The reserve covers about two hundred hectares, and the walk we're doing today is just over five kilometres long. It should take us about two and a half hours, including stops, so please wear sturdy shoes. The paths can be muddy after rain, which we had last night.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "Our first stop will be the bird hide at the north end of the lake. Early in the day is the best time to see herons and, if we're lucky, a kingfisher. Please keep your voices low there, and don't use a flash if you're taking photographs.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "From the hide we'll follow the path through the woodland. In the spring this area is covered in bluebells, but at this time of year the main attraction is the fungi, and I'll point out some of the more unusual ones. Please don't pick anything. Some of the fungi are poisonous, and all of them are protected.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "After the woodland we'll reach the old boathouse, which is now a small café run by volunteers. We'll stop there for twenty minutes. The cakes are made locally, and all the money goes towards the cost of looking after the reserve.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "The last part of the walk is along the south shore, where there's a wide view across the water. If you're interested in the history of the area, there's a display in the visitor centre about the village that was flooded when the lake was created in the nineteen thirties. It's open until five o'clock, so you can visit it after the walk.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "One more thing. Dogs are welcome on the reserve, but they must be kept on a lead between April and July because of the birds that nest on the ground. And if you see any litter, please tell one of the volunteers rather than picking it up yourself, as some of it may be unsafe.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "Right, are there any questions before we start? No? Then let's go.",
+     "speaker": "Guide"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l2-01-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The walk is just over ___ kilometres long.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "five",
+        "5"
+       ]
+      ]
+     },
+     "explanation": "Just over five kilometres.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-01-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The walk takes about two and a half hours, including ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "stops",
+        "stop"
+       ]
+      ]
+     },
+     "explanation": "Including stops.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are visitors asked not to do in the bird hide?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bring a camera"
+      },
+      {
+       "id": "b",
+       "text": "Use a flash"
+      },
+      {
+       "id": "c",
+       "text": "Stay longer than ten minutes"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Keep voices low and do not use a flash.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l2-01-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the main attraction in the woodland at this time of year?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bluebells"
+      },
+      {
+       "id": "b",
+       "text": "Fungi"
+      },
+      {
+       "id": "c",
+       "text": "Birds' nests"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Bluebells are for spring; now it is the fungi.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l2-01-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The café used to be the old ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "boathouse"
+       ]
+      ]
+     },
+     "explanation": "The café is in the old boathouse.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-01-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The stop at the café lasts ___ minutes.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "twenty",
+        "20"
+       ]
+      ]
+     },
+     "explanation": "They stop there for twenty minutes.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-01-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the money from the café used for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Paying the guides"
+      },
+      {
+       "id": "b",
+       "text": "Looking after the reserve"
+      },
+      {
+       "id": "c",
+       "text": "Building a new bird hide"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "All the money goes towards looking after the reserve.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-01-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "The lake was created in the ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "nineteen thirties",
+        "1930s",
+        "nineteen-thirties"
+       ]
+      ]
+     },
+     "explanation": "It was created in the nineteen thirties.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l2-01-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When must dogs be kept on a lead?",
+     "options": [
+      {
+       "id": "a",
+       "text": "All year"
+      },
+      {
+       "id": "b",
+       "text": "Between April and July"
+      },
+      {
+       "id": "c",
+       "text": "Only in the woodland"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Between April and July.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l2-01-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "The visitor centre is open until ___ o'clock.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "five",
+        "5"
+       ]
+      ]
+     },
+     "explanation": "It is open until five o'clock.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l3-01",
+   "taskType": "ielts_part_three",
+   "title": "A tutorial about a research project",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Come in, Maya. So, you wanted to talk about your project on plastic packaging in supermarkets.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "Yes. I've collected data from three supermarkets, but I'm not sure how to organise it. I've got a lot of numbers and no clear question.",
+     "speaker": "Student"
+    },
+    {
+     "text": "Let's start with the question, then. What are you most interested in?",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "I think it's whether supermarkets that promise to cut plastic really do. One of the three has a big campaign, but the shelves looked much the same as in the others.",
+     "speaker": "Student"
+    },
+    {
+     "text": "That's a good question, but it's quite wide. Could you narrow it? For example, you could compare only the fruit and vegetable section, where the choice between loose and wrapped is easy to see.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "That makes sense. I did count the number of wrapped and loose items there. I counted on a Monday in each shop, though, and a friend said weekends are busier and they might stock more.",
+     "speaker": "Student"
+    },
+    {
+     "text": "That's an important point. Stock can change during the week, so a single visit may not be typical. If you can, go back on a Saturday as well. Even a second visit would make your results more reliable.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "OK. Should I interview any of the shop managers?",
+     "speaker": "Student"
+    },
+    {
+     "text": "I'd be careful. Managers may not be allowed to speak for the company, and you'd need to ask the department's ethics committee for approval first, which can take weeks. I'd suggest using the information the supermarkets publish on their own websites instead, and comparing it with what you actually found on the shelves.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "That sounds more manageable. How long should the final report be?",
+     "speaker": "Student"
+    },
+    {
+     "text": "Three thousand words, plus charts. Your methods section will matter a lot, because it's where you explain why your figures can be trusted.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "And the deadline is the twelfth of May?",
+     "speaker": "Student"
+    },
+    {
+     "text": "Yes, but I'd like to see a draft of your results section a fortnight earlier. Email it to me by the twenty-eighth of April and I'll give you feedback.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "Thank you. I'll go back to the shops this weekend.",
+     "speaker": "Student"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l3-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What problem does Maya have with her data?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is too small to use"
+      },
+      {
+       "id": "b",
+       "text": "She has no clear question for it"
+      },
+      {
+       "id": "c",
+       "text": "Some of it was lost"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She has a lot of numbers and no clear question.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l3-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Maya want to find out?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Which shop sells the most fruit"
+      },
+      {
+       "id": "b",
+       "text": "Whether shops that promise to cut plastic really do"
+      },
+      {
+       "id": "c",
+       "text": "How customers feel about wrapping"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Whether supermarkets that promise to cut plastic really do.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l3-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How does the tutor suggest narrowing the topic?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Visit fewer shops"
+      },
+      {
+       "id": "b",
+       "text": "Look at the fruit and vegetable section only"
+      },
+      {
+       "id": "c",
+       "text": "Count only wrapped items"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Compare only the fruit and vegetable section.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l3-01-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why might counting on a Monday be a problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Shops are closed on some Mondays"
+      },
+      {
+       "id": "b",
+       "text": "Stock may be different at other times in the week"
+      },
+      {
+       "id": "c",
+       "text": "There are too many customers"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Stock can change during the week, so a single visit may not be typical.",
+     "evidenceLines": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l3-01-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the tutor advise against interviewing managers?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Managers are rarely available"
+      },
+      {
+       "id": "b",
+       "text": "Approval would be needed, and it takes time"
+      },
+      {
+       "id": "c",
+       "text": "The data would be too personal"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Managers may not be allowed to speak, and ethics approval can take weeks.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l3-01-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The final report should be ___ words long.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "3000",
+        "three thousand",
+        "3,000"
+       ]
+      ]
+     },
+     "explanation": "Three thousand words, plus charts.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l3-01-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "The ___ section explains why the figures can be trusted.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "methods",
+        "method"
+       ]
+      ]
+     },
+     "explanation": "The methods section.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l3-01-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "The deadline for the report is the ___ of May.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "twelfth",
+        "12th",
+        "12"
+       ]
+      ]
+     },
+     "explanation": "The twelfth of May.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "ielts-l3-01-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Maya should email a draft of her results by the ___ of April.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "twenty-eighth",
+        "twenty eighth",
+        "28th",
+        "28"
+       ]
+      ]
+     },
+     "explanation": "By the twenty-eighth of April.",
+     "evidenceLines": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "ielts-l3-01-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will Maya do this weekend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Write her draft"
+      },
+      {
+       "id": "b",
+       "text": "Go back to the shops"
+      },
+      {
+       "id": "c",
+       "text": "Email the tutor"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She will go back to the shops.",
+     "evidenceLines": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l4-01",
+   "taskType": "ielts_part_four",
+   "title": "Cooling the city",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good afternoon. Today I want to talk about the urban heat island effect, which is the tendency of cities to be several degrees warmer than the countryside around them, especially at night.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "There are three main causes. First, the materials we build with. Dark surfaces such as asphalt and roofing absorb a large amount of sunlight during the day and release it slowly after sunset. Second, there is a lack of vegetation. Plants cool the air by releasing water vapour, a process known as transpiration, and a city with few trees loses this natural air conditioning. Third, the shape of cities matters. Tall buildings close together trap heat and reduce the wind that might otherwise carry it away.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "The consequences are more serious than simple discomfort. During heatwaves, the risk of illness and death rises, particularly among older people and those living alone. Hot nights are the most dangerous, because the body has no chance to recover. Higher temperatures also increase the demand for electricity, since more people turn on air conditioning, and this in turn produces more heat from the machines themselves.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "So what can be done? One approach is to change the colour of surfaces. Pale roofs and pavements reflect more sunlight, and in several studies they have lowered the temperature of a building's top floor by a few degrees. The drawback is that in winter a pale roof also reflects heat that would be welcome, so the benefit depends on the climate.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "A second approach is to plant more trees. A mature tree can cool its surroundings noticeably, both by shading the ground and by transpiration. But trees take years to grow, they need water, and in dense areas there is often simply no space for them. This is why some cities have turned to green roofs and walls, which add plants without taking up land.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "A third approach concerns the layout of the city itself. Planners are now being asked to leave open corridors between buildings so that air can flow through, and to keep rivers and parks as part of a network that carries cooler air into the centre.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "I want to end with a warning. There is a temptation to treat any one of these measures as the answer. In practice the most effective strategies combine several, and they are designed for the particular city, taking account of its climate, its history and the people who live there. Next week, we'll look at how one city, Medellín, has put such a combination into practice.",
+     "speaker": "Lecturer"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l4-01-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Cities are warmer than the countryside, especially at ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "night"
+       ]
+      ]
+     },
+     "explanation": "Especially at night.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ielts-l4-01-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Dark surfaces release heat slowly after ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "sunset"
+       ]
+      ]
+     },
+     "explanation": "They release it slowly after sunset.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-01-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Plants cool the air by releasing water ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "vapour",
+        "vapor"
+       ]
+      ]
+     },
+     "explanation": "By releasing water vapour.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-01-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Tall buildings reduce the ___ that might carry heat away.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "wind"
+       ]
+      ]
+     },
+     "explanation": "They reduce the wind.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-01-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why are hot nights especially dangerous?",
+     "options": [
+      {
+       "id": "a",
+       "text": "There is less electricity"
+      },
+      {
+       "id": "b",
+       "text": "The body cannot recover"
+      },
+      {
+       "id": "c",
+       "text": "Streets are less safe"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The body has no chance to recover.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l4-01-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the drawback of pale roofs?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They cost more to build"
+      },
+      {
+       "id": "b",
+       "text": "They reflect useful heat in winter"
+      },
+      {
+       "id": "c",
+       "text": "They absorb water"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "In winter they reflect heat that would be welcome.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l4-01-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Trees take years to grow and they need ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "water"
+       ]
+      ]
+     },
+     "explanation": "They need water.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-01-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do green roofs and walls offer?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Plants without using up land"
+      },
+      {
+       "id": "b",
+       "text": "Cheaper electricity"
+      },
+      {
+       "id": "c",
+       "text": "Protection from storms"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "They add plants without taking up land.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-01-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are planners now being asked to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Build taller buildings"
+      },
+      {
+       "id": "b",
+       "text": "Leave open corridors for air"
+      },
+      {
+       "id": "c",
+       "text": "Remove rivers and parks"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Leave open corridors so air can flow through.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l4-01-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "The most effective strategies are designed for the particular ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "city"
+       ]
+      ]
+     },
+     "explanation": "They are designed for the particular city.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": []
+}

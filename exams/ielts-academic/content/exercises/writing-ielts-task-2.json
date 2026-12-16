@@ -1,0 +1,223 @@
+{
+ "sets": [
+  {
+   "id": "ielts-w2-01",
+   "skill": "writing",
+   "title": "Public transport or new roads",
+   "topic": "ielts_task_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 250 words. Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people think that governments should spend money on improving public transport rather than building new roads. To what extent do you agree or disagree? You should spend about 40 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 250,
+     "maxWords": 450,
+     "key": {
+      "correct": [
+       "In many countries, governments must choose between improving buses and trains and building more roads. I agree that public transport deserves the larger share of the money, although roads cannot be ignored altogether.\n\nThe main argument for public transport is that it moves many more people for the same space. A single train can carry as many passengers as several hundred cars, so investing in rail and bus services is the most efficient way to reduce congestion. New roads, by contrast, tend to fill up quickly: when driving becomes easier, more people drive, and the traffic returns within a few years. Public transport also reduces air pollution and carbon emissions, which is an important concern for cities that are trying to improve public health.\n\nThere is also a question of fairness. Not everyone can afford a car, and young people, older people and those with low incomes depend on buses and trains to reach work, school and hospitals. A good network gives them access to opportunities that a new motorway cannot.\n\nHowever, there are situations in which new roads are justified. Rural areas often have no real alternative to the car, and a badly maintained road can be dangerous. Goods, too, are often delivered by road, so freight companies benefit from good connections. For these reasons, governments should keep up the roads they have and build new ones where a clear need exists.\n\nIn conclusion, I largely agree with the statement. Spending on public transport gives greater benefits for more people and for the environment, but a balanced approach should still allow for roads where they are really needed."
+      ],
+      "slots": [
+       [
+        "public transport",
+        "buses",
+        "trains"
+       ],
+       [
+        "roads",
+        "traffic",
+        "congestion"
+       ],
+       [
+        "pollution",
+        "environment"
+       ],
+       [
+        "cost",
+        "money"
+       ],
+       [
+        "agree",
+        "opinion"
+       ]
+      ]
+     },
+     "explanation": "Task 2: answer every part of the question, give a clear position, support each main idea with an explanation or example, and organise the essay in clear paragraphs."
+    }
+   ]
+  },
+  {
+   "id": "ielts-w2-02",
+   "skill": "writing",
+   "title": "Learning a language at primary school",
+   "topic": "ielts_task_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 250 words. Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some people believe that children should start learning a foreign language at primary school. Others think it is better to wait until secondary school. Discuss both views and give your own opinion. You should spend about 40 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 250,
+     "maxWords": 450,
+     "key": {
+      "correct": [
+       "Opinions differ about the best age at which children should begin a foreign language. While some argue for the early years of primary school, others prefer to wait until secondary school. I will discuss both views before explaining why I favour an early start.\n\nThose who support starting later point out that young children are still learning to read and write in their own language, and that adding another may overload them. Primary teachers are rarely language specialists, so the quality of the lessons can be uneven, and the time spent on a new language might be taken from subjects such as mathematics. Older pupils, in addition, have more developed study skills and can understand grammar explanations, which may make learning faster in the short term.\n\nOn the other hand, there are strong reasons to begin early. Young children are generally good at imitating sounds, so they are more likely to develop a natural accent. They are also less afraid of making mistakes, and they enjoy songs, games and stories, which are an effective way to learn. Perhaps most importantly, an early start allows many more years of contact with the language. A child who begins at six has nearly a decade of lessons before leaving school, and that long period matters more than the speed of any one year.\n\nIn my opinion, the benefits of starting early outweigh the difficulties, provided that the lessons are informal and well taught. Schools should invest in training teachers and in short, regular classes, so that children enjoy the language rather than fear it.\n\nIn conclusion, although there are reasonable arguments for waiting, I believe that primary school is the best time to begin."
+      ],
+      "slots": [
+       [
+        "primary school",
+        "young children"
+       ],
+       [
+        "secondary school",
+        "older"
+       ],
+       [
+        "accent",
+        "pronunciation"
+       ],
+       [
+        "subjects",
+        "timetable"
+       ],
+       [
+        "opinion",
+        "believe"
+       ]
+      ]
+     },
+     "explanation": "Task 2: answer every part of the question, give a clear position, support each main idea with an explanation or example, and organise the essay in clear paragraphs."
+    }
+   ]
+  },
+  {
+   "id": "ielts-w2-03",
+   "skill": "writing",
+   "title": "The cost of housing",
+   "topic": "ielts_task_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 250 words. Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In many cities, the cost of housing is rising faster than wages. What problems does this cause, and what can be done about it? You should spend about 40 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 250,
+     "maxWords": 450,
+     "key": {
+      "correct": [
+       "In many cities, rents and house prices have risen much faster than salaries. This trend causes serious problems for individuals and for society, but there are practical steps that governments can take.\n\nThe most obvious problem is that many people cannot afford a decent home. Young workers stay with their parents for longer, and families spend such a large share of their income on rent that they have little left for food, health or savings. Some people move to cheaper areas far from their jobs and spend hours commuting, which harms their health and increases traffic. For employers, too, high housing costs make it difficult to attract nurses, teachers and other essential workers, who cannot afford to live near their workplaces.\n\nSeveral measures could ease the situation. First, governments can build more affordable and social housing, either directly or by offering incentives to private builders. Second, planning rules can be changed so that more homes may be built in the areas where people want to live, for example by allowing taller buildings near stations. Third, limits on rent increases, if they are carefully designed, can protect tenants from sudden rises, although they must not discourage landlords from maintaining their properties. Finally, better public transport would make cheaper areas further from the centre more attractive, because commuting would be quicker.\n\nIn conclusion, rising housing costs damage both the quality of life of residents and the economy of a city. A combination of building more homes, simpler planning and fair protection for tenants offers the best chance of making cities affordable again."
+      ],
+      "slots": [
+       [
+        "rent",
+        "prices",
+        "afford"
+       ],
+       [
+        "problems",
+        "commute"
+       ],
+       [
+        "social housing",
+        "affordable"
+       ],
+       [
+        "government",
+        "planning"
+       ],
+       [
+        "solution",
+        "build"
+       ]
+      ]
+     },
+     "explanation": "Task 2: answer every part of the question, give a clear position, support each main idea with an explanation or example, and organise the essay in clear paragraphs."
+    }
+   ]
+  },
+  {
+   "id": "ielts-w2-04",
+   "skill": "writing",
+   "title": "Working from home",
+   "topic": "ielts_task_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 250 words. Give reasons for your answer and include relevant examples from your own knowledge or experience.",
+   "passage": null,
+   "timeLimitSec": 2400,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "More and more people now work from home. Why is this happening? Is it a positive or a negative development? You should spend about 40 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 250,
+     "maxWords": 450,
+     "key": {
+      "correct": [
+       "Working from home, once unusual, is now common in many professions. There are several reasons for this change, and I believe that on balance it is a positive development, although it has some drawbacks.\n\nThe main reason is technology. Fast internet connections, video calls and shared online documents allow people to do many jobs from anywhere. Experience has also shown employers that many tasks can be done just as well outside the office. For companies there is a financial incentive as well, since smaller offices cost less to rent and heat. Employees, for their part, increasingly ask for flexible arrangements, and a company that refuses may find it harder to recruit.\n\nThe benefits for workers are clear. They save the time and money they would have spent commuting, and they can organise their day around family needs, which is especially helpful for parents and carers. Many people also report that they concentrate better at home, away from the interruptions of an open-plan office. Fewer commuters mean less traffic and lower emissions, which helps the wider community.\n\nOn the negative side, some people feel isolated when they work alone, and younger employees may miss the informal learning that comes from watching colleagues. It can also be difficult to separate work from private life, so that people end up working longer hours. These problems can be reduced if employers arrange regular meetings and encourage staff to spend some days in the office.\n\nIn conclusion, working from home is growing because technology makes it possible and because both sides gain from it. If the risks of isolation and overwork are managed, I believe it is a positive step."
+      ],
+      "slots": [
+       [
+        "technology",
+        "internet"
+       ],
+       [
+        "commute",
+        "time"
+       ],
+       [
+        "flexible",
+        "family"
+       ],
+       [
+        "isolation",
+        "lonely"
+       ],
+       [
+        "positive",
+        "negative"
+       ]
+      ]
+     },
+     "explanation": "Task 2: answer every part of the question, give a clear position, support each main idea with an explanation or example, and organise the essay in clear paragraphs."
+    }
+   ]
+  }
+ ]
+}

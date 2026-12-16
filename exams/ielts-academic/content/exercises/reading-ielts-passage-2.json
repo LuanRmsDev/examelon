@@ -1,0 +1,390 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r2-01",
+   "skill": "reading",
+   "title": "Keeping the same time",
+   "topic": "ielts_passage_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "Keeping the same time\n\nToday we take it for granted that when it is noon in one city, it is almost exactly noon in a town a hundred kilometres away, and that a train leaving at ten past nine will be listed as leaving at ten past nine on every station clock along its route. For most of history this was not so. Until the nineteenth century, every town set its clocks by the sun, so that noon came a few minutes earlier in a town to the east than in one to the west. A traveller who rode a horse from one town to the next hardly noticed the difference, and nobody needed to.\n\nThe railways changed that. A train could cover in an hour a distance that had once taken a day, and a journey of a few hundred kilometres might now pass through places whose local times differed by a quarter of an hour or more. Timetables became a source of confusion, and mistakes could be dangerous on lines where trains running in opposite directions shared a single track. In Britain, one of the first companies to act was the Great Western Railway, which in 1840 began running its services on the time of London, whatever the clocks in the stations said. Within a few years most British railways had followed, and the phrase railway time came to mean the same standard time everywhere.\n\nThe problem was larger in North America, where a single railway could cross a continent. By the early 1880s the railways of the United States and Canada were working with dozens of different local times, and a traveller changing trains in a large station might see several clocks, each showing a different hour. In 1883 the railway companies agreed to divide the continent into zones, and at noon on 18 November, clocks across the country were reset. The idea was not new: a Canadian engineer, Sandford Fleming, had been arguing for a worldwide system of twenty-four zones for several years, and his proposals helped to shape what the companies did.\n\nNot everyone welcomed the change. Some towns refused to give up their own time, which they saw as a matter of local independence, and a few cities kept two sets of clocks for years. Newspapers complained that a company had no right to tell people what time it was. Yet the practical advantages were obvious, and the reform spread quickly, because it cost almost nothing and saved a great deal of confusion.\n\nIn 1884, delegates from more than twenty countries met in Washington to settle the question at an international level. After several days of debate they agreed that the line of longitude passing through Greenwich, near London, should serve as the prime meridian from which the world's time zones would be measured. One reason for their choice was that most of the world's shipping already used charts based on Greenwich. France, which preferred a meridian through Paris, did not vote in favour, and it was some years before it adopted the new system fully.\n\nThe zones that exist today follow the same principle but are more complicated than Fleming imagined. Most are one hour apart, but some countries use a half-hour or even a forty-five-minute difference, and many borders do not follow the neat lines of longitude because governments prefer to keep a region in a single zone. China, which is as wide as several zones, uses one time across the whole country. Others change their clocks twice a year to make better use of daylight, a practice that is itself the subject of regular dispute.\n\nLooking back, the reform of time was less a scientific achievement than an agreement. The sun had not changed, and the local noon of every town was as real as ever. What changed was the need for strangers who might never meet to arrange a meeting, a delivery or a journey, and to trust that the number on a clock meant the same to both of them.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q14",
+     "engine": "FILL_BLANKS",
+     "prompt": "Until the nineteenth century, every town set its clocks by the ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "sun"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 1: every town set its clocks by the sun."
+    },
+    {
+     "id": "q15",
+     "engine": "FILL_BLANKS",
+     "prompt": "In 1840 the Great Western Railway began running its services on the time of ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "London"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: the company ran its services on the time of London."
+    },
+    {
+     "id": "q16",
+     "engine": "FILL_BLANKS",
+     "prompt": "By the early 1880s the railways of the United States and Canada used dozens of different local ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "times"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 3: they were working with dozens of different local times."
+    },
+    {
+     "id": "q17",
+     "engine": "FILL_BLANKS",
+     "prompt": "Delegates at the 1884 meeting chose the line of longitude through ___ as the prime meridian.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Greenwich"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: the line passing through Greenwich."
+    },
+    {
+     "id": "q18",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "In the early nineteenth century most travellers were troubled by differences between local times.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 1: a traveller on horseback hardly noticed the difference."
+    },
+    {
+     "id": "q19",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Sandford Fleming proposed a system of twenty-four time zones.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: he argued for a worldwide system of twenty-four zones."
+    },
+    {
+     "id": "q20",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All American towns accepted the new standard time immediately.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: some towns refused to give up their own time, and a few kept two sets of clocks."
+    },
+    {
+     "id": "q21",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Delegates at the 1884 meeting voted unanimously for Greenwich.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: France did not vote in favour."
+    },
+    {
+     "id": "q22",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The reform of time was widely copied because it was expensive to enforce.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: the reform spread because it cost almost nothing."
+    },
+    {
+     "id": "q23",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Every country in the world now uses time zones exactly one hour apart.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 6: some countries use half-hour or forty-five-minute differences."
+    },
+    {
+     "id": "q24",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did the railways make local time a problem?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Trains were too slow to follow a timetable."
+      },
+      {
+       "id": "b",
+       "text": "Trains could cover long distances quickly, so local times differed along one journey."
+      },
+      {
+       "id": "c",
+       "text": "Station clocks were not accurate enough."
+      },
+      {
+       "id": "d",
+       "text": "Passengers refused to buy tickets for night trains."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: in an hour a train covered what once took a day, passing through places with different local times."
+    },
+    {
+     "id": "q25",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did the delegates in 1884 choose Greenwich?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was the oldest observatory in the world."
+      },
+      {
+       "id": "b",
+       "text": "Britain paid for the meeting."
+      },
+      {
+       "id": "c",
+       "text": "Most of the world's shipping already used charts based on it."
+      },
+      {
+       "id": "d",
+       "text": "It lay exactly in the middle of the map."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: most shipping already used Greenwich-based charts."
+    },
+    {
+     "id": "q26",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's main point in the final paragraph?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The sun's movement was measured wrongly until 1884."
+      },
+      {
+       "id": "b",
+       "text": "Standard time was an agreement between people, not a discovery of science."
+      },
+      {
+       "id": "c",
+       "text": "Local noon no longer exists in modern cities."
+      },
+      {
+       "id": "d",
+       "text": "Clocks are less reliable than the sun."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The paragraph says the reform was less a scientific achievement than an agreement."
+    }
+   ]
+  }
+ ]
+}
