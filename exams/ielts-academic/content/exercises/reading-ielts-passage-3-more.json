@@ -1,0 +1,846 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r3-02",
+   "skill": "reading",
+   "title": "A later start to the school day?",
+   "topic": "ielts_passage_3",
+   "level": "C1",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "A later start to the school day?\n\nIn the early morning, in many parts of the world, a familiar scene takes place. Teenagers, who went to bed late the night before, are dragged out of bed, eat something hurriedly and make their way to school, where their first lesson begins before eight o'clock. Teachers often describe these pupils as half asleep, and parents know the difficulty of waking them. For some years, a growing number of scientists, doctors and education officials have asked whether the problem lies with the teenagers or with the timetable.\n\nThe argument rests on what researchers know about adolescent sleep. During puberty the body's internal clock shifts, so that young people tend to feel sleepy later in the evening and to wake later in the morning. This is a biological change and not simply a matter of habit or laziness. At the same time, teenagers need slightly more sleep than adults, typically between eight and ten hours. A pupil who must get up at six to catch a bus, but who cannot fall asleep before eleven, will regularly lose several hours of sleep every week, a deficit that cannot be fully repaired at weekends.\n\nAdvocates of later starts claim that the consequences are serious. Tired pupils, they say, find it harder to concentrate, to remember what they have learned and to control their moods. Studies have linked a lack of sleep in adolescents with an increased risk of accidents, especially car accidents involving young drivers, and with a greater likelihood of anxiety and depression. If a later start could reduce even some of these effects, they argue, it would be one of the cheapest health measures a school system could adopt.\n\nSeveral districts have tested the idea. In one well-known trial, a group of schools moved the first lesson from before eight to about half past eight. Researchers reported that pupils slept longer on school nights, arrived late less often and were less likely to fall asleep in class. Some studies found small improvements in test results, and others found little change in grades but a clear fall in the number of absences. The results varied, however, and several of the studies were short, so that it was hard to say whether the benefits would last.\n\nOpponents point to practical difficulties. Many families depend on the school day to fit around parents' working hours, and a later start can leave younger children without supervision or force a family to pay for childcare. School buses often serve several schools in a single morning, and moving the start time of one group may disturb the whole timetable. Sports teams that practise after lessons may find it difficult to use daylight in winter, and pupils with part-time jobs may finish later in the evening. Some teachers also say that the real problem is that teenagers stay up too late with their phones, and that starting school later would not change this.\n\nResearchers acknowledge that the evidence is not yet conclusive, and that a later start is not a complete solution. Some suggest that it should be combined with advice on sleep, such as avoiding bright screens late at night. Others recommend that schools should give pupils more choice, for example by allowing older students to start later than younger ones, or by placing demanding lessons later in the morning.\n\nWhat the debate does show is how rarely the timetable of a school is based on evidence about the people who use it. The hours of the school day were largely set to suit farms, factories and transport in earlier periods, and many have been changed only slightly since. Whether or not a later start proves to be the right answer, the question of when young people learn best deserves more attention than it has so far received.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q27",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do scientists say changes during puberty?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Teenagers need less sleep."
+      },
+      {
+       "id": "b",
+       "text": "The body's internal clock shifts later."
+      },
+      {
+       "id": "c",
+       "text": "Teenagers become more active in the morning."
+      },
+      {
+       "id": "d",
+       "text": "Teenagers dream more."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: the internal clock shifts so young people feel sleepy later and wake later."
+    },
+    {
+     "id": "q28",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How many hours of sleep do teenagers typically need?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Six to eight"
+      },
+      {
+       "id": "b",
+       "text": "Seven to nine"
+      },
+      {
+       "id": "c",
+       "text": "Eight to ten"
+      },
+      {
+       "id": "d",
+       "text": "Nine to eleven"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: typically between eight and ten hours."
+    },
+    {
+     "id": "q29",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the trial in one group of schools find?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pupils slept longer on school nights."
+      },
+      {
+       "id": "b",
+       "text": "Test results improved greatly everywhere."
+      },
+      {
+       "id": "c",
+       "text": "Absences rose slightly."
+      },
+      {
+       "id": "d",
+       "text": "Pupils went to bed later."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: pupils slept longer on school nights, arrived late less often and fell asleep less in class."
+    },
+    {
+     "id": "q30",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which problem do opponents mention about school buses?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are too expensive for families."
+      },
+      {
+       "id": "b",
+       "text": "One bus often serves several schools, so changing one start time disturbs the rest."
+      },
+      {
+       "id": "c",
+       "text": "They run only in summer."
+      },
+      {
+       "id": "d",
+       "text": "They cannot carry older pupils."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: buses often serve several schools in a single morning."
+    },
+    {
+     "id": "q31",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The difficulty of waking teenagers is caused entirely by laziness.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: it is a biological change and not simply laziness."
+    },
+    {
+     "id": "q32",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Lack of sleep in adolescents has been linked with a greater risk of car accidents.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: it has been linked with an increased risk of accidents, especially involving young drivers."
+    },
+    {
+     "id": "q33",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All studies of later start times found a clear improvement in test results.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: some found small improvements, others little change in grades."
+    },
+    {
+     "id": "q34",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The studies of later start times were all long enough to show lasting effects.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: several were short, so it was hard to say whether the benefits would last."
+    },
+    {
+     "id": "q35",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Teachers all agree that phones are the main cause of tiredness.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "The passage says some teachers say so, but not that all teachers agree."
+    },
+    {
+     "id": "q36",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The school day was originally set to suit the needs of farms, factories and transport.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "The last paragraph says the hours were largely set to suit them."
+    },
+    {
+     "id": "q37",
+     "engine": "FILL_BLANKS",
+     "prompt": "Opponents say a later start can leave younger children without ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "supervision"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: leave younger children without supervision."
+    },
+    {
+     "id": "q38",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some researchers suggest combining a later start with advice on ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "sleep"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: advice on sleep."
+    },
+    {
+     "id": "q39",
+     "engine": "FILL_BLANKS",
+     "prompt": "Another suggestion is to place demanding lessons ___ in the morning.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "later"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: placing demanding lessons later in the morning."
+    },
+    {
+     "id": "q40",
+     "engine": "FILL_BLANKS",
+     "prompt": "The writer believes the question of when young people learn best deserves more ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "attention"
+       ]
+      ]
+     },
+     "explanation": "The last paragraph: deserves more attention."
+    }
+   ]
+  },
+  {
+   "id": "ielts-r3-03",
+   "skill": "reading",
+   "title": "Microplastics: what we know and what we do not",
+   "topic": "ielts_passage_3",
+   "level": "C1",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "Microplastics: what we know and what we do not\n\nPlastic does not disappear. Over months and years, sunlight, waves and friction break large objects into smaller and smaller fragments, and those less than five millimetres across are called microplastics. Others are made small on purpose, such as the tiny beads once added to some cosmetics. Since scientists began to look for them in the early years of this century, microplastics have been found almost everywhere they have searched: in the deepest ocean trenches, in Arctic snow, in farmland, in the air above cities, and in drinking water and food.\n\nThe main sources are less obvious than a discarded bottle. Much of the material comes from the everyday wear of ordinary things. Synthetic clothes release thousands of tiny fibres each time they are washed, and many of these pass through sewage works and into rivers. Tyres shed fine particles as they wear on the road, and rain carries the dust into drains. Paint, fishing nets and artificial turf also contribute. Because the sources are so many, and so closely tied to modern life, there is no single measure that would solve the problem.\n\nThe effects on wildlife have been studied in more detail than the effects on people. Animals that feed by filtering water, such as mussels and some plankton, take in the particles with their food, and experiments have shown that large quantities can reduce their growth and ability to reproduce. Plastic fragments may also carry on their surface chemicals that are harmful to living things. However, researchers caution that many laboratory studies use concentrations far higher than those found in nature, and that it is not yet clear how far the results apply to the open sea.\n\nFor human health, the evidence is much thinner. Microplastics have been detected in human blood, in the lungs and in the placenta, and their presence is certainly a cause for concern. But the discovery that a substance can enter the body does not show that it does harm. Scientists do not yet know how much is taken in during an average life, how long the particles remain, or whether they affect health at the levels involved. Measuring them is itself difficult. Different laboratories use different methods, and a sample can easily be contaminated by plastic fibres from clothing or equipment, so that early figures have sometimes proved unreliable.\n\nThis uncertainty makes it hard for policymakers. Some argue that the possible danger justifies action now, in line with the principle that it is wiser to act before harm is proved than afterwards. Several countries have banned microbeads in cosmetics, a step that was cheap and met little opposition. Others favour waiting for stronger evidence, partly because wider restrictions could be costly, for example by changing the materials used in tyres or textiles. A middle course, supported by many experts, is to fund research while taking the measures that are easy and inexpensive.\n\nIndividuals can make a small difference. Washing clothes less often and at lower temperatures reduces the release of fibres, and filters can be fitted to washing machines. Choosing natural materials where possible, avoiding single-use plastic and disposing of waste carefully all help to reduce the quantity that reaches the environment. Experts admit, though, that personal choices alone cannot deal with a problem of this scale. Larger changes, such as improving the treatment of wastewater and redesigning products to shed less material, depend on companies and governments.\n\nThe story of microplastics is, in one respect, a familiar one: a technology that was extremely useful has produced consequences that were not foreseen. It is also a reminder of how slowly knowledge grows. Twenty years ago few people had heard of the problem, and twenty years from now much more will be known about its effects. In the meantime, the sensible course is to avoid both alarm and complacency, to keep measuring, and to act where action is clearly justified.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q27",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How does the writer define microplastics?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Plastic objects found only in the sea"
+      },
+      {
+       "id": "b",
+       "text": "Plastic fragments smaller than five millimetres"
+      },
+      {
+       "id": "c",
+       "text": "Plastic made only for cosmetics"
+      },
+      {
+       "id": "d",
+       "text": "Plastic that dissolves in water"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 1: those less than five millimetres across."
+    },
+    {
+     "id": "q28",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does paragraph 2 say about the sources of microplastics?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Most come from discarded bottles."
+      },
+      {
+       "id": "b",
+       "text": "Many come from the wear of ordinary things such as clothes and tyres."
+      },
+      {
+       "id": "c",
+       "text": "They come only from factories."
+      },
+      {
+       "id": "d",
+       "text": "They are mainly released by fishing boats."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: much comes from everyday wear of ordinary things."
+    },
+    {
+     "id": "q29",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do researchers caution about some laboratory studies on wildlife?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The animals used were too small."
+      },
+      {
+       "id": "b",
+       "text": "The concentrations used were far higher than those in nature."
+      },
+      {
+       "id": "c",
+       "text": "The studies were paid for by industry."
+      },
+      {
+       "id": "d",
+       "text": "The results were never repeated."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: many use concentrations far higher than those found in nature."
+    },
+    {
+     "id": "q30",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's view of the evidence on human health?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It proves serious harm."
+      },
+      {
+       "id": "b",
+       "text": "It shows that microplastics are harmless."
+      },
+      {
+       "id": "c",
+       "text": "It is limited, and presence in the body does not prove harm."
+      },
+      {
+       "id": "d",
+       "text": "It has not been studied at all."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: evidence is thinner; entering the body does not show harm."
+    },
+    {
+     "id": "q31",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Microplastics have been found in Arctic snow.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 1: found in Arctic snow."
+    },
+    {
+     "id": "q32",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Washing clothes releases fibres that can reach rivers.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: many pass through sewage works and into rivers."
+    },
+    {
+     "id": "q33",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Early figures for microplastics in samples have always been reliable.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: early figures have sometimes proved unreliable."
+    },
+    {
+     "id": "q34",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Several countries have banned microbeads in cosmetics.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: several countries have banned them."
+    },
+    {
+     "id": "q35",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All experts agree that personal choices alone can solve the problem.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 6: experts admit personal choices alone cannot deal with it."
+    },
+    {
+     "id": "q36",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Scientists will soon know exactly how much plastic the average person takes in.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "The passage says this is not yet known but gives no timetable."
+    },
+    {
+     "id": "q37",
+     "engine": "FILL_BLANKS",
+     "prompt": "Animals that feed by ___ water, such as mussels, take in the particles with their food.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "filtering"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 3: animals that feed by filtering water."
+    },
+    {
+     "id": "q38",
+     "engine": "FILL_BLANKS",
+     "prompt": "A sample can easily be ___ by plastic fibres from clothing or equipment.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "contaminated"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 4: contaminated."
+    },
+    {
+     "id": "q39",
+     "engine": "FILL_BLANKS",
+     "prompt": "Filters can be fitted to washing ___ to reduce the release of fibres.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "machines"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: filters can be fitted to washing machines."
+    },
+    {
+     "id": "q40",
+     "engine": "FILL_BLANKS",
+     "prompt": "The writer advises avoiding both alarm and ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "complacency"
+       ]
+      ]
+     },
+     "explanation": "The last paragraph: avoid both alarm and complacency."
+    }
+   ]
+  }
+ ]
+}

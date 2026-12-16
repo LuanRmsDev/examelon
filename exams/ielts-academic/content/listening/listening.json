@@ -326,6 +326,640 @@
    ]
   },
   {
+   "id": "ielts-l1-02",
+   "taskType": "ielts_part_one",
+   "title": "Booking a hotel room",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good afternoon, Lakeside Hotel, Maria speaking.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Hello. I'd like to book a room for next month, please.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Certainly. Which dates were you thinking of?",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "From the ninth to the twelfth of June. That's three nights.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Let me check. Yes, we have a double room available. It has a view of the lake, and it's one hundred and ten pounds a night.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Is breakfast included in that?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "I'm afraid not. Breakfast costs twelve pounds per person, and it's served from seven thirty until ten.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "I see. And do you have parking? I'll be coming by car.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "We do. There's a car park behind the hotel, and it's free for guests, but you need to give us your car registration number when you arrive.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "That's fine. Oh, and my wife is allergic to feathers. Could you make sure the bed has no feather pillows?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Of course. I'll put a note on the booking. Could I take a name?",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Yes, it's Forsyth. F-O-R-S-Y-T-H.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Thank you, Mr Forsyth. We ask for a deposit of thirty pounds, which you can pay by card now or at the desk when you arrive.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "I'll pay now. What's the cancellation policy, in case our plans change?",
+     "speaker": "Caller"
+    },
+    {
+     "text": "You can cancel free of charge up to forty-eight hours before arrival. After that, we keep the deposit.",
+     "speaker": "Receptionist"
+    },
+    {
+     "text": "Perfect. Thank you for your help.",
+     "speaker": "Caller"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l1-02-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The booking is from the ninth to the ___ of June.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "twelfth",
+        "12th",
+        "12"
+       ]
+      ]
+     },
+     "explanation": "From the ninth to the twelfth of June.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l1-02-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The number of nights is ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "three",
+        "3"
+       ]
+      ]
+     },
+     "explanation": "That's three nights.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l1-02-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The room has a view of the ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "lake"
+       ]
+      ]
+     },
+     "explanation": "A view of the lake.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l1-02-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The room costs £___ a night.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "110",
+        "one hundred and ten",
+        "one hundred ten"
+       ]
+      ]
+     },
+     "explanation": "One hundred and ten pounds a night.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l1-02-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Breakfast costs £___ per person.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "12",
+        "twelve"
+       ]
+      ]
+     },
+     "explanation": "Twelve pounds per person.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l1-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must guests tell the hotel when they arrive?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Their passport number"
+      },
+      {
+       "id": "b",
+       "text": "Their car registration number"
+      },
+      {
+       "id": "c",
+       "text": "Their room preference"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "They need to give their car registration number.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l1-02-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the caller's wife need?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A quiet room"
+      },
+      {
+       "id": "b",
+       "text": "A bed without feather pillows"
+      },
+      {
+       "id": "c",
+       "text": "A room on the ground floor"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She is allergic to feathers, so the bed must have no feather pillows.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    },
+    {
+     "id": "ielts-l1-02-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "The caller's surname is ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Forsyth"
+       ]
+      ]
+     },
+     "explanation": "He spells F-O-R-S-Y-T-H.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "ielts-l1-02-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "The deposit is £___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "30",
+        "thirty"
+       ]
+      ]
+     },
+     "explanation": "A deposit of thirty pounds.",
+     "evidenceLines": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "ielts-l1-02-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When can the booking be cancelled free of charge?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Up to a week before"
+      },
+      {
+       "id": "b",
+       "text": "Up to 48 hours before arrival"
+      },
+      {
+       "id": "c",
+       "text": "Only on the day of arrival"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Up to forty-eight hours before arrival.",
+     "evidenceLines": [
+      14,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l1-03",
+   "taskType": "ielts_part_one",
+   "title": "Joining a sports centre",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, welcome to Parkside Sports Centre. Are you thinking of joining?",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "Yes, I've just moved to the area and I'd like to know what membership options you have.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "We have two kinds. The standard membership costs thirty-five pounds a month and includes the gym and the swimming pool. The premium membership is fifty pounds and also includes all the fitness classes.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "I'm mainly interested in swimming and perhaps the gym. What are the opening hours?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "The pool is open from six in the morning until nine thirty at night on weekdays, and from eight until six at the weekend. The gym is open at the same times.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "That's good. Can I try it before I join?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Yes, we offer a free trial day. You just need to bring a form of identification, such as a driving licence.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "Is there somewhere to leave my things?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "There are lockers in the changing rooms. You'll need a one-pound coin, which you get back when you open the locker again.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "And is there a minimum period for the contract?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "There's a minimum of three months. After that you can cancel at any time by giving us a month's notice.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "Right. I think I'll start with the standard membership. Do you offer any discount for students?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "We do. Students get fifteen per cent off, if they show a valid student card.",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "Wonderful, because I'm doing a master's degree at the university.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "In that case I can take your details now. First, what's your full name?",
+     "speaker": "Advisor"
+    },
+    {
+     "text": "It's Daniel Okoye. That's O-K-O-Y-E.",
+     "speaker": "Visitor"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l1-03-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The standard membership costs £___ a month.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "35",
+        "thirty-five",
+        "thirty five"
+       ]
+      ]
+     },
+     "explanation": "Thirty-five pounds a month.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l1-03-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The premium membership includes all the fitness ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "classes",
+        "class"
+       ]
+      ]
+     },
+     "explanation": "It also includes all the fitness classes.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l1-03-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "On weekdays the pool closes at ___ thirty at night.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "nine",
+        "9"
+       ]
+      ]
+     },
+     "explanation": "Until nine thirty at night.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l1-03-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What must the visitor bring for the free trial day?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A swimming costume"
+      },
+      {
+       "id": "b",
+       "text": "A form of identification"
+      },
+      {
+       "id": "c",
+       "text": "A passport photograph"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "A form of identification, such as a driving licence.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l1-03-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Lockers need a one-___ coin.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "pound"
+       ]
+      ]
+     },
+     "explanation": "A one-pound coin.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l1-03-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the minimum period of the contract?",
+     "options": [
+      {
+       "id": "a",
+       "text": "One month"
+      },
+      {
+       "id": "b",
+       "text": "Three months"
+      },
+      {
+       "id": "c",
+       "text": "Twelve months"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "A minimum of three months.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l1-03-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "To cancel after the minimum period, members give a month's ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "notice"
+       ]
+      ]
+     },
+     "explanation": "By giving a month's notice.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l1-03-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which membership will the visitor start with?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Standard"
+      },
+      {
+       "id": "b",
+       "text": "Premium"
+      },
+      {
+       "id": "c",
+       "text": "Student premium"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "He says he will start with the standard membership.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "ielts-l1-03-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Students receive ___ per cent off with a valid student card.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "15",
+        "fifteen"
+       ]
+      ]
+     },
+     "explanation": "Fifteen per cent off.",
+     "evidenceLines": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "ielts-l1-03-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "The visitor's surname is ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Okoye"
+       ]
+      ]
+     },
+     "explanation": "He spells O-K-O-Y-E.",
+     "evidenceLines": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
    "id": "ielts-l2-01",
    "taskType": "ielts_part_two",
    "title": "A walk round a nature reserve",
@@ -617,6 +1251,592 @@
      "evidenceLines": [
       5,
       5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l2-02",
+   "taskType": "ielts_part_two",
+   "title": "Orientation for new students",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning, everyone, and welcome to Greenfield College. I'm Helen from the student services team, and I'd like to tell you about a few things that will help you in your first weeks.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "First, the library. It's in the large brick building opposite the main entrance. It's open from eight in the morning until ten at night during term time. You can borrow up to ten books at a time, and you'll need your student card to do so, which you can collect from the office on the ground floor of this building after the talk.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "If you have any problems with your computer or with the college wi-fi, the IT help desk is on the second floor of the library. The staff there are available every weekday from nine until five, and you can also send them a message through the college website.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Next, accommodation. Most first-year students live in the halls of residence, a ten-minute walk from here. If you're living in private housing and have a problem, such as a broken heater or a disagreement with a landlord, the housing officer, Mr Patel, holds a free advice session every Wednesday afternoon.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "There are over sixty clubs and societies, from chess to mountain climbing. The best time to join is next Tuesday, when we hold the Freshers' Fair in the main hall. Most societies charge a small fee, but several, including the film club, are free.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Finally, a word about money. If you find it difficult to pay for your course, please don't wait. The college has a hardship fund, and a small team will talk to you in confidence about what help is available.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Right, that's all from me. Please pick up a folder from the table by the door, which has a map of the campus, and I wish you all a very successful year.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l2-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where is the library?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Next to the halls of residence"
+      },
+      {
+       "id": "b",
+       "text": "Opposite the main entrance"
+      },
+      {
+       "id": "c",
+       "text": "On the ground floor of this building"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "In the large brick building opposite the main entrance.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-02-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The library closes at ___ at night in term time.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "ten",
+        "10",
+        "10pm",
+        "10 pm"
+       ]
+      ]
+     },
+     "explanation": "Open until ten at night.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-02-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Students can borrow up to ___ books at a time.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "ten",
+        "10"
+       ]
+      ]
+     },
+     "explanation": "Up to ten books.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Where can students collect their student card?",
+     "options": [
+      {
+       "id": "a",
+       "text": "From the library"
+      },
+      {
+       "id": "b",
+       "text": "From the office on the ground floor"
+      },
+      {
+       "id": "c",
+       "text": "From the IT help desk"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "From the office on the ground floor of this building.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-02-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The IT help desk is on the ___ floor of the library.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "second",
+        "2nd"
+       ]
+      ]
+     },
+     "explanation": "The second floor of the library.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l2-02-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The halls of residence are a ten-minute ___ from the hall.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "walk"
+       ]
+      ]
+     },
+     "explanation": "A ten-minute walk from here.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l2-02-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "When does the housing officer hold the advice session?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Every Monday morning"
+      },
+      {
+       "id": "b",
+       "text": "Every Wednesday afternoon"
+      },
+      {
+       "id": "c",
+       "text": "Every Friday"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Every Wednesday afternoon.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l2-02-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "The Freshers' Fair is next ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Tuesday"
+       ]
+      ]
+     },
+     "explanation": "Next Tuesday, in the main hall.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-02-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which society is free to join?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The chess club"
+      },
+      {
+       "id": "b",
+       "text": "The film club"
+      },
+      {
+       "id": "c",
+       "text": "The mountain climbing club"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Several societies, including the film club, are free.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-02-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "Students who find it hard to pay can ask about the ___ fund.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "hardship"
+       ]
+      ]
+     },
+     "explanation": "The college has a hardship fund.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l2-03",
+   "taskType": "ielts_part_two",
+   "title": "A food festival announcement",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, listeners, and welcome to the Friday community update. This week there's plenty going on, but first I want to tell you about the Harbour Food Festival, which takes place this coming weekend.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The festival runs on Saturday and Sunday, from eleven in the morning until six in the evening, in the car park beside the old fish market. Entry is free, though some of the activities have a small charge.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "There will be more than forty stalls, with food from over twenty countries. New this year is a section for vegetarian and vegan cooking, which has proved popular in previous years. If you've never tried it, this is a good chance.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "On Saturday at two o'clock, a well-known local chef, Rosa Mendes, will give a cooking demonstration. She'll be preparing a fish stew using ingredients caught in the bay that same morning. Places are limited to fifty, and you should book a seat at the information tent.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Children are welcome too. There's a special tent where they can decorate biscuits and learn how to make bread, and the activities for younger children are free.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Because the car park will be closed, please don't drive into town. A free shuttle bus will run from the railway station every fifteen minutes, and there's also plenty of space to leave bicycles near the entrance.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Finally, a request. The organisers are looking for volunteers to help clear up after the festival on Sunday evening. If you can spare a couple of hours, please call the number on our website. Everyone who helps will receive a free ticket to next year's festival.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "And now, on to the weather.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l2-03-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The festival takes place beside the old fish ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "market"
+       ]
+      ]
+     },
+     "explanation": "In the car park beside the old fish market.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-03-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "It opens at ___ in the morning.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "eleven",
+        "11",
+        "11am",
+        "11 am"
+       ]
+      ]
+     },
+     "explanation": "From eleven in the morning.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-03-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How much does it cost to enter the festival?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is free"
+      },
+      {
+       "id": "b",
+       "text": "Five pounds"
+      },
+      {
+       "id": "c",
+       "text": "Free for children only"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Entry is free.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l2-03-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "There are more than ___ stalls.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "forty",
+        "40"
+       ]
+      ]
+     },
+     "explanation": "More than forty stalls.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l2-03-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is new this year?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A children's tent"
+      },
+      {
+       "id": "b",
+       "text": "A vegetarian and vegan section"
+      },
+      {
+       "id": "c",
+       "text": "A fish market"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "A section for vegetarian and vegan cooking.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l2-03-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The cooking demonstration is on Saturday at ___ o'clock.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "two",
+        "2"
+       ]
+      ]
+     },
+     "explanation": "At two o'clock.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l2-03-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How can people reserve a seat for the demonstration?",
+     "options": [
+      {
+       "id": "a",
+       "text": "By phone"
+      },
+      {
+       "id": "b",
+       "text": "At the information tent"
+      },
+      {
+       "id": "c",
+       "text": "On the website"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "They should book at the information tent.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l2-03-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Children can learn to make ___ in their tent.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "bread"
+       ]
+      ]
+     },
+     "explanation": "They can decorate biscuits and learn how to make bread.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l2-03-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "A free shuttle bus runs from the railway ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "station"
+       ]
+      ]
+     },
+     "explanation": "From the railway station every fifteen minutes.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l2-03-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do volunteers receive?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A meal"
+      },
+      {
+       "id": "b",
+       "text": "A free ticket to next year's festival"
+      },
+      {
+       "id": "c",
+       "text": "A certificate"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "A free ticket to next year's festival.",
+     "evidenceLines": [
+      6,
+      6
      ]
     }
    ]
@@ -966,6 +2186,666 @@
    ]
   },
   {
+   "id": "ielts-l3-02",
+   "taskType": "ielts_part_three",
+   "title": "Planning a group presentation",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Right, Tom, we need to decide how to split the presentation on renewable energy. We've got fifteen minutes in total.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Yes. I thought I could do the introduction and the section on solar power, because I did a project on it last year.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "That works for me. I'll take wind and hydroelectric power. What about the section on the costs and the problems?",
+     "speaker": "Anna"
+    },
+    {
+     "text": "We should probably do that together, because it's the part the lecturer will ask questions about. Do you think we should include nuclear power? It isn't renewable, but people often compare it.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "I'd leave it out. We only have fifteen minutes, and the brief says to concentrate on renewable sources. We could mention it briefly in the conclusion as something others might want to discuss.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Good idea. What about the slides? I think we should keep them simple, with no more than six words per bullet point.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "I agree, and I'd like more pictures and fewer numbers. Last time, the group before us put so many figures on the screen that nobody could follow.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "True. But we should have at least one chart showing how the cost of solar panels has fallen. It's the most convincing evidence we have.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "Yes, let's put that near the end. Have you thought about how we handle the questions?",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Perhaps we could each answer the ones about our own section, and share the rest.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "Fine. We need to rehearse, though. Could we meet in the library on Thursday at four o'clock? Room 5 is free then.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Thursday is difficult because I have a seminar until five. What about Friday morning?",
+     "speaker": "Tom"
+    },
+    {
+     "text": "Friday at ten is fine. Then we'll have the whole weekend to make changes before the presentation on Monday.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Great. I'll send you my slides by Wednesday night so you can check them.",
+     "speaker": "Tom"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l3-02-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The presentation lasts ___ minutes in total.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "15",
+        "fifteen"
+       ]
+      ]
+     },
+     "explanation": "Fifteen minutes in total.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ielts-l3-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why will Tom do the section on solar power?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He prefers it"
+      },
+      {
+       "id": "b",
+       "text": "He has done a project on it"
+      },
+      {
+       "id": "c",
+       "text": "Anna dislikes it"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "He did a project on it last year.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l3-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Who will talk about wind and hydroelectric power?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Tom"
+      },
+      {
+       "id": "b",
+       "text": "Anna"
+      },
+      {
+       "id": "c",
+       "text": "Both of them"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Anna says she will take them.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l3-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do they decide to leave out nuclear power?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is too expensive to explain"
+      },
+      {
+       "id": "b",
+       "text": "There is little time and the topic is renewables"
+      },
+      {
+       "id": "c",
+       "text": "The lecturer dislikes it"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "There is little time and the brief says to concentrate on renewable sources.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l3-02-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "They agree on no more than ___ words per bullet point.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "six",
+        "6"
+       ]
+      ]
+     },
+     "explanation": "No more than six words.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l3-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Anna want on the slides?",
+     "options": [
+      {
+       "id": "a",
+       "text": "More figures"
+      },
+      {
+       "id": "b",
+       "text": "More pictures"
+      },
+      {
+       "id": "c",
+       "text": "More text"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "More pictures and fewer numbers.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l3-02-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will the chart show?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The cost of nuclear power"
+      },
+      {
+       "id": "b",
+       "text": "How the cost of solar panels has fallen"
+      },
+      {
+       "id": "c",
+       "text": "Wind speeds in winter"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "How the cost of solar panels has fallen.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "ielts-l3-02-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "They will meet in Room ___ of the library.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "5",
+        "five"
+       ]
+      ]
+     },
+     "explanation": "Room 5 is free.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l3-02-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Tom cannot meet on Thursday because he has a ___ until five.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "seminar"
+       ]
+      ]
+     },
+     "explanation": "He has a seminar until five.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "ielts-l3-02-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "The presentation is on ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Monday"
+       ]
+      ]
+     },
+     "explanation": "The presentation is on Monday.",
+     "evidenceLines": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l3-03",
+   "taskType": "ielts_part_three",
+   "title": "A tutorial about an essay",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Hello, Priya. You wanted to talk about your essay on the novel we've been reading.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "Yes. I've chosen the topic about the way the author describes the weather, but I'm not sure whether I'm interpreting it correctly.",
+     "speaker": "Student"
+    },
+    {
+     "text": "Tell me what you think so far.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "I think the storm in the middle of the book reflects the main character's anger, and the calm at the end represents a kind of acceptance.",
+     "speaker": "Student"
+    },
+    {
+     "text": "That's a reasonable starting point, but it's also quite an obvious reading. Is there anything in the text that complicates it? For example, the sunny weather on the day of the funeral.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "I hadn't thought about that. It does seem to contradict the idea that the weather always matches the mood.",
+     "speaker": "Student"
+    },
+    {
+     "text": "Exactly. A stronger essay would use that contradiction as the centre of its argument.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "How many sources should I use? I've found three articles and a book of criticism.",
+     "speaker": "Student"
+    },
+    {
+     "text": "That's plenty. For a two-thousand-word essay, four or five sources is enough, provided that you really engage with them rather than just quoting. Choose the ones that disagree with each other.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "And should I include a section summarising the plot?",
+     "speaker": "Student"
+    },
+    {
+     "text": "No, I'd avoid that. Your reader knows the story, and every word spent on summary is a word you can't use for analysis.",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "I see. What about the structure? I'd planned an introduction, three main sections and a conclusion.",
+     "speaker": "Student"
+    },
+    {
+     "text": "That's sensible. Make sure that each section begins with a clear claim. And can I suggest you write the introduction last, once you know exactly what you've argued?",
+     "speaker": "Tutor"
+    },
+    {
+     "text": "That's helpful. The deadline is the third of December, isn't it?",
+     "speaker": "Student"
+    },
+    {
+     "text": "Yes, and you must submit it online by noon. I won't be able to accept anything later, because the marks have to be reported the next day.",
+     "speaker": "Tutor"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l3-03-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Priya's essay about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The main character's childhood"
+      },
+      {
+       "id": "b",
+       "text": "The way the author describes the weather"
+      },
+      {
+       "id": "c",
+       "text": "The history of the novel"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The way the author describes the weather.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l3-03-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Priya think the storm represents?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The main character's fear"
+      },
+      {
+       "id": "b",
+       "text": "The main character's anger"
+      },
+      {
+       "id": "c",
+       "text": "A change in season"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The main character's anger.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l3-03-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the tutor mention the funeral?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was the best-written scene"
+      },
+      {
+       "id": "b",
+       "text": "The weather then does not match the mood"
+      },
+      {
+       "id": "c",
+       "text": "It was the end of the book"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The sunny weather on that day complicates the obvious reading.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l3-03-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The tutor says a stronger essay would use the ___ as the centre of its argument.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "contradiction"
+       ]
+      ]
+     },
+     "explanation": "The contradiction.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    },
+    {
+     "id": "ielts-l3-03-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Priya has found three articles and a book of ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "criticism"
+       ]
+      ]
+     },
+     "explanation": "A book of criticism.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "ielts-l3-03-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "For a two-thousand-word essay, ___ or five sources is enough.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "four",
+        "4"
+       ]
+      ]
+     },
+     "explanation": "Four or five sources.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l3-03-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the tutor advise about the sources?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Choose the newest ones"
+      },
+      {
+       "id": "b",
+       "text": "Choose ones that disagree with each other"
+      },
+      {
+       "id": "c",
+       "text": "Quote as many as possible"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Choose the ones that disagree with each other.",
+     "evidenceLines": [
+      8,
+      8
+     ]
+    },
+    {
+     "id": "ielts-l3-03-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the tutor say about a plot summary?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Include it at the start"
+      },
+      {
+       "id": "b",
+       "text": "Avoid it"
+      },
+      {
+       "id": "c",
+       "text": "Keep it very short"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Avoid it; every word spent on summary cannot be used for analysis.",
+     "evidenceLines": [
+      10,
+      10
+     ]
+    },
+    {
+     "id": "ielts-l3-03-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "The tutor suggests writing the ___ last.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "introduction"
+       ]
+      ]
+     },
+     "explanation": "Write the introduction last.",
+     "evidenceLines": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "ielts-l3-03-10",
+     "engine": "FILL_BLANKS",
+     "prompt": "The essay must be submitted online by ___ on the deadline.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "noon",
+        "12",
+        "midday"
+       ]
+      ]
+     },
+     "explanation": "By noon.",
+     "evidenceLines": [
+      14,
+      14
+     ]
+    }
+   ]
+  },
+  {
    "id": "ielts-l4-01",
    "taskType": "ielts_part_four",
    "title": "Cooling the city",
@@ -1245,6 +3125,607 @@
       ]
      },
      "explanation": "They are designed for the particular city.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l4-02",
+   "taskType": "ielts_part_four",
+   "title": "How glaciers shape the land",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "In today's lecture I want to look at glaciers, not just as masses of ice, but as one of the most powerful forces that shape landscapes. Although a glacier moves slowly, often only a few centimetres a day, over thousands of years it can remove an entire mountainside.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "A glacier forms where more snow falls in winter than melts in summer. Year after year, the snow accumulates, and the weight of the upper layers compresses the lower layers into ice. When the ice becomes thick enough, usually more than thirty metres, it begins to flow downhill under its own weight.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Glaciers erode the land in two main ways. The first is plucking. Meltwater seeps into cracks in the rock beneath the ice and freezes, and as the glacier moves, it pulls away pieces of rock. The second is abrasion. The ice carries stones and sand, which act like sandpaper, grinding the rock below and leaving long scratches called striations. Geologists use these scratches to work out which way a glacier moved.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "The characteristic landform of glaciation is the U-shaped valley. Rivers cut valleys with a V-shaped profile, but a glacier is much wider and thicker, and it scours the bottom and the sides, leaving a broad valley with steep walls. When the ice melts, a smaller river may flow along the floor, looking much too small for the valley it occupies.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Glaciers also deposit material. As the ice melts, it leaves behind everything it has carried, from fine clay to enormous boulders. Ridges of this material, called moraines, mark the edges of the glacier at different times. Boulders left in unexpected places, which are known as erratics, can be hundreds of kilometres from the rock they came from, and they provided early evidence that ice had once covered much of northern Europe.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Today, glaciers matter for a second reason. Many of the world's large rivers depend on meltwater, and in several regions, millions of people rely on glaciers as a store of fresh water. Most glaciers are now shrinking as temperatures rise. In the short term, this increases the flow in rivers, but in the longer term, when the ice has gone, the supply will fall.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "For your seminar next week, I'd like you to choose one glacial landform and explain how it was formed. Please use a diagram if you can.",
+     "speaker": "Lecturer"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l4-02-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "A glacier often moves only a few ___ a day.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "centimetres",
+        "centimeters"
+       ]
+      ]
+     },
+     "explanation": "Often only a few centimetres a day.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ielts-l4-02-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Ice begins to flow downhill when it is usually more than ___ metres thick.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "thirty",
+        "30"
+       ]
+      ]
+     },
+     "explanation": "Usually more than thirty metres.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-02-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "In plucking, meltwater seeps into ___ in the rock and freezes.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "cracks",
+        "crack"
+       ]
+      ]
+     },
+     "explanation": "Into cracks in the rock.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l4-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are striations used for?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To measure the age of the ice"
+      },
+      {
+       "id": "b",
+       "text": "To show the direction a glacier moved"
+      },
+      {
+       "id": "c",
+       "text": "To find minerals"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Geologists use them to work out which way a glacier moved.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l4-02-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What shape is a valley carved by a glacier?",
+     "options": [
+      {
+       "id": "a",
+       "text": "V-shaped"
+      },
+      {
+       "id": "b",
+       "text": "U-shaped"
+      },
+      {
+       "id": "c",
+       "text": "Circular"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "A U-shaped valley.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l4-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the river in a glacial valley look too small?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The river has been dammed"
+      },
+      {
+       "id": "b",
+       "text": "The valley was cut by much larger ice"
+      },
+      {
+       "id": "c",
+       "text": "Rainfall has increased"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The valley was shaped by a much wider and thicker mass of ice.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l4-02-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Ridges of material left by glaciers are called ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "moraines",
+        "moraine"
+       ]
+      ]
+     },
+     "explanation": "Moraines.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-02-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Boulders left far from their source are known as ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "erratics",
+        "erratic"
+       ]
+      ]
+     },
+     "explanation": "Erratics.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-02-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What will happen to river flow in the short term as glaciers shrink?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It will fall"
+      },
+      {
+       "id": "b",
+       "text": "It will increase"
+      },
+      {
+       "id": "c",
+       "text": "It will stay the same"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "In the short term the flow increases.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l4-02-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are students asked to do for next week's seminar?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Write a report on climate"
+      },
+      {
+       "id": "b",
+       "text": "Explain how a glacial landform was formed"
+      },
+      {
+       "id": "c",
+       "text": "Visit a glacier"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Choose a landform and explain how it formed.",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ielts-l4-03",
+   "taskType": "ielts_part_four",
+   "title": "The cost of fast fashion",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good morning. Today we're going to examine the textile industry, and in particular what is known as fast fashion: the practice of producing large quantities of cheap clothes that follow trends closely and are replaced several times a year.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "The numbers help to explain why the subject has attracted so much attention. Global clothing production has roughly doubled in the last twenty years, while the average number of times a garment is worn has fallen. In some countries, a garment may be worn only seven or eight times before it is thrown away.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "What are the effects? Let's begin with water. Producing cotton requires large amounts of water, and dyeing fabrics uses even more. In regions where textile factories are concentrated, untreated waste water has contaminated rivers, damaging both wildlife and the health of people living nearby.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Next, carbon emissions. The industry accounts for a significant share of global emissions, mostly in the energy used to make and transport the clothes. Because so many garments are made from synthetic fibres, which come from oil, the figure is higher than for cotton alone.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Then there is waste. Much of what is discarded goes to landfill or is burned. Recycling is difficult because most garments are made from mixed fibres, such as cotton blended with polyester, and technology to separate them is still at an early stage. Charity shops cannot absorb the volume, and much of the surplus is exported to countries that lack the capacity to deal with it.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "What can be done? Some companies have begun to offer repair services or to resell used clothes. Governments are considering laws that would require producers to pay for the disposal of what they sell. Consumers can help by buying fewer, better-made items, though research suggests that shoppers who say they care about the environment do not always behave accordingly.",
+     "speaker": "Lecturer"
+    },
+    {
+     "text": "Your assignment for next week is to choose one fashion brand and assess how far its public claims about sustainability are supported by evidence. I'll give you a list of suitable sources after the lecture.",
+     "speaker": "Lecturer"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ielts-l4-03-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Fast fashion produces cheap clothes that follow ___ closely.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "trends",
+        "trend"
+       ]
+      ]
+     },
+     "explanation": "Cheap clothes that follow trends closely.",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ielts-l4-03-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Global clothing production has roughly ___ in the last twenty years.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "doubled"
+       ]
+      ]
+     },
+     "explanation": "It has roughly doubled.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-03-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How often is a garment worn in some countries before it is thrown away?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Seven or eight times"
+      },
+      {
+       "id": "b",
+       "text": "About fifty times"
+      },
+      {
+       "id": "c",
+       "text": "Once"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Only seven or eight times.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ielts-l4-03-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What problem does the lecturer describe about waste water?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is too expensive to treat"
+      },
+      {
+       "id": "b",
+       "text": "It has contaminated rivers"
+      },
+      {
+       "id": "c",
+       "text": "It is used for cotton"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Untreated waste water has contaminated rivers.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ielts-l4-03-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Synthetic fibres come from ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "oil"
+       ]
+      ]
+     },
+     "explanation": "They come from oil.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "ielts-l4-03-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why is recycling clothes difficult?",
+     "options": [
+      {
+       "id": "a",
+       "text": "There are no recycling centres"
+      },
+      {
+       "id": "b",
+       "text": "Garments are made from mixed fibres"
+      },
+      {
+       "id": "c",
+       "text": "Clothes are too small"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Most garments are made from mixed fibres that are hard to separate.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-03-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Much of the surplus is exported to countries that lack the ___ to deal with it.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "capacity"
+       ]
+      ]
+     },
+     "explanation": "Lack the capacity to deal with it.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ielts-l4-03-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What are governments considering?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Banning cotton"
+      },
+      {
+       "id": "b",
+       "text": "Making producers pay for disposal"
+      },
+      {
+       "id": "c",
+       "text": "Closing charity shops"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Laws requiring producers to pay for disposal.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l4-03-9",
+     "engine": "FILL_BLANKS",
+     "prompt": "Consumers can help by buying fewer, ___ items.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "better-made",
+        "better made"
+       ]
+      ]
+     },
+     "explanation": "Fewer, better-made items.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "ielts-l4-03-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the assignment?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Design a new garment"
+      },
+      {
+       "id": "b",
+       "text": "Assess a brand's claims about sustainability"
+      },
+      {
+       "id": "c",
+       "text": "Visit a factory"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Assess how far one brand's sustainability claims are supported by evidence.",
      "evidenceLines": [
       6,
       6
