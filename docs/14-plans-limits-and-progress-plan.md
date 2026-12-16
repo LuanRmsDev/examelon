@@ -72,7 +72,7 @@ New feature packages in `server/`, layered as in `server/CLAUDE.md`:
 | --- | --- |
 | `plan/` | `GET /v1/me/plan` returns plan, limits, today's usage and whether the placement test is done. `PlanService` decides "premium now?" from the subscription row. A manual grant (admin) and a store or card subscription both write the same row. |
 | `limits/` | `UsageService.consume(user, metric)`: one atomic statement, `INSERT … ON CONFLICT DO UPDATE SET count = count + 1 WHERE count < :limit RETURNING count`, so two parallel requests cannot pass the cap. Metrics: `test_started`, `practice_started` (the free cap of 30), `speech_attempt` (counted but not capped for now, ready for a premium speech cap or for rewarded-ad credits). Over the cap: `429` with `{error: "limit_reached", metric, resetsAt}`. |
-| `results/` | `test_result` and `level_snapshot`, written when a test is submitted. `LevelEstimator` is pure Kotlin in `shared/` (rules of `docs/05`: CEFR bands, provisional status, hysteresis), unit tested. |
+| `results/` | `test_result` and `level_snapshot`, written when a test is submitted. `LevelEstimator` is pure Kotlin in `shared/` (rules of `docs/05`: CEFR bands, provisional status; the level of a skill is averaged over the newest placement test and the newest test of each exam, in `ResultsService`), unit tested. |
 | `placement/` | Builds a placement session from existing content and engines, scores it, calls `results/`. |
 | `billing/` | Webhooks from the payment provider (public routes, signature verified), writes `subscription`. |
 

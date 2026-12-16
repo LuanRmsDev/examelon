@@ -391,11 +391,12 @@ class MockTestService(
             val taskLabel = section.tasks.firstOrNull { def.sources[it.type]?.let { s -> stored.skill in s.skills && stored.topic in s.topics } == true }?.label.orEmpty()
             PlacementPart(section.skill, view.copy(items = view.items.filter { it.id in part.itemIds }), taskLabel)
         }
+        val interviewText = speaking?.promptsByIds(state.speaking.filter { it.kind == INTERVIEW }.map { it.ref })?.associate { it.id to it.text }.orEmpty()
         val items = state.speaking.mapIndexed { i, slot ->
             if (slot.kind == REPEAT) {
                 val clip = clips?.get(slot.ref)
                 MockSpeakingItem(i, REPEAT, null, clips?.let { it.audioUrl(slot.ref) ?: "/v1/listen-repeat/clips/${slot.ref}/audio" }, clip?.durationMs ?: 0, REPEAT_SECONDS)
-            } else MockSpeakingItem(i, INTERVIEW, speaking?.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0)?.prompts?.firstOrNull { it.id == slot.ref }?.text, seconds = INTERVIEW_SECONDS)
+            } else MockSpeakingItem(i, INTERVIEW, interviewText[slot.ref], seconds = INTERVIEW_SECONDS)
         }
         val left = Duration.between(clock.instant(), Instant.parse(state.endsAt)).seconds.toInt().coerceAtLeast(0)
         return MockSectionStart(index, state.stage, if (section.adaptive) 2 else 1, state.startedAt!!, state.endsAt!!, parts, items, left)

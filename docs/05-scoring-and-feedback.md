@@ -72,7 +72,7 @@ Extra conditions:
 | Rule | Detail |
 | --- | --- |
 | Per-skill level | From the skill ability estimate (internal 0–100) mapped to CEFR bands. |
-| Stability | A level only goes up or down after the change holds over several recent attempts (hysteresis), so it does not flip back and forth after one good or bad exercise. |
+| Stability | The level of each skill is the average of its score in the newest placement test and the newest mock test of each exam (decided 2026-12-15, replacing a rule that moved a level one step per test). A new sitting replaces the older one of the same test, so one exercise never moves it and a retake shows at once. Practice does not change it. |
 | Progress to next level | A bar from the lower edge of the current band to the next band. |
 | Confidence | Low, medium or high, based on the amount, spread and recency of data. |
 | History | Every level change is saved with its date (PRG-13). |

@@ -61,15 +61,4 @@ object LevelEstimator {
         val score = counted.values.map { it.score }.average().toInt()
         return SkillEstimate(score, Cefr.from(score))
     }
-
-    /**
-     * What a new test does to a level the learner already had. The first test sets the level as it is. After that a level moves
-     * at most one CEFR step per test, so one lucky or unlucky sitting cannot swing it far (a light form of the hysteresis in `docs/05`).
-     */
-    fun settle(previous: Cefr?, measured: Cefr): Cefr = when {
-        previous == null -> measured
-        measured > previous -> previous.next ?: previous
-        measured < previous -> previous.previous ?: previous
-        else -> previous
-    }
 }

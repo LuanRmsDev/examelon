@@ -96,13 +96,4 @@ class LevelEstimatorTest {
         assertEquals(40, LevelEstimator.overall(six)!!.score)
         assertNull(LevelEstimator.overall(emptyMap()))
     }
-
-    @Test
-    fun aLevelMovesAtMostOneStepPerTest() {
-        assertEquals(Cefr.C1, LevelEstimator.settle(null, Cefr.C1))
-        assertEquals(Cefr.B2, LevelEstimator.settle(Cefr.B1, Cefr.C1))
-        assertEquals(Cefr.B1, LevelEstimator.settle(Cefr.B2, Cefr.A2))
-        assertEquals(Cefr.B1, LevelEstimator.settle(Cefr.B1, Cefr.B1))
-        assertEquals(Cefr.C2, LevelEstimator.settle(Cefr.C2, Cefr.C2))
-    }
 }

@@ -6,6 +6,7 @@ import app.examelon.server.data.jdbc.JdbcListeningRepository
 import app.examelon.server.data.jdbc.JdbcMockRepository
 import app.examelon.server.data.jdbc.JdbcPlanRepository
 import app.examelon.server.data.jdbc.JdbcResultsRepository
+import app.examelon.server.data.jdbc.JdbcSpeakingRepository
 import app.examelon.server.domain.exercises.ExerciseBundle
 import app.examelon.server.domain.exercises.ExerciseService
 import app.examelon.server.domain.exercises.StoredSet
@@ -14,14 +15,18 @@ import app.examelon.server.domain.mock.MockTestService
 import app.examelon.server.domain.mock.ielts.IeltsMock
 import app.examelon.server.domain.plan.PlanService
 import app.examelon.server.domain.results.ResultsService
+import app.examelon.server.domain.speaking.SpeakingService
+import app.examelon.server.domain.speaking.StoredPrompt
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.MockSectionStart
 import app.examelon.shared.api.MockSubmit
 import app.examelon.shared.api.PlacementAnswer
+import app.examelon.shared.api.SpeakingTask
 import java.io.File
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.Semaphore
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -49,10 +54,10 @@ class IeltsMockTest {
         bundle.storedQuestions().forEach(listeningRepo::saveQuestion)
     }
 
-    private fun service(partial: Boolean) = MockTestService(
+    private fun service(partial: Boolean, speaking: SpeakingService? = null) = MockTestService(
         exerciseRepo, ExerciseService(exerciseRepo, audioUrlOf = { "/audio/$it" }), listOf(IeltsMock), JdbcMockRepository(db),
         ResultsService(JdbcResultsRepository(db), { clock.instant() }), PlanService(JdbcPlanRepository(db), clock), null, clock, Random(5), { "ielts-${ids++}" },
-        allowPartial = partial, listening = listeningRepo, cdnBaseUrl = "https://cdn.test",
+        allowPartial = partial, listening = listeningRepo, cdnBaseUrl = "https://cdn.test", speaking = speaking,
     )
 
     private fun byTask(start: MockSectionStart) = start.parts.groupBy { it.task }.mapValues { (_, parts) -> parts.sumOf { it.set.items.size } }
@@ -92,6 +97,25 @@ class IeltsMockTest {
 
             val writing = s.startSection("u1", session.id, 2)
             assertEquals(mapOf("Task 1: Describe data" to 1, "Task 2: Essay" to 1), byTask(writing))
+        }
+    }
+
+    @Test
+    fun everyInterviewQuestionIsShownEvenWhenThereAreMorePromptsThanOnePage() {
+        kotlinx.coroutines.runBlocking {
+            load()
+            val prompts = JdbcSpeakingRepository(db)
+            // More than one page of prompts (a page is 50): the questions chosen must all come back with their text.
+            repeat(150) { n ->
+                prompts.savePrompt(StoredPrompt("iv-$n", SpeakingTask.INTERVIEW, "Question $n", "Interview question number $n?", listOf("A1", "A2", "B1", "B2", "C1")[n % 5], listOf("ielts_academic"), 0, 30, "published"))
+            }
+            val s = service(partial = true, speaking = SpeakingService(prompts, null, Semaphore(1)))
+            val session = s.start("u1", "ielts_academic")
+            for (i in 0..2) { s.startSection("u1", session.id, i); s.submit("u1", session.id, i, MockSubmit(emptyList())) }
+            val speaking = s.startSection("u1", session.id, 3)
+            assertEquals(8, speaking.speaking.size)
+            assertTrue(speaking.speaking.all { !it.prompt.isNullOrBlank() }, "a question came without its text: ${speaking.speaking.map { it.prompt }}")
+            assertEquals(8, speaking.speaking.mapNotNull { it.prompt }.toSet().size, "the same question was used twice")
         }
     }
 

@@ -81,16 +81,33 @@ class ResultsTest {
         assertEquals(null to null, results.single { it.kind == TestKinds.PLACEMENT }.let { it.exam to it.examScore })
     }
 
+    private fun level(skill: String = "reading") = service.progress("u1").current!!.skills.single { it.skill == skill }.cefr
+
     @Test
-    fun aLaterTestMovesALevelByOneStepAtMost() {
+    fun theLevelIsTheAverageOfTheLastPlacementTestAndTheLastTestOfEachExam() {
         service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2
-        clock = clock.plusSeconds(86_400)
-        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 4), 0) // measures C1
-        val progress = service.progress("u1")
-        assertEquals("B1", progress.current!!.skills.single { it.skill == "reading" }.cefr, "A2 to C1 is capped to one step")
-        assertEquals(2, progress.history.size)
-        assertEquals(2, progress.results.size)
-        assertEquals("C1", progress.results.first().skills.single().cefr, "the result itself is what was measured")
+        assertEquals("A2", level())
+        clock = clock.plusSeconds(60)
+        service.record("u1", TestKinds.MOCK, ladder("reading" to 4), 0, exam = "toefl_ibt") // C1
+        val two = service.progress("u1").current!!.skills.single { it.skill == "reading" }
+        assertTrue(two.cefr in setOf("B1", "B2"), "a placement at A2 and a TOEFL test at C1 average in between: ${two.cefr}")
+        clock = clock.plusSeconds(60)
+        service.record("u1", TestKinds.MOCK, ladder("reading" to 4), 0, exam = "ielts_academic") // C1
+        val three = service.progress("u1").current!!.skills.single { it.skill == "reading" }
+        assertTrue(three.score > two.score, "a second exam at C1 raises the average")
+        assertEquals(3, service.progress("u1").results.size)
+    }
+
+    @Test
+    fun anOlderSittingOfTheSameTestNoLongerCounts() {
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2
+        clock = clock.plusSeconds(60)
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 4), 0) // C1, replaces the first
+        assertEquals("C1", level(), "only the newest placement test counts, so a big improvement shows at once")
+        clock = clock.plusSeconds(60)
+        service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2 again
+        assertEquals("A2", level(), "and so does a drop")
+        assertEquals(3, service.progress("u1").history.size)
     }
 
     @Test

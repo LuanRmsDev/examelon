@@ -55,7 +55,8 @@ class MockViewModel(
             MockIntent.Next -> _state.update { if (it.step == MockStep.PLAYING && !it.isLastQuestion) it.copy(position = it.position + 1) else it }
             is MockIntent.Played -> _state.update { it.copy(played = it.played + intent.url) }
             is MockIntent.Speak -> speak(intent.index, intent.wav)
-            MockIntent.FinishStage, MockIntent.TimeUp -> submit()
+            MockIntent.FinishStage -> if (!_state.value.sending) submit()
+            MockIntent.TimeUp -> submit()
             MockIntent.SkipSection -> if (_state.value.step == MockStep.SUBMIT_FAILED || _state.value.step == MockStep.OPEN_FAILED) moveOn()
         }
     }

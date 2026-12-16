@@ -52,22 +52,28 @@ class ResultsService(
             exam = exam, examScore = examScore(measured),
         )
         repository.saveResult(userId, result, at)
-        updateLevels(userId, measured, at)
+        updateLevels(userId, at)
         return result
     }
 
-    /** The newest level of each skill: what the last snapshot said, moved at most one step for each skill the new test measured. */
-    private fun updateLevels(userId: String, measured: Map<String, SkillEstimate>, at: Instant) {
+    /**
+     * The learner's level of each skill: the average of that skill's score in the newest placement test and in the newest mock test of
+     * each exam (an older sitting of the same test no longer counts). A skill none of those measured keeps the level of the last snapshot.
+     */
+    private fun updateLevels(userId: String, at: Instant) {
         val before = repository.latestSnapshot(userId)
         val previous = before?.skills.orEmpty().associateBy { it.skill }
-        val settled = LinkedHashMap<String, SkillEstimate>()
+        // Newest first, so the first of each kind is its latest sitting.
+        val latest = repository.results(userId, MAX_RESULTS).distinctBy { it.kind to it.exam }
+        val scores = latest.flatMap { it.skills }.groupBy({ it.skill }, { it.score })
         // "speaking" was one skill before the tests measured fluency and pronunciation instead: it stops counting once they do.
-        val splitSpeaking = "fluency" in measured || "pronunciation" in measured
+        val splitSpeaking = "fluency" in scores || "pronunciation" in scores
+        val settled = LinkedHashMap<String, SkillEstimate>()
         previous.values.filterNot { it.skill == "speaking" && splitSpeaking }.forEach { settled[it.skill] = SkillEstimate(it.score, Cefr.fromCode(it.cefr) ?: Cefr.from(it.score)) }
-        for ((skill, m) in measured) {
-            val old = previous[skill]?.let { Cefr.fromCode(it.cefr) }
-            val cefr = LevelEstimator.settle(old, m.cefr)
-            settled[skill] = SkillEstimate(if (cefr == m.cefr) m.score else if (cefr < m.cefr) cefr.endExclusive - 1 else cefr.start, cefr)
+        for ((skill, list) in scores) {
+            if (skill == "speaking" && splitSpeaking) continue
+            val score = list.average().toInt()
+            settled[skill] = SkillEstimate(score, Cefr.from(score))
         }
         val overall = LevelEstimator.overall(settled) ?: return
         val unchanged = before != null && before.overall.cefr == overall.cefr.name &&
