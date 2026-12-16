@@ -1,0 +1,777 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r2-02",
+   "skill": "reading",
+   "title": "From Ethiopia to the coffeehouse",
+   "topic": "ielts_passage_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "From Ethiopia to the coffeehouse\n\nFew drinks have a history as full of stories as coffee. According to one famous legend, a goatherd in the highlands of Ethiopia noticed that his animals became lively after eating the red berries of a certain bush, and he took some to a local monastery, where the monks used them to stay awake during long prayers. Historians doubt the details, but they agree that the coffee plant is native to the Ethiopian highlands, and that the habit of drinking it first became widespread across the Red Sea, in Yemen, by the fifteenth century.\n\nIn Yemen the drink was valued by religious communities, whose members used it to stay alert during devotions at night. From there it travelled to the great cities of the Muslim world, and it was in these cities that the first coffeehouses appeared. They were more than places to drink. People went to them to play chess, listen to music, hear poetry and discuss the news, and in Cairo and Istanbul they became so popular that authorities sometimes viewed them with suspicion, fearing that critics of the government might gather there. On more than one occasion they were briefly closed, though never for long.\n\nCoffee reached Europe through trade in the seventeenth century, carried by merchants from Venice and other ports that traded with the Ottoman Empire. At first it was regarded with caution. Some clergymen condemned it as a foreign drink, and there is a well-known story that a pope who tasted it found it so delicious that he approved it for Christians. Whatever the truth of the story, the drink spread quickly, and coffeehouses opened in Venice, Oxford, London and Paris within a few decades.\n\nIn England the coffeehouse took on a character of its own. For the price of a penny, a customer could buy a cup and spend the day reading newspapers and joining conversations with strangers, and the houses came to be known as penny universities. Different houses attracted different groups: merchants and ship owners met in one, writers and scientists in another. A number of enterprises that later became famous, among them an insurance market and a stock exchange, grew from groups of men who gathered regularly in a particular coffeehouse to do business.\n\nNot everyone welcomed this. A petition by women in the 1670s complained that coffee made men idle and talkative, and the king briefly tried to shut the houses down, only to cancel the order after a public outcry. The episode shows how quickly the coffeehouse had become part of daily life, and how difficult it was for authorities to control a place where people exchanged opinions freely.\n\nThe supply of coffee changed as demand grew. For two centuries almost all of it had come from Yemen, and the Arabian port of Mocha gave its name to a type of bean. European powers, eager to avoid paying high prices, began to grow the plant in their own colonies. By the eighteenth century, large plantations in the Caribbean, South America and the East Indies were supplying the market, and the labour on many of them was provided by enslaved people. The drink that had begun as a stimulant for monks was now the product of a worldwide system of trade and, for those who worked on the plantations, of great suffering.\n\nToday coffee is one of the most widely traded products in the world, and its story continues to raise questions. Many of the farms that grow it are small, and the prices that farmers receive can change sharply from one year to the next. Certification schemes try to guarantee fair payment, although critics say that they do not always reach the poorest growers. The coffeehouse, meanwhile, has returned in a new form, as the place where many people now work, study and meet, much as their predecessors did in Cairo and London centuries ago.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q14",
+     "engine": "FILL_BLANKS",
+     "prompt": "Historians agree that the coffee plant is native to the Ethiopian ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "highlands"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 1: native to the Ethiopian highlands."
+    },
+    {
+     "id": "q15",
+     "engine": "FILL_BLANKS",
+     "prompt": "Coffee reached Europe in the ___ century through trade.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "seventeenth",
+        "17th"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 3: in the seventeenth century."
+    },
+    {
+     "id": "q16",
+     "engine": "FILL_BLANKS",
+     "prompt": "English coffeehouses came to be known as penny ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "universities"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 4: penny universities."
+    },
+    {
+     "id": "q17",
+     "engine": "FILL_BLANKS",
+     "prompt": "The Arabian port of ___ gave its name to a type of bean.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Mocha"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: the port of Mocha."
+    },
+    {
+     "id": "q18",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Coffeehouses first appeared in the cities of the Muslim world.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: the first coffeehouses appeared in these cities."
+    },
+    {
+     "id": "q19",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The authorities in Cairo and Istanbul permanently banned coffeehouses.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: they were briefly closed, though never for long."
+    },
+    {
+     "id": "q20",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "A pope refused to allow Christians to drink coffee.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: the story says a pope approved it."
+    },
+    {
+     "id": "q21",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The king's attempt to close the coffeehouses in the 1670s was cancelled.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: the order was cancelled after a public outcry."
+    },
+    {
+     "id": "q22",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Most coffee in the eighteenth century still came from Yemen.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 6: by then large plantations elsewhere were supplying the market."
+    },
+    {
+     "id": "q23",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Fair-trade schemes now reach every coffee grower.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 7: critics say they do not always reach the poorest growers."
+    },
+    {
+     "id": "q24",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did some authorities distrust coffeehouses?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They sold alcohol."
+      },
+      {
+       "id": "b",
+       "text": "They feared critics of the government might meet there."
+      },
+      {
+       "id": "c",
+       "text": "They were noisy at night."
+      },
+      {
+       "id": "d",
+       "text": "They took customers from markets."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: critics of the government might gather there."
+    },
+    {
+     "id": "q25",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the point of the example of insurance and stock markets?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Business was sometimes done in coffeehouses."
+      },
+      {
+       "id": "b",
+       "text": "Coffee prices rose after 1700."
+      },
+      {
+       "id": "c",
+       "text": "Merchants disliked tea."
+      },
+      {
+       "id": "d",
+       "text": "Coffeehouses were run by banks."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: enterprises grew from groups who gathered in a particular coffeehouse to do business."
+    },
+    {
+     "id": "q26",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's main purpose in the last paragraph?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To argue that coffee should be banned"
+      },
+      {
+       "id": "b",
+       "text": "To show that the story of coffee still raises questions today"
+      },
+      {
+       "id": "c",
+       "text": "To describe how coffee is prepared"
+      },
+      {
+       "id": "d",
+       "text": "To compare coffeehouses with libraries"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The paragraph links the story to present questions about trade, prices and fairness."
+    }
+   ]
+  },
+  {
+   "id": "ielts-r2-03",
+   "skill": "reading",
+   "title": "Printing and the spread of ideas",
+   "topic": "ielts_passage_2",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "Printing and the spread of ideas\n\nBefore the middle of the fifteenth century, every book in Europe was copied by hand. A skilled scribe might spend months on a single volume, and the cost put books beyond the reach of nearly everyone except the Church, the universities and the very rich. A monastery with a hundred books possessed an exceptional library. The arrival of the printing press, usually dated to the work of Johannes Gutenberg in the German city of Mainz around 1450, changed this within a single lifetime.\n\nGutenberg did not invent printing as such. Printing from carved wooden blocks had been used in East Asia for centuries, and movable type, made of clay and later of metal, had been developed there before it appeared in Europe. What Gutenberg and his workers contributed was a combination of improvements: a metal alloy that could be cast into small, uniform letters, an oil-based ink that stuck to metal, and a press adapted from the kind used to crush grapes and olives. Together these made it possible to produce many identical pages quickly.\n\nThe effect on the number of books was dramatic. Historians estimate that in the fifty years after Gutenberg's first Bible, more books were produced in Europe than had been copied by hand in the previous thousand. Printing shops opened in hundreds of towns, and the price of a book fell steadily. Many of the earliest printers were businessmen as much as scholars, and they chose what to print according to what would sell. Religious texts were common, but so were calendars, almanacs, grammars and practical guides to law and medicine.\n\nPrinting also changed how knowledge was kept. A copied manuscript inevitably contained small errors, and each new copy added more. Printed pages, by contrast, were identical, so that scholars in different countries could refer to the same page of the same edition. Maps, diagrams and tables could be reproduced exactly, which was valuable to astronomers, doctors and navigators. Over time, readers came to expect an index, a title page and numbered pages, features that are so familiar today that it is easy to forget they had to be invented.\n\nThe press was soon at the centre of political and religious conflict. In 1517 the German monk Martin Luther published criticisms of certain practices of the Church. Within a few weeks, copies were circulating through the country, and printers in other cities reproduced them without waiting for his permission. Luther was quick to see the possibilities, and he wrote in German rather than Latin so that ordinary people could read his pamphlets. Historians still debate how far the Reformation depended on printing, but few deny that it spread much faster because of it.\n\nRulers and church authorities responded with attempts at control. Lists of forbidden books were published, printers were required to obtain licences, and in some places those who printed forbidden material were punished severely. The measures slowed the circulation of unwelcome ideas but could not stop it. A text banned in one city could be printed in another and carried across the border, and the sheer number of printers made complete control impossible.\n\nThe consequences extended far beyond religion. A growing readership encouraged writers to use their own languages, which helped to fix standard forms of spelling and grammar. Scientists could now publish their results and have them read, criticised and repeated by others, a habit that is still the basis of research. Literacy increased gradually, since there were now more reasons to learn to read. None of this happened overnight, and for many generations most people remained unable to read. But the printed page had begun to turn knowledge from a possession of the few into a shared resource, a change whose effects are still being felt.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q14",
+     "engine": "FILL_BLANKS",
+     "prompt": "Before about 1450, every book in Europe was copied by ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "hand"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 1: copied by hand."
+    },
+    {
+     "id": "q15",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gutenberg used an oil-based ___ that stuck to metal.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "ink"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: an oil-based ink."
+    },
+    {
+     "id": "q16",
+     "engine": "FILL_BLANKS",
+     "prompt": "The press was adapted from the kind used to crush grapes and ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "olives"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: grapes and olives."
+    },
+    {
+     "id": "q17",
+     "engine": "FILL_BLANKS",
+     "prompt": "Luther wrote in German rather than ___ so that ordinary people could read his pamphlets.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "Latin"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: German rather than Latin."
+    },
+    {
+     "id": "q18",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Gutenberg was the first person in the world to use movable type.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: movable type had been developed in East Asia before it appeared in Europe."
+    },
+    {
+     "id": "q19",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Most of the earliest printed books were religious texts only.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: religious texts were common, but so were calendars, almanacs, grammars and guides."
+    },
+    {
+     "id": "q20",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Printed pages made it possible for scholars to refer to the same page of the same edition.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: printed pages were identical."
+    },
+    {
+     "id": "q21",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Luther gave permission to the printers who reproduced his criticisms.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: printers reproduced them without waiting for his permission."
+    },
+    {
+     "id": "q22",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Attempts to control printing completely failed.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 6: the measures slowed circulation but could not stop it."
+    },
+    {
+     "id": "q23",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The number of readers rose quickly to include most of the population.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "The last paragraph: for many generations most people remained unable to read."
+    },
+    {
+     "id": "q24",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did Gutenberg and his workers contribute to printing?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The idea of printing from wooden blocks"
+      },
+      {
+       "id": "b",
+       "text": "A combination of improvements that made printing practical"
+      },
+      {
+       "id": "c",
+       "text": "The first use of clay type"
+      },
+      {
+       "id": "d",
+       "text": "A new language for books"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: a combination of improvements."
+    },
+    {
+     "id": "q25",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did printers publish practical guides and almanacs?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The Church demanded them."
+      },
+      {
+       "id": "b",
+       "text": "They expected them to sell."
+      },
+      {
+       "id": "c",
+       "text": "Governments paid for them."
+      },
+      {
+       "id": "d",
+       "text": "Scholars wrote them for free."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: they chose what to print according to what would sell."
+    },
+    {
+     "id": "q26",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer say about the Reformation?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It would have happened at the same speed without printing."
+      },
+      {
+       "id": "b",
+       "text": "Historians disagree about how much it depended on printing."
+      },
+      {
+       "id": "c",
+       "text": "It was caused by the invention of the press."
+      },
+      {
+       "id": "d",
+       "text": "It was stopped by licensing laws."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: historians still debate how far it depended on printing, but few deny it spread faster."
+    }
+   ]
+  }
+ ]
+}

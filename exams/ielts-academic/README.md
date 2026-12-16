@@ -1,6 +1,6 @@
 # IELTS Academic
 
-Code `ielts_academic`. Status: **first version, 2026-12-15.** The mock test is built (profile, band estimate, definition, a first set of content) and passes the content gates; it needs the content loaded in production before it is offered, and it needs much more content before a second test stops repeating the first. Official sources: the British Council, IDP and Cambridge pages on the test format, and the IELTS organisation's "IELTS and the CEFR" page; `docs/02-exams-reference.md` lists them.
+Code `ielts_academic`. Status: **first version, 2026-12-15; content grown to three per part the same day.** The mock test is built (profile, band estimate, definition, content) and passes the content gates; it needs the content loaded in production before it is offered, and it needs more content before repeats stop being noticeable. Official sources: the British Council, IDP and Cambridge pages on the test format, and the IELTS organisation's "IELTS and the CEFR" page; `docs/02-exams-reference.md` lists them.
 
 ## The real exam, as modelled
 
@@ -21,8 +21,8 @@ Defined in `server/domain/.../mock/ielts/IeltsMock.kt` (`sources`). All of it is
 
 | Part | Source | Content |
 | --- | --- | --- |
-| Listening 1 to 4 | recordings of task types `ielts_part_one`, `_two`, `_three`, `_four` (the task type allows no digits) | `content/listening/listening.json`: one recording per part, 10 questions each (gap fill and multiple choice) |
-| Reading, passages 1 to 3 | reading sets of topics `ielts_passage_1`, `_2`, `_3` | `content/exercises/reading-ielts-passage-N.json`: one passage each (630 to 720 words), 13, 13 and 14 questions (true / false / not given, sentence completion, multiple choice) |
+| Listening 1 to 4 | recordings of task types `ielts_part_one`, `_two`, `_three`, `_four` (the task type allows no digits) | `content/listening/listening.json`: three recordings per part (ids `ielts-lN-01` to `-03`), 10 questions each (gap fill and multiple choice) |
+| Reading, passages 1 to 3 | reading sets of topics `ielts_passage_1`, `_2`, `_3` | `content/exercises/reading-ielts-passage-N.json` and `-N-more.json`: three passages per slot (630 to 720 words), 13, 13 and 14 questions each (true / false / not given, sentence completion, multiple choice) |
 | Writing Task 1 | writing sets of topic `ielts_task_1` | `content/exercises/writing-ielts-task-1.json`: 3 tables to describe, each with a model answer |
 | Writing Task 2 | writing sets of topic `ielts_task_2` | `content/exercises/writing-ielts-task-2.json`: 4 essay questions (opinion, discussion, problem and solution, two-part), each with a model answer |
 | Speaking | the shared interview prompts (`speak_interview`, 8 questions) | shared `content/speaking`; nothing specific to this exam yet |
@@ -31,8 +31,8 @@ Defined in `server/domain/.../mock/ielts/IeltsMock.kt` (`sources`). All of it is
 
 ## Known gaps against the real exam
 
-- **The pool is one set per part.** Every test is the same three passages and four recordings. Each reading passage and recording type needs at least five to ten more before a second test feels new. This is the biggest gap.
-- **Passages and recordings are shorter than the real ones.** Passages run 630 to 720 words (the real ones 700 to 900); recordings run about 2 to 3 minutes (the real ones 5 to 8). The listening scripts have two voices at most (the real Part 3 can have four).
+- **The pool is three per part.** A test draws one passage per reading slot and one recording per listening part, so a learner sees repeats by the fourth or fifth test. Each part needs five to ten more. This is still the biggest gap.
+- **Passages and recordings are shorter than the real ones.** Passages run 630 to 720 words (the real ones 700 to 900); recordings run about 2 to 3 minutes (the longest, the lectures, about 3) (the real ones 5 to 8). The listening scripts have two voices at most (the real Part 3 can have four).
 - **Question types.** Reading and Listening use gap fill, true / false / not given and multiple choice. Matching headings, matching information, diagram labelling and map questions are not there yet (the matching engine exists; the content does not).
 - **Speaking is not the real structure.** The real test has three parts (interview, a one-minute talk on a cue card after a minute's preparation, a discussion), with a live examiner. Here the section is eight interview questions, recorded and marked by software. A cue-card task (the `cue_card` speaking task exists) needs a preparation timer in the mock flow.
 - **Writing Task 1 has tables only.** The real task also shows line and bar graphs, pie charts, maps and processes, which need pictures; exercise sets cannot carry an image yet (listening recordings can). Task 2 is meant to count for twice as much as Task 1, and the estimate does not weigh them differently.

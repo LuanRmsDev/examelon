@@ -1,0 +1,780 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r1-02",
+   "skill": "reading",
+   "title": "The library reinvented",
+   "topic": "ielts_passage_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "The library reinvented\n\nFor much of the twentieth century, a public library was a quiet building with a simple purpose: it lent books. Readers took them home, brought them back, and the librarian's main task was to keep order on the shelves. Today, in many towns, the same building is likely to contain a café, a room for children's stories, a workshop with a 3D printer and a hall where local groups hold meetings. Some people see this as a loss of purpose. Most librarians see it as the way libraries survive.\n\nThe change began with a problem of numbers. As more books and newspapers became available online, borrowing in many countries fell year after year, and councils asked why they should pay for buildings that fewer people used. Librarians answered by asking a different question: not how many books were lent, but what people needed that a library could offer. The replies were varied. Some people needed free access to a computer and an internet connection, to apply for jobs or fill in official forms. Others wanted a warm, safe place to study, or a place to meet neighbours without having to buy a drink. Many parents wanted somewhere to take their children on a wet afternoon.\n\nLibraries have responded in practical ways. Opening hours have been extended into the evening and weekends, since working people could not visit during the day. Some branches now offer language classes, help with writing a CV, and advice sessions on tax or housing. Others lend things that have nothing to do with reading: tools, musical instruments, seeds for the garden, and even fishing rods. In one northern city, a new central library was designed with moving shelves so that the floor can be cleared for concerts within an hour.\n\nTechnology has been used to make the most of limited space. Readers can reserve books online and collect them from a machine, which leaves the staff free to help visitors who need more than a book. Digital collections are also growing: a member can download an audiobook or a magazine without leaving home. Librarians point out that this has not replaced the building. Surveys in several countries have found that people who borrow digital titles are also among the most frequent visitors to the physical branch.\n\nCritics worry about what is being given up. Some authors fear that the emphasis on events and equipment will take money away from buying books, particularly those from small publishers that have a limited audience. Others argue that libraries have always been places for quiet thought, and that a building full of activity is a difficult place to concentrate. Librarians do not dismiss these concerns. Many have set aside separate quiet floors, and a growing number guarantee that the money spent on books will not fall below a fixed level.\n\nThere is also a question of who benefits. Research suggests that the people who gain most from the new services are those with the fewest alternatives: older people living alone, newcomers to a country, and families without a computer at home. For these groups the library is not a pleasant extra but a main route to information and to other people. When councils close branches to save money, the savings are often small compared with the damage done to the communities that depended on them.\n\nIt would be wrong to pretend that every reinvented library is a success. Some have spent heavily on equipment that few people use, and others have confused novelty with value. The most successful, according to those who study them, begin by listening to the neighbourhood and then add services slowly, keeping those that are used and dropping those that are not. The book remains at the centre of the library's purpose. What has changed is the recognition that a book is only one of the ways in which a community shares knowledge.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Borrowing in many countries fell as more material became available online.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: borrowing fell year after year as more books and newspapers became available online."
+    },
+    {
+     "id": "q2",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Some libraries lend tools and musical instruments.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: some branches lend tools, instruments, seeds and even fishing rods."
+    },
+    {
+     "id": "q3",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The new central library in the northern city was cheaper than a traditional building.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3 describes its moving shelves but gives no information about its cost."
+    },
+    {
+     "id": "q4",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "People who borrow digital titles rarely visit the physical branch.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: surveys found they are among the most frequent visitors."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "All librarians believe that events and equipment should come before books.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: many librarians share concerns and have set aside quiet floors or guaranteed book spending."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Many branches have extended their opening ___ into the evening and weekends.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "hours"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 3: opening hours have been extended."
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Readers can reserve books online and collect them from a ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "machine"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 4: collect them from a machine."
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some authors fear that money will be taken away from buying books from small ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "publishers"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: books from small publishers."
+    },
+    {
+     "id": "q9",
+     "engine": "FILL_BLANKS",
+     "prompt": "The people who gain most from the new services are those with the fewest ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "alternatives"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: those with the fewest alternatives."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What was the librarians' response to falling numbers of loans?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They stopped buying new books."
+      },
+      {
+       "id": "b",
+       "text": "They asked what people needed that a library could offer."
+      },
+      {
+       "id": "c",
+       "text": "They moved most of the collection online."
+      },
+      {
+       "id": "d",
+       "text": "They raised the price of membership."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: they asked a different question about what people needed."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do some critics fear about the new libraries?",
+     "options": [
+      {
+       "id": "a",
+       "text": "That too few people will visit them"
+      },
+      {
+       "id": "b",
+       "text": "That quiet places for thought will be harder to find"
+      },
+      {
+       "id": "c",
+       "text": "That the staff will lose their jobs"
+      },
+      {
+       "id": "d",
+       "text": "That the buildings will become too small"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: libraries have been places for quiet thought, and a busy building is difficult to concentrate in."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer say about closing branches to save money?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is the best way to protect the books."
+      },
+      {
+       "id": "b",
+       "text": "The savings may be small compared with the harm to communities."
+      },
+      {
+       "id": "c",
+       "text": "It mainly affects young people."
+      },
+      {
+       "id": "d",
+       "text": "It has been rejected by every council."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 6: the savings are often small compared with the damage done."
+    },
+    {
+     "id": "q13",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "According to those who study successful libraries, what should a library do first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Spend heavily on new equipment"
+      },
+      {
+       "id": "b",
+       "text": "Copy another city's design"
+      },
+      {
+       "id": "c",
+       "text": "Listen to the neighbourhood"
+      },
+      {
+       "id": "d",
+       "text": "Remove services that few people want at once"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 7: the most successful begin by listening to the neighbourhood."
+    }
+   ]
+  },
+  {
+   "id": "ielts-r1-03",
+   "skill": "reading",
+   "title": "Hedgerows: the long green lines",
+   "topic": "ielts_passage_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "Hedgerows: the long green lines\n\nA hedgerow looks like a simple boundary: a line of shrubs that marks the edge of a field and keeps animals in or out. In much of Europe, however, hedgerows are among the oldest and richest habitats on farmland. Some were planted hundreds of years ago, and a few are thought to be older still, surviving from the clearance of the original woodland. A single long hedge can contain a dozen species of tree and shrub, and the plants that grow in its shelter, together with the insects and animals they support, make it a small nature reserve in the middle of a working landscape.\n\nThe value of a hedgerow lies in its variety. Hawthorn and blackthorn flower in spring and give nectar to early insects; in autumn the same shrubs carry berries that feed thrushes and mice. Dead wood and leaf litter at the base give shelter to beetles, hedgehogs and amphibians. Because hedgerows connect one patch of woodland to another, they also work as corridors. Bats, for example, follow them at night as they travel between roosts and feeding areas, and some small mammals will not cross open ground at all.\n\nDespite this, a very large number of hedgerows were removed in the second half of the twentieth century. As farms grew larger and machinery bigger, farmers wanted open fields in which a tractor could turn easily, and they were often paid to produce as much food as possible. In some regions of England, it is estimated that half of all hedgerows disappeared in a few decades. The loss was gradual, and many people noticed it only when familiar birds became harder to find.\n\nAttitudes have since changed. Governments now pay farmers to protect and plant hedges, and in several countries it is illegal to remove one without permission. Surveys suggest that the loss has slowed, and in some places the total length has begun to rise again. Yet the recovery is fragile. A hedgerow that is not managed gradually becomes a line of tall, thin trees with gaps at the bottom, and it loses much of its value as a barrier and as a habitat.\n\nTraditional management is therefore important. In the technique known as hedge-laying, the stems are partly cut through near the base and bent over, so that they continue to grow and form a thick, dense barrier. The work is done in winter, when the birds are not nesting, and each hedge is treated only once every ten to twenty years. By contrast, many farmers today use a mechanical cutter that trims the sides every year. This is cheap and quick, but it removes the flowers and berries on which wildlife depends. Researchers who compared the two methods found that hedges cut every second or third year held a considerably greater number of insects.\n\nHedges are also valued for reasons beyond wildlife. They shelter crops and livestock from wind, they reduce the loss of soil from slopes in heavy rain, and they filter some of the fertiliser that would otherwise run into streams. More recently, attention has turned to their ability to store carbon in their wood and in the soil beneath them. Some scientists believe that a large increase in hedgerow planting could make a modest but useful contribution to reducing greenhouse gases, though they stress that the effect depends on how the hedges are looked after.\n\nFor the farmer, the main obstacle is cost. Planting a hedge is expensive, and it takes several years before it becomes effective. Some farmers also dislike the loss of a little productive land. Supporters reply that the benefits, from shelter to pollination, usually outweigh the costs over time, and that grants and advice can help to bridge the early years. The hedgerow, in this view, is not a relic of an older kind of farming but a tool that modern farms can still use.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some hedgerows are thought to survive from the clearance of the original ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "woodland"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 1: they survive from the clearance of the original woodland."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Bats follow hedgerows at night as they travel between roosts and ___ areas.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "feeding"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: between roosts and feeding areas."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Hedge-laying is done in ___, when birds are not nesting.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "winter"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: the work is done in winter."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some scientists think hedges could store ___ in their wood and in the soil.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "carbon"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 6: their ability to store carbon."
+    },
+    {
+     "id": "q5",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hawthorn and blackthorn give food to insects and birds at different times of year.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: nectar in spring, berries in autumn."
+    },
+    {
+     "id": "q6",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hedgerows were removed mainly because they were too old.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: farms grew larger and machinery bigger; farmers wanted open fields."
+    },
+    {
+     "id": "q7",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "In some English regions about half of the hedgerows disappeared in a few decades.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: it is estimated that half disappeared."
+    },
+    {
+     "id": "q8",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Removing a hedge is now illegal in every country.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: in several countries it is illegal without permission."
+    },
+    {
+     "id": "q9",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Hedges cut every year hold more insects than hedges cut less often.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: hedges cut every second or third year held more insects."
+    },
+    {
+     "id": "q10",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Planting hedges is the cheapest way to prevent soil loss.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "The passage says hedges reduce soil loss but does not compare costs with other methods."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer say about hedgerows as corridors?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They keep animals out of fields."
+      },
+      {
+       "id": "b",
+       "text": "They allow some animals to move between habitats."
+      },
+      {
+       "id": "c",
+       "text": "They prevent bats from reaching woodland."
+      },
+      {
+       "id": "d",
+       "text": "They are used mainly by birds."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: they connect woodland patches; bats follow them and some small mammals will not cross open ground."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is the writer's attitude to the recovery of hedgerows?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Completely confident"
+      },
+      {
+       "id": "b",
+       "text": "Doubtful that it will continue"
+      },
+      {
+       "id": "c",
+       "text": "Positive but cautious"
+      },
+      {
+       "id": "d",
+       "text": "Indifferent"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: the loss has slowed, but the recovery is fragile."
+    },
+    {
+     "id": "q13",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why do many farmers use mechanical cutters?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They give better results for wildlife."
+      },
+      {
+       "id": "b",
+       "text": "They are cheap and quick."
+      },
+      {
+       "id": "c",
+       "text": "They are required by law."
+      },
+      {
+       "id": "d",
+       "text": "They help the hedge to grow thicker."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: this is cheap and quick."
+    }
+   ]
+  }
+ ]
+}

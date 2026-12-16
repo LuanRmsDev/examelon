@@ -96,6 +96,30 @@ class IeltsMockTest {
     }
 
     @Test
+    fun everyPartHasASmallPoolSoASecondTestIsNotTheSame() {
+        kotlinx.coroutines.runBlocking {
+            load()
+            val sets = exerciseRepo.allRows().filter { it.topic.startsWith("ielts_passage_") }.groupBy { it.topic }
+            assertEquals(setOf("ielts_passage_1", "ielts_passage_2", "ielts_passage_3"), sets.keys)
+            assertTrue(sets.values.all { it.size >= 3 }, "each passage slot needs at least 3 passages: ${sets.mapValues { it.value.size }}")
+            val recordings = ListeningBundle.parse(File("../exams/ielts-academic/content/listening/listening.json").readText()).passages.groupBy { it.taskType }
+            assertEquals(4, recordings.size)
+            assertTrue(recordings.values.all { it.size >= 3 }, "each listening part needs at least 3 recordings: ${recordings.mapValues { it.value.size }}")
+
+            val s = service(partial = true)
+            suspend fun readingOf(id: String): List<String> {
+                s.startSection("u1", id, 0)
+                s.submit("u1", id, 0, MockSubmit(emptyList()))
+                return s.startSection("u1", id, 1).parts.map { it.set.summary.id }
+            }
+            val first = readingOf(s.start("u1", "ielts_academic").id)
+            val second = readingOf(s.start("u1", "ielts_academic").id)
+            val third = readingOf(s.start("u1", "ielts_academic").id)
+            assertTrue(setOf(first, second, third).size > 1, "three tests drew the same passages: $first")
+        }
+    }
+
+    @Test
     fun aFinishedTestGivesBandsOnTheIeltsScale() {
         kotlinx.coroutines.runBlocking {
             load()
