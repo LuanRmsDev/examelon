@@ -73,8 +73,11 @@ fun MockScreen(exam: String, onBack: () -> Unit, onFinished: () -> Unit, onOpenR
     val player = rememberAudioPlayer()
     val recorder = rememberAudioRecorder()
     DisposableEffect(player, recorder) { onDispose { player.stop(); recorder.cancel() } }
-    // A recording never carries over to the next question, section or screen.
-    LaunchedEffect(state.step, state.section, state.stage?.stage, state.position) { player.stop() }
+    // A recording never carries over to another section or screen. Questions of one listening part share a recording, so going
+    // to the next question of the same part must not cut it off: it stops only when the question has a different recording.
+    val recordingUrl = (state.current as? ItemQuestion)?.item?.audioUrl
+    val speakingKey = if (state.current is SpeakQuestion) state.position else -1
+    LaunchedEffect(state.step, state.section, state.stage?.stage, recordingUrl, speakingKey) { player.stop() }
     MockContent(state, viewModel::onIntent, onBack, onFinished, onPlay = { player.play(it) }, recorder = recorder, nowMs = { Clock.System.now().toEpochMilliseconds() }, onOpenReview = onOpenReview, onHome = onHome, browserBack = browserBack)
 }
 
@@ -336,7 +339,8 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
                 state.isLastSection -> "Finish the test"
                 else -> "Finish this section"
             }
-            PrimaryButton(label, { asked = true }, Modifier.fillMaxWidth(), enabled = !recording)
+            PrimaryButton(label, { asked = true }, Modifier.fillMaxWidth(), enabled = !recording && !state.sending)
+            if (state.sending) Text("Your last answer is still being processed. You can finish in a moment.", style = Examelon.type.caption, color = c.inkMuted)
         }
     }
     SplitPage(left = left, right = right)

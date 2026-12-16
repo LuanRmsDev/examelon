@@ -55,6 +55,10 @@ class SpeakingService(
         }
     }
 
+    /** The published prompts with these ids, whatever their number (a mock test looks up the prompts it has already chosen). */
+    suspend fun promptsByIds(ids: Collection<String>): List<SpeakingPrompt> =
+        if (ids.isEmpty()) emptyList() else withContext(Dispatchers.IO) { repository.publishedByIds(ids.distinct()).map(::toDto) }
+
     suspend fun attempt(userId: String, promptId: String, wav: ByteArray): SpeakingFeedback {
         val prompt = withContext(Dispatchers.IO) { published(promptId) } ?: throw NotFound("Unknown prompt")
         val transcriber = transcriber

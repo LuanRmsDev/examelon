@@ -73,6 +73,8 @@ data class MockState(
         is ItemQuestion -> ExerciseAnswers.answered(q.item, answers[q.key])
     }
     val unanswered: Int get() = questions.count { !isAnswered(it) }
+    /** A spoken answer is still being sent and processed: the section cannot be finished until the server has it. */
+    val sending: Boolean get() = speak.values.any { it == SpeakStatus.SENDING }
 }
 
 sealed interface MockIntent {

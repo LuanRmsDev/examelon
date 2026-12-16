@@ -22,6 +22,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object ReadWriteRoute
 @Serializable data object SpeakingHistoryRoute
 @Serializable data object PracticeSettingsRoute
+@Serializable data object AccountRoute
 @Serializable data object PlacementRoute
 /** A full mock test of one exam, by its exam code (`toefl_ibt`). */
 @Serializable data class MockRoute(val exam: String)
