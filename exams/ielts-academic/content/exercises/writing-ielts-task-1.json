@@ -1,0 +1,169 @@
+{
+ "sets": [
+  {
+   "id": "ielts-w1-01",
+   "skill": "writing",
+   "title": "Internet access at home",
+   "topic": "ielts_task_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 150 words. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Do not give your opinion.",
+   "passage": "The table shows the percentage of households with internet access at home in four countries in 2005 and in 2025. The countries are given as letters.\n\nCountry | 2005 | 2025\nCountry A | 18% | 91%\nCountry B | 32% | 96%\nCountry C | 9% | 74%\nCountry D | 51% | 98%",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Summarise the information about internet access at home by selecting and reporting the main features, and make comparisons where relevant. You should spend about 20 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "The table compares the proportion of households that had internet access at home in four countries in 2005 and 2025.\n\nOverall, access rose sharply in every country over the twenty years, and by 2025 it was close to universal in three of the four. Country D had the highest figures at both dates, while Country C had the lowest.\n\nIn 2005 Country D led with 51 per cent, followed by Country B at 32 per cent and Country A at 18 per cent. Country C was far behind: only 9 per cent of its households were connected.\n\nBy 2025 the picture had changed considerably. Country D reached 98 per cent and Country B 96 per cent, which means that almost every household was online. Country A also rose strongly, from 18 to 91 per cent, a five-fold increase. Country C showed the largest rise in relative terms, growing more than eight times to 74 per cent, but it remained 17 points or more below the other three countries.\n\nIn short, the gap between the countries narrowed greatly over the period, although Country C still lagged behind."
+      ],
+      "slots": [
+       [
+        "rose",
+        "increase",
+        "grew"
+       ],
+       [
+        "Country D",
+        "highest"
+       ],
+       [
+        "Country C",
+        "lowest"
+       ],
+       [
+        "2005",
+        "2025"
+       ],
+       [
+        "overall",
+        "all four"
+       ]
+      ]
+     },
+     "explanation": "Task 1: an overview of the main trends, then the key figures with comparisons. Do not explain causes or give opinions. Check the numbers and units, and keep to the data."
+    }
+   ]
+  },
+  {
+   "id": "ielts-w1-02",
+   "skill": "writing",
+   "title": "How teenagers spent their time",
+   "topic": "ielts_task_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 150 words. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Do not give your opinion.",
+   "passage": "The table shows the average number of minutes per day that teenagers in one country spent on four activities in 2000 and in 2020.\n\nActivity | 2000 | 2020\nWatching television | 150 | 60\nUsing social media | 5 | 135\nStudying outside school | 70 | 85\nPlaying sport | 60 | 40",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Summarise the information about how teenagers spent their time by selecting and reporting the main features, and make comparisons where relevant. You should spend about 20 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "The table shows how much time teenagers in one country spent each day on four activities in 2000 and in 2020.\n\nOverall, the most striking change was the move from television to social media, while time spent on studying rose slightly and time spent on sport fell.\n\nIn 2000, watching television took up the most time, at 150 minutes a day, and social media was almost unknown, at only 5 minutes. By 2020 the positions had reversed. Social media use had grown to 135 minutes, the most of any activity, and television had dropped by 90 minutes to 60 minutes.\n\nThe other two activities changed far less. Studying outside school rose modestly from 70 to 85 minutes, whereas playing sport fell from 60 to 40 minutes, a drop of a third.\n\nTaken together, the figures suggest that screen-based activities still dominated teenagers' free time, but that the screen they used most had changed."
+      ],
+      "slots": [
+       [
+        "television",
+        "fell",
+        "decline"
+       ],
+       [
+        "social media",
+        "rise",
+        "increase"
+       ],
+       [
+        "studying",
+        "slight"
+       ],
+       [
+        "sport",
+        "dropped"
+       ],
+       [
+        "overall"
+       ]
+      ]
+     },
+     "explanation": "Task 1: an overview of the main trends, then the key figures with comparisons. Do not explain causes or give opinions. Check the numbers and units, and keep to the data."
+    }
+   ]
+  },
+  {
+   "id": "ielts-w1-03",
+   "skill": "writing",
+   "title": "Water use in three cities",
+   "topic": "ielts_task_1",
+   "level": "B2",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Write at least 150 words. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Do not give your opinion.",
+   "passage": "The table shows the average amount of water, in litres per person per day, used for four purposes in three cities in 2024.\n\nUse | City X | City Y | City Z\nDrinking and cooking | 15 | 20 | 12\nWashing and bathing | 60 | 45 | 80\nGarden and cleaning | 35 | 70 | 25\nIndustry and services | 40 | 30 | 55",
+   "timeLimitSec": 1200,
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Summarise the information about water use in the three cities by selecting and reporting the main features, and make comparisons where relevant. You should spend about 20 minutes on this task.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 10,
+     "minWords": 150,
+     "maxWords": 300,
+     "key": {
+      "correct": [
+       "The table compares how many litres of water each person used per day for four purposes in three cities in 2024.\n\nOverall, washing and bathing took the largest share in two of the three cities, and drinking and cooking took the smallest in all three. City Z used the most water in total, at 172 litres per person, followed by City Y at 165 and City X at 150.\n\nWashing and bathing was the biggest use in City Z, at 80 litres, and in City X, at 60 litres. In City Y, by contrast, the biggest single use was the garden and cleaning, at 70 litres, which was far above the figures for City X (35 litres) and City Z (25 litres).\n\nIndustry and services used between 30 and 55 litres, with City Z again at the top. Drinking and cooking varied least: from 12 litres in City Z to 20 litres in City Y.\n\nIn summary, the cities used a similar amount of water for drinking and cooking, but they differed most in how much they used for washing and for the garden."
+      ],
+      "slots": [
+       [
+        "City Z",
+        "highest",
+        "most"
+       ],
+       [
+        "City Y",
+        "garden"
+       ],
+       [
+        "washing",
+        "bathing"
+       ],
+       [
+        "drinking",
+        "least"
+       ],
+       [
+        "total",
+        "overall"
+       ]
+      ]
+     },
+     "explanation": "Task 1: an overview of the main trends, then the key figures with comparisons. Do not explain causes or give opinions. Check the numbers and units, and keep to the data."
+    }
+   ]
+  }
+ ]
+}

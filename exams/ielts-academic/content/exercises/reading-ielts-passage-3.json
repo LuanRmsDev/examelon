@@ -1,0 +1,425 @@
+{
+ "sets": [
+  {
+   "id": "ielts-r3-01",
+   "skill": "reading",
+   "title": "The shrinking of the Aral Sea",
+   "topic": "ielts_passage_3",
+   "level": "C1",
+   "exams": [
+    "ielts_academic"
+   ],
+   "instructions": "Read the passage, then answer the questions. Choose one word from the passage for each gap.",
+   "passage": "The shrinking of the Aral Sea\n\nUntil the middle of the twentieth century, the Aral Sea in Central Asia was one of the four largest lakes in the world. Fed by two long rivers, the Amu Darya and the Syr Darya, it covered an area comparable to that of a medium-sized country, and its fishing ports supported canneries, shipyards and a regional way of life that had lasted for generations. Today most of its former southern basin is a dry plain of salt and sand. The disappearance of the lake is often described as one of the worst environmental disasters caused by human activity, and it offers a lesson in how a decision taken for economic reasons can have effects far beyond those intended.\n\nThe cause was irrigation. From the 1960s, the Soviet authorities, who controlled the region, decided to expand the cultivation of cotton and rice in the desert lands through which the two rivers flow. Canals were dug on a large scale to carry river water to the fields. Many of these canals were unlined, so that a large proportion of the water soaked into the ground or evaporated before it reached the crops. As more water was taken from the rivers, less arrived at the sea. Because the Aral Sea is shallow and lies in a dry climate, in which evaporation is high, it could not make up the loss. Its surface began to shrink, slowly at first and then very rapidly, and by the early 2000s it had lost the greater part of its area and volume.\n\nThe consequences were felt at once by those who lived beside it. Fishing ports found themselves many kilometres from the water, and the fishing industry collapsed as the sea became too salty for most of its fish. Thousands of people lost their livelihoods, and many left. The retreating water exposed a bed that was covered with salt and with chemical residues carried down by the rivers from the fields upstream. Strong winds lifted this material into storms of dust, which settled on farmland and in villages, and public health officials have linked the dust to a high level of respiratory illness in the region. The climate itself changed: with the sea no longer acting as a store of heat, summers became hotter and winters colder, and the growing season grew shorter.\n\nFor many years the situation seemed beyond repair. The two main rivers flowed through several countries, which had little incentive to reduce their own use of water, and the cotton industry remained an important source of income. Yet in the northern part of the sea, which lies in Kazakhstan, a more hopeful story has developed. With the help of an international loan, the Kazakh government built a dam across a narrow channel that separated the northern basin from the southern one, finishing the work in 2005. The water level in the northern sea began to rise within months, the salt content fell, and several species of fish returned. Local people were soon able to resume fishing, and some of the abandoned ports began to recover.\n\nThe success in the north was possible partly because the area concerned was small, and because one government was responsible for it. The southern basin, which lies largely in Uzbekistan, received far less of the river water, and engineers have not found a similar solution for it. Some experts argue that the better course is to accept that this part of the lake cannot be restored, and to concentrate on practical measures: planting salt-tolerant shrubs on the exposed bed to hold down the dust, and helping farmers to use water more efficiently so that more of it reaches the rivers' ends.\n\nThe Aral Sea is sometimes presented as a warning that has already been heard. It is equally a reminder of how difficult it can be to reverse damage once the underlying activity has become part of an economy. Projects that change the flow of a river rarely affect one place alone, and the people who bear the cost are often not those who make the decisions. The partial recovery of the northern sea suggests that effective action is possible, but that it depends on clear responsibility, adequate funds, and a willingness to accept that some losses are permanent.",
+   "timeLimitSec": null,
+   "items": [
+    {
+     "id": "q27",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does the writer say about the Aral Sea before the 1960s?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was smaller than most lakes in Asia."
+      },
+      {
+       "id": "b",
+       "text": "It was among the largest lakes in the world."
+      },
+      {
+       "id": "c",
+       "text": "It was formed by a single river."
+      },
+      {
+       "id": "d",
+       "text": "It was used only for farming."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 1: it was one of the four largest lakes in the world."
+    },
+    {
+     "id": "q28",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why did so little water from the canals reach the crops?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Farmers took more water than they needed."
+      },
+      {
+       "id": "b",
+       "text": "The canals were built too narrow."
+      },
+      {
+       "id": "c",
+       "text": "Many canals were unlined, so water soaked away or evaporated."
+      },
+      {
+       "id": "d",
+       "text": "The rivers froze in winter."
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: many canals were unlined, so a large proportion of the water was lost."
+    },
+    {
+     "id": "q29",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which problem is linked to the dust storms in paragraph 3?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hotter winters"
+      },
+      {
+       "id": "b",
+       "text": "Respiratory illness"
+      },
+      {
+       "id": "c",
+       "text": "Falling salt levels"
+      },
+      {
+       "id": "d",
+       "text": "Loss of fishing licences"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: public health officials have linked the dust to respiratory illness."
+    },
+    {
+     "id": "q30",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What helped the northern Aral Sea to recover?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A change in the climate"
+      },
+      {
+       "id": "b",
+       "text": "A canal that brought water from the south"
+      },
+      {
+       "id": "c",
+       "text": "A dam completed in 2005"
+      },
+      {
+       "id": "d",
+       "text": "A ban on cotton farming"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: the Kazakh government built a dam, finished in 2005."
+    },
+    {
+     "id": "q31",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The Aral Sea is deep, so evaporation did not affect it greatly.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 2: it is shallow and lies in a dry climate where evaporation is high."
+    },
+    {
+     "id": "q32",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The sea's retreat made the local climate more extreme.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "true"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 3: summers became hotter and winters colder."
+    },
+    {
+     "id": "q33",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The countries along the rivers quickly agreed to use less water.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: they had little incentive to reduce their own use."
+    },
+    {
+     "id": "q34",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "The dam in the north was paid for entirely by the Kazakh government.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 4: it was built with the help of an international loan."
+    },
+    {
+     "id": "q35",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Engineers have found a similar solution for the southern basin.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "false"
+      ],
+      "slots": []
+     },
+     "explanation": "Paragraph 5: they have not found a similar solution for it."
+    },
+    {
+     "id": "q36",
+     "engine": "TRUE_FALSE_NG",
+     "prompt": "Cotton is no longer grown in the region.",
+     "options": [
+      {
+       "id": "true",
+       "text": "True"
+      },
+      {
+       "id": "false",
+       "text": "False"
+      },
+      {
+       "id": "ng",
+       "text": "Not given"
+      }
+     ],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [
+       "ng"
+      ],
+      "slots": []
+     },
+     "explanation": "The passage says the cotton industry remained important for years, but does not say whether it still exists today."
+    },
+    {
+     "id": "q37",
+     "engine": "FILL_BLANKS",
+     "prompt": "As more water was taken from the ___, less arrived at the sea.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "rivers"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 2: as more water was taken from the rivers, less arrived at the sea."
+    },
+    {
+     "id": "q38",
+     "engine": "FILL_BLANKS",
+     "prompt": "Some experts suggest planting salt-tolerant ___ on the exposed bed to hold down the dust.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "shrubs"
+       ]
+      ]
+     },
+     "explanation": "Paragraph 5: planting salt-tolerant shrubs."
+    },
+    {
+     "id": "q39",
+     "engine": "FILL_BLANKS",
+     "prompt": "The recovery of the northern sea depended on clear responsibility, adequate funds and a willingness to accept that some losses are ___.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "permanent"
+       ]
+      ]
+     },
+     "explanation": "The last paragraph: some losses are permanent."
+    },
+    {
+     "id": "q40",
+     "engine": "FILL_BLANKS",
+     "prompt": "Projects that change the flow of a river rarely affect one ___ alone.",
+     "options": [],
+     "slotLabels": [],
+     "selectCount": 1,
+     "maxScore": 1,
+     "minWords": 0,
+     "maxWords": 0,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "place"
+       ]
+      ]
+     },
+     "explanation": "The last paragraph: they rarely affect one place alone."
+    }
+   ]
+  }
+ ]
+}
