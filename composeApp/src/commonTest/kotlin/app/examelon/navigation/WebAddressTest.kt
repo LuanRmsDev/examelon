@@ -12,6 +12,7 @@ class WebAddressTest {
         assertEquals(TestsRoute, routeForAddress("#/tests"))
         assertEquals(ListeningRoute(), routeForAddress("#/listening"))
         assertEquals(PracticeSettingsRoute, routeForAddress("#/practice-settings"))
+        assertEquals(AccountRoute, routeForAddress("#/account"))
         assertEquals(SpeakingRoute, routeForAddress("#/speaking"))
         assertEquals(SpeakingHistoryRoute, routeForAddress("#/speaking-history"))
     }

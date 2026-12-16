@@ -30,6 +30,7 @@ import app.examelon.screens.HomeScreen
 import app.examelon.screens.toExamLevels
 import app.examelon.screens.LISTEN_AND_SPEAK
 import app.examelon.screens.PracticeScreen
+import app.examelon.screens.AccountScreen
 import app.examelon.screens.ProfileScreen
 import app.examelon.screens.TestsScreen
 import app.examelon.screens.YourDetails
@@ -180,7 +181,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
                 // Buying Premium is closed for now: the paywall screen exists but nothing links to it.
                 onOpenPremium = { nav.comingSoon("Premium") },
                 onLogOut = actions.onLogOut,
-                onDeleteAccount = actions.onDeleteAccount,
+                onOpenAccount = { nav.navigate(AccountRoute) },
             )
         }
 
@@ -233,6 +234,7 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
         }
         flow<PaywallRoute> { PaywallScreen(plan, actions.purchases, onBack = { nav.popBackStack() }) }
         flow<ProgressRoute> { ProgressScreen(onBack = { nav.popBackStack() }, onStartPlacement = { nav.navigate(PlacementRoute) }, onOpenReview = { nav.navigate(ReviewRoute(it)) }) }
+        flow<AccountRoute> { AccountScreen(account, actions.onDeleteAccount, onBack = { nav.popBackStack() }) }
         flow<PracticeSettingsRoute> { SettingsScreen(settings, actions.onSettings, onBack = { nav.popBackStack() }) }
 
         dialog<ComingSoonRoute>(dialogProperties = DialogProperties(usePlatformDefaultWidth = false)) { entry ->
