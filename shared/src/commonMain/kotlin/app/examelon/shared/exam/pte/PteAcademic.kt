@@ -34,16 +34,23 @@ object PteAcademic {
                 // 2 min); Respond to a Situation 2 × (20 s + 10 s + 40 s).
                 "speaking", "Speaking", seconds = 6 * 75 + 10 * 22 + 5 * 65 + 2 * 140 + 5 * 16 + 2 * 310 + 2 * 70, audioPlays = 1,
                 tasks = listOf(
-                    ExamTask("read_aloud", "Read Aloud", 6, ALL, itemSeconds = 40, prepSeconds = 35, speakingTask = "read_aloud"),
-                    ExamTask("listen_repeat", "Repeat Sentence", 10, ALL, itemSeconds = 15),
+                    ExamTask("read_aloud", "Read Aloud", 6, ALL, itemSeconds = 40, prepSeconds = 35, speakingTask = "read_aloud", alsoCounts = "reading"),
+                    ExamTask("listen_repeat", "Repeat Sentence", 10, ALL, itemSeconds = 15, alsoCounts = "listening"),
                     ExamTask("describe_image", "Describe Image", 5, ALL, itemSeconds = 40, prepSeconds = 25, photo = true),
-                    ExamTask("retell_lecture", "Retell Lecture", 2, ALL, itemSeconds = 40, prepSeconds = 10, listenFirst = true, alsoCounts = "listening"),
-                    ExamTask("answer_short_question", "Answer Short Question", 5, ALL, itemSeconds = 10, listenFirst = true, alsoCounts = "listening"),
+                    ExamTask(
+                        "retell_lecture", "Retell Lecture", 2, ALL, itemSeconds = 40, prepSeconds = 10, listenFirst = true, speakingTask = "retell", alsoCounts = "listening",
+                        instructions = "Listen to the lecture. After it, you have 10 seconds to get ready, then 40 seconds to retell it in your own words.",
+                    ),
+                    ExamTask(
+                        "answer_short_question", "Answer Short Question", 5, ALL, itemSeconds = 10, listenFirst = true, speakingTask = "short_answer", alsoCounts = "listening",
+                        instructions = "Listen to the question and answer it in a word or a few words. Recording starts when the question ends.",
+                    ),
                     ExamTask(
                         "summarize_group_discussion", "Summarize Group Discussion", 2, ALL, itemSeconds = 120, prepSeconds = 10,
-                        listenFirst = true, alsoCounts = "listening",
+                        listenFirst = true, speakingTask = "retell", alsoCounts = "listening",
+                        instructions = "Listen to the discussion. After it, you have 10 seconds to get ready, then 2 minutes to summarize what each speaker said.",
                     ),
-                    ExamTask("respond_to_situation", "Respond to a Situation", 2, ALL, itemSeconds = 40, prepSeconds = 10, listenFirst = true),
+                    ExamTask("respond_to_situation", "Respond to a Situation", 2, ALL, itemSeconds = 40, prepSeconds = 10, speakingTask = "situation"),
                 ),
             ),
             ExamSection(

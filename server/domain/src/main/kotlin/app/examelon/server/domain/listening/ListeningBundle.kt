@@ -1,5 +1,6 @@
 package app.examelon.server.domain.listening
 
+import app.examelon.server.domain.exercises.ExerciseContent
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.Evidence
@@ -15,6 +16,9 @@ import kotlinx.serialization.json.Json
 @Serializable
 class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleTest>) {
     companion object {
+        /** Question types older apps cannot show: a recording that has one is for mock tests only, never in a practice test. */
+        private val MOCK_ONLY = setOf(ListeningEngine.WRITTEN_RESPONSE, ListeningEngine.SELECT_WORDS)
+
         val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
         val TASK_TYPE = Regex("^[a-z][a-z_]{0,39}$")
         val IMAGE_FILE = Regex("^[a-z0-9][a-z0-9-]{0,63}\\.(jpg|png|webp)$")
@@ -58,7 +62,7 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
             }
             for (q in p.questions) {
                 val qa = "Question ${q.id}"
-                if (q.prompt.length > 500 || q.explanation.length > 1500 || q.options.size > 10 || q.options.any { it.text.length > 300 || it.id.length > 16 } ||
+                if (q.prompt.length > (if (q.engine == ListeningEngine.SELECT_WORDS) 1500 else 500) || q.explanation.length > 1500 || q.options.size > 10 || q.options.any { it.text.length > 300 || it.id.length > 16 } ||
                     q.slotLabels.size > 20 || q.key.slots.size > 20 || q.key.slots.any { s -> s.size > 12 || s.any { it.length > 300 } }) add("$qa has a text or a list that is too long")
                 if (q.explanation.isBlank()) add("$qa has no explanation")
                 if (q.prompt.isBlank()) add("$qa has no prompt")
@@ -84,6 +88,12 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
                     ListeningEngine.DICTATION -> if (q.key.slots.singleOrNull()?.any { it.isNotBlank() } != true) add("$qa needs the sentence as its key")
                     // The key's slots are the points a good answer covers (each a list of words that show it); none is allowed.
                     ListeningEngine.WRITTEN_RESPONSE -> if (q.key.slots.any { s -> s.isEmpty() || s.any { it.isBlank() } }) add("$qa has an empty content point")
+                    // The prompt is the transcript as shown, with the words that differ; the key is their positions.
+                    ListeningEngine.SELECT_WORDS -> {
+                        if (q.options.isNotEmpty()) add("$qa is a select-words question: its text is the prompt, it has no options")
+                        ExerciseContent.selectWordsProblem(q.prompt, q.key.correct)?.let { add("$qa: $it") }
+                        if (q.maxScore != q.key.correct.size) add("$qa: maxScore must be the number of changed words, ${q.key.correct.size}")
+                    }
                 }
             }
         }
@@ -91,8 +101,8 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
             if (t.parts.isEmpty()) add("Test ${t.id} has no parts")
             t.parts.filter { it.passageId !in ids }.forEach { add("Test ${t.id} uses the unknown passage ${it.passageId}") }
             // Listening practice tests go to apps that may not know written answers: those recordings are for mock tests only.
-            t.parts.filter { part -> passages.any { p -> p.id == part.passageId && p.questions.any { it.engine == ListeningEngine.WRITTEN_RESPONSE } } }
-                .forEach { add("Test ${t.id} uses ${it.passageId}, which asks for a written answer: such recordings are only for mock tests") }
+            t.parts.filter { part -> passages.any { p -> p.id == part.passageId && p.questions.any { it.engine in MOCK_ONLY } } }
+                .forEach { add("Test ${t.id} uses ${it.passageId}, which asks for a written answer or selected words: such recordings are only for mock tests") }
             if (t.kind != "full" && t.kind != "mini") add("Test ${t.id} has the kind ${t.kind}")
         }
     }

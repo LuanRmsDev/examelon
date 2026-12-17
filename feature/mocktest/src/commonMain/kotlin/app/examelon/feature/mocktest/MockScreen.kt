@@ -264,6 +264,9 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
     var asked by remember(state.position, state.stage) { mutableStateOf(false) }
     var questionLeftMs by remember(state.position, state.stage) { mutableStateOf(0L) }
     var prepLeftMs by remember(state.position, state.stage) { mutableStateOf(((q as? SpeakQuestion)?.item?.prepSeconds ?: 0) * 1000L) }
+    // A question that is a recording (a lecture, a spoken question): the time to get ready starts when it has finished playing.
+    val listenFirst = (q as? SpeakQuestion)?.item?.kind == LISTEN
+    var heardAtMs by remember(state.position, state.stage) { mutableStateOf(0L) }
     val limitMs = if (q is SpeakQuestion) minOf(q.item.seconds * 1000, MAX_ANSWER_MS) else 0
     val sendRecording: suspend () -> Unit = {
         if (recording && q is SpeakQuestion) {
@@ -288,8 +291,12 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
         latest(MockIntent.QuestionTimeUp(state.position))
     }
     // Time to get ready before a spoken answer; recording starts by itself when it is over, as in the exam.
-    LaunchedEffect(state.position, state.stage) {
-        if (q !is SpeakQuestion || prepLeftMs <= 0 || state.speak[q.item.index] != null) return@LaunchedEffect
+    LaunchedEffect(state.position, state.stage, heardAtMs) {
+        if (q !is SpeakQuestion || state.speak[q.item.index] != null) return@LaunchedEffect
+        if (listenFirst) {
+            if (heardAtMs <= 0) return@LaunchedEffect
+            delay((heardAtMs - nowMs()).coerceAtLeast(0))
+        } else if (prepLeftMs <= 0) return@LaunchedEffect
         while (prepLeftMs > 0) {
             delay(250)
             prepLeftMs = (prepLeftMs - 250).coerceAtLeast(0)
@@ -381,7 +388,11 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
                 q, state.speak[q.item.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.item.index] == SpeakStatus.FAILED }, recording, recordedMs, limitMs,
                 played = q.item.audioUrl?.let { state.playsLeft(q) == 0 } ?: false,
                 prepLeftMs = prepLeftMs,
-                onPlay = { url -> onIntent(MockIntent.Played(url)); onPlay(url, null, null) },
+                listening = listenFirst && heardAtMs > 0 && prepLeftMs == q.item.prepSeconds * 1000L && !recording && state.speak[q.item.index] == null,
+                onPlay = { url ->
+                    onIntent(MockIntent.Played(url)); onPlay(url, null, null)
+                    if (listenFirst) heardAtMs = nowMs() + q.item.durationMs
+                },
                 onRecord = { scope.launch { if (recording) sendRecording() else startRecording() } },
             )
         }
@@ -434,31 +445,40 @@ private fun Plays(left: Int, allowed: Int, onClick: () -> Unit) {
     }
 }
 
-/** A sentence to repeat (listen once, say it back) or an interview question (read it, answer it). */
+/** The kind of speaking question that is a recording to listen to first, then answer (a lecture to retell, a spoken question). */
+private const val LISTEN = "listen"
+
+/**
+ * A sentence to repeat (listen once, say it back), an interview question (read it, answer it), a photo to describe, or a recording
+ * to answer (listen once; getting ready and recording follow by themselves). [listening]: the recording is playing.
+ */
 @Composable
 private fun SpeakingBlock(
     q: SpeakQuestion, status: SpeakStatus?, message: String?, recording: Boolean, recordedMs: Int, limitMs: Int, played: Boolean,
-    prepLeftMs: Long, onPlay: (String) -> Unit, onRecord: () -> Unit,
+    prepLeftMs: Long, listening: Boolean, onPlay: (String) -> Unit, onRecord: () -> Unit,
 ) {
     val c = Examelon.colors
     val repeat = q.item.kind == "repeat"
+    val listen = q.item.kind == LISTEN
     Text(
         when {
             repeat -> "Listen to the sentence, then say it back exactly as you heard it."
+            listen -> q.item.prompt ?: "Listen to the recording, then answer. It plays once; recording starts by itself when it ends."
             q.item.kind == "photo" -> "Describe the image in as much detail as you can, for as long as the time allows."
             else -> "Answer the question. Speak for as long as the time allows."
         },
         style = Examelon.type.bodyStrong, color = c.ink,
     )
     q.item.imageUrl?.let { RemoteImage(it, q.item.imageAlt.orEmpty()) }
-    if (!repeat) q.item.prompt?.let { ExCard { Text(it, style = Examelon.type.heading3, color = c.ink) } }
-    if (prepLeftMs > 0 && !recording && status == null) {
+    if (!repeat && !listen) q.item.prompt?.let { ExCard { Text(it, style = Examelon.type.heading3, color = c.ink) } }
+    if (listening) Text("Listen. Recording starts by itself when the recording ends.", style = Examelon.type.bodyStrong, color = c.ink)
+    else if (prepLeftMs > 0 && !recording && status == null && (!listen || played)) {
         val secs = ((prepLeftMs + 999) / 1000).toInt()
         Text("Get ready: recording starts by itself in $secs s. You can start sooner.", style = Examelon.type.bodyStrong, color = c.ink)
     }
     ExCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top) {
-            if (repeat) q.item.audioUrl?.let { url -> ListenButton(if (played) ListenState.Done else ListenState.Ready, { onPlay(url) }, enabled = !played && !recording && status != SpeakStatus.SENDING) }
+            if (repeat || listen) q.item.audioUrl?.let { url -> ListenButton(if (played) ListenState.Done else ListenState.Ready, { onPlay(url) }, enabled = !played && !recording && status != SpeakStatus.SENDING) }
             RecordButton(
                 state = when {
                     status == SpeakStatus.SENDING -> RecordState.Checking

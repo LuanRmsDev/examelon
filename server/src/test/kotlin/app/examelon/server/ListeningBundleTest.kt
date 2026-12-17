@@ -54,6 +54,18 @@ class ListeningBundleTest {
     }
 
     @Test
+    fun aSelectWordsQuestionNamesWordsOfItsTextAndIsForMockTestsOnly() {
+        fun bundle(key: String, max: Int, tests: String = "[]") = """{"passages":[{"id":"p","taskType":"pte_hiw","title":"t","accent":"US","cefrLevel":"B1",
+          "transcript":[{"text":"The museum opens at ten."}],"questions":[{"id":"q","engine":"SELECT_WORDS","prompt":"The museum opens at nine.",
+          "key":{"correct":$key},"maxScore":$max,"explanation":"e","evidenceLines":[0,0]}]}],"tests":$tests}"""
+        assertEquals(emptyList(), ListeningBundle.parse(bundle("[\"4\"]", 1)).problems(built = false))
+        val problems = listOf(bundle("[\"5\"]", 1), bundle("[]", 0), bundle("[\"1\",\"1\"]", 2), bundle("[\"4\"]", 2)).map { ListeningBundle.parse(it).problems(built = false) }
+        assertTrue(problems.all { it.isNotEmpty() }, problems.toString())
+        val inTest = bundle("[\"4\"]", 1, """[{"id":"t","exam":"pte_academic","title":"t","kind":"mini","parts":[{"passageId":"p","title":"x"}]}]""")
+        assertTrue(ListeningBundle.parse(inTest).problems(built = false).any { "only for mock tests" in it })
+    }
+
+    @Test
     fun aRecordingWithAWrittenAnswerIsForMockTestsOnly() {
         fun bundle(points: String, tests: String) = """{"passages":[{"id":"p","taskType":"det_photo","title":"t","accent":"US","cefrLevel":"B1",
           "transcript":[{"text":"Describe the photo."}],"questions":[{"id":"q","engine":"WRITTEN_RESPONSE","prompt":"Write about the photo.",

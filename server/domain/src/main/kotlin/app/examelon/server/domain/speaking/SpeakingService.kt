@@ -74,10 +74,10 @@ class SpeakingService(
      * does), or with [promptId] null, a task with no stored prompt (describe a photo), scored as a free answer of that length.
      * Nothing is stored, whatever [recordAttempts] says: the mock test keeps its own review.
      */
-    suspend fun examAttempt(promptId: String?, task: SpeakingTask, responseSeconds: Int, wav: ByteArray): SpeakingFeedback {
+    suspend fun examAttempt(promptId: String?, task: SpeakingTask, responseSeconds: Int, wav: ByteArray, answers: List<String> = emptyList()): SpeakingFeedback {
         val stored = promptId?.let { withContext(Dispatchers.IO) { published(it) } ?: throw NotFound("Unknown prompt") }
         val prompt = stored?.let { StoredPrompt(it.id, it.task, it.title, it.text, it.level, it.exams, it.prepSeconds, responseSeconds, it.status, it.answers) }
-            ?: StoredPrompt(EXAM_PROMPT, task, "", "", "B1", emptyList(), 0, responseSeconds, "published")
+            ?: StoredPrompt(EXAM_PROMPT, task, "", "", "B1", emptyList(), 0, responseSeconds, "published", answers)
         return score(null, prompt, wav)
     }
 

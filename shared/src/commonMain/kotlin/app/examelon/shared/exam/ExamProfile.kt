@@ -51,7 +51,7 @@ data class ExamProfile(
                 if (t.writtenSkill != null && t.writtenSkill !in SKILLS) add("$code ${s.skill} ${t.type}: unknown skill ${t.writtenSkill}")
                 if (t.alsoCounts != null && (t.alsoCounts !in SKILLS || t.alsoCounts == s.skill)) add("$code ${s.skill} ${t.type}: alsoCounts must be another skill")
                 if (t.listenFirst && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks play a recording before the answer this way")
-                if (t.listenFirst && (t.photo || t.speakingTask != null)) add("$code ${s.skill} ${t.type}: a recording task takes neither a photo nor prompts")
+                if (t.listenFirst && t.photo) add("$code ${s.skill} ${t.type}: a recording task takes no photo")
                 if (s.skill == "speaking" && t.speakingTask == null && !t.photo && !t.listenFirst && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
                 if (t.photo && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks take a photo this way")
             }
@@ -123,7 +123,8 @@ data class ExamTask(
     /**
      * Speaking: the question is a recording (a lecture, a discussion, a spoken question) taken from the exam's listening recordings
      * for this task. It plays once, by itself; then [prepSeconds] run and recording starts by itself, at once when [prepSeconds] is 0.
-     * The answer's content is marked against the key points written with the recording.
+     * The answer's content is marked against what was written with the recording (its first question's key: the accepted answers, or
+     * the key points), as [speakingTask] says: `short_answer`, `retell`; free speech when it is null. No prompts are drawn for it.
      */
     val listenFirst: Boolean = false,
 ) {

@@ -44,7 +44,9 @@ class PteAcademicTest {
         assertEquals("writing", tasks.getValue("summarize_spoken_text").alsoCounts)
         assertEquals("writing", tasks.getValue("write_from_dictation").alsoCounts)
         assertEquals("reading", tasks.getValue("highlight_incorrect_words").alsoCounts)
-        assertNull(tasks.getValue("read_aloud").alsoCounts)
+        assertEquals("reading", tasks.getValue("read_aloud").alsoCounts)
+        assertEquals("listening", tasks.getValue("listen_repeat").alsoCounts)
+        assertNull(tasks.getValue("describe_image").alsoCounts)
     }
 
     @Test
@@ -56,7 +58,9 @@ class PteAcademicTest {
         assertTrue(tasks.getValue("describe_image").photo)
         assertEquals(120, tasks.getValue("summarize_group_discussion").itemSeconds)
         assertEquals(0, tasks.getValue("answer_short_question").prepSeconds, "the microphone opens when the question ends")
-        assertTrue(listOf("retell_lecture", "answer_short_question", "summarize_group_discussion", "respond_to_situation").all { tasks.getValue(it).listenFirst })
+        assertTrue(listOf("retell_lecture", "answer_short_question", "summarize_group_discussion").all { tasks.getValue(it).listenFirst })
+        assertEquals("short_answer", tasks.getValue("answer_short_question").speakingTask, "marked against the accepted answers")
+        assertEquals("retell", tasks.getValue("retell_lecture").speakingTask, "marked against the key points")
     }
 
     @Test

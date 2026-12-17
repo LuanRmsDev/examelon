@@ -20,7 +20,7 @@ data class QuestionScore(val earned: Double, val max: Double, val slotCorrect: L
 object ListeningScoring {
     fun score(engine: ListeningEngine, key: AnswerKey, answer: List<String>, maxScore: Double = 1.0): QuestionScore =
         when (engine) {
-            ListeningEngine.MULTIPLE_CHOICE, ListeningEngine.TRUE_FALSE_NG -> choice(key, answer, maxScore)
+            ListeningEngine.MULTIPLE_CHOICE, ListeningEngine.TRUE_FALSE_NG, ListeningEngine.SELECT_WORDS -> choice(key, answer, maxScore)
             ListeningEngine.FILL_BLANKS, ListeningEngine.MATCHING -> slots(key, answer, maxScore)
             ListeningEngine.DICTATION -> dictation(key, answer, maxScore)
             ListeningEngine.WRITTEN_RESPONSE -> throw IllegalArgumentException("A written response is assessed with WritingScoring")

@@ -22,6 +22,9 @@ enum class ListeningEngine {
 
     /** Write a short text about the recording or its picture (a summary, a description). Assessed like a written answer. */
     WRITTEN_RESPONSE,
+
+    /** Tap the words of the transcript that differ from the recording. Scored like a choice with several answers; for mock tests only. */
+    SELECT_WORDS,
 }
 
 @Serializable

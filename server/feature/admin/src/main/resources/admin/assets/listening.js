@@ -1,7 +1,7 @@
 // Listening content in the admin dashboard: lists of tests and recordings, and the editors for both.
 // Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
-const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True / False / Not given'], ['FILL_BLANKS', 'Fill the gaps'], ['MATCHING', 'Matching'], ['DICTATION', 'Dictation (type the sentence)'], ['WRITTEN_RESPONSE', 'Written answer (mock tests only)']];
+const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True / False / Not given'], ['FILL_BLANKS', 'Fill the gaps'], ['MATCHING', 'Matching'], ['DICTATION', 'Dictation (type the sentence)'], ['WRITTEN_RESPONSE', 'Written answer (mock tests only)'], ['SELECT_WORDS', 'Select the changed words (mock tests only)']];
 const TASK_TYPES = [['listen_comprehension', 'Listen and answer'], ['choose_response', 'Choose the response'], ['dictation', 'Dictation']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const ACCENTS = ['US', 'UK', 'Australia', 'Canada', 'Ireland', 'India', 'Scotland'];
@@ -205,7 +205,17 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
         drawQuestions();
       });
       const body = [];
-      body.push(field('Question', h('textarea', { rows: '2', maxlength: '500', value: q.prompt, oninput: (e) => { q.prompt = e.target.value; } })));
+      const words = q.engine === 'SELECT_WORDS';
+      const numbered = h('p', { class: 'small muted mono' });
+      const number = () => { numbered.textContent = q.prompt.split(/\s+/).filter(Boolean).map((w, n) => n + ':' + w).join('  '); };
+      body.push(field(words ? 'The transcript as shown, with the changed words in it' : 'Question',
+        h('textarea', { rows: words ? '5' : '2', maxlength: words ? '1500' : '500', value: q.prompt, oninput: (e) => { q.prompt = e.target.value; if (words) number(); } })));
+      if (words) {
+        number();
+        body.push(numbered, field('Positions of the changed words (numbers above, separated by commas)',
+          h('input', { value: q.correct.join(', '), oninput: (e) => { q.correct = e.target.value.split(',').map((x) => x.trim()).filter(Boolean); } }),
+          'Each right word earns a point and each wrong one costs a point. A recording with this question can only be used by mock tests.'));
+      }
       if (q.engine === 'MULTIPLE_CHOICE' || q.engine === 'TRUE_FALSE_NG' || q.engine === 'MATCHING') body.push(optionsEditor(q));
       if (q.engine === 'MULTIPLE_CHOICE' || q.engine === 'TRUE_FALSE_NG') {
         body.push(h('p', { class: 'small muted', text: 'Tick every correct option. Learners are told how many to pick.' }));
@@ -296,6 +306,10 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
           if (q.options.some((o) => !o.text.trim())) throw new Error(at + ' has an empty option.');
           return { ...base, options: q.options.map((o) => ({ id: o.id, text: o.text.trim() })), slotLabels: q.matches.map((m) => m.label.trim()),
             key: { slots: q.matches.map((m) => [m.answer]) }, maxScore: q.matches.length };
+        }
+        if (q.engine === 'SELECT_WORDS') {
+          if (!q.correct.length || q.correct.some((x) => !/^\d+$/.test(x))) throw new Error(at + ' needs the positions of the changed words, as numbers.');
+          return { ...base, key: { correct: q.correct }, maxScore: q.correct.length };
         }
         if (q.engine === 'WRITTEN_RESPONSE') {
           const points = q.dictation.split('\n').map((l) => l.split('|').map((w) => w.trim()).filter(Boolean)).filter((p) => p.length);

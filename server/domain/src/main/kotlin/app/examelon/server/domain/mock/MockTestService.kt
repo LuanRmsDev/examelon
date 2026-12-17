@@ -181,6 +181,7 @@ class MockTestService(
                 val r = exercises.scoreItem(item, state.checked[answerKey(pi, itemId)] ?: given[pi to itemId].orEmpty())
                 val skill = if (item.engine == ExerciseEngine.WRITTEN_RESPONSE) task?.writtenSkill ?: section.skill else section.skill
                 scored += ScoredItem(skill, part.level, r.earned, r.max)
+                task?.alsoCounts?.takeIf { it != skill }?.let { scored += ScoredItem(it, part.level, r.earned, r.max, extra = true) }
                 review += ReviewQuestion(section.skill, part.level, stored.instructions, stored.passage ?: transcriptOf(recs[part.setId]), item = exercises.shown(item), review = r, earned = r.earned, max = r.max)
             }
         }
@@ -233,11 +234,14 @@ class MockTestService(
                 val attempt = speech.attempt(slot.ref, wav)
                 Json.encodeToString(SpokenAttempt.serializer(), measure(attempt, wav, clips?.get(slot.ref)?.durationMs ?: 0))
             }
-            slot.kind == PHOTO || slot.task != null -> {
+            slot.kind == PHOTO || slot.kind == LISTEN || slot.task != null -> {
                 val service = speaking ?: throw NotFound("This test has no speaking questions.")
                 val task = slot.task?.let { SpeakingTask.fromWire(it) } ?: SpeakingTask.SPEAK_TOPIC
-                val feedback = service.examAttempt(slot.ref.takeIf { slot.kind != PHOTO }, task, slot.seconds.coerceAtLeast(1), wav)
-                Json.encodeToString(InterviewAnswer.serializer(), InterviewAnswer(feedback.overall, feedback.transcript, feedback.criteria.map { "${it.label}: ${it.note}" }))
+                // A recording's answer is marked against what was written with it: the accepted answers, or the key points.
+                val answers = if (slot.kind == LISTEN) listening?.questionsOf(listOf(slot.ref))?.minByOrNull { it.order }?.key?.correct.orEmpty() else emptyList()
+                val feedback = service.examAttempt(slot.ref.takeIf { slot.kind == INTERVIEW }, task, slot.seconds.coerceAtLeast(1), wav, answers)
+                val content = feedback.criteria.firstOrNull { it.key == "content" || it.key == "accuracy" }?.score
+                Json.encodeToString(InterviewAnswer.serializer(), InterviewAnswer(feedback.overall, feedback.transcript, feedback.criteria.map { "${it.label}: ${it.note}" }, content))
             }
             else -> {
                 val feedback = (speaking ?: throw NotFound("This test has no speaking questions.")).attempt(mock.userId, slot.ref, wav)
@@ -266,6 +270,7 @@ class MockTestService(
             for (item in state.scored) {
                 val level = Cefr.fromCode(item.level) ?: continue
                 evidence.getOrPut(item.skill) { ArrayList() } += Evidence(level, item.earned, item.max)
+                if (item.extra) continue
                 total++
                 if (item.earned > 0) answered++
             }
@@ -278,13 +283,17 @@ class MockTestService(
                     if (slot.result != null) answered++
                     review += speakingReview(slot)
                     if (!recorded) continue
+                    // An integrated question also counts toward its second skill, by how well its content came through.
+                    val also = slot.type?.let { t -> section.tasks.firstOrNull { it.type == t } }?.alsoCounts
                     if (slot.kind == REPEAT) {
                         val spoken = slot.result?.let { Json.decodeFromString(SpokenAttempt.serializer(), it) }
                         evidence.getOrPut("pronunciation") { ArrayList() } += Evidence(level, (spoken?.pronunciation ?: 0) / 100.0, 1.0)
                         evidence.getOrPut("fluency") { ArrayList() } += Evidence(level, (spoken?.fluency ?: 0) / 100.0, 1.0)
+                        also?.let { evidence.getOrPut(it) { ArrayList() } += Evidence(level, (spoken?.attempt?.score ?: 0) / 100.0, 1.0) }
                     } else {
                         val said = slot.result?.let { Json.decodeFromString(InterviewAnswer.serializer(), it) }
                         evidence.getOrPut("speaking") { ArrayList() } += Evidence(level, (said?.score ?: 0) / 100.0, 1.0)
+                        also?.let { evidence.getOrPut(it) { ArrayList() } += Evidence(level, (said?.content ?: said?.score ?: 0) / 100.0, 1.0) }
                     }
                 }
             }
@@ -313,6 +322,7 @@ class MockTestService(
                 "listen_repeat" -> speech?.canListen == true && (clips?.clips?.size ?: 0) >= task.items
                 "speak_interview" -> speaking != null && speaking.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0).total >= task.items
                 else -> when {
+                    task.listenFirst -> spoken(def, task).size >= task.items
                     task.photo -> photos(def, task).size >= task.items
                     task.speakingTask != null -> examPrompts(def, task).size >= task.items
                     else -> def.sources[task.type]?.let { s -> rows.filter { usable(it, s) }.sumOf { it.itemCount } >= task.items } == true
@@ -389,11 +399,18 @@ class MockTestService(
     private suspend fun buildSpeaking(def: MockExamDefinition, section: ExamSection): List<SpeakSlot> {
         val slots = ArrayList<SpeakSlot>()
         for (task in section.tasks) when {
+            task.listenFirst -> {
+                val pool = spoken(def, task).shuffled(random)
+                for (n in 0 until task.items) {
+                    val recording = pool.getOrNull(n) ?: continue
+                    slots += SpeakSlot(LISTEN, recording.id, recording.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, task = task.speakingTask, type = task.type)
+                }
+            }
             task.photo -> {
                 val pool = photos(def, task).shuffled(random)
                 for (n in 0 until task.items) {
                     val photo = pool.getOrNull(n) ?: continue
-                    slots += SpeakSlot(PHOTO, photo.id, photo.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds)
+                    slots += SpeakSlot(PHOTO, photo.id, photo.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, type = task.type)
                 }
             }
             task.speakingTask != null -> {
@@ -402,7 +419,7 @@ class MockTestService(
                 for (n in 0 until task.items) {
                     val level = LADDER[(n * LADDER.size / task.items).coerceAtMost(LADDER.lastIndex)]
                     val prompt = (byLevel[level].orEmpty() + list).firstOrNull { p -> slots.none { it.ref == p.id } } ?: continue
-                    slots += SpeakSlot(INTERVIEW, prompt.id, prompt.level, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, task = task.speakingTask)
+                    slots += SpeakSlot(INTERVIEW, prompt.id, prompt.level, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, task = task.speakingTask, type = task.type)
                 }
             }
             else -> legacySpeaking(task, slots)
@@ -422,7 +439,7 @@ class MockTestService(
                     val band = bands[(n * bands.size / task.items).coerceAtMost(bands.lastIndex)]
                     val pool = band.filter { it.synthetic }.ifEmpty { band }.filter { c -> slots.none { it.ref == c.id } }
                     val clip = pool.randomOrNull(random) ?: continue
-                    slots += SpeakSlot(REPEAT, clip.id, LADDER[(n * LADDER.size / task.items).coerceAtMost(LADDER.lastIndex)])
+                    slots += SpeakSlot(REPEAT, clip.id, LADDER[(n * LADDER.size / task.items).coerceAtMost(LADDER.lastIndex)], type = task.type)
                 }
             }
             "speak_interview" -> {
@@ -435,6 +452,12 @@ class MockTestService(
                 }
             }
         }
+    }
+
+    /** The recordings a speaking task plays before the answer: published recordings of the task's topics, without a picture. */
+    private fun spoken(def: MockExamDefinition, task: ExamTask): List<StoredPassage> {
+        val topics = def.sources[task.type]?.topics ?: return emptyList()
+        return listening?.allPassages().orEmpty().filter { it.status == "published" && it.taskType in topics && it.imageKey == null }
     }
 
     /** The photos a task may show: published picture recordings of the task's topics. */
@@ -472,7 +495,7 @@ class MockTestService(
             )
         }
         val interviewText = speaking?.promptsByIds(state.speaking.filter { it.kind == INTERVIEW }.map { it.ref })?.associate { it.id to it.text }.orEmpty()
-        val pictures = recordings(state.speaking.filter { it.kind == PHOTO }.map { it.ref })
+        val pictures = recordings(state.speaking.filter { it.kind == PHOTO || it.kind == LISTEN }.map { it.ref })
         val items = state.speaking.mapIndexed { i, slot ->
             when (slot.kind) {
                 REPEAT -> {
@@ -484,6 +507,13 @@ class MockTestService(
                     MockSpeakingItem(
                         i, PHOTO, null, seconds = slot.seconds, prepSeconds = slot.prepSeconds,
                         imageUrl = picture?.imageKey?.let { "${audioBase ?: ""}/$it" }, imageAlt = picture?.imageAlt,
+                    )
+                }
+                LISTEN -> {
+                    val recording = pictures[slot.ref]
+                    MockSpeakingItem(
+                        i, LISTEN, slot.type?.let { t -> section.tasks.firstOrNull { it.type == t } }?.instructions,
+                        recording?.audioKey?.let { "${audioBase ?: ""}/$it" }, recording?.durationMs ?: 0, seconds = slot.seconds, prepSeconds = slot.prepSeconds,
                     )
                 }
                 else -> MockSpeakingItem(i, INTERVIEW, interviewText[slot.ref], seconds = slot.seconds.takeIf { it > 0 } ?: INTERVIEW_SECONDS, prepSeconds = slot.prepSeconds)
@@ -611,20 +641,22 @@ class MockTestService(
             )
         }
         val said = slot.result?.let { Json.decodeFromString(InterviewAnswer.serializer(), it) }
+        val heard = if (slot.kind == LISTEN) transcriptOf(listening?.passage(slot.ref)) else null
         return ReviewQuestion(
             "speaking", slot.level,
-            speaking = SpeakingReview(referenceText = "Interview question", transcript = said?.transcript, score = said?.score ?: 0, recorded = said != null, notes = said?.criteria.orEmpty()),
+            speaking = SpeakingReview(referenceText = heard ?: "Interview question", transcript = said?.transcript, score = said?.score ?: 0, recorded = said != null, notes = said?.criteria.orEmpty()),
             earned = (said?.score ?: 0) / 100.0, max = 1.0,
         )
     }
 
     @Serializable
-    private class InterviewAnswer(val score: Int, val transcript: String, val criteria: List<String> = emptyList())
+    private class InterviewAnswer(val score: Int, val transcript: String, val criteria: List<String> = emptyList(), val content: Int? = null)
 
     private companion object {
         const val REPEAT = "repeat"
         const val INTERVIEW = "interview"
         const val PHOTO = "photo"
+        const val LISTEN = "listen"
         /** The longest answer one recording can hold on the server (its size limit is about two minutes of 16 kHz mono). */
         const val MAX_SPEAK_SECONDS = 120
         const val REPEAT_SECONDS = 12
