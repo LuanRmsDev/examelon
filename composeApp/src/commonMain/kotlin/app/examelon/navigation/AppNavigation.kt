@@ -164,8 +164,10 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
         }
         tab<ProfileRoute>(nav, Tab.Profile) {
             val uriHandler = LocalUriHandler.current
+            val hour = remember { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour }
             ProfileScreen(
                 account = account,
+                greeting = greetingFor(hour, account.firstName),
                 details = YourDetails.of(profile.profile),
                 onOpenDetails = { step -> nav.navigate(DetailsRoute(step.name)) },
                 themeMode = settings.themeMode,

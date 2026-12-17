@@ -18,27 +18,30 @@ import app.examelon.shared.api.PlanResponse
 import app.examelon.shared.api.ProfileResponse
 import app.examelon.ui.components.Avatar
 import app.examelon.ui.components.ExButton
-import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ListGroup
 import app.examelon.ui.components.ListRow
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.components.SectionHeader
 import app.examelon.ui.components.initialsOf
 import app.examelon.ui.theme.Examelon
+import app.examelon.ui.theme.Radius
 import app.examelon.ui.theme.Space
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 /** What the learner said about themselves, as words for the "Your details" rows. A row stays "Not set" until it is answered. */
 data class YourDetails(
@@ -72,10 +75,12 @@ fun ProfileScreen(
     onOpenPremium: () -> Unit = {},
     /** Change the answers behind "Your details". */
     onOpenDetails: (OnboardingStep) -> Unit = {},
+    /** The line at the top of the page, such as "Good morning, Maya". */
+    greeting: String = account.firstName?.let { "Hello, $it" } ?: "Hello",
 ) {
     LaunchedEffect(Unit) { onShown() }
-    val accountCard = @Composable { AccountCard(account) }
-    val rest = @Composable {
+    // What belongs to the learner: who they are, their level and their plan.
+    val you = @Composable {
         Column(verticalArrangement = Arrangement.spacedBy(Space.s6)) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your details")
@@ -90,13 +95,18 @@ fun ProfileScreen(
                 ) { (label, value, step) -> ListRow(label, value = value ?: "Not set", onClick = step?.let { { onOpenDetails(it) } }, chevron = step != null) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
-                SectionHeader("Plan")
-                PlanRow(plan, onRetryPlan)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Your level")
                 LevelRows(plan, progress, onOpenProgress, onOpenPlacement, onOpenPremium)
             }
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                SectionHeader("Plan")
+                PlanRow(plan, onRetryPlan)
+            }
+        }
+    }
+    // How the app behaves, its legal pages, and leaving it.
+    val app = @Composable {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.s6)) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 SectionHeader("Appearance")
                 ThemeSelector(themeMode, onThemeChange)
@@ -115,27 +125,39 @@ fun ProfileScreen(
         }
     }
     ScreenScaffold("Profile") {
+        GreetingBanner(greeting, account, plan.plan?.let(::planName))
         if (hasRoomForTwoColumns()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
-                Column(Modifier.weight(1f)) { accountCard() }
-                Column(Modifier.weight(2f)) { rest() }
+                Column(Modifier.weight(1f)) { you() }
+                Column(Modifier.weight(1f)) { app() }
             }
         } else {
-            accountCard()
-            rest()
+            you()
+            app()
         }
     }
 }
 
+/** The top of the page: the greeting on a `brand` band, with the avatar, the email and the plan's name under it. */
 @Composable
-private fun AccountCard(account: Account) {
+private fun GreetingBanner(greeting: String, account: Account, planName: String?) {
     val c = Examelon.colors
-    ExCard(padding = Space.s5) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s4), verticalAlignment = Alignment.CenterVertically) {
-            Avatar(initialsOf(account.name, account.email))
-            Column(Modifier.weight(1f)) {
-                account.name?.let { Text(it, style = Examelon.type.heading2, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                account.email?.let { Text(it, style = Examelon.type.body, color = c.inkMuted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    Row(
+        Modifier.fillMaxWidth().background(c.brand, RoundedCornerShape(Radius.xl)).padding(horizontal = Space.s5, vertical = Space.s6),
+        horizontalArrangement = Arrangement.spacedBy(Space.s4),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Avatar(initialsOf(account.name, account.email), size = if (LocalWideLayout.current) 72.dp else 56.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s1)) {
+            Text(greeting, style = Examelon.type.heading1, color = c.onBrand, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            account.email?.let { Text(it, style = Examelon.type.body, color = c.onBrand.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            planName?.let {
+                Text(
+                    "$it plan",
+                    style = Examelon.type.label,
+                    color = c.onBrand,
+                    modifier = Modifier.padding(top = Space.s1).background(c.onBrand.copy(alpha = 0.18f), CircleShape).padding(horizontal = Space.s3, vertical = Space.s1),
+                )
             }
         }
     }
