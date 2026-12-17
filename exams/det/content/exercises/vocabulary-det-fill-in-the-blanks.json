@@ -241,7 +241,9 @@
       "slots": [
        [
         "gised",
-        "apologised"
+        "apologised",
+        "gized",
+        "apologized"
        ]
       ]
      },
@@ -283,7 +285,9 @@
       "slots": [
        [
         "red",
-        "offered"
+        "offered",
+        "rs",
+        "offers"
        ]
       ]
      },
@@ -477,7 +481,9 @@
       "slots": [
        [
         "ights",
-        "highlights"
+        "highlights",
+        "ighted",
+        "highlighted"
        ]
       ]
      },
@@ -504,7 +510,9 @@
       "slots": [
        [
         "buted",
-        "contributed"
+        "contributed",
+        "bute",
+        "contribute"
        ]
       ]
      },
@@ -615,7 +623,9 @@
       "slots": [
        [
         "enged",
-        "challenged"
+        "challenged",
+        "enges",
+        "challenges"
        ]
       ]
      },
@@ -698,7 +708,9 @@
       "slots": [
        [
         "orates",
-        "incorporates"
+        "incorporates",
+        "orated",
+        "incorporated"
        ]
       ]
      },
@@ -726,7 +738,9 @@
       "slots": [
        [
         "inise",
-        "scrutinise"
+        "scrutinise",
+        "inize",
+        "scrutinize"
        ]
       ]
      },

@@ -30,6 +30,10 @@ data class MockSectionInfo(
     /** How many times a recording plays; null when the section has no audio. */
     val audioPlays: Int? = null,
     val adaptive: Boolean = false,
+    /** Some question types play their recordings a different number of times from [audioPlays] (DET Interactive Listening). Added later. */
+    val playsVary: Boolean = false,
+    /** Some questions or blocks have a time of their own inside the section's (DET). Added later. */
+    val timedQuestions: Boolean = false,
 )
 
 /** What `POST /v1/mock/{exam}/start` answers. No questions yet: each section is started on its own, so its clock starts then. */

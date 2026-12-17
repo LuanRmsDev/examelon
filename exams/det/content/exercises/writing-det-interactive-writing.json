@@ -20,7 +20,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "In my free time I like to go hiking with my friends. We usually choose a trail near the city and walk for three or four hours. I enjoy it because it helps me forget about work and I feel healthier afterwards. It is also a good way to see beautiful places and talk with people I care about."
+       "In my free time I like to go hiking with my friends. We usually choose a trail near the city and walk for three or four hours on a Saturday. I enjoy it because it helps me forget about work, and I feel healthier and calmer afterwards. It is also a good way to see beautiful places and to talk with people I care about."
       ],
       "slots": [
        [
@@ -47,7 +47,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Yes, I would recommend it, even to very busy people. A short walk of one hour at the weekend is enough to feel the benefits, and it does not cost anything."
+       "Yes, I would recommend it, even to someone who is very busy. A short walk of one hour at the weekend fits into almost any schedule, it costs nothing, and it gives you more energy for the rest of the week."
       ],
       "slots": [
        [
@@ -86,7 +86,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I grew up in a small coastal town in the south. It is special because of its old harbour, where fishermen still sell fresh fish every morning. In summer the streets fill with visitors, but in winter it is calm and quiet."
+       "I grew up in a small coastal town in the south of my country. This place is special because of its old harbour, where fishermen still sell fresh fish every morning. In summer the streets fill with visitors from the city, but in winter the town is calm and quiet, and everyone seems to know each other."
       ],
       "slots": [
        [
@@ -114,7 +114,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I would build better bus connections to the nearest city. Many young people leave because it is hard to get to work or university, and better transport would let them stay."
+       "I would change the bus connections to the nearest city and improve them. Many young people leave because it is hard to get to work or university, and better buses would help them stay and keep the town alive."
       ],
       "slots": [
        [
@@ -153,7 +153,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I prefer shopping in shops, especially for clothes. I like to try things on and see the real colours before I pay. Online shopping is quick, but I often have to send things back because they do not fit."
+       "I prefer shopping in a real shop, especially for clothes and shoes. I like to try things on and see the real colours before I pay, because photos on a website can be misleading. Online shopping is quick and sometimes cheaper, but I often have to send things back because they do not fit, and that takes a lot of time."
       ],
       "slots": [
        [
@@ -183,7 +183,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I partly agree. Small shops find it hard to compete on price, but many of them now sell online too, so the internet can also help them reach new customers."
+       "I partly agree. Small local shops find it hard to compete on price, and some business owners have closed. However, many of them now sell online too, so the internet can also help them reach new customers far away."
       ],
       "slots": [
        [
@@ -222,7 +222,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I taught myself to play the guitar when I was fifteen. I watched free video lessons and practised every evening for about half an hour. At first my fingers hurt and progress was slow, but after a few months I could play songs I loved."
+       "One skill I learned outside school is playing the guitar. I taught myself when I was fifteen. I watched free video lessons and practised every evening for about half an hour, and a friend showed me some chords. At first my fingers hurt and progress was slow, but after a few months I could play the songs I loved, and I felt very proud."
       ],
       "slots": [
        [
@@ -249,7 +249,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I think most people need both. Learning alone builds motivation and independence, but a teacher notices mistakes you cannot see yourself and saves you a lot of time."
+       "I think most people learn better with a teacher, at least at the start, because a teacher notices mistakes you cannot see yourself. Learning on your own builds motivation, but the best reason to have a teacher is that it saves time."
       ],
       "slots": [
        [
@@ -288,7 +288,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I believe cars should be banned from most city centres. Fewer cars would mean cleaner air, less noise and safer streets for children and cyclists. Many European cities have already done this, and their shops have not suffered."
+       "In my opinion, cars should be banned from most city centres. Fewer cars would mean cleaner air, less noise and safer streets for children and cyclists. I believe people would also walk more and enjoy the centre more. Many European cities have already closed their central streets to traffic, and their shops and cafés have not suffered at all."
       ],
       "slots": [
        [
@@ -321,7 +321,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "A ban would be difficult for older or disabled people and for deliveries. Cities could solve this with frequent free buses, special permits and delivery times early in the morning."
+       "A ban could be a problem for older or disabled people and for deliveries. A city could solve this with frequent free buses, special permits for people who need a car, and delivery times early in the morning."
       ],
       "slots": [
        [
@@ -360,7 +360,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Technology has made it much easier to stay in touch with friends who live far away. We can send messages and photos instantly and even make video calls for free. However, some people spend so much time online that they see their friends in person less often."
+       "Technology has changed the way we make and keep friends. With a phone and social media, it is much easier to stay in touch with friends who live far away. We can send messages and photos instantly and even make video calls for free. However, some people now spend so much time online that friendship feels different, and they see their friends in person less often."
       ],
       "slots": [
        [
@@ -391,7 +391,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I think it is possible. Some of my closest friends are people I met through an online game, and we support each other through difficult times. Meeting in person is special, but trust and honesty matter more."
+       "I think it is possible to have a real friendship online. Some of my closest friends are people I have never met in person; we met through an online game, and we support each other through difficult times. Trust matters more than distance."
       ],
       "slots": [
        [
@@ -430,7 +430,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Tourism brings money and jobs to small towns, and it can help to protect historic buildings and local traditions. On the other hand, too many visitors can make housing expensive and crowd the streets so much that residents no longer enjoy living there."
+       "Tourism has clear advantages for a small town. It brings money and jobs, and the benefit can help protect historic buildings and local traditions. On the other hand, there are also disadvantages. Too many visitors can make housing expensive, which is a real problem for local families, and the streets can become so crowded that residents no longer enjoy living there."
       ],
       "slots": [
        [
@@ -461,7 +461,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I would introduce a small daily tourist tax. The money would pay for cleaning and public transport, and it might also encourage visitors to stay longer rather than come only for a few hours."
+       "If I were the mayor, I would introduce a small daily tax for tourists. The money would pay for cleaning and public transport, and it might also encourage visitors to stay longer instead of coming for just a few hours."
       ],
       "slots": [
        [
@@ -499,7 +499,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "A four-day week could improve employees' well-being, giving them more time for family, rest and personal projects. Several trials have reported that productivity stayed the same or even rose, because people were more focused. However, it may be harder to apply in sectors such as healthcare, where services must run every day."
+       "A four-day working week could have several positive effects. It would improve the well-being of employees and staff, giving them more time for family, rest and personal projects. Several trials have reported that productivity stayed the same or even rose, because workers were more focused. However, the impact would be harder to manage in sectors such as healthcare, where services must run every day."
       ],
       "slots": [
        [
@@ -532,7 +532,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "I think governments should encourage experiments rather than impose the change. Tax incentives for companies that run trials would build evidence, while each sector could decide what suits its customers and staff."
+       "I think the government should encourage experiments rather than impose a law. Tax incentives for companies that run trials would build evidence, because every business is different, and each employer could then decide what suits its customers and staff."
       ],
       "slots": [
        [
@@ -576,7 +576,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Public money for the arts is often criticised when hospitals and schools need funding, yet culture plays a vital role in a healthy society. Museums, theatres and libraries offer education, bring communities together and attract visitors who support local businesses. The amounts involved are usually small compared with other budgets."
+       "Public money for the arts is often criticised when hospitals and schools need funding, yet culture plays a vital role in a healthy society. Museums, theatres and libraries offer education, bring communities together and attract visitors who support local businesses. Compared with other priorities, such as health, the amounts spent on art are usually small, so I think this funding is justified."
       ],
       "slots": [
        [
@@ -610,7 +610,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "They could publish clear evidence of their impact, such as the number of school visits, free events and jobs created. Opening their doors to people who rarely visit cultural venues would also show their value to the whole community."
+       "Arts organisations could show their value by publishing clear evidence of their benefit, such as school visits, free events and jobs created. Opening their doors to people who rarely visit would demonstrate that they deserve the money they receive."
       ],
       "slots": [
        [
@@ -649,7 +649,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Writing software can be genuinely helpful: it corrects grammar, suggests clearer wording and helps students who find writing difficult to express their ideas. The risk is that some students rely on it so heavily that they never develop their own voice or the ability to organise an argument."
+       "Writing software and AI tools can be genuinely helpful for students at school and university. They correct grammar, suggest clearer wording and help students who find writing difficult to express their ideas. The risk is that some students rely on these tools so heavily that they never develop their own voice, which is bad for learning, or the ability to organise an argument without help."
       ],
       "slots": [
        [
@@ -682,7 +682,7 @@
      "maxScore": 10,
      "key": {
       "correct": [
-       "Teachers could assess the process as well as the final text, for example through drafts, short conversations about the work and some writing done in class. This rewards genuine understanding while still allowing students to use tools sensibly."
+       "Teachers should adapt their assessments rather than ban the tools. They could change exams to include some writing done in class, look at drafts as well as the final text, and talk with students about their work, so that tests reward real understanding."
       ],
       "slots": [
        [

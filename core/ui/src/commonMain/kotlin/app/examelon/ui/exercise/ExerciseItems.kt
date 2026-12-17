@@ -151,7 +151,8 @@ private fun Highlight(passage: String, answer: List<String>, onSelect: (first: I
     Text("Tap the first and the last word of your answer in the passage. Tap the selection to clear it.", style = Examelon.type.caption, color = c.inkMuted)
     FlowRow(
         Modifier.fillMaxWidth().background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s3),
-        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(Space.s1),
+        // Words sit about a space apart (the padding of each word plus 1 dp), so the passage still reads as text.
+        horizontalArrangement = Arrangement.spacedBy(1.dp), verticalArrangement = Arrangement.spacedBy(Space.s1),
     ) {
         words.forEachIndexed { i, w ->
             val selected = range != null && i in range

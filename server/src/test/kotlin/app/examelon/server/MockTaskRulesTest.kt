@@ -24,7 +24,6 @@ import app.examelon.server.domain.speaking.StoredPrompt
 import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.Evidence
-import app.examelon.shared.api.ExerciseEngine
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.ListeningEngine
 import app.examelon.shared.api.MockCheck

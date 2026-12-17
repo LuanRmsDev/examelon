@@ -220,7 +220,7 @@ private fun Intro(state: MockState, onIntent: (MockIntent) -> Unit) {
             if ("listening" in sectionSkills || "speaking" in sectionSkills) add("use headphones")
         }.joinToString(" and ") + "."
         Text(
-            "• $tips" + exam.sections.firstOrNull { it.skill == "listening" }?.audioPlays?.let { " Listening recordings play ${times(it)}." }.orEmpty() + (if ("speaking" in sectionSkills) " Speaking uses your microphone." else ""),
+            "• $tips" + exam.sections.firstOrNull { it.skill == "listening" }?.let { l -> l.audioPlays?.let { if (l.playsVary) " How many times a listening recording plays depends on the question." else " Listening recordings play ${times(it)}." } }.orEmpty() + (if ("speaking" in sectionSkills) " Speaking uses your microphone." else ""),
             style = Examelon.type.body, color = c.inkMuted,
         )
         Text("• It counts as your free test for today from the moment you start. Afterwards you can go through every question.", style = Examelon.type.body, color = c.inkMuted)
@@ -239,7 +239,11 @@ private fun SectionIntro(info: MockSectionInfo, index: Int, total: Int, onBegin:
         if (info.tasks.isNotEmpty()) Text("Task types: ${info.tasks.joinToString(", ")}.", style = Examelon.type.body, color = c.inkMuted)
         Text("• The ${minutes(info.seconds)} start when you press the button, and they keep running.", style = Examelon.type.body, color = c.inkMuted)
         if (!info.canGoBack) Text("• You cannot go back to an earlier question.", style = Examelon.type.body, color = c.inkMuted)
-        info.audioPlays?.let { Text("• Each recording plays ${times(it)}. Press play when you are ready.", style = Examelon.type.body, color = c.inkMuted) }
+        info.audioPlays?.let {
+            val plays = if (info.playsVary) "How many times a recording plays depends on the question; the note under the play button says how often." else "Each recording plays ${times(it)}."
+            Text("• $plays Press play when you are ready.", style = Examelon.type.body, color = c.inkMuted)
+        }
+        if (info.timedQuestions) Text("• Some questions have their own time, shown above them. When it runs out, the test goes on to the next one.", style = Examelon.type.body, color = c.inkMuted)
         if (info.adaptive) Text("• The section has two parts. How you do in the first decides how hard the second is.", style = Examelon.type.body, color = c.inkMuted)
         if (info.skill == "speaking") Text("• Allow the microphone. Record each answer, then go on. Speak clearly and at a natural pace.", style = Examelon.type.body, color = c.inkMuted)
         Text("Section ${index + 1} of $total", style = Examelon.type.caption, color = c.inkMuted)
@@ -363,7 +367,11 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
                 )
                 if (state.marksAsItGoes(q)) {
                     when {
-                        marked != null -> Message(if (marked.correct) "Right." else "Not quite. The right answer is marked.")
+                        // A result, not a problem to fix: the options already carry "Correct" and "Your answer".
+                        marked != null -> Text(
+                            if (marked.correct) "Right." else "Not quite. The right answer is marked.",
+                            style = Examelon.type.bodyStrong, color = if (marked.correct) c.success else c.ink,
+                        )
                         q.key in state.checking -> Text("Checking your answer…", style = Examelon.type.caption, color = c.inkMuted)
                         else -> Text("Your choice is marked as soon as you make it, and it cannot be changed.", style = Examelon.type.caption, color = c.inkMuted)
                     }

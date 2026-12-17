@@ -90,7 +90,9 @@ class MockRoutesTest {
     fun aChoiceIsMarkedOnlyInAnOpenSectionOfTheLearnersOwnTest() = app {
         val session = start("alice")
         val body = json.encodeToString(MockCheck.serializer(), MockCheck(0, "q1", listOf("a")))
-        assertEquals(HttpStatusCode.BadRequest, check("alice", session.id, body).status, "the section has not been started")
+        val notOpen = check("alice", session.id, body)
+        assertEquals(HttpStatusCode.BadRequest, notOpen.status, "the section has not been started")
+        assertEquals("""{"error":"This section is not open."}""", notOpen.bodyAsText(), "the body is read, and the service refuses it")
         assertEquals(HttpStatusCode.NotFound, check("bob", session.id, body).status, "someone else's test does not exist for them")
         assertEquals(HttpStatusCode.BadRequest, check("alice", session.id, "{\"part\":").status, "a broken body")
     }

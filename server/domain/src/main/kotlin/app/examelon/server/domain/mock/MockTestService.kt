@@ -467,7 +467,7 @@ class MockTestService(
                 ?: section.tasks.firstOrNull { def.sources[it.type]?.let { s -> stored.skill in s.skills && stored.topic in s.topics } == true }
             val items = view.items.filter { it.id in part.itemIds }.map { item -> forTask(item, task, stored) }
             PlacementPart(
-                section.skill, view.copy(items = items), task?.label.orEmpty(),
+                section.skill, view.copy(items = items, instructions = task?.instructions ?: view.instructions), task?.label.orEmpty(),
                 itemSeconds = task?.itemSeconds ?: 0, partSeconds = task?.partSeconds ?: 0, audioPlays = task?.audioPlays, feedback = task?.feedback == true,
             )
         }
@@ -583,7 +583,11 @@ class MockTestService(
 
     private fun openFor(profile: ExamProfile): Duration = Duration.ofSeconds(profile.totalSeconds.toLong()).plus(BREAKS)
 
-    private fun info(s: ExamSection) = MockSectionInfo(s.skill, s.label, s.seconds, s.items, s.tasks.map { it.label }, s.canGoBack, s.audioPlays, s.adaptive)
+    private fun info(s: ExamSection) = MockSectionInfo(
+        s.skill, s.label, s.seconds, s.items, s.tasks.map { it.label }, s.canGoBack, s.audioPlays, s.adaptive,
+        playsVary = s.tasks.any { (it.audioPlays != null && it.audioPlays != s.audioPlays) || it.feedback },
+        timedQuestions = s.tasks.any { it.itemSeconds > 0 || it.partSeconds > 0 },
+    )
 
     private fun measure(attempt: app.examelon.shared.api.AttemptResponse, wav: ByteArray, referenceMs: Int): SpokenAttempt {
         val audio = WavAudio.parse(wav)?.trimmed(paddingMs = 0)

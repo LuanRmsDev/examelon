@@ -403,16 +403,16 @@
     {
      "id": "q4",
      "engine": "HIGHLIGHT",
-     "prompt": "Why did the train stop?",
+     "prompt": "How long did the train stop at the snowy station?",
      "key": {
       "slots": [
        [
-        "the train stopped for an hour in a snowy station",
-        "stopped for an hour in a snowy station"
+        "for an hour",
+        "an hour"
        ]
       ]
      },
-     "explanation": "The answer is in the passage: “the train stopped for an hour in a snowy station”."
+     "explanation": "The answer is in the passage: “for an hour”."
     },
     {
      "id": "q5",

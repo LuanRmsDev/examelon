@@ -150,7 +150,7 @@ Built 2026-12-17 as drafts (see "Phase 3" below for what a person still reviews)
 | Read and Complete | 12 paragraphs × 10 gaps (C-test), 3 per level | `content/exercises/reading-det-read-and-complete.json` |
 | Interactive Reading | 8 passages × 6 questions (4 stories, 4 factual), 2 Highlight questions each, with more than one accepted span where a shorter answer is also right | `content/exercises/reading-det-interactive-reading.json` (mock tests only: Practice does not list topic `det_interactive_reading`) |
 | Interactive Listening | 6 scenarios (A2–C1; 3 student–student, 3 student–professor), 9 questions each | `content/listening/listening.json` (`det_scenario`) |
-| Photos | 12 CC0 photos (scenes and objects, no recognisable faces), one written question each; the same pictures serve Speak About the Photo | `content/photographs/` (`det_photo`), sources in `images/SOURCES.md` |
+| Photos | 10 CC0 photos (scenes and objects, no recognisable faces, no readable brands or addresses), one written question each; the same pictures serve Speak About the Photo | `content/photographs/` (`det_photo`), sources in `images/SOURCES.md` |
 | Interactive Writing | 10 question and follow-up pairs, with a model answer and content points | `content/exercises/writing-det-interactive-writing.json` |
 | Speaking and writing prompts | the shared ones tagged `det`; the 152 interview prompts are now tagged `det` too | `content/speaking/` |
 
@@ -167,6 +167,8 @@ A learner sees repeats from about the fourth test with these pools. They grow af
    - the flow rules, and the timeouts per question;
    - the result, Progress and the review;
    - on a phone: the microphone and the three plays of Listen and Type.
+
+   **Done in the browser 2026-12-17** (web, local harness): per-question and per-block timers and the move on when they run out, Next only after an answer, Highlight, the scenario's lines and marked turns, the summary, photos in writing and speaking, preparation time with recording starting by itself, the result with the combined subscores, and the review. Fixed on the way: stage 2 opened with stage 1's answers, the introductions said every recording plays 3 times, shared practice sets showed practice instructions, and a right turn was shown as an error. Not covered locally: Listen and Type's audio (its clips are in the production catalog only) and a phone.
 6. **Review and load**: a person reviews every key and every pseudo-word, then the content is loaded in production.
 
 ## Known gaps against the real exam (expected in the first version)

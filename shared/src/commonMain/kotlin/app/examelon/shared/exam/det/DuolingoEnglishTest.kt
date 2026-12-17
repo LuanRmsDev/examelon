@@ -44,13 +44,19 @@ object DuolingoEnglishTest {
                 // 7 × 1 min, and two scenarios of 6 min 30 s plus 75 s for the summary. Listen and Type plays up to three times.
                 "listening", "Listening", seconds = 7 * 60 + 2 * (390 + 75), audioPlays = 3, adaptive = true,
                 tasks = listOf(
-                    ExamTask("listen_and_type", "Listen and Type", 7, ALL, itemSeconds = 60),
+                    ExamTask(
+                        "listen_and_type", "Listen and Type", 7, ALL, itemSeconds = 60,
+                        instructions = "Type the sentence you hear. You can play it up to 3 times, and you have 1 minute.",
+                    ),
                     // Two scenarios, one per stage, of nine questions each: three Listen and Complete gaps (the scenario's description, played
                     // as often as wanted), five Listen and Respond turns (each line once, marked as it is chosen) and the summary, which
                     // counts toward Writing as in the real test.
                     ExamTask(
                         "interactive_listening", "Interactive Listening", 18, ALL, partSeconds = 390 + 75,
                         audioPlays = ExamTask.UNLIMITED_PLAYS, writtenSkill = "writing", feedback = true, segments = true,
+                        instructions = "You take part in a conversation. First complete the description of the situation; play it as often as you like. " +
+                            "Then choose the best reply to each line you hear: each line plays once, and you see at once whether your reply was right. " +
+                            "Last, summarize the conversation in writing.",
                     ),
                 ),
             ),
@@ -58,10 +64,16 @@ object DuolingoEnglishTest {
                 // 3 × 1 min; 30 s + 5 min + 3 min; 30 s + 5 min.
                 "writing", "Writing", seconds = 3 * 60 + (30 + 300 + 180) + (30 + 300),
                 tasks = listOf(
-                    ExamTask("write_about_photo", "Write About the Photo", 3, ALL, itemSeconds = 60, audioPlays = 0),
+                    ExamTask(
+                        "write_about_photo", "Write About the Photo", 3, ALL, itemSeconds = 60, audioPlays = 0,
+                        instructions = "Write one or more sentences that describe the photo. You have 1 minute for each photo.",
+                    ),
                     // The question, then its follow-up: one block of two written answers, 5 and 3 minutes (the 30 s to read are in the block).
                     ExamTask("interactive_writing", "Interactive Writing", 2, ALL, partSeconds = 30 + 300 + 180),
-                    ExamTask("writing_sample", "Writing Sample", 1, ALL, itemSeconds = 30 + 300),
+                    ExamTask(
+                        "writing_sample", "Writing Sample", 1, ALL, itemSeconds = 30 + 300,
+                        instructions = "Read the question, then write about it for 5 minutes. The box shows how many words to write.",
+                    ),
                 ),
             ),
             ExamSection(

@@ -163,60 +163,6 @@
    ]
   },
   {
-   "id": "det-ph-honey-jars",
-   "taskType": "det_photo",
-   "title": "Honey jars",
-   "accent": "US",
-   "cefrLevel": "A2",
-   "topics": [
-    "food",
-    "shopping"
-   ],
-   "image": "honey-jars.jpg",
-   "imageAlt": "Several glass jars of golden honey with white lids and round labels that say Honey, standing on a patterned blue cloth.",
-   "transcript": [
-    {
-     "text": "Write one or more sentences that describe the image.",
-     "speaker": "Narrator"
-    }
-   ],
-   "questions": [
-    {
-     "id": "det-ph-honey-jars-1",
-     "engine": "WRITTEN_RESPONSE",
-     "prompt": "Write one or more sentences that describe the image.",
-     "key": {
-      "correct": [
-       "Several jars of honey are standing on a table at a market."
-      ],
-      "slots": [
-       [
-        "honey"
-       ],
-       [
-        "jar",
-        "jars",
-        "glass"
-       ],
-       [
-        "label"
-       ],
-       [
-        "table",
-        "cloth",
-        "market"
-       ]
-      ]
-     },
-     "explanation": "A good description says what is in the picture and where. For example: “Several jars of honey are standing on a table at a market.”",
-     "evidenceLines": [
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
    "id": "det-ph-breakfast-table",
    "taskType": "det_photo",
    "title": "Breakfast table",
@@ -433,61 +379,6 @@
       ]
      },
      "explanation": "A good description says what is in the picture and where. For example: “Four colourful bicycles are leaning against a fence near the beach.”",
-     "evidenceLines": [
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "id": "det-ph-study-desk",
-   "taskType": "det_photo",
-   "title": "Study desk",
-   "accent": "US",
-   "cefrLevel": "B1",
-   "topics": [
-    "study",
-    "technology"
-   ],
-   "image": "study-desk.jpg",
-   "imageAlt": "A desk seen from above with an open laptop, a smartphone lying on an open book, a notebook with pencils, a row of books and a small leaflet.",
-   "transcript": [
-    {
-     "text": "Write one or more sentences that describe the image.",
-     "speaker": "Narrator"
-    }
-   ],
-   "questions": [
-    {
-     "id": "det-ph-study-desk-1",
-     "engine": "WRITTEN_RESPONSE",
-     "prompt": "Write one or more sentences that describe the image.",
-     "key": {
-      "correct": [
-       "Someone has left a laptop, a phone and some books on a desk while studying."
-      ],
-      "slots": [
-       [
-        "laptop",
-        "computer"
-       ],
-       [
-        "phone",
-        "smartphone"
-       ],
-       [
-        "book",
-        "notebook"
-       ],
-       [
-        "pencils",
-        "desk",
-        "study"
-       ]
-      ]
-     },
-     "explanation": "A good description says what is in the picture and where. For example: “Someone has left a laptop, a phone and some books on a desk while studying.”",
      "evidenceLines": [
       0,
       0

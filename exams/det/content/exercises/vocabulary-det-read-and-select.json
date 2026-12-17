@@ -830,7 +830,7 @@
     {
      "id": "q2",
      "engine": "MULTIPLE_CHOICE",
-     "prompt": "harbour",
+     "prompt": "blanket",
      "options": [
       {
        "id": "yes",
@@ -846,7 +846,7 @@
        "yes"
       ]
      },
-     "explanation": "“harbour” is a real English word."
+     "explanation": "“blanket” is a real English word."
     },
     {
      "id": "q3",

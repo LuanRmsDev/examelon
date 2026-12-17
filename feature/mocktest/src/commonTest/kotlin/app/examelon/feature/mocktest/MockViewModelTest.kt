@@ -133,7 +133,8 @@ class MockViewModelTest {
         assertEquals(listOf("b"), backend.submitted.single().second.answers.single().answer)
         assertEquals(MockStep.PLAYING, vm.state.value.step)
         assertEquals(2, vm.state.value.stage?.stage)
-        assertTrue(vm.state.value.answers.isEmpty().not(), "answers are kept until the section ends")
+        // The second stage reuses the block number and the item id (q1): it must not open with the first stage's answer.
+        assertTrue(vm.state.value.answers.isEmpty(), "a new stage starts with no answers: ${vm.state.value.answers}")
         vm.send(MockIntent.FinishStage)
         assertEquals(MockStep.SECTION_INTRO, vm.state.value.step)
         assertEquals(1, vm.state.value.section)

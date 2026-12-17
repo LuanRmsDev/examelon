@@ -107,6 +107,11 @@ data class ExamTask(
     val prepSeconds: Int = 0,
     /** Speaking: the question comes with a photo to describe. */
     val photo: Boolean = false,
+    /**
+     * What the learner is told for this task in a mock test, in place of the set's own instructions. For a task drawn from shared
+     * practice sets, whose instructions speak of practice ("listen as many times as you like", "check it against the model answer").
+     */
+    val instructions: String? = null,
 ) {
     companion object {
         const val UNLIMITED_PLAYS = 99

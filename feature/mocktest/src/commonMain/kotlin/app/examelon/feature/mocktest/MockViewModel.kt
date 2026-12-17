@@ -223,7 +223,8 @@ class MockViewModel(
             }
             try {
                 val next = backend.submit(session.id, s.section, MockSubmit(answers)).next
-                if (next != null) _state.update { show(it, next) } else moveOn()
+                // A new stage starts clean: its questions are new even where their block number and id repeat the first stage's.
+                if (next != null) _state.update { show(it.copy(answers = emptyMap(), plays = emptyMap(), checked = emptyMap(), checking = emptySet()), next) } else moveOn()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiException) {

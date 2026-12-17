@@ -107,6 +107,8 @@ class DetMockTest {
         val s = service()
         val session = s.start("u1", "det")
         assertEquals(listOf("reading", "listening", "writing", "speaking"), session.sections.map { it.skill })
+        assertEquals(listOf(false, true, true, false), session.sections.map { it.playsVary }, "listening turns and silent photos play differently from their section")
+        assertTrue(session.sections.all { it.timedQuestions }, "every section has questions with their own time")
 
         val reading = takeEmpty(s, session.id, 0)
         assertEquals(2, reading.size, "reading adapts after its first stage")
@@ -120,6 +122,7 @@ class DetMockTest {
 
         val listening = takeEmpty(s, session.id, 1)
         assertEquals(mapOf("Listen and Type" to 7, "Interactive Listening" to 18), byTask(*listening.toTypedArray()))
+        assertTrue(listening.flatMap { it.parts }.filter { it.task == "Listen and Type" }.all { "up to 3 times" in it.set.instructions }, "the test's rule, not the practice set's")
         val scenarios = listening.flatMap { it.parts }.filter { it.task == "Interactive Listening" }
         assertEquals(2, scenarios.size, "one scenario per stage")
         assertTrue(scenarios.all { it.feedback && it.set.passage == null }, "turns are marked as they go and the transcript is never sent")

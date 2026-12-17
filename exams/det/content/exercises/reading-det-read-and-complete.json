@@ -109,7 +109,9 @@
       "slots": [
        [
         "ue",
-        "blue"
+        "blue",
+        "ack",
+        "black"
        ],
        [
         "s",
@@ -263,7 +265,9 @@
       "slots": [
        [
         "nds",
-        "friends"
+        "friends",
+        "nd",
+        "friend"
        ],
        [
         "ded",
@@ -279,11 +283,15 @@
        ],
        [
         "tre",
-        "centre"
+        "centre",
+        "ter",
+        "center"
        ],
        [
         "ned",
-        "learned"
+        "learned",
+        "nt",
+        "learnt"
        ],
        [
         "sh",
@@ -761,7 +769,9 @@
        ],
        [
         "is",
-        "this"
+        "this",
+        "e",
+        "the"
        ]
       ]
      },
@@ -838,7 +848,9 @@
        ],
        [
         "dy",
-        "study"
+        "study",
+        "died",
+        "studied"
        ]
       ]
      },
