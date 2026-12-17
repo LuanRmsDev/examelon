@@ -15,14 +15,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 
 /**
  * [items] in as many equal columns as fit: each is at least [minCell] wide, up to [maxColumns]. It measures the room it is given (a card
  * on a foldable is much narrower than the window), so a name never gets squeezed into a sliver. Cards in one row share the tallest one's height.
  */
 @Composable
-fun <T> Grid(items: List<T>, modifier: Modifier = Modifier, minCell: Dp = 260.dp, maxColumns: Int = 3, item: @Composable (T) -> Unit) {
+fun <T> Grid(items: List<T>, modifier: Modifier = Modifier, minCell: Dp = GridCell.Card, maxColumns: Int = 3, item: @Composable (T) -> Unit) {
     val gap = Space.s4
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val columns = gridColumns(maxWidth, minCell, gap, maxColumns)
@@ -53,7 +52,7 @@ fun SidePanelPage(
     main: @Composable ColumnScope.() -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (maxWidth >= SplitFrom) {
+        if (maxWidth >= TwoColumnsFrom) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s6)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.s4), content = side)
                 Column(Modifier.weight(1.3f), verticalArrangement = Arrangement.spacedBy(Space.s6), content = main)

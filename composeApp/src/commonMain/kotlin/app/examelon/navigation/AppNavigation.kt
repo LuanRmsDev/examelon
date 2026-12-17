@@ -1,6 +1,7 @@
 
 package app.examelon.navigation
 
+import app.examelon.ui.components.PageWidth
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import app.examelon.core.AppConfig
@@ -302,7 +303,7 @@ private fun NavHostController.comingSoon(name: String) = navigate(ComingSoonRout
 private fun ComingSoonDialog(name: String, onDismiss: () -> Unit) {
     val c = Examelon.colors
     Surface(
-        modifier = Modifier.widthIn(max = 360.dp).padding(Space.s4),
+        modifier = Modifier.widthIn(max = PageWidth.Narrow).padding(Space.s4),
         shape = RoundedCornerShape(16.dp),
         color = c.surface,
     ) {

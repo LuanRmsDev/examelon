@@ -6,6 +6,7 @@ import app.examelon.shared.auth.MIN_PASSWORD_LENGTH
 import app.examelon.ui.components.AlertMark
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.ExamelonLogo
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.QuietAction
 import app.examelon.ui.theme.Examelon
@@ -95,7 +96,7 @@ fun AuthContent(state: AuthState, onIntent: (AuthIntent) -> Unit) {
             verticalArrangement = Arrangement.Center,
         ) {
             Column(
-                Modifier.widthIn(max = 400.dp).fillMaxWidth().padding(horizontal = Space.s5, vertical = Space.s8),
+                Modifier.widthIn(max = PageWidth.Narrow).fillMaxWidth().padding(horizontal = Space.s5, vertical = Space.s8),
                 verticalArrangement = Arrangement.spacedBy(Space.s3),
             ) {
                 ExamelonLogo(height = 32.dp, modifier = Modifier.align(Alignment.CenterHorizontally))

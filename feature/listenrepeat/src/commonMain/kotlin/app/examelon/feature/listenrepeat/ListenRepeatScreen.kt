@@ -13,7 +13,8 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
-import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.PageWidth
+import app.examelon.ui.components.SidebarFrom
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.FilterChip
 import app.examelon.ui.components.ListenButton
@@ -106,13 +107,13 @@ fun ListenRepeatContent(state: ListenRepeatState, playing: Boolean, onIntent: (L
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Wide windows can open the filters as a side panel next to the exercise; phones get a bottom sheet.
-        val wide = maxWidth >= WideWidth
+        val wide = maxWidth >= SidebarFrom
         var panelOpen by remember { mutableStateOf(false) }
         FeatureScaffold(
             title = "Listen & repeat",
             subtitle = "Listen, then say exactly what you heard.",
             onBack = onBack,
-            maxWidth = if (wide && panelOpen) SidePanelWidth else FeatureColumnWidth,
+            maxWidth = if (wide && panelOpen) PageWidth.Wide else PageWidth.Reading,
             headerTrailing = {
                 if (state.total > 0) Text("Clip ${state.number} of ${state.total}", style = Examelon.type.label, color = c.inkMuted)
             },
@@ -161,12 +162,6 @@ private fun ClipLength.label() = when (this) {
     ClipLength.MEDIUM -> "Medium (6\u20138 words)"
     ClipLength.LONG -> "Long (9+ words)"
 }
-
-/** At this width and above the filters can open as a side panel next to the exercise. */
-private val WideWidth = 840.dp
-
-/** Width of the page while the filter side panel is open. */
-private val SidePanelWidth = 1000.dp
 
 /** Wide windows: filters always visible beside the exercise, no extra tap needed. */
 @Composable

@@ -32,10 +32,9 @@ import app.examelon.ui.theme.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import app.examelon.ui.components.FeatureColumnWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.SplitPage
-import app.examelon.ui.components.WidePageWidth
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -171,7 +170,7 @@ fun MockContent(
         return
     }
     FeatureScaffold(
-        maxWidth = if (state.step == MockStep.PLAYING) WidePageWidth else FeatureColumnWidth,
+        maxWidth = if (state.step == MockStep.PLAYING) PageWidth.Wide else PageWidth.Reading,
         title = state.exam?.title ?: state.session?.title ?: "Mock test",
         subtitle = when (state.step) {
             MockStep.RESULT -> "Your estimated score"
@@ -315,7 +314,7 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
             if (recordedMs >= limitMs) sendRecording()
         }
     }
-    // Left: the clock and what to read, see or know. Right: what to answer and the button to go on.
+    // Context: the clock and what to read, see or know. Answer: what to answer and the button to go on.
     val about: @Composable ColumnScope.() -> Unit = {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             skillKindOf(state.info?.skill.orEmpty())?.let { SkillChip(it) }
@@ -402,7 +401,9 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
             if (state.sending) Text("Your last answer is still being processed. You can finish in a moment.", style = Examelon.type.caption, color = c.inkMuted)
         }
     }
-    SplitPage(left = left, right = right)
+    // Two columns only when there is something to read or look at beside the answer (SplitPage's rules).
+    val material = q is ItemQuestion && (q.item.imageUrl != null || (q.item.engine != ExerciseEngine.HIGHLIGHT && itemPart?.set?.passage != null))
+    SplitPage(left = left, material = material, right = right)
     if (asked) {
         AlertDialog(
             onDismissRequest = { asked = false },

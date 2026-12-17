@@ -7,8 +7,9 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExCard
 import androidx.compose.foundation.layout.widthIn
 import app.examelon.ui.components.Grid
+import app.examelon.ui.components.GridCell
 import app.examelon.ui.components.FeatureScaffold
-import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.LoadingSpinner
@@ -118,7 +119,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     }
     val inList = state.step == ExerciseStep.CHOOSE
     FeatureScaffold(
-        maxWidth = WidePageWidth,
+        maxWidth = PageWidth.Wide,
         title = kind.label,
         subtitle = state.skill.subtitle(),
         onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
@@ -158,7 +159,7 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
-            Grid(state.sets, minCell = 300.dp) { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
+            Grid(state.sets, minCell = GridCell.Wide) { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
             if (state.canLoadMore) PrimaryButton("Show more sets", { onIntent(ExerciseIntent.LoadMore) }, Modifier.fillMaxWidth(), loading = state.loadingList)
         }
     }
@@ -246,8 +247,8 @@ private fun Result(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
         Text("A raw score on this set, not an official exam score.", style = Examelon.type.caption, color = c.inkMuted)
     }
     val reviews = result.items.associateBy { it.itemId }
-    Grid(set.items.mapIndexedNotNull { i, item -> reviews[item.id]?.let { Triple(i + 1, item, it) } }, minCell = 440.dp, maxColumns = 2) { (n, item, review) -> Review(n, item, review) }
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.widthIn(max = 420.dp).fillMaxWidth()) }
+    Grid(set.items.mapIndexedNotNull { i, item -> reviews[item.id]?.let { Triple(i + 1, item, it) } }, minCell = GridCell.Review, maxColumns = 2) { (n, item, review) -> Review(n, item, review) }
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PrimaryButton("Another set", { onIntent(ExerciseIntent.BackToList) }, Modifier.widthIn(max = PageWidth.Narrow).fillMaxWidth()) }
 }
 
 private fun fmt(v: Double) = if (v == v.toLong().toDouble()) v.toLong().toString() else ((v * 10).toLong() / 10.0).toString()

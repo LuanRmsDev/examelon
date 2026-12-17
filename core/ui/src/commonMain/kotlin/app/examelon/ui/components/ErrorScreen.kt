@@ -43,7 +43,7 @@ fun ErrorScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Column(
-                Modifier.widthIn(max = 420.dp).padding(Space.s6),
+                Modifier.widthIn(max = PageWidth.Narrow).padding(Space.s6),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Space.s4),
             ) {

@@ -29,6 +29,29 @@ This folder is the design source for the Examelon app (English exam prep, Androi
 7. Names, levels and dates in the screens are sample data (Maya Santos, B2). Don't ship them.
 8. The PNG screenshots were rendered without the brand fonts (Inter stands in), so take type from the tokens and the HTML, not from the PNGs.
 9. Items in `design-spec.md` under "Open items" are not designed yet. Ask before inventing those screens.
+10. Page layout follows the standard below (code: `core/ui/.../components/Layout.kt`). Never use a width or a breakpoint of a screen's own.
+
+## Page layout
+
+One standard for every screen, on phones, foldables, tablets and the web. The numbers live in `Layout.kt` (`SidebarFrom`, `TwoColumnsFrom`, `PageWidth`, `GridCell`); screens use those names.
+
+| Window width | Typical device | Navigation | Columns |
+| --- | --- | --- | --- |
+| below 600 dp (compact) | phone, foldable closed | bottom bar | one |
+| 600–839 dp (medium) | foldable open in portrait, small tablet | bottom bar | one |
+| 840 dp and up (expanded) | foldable open in landscape, tablet in landscape, computer | left sidebar | one or two, by the rules below |
+
+| Width | Value | For |
+| --- | --- | --- |
+| `PageWidth.Narrow` | 420 dp | sign-in, errors, dialogs, a single button; centered |
+| `PageWidth.Reading` | 560 dp | one column of reading or answering: introductions, forms, settings, results, a question with nothing beside it |
+| `PageWidth.Wide` | 1040 dp | tab screens with the sidebar, two-column pages, grids of cards |
+
+1. **One frame per page.** `ScreenScaffold` (tabs) or `FeatureScaffold` (full-screen features), centered in the window. The frame keeps its width while a flow runs, so the header does not move from one question to the next.
+2. **One column is the default.** On a wide frame it is at most `PageWidth.Reading` wide and centered in the frame.
+3. **Two columns only for material**, and only with `TwoColumnsFrom` (720 dp) of the page's own width, not the window's: something to read or look at (a passage, a picture, a prompt, a summary) beside what to do. A clock, a progress bar or a line of instructions is not material. Question pages use `SplitPage` with `material`; other pages use `SidePanelPage` or `hasRoomForTwoColumns()`.
+4. **Cards go in a `Grid`** with a `GridCell` size (`Stat` 220, `Card` 260, `Wide` 300, `Review` 440 dp): as many columns as fit, never a count fixed by window.
+5. **Narrow windows stack** in reading order: context first, then what to do.
 
 ## Previewing
 

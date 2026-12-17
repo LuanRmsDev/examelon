@@ -2,6 +2,7 @@
 package app.examelon.screens
 
 import app.examelon.ui.components.Grid
+import app.examelon.ui.components.GridCell
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
@@ -156,7 +157,7 @@ private fun LevelCard(p: Placement) {
                 Text("Estimated level · ${p.source}", style = Examelon.type.caption, color = c.inkMuted)
             }
         }
-        Grid(p.levels, minCell = 220.dp) { (skill, level) ->
+        Grid(p.levels, minCell = GridCell.Stat) { (skill, level) ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
                 IconTile(skill.soft(c), size = 36.dp) { ExIconView(skill.icon, skill.color(c), size = 20.dp) }
                 Text(skill.label, Modifier.weight(1f), style = Examelon.type.bodyStrong, color = c.ink)

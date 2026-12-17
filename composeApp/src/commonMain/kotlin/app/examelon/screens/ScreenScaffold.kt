@@ -1,6 +1,8 @@
 
 package app.examelon.screens
 
+import app.examelon.ui.components.PageWidth
+import app.examelon.ui.components.TwoColumnsFrom
 import app.examelon.ui.theme.Examelon
 import app.examelon.ui.theme.Space
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +25,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 
 /** True when the window is wide enough for the sidebar layout: content in card grids instead of one column. */
 val LocalWideLayout = staticCompositionLocalOf { false }
@@ -33,16 +34,13 @@ val LocalWideLayout = staticCompositionLocalOf { false }
  * small tablet is wide enough for the sidebar yet leaves a narrow column, so layouts that split the page or count columns ask this, not
  * [LocalWideLayout]. Large before a screen has been measured.
  */
-val LocalContentWidth = staticCompositionLocalOf { 1040.dp }
+val LocalContentWidth = staticCompositionLocalOf { PageWidth.Wide }
 
-/** Room needed to put two columns side by side (a main column of about 500dp and a side column). Below it the page is one column. */
-val SplitContentWidth = 760.dp
-
-/** True when the page has room for two columns next to each other. */
+/** True when the page has room for two columns next to each other ([TwoColumnsFrom], the layout standard in `Layout.kt`). */
 @Composable
-fun hasRoomForTwoColumns(): Boolean = LocalContentWidth.current >= SplitContentWidth
+fun hasRoomForTwoColumns(): Boolean = LocalContentWidth.current >= TwoColumnsFrom
 
-/** Page frame shared by the tab screens: scrolls, centers up to 1040dp on wide windows (560dp on a tablet), `space-6` between sections. */
+/** Page frame shared by the tab screens: scrolls, centers up to [PageWidth.Wide] with the sidebar ([PageWidth.Reading] with the bottom bar), `space-6` between sections. */
 @Composable
 fun ScreenScaffold(
     title: String,
@@ -54,7 +52,7 @@ fun ScreenScaffold(
     val c = Examelon.colors
     val wide = LocalWideLayout.current
     val side = if (wide) Space.s8 else Space.s4
-    val maxPage = if (wide) 1040.dp else 560.dp
+    val maxPage = if (wide) PageWidth.Wide else PageWidth.Reading
     BoxWithConstraints(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars), contentAlignment = Alignment.TopCenter) {
         val contentWidth = minOf(maxWidth, maxPage) - side * 2
         CompositionLocalProvider(LocalContentWidth provides contentWidth) {

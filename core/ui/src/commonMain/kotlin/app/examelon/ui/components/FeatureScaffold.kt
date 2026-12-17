@@ -20,10 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
-/** Width of the one centered column every full-screen feature uses (Listen & repeat, Speaking, Exercises, Settings...). */
-val FeatureColumnWidth = 560.dp
 
 /**
  * The page frame of a full-screen feature, so every one lines up the same way: a back control (with an optional
@@ -43,7 +39,7 @@ fun FeatureScaffold(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     backEnabled: Boolean = true,
-    maxWidth: Dp = FeatureColumnWidth,
+    maxWidth: Dp = PageWidth.Reading,
     headerTrailing: @Composable () -> Unit = {},
     titleExtras: @Composable ColumnScope.() -> Unit = {},
     pinnedHeader: (@Composable () -> Unit)? = null,
@@ -82,7 +78,7 @@ fun FeatureScaffold(
  */
 @Composable
 fun BoxScope.FeatureBackAction(onBack: () -> Unit) {
-    Box(Modifier.align(Alignment.TopCenter).widthIn(max = FeatureColumnWidth).fillMaxWidth().padding(Space.s4)) {
+    Box(Modifier.align(Alignment.TopCenter).widthIn(max = PageWidth.Reading).fillMaxWidth().padding(Space.s4)) {
         BackAction(onBack)
     }
 }
