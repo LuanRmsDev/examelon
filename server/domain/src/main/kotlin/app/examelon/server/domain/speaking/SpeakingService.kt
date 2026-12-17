@@ -55,12 +55,33 @@ class SpeakingService(
         }
     }
 
+    /** Every published prompt of [task] written for [exam] (named in its `exams`): a mock test draws its questions from these. */
+    suspend fun examPrompts(task: SpeakingTask, exam: String): List<SpeakingPrompt> = withContext(Dispatchers.IO) {
+        repository.publishedByIds(repository.publishedIds(task)).filter { exam in it.exams }.map(::toDto)
+    }
+
     /** The published prompts with these ids, whatever their number (a mock test looks up the prompts it has already chosen). */
     suspend fun promptsByIds(ids: Collection<String>): List<SpeakingPrompt> =
         if (ids.isEmpty()) emptyList() else withContext(Dispatchers.IO) { repository.publishedByIds(ids.distinct()).map(::toDto) }
 
     suspend fun attempt(userId: String, promptId: String, wav: ByteArray): SpeakingFeedback {
         val prompt = withContext(Dispatchers.IO) { published(promptId) } ?: throw NotFound("Unknown prompt")
+        return score(userId, prompt, wav)
+    }
+
+    /**
+     * A mock test's speaking question: a published prompt answered for [responseSeconds] (an exam may give longer than practice
+     * does), or with [promptId] null, a task with no stored prompt (describe a photo), scored as a free answer of that length.
+     * Nothing is stored, whatever [recordAttempts] says: the mock test keeps its own review.
+     */
+    suspend fun examAttempt(promptId: String?, task: SpeakingTask, responseSeconds: Int, wav: ByteArray): SpeakingFeedback {
+        val stored = promptId?.let { withContext(Dispatchers.IO) { published(it) } ?: throw NotFound("Unknown prompt") }
+        val prompt = stored?.let { StoredPrompt(it.id, it.task, it.title, it.text, it.level, it.exams, it.prepSeconds, responseSeconds, it.status, it.answers) }
+            ?: StoredPrompt(EXAM_PROMPT, task, "", "", "B1", emptyList(), 0, responseSeconds, "published")
+        return score(null, prompt, wav)
+    }
+
+    private suspend fun score(userId: String?, prompt: StoredPrompt, wav: ByteArray): SpeakingFeedback {
         val transcriber = transcriber
             ?: throw Unavailable("Speech recognition is not configured on this server (set WHISPER_MODEL).")
         if (wav.size !in MIN_WAV_BYTES..MAX_WAV_BYTES || !wav.isWav()) throw InvalidInput("Send a 16 kHz mono WAV recording of up to two minutes.")
@@ -107,7 +128,7 @@ class SpeakingService(
             correct = score.correct,
             answerKey = score.answerKey,
         )
-        if (recordAttempts) withContext(Dispatchers.IO) { repository.saveAttempt(userId, feedback, clock.instant()) }
+        if (recordAttempts && userId != null) withContext(Dispatchers.IO) { repository.saveAttempt(userId, feedback, clock.instant()) }
         return feedback
     }
 
@@ -135,6 +156,8 @@ class SpeakingService(
     companion object {
         /** Two minutes of 16 kHz 16-bit mono audio is 3.84 MB. */
         const val MAX_WAV_BYTES = 4_000_000
+        /** The id a mock test's prompt-less speaking question is scored under: never a stored prompt's (those match [SpeakingContent.ID]). */
+        const val EXAM_PROMPT = "exam:free"
         const val MIN_WAV_BYTES = 1_000
         const val MAX_PAGE = 50
         const val HISTORY_LIMIT = 100

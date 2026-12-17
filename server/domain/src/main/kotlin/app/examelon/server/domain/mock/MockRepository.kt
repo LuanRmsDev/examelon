@@ -9,9 +9,23 @@ import kotlinx.serialization.Serializable
 @Serializable
 class ScoredItem(val skill: String, val level: String, val earned: Double, val max: Double)
 
-/** One speaking question of a speaking section: a clip to repeat or an interview prompt, and its scored result once recorded. */
+/**
+ * One speaking question of a speaking section and its scored result once recorded: a clip to repeat (`repeat`), a published prompt
+ * (`interview`, whatever its task) or a photo to describe (`photo`, [ref] is the picture's recording). [seconds] and [prepSeconds]
+ * are the exam's times (0: the service's defaults); [task] is the speaking task the answer is scored as, when the exam names one.
+ */
 @Serializable
-class SpeakSlot(val kind: String, val ref: String, val level: String, val result: String? = null)
+class SpeakSlot(
+    val kind: String,
+    val ref: String,
+    val level: String,
+    val result: String? = null,
+    val seconds: Int = 0,
+    val prepSeconds: Int = 0,
+    val task: String? = null,
+) {
+    fun withResult(json: String) = SpeakSlot(kind, ref, level, json, seconds, prepSeconds, task)
+}
 
 /** Everything the server remembers about one section of an open test. Never an answer: what was asked, and how it scored. */
 @Serializable
@@ -28,6 +42,8 @@ data class SectionState(
     val speaking: List<SpeakSlot> = emptyList(),
     /** How the first stage of an adaptive section went, 0 to 1: it picks the second stage. */
     val firstStage: Double? = null,
+    /** Choices already marked one by one ([app.examelon.shared.api.PlacementPart.feedback]), by `part/itemId`: they cannot change. */
+    val checked: Map<String, List<String>> = emptyMap(),
 )
 
 @Serializable

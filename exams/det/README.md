@@ -1,6 +1,6 @@
 # Duolingo English Test
 
-Code `det`. Status: **planned 2026-12-17; phase 1 (profile and score conversion) done.** This file is the plan; it becomes the exam's notes as each phase lands, as in `cambridge-c1/`. The owner accepted the recommended decisions below on 2026-12-17 ("prossiga").
+Code `det`. Status: **planned 2026-12-17; phase 1 (profile and score conversion) and phase 2 (engine work) done.** This file is the plan; it becomes the exam's notes as each phase lands, as in `cambridge-c1/`. The owner accepted the recommended decisions below on 2026-12-17 ("prossiga").
 
 Official sources, read on 2026-12-17:
 - *DET Question Guide (2026)*, version of 2026-11-20 (englishtest-static.duolingo.com, "Questions Guide 2026.pdf").
@@ -73,7 +73,7 @@ Below B1 the table has one band, "A1–A2", with no line between A1 and A2. The 
    - **Later:** a continuous adaptive engine, which `docs/15` already lists as a gap.
 3. **Timer per question.**
    - **The gap:** the DET's short clocks (5 s, 20 s, 1 min) are its main feature. Without them Read and Select is a different task. Today a mock section has one clock.
-   - **Recommendation:** build per-item time limits in the generic engine (`ExamTask.itemSeconds`). The server accepts an item only within its limit plus a grace. The client shows a small countdown and moves on when it runs out.
+   - **Built (phase 2):** per-question and per-block time limits in the generic engine (`ExamTask.itemSeconds`, `ExamTask.partSeconds`). The app shows the countdown and moves on when it runs out; the server keeps enforcing the section's clock (plus 30 s). A per-question window on the server was left out: it would need a request per question, and the section clock already stops a learner from thinking longer overall. A modified app could give itself more time on one question, inside the section's time.
    - **Flow rule:** an unanswered item is marked wrong, as in the real exam. This is the one case where the test moves on without an answer; it is time running out, not a Next button, so the flow rules ("Next only after an answer") still hold.
    - **Reuse:** PTE needs the same engine.
 4. **Highlight the Answer.**
@@ -110,9 +110,9 @@ Everything specific to the DET lives in `exams/det/content/` and is tagged `det`
 | Read and Complete | `FILL_BLANKS`, C-test paragraph | **New:** DET-format paragraphs (title, first and last sentence whole, gaps never next to each other). TOEFL's Complete the Words texts stay TOEFL's. |
 | Listen and Type | `DICTATION` | Shared dictation sets (`content/exercises`, topic `dictation`): 145 are already tagged `det`. Plays: 3. |
 | Interactive Reading | `FILL_BLANKS` with options, `MULTIPLE_CHOICE`, **new** `HIGHLIGHT` | **New:** passages of about 250–350 words (verify against the guide's samples), one story and one factual per test |
-| Interactive Listening | `FILL_BLANKS` (lenient), **new** conversation turn, `WRITTEN_RESPONSE` | **New:** scenarios with recordings (Kokoro voices), student–student and student–professor |
-| Write About the Photo, Speak About the Photo | `WRITTEN_RESPONSE`, speaking | **New:** CC0 photos of people, animals and objects, with sources in `exams/det/content/images/SOURCES.md`. TOEIC's pictures stay TOEIC's. |
-| Interactive Writing | `WRITTEN_RESPONSE`, two parts | **New:** prompt pairs (the second asks for a new angle) |
+| Interactive Listening | one recording per scenario: `FILL_BLANKS` gaps on the description, `MULTIPLE_CHOICE` turns marked as they go, a `WRITTEN_RESPONSE` summary | **New:** scenarios with recordings, student–student and student–professor (`exams/det/content/listening/`) |
+| Write About the Photo, Speak About the Photo | `WRITTEN_RESPONSE` on a picture recording; a speaking question with the picture | **New:** CC0 photos of scenes and objects, with sources in `exams/det/content/photographs/SOURCES.md`. TOEIC's pictures stay TOEIC's. |
+| Interactive Writing | two `WRITTEN_RESPONSE` items in one block (5 + 3 minutes) | **New:** prompt pairs (the second asks for a new angle) |
 | Read, Then Speak; Writing and Speaking Sample | speaking, `WRITTEN_RESPONSE` | Shared speaking topics (`topics-01` to `-04`, tagged `det`) and writing prompts tagged `det` (`short_opinion`, `personal_response`) |
 | Interactive Speaking | speaking | Shared interview prompts (`interview-01`, `-02`), tagged `det` as well (they are not yet), grouped into two topics of 3–4 questions |
 
@@ -122,26 +122,22 @@ Everything specific to the DET lives in `exams/det/content/` and is tagged `det`
 | --- | --- |
 | Reading | Read and Select 16, Fill in the Blanks 8, Read and Complete 4 paragraphs, Interactive Reading 2 passages |
 | Listening | Listen and Type 7, Interactive Listening 2 scenarios |
-| Writing | 3 photos, Interactive Writing 1, Writing Sample 1 |
+| Writing | 3 photos, Interactive Writing (question and follow-up), Writing Sample 1 |
 | Speaking | Photo 1, Read Then Speak 1, Interactive Speaking 7, Speaking Sample 1 |
 
 That is about 60 minutes, as in the real exam.
 
-## Engine work
+## Engine work (phase 2, built 2026-12-17)
 
-All of it is generic; no DET-only code outside `exam/det/` and `mock/det/`.
+All of it is generic: no DET-only code outside `exam/det/` and `mock/det/`. The task rules are listed in `docs/15-mock-tests-plan.md` ("Task rules").
 
-1. Per-item time limits: profile, server acceptance window, client countdown, auto-advance. Unit and server tests for the edges.
-2. `HIGHLIGHT` engine:
-   - shared types and an overlap scorer in `shared/`, with tests;
-   - client selection on a passage, with touch and mouse;
-   - the review shows the right span;
-   - quality gates: the span must be in the text.
-3. Conversation item (Listen and Respond): turns, a clip per turn played once, a reply chosen per turn, feedback after each turn, scored per turn.
-4. Lenient typed answers (Listen and Complete): accept the idea, not exact words. A first version uses a list of accepted answers per gap plus a small edit-distance tolerance. Mark it as a known gap against the real meaning-based marking.
-5. A writing item that sits inside a listening task but is marked as Writing (Summarize the Conversation): an item-level skill override that the estimator honours.
-6. Pictures in written and spoken prompts. The mock already shows `imageUrl` for TOEIC; speaking prompts need it too.
-7. A result screen with the four combined subscores, and an "A1–A2" label below 60.
+1. **Timers per question and per block** (`itemSeconds`, `partSeconds`): the app counts down and moves on; an unanswered question is sent unanswered and scores nothing. `MockViewModelTest` covers the edges.
+2. **`HIGHLIGHT`**: a new `ExerciseEngine` value; `HighlightScoring` compares the selected words with each accepted span (F1 overlap: 0.9 or more is full marks, 0.5 half, less nothing), with tests. The app shows the passage as words: a tap selects a word, another tap stretches the selection, a tap inside clears it. The content gate checks that every accepted span is words of the passage, in order. Sets with Highlight questions must use a mock-only topic (`det_interactive_reading`), which Practice neither lists nor opens, so older apps never receive the new type.
+3. **Listen and Respond**: a block whose task has `feedback` marks each choice as it is made (`POST /v1/mock/{id}/sections/{n}/check`), fixes it, and shows the right reply before the next turn. With `segments`, each question plays only its own stretch of the scenario's recording (its evidence span): the players gained `playRange` on Android, iOS and the web. A turn plays once; the scenario's description plays as often as wanted (`audioPlays = 99`).
+4. **Lenient typed answers**: *not built as edit distance.* Listen and Complete gaps list their accepted answers (spelling variants included) and are marked by the usual typed-answer rules (case and punctuation ignored). Meaning-based marking stays a known gap.
+5. **Summarize the Conversation counts as Writing**: `writtenSkill = "writing"` on the task, honoured when the section is scored. The summary is a new `ListeningEngine.WRITTEN_RESPONSE` question of the scenario (migration V36), assessed by `WritingScoring`; it is shown without the recording. Recordings with a written answer cannot go into a listening practice test (bundle gate).
+6. **Pictures**: Write About the Photo uses picture recordings (`det_photo`, played 0 times) with a written question; Speak About the Photo uses the same pictures in a speaking question (`photo = true`). Speaking tasks now name their prompts (`speakingTask`), a preparation time (the app starts recording when it ends) and the exam's answer length, capped at two minutes, the most one recording holds on the server.
+7. **Result screen**: the combined subscores and the "A1–A2" label come from the DET report (phase 4); the result screen already lists whatever sections a report gives.
 
 ## Content to create (draft, then review by a person)
 
@@ -161,7 +157,7 @@ A learner sees repeats from about the fourth test with these pools. They grow af
 ## Phases
 
 1. **Profile and score conversion** in `shared/`, with tests. **Done 2026-12-17.** Section times are the sum of the real per-question timers, a ceiling until per-question timers exist.
-2. **Engine work**, items 1, 3, 5 and 7 first; then 2, `HIGHLIGHT`. Each is generic and useful to PTE.
+2. **Engine work.** **Done 2026-12-17** (see "Engine work").
 3. **Content**, as drafts with the quality gates, one type at a time, in this order: Read and Select, the C-tests, Interactive Reading, Interactive Listening, photos, prompts.
 4. **Mock definition** `server/domain/.../mock/det/DetMock.kt`, listed in `MOCK_EXAMS` (server) and in `composeApp/.../AppNavigation.kt`. A test (`DetMockTest`) builds a whole test from the files.
 5. **Real run**:
@@ -180,6 +176,9 @@ A learner sees repeats from about the fourth test with these pools. They grow af
 - Listen and Type moves after Interactive Reading, to keep one section per skill.
 - The Samples are not sent anywhere; they are only marked.
 - Generated voices, and our photos rather than the exam's.
+- The per-question timers are counted by the app; the server enforces only each section's clock.
+- The Speaking Sample is capped at 2 minutes (the real one allows 3), the most one recording holds on the server.
+- Interactive Writing's 30 seconds to read and Interactive Listening's 75 seconds for the summary are inside their block's time, not separate clocks.
 
 ## What the owner does after the merge of each phase
 

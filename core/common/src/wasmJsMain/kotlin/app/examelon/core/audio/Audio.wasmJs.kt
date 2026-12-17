@@ -22,6 +22,9 @@ private external fun jsPrefetch(url: String)
 @JsFun("(url, onEnd) => window.examelonAudio.play(url, onEnd)")
 private external fun jsPlay(url: String, onEnd: (Boolean) -> Unit)
 
+@JsFun("(url, startMs, endMs, onEnd) => window.examelonAudio.playRange(url, startMs, endMs, onEnd)")
+private external fun jsPlayRange(url: String, startMs: Int, endMs: Int, onEnd: (Boolean) -> Unit)
+
 @JsFun("() => window.examelonAudio.stopPlayback()")
 private external fun jsStopPlayback()
 
@@ -45,6 +48,16 @@ private class WebPlayer : AudioPlayer {
         isPlaying = true
         jsPlay(url) { completed ->
             if (mine != generation) return@jsPlay
+            isPlaying = false
+            if (completed) onCompleted()
+        }
+    }
+
+    override fun playRange(url: String, startMs: Int, endMs: Int, onCompleted: () -> Unit) {
+        val mine = ++generation
+        isPlaying = true
+        jsPlayRange(url, startMs, endMs) { completed ->
+            if (mine != generation) return@jsPlayRange
             isPlaying = false
             if (completed) onCompleted()
         }

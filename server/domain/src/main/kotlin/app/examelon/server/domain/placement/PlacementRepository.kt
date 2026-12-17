@@ -5,7 +5,14 @@ import kotlinx.serialization.Serializable
 
 /** What the server handed out for one skill: the set, its CEFR level and the ids of the items that were shown. */
 @Serializable
-class IssuedPart(val skill: String, val level: String, val setId: String, val itemIds: List<String>)
+class IssuedPart(
+    val skill: String,
+    val level: String,
+    val setId: String,
+    val itemIds: List<String>,
+    /** Mock tests: the exam task ([app.examelon.shared.exam.ExamTask.type]) the block was built for, which carries its rules. */
+    val task: String? = null,
+)
 
 /** What is kept of one recorded speaking question until the test is sent: the recognizer's result and the two scores made from it. */
 @Serializable

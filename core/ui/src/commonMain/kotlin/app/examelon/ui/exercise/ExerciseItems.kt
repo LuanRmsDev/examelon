@@ -40,8 +40,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
+/**
+ * One question to answer. [passage] is the set's text, which a Highlight question selects words from. [marked] is the right option ids
+ * of a choice already marked (the choices then show right and wrong, and cannot change).
+ */
 @Composable
-fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, onPlay: (String) -> Unit, modifier: Modifier = Modifier) {
+fun ItemBlock(
+    item: ExerciseItem, answer: List<String>, actions: ItemActions, onPlay: (String) -> Unit, modifier: Modifier = Modifier,
+    passage: String? = null, marked: List<String>? = null,
+) {
     val c = Examelon.colors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s3)) {
         Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
@@ -53,7 +60,13 @@ fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, on
         when (item.engine) {
             ExerciseEngine.MULTIPLE_CHOICE, ExerciseEngine.TRUE_FALSE_NG ->
                 item.options.forEachIndexed { i, o ->
-                    AnswerOption(KEYS.getOrNull(i)?.toString() ?: "•", o.text, if (o.id in answer) OptionState.Selected else OptionState.Default, { actions.choose(item, o.id) })
+                    val state = when {
+                        marked != null && o.id in marked -> OptionState.Correct
+                        marked != null && o.id in answer -> OptionState.Incorrect
+                        o.id in answer -> OptionState.Selected
+                        else -> OptionState.Default
+                    }
+                    AnswerOption(KEYS.getOrNull(i)?.toString() ?: "•", o.text, state, { if (marked == null) actions.choose(item, o.id) })
                 }
             ExerciseEngine.FILL_BLANKS ->
                 repeat(item.slotCount) { i ->
@@ -69,6 +82,11 @@ fun ItemBlock(item: ExerciseItem, answer: List<String>, actions: ItemActions, on
             ExerciseEngine.ORDERING -> Ordering(item, answer, actions)
             ExerciseEngine.DICTATION -> ExTextField(answer.firstOrNull().orEmpty(), { actions.setSlot(item, 0, it) }, "Type what you hear", minLines = 3)
             ExerciseEngine.WRITTEN_RESPONSE -> Writing(item, answer.firstOrNull().orEmpty()) { actions.setSlot(item, 0, it) }
+            ExerciseEngine.HIGHLIGHT -> Highlight(passage.orEmpty(), answer) { first, last ->
+                val chosen = if (first < 0) emptyList() else ExerciseAnswers.highlight(passage.orEmpty(), first, last)
+                actions.setSlot(item, 0, chosen.getOrElse(0) { "" })
+                actions.setSlot(item, 1, chosen.getOrElse(1) { "" })
+            }
         }
     }
 }
@@ -89,7 +107,12 @@ private fun Writing(item: ExerciseItem, text: String, onChange: (String) -> Unit
     val c = Examelon.colors
     val words = WritingScoring.wordCount(text)
     val inRange = words >= item.minWords && (item.maxWords == 0 || words <= item.maxWords)
-    Text("Write ${item.minWords} to ${item.maxWords} words.", style = Examelon.type.caption, color = c.inkMuted)
+    when {
+        item.minWords > 0 && item.maxWords > 0 -> "Write ${item.minWords} to ${item.maxWords} words."
+        item.minWords > 0 -> "Write at least ${item.minWords} words."
+        item.maxWords > 0 -> "Write up to ${item.maxWords} words."
+        else -> null
+    }?.let { Text(it, style = Examelon.type.caption, color = c.inkMuted) }
     ExTextField(text, onChange, "Your text", minLines = 10)
     Text("$words words", style = Examelon.type.label, color = if (inRange) c.success else c.inkMuted)
 }
@@ -113,6 +136,42 @@ private fun Ordering(item: ExerciseItem, answer: List<String>, actions: ItemActi
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         item.options.filter { it.id !in answer }.forEach { o -> Piece(o.text, selected = false) { actions.addPiece(item, o.id) } }
     }
+}
+
+/**
+ * The passage as words to tap. The first tap selects a word; a tap on another word stretches the selection to it; a tap inside the
+ * selection clears it. The selected words are the answer.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Highlight(passage: String, answer: List<String>, onSelect: (first: Int, last: Int) -> Unit) {
+    val c = Examelon.colors
+    val words = remember(passage) { ExerciseAnswers.passageWords(passage) }
+    val range = ExerciseAnswers.highlightRange(answer)
+    Text("Tap the first and the last word of your answer in the passage. Tap the selection to clear it.", style = Examelon.type.caption, color = c.inkMuted)
+    FlowRow(
+        Modifier.fillMaxWidth().background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s3),
+        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(Space.s1),
+    ) {
+        words.forEachIndexed { i, w ->
+            val selected = range != null && i in range
+            Text(
+                w,
+                Modifier
+                    .background(if (selected) c.brandSoft else Color.Transparent, RoundedCornerShape(Radius.sm))
+                    .clickable(role = Role.Button) {
+                        when {
+                            range == null -> onSelect(i, i)
+                            i in range -> onSelect(-1, -1)
+                            else -> onSelect(minOf(range.first, i), maxOf(range.last, i))
+                        }
+                    }
+                    .padding(horizontal = 2.dp, vertical = 2.dp),
+                style = Examelon.type.body, color = if (selected) c.onBrandSoft else c.ink,
+            )
+        }
+    }
+    answer.firstOrNull()?.takeIf { it.isNotBlank() }?.let { Text("Your answer: $it", style = Examelon.type.bodyStrong, color = c.ink) }
 }
 
 @Composable

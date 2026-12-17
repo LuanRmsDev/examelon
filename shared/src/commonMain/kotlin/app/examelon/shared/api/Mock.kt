@@ -54,6 +54,11 @@ data class MockSpeakingItem(
     val durationMs: Int = 0,
     /** How long the learner has to answer. */
     val seconds: Int = 30,
+    /** Seconds to read and think before recording (0: record at once). */
+    val prepSeconds: Int = 0,
+    /** A photo to describe, with what it shows in words. */
+    val imageUrl: String? = null,
+    val imageAlt: String? = null,
 )
 
 /**
@@ -76,6 +81,14 @@ data class MockSectionStart(
 /** The answers of one stage. [PlacementAnswer.part] is an index in [MockSectionStart.parts]. */
 @Serializable
 data class MockSubmit(val answers: List<PlacementAnswer> = emptyList())
+
+/** `POST /v1/mock/{id}/sections/{n}/check`: one choice of a block that is marked as it goes ([PlacementPart.feedback]). It cannot be changed afterwards. */
+@Serializable
+data class MockCheck(val part: Int, val itemId: String, val answer: List<String>)
+
+/** Whether the choice was right, and the right option ids, so the conversation can go on with the right line. */
+@Serializable
+data class MockChecked(val correct: Boolean, val correctOptions: List<String>)
 
 /** After a submit: the next stage of an adaptive section, or null when the section is complete. */
 @Serializable

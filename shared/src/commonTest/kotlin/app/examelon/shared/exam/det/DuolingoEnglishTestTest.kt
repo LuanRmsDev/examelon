@@ -20,13 +20,31 @@ class DuolingoEnglishTestTest {
         assertEquals(emptyList(), p.problems())
         assertEquals(listOf("reading", "listening", "writing", "speaking"), p.sections.map { it.skill })
         assertEquals(listOf(16, 8, 4, 12), p.sections[0].tasks.map { it.items }, "middle of 15–18, 6–9, 3–6, and two passages of six")
-        assertEquals(listOf(7, 6, 10, 2), p.sections[1].tasks.map { it.items })
-        assertEquals(listOf(3, 1, 1), p.sections[2].tasks.map { it.items })
+        assertEquals(listOf(7, 18), p.sections[1].tasks.map { it.items }, "Listen and Type, then two scenarios of 3 gaps, 5 turns and a summary")
+        assertEquals(listOf(3, 2, 1), p.sections[2].tasks.map { it.items }, "Interactive Writing is the question and its follow-up")
         assertEquals(listOf(1, 1, 7, 1), p.sections[3].tasks.map { it.items })
         assertEquals(listOf(1860, 1350, 1020, 675), p.sections.map { it.seconds })
         assertEquals(3, p.sections[1].audioPlays, "Listen and Type plays up to three times")
         assertTrue(p.sections[0].adaptive && p.sections[1].adaptive)
         assertTrue(p.countsTowardLevel, "the official table covers A1 to C2")
+    }
+
+    @Test
+    fun eachTaskCarriesTheGuidesOwnTimersAndRules() {
+        val tasks = DuolingoEnglishTest.profile.sections.flatMap { it.tasks }.associateBy { it.type }
+        assertEquals(5, tasks.getValue("read_and_select").itemSeconds)
+        assertEquals(20, tasks.getValue("fill_in_the_blanks").itemSeconds)
+        assertEquals(180, tasks.getValue("read_and_complete").itemSeconds)
+        assertEquals(60, tasks.getValue("listen_and_type").itemSeconds)
+        val listening = tasks.getValue("interactive_listening")
+        assertEquals(390 + 75, listening.partSeconds)
+        assertTrue(listening.feedback && listening.segments, "turns are marked as they go and play only their own line")
+        assertEquals("writing", listening.writtenSkill, "the summary counts toward Writing")
+        assertEquals(0, tasks.getValue("write_about_photo").audioPlays, "a photo task plays nothing")
+        assertTrue(tasks.getValue("speak_about_photo").photo)
+        assertEquals(20, tasks.getValue("read_then_speak").prepSeconds)
+        assertEquals(35, tasks.getValue("interactive_speaking").itemSeconds)
+        assertEquals("interview", tasks.getValue("interactive_speaking").speakingTask)
     }
 
     @Test

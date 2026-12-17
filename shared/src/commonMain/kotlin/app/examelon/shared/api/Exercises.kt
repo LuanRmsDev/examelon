@@ -29,7 +29,12 @@ enum class ExerciseSkill(val wire: String) {
  * ([app.examelon.shared.scoring.WritingScoring]): the key lists the content points ([AnswerKey.slots]) and a model answer ([AnswerKey.correct]).
  */
 @Serializable
-enum class ExerciseEngine { MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE, DICTATION }
+enum class ExerciseEngine {
+    MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE, DICTATION,
+
+    /** Select the words of the passage that answer the question (DET Highlight the Answer). The answer is the selected text. */
+    HIGHLIGHT,
+}
 
 /** One question as the learner sees it before answering: no key and no explanation. */
 @Serializable
@@ -51,6 +56,9 @@ data class ExerciseItem(
     /** A picture the question is about, and a plain description of it for people who cannot see it. Null when the item has none. */
     val imageUrl: String? = null,
     val imageAlt: String? = null,
+    /** Play only this stretch of [audioUrl], in milliseconds (one line of a conversation). Null: the whole recording. */
+    val audioStartMs: Int? = null,
+    val audioEndMs: Int? = null,
 )
 
 /** What the list and the cards show about a set, a short test on one topic or on one text. */

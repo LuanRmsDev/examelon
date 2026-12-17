@@ -2,6 +2,7 @@
 package app.examelon.server
 
 import app.examelon.server.domain.listening.ListeningBundle
+import app.examelon.shared.api.ListeningEngine
 import app.examelon.shared.scoring.ListeningScoring
 import java.io.File
 import kotlin.test.Test
@@ -30,7 +31,8 @@ class ListeningBundleTest {
     @Test
     fun theKeysOfEveryAuthoredQuestionScoreFullMarks() {
         for ((_, file) in bundles()) {
-            for (q in ListeningBundle.parse(file.readText()).passages.flatMap { it.questions }) {
+            // A written answer has no single right text: it is assessed like writing, not keyed.
+            for (q in ListeningBundle.parse(file.readText()).passages.flatMap { it.questions }.filter { it.engine != ListeningEngine.WRITTEN_RESPONSE }) {
                 val perfect = if (q.key.slots.isNotEmpty()) q.key.slots.map { it.first() } else q.key.correct
                 val score = ListeningScoring.score(q.engine, q.key, perfect, q.maxScore.toDouble())
                 assertTrue(score.correct, "${q.id} does not give full marks for its own key")
@@ -49,5 +51,17 @@ class ListeningBundleTest {
             assertTrue(expected in problems, "missing: $expected in\n$problems")
         }
         assertTrue(ListeningBundle.parse(text).problems(built = true).any { "no audio file" in it })
+    }
+
+    @Test
+    fun aRecordingWithAWrittenAnswerIsForMockTestsOnly() {
+        fun bundle(points: String, tests: String) = """{"passages":[{"id":"p","taskType":"det_photo","title":"t","accent":"US","cefrLevel":"B1",
+          "transcript":[{"text":"Describe the photo."}],"questions":[{"id":"q","engine":"WRITTEN_RESPONSE","prompt":"Write about the photo.",
+          "key":{"slots":$points},"explanation":"e","evidenceLines":[0,0]}]}],"tests":$tests}"""
+        assertEquals(emptyList(), ListeningBundle.parse(bundle("[]", "[]")).problems(built = false), "no content points is allowed")
+        assertEquals(emptyList(), ListeningBundle.parse(bundle("[[\"market\",\"stall\"]]", "[]")).problems(built = false))
+        assertTrue(ListeningBundle.parse(bundle("[[\" \"]]", "[]")).problems(built = false).any { "empty content point" in it })
+        val inATest = ListeningBundle.parse(bundle("[]", "[{\"id\":\"t\",\"exam\":\"det\",\"title\":\"t\",\"kind\":\"mini\",\"parts\":[{\"passageId\":\"p\",\"title\":\"x\"}]}]"))
+        assertTrue(inATest.problems(built = false).any { "only for mock tests" in it }, inATest.problems(built = false).toString())
     }
 }

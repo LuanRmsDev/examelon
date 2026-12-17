@@ -1,12 +1,13 @@
 package app.examelon.server.feature.mock
 
 import app.examelon.server.core.InvalidInput
-import app.examelon.server.domain.listenrepeat.ListenRepeatService
+import app.examelon.server.domain.speaking.SpeakingService
 import app.examelon.server.domain.mock.MockTestService
 import app.examelon.server.platform.RateLimits
 import app.examelon.server.platform.SUPABASE_AUTH
 import app.examelon.server.platform.authUser
 import app.examelon.server.platform.limited
+import app.examelon.shared.api.MockCheck
 import app.examelon.shared.api.MockSubmit
 import io.ktor.http.HttpHeaders
 import io.ktor.server.auth.authenticate
@@ -28,7 +29,8 @@ import kotlinx.io.readByteArray
  * - `POST /mock/{exam}/start`                 starts a test (counts as the day's test); no questions yet.
  * - `POST /mock/{id}/sections/{n}/start`      hands out a section's questions and starts its clock; again while open, hands out the stage in progress.
  * - `POST /mock/{id}/sections/{n}/submit`     the answers of a stage; an adaptive section answers with its second stage.
- * - `POST /mock/{id}/speaking/{index}`        the WAV recording (16 kHz mono) of one speaking question.
+ * - `POST /mock/{id}/sections/{n}/check`      marks one choice of a block marked as it goes (DET Listen and Respond); the choice is then fixed.
+ * - `POST /mock/{id}/speaking/{index}`        the WAV recording (16 kHz mono) of one speaking question, up to about two minutes.
  * - `POST /mock/{id}/finish`                  scores the test, sets the level, gives the result on the exam's scale. Once per test.
  *
  * The user id comes from the verified token and every test belongs to the learner who started it. Anything that builds or scores a
@@ -61,10 +63,17 @@ fun Route.mockRoutes(service: MockTestService, limits: RateLimits = RateLimits()
                 call.response.header(HttpHeaders.CacheControl, "private, no-store")
                 call.respond(service.submit(call.authUser.id, call.parameters["id"].orEmpty(), n, request))
             }
+            post("/{id}/sections/{n}/check") {
+                if (call.limited(limits.checks)) return@post
+                val n = call.parameters["n"]?.toIntOrNull() ?: throw InvalidInput("Unknown section")
+                val request = call.receive<MockCheck>()
+                call.response.header(HttpHeaders.CacheControl, "private, no-store")
+                call.respond(withContext(Dispatchers.IO) { service.check(call.authUser.id, call.parameters["id"].orEmpty(), n, request) })
+            }
             post("/{id}/speaking/{index}") {
                 if (call.limited(limits.attempts)) return@post
                 val index = call.parameters["index"]?.toIntOrNull() ?: throw InvalidInput("Unknown speaking question")
-                val wav = call.receiveChannel().readRemaining(ListenRepeatService.MAX_WAV_BYTES + 1L).readByteArray()
+                val wav = call.receiveChannel().readRemaining(SpeakingService.MAX_WAV_BYTES + 1L).readByteArray()
                 call.response.header(HttpHeaders.CacheControl, "private, no-store")
                 call.respond(service.speak(call.authUser.id, call.parameters["id"].orEmpty(), index, wav))
             }

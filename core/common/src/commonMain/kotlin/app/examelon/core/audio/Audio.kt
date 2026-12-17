@@ -8,6 +8,12 @@ interface AudioPlayer {
     val isPlaying: Boolean
     /** Plays the clip. [onCompleted] runs only when it plays to the end, not when it is stopped, replaced or fails. */
     fun play(url: String, onCompleted: () -> Unit = {})
+
+    /**
+     * Plays only the stretch from [startMs] to [endMs] of the clip (one line of a conversation). [onCompleted] runs when the stretch
+     * has played. A platform that cannot seek plays the whole clip.
+     */
+    fun playRange(url: String, startMs: Int, endMs: Int, onCompleted: () -> Unit = {}) = play(url, onCompleted)
     fun stop()
 
     /** Warms the [AudioCache] for a clip the learner is about to reach. */

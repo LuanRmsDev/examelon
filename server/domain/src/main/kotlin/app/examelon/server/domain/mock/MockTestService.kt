@@ -22,8 +22,11 @@ import app.examelon.server.domain.plan.PlanService
 import app.examelon.server.domain.results.ResultsService
 import app.examelon.server.domain.speaking.SpeakingService
 import app.examelon.shared.api.ExerciseEngine
+import app.examelon.shared.api.ExerciseItem
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.MockExam
+import app.examelon.shared.api.MockCheck
+import app.examelon.shared.api.MockChecked
 import app.examelon.shared.api.MockExamList
 import app.examelon.shared.api.MockResult
 import app.examelon.shared.api.MockSectionInfo
@@ -41,6 +44,7 @@ import app.examelon.shared.api.SpeakingTask
 import app.examelon.shared.api.TestKinds
 import app.examelon.shared.exam.ExamProfile
 import app.examelon.shared.exam.ExamSection
+import app.examelon.shared.exam.ExamTask
 import app.examelon.shared.level.Cefr
 import app.examelon.shared.level.Evidence
 import app.examelon.shared.level.SkillEstimate
@@ -130,7 +134,7 @@ class MockTestService(
             // Sections go in the exam's order: each earlier one must be finished or out of time.
             if ((0 until index).any { !finishedOrExpired(mock.state.sections[it], now) }) throw InvalidInput("Finish the earlier sections first.")
             val endsAt = now.plusSeconds(section.seconds.toLong())
-            state = if (section.skill == "speaking") state.copy(stage = 1, startedAt = now.toString(), endsAt = endsAt.toString(), speaking = buildSpeaking(section))
+            state = if (section.skill == "speaking") state.copy(stage = 1, startedAt = now.toString(), endsAt = endsAt.toString(), speaking = buildSpeaking(def, section))
             else buildStage(def, section, 1, 0.0, state.copy(stage = 1, startedAt = now.toString(), endsAt = endsAt.toString()))
             save(mock, index, state)
         } else if (now.isAfter(Instant.parse(state.endsAt) + GRACE)) {
@@ -170,22 +174,46 @@ class MockTestService(
         val recs = recordings(state.parts.map { it.setId })
         state.parts.forEachIndexed { pi, part ->
             val stored = sets[part.setId] ?: throw ServerProblem("This test could not be scored. Try again later.")
+            val task = taskOf(section, part)
             for (itemId in part.itemIds) {
                 val item = stored.items.firstOrNull { it.id == itemId } ?: throw ServerProblem("This test could not be scored. Try again later.")
-                val r = exercises.scoreItem(item, given[pi to itemId].orEmpty())
-                scored += ScoredItem(section.skill, part.level, r.earned, r.max)
+                // A choice marked as the learner went stays as it was marked, whatever the final send says.
+                val r = exercises.scoreItem(item, state.checked[answerKey(pi, itemId)] ?: given[pi to itemId].orEmpty())
+                val skill = if (item.engine == ExerciseEngine.WRITTEN_RESPONSE) task?.writtenSkill ?: section.skill else section.skill
+                scored += ScoredItem(skill, part.level, r.earned, r.max)
                 review += ReviewQuestion(section.skill, part.level, stored.instructions, stored.passage ?: transcriptOf(recs[part.setId]), item = exercises.shown(item), review = r, earned = r.earned, max = r.max)
             }
         }
         val all = state.scored + scored
         if (section.adaptive && state.stage == 1) {
             val accuracy = scored.sumOf { it.earned } / scored.sumOf { it.max }.coerceAtLeast(1e-9)
-            val next = buildStage(def, section, 2, accuracy, state.copy(stage = 2, scored = all, review = state.review + review, firstStage = accuracy))
+            val next = buildStage(def, section, 2, accuracy, state.copy(stage = 2, scored = all, review = state.review + review, firstStage = accuracy, checked = emptyMap()))
             save(mock, index, next)
             return MockSubmitted(handOut(def, section, index, next))
         }
         save(mock, index, state.copy(scored = all, review = state.review + review, done = true))
         return MockSubmitted(null)
+    }
+
+    /**
+     * Marks one choice of a block that is marked as it goes (DET Listen and Respond): the learner hears whether it was right and which
+     * line was, as in the exam, and the choice is fixed. Asking again for the same question gives the first answer's result.
+     */
+    fun check(userId: String, id: String, index: Int, request: MockCheck): MockChecked {
+        val mock = openMock(userId, id)
+        val section = byCode.getValue(mock.exam).profile.sections.getOrNull(index) ?: throw NotFound("There is no such section.")
+        val state = mock.state.sections[index]
+        if (state.stage == 0 || state.done || clock.instant().isAfter(Instant.parse(state.endsAt) + GRACE)) throw InvalidInput("This section is not open.")
+        val part = state.parts.getOrNull(request.part)
+        if (part == null || request.itemId !in part.itemIds || taskOf(section, part)?.feedback != true) throw InvalidInput("This question is not marked as it goes.")
+        if (request.answer.size > MAX_SLOTS || request.answer.any { it.length > MAX_ANSWER }) throw InvalidInput("An answer is too long")
+        val item = loadSet(part.setId)?.items?.firstOrNull { it.id == request.itemId } ?: throw ServerProblem("This question could not be marked. Try again later.")
+        if (item.engine != ExerciseEngine.MULTIPLE_CHOICE && item.engine != ExerciseEngine.TRUE_FALSE_NG) throw InvalidInput("Only a choice is marked as it goes.")
+        val key = answerKey(request.part, request.itemId)
+        val answer = state.checked[key] ?: request.answer
+        if (key !in state.checked) save(mock, index, state.copy(checked = state.checked + (key to answer)))
+        val r = exercises.scoreItem(item, answer)
+        return MockChecked(r.earned >= r.max && r.max > 0, item.key.correct)
     }
 
     /** Scores the recording of speaking question [index]: a sentence to repeat, or an interview answer. Kept with the test, not scored aloud. */
@@ -199,11 +227,17 @@ class MockTestService(
         if (state.stage == 0 || state.done || clock.instant().isAfter(Instant.parse(state.endsAt) + GRACE)) throw InvalidInput("The speaking section is not open.")
         val slot = state.speaking.getOrNull(index) ?: throw NotFound("There is no such speaking question.")
         if (slot.result != null) throw InvalidInput("This speaking question was already answered")
-        val json = when (slot.kind) {
-            REPEAT -> {
+        val json = when {
+            slot.kind == REPEAT -> {
                 val speech = speech ?: throw NotFound("This test has no speaking questions.")
                 val attempt = speech.attempt(slot.ref, wav)
                 Json.encodeToString(SpokenAttempt.serializer(), measure(attempt, wav, clips?.get(slot.ref)?.durationMs ?: 0))
+            }
+            slot.kind == PHOTO || slot.task != null -> {
+                val service = speaking ?: throw NotFound("This test has no speaking questions.")
+                val task = slot.task?.let { SpeakingTask.fromWire(it) } ?: SpeakingTask.SPEAK_TOPIC
+                val feedback = service.examAttempt(slot.ref.takeIf { slot.kind != PHOTO }, task, slot.seconds.coerceAtLeast(1), wav)
+                Json.encodeToString(InterviewAnswer.serializer(), InterviewAnswer(feedback.overall, feedback.transcript, feedback.criteria.map { "${it.label}: ${it.note}" }))
             }
             else -> {
                 val feedback = (speaking ?: throw NotFound("This test has no speaking questions.")).attempt(mock.userId, slot.ref, wav)
@@ -213,7 +247,7 @@ class MockTestService(
         val fresh = repository.open(userId, id, clock.instant().minus(openFor(profile)))?.state?.sections?.get(s) ?: throw NotFound("This test is no longer open.")
         val updated = fresh.speaking.toMutableList()
         if (updated[index].result != null) throw InvalidInput("This speaking question was already answered")
-        updated[index] = updated[index].let { SpeakSlot(it.kind, it.ref, it.level, json) }
+        updated[index] = updated[index].withResult(json)
         repository.save(userId, id, MockState(mock.state.sections.toMutableList().also { it[s] = fresh.copy(speaking = updated) }))
         return PlacementSpeakingAck(index)
     }
@@ -278,7 +312,11 @@ class MockTestService(
             val enough = when (task.type) {
                 "listen_repeat" -> speech?.canListen == true && (clips?.clips?.size ?: 0) >= task.items
                 "speak_interview" -> speaking != null && speaking.prompts(SpeakingTask.INTERVIEW.wire, 200, 0, 0).total >= task.items
-                else -> def.sources[task.type]?.let { s -> rows.filter { usable(it, s) }.sumOf { it.itemCount } >= task.items } == true
+                else -> when {
+                    task.photo -> photos(def, task).size >= task.items
+                    task.speakingTask != null -> examPrompts(def, task).size >= task.items
+                    else -> def.sources[task.type]?.let { s -> rows.filter { usable(it, s) }.sumOf { it.itemCount } >= task.items } == true
+                }
             }
             if (!enough) add(task.label)
         }
@@ -296,17 +334,11 @@ class MockTestService(
         val rows = allRows()
         val used = HashSet<String>()
         val parts = ArrayList<IssuedPart>()
-        val shown = ArrayList<PlacementPart>()
         for (task in section.tasks) {
             val source = def.sources[task.type] ?: continue
             val share = if (!section.adaptive) task.items else if (stage == 1) ceil(task.items / 2.0).toInt() else task.items - ceil(task.items / 2.0).toInt()
-            val picked = pick(rows, source, share, levels, used)
-            val recs = recordings(picked.map { it.first.id })
-            for ((set, items) in picked) {
-                val view = view(set, recs)
-                val ids = items.map { it.id }.toSet()
-                shown += PlacementPart(section.skill, view.copy(items = view.items.filter { it.id in ids }), task.label)
-                parts += IssuedPart(section.skill, set.level, set.id, view.items.filter { it.id in ids }.map { it.id })
+            for ((set, items) in pick(rows, source, share, levels, used)) {
+                parts += IssuedPart(section.skill, set.level, set.id, items.map { it.id }, task.type)
             }
         }
         if (parts.isEmpty()) throw ServerProblem("This section could not be built. Try again later.")
@@ -354,13 +386,37 @@ class MockTestService(
         return out
     }
 
-    private suspend fun buildSpeaking(section: ExamSection): List<SpeakSlot> {
+    private suspend fun buildSpeaking(def: MockExamDefinition, section: ExamSection): List<SpeakSlot> {
         val slots = ArrayList<SpeakSlot>()
-        for (task in section.tasks) when (task.type) {
+        for (task in section.tasks) when {
+            task.photo -> {
+                val pool = photos(def, task).shuffled(random)
+                for (n in 0 until task.items) {
+                    val photo = pool.getOrNull(n) ?: continue
+                    slots += SpeakSlot(PHOTO, photo.id, photo.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds)
+                }
+            }
+            task.speakingTask != null -> {
+                val list = examPrompts(def, task).shuffled(random)
+                val byLevel = list.groupBy { it.level }
+                for (n in 0 until task.items) {
+                    val level = LADDER[(n * LADDER.size / task.items).coerceAtMost(LADDER.lastIndex)]
+                    val prompt = (byLevel[level].orEmpty() + list).firstOrNull { p -> slots.none { it.ref == p.id } } ?: continue
+                    slots += SpeakSlot(INTERVIEW, prompt.id, prompt.level, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, task = task.speakingTask)
+                }
+            }
+            else -> legacySpeaking(task, slots)
+        }
+        return slots
+    }
+
+    /** The speaking tasks of the exams written before [ExamTask.speakingTask]: repeat a sentence, answer an interview question. */
+    private suspend fun legacySpeaking(task: ExamTask, slots: MutableList<SpeakSlot>) {
+        when (task.type) {
             "listen_repeat" -> {
-                val catalog = clips ?: continue
+                val catalog = clips ?: return
                 val sorted = catalog.clips.sortedWith(compareBy({ it.wordCount }, { it.id }))
-                if (sorted.isEmpty()) continue
+                if (sorted.isEmpty()) return
                 val bands = sorted.chunked(ceil(sorted.size / LADDER.size.toDouble()).toInt().coerceAtLeast(1))
                 for (n in 0 until task.items) {
                     val band = bands[(n * bands.size / task.items).coerceAtMost(bands.lastIndex)]
@@ -379,8 +435,27 @@ class MockTestService(
                 }
             }
         }
-        return slots
     }
+
+    /** The photos a task may show: published picture recordings of the task's topics. */
+    private fun photos(def: MockExamDefinition, task: ExamTask): List<StoredPassage> {
+        val topics = def.sources[task.type]?.topics ?: return emptyList()
+        return listening?.allPassages().orEmpty().filter { it.status == "published" && it.taskType in topics && it.imageKey != null }
+    }
+
+    private suspend fun examPrompts(def: MockExamDefinition, task: ExamTask): List<app.examelon.shared.api.SpeakingPrompt> {
+        val wire = SpeakingTask.fromWire(task.speakingTask ?: return emptyList()) ?: return emptyList()
+        return speaking?.examPrompts(wire, def.profile.code).orEmpty()
+    }
+
+    /** How long a speaking answer may last: the exam's time, but never more than the server takes in one recording. */
+    private fun speakSeconds(task: ExamTask) = task.itemSeconds.takeIf { it > 0 }?.coerceAtMost(MAX_SPEAK_SECONDS) ?: INTERVIEW_SECONDS
+
+    /** The task a block was built for, with its rules. Null for a block of a test started before blocks named their task: no special rules. */
+    private fun taskOf(section: ExamSection, part: IssuedPart): ExamTask? = part.task?.let { t -> section.tasks.firstOrNull { it.type == t } }
+
+    /** Answers are told apart by block and question: item ids repeat from one set to the next. */
+    private fun answerKey(part: Int, itemId: String) = "$part/$itemId"
 
     private suspend fun handOut(def: MockExamDefinition, section: ExamSection, index: Int, state: SectionState): MockSectionStart {
         val sets = loadSets(state.parts.map { it.setId }).associateBy { it.id }
@@ -388,15 +463,31 @@ class MockTestService(
         val parts = state.parts.map { part ->
             val stored = sets[part.setId] ?: throw ServerProblem("This section could not be built. Try again later.")
             val view = view(stored, recs)
-            val taskLabel = section.tasks.firstOrNull { def.sources[it.type]?.let { s -> stored.skill in s.skills && stored.topic in s.topics } == true }?.label.orEmpty()
-            PlacementPart(section.skill, view.copy(items = view.items.filter { it.id in part.itemIds }), taskLabel)
+            val task = part.task?.let { t -> section.tasks.firstOrNull { it.type == t } }
+                ?: section.tasks.firstOrNull { def.sources[it.type]?.let { s -> stored.skill in s.skills && stored.topic in s.topics } == true }
+            val items = view.items.filter { it.id in part.itemIds }.map { item -> forTask(item, task, stored) }
+            PlacementPart(
+                section.skill, view.copy(items = items), task?.label.orEmpty(),
+                itemSeconds = task?.itemSeconds ?: 0, partSeconds = task?.partSeconds ?: 0, audioPlays = task?.audioPlays, feedback = task?.feedback == true,
+            )
         }
         val interviewText = speaking?.promptsByIds(state.speaking.filter { it.kind == INTERVIEW }.map { it.ref })?.associate { it.id to it.text }.orEmpty()
+        val pictures = recordings(state.speaking.filter { it.kind == PHOTO }.map { it.ref })
         val items = state.speaking.mapIndexed { i, slot ->
-            if (slot.kind == REPEAT) {
-                val clip = clips?.get(slot.ref)
-                MockSpeakingItem(i, REPEAT, null, clips?.let { it.audioUrl(slot.ref) ?: "/v1/listen-repeat/clips/${slot.ref}/audio" }, clip?.durationMs ?: 0, REPEAT_SECONDS)
-            } else MockSpeakingItem(i, INTERVIEW, interviewText[slot.ref], seconds = INTERVIEW_SECONDS)
+            when (slot.kind) {
+                REPEAT -> {
+                    val clip = clips?.get(slot.ref)
+                    MockSpeakingItem(i, REPEAT, null, clips?.let { it.audioUrl(slot.ref) ?: "/v1/listen-repeat/clips/${slot.ref}/audio" }, clip?.durationMs ?: 0, REPEAT_SECONDS)
+                }
+                PHOTO -> {
+                    val picture = pictures[slot.ref]
+                    MockSpeakingItem(
+                        i, PHOTO, null, seconds = slot.seconds, prepSeconds = slot.prepSeconds,
+                        imageUrl = picture?.imageKey?.let { "${audioBase ?: ""}/$it" }, imageAlt = picture?.imageAlt,
+                    )
+                }
+                else -> MockSpeakingItem(i, INTERVIEW, interviewText[slot.ref], seconds = slot.seconds.takeIf { it > 0 } ?: INTERVIEW_SECONDS, prepSeconds = slot.prepSeconds)
+            }
         }
         val left = Duration.between(clock.instant(), Instant.parse(state.endsAt)).seconds.toInt().coerceAtLeast(0)
         return MockSectionStart(index, state.stage, if (section.adaptive) 2 else 1, state.startedAt!!, state.endsAt!!, parts, items, left)
@@ -437,7 +528,10 @@ class MockTestService(
         val questions = repo.questionsOf(published.map { it.id }).groupBy { it.passageId }
         return published.map { p ->
             val items = questions[p.id].orEmpty().sortedBy { it.order }.map { q ->
-                ItemFields(q.id, ExerciseEngine.valueOf(q.engine.name), q.prompt, q.options, q.slotLabels, q.selectCount, q.maxScore, key = q.key, explanation = q.explanation)
+                ItemFields(
+                    q.id, ExerciseEngine.valueOf(q.engine.name), q.prompt, q.options, q.slotLabels, q.selectCount, q.maxScore, key = q.key, explanation = q.explanation,
+                    audioStartMs = q.evidence?.startMs, audioEndMs = q.evidence?.endMs,
+                )
             }
             StoredSet(p.id, ExerciseSkill.LISTEN_WRITE, p.title, p.taskType, p.cefrLevel, emptyList(), "Listen, then answer. The rules for playing the recording are at the start of the section.", null, null, items, "published")
         }
@@ -453,6 +547,18 @@ class MockTestService(
         val url = "${audioBase ?: ""}/${recording.audioKey}"
         val image = recording.imageKey?.let { "${audioBase ?: ""}/$it" }
         return view.copy(items = view.items.map { it.copy(audioUrl = url, imageUrl = image, imageAlt = recording.imageAlt.takeIf { _ -> image != null }) })
+    }
+
+    /**
+     * What a task changes in its questions: a question of a conversation plays only its own line, a written answer about a recording
+     * is written without it (the learner has heard it), and a task that plays nothing has no recording at all.
+     */
+    private fun forTask(item: ExerciseItem, task: ExamTask?, stored: StoredSet): ExerciseItem {
+        task ?: return item
+        if (task.audioPlays == 0 || (item.engine == ExerciseEngine.WRITTEN_RESPONSE && task.writtenSkill != null)) return item.copy(audioUrl = null)
+        if (!task.segments || item.audioUrl == null) return item
+        val fields = stored.items.firstOrNull { it.id == item.id } ?: return item
+        return item.copy(audioStartMs = fields.audioStartMs, audioEndMs = fields.audioEndMs)
     }
 
     /** The clip behind speaking question [index], for tests that must say what the recording should contain. */
@@ -514,6 +620,9 @@ class MockTestService(
     private companion object {
         const val REPEAT = "repeat"
         const val INTERVIEW = "interview"
+        const val PHOTO = "photo"
+        /** The longest answer one recording can hold on the server (its size limit is about two minutes of 16 kHz mono). */
+        const val MAX_SPEAK_SECONDS = 120
         const val REPEAT_SECONDS = 12
         const val INTERVIEW_SECONDS = 30
         val LADDER = listOf("A2", "B1", "B2", "C1")

@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import platform.AVFAudio.AVAudioRecorder
@@ -31,6 +32,8 @@ import platform.AVFAudio.AVNumberOfChannelsKey
 import platform.AVFAudio.AVSampleRateKey
 import platform.AVFAudio.setActive
 import platform.AVFoundation.AVPlayer
+import platform.AVFoundation.seekToTime
+import platform.CoreMedia.CMTimeMakeWithSeconds
 import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
 import platform.AVFoundation.currentItem
 import platform.AVFoundation.pause
@@ -70,7 +73,17 @@ private class IosPlayer : AudioPlayer {
         }
     }
 
-    private fun start(nsUrl: NSURL?, onCompleted: () -> Unit) {
+    override fun playRange(url: String, startMs: Int, endMs: Int, onCompleted: () -> Unit) {
+        stop()
+        isPlaying = true
+        loading = scope.launch {
+            val local = IosAudioCache.get(url)
+            start(if (local != null) NSURL.fileURLWithPath(local) else NSURL.URLWithString(url), onCompleted, startMs, endMs)
+        }
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    private fun start(nsUrl: NSURL?, onCompleted: () -> Unit, startMs: Int = 0, endMs: Int = 0) {
         if (nsUrl == null) { isPlaying = false; return }
         configureSession()
         val p = AVPlayer(uRL = nsUrl)
@@ -78,7 +91,13 @@ private class IosPlayer : AudioPlayer {
         observer = NSNotificationCenter.defaultCenter.addObserverForName(
             AVPlayerItemDidPlayToEndTimeNotification, p.currentItem, NSOperationQueue.mainQueue,
         ) { if (player === p) { isPlaying = false; onCompleted() } }
+        if (startMs > 0) p.seekToTime(CMTimeMakeWithSeconds(startMs / 1000.0, 1000))
         p.play()
+        // A stretch ends at its last millisecond: stop there, as if the clip had ended.
+        if (endMs > startMs) scope.launch {
+            delay((endMs - startMs).toLong())
+            if (player === p) { p.pause(); isPlaying = false; onCompleted() }
+        }
     }
 
     override fun prefetch(url: String) = IosAudioCache.prefetch(url)

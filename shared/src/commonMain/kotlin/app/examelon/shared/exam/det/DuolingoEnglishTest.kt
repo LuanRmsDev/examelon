@@ -33,41 +33,46 @@ object DuolingoEnglishTest {
                 // 16 × 5 s + 8 × 20 s + 4 × 3 min + two passages of 7 and 8 min.
                 "reading", "Reading", seconds = 16 * 5 + 8 * 20 + 4 * 180 + 15 * 60, adaptive = true,
                 tasks = listOf(
-                    ExamTask("read_and_select", "Read and Select", 16, ALL),
-                    ExamTask("fill_in_the_blanks", "Fill in the Blanks", 8, ALL),
-                    ExamTask("read_and_complete", "Read and Complete", 4, ALL),
+                    ExamTask("read_and_select", "Read and Select", 16, ALL, itemSeconds = 5),
+                    ExamTask("fill_in_the_blanks", "Fill in the Blanks", 8, ALL, itemSeconds = 20),
+                    ExamTask("read_and_complete", "Read and Complete", 4, ALL, itemSeconds = 180),
                     // Two passages of six questions: Complete the Sentences, Complete the Passage, two Highlight the Answer, Identify the Idea, Title the Passage.
-                    ExamTask("interactive_reading", "Interactive Reading", 12, ALL),
+                    ExamTask("interactive_reading", "Interactive Reading", 12, ALL, partSeconds = 450),
                 ),
             ),
             ExamSection(
                 // 7 × 1 min, and two scenarios of 6 min 30 s plus 75 s for the summary. Listen and Type plays up to three times.
                 "listening", "Listening", seconds = 7 * 60 + 2 * (390 + 75), audioPlays = 3, adaptive = true,
                 tasks = listOf(
-                    ExamTask("listen_and_type", "Listen and Type", 7, ALL),
-                    ExamTask("listen_and_complete", "Interactive Listening: Listen and Complete", 6, ALL),
-                    ExamTask("listen_and_respond", "Interactive Listening: Listen and Respond", 10, ALL),
-                    // Marked as Writing in the real exam; the engine work in the README makes it count there.
-                    ExamTask("summarize_conversation", "Interactive Listening: Summarize the Conversation", 2, ALL),
+                    ExamTask("listen_and_type", "Listen and Type", 7, ALL, itemSeconds = 60),
+                    // Two scenarios, one per stage, of nine questions each: three Listen and Complete gaps (the scenario's description, played
+                    // as often as wanted), five Listen and Respond turns (each line once, marked as it is chosen) and the summary, which
+                    // counts toward Writing as in the real test.
+                    ExamTask(
+                        "interactive_listening", "Interactive Listening", 18, ALL, partSeconds = 390 + 75,
+                        audioPlays = ExamTask.UNLIMITED_PLAYS, writtenSkill = "writing", feedback = true, segments = true,
+                    ),
                 ),
             ),
             ExamSection(
                 // 3 × 1 min; 30 s + 5 min + 3 min; 30 s + 5 min.
                 "writing", "Writing", seconds = 3 * 60 + (30 + 300 + 180) + (30 + 300),
                 tasks = listOf(
-                    ExamTask("write_about_photo", "Write About the Photo", 3, ALL),
-                    ExamTask("interactive_writing", "Interactive Writing", 1, ALL),
-                    ExamTask("writing_sample", "Writing Sample", 1, ALL),
+                    ExamTask("write_about_photo", "Write About the Photo", 3, ALL, itemSeconds = 60, audioPlays = 0),
+                    // The question, then its follow-up: one block of two written answers, 5 and 3 minutes (the 30 s to read are in the block).
+                    ExamTask("interactive_writing", "Interactive Writing", 2, ALL, partSeconds = 30 + 300 + 180),
+                    ExamTask("writing_sample", "Writing Sample", 1, ALL, itemSeconds = 30 + 300),
                 ),
             ),
             ExamSection(
                 // 20 s + 90 s twice; 7 × 35 s; 30 s + 3 min.
                 "speaking", "Speaking", seconds = 2 * (20 + 90) + 7 * 35 + (30 + 180), audioPlays = 1,
                 tasks = listOf(
-                    ExamTask("speak_about_photo", "Speak About the Photo", 1, ALL),
-                    ExamTask("read_then_speak", "Read, Then Speak", 1, ALL),
-                    ExamTask("interactive_speaking", "Interactive Speaking", 7, ALL),
-                    ExamTask("speaking_sample", "Speaking Sample", 1, ALL),
+                    ExamTask("speak_about_photo", "Speak About the Photo", 1, ALL, itemSeconds = 90, prepSeconds = 20, photo = true),
+                    ExamTask("read_then_speak", "Read, Then Speak", 1, ALL, itemSeconds = 90, prepSeconds = 20, speakingTask = "speak_topic"),
+                    ExamTask("interactive_speaking", "Interactive Speaking", 7, ALL, itemSeconds = 35, speakingTask = "interview"),
+                    // The real answer may last 3 minutes; one recording here holds 2 (the server's limit), so the clock stops there.
+                    ExamTask("speaking_sample", "Speaking Sample", 1, ALL, itemSeconds = 180, prepSeconds = 30, speakingTask = "speak_topic"),
                 ),
             ),
         ),

@@ -9,6 +9,8 @@ val ExerciseItem.slotCount: Int
     get() = when (engine) {
         ExerciseEngine.MATCHING -> slotLabels.size
         ExerciseEngine.FILL_BLANKS -> maxOf(1, slotLabels.size.takeIf { it > 0 } ?: prompt.windowed(3).count { it == "___" })
+        // The selected words, then where they are in the passage ("first:last" word index) so the selection can be shown again.
+        ExerciseEngine.HIGHLIGHT -> 2
         else -> 1
     }
 
@@ -43,10 +45,26 @@ object ExerciseAnswers {
             answer.mapNotNull { id -> item.options.firstOrNull { it.id == id }?.text }.joinToString(", ")
         ExerciseEngine.ORDERING -> answer.mapNotNull { id -> item.options.firstOrNull { it.id == id }?.text }.joinToString(" ")
         ExerciseEngine.FILL_BLANKS -> answer.filter { it.isNotBlank() }.joinToString(" · ")
-        ExerciseEngine.WRITTEN_RESPONSE, ExerciseEngine.DICTATION -> answer.firstOrNull().orEmpty()
+        ExerciseEngine.WRITTEN_RESPONSE, ExerciseEngine.DICTATION, ExerciseEngine.HIGHLIGHT -> answer.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING ->
             answer.mapIndexedNotNull { i, id -> item.options.firstOrNull { it.id == id }?.let { "${item.slotLabels.getOrNull(i).orEmpty()} → ${it.text}" } }.joinToString("; ")
     }
+
+    /** A highlight answer: the passage's words [first]..[last] (word indexes, either order) as text, and the range itself. */
+    fun highlight(passage: String, first: Int, last: Int): List<String> {
+        val words = passageWords(passage)
+        val from = minOf(first, last).coerceIn(0, (words.size - 1).coerceAtLeast(0))
+        val to = maxOf(first, last).coerceIn(from, (words.size - 1).coerceAtLeast(0))
+        if (words.isEmpty()) return emptyList()
+        return listOf(words.subList(from, to + 1).joinToString(" "), "$from:$to")
+    }
+
+    /** The selected range of a highlight answer, or null when nothing is selected. */
+    fun highlightRange(answer: List<String>): IntRange? =
+        answer.getOrNull(1)?.split(':')?.mapNotNull { it.toIntOrNull() }?.takeIf { it.size == 2 && it[0] <= it[1] }?.let { it[0]..it[1] }
+
+    /** A passage as the words a learner taps, split at spaces (punctuation stays with its word). */
+    fun passageWords(passage: String): List<String> = passage.split(Regex("\\s+")).filter { it.isNotEmpty() }
 
     /** The right answer as words, for the review. */
     fun describeKey(item: ExerciseItem, key: AnswerKey): String = when (item.engine) {
@@ -54,6 +72,7 @@ object ExerciseAnswers {
         ExerciseEngine.ORDERING -> describe(item, key.correct)
         ExerciseEngine.FILL_BLANKS -> key.slots.joinToString(" · ") { it.firstOrNull().orEmpty() }
         ExerciseEngine.WRITTEN_RESPONSE, ExerciseEngine.DICTATION -> key.correct.firstOrNull().orEmpty()
+        ExerciseEngine.HIGHLIGHT -> key.slots.firstOrNull()?.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING -> describe(item, key.slots.map { it.firstOrNull().orEmpty() })
     }
 }

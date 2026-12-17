@@ -23,6 +23,7 @@ object ListeningScoring {
             ListeningEngine.MULTIPLE_CHOICE, ListeningEngine.TRUE_FALSE_NG -> choice(key, answer, maxScore)
             ListeningEngine.FILL_BLANKS, ListeningEngine.MATCHING -> slots(key, answer, maxScore)
             ListeningEngine.DICTATION -> dictation(key, answer, maxScore)
+            ListeningEngine.WRITTEN_RESPONSE -> throw IllegalArgumentException("A written response is assessed with WritingScoring")
         }
 
     private fun choice(key: AnswerKey, answer: List<String>, maxScore: Double): QuestionScore {

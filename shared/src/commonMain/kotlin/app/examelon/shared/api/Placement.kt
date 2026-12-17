@@ -10,6 +10,14 @@ data class PlacementPart(
     val set: ExerciseSet,
     /** Mock tests: the exam's own name for the task this block belongs to ("Read in Daily Life"); empty in the placement test. */
     val task: String = "",
+    /** Mock tests: seconds for each question of this block, after which the app moves on (0: only the section's clock). */
+    val itemSeconds: Int = 0,
+    /** Mock tests: seconds for the whole block, a passage with its questions (0: only the section's clock). */
+    val partSeconds: Int = 0,
+    /** Mock tests: plays per recording for this block when it differs from the section's; 0 plays no audio, 99 is unlimited. */
+    val audioPlays: Int? = null,
+    /** Mock tests: each choice is checked as soon as it is made (`POST .../check`) and the right one is shown before going on. */
+    val feedback: Boolean = false,
 )
 
 /** What `POST /v1/placement/start` answers: the whole test, built on the server. */

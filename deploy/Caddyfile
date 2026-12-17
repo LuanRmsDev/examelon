@@ -39,6 +39,14 @@
 		reverse_proxy api:8080
 	}
 
+	# A mock test's speaking answer can be as long (DET answers last up to two minutes here); the server checks the same 4,000,000 bytes.
+	handle /v1/mock/*/speaking/* {
+		request_body {
+			max_size 4MB
+		}
+		reverse_proxy api:8080
+	}
+
 	# Everything else is small: a learner's recording is a few hundred KB of WAV.
 	handle {
 		request_body {

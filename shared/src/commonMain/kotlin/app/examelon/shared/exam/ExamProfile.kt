@@ -8,6 +8,12 @@ import app.examelon.shared.level.Cefr
  * honest. The numbers come from `docs/02-exams-reference.md` and `docs/15-mock-tests-plan.md`; each profile says when they
  * were checked, because exams change their formats.
  */
+/** The skill codes a section or a written answer can count toward. */
+val SKILLS = setOf("reading", "listening", "writing", "speaking")
+
+/** Speaking task types the mock service knew before [ExamTask.speakingTask] existed: they keep working without it. */
+private val LEGACY_SPEAKING = setOf("listen_repeat", "speak_interview")
+
 data class ExamProfile(
     /** The exam code used everywhere (`docs/02`), for example `toefl_ibt`. */
     val code: String,
@@ -39,6 +45,13 @@ data class ExamProfile(
                 if (t.levels.isEmpty()) add("$code ${s.skill} ${t.type}: needs at least one level")
             }
             if (s.audioPlays != null && s.audioPlays <= 0) add("$code ${s.skill}: audio must play at least once")
+            for (t in s.tasks) {
+                if (t.itemSeconds < 0 || t.partSeconds < 0 || t.prepSeconds < 0) add("$code ${s.skill} ${t.type}: times cannot be negative")
+                if (t.audioPlays != null && t.audioPlays < 0) add("$code ${s.skill} ${t.type}: audio plays cannot be negative")
+                if (t.writtenSkill != null && t.writtenSkill !in SKILLS) add("$code ${s.skill} ${t.type}: unknown skill ${t.writtenSkill}")
+                if (s.skill == "speaking" && t.speakingTask == null && !t.photo && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
+                if (t.photo && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks take a photo this way")
+            }
         }
     }
 }
@@ -70,4 +83,32 @@ data class ExamTask(
     val label: String,
     val items: Int,
     val levels: List<String>,
-)
+    /** Seconds for each question, on top of the section's clock; when it runs out the app moves on (DET Read and Select: 5). 0: none. */
+    val itemSeconds: Int = 0,
+    /** Seconds for each block of this task (one passage with its questions, one listening scenario). 0: none. */
+    val partSeconds: Int = 0,
+    /**
+     * How many times each recording of this task plays, when it differs from the section's [ExamSection.audioPlays]. 0 means the
+     * task plays no audio at all (a photo task whose content happens to be a recording); [UNLIMITED_PLAYS] means as often as wanted.
+     */
+    val audioPlays: Int? = null,
+    /** The skill a written answer in this task counts toward when it is not the section's (DET Summarize the Conversation: writing). */
+    val writtenSkill: String? = null,
+    /**
+     * Each choice is marked as soon as it is made, and the right answer is shown before the next question, as in a conversation
+     * (DET Listen and Respond). A choice question of such a task plays its recording once, whatever [audioPlays] says.
+     */
+    val feedback: Boolean = false,
+    /** Each question of a recording plays only its own stretch of it (the question's evidence span): one line of a conversation. */
+    val segments: Boolean = false,
+    /** Speaking: the published prompts the questions come from, by [app.examelon.shared.api.SpeakingTask] wire name. */
+    val speakingTask: String? = null,
+    /** Speaking: seconds to read and think before recording. */
+    val prepSeconds: Int = 0,
+    /** Speaking: the question comes with a photo to describe. */
+    val photo: Boolean = false,
+) {
+    companion object {
+        const val UNLIMITED_PLAYS = 99
+    }
+}

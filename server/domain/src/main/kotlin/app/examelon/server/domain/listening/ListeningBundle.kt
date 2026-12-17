@@ -82,12 +82,17 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
                         if (q.slotLabels.size != q.key.slots.size) add("$qa needs one label per slot")
                     }
                     ListeningEngine.DICTATION -> if (q.key.slots.singleOrNull()?.any { it.isNotBlank() } != true) add("$qa needs the sentence as its key")
+                    // The key's slots are the points a good answer covers (each a list of words that show it); none is allowed.
+                    ListeningEngine.WRITTEN_RESPONSE -> if (q.key.slots.any { s -> s.isEmpty() || s.any { it.isBlank() } }) add("$qa has an empty content point")
                 }
             }
         }
         for (t in tests) {
             if (t.parts.isEmpty()) add("Test ${t.id} has no parts")
             t.parts.filter { it.passageId !in ids }.forEach { add("Test ${t.id} uses the unknown passage ${it.passageId}") }
+            // Listening practice tests go to apps that may not know written answers: those recordings are for mock tests only.
+            t.parts.filter { part -> passages.any { p -> p.id == part.passageId && p.questions.any { it.engine == ListeningEngine.WRITTEN_RESPONSE } } }
+                .forEach { add("Test ${t.id} uses ${it.passageId}, which asks for a written answer: such recordings are only for mock tests") }
             if (t.kind != "full" && t.kind != "mini") add("Test ${t.id} has the kind ${t.kind}")
         }
     }

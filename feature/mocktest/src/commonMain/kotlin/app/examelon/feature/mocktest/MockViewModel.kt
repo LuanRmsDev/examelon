@@ -2,6 +2,8 @@ package app.examelon.feature.mocktest
 
 import app.examelon.core.ApiException
 import app.examelon.domain.mock.MockBackend
+import app.examelon.shared.api.ExerciseItem
+import app.examelon.shared.api.MockCheck
 import app.examelon.shared.api.MockSectionStart
 import app.examelon.shared.api.MockSubmit
 import app.examelon.shared.api.PlacementAnswer
@@ -48,12 +50,20 @@ class MockViewModel(
             }
             MockIntent.Start -> start()
             MockIntent.BeginSection -> beginSection()
-            is MockIntent.Choose -> answer(intent.part, intent.item.id) { ExerciseAnswers.choose(intent.item, it, intent.optionId) }
+            is MockIntent.Choose -> {
+                val q = _state.value.questions.firstOrNull { it is ItemQuestion && it.part == intent.part && it.item.id == intent.item.id }
+                if (q != null && _state.value.marksAsItGoes(q)) check(intent.part, intent.item, intent.optionId)
+                else answer(intent.part, intent.item.id) { ExerciseAnswers.choose(intent.item, it, intent.optionId) }
+            }
             is MockIntent.SetSlot -> answer(intent.part, intent.item.id) { ExerciseAnswers.setSlot(intent.item, it, intent.slot, intent.text) }
             is MockIntent.AddPiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.addPiece(it, intent.optionId) }
             is MockIntent.RemovePiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.removePiece(it, intent.optionId) }
-            MockIntent.Next -> _state.update { if (it.step == MockStep.PLAYING && !it.isLastQuestion) it.copy(position = it.position + 1) else it }
-            is MockIntent.Played -> _state.update { if (it.playsLeft(intent.url) > 0) it.copy(plays = it.plays + (intent.url to (it.plays[intent.url] ?: 0) + 1)) else it }
+            MockIntent.Next -> _state.update { if (it.step == MockStep.PLAYING && !it.isLastQuestion) at(it, it.position + 1) else it }
+            is MockIntent.Played -> _state.update { s ->
+                val q = s.current
+                if (q != null && playKey(q) == intent.key && s.playsLeft(q) > 0) s.copy(plays = s.plays + (intent.key to (s.plays[intent.key] ?: 0) + 1)) else s
+            }
+            is MockIntent.QuestionTimeUp -> questionTimeUp(intent.position)
             is MockIntent.Speak -> speak(intent.index, intent.wav)
             MockIntent.FinishStage -> if (!_state.value.sending) submit()
             MockIntent.TimeUp -> submit()
@@ -110,7 +120,7 @@ class MockViewModel(
                 if (stage.parts.isEmpty() && stage.speaking.isEmpty()) {
                     _state.update { it.copy(step = MockStep.OPEN_FAILED, message = EMPTY) }
                 } else {
-                    _state.update { show(it.copy(answers = emptyMap(), speak = emptyMap(), plays = emptyMap()), stage) }
+                    _state.update { show(it.copy(answers = emptyMap(), speak = emptyMap(), plays = emptyMap(), checked = emptyMap(), checking = emptySet()), stage) }
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -123,7 +133,55 @@ class MockViewModel(
     }
 
     private fun show(s: MockState, stage: MockSectionStart) =
-        s.copy(step = MockStep.PLAYING, stage = stage, position = 0, deadlineMs = now() + stage.secondsLeft * 1000L, message = null, speakMessage = null)
+        at(s.copy(step = MockStep.PLAYING, stage = stage, deadlineMs = now() + stage.secondsLeft * 1000L, message = null, speakMessage = null, checkMessage = null), 0, fresh = true)
+
+    /** Puts question [position] on screen and starts its own clock, and its block's when the block is a new one. */
+    private fun at(s: MockState, position: Int, fresh: Boolean = false): MockState {
+        val q = s.questions.getOrNull(position)
+        val part = q?.let { s.partOf(it) }
+        val before = if (fresh) null else s.questions.getOrNull(s.position) as? ItemQuestion
+        val newBlock = before == null || (q as? ItemQuestion)?.part != before.part
+        val itemEnds = part?.itemSeconds?.takeIf { it > 0 }?.let { now() + it * 1000L } ?: 0
+        val partEnds = when {
+            part == null -> 0
+            newBlock -> part.partSeconds.takeIf { it > 0 }?.let { now() + it * 1000L } ?: 0
+            else -> s.partDeadlineMs
+        }
+        return s.copy(position = position, itemDeadlineMs = itemEnds, partDeadlineMs = partEnds, checkMessage = null)
+    }
+
+    /** The question's time is over: the next question, the next block when the block's own time is over, or the end of the stage. */
+    private fun questionTimeUp(position: Int) {
+        val s = _state.value
+        if (s.step != MockStep.PLAYING || position != s.position || s.sending) return
+        val q = s.current as? ItemQuestion ?: return
+        val blockOver = s.partDeadlineMs > 0 && now() >= s.partDeadlineMs
+        val next = if (blockOver) s.questions.indexOfFirst { it is ItemQuestion && it.part > q.part }.takeIf { it > position } else (position + 1).takeIf { it <= s.questions.lastIndex }
+        if (next == null) submit() else _state.update { at(it, next) }
+    }
+
+    /** A choice marked as it is made: it is fixed, sent to be marked, and the right one is shown before going on. */
+    private fun check(part: Int, item: ExerciseItem, optionId: String) {
+        val s = _state.value
+        val session = s.session ?: return
+        val key = answerKey(part, item.id)
+        if (s.step != MockStep.PLAYING || key in s.checked || key in s.checking) return
+        val answer = ExerciseAnswers.choose(item, emptyList(), optionId)
+        _state.update { it.copy(answers = it.answers + (key to answer), checking = it.checking + key, checkMessage = null) }
+        viewModelScope.launch {
+            try {
+                val marked = backend.check(session.id, s.section, MockCheck(part, item.id, answer))
+                _state.update { it.copy(checked = it.checked + (key to marked), checking = it.checking - key) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: ApiException) {
+                // Not marked: the choice is free again, so the learner can make it once more.
+                _state.update { it.copy(answers = it.answers - key, checking = it.checking - key, checkMessage = e.message) }
+            } catch (e: Exception) {
+                _state.update { it.copy(answers = it.answers - key, checking = it.checking - key, checkMessage = UNEXPECTED) }
+            }
+        }
+    }
 
     private fun answer(part: Int, itemId: String, change: (List<String>) -> List<String>) {
         if (_state.value.step != MockStep.PLAYING) return
@@ -183,7 +241,7 @@ class MockViewModel(
         if (s.isLastSection) {
             finish()
         } else {
-            _state.update { it.copy(step = MockStep.SECTION_INTRO, section = it.section + 1, stage = null, position = 0, deadlineMs = 0, message = null) }
+            _state.update { it.copy(step = MockStep.SECTION_INTRO, section = it.section + 1, stage = null, position = 0, deadlineMs = 0, itemDeadlineMs = 0, partDeadlineMs = 0, message = null) }
         }
     }
 
