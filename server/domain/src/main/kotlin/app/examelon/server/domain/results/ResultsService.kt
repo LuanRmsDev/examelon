@@ -24,6 +24,11 @@ class ResultsService(
     private val now: () -> Instant = Instant::now,
     private val newId: () -> String = { UUID.randomUUID().toString() },
     private val reviews: TestReviewRepository = InMemoryTestReviewRepository(),
+    /**
+     * Whether the mock tests of an exam (by code) count toward the learner's level. An exam whose result cannot report every
+     * level from A1 to C2 cannot place every learner, so its tests are kept and shown but leave the level alone.
+     */
+    private val countsTowardLevel: (exam: String) -> Boolean = { true },
 ) {
     /** Keeps the questions of a finished test so the learner can look at them again. */
     fun saveReview(userId: String, resultId: String, questions: List<ReviewQuestion>) = reviews.save(userId, resultId, questions, now())
@@ -58,13 +63,14 @@ class ResultsService(
 
     /**
      * The learner's level of each skill: the average of that skill's score in the newest placement test and in the newest mock test of
-     * each exam (an older sitting of the same test no longer counts). A skill none of those measured keeps the level of the last snapshot.
+     * each exam that counts toward the level (an older sitting of the same test no longer counts). A skill none of those measured keeps the level of the last snapshot.
      */
     private fun updateLevels(userId: String, at: Instant) {
         val before = repository.latestSnapshot(userId)
         val previous = before?.skills.orEmpty().associateBy { it.skill }
         // Newest first, so the first of each kind is its latest sitting.
         val latest = repository.results(userId, MAX_RESULTS).distinctBy { it.kind to it.exam }
+            .filter { r -> r.exam?.let(countsTowardLevel) ?: true }
         val scores = latest.flatMap { it.skills }.groupBy({ it.skill }, { it.score })
         // "speaking" was one skill before the tests measured fluency and pronunciation instead: it stops counting once they do.
         val splitSpeaking = "fluency" in scores || "pronunciation" in scores

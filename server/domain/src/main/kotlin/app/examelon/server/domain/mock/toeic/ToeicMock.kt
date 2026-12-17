@@ -48,6 +48,7 @@ object ToeicMock : MockExamDefinition {
                 "This is an Examelon estimate, not an official TOEIC score. ETS turns the number of right answers into a score with its own equating; we estimate from your level.",
                 "The scores follow the CEFR minimums ETS recommends for each section. The range around each score is ours.",
                 "The real Listening section is paced by the recording; here you move on when you are ready, inside the same 45 minutes.",
+                "This test does not change your Examelon level: TOEIC levels stop at C1, so it cannot place every learner. Your level comes from the placement test and the exams that cover A1 to C2.",
             ),
         )
     }

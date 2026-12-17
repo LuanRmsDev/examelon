@@ -221,7 +221,7 @@ fun Application.module(
             if (exerciseService != null) exerciseRoutes(exerciseService, limits, usageService)
             if (speaking != null) speakingRoutes(SpeakingService(speaking, transcriber, limits.scoringSlots, recordAttempts = recordAttempts), limits, usageService)
             if (listening != null) listeningRoutes(ListeningService(listening, requireNotNull(cdnBaseUrl) { "listening needs cdnBaseUrl" }, recordAttempts), limits, usageService)
-            val resultsService = results?.let { ResultsService(it, reviews = testReviews) }
+            val resultsService = results?.let { ResultsService(it, reviews = testReviews, countsTowardLevel = ::countsTowardLevel) }
             planRoutes(planService, limits, usageService, resultsService)
             profileRoutes(ProfileService(profiles), limits)
             if (billing != null && billingEvents != null && plans != null) billingRoutes(BillingService(plans, billingEvents, billing.entitlement), billing)
@@ -250,3 +250,6 @@ fun Application.module(
 
 /** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
 private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock)
+
+/** Only an exam whose result covers A1 to C2 moves the learner's level (`ExamProfile.resultLevels`). */
+private fun countsTowardLevel(exam: String): Boolean = MOCK_EXAMS.firstOrNull { it.profile.code == exam }?.profile?.countsTowardLevel ?: true

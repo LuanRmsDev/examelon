@@ -56,4 +56,9 @@ class ToeicLrTest {
         assertNull(ToeicLr.result(mapOf("listening" to at(Cefr.B2))))
         assertNull(ToeicLr.result(mapOf("reading" to at(Cefr.B2))))
     }
+
+    @Test
+    fun itsTestsDoNotCountTowardTheLevelBecauseItStopsAtC1() {
+        assertTrue(!ToeicLr.profile.countsTowardLevel)
+    }
 }

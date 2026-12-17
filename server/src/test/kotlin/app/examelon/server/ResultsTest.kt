@@ -111,6 +111,28 @@ class ResultsTest {
     }
 
     @Test
+    fun anExamThatCannotReportEveryLevelIsKeptButLeavesTheLevelAlone() {
+        val partial = ResultsService(repository, now = { clock }, newId = { "id-${ids++}" }, countsTowardLevel = { it != "cambridge_c1_advanced" })
+        partial.record("u1", TestKinds.PLACEMENT, ladder("reading" to 1), 0) // A2
+        clock = clock.plusSeconds(60)
+        val cambridge = partial.record("u1", TestKinds.MOCK, ladder("reading" to 4), 0, exam = "cambridge_c1_advanced", examScore = { "190" })
+        assertEquals("C1", cambridge!!.skills.single().cefr, "the test's own result still shows")
+        assertEquals("A2", level(), "but the level stays where the placement test put it")
+        assertEquals(1, partial.progress("u1").history.size, "no new snapshot")
+        assertEquals(2, partial.progress("u1").results.size, "and the test is listed")
+        clock = clock.plusSeconds(60)
+        partial.record("u1", TestKinds.MOCK, ladder("reading" to 4), 0, exam = "toefl_ibt") // C1, counts
+        assertTrue(level() in setOf("B1", "B2"), "an exam that covers A1 to C2 still counts: the average of A2 and C1")
+    }
+
+    @Test
+    fun aLearnerWhoTookOnlyAnExamThatDoesNotCountHasNoLevelYet() {
+        val partial = ResultsService(repository, now = { clock }, countsTowardLevel = { false })
+        assertNotNull(partial.record("u1", TestKinds.MOCK, ladder("reading" to 4), 0, exam = "cambridge_c1_advanced"))
+        assertNull(partial.progress("u1").current)
+    }
+
+    @Test
     fun noNewSnapshotWhenNothingChanged() {
         service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)
         service.record("u1", TestKinds.PLACEMENT, ladder("reading" to 3), 0)

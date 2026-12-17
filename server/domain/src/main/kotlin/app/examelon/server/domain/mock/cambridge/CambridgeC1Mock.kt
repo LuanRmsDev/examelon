@@ -45,8 +45,9 @@ object CambridgeC1Mock : MockExamDefinition {
             overall = r?.let { score("Overall", it.overall) },
             sections = CambridgeC1Advanced.COMPONENTS.mapNotNull { key -> r?.components?.get(key)?.let { score(labels.getValue(key), it) } },
             notes = listOf(
+                "This test does not change your Examelon level: Cambridge reports no level below B2, so it cannot place every learner. Your level comes from the placement test and the exams that cover A1 to C2.",
                 "This is an Examelon estimate, not an official Cambridge score. Cambridge converts marks to its scale with its own tables; we estimate from your level.",
-                "Cambridge reports a grade and a level only from 160. Under that this test shows \"Below 160\" and \"Below B2\". Your Examelon level, in Progress, still shows where you are.",
+                "Cambridge reports a grade and a level only from 160. Under that this test shows \"Below 160\" and \"Below B2\".",
                 "Reading and Use of English are one paper in the real exam, with a score each; here both come from the same answers unless the test measured them apart.",
                 "Writing was marked by software. In the real exam trained examiners mark it.",
                 "The real Speaking test is paired, with two examiners. Here you answer recorded questions, and software marks the recording.",

@@ -1,5 +1,7 @@
 package app.examelon.shared.exam
 
+import app.examelon.shared.level.Cefr
+
 /**
  * What a mock test is made of, as data: the sections of one exam in order, their time limits and rules, and the tasks inside
  * them. The server builds a test from it, the app shows the rules and the timer from it, and [problems] keeps a profile
@@ -13,7 +15,15 @@ data class ExamProfile(
     /** When the format was last checked against the exam owner's pages (`yyyy-MM`). */
     val checked: String,
     val sections: List<ExamSection>,
+    /**
+     * The CEFR levels the exam's own result can report. Cambridge C1 Advanced reports B2 to C2 and nothing below; TOEIC
+     * Listening and Reading reports A1 to C1. An exam whose result does not cover the whole A1 to C2 range cannot place
+     * every learner, so its tests do not count toward the learner's Examelon level ([countsTowardLevel]).
+     */
+    val resultLevels: ClosedRange<Cefr> = Cefr.A1..Cefr.C2,
 ) {
+    /** Whether this exam's tests count toward the learner's level: only when its result covers A1 to C2. */
+    val countsTowardLevel: Boolean get() = resultLevels.start == Cefr.A1 && resultLevels.endInclusive == Cefr.C2
     val totalSeconds: Int get() = sections.sumOf { it.seconds }
     val totalItems: Int get() = sections.sumOf { it.items }
 

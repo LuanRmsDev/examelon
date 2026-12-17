@@ -26,6 +26,8 @@ object CambridgeC1Advanced {
         code = CODE,
         title = "Cambridge C1 Advanced",
         checked = "2026-12",
+        // Below 160 it reports no level, so its tests do not count toward the Examelon level.
+        resultLevels = Cefr.B2..Cefr.C2,
         sections = listOf(
             ExamSection(
                 "reading", "Reading and Use of English", seconds = 90 * 60,

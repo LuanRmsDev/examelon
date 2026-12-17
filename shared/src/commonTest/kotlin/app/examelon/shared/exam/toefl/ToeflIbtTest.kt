@@ -91,4 +91,9 @@ class ToeflIbtTest {
             assertTrue(e.low.value >= 1.0 && e.high.value <= 6.0 && e.low.value <= e.best.value && e.best.value <= e.high.value)
         }
     }
+
+    @Test
+    fun itsTestsCountTowardTheLevelBecauseItCoversA1ToC2() {
+        assertTrue(ToeflIbt.profile.countsTowardLevel)
+    }
 }
