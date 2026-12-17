@@ -39,4 +39,22 @@ class WritingScoringTest {
     }
 
     @Test fun countsWords() = assertEquals(4, WritingScoring.wordCount("One, two  three\nfour — "))
+
+    @Test fun aFewSentencesForALongTaskScoreAlmostNothing() {
+        // About a tenth of a 220-word essay, with linking words and a content point: it used to reach about half marks.
+        val text = "In my opinion, traffic is a problem. However, buses help because they carry many people, for example to work."
+        val a = WritingScoring.assess(text, 220, 260, points)
+        assertTrue(a.words < 25)
+        assertTrue(a.fraction < 0.1, "fraction ${a.fraction}")
+        assertTrue(WritingScoring.assess("Traffic.", 220, 260, points).fraction < 0.01)
+    }
+
+    @Test fun theScaleStopsAtHalfTheMinimum() {
+        val half = (good + " ").repeat(3).split(Regex("\\s+")).take(110).joinToString(" ")
+        val atHalf = WritingScoring.assess(half, 220, 260, points)
+        val justUnder = WritingScoring.assess(half.substringBeforeLast(" "), 220, 260, points)
+        assertEquals(110, atHalf.words)
+        assertTrue(atHalf.fraction > justUnder.fraction, "${atHalf.fraction} ${justUnder.fraction}")
+        assertTrue(justUnder.fraction > atHalf.fraction * 0.95, "one word less only takes off its share: ${justUnder.fraction}")
+    }
 }

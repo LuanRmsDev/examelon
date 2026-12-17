@@ -1,0 +1,264 @@
+{
+ "sets": [
+  {
+   "id": "cam-ctm-01",
+   "skill": "reading",
+   "title": "Should museums be free?",
+   "topic": "cambridge_cross_text_matching",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Four writers give their views. For each question, choose the writer (A, B, C or D) who matches the description.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer thinks that free entry may lead to a museum receiving less money from other sources?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Writer B says governments cut grants when a museum no longer needs the income."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer believes that what a museum does matters more than what it charges?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Writer D: what mattered was whether the museum worked with schools and local groups."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer doubts that high visitor numbers show that a museum is succeeding?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Writer C: 'Visitor figures prove very little.'"
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer argues that the cost of museums should be met by the public as a whole?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Writer A thinks taxpayers should pay because the benefit is shared by the whole country."
+    }
+   ],
+   "passage": "Should museums be free?\n\nA\nI believe free admission is the single most effective way to widen a museum's audience. Charges do not just cost money; they send a message that the museum is not for everyone. When the national museums stopped charging, visitor numbers rose sharply and many of the new visitors were people who had never been before. I accept that someone has to pay, but I think taxpayers should, because the benefit is shared by the whole country, not only by those who walk through the door.\n\nB\nIt is easy to say that museums should be free, but the money has to come from somewhere. Free entry has often meant less money for new displays, because governments cut their grants when they think that the museum no longer needs the income. I would rather pay a modest fee and know that the museum can look after its collection. A charge need not keep anyone out: most museums already offer free days and reduced tickets for students and the unemployed.\n\nC\nVisitor figures prove very little. A crowd that has come because the entry is free is not the same as a crowd that has come to learn. In my experience, free museums are full of people who stay for ten minutes and leave. People value what they pay for. I would support a small charge, with the money spent on guides and workshops that really involve visitors, rather than on keeping the turnstiles open.\n\nD\nI have worked in two museums, one that charged and one that did not, and I saw little difference in who came. What mattered was whether the museum worked with schools and local groups. Where it did, people of every background came, whatever the price. Where it did not, a free ticket made no difference at all. So I would put the effort into outreach, not into the argument about money."
+  },
+  {
+   "id": "cam-ctm-02",
+   "skill": "reading",
+   "title": "Should homework be reduced?",
+   "topic": "cambridge_cross_text_matching",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Four writers give their views. For each question, choose the writer (A, B, C or D) who matches the description.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer values homework because it tells parents what is being taught?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Writer B: 'It shows me what my daughter is learning.'"
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer is most critical of tasks that repeat what was done in class?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Writer C: 'What I resent is homework that is simply more of the same.'"
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer says that the evidence is not strong enough to support a firm position?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Writer D: it would be unwise to ban it or to insist on more on the evidence we have."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Which writer thinks children are better off spending the evening on things other than schoolwork?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Writer A"
+      },
+      {
+       "id": "b",
+       "text": "Writer B"
+      },
+      {
+       "id": "c",
+       "text": "Writer C"
+      },
+      {
+       "id": "d",
+       "text": "Writer D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Writer A: what helps is sleep, play and a parent reading aloud."
+    }
+   ],
+   "passage": "Should homework be reduced?\n\nA\nI have taught for twenty years, and I have never seen a child's love of learning improved by a worksheet at nine o'clock at night. Homework is a habit we have kept without examining the evidence. For young children there is almost none that it helps. What helps is sleep, play and a parent reading aloud. I would keep homework only for older students preparing for exams, and even then in small amounts.\n\nB\nAs a parent I expected to dislike homework, but I have changed my mind. It shows me what my daughter is learning, which I would otherwise never know. It also teaches her to organise her time and to work without someone watching. The problem is not homework itself but the amount: an hour a night is reasonable; three hours is not. Schools should agree a limit and keep to it.\n\nC\nHomework matters for me because lessons move too quickly to understand everything the first time. When I do the exercises at home I find out what I did not understand, and I can ask about it the next day. What I resent is homework that is simply more of the same. If the task is interesting, I will happily spend the evening on it. If it is not, I rush it, and I learn nothing.\n\nD\nThe research is mixed. Studies find a small benefit for secondary pupils and almost none for primary pupils. But the studies measure test results, and homework may have other effects which are harder to measure, such as independence. It would be unwise to ban it on the strength of the evidence we have. It would be equally unwise to insist on more."
+  }
+ ]
+}

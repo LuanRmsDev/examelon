@@ -23,6 +23,7 @@ import app.examelon.server.domain.listenrepeat.ListenRepeatService
 import app.examelon.server.domain.listenrepeat.Transcriber
 import app.examelon.server.domain.mock.MockRepository
 import app.examelon.server.domain.mock.MockTestService
+import app.examelon.server.domain.mock.cambridge.CambridgeC1Mock
 import app.examelon.server.domain.mock.ielts.IeltsMock
 import app.examelon.server.domain.mock.toefl.ToeflMock
 import app.examelon.server.domain.mock.toeic.ToeicMock
@@ -248,4 +249,4 @@ fun Application.module(
 }
 
 /** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
-private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock, IeltsMock)
+private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock)
