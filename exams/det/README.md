@@ -1,6 +1,6 @@
 # Duolingo English Test
 
-Code `det`. Status: **planned 2026-12-17, not built.** This file is the plan; it becomes the exam's notes as each phase lands, as in `cambridge-c1/`. The decisions marked **(decide)** are open and need the owner before the phase that uses them.
+Code `det`. Status: **planned 2026-12-17; phase 1 (profile and score conversion) done.** This file is the plan; it becomes the exam's notes as each phase lands, as in `cambridge-c1/`. The owner accepted the recommended decisions below on 2026-12-17 ("prossiga").
 
 Official sources, read on 2026-12-17:
 - *DET Question Guide (2026)*, version of 2026-11-20 (englishtest-static.duolingo.com, "Questions Guide 2026.pdf").
@@ -60,7 +60,7 @@ Below B1 the table has one band, "A1–A2", with no line between A1 and A2. The 
 
 ## How Examelon will model it
 
-### Decisions with a recommendation (decide)
+### Decisions (the recommendations, accepted 2026-12-17)
 
 1. **Sections.**
    - **The constraint:** `ExamProfile` has one section per skill (`problems()` refuses a repeated skill), and the result is computed per section. The real DET mixes skills in its order.
@@ -93,10 +93,10 @@ Below B1 the table has one band, "A1–A2", with no line between A1 and A2. The 
 
 ### Score conversion
 
-Planned in `shared/.../exam/det/DuolingoEnglishTest.kt`, with tests.
+Built in `shared/.../exam/det/DuolingoEnglishTest.kt`, with tests (`DuolingoEnglishTestTest`).
 
 - **Per skill:** each skill's estimate becomes a score inside the official CEFR band, by its position in the level, as Cambridge does. B1 runs from 60 to 95, B2 from 100 to 125, C1 from 130 to 150, C2 from 155 to 160, and A1–A2 from 10 to 55. Scores fall on steps of 5, with a range of ± 10, which is ours: Duolingo publishes none.
-- **Overall:** the average of the four, rounded up to 5. Then the four combined subscores.
+- **Overall:** the average of the four, rounded up to 5. Then the four combined subscores, rounded up the same way: the guide only shows exact averages for them **(verify)**.
 - **Tests:** every band edge, and the rounding with the guide's own example (90, 100, 110, 120 gives 105).
 
 ### Where each question will come from
@@ -160,7 +160,7 @@ A learner sees repeats from about the fourth test with these pools. They grow af
 
 ## Phases
 
-1. **Profile and score conversion** in `shared/`, with tests. No content needed.
+1. **Profile and score conversion** in `shared/`, with tests. **Done 2026-12-17.** Section times are the sum of the real per-question timers, a ceiling until per-question timers exist.
 2. **Engine work**, items 1, 3, 5 and 7 first; then 2, `HIGHLIGHT`. Each is generic and useful to PTE.
 3. **Content**, as drafts with the quality gates, one type at a time, in this order: Read and Select, the C-tests, Interactive Reading, Interactive Listening, photos, prompts.
 4. **Mock definition** `server/domain/.../mock/det/DetMock.kt`, listed in `MOCK_EXAMS` (server) and in `composeApp/.../AppNavigation.kt`. A test (`DetMockTest`) builds a whole test from the files.
