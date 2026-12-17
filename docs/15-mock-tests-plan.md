@@ -1,6 +1,6 @@
 # 15 — Mock tests (plan)
 
-Status: **2026-12-14. Built: the mock test engine, TOEFL iBT, and TOEIC Listening & Reading (with Part 1 pictures: image support added). IELTS Academic first version built 2026-12-15 (see `exams/ielts-academic/README.md`; the pool of content is small). Cambridge C1 Advanced first version built 2026-12-16 (see `exams/cambridge-c1/README.md`). Next: grow IELTS and Cambridge content, then Duolingo.** Each exam's own notes, content and gaps are in `exams/<code>/README.md`. One mock test per exam, built one at a time, each as close to the real exam as our content and engines allow: the same sections in the same order, the same time limits, the same rules (how many times audio plays, whether you can go back), the same kind of marking, and a result on the exam's own scale shown as an **estimate**.
+Status: **2026-12-14. Built: the mock test engine, TOEFL iBT, and TOEIC Listening & Reading (with Part 1 pictures: image support added). IELTS Academic first version built 2026-12-15 (see `exams/ielts-academic/README.md`; the pool of content is small). Cambridge C1 Advanced first version built 2026-12-16 (see `exams/cambridge-c1/README.md`). Duolingo English Test first version built 2026-12-17, with the task rules it needed (see `exams/det/README.md`). Next: grow the content of each, then PTE Academic.** Each exam's own notes, content and gaps are in `exams/<code>/README.md`. One mock test per exam, built one at a time, each as close to the real exam as our content and engines allow: the same sections in the same order, the same time limits, the same rules (how many times audio plays, whether you can go back), the same kind of marking, and a result on the exam's own scale shown as an **estimate**.
 
 This fills step 8 of [14-plans-limits-and-progress-plan.md](14-plans-limits-and-progress-plan.md) and `SIM-01` to `SIM-11` in [03-functional-requirements.md](03-functional-requirements.md). Exam facts are in [02-exams-reference.md](02-exams-reference.md); this file adds what the November and December 2026 research changed, and how to build it.
 
@@ -49,7 +49,7 @@ Our content today (counted from `content/`): Grammar 62 sets / 531 items, Vocabu
 | TOEIC Part 1 (photographs) | **Yes**, 11 CC0 pictures | grow the pool; pictures need the CDN's CORS policy on web |
 | TOEIC Parts 2–4, 5–7 | Partly | many short audio items; Part 5 is our grammar MCQ; Part 7 passages |
 | Cambridge Use of English, long listening | **No** | key word transformation and word formation item types |
-| DET adaptive item types | Partly | a continuous adaptive engine; photo tasks need images |
+| DET adaptive item types | Partly (2026-12-17) | per-question timers, Highlight, marked-as-it-goes turns, photos and preparation time are built; adaptivity is two-stage, not continuous |
 | PTE integrated tasks | Partly | summarize, describe image, retell lecture |
 
 **So the order is by how well our assets fit**, not by popularity:

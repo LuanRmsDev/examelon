@@ -161,7 +161,7 @@ A learner sees repeats from about the fourth test with these pools. They grow af
 1. **Profile and score conversion** in `shared/`, with tests. **Done 2026-12-17.** Section times are the sum of the real per-question timers, a ceiling until per-question timers exist.
 2. **Engine work.** **Done 2026-12-17** (see "Engine work").
 3. **Content**, as drafts with the quality gates. **Done 2026-12-17** (see "Content to create").
-4. **Mock definition** `server/domain/.../mock/det/DetMock.kt`, listed in `MOCK_EXAMS` (server) and in `composeApp/.../AppNavigation.kt`. A test (`DetMockTest`) builds a whole test from the files.
+4. **Mock definition** `server/domain/.../mock/det/DetMock.kt`, listed in `MOCK_EXAMS` (server) and in `composeApp/.../AppNavigation.kt`. A test (`DetMockTest`) builds a whole test from the files. **Done 2026-12-17.**
 5. **Real run**:
    - in the local QA harness (`tools/qa/start.sh exams/det`), a whole test in the browser;
    - the flow rules, and the timeouts per question;
