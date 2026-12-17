@@ -1,0 +1,432 @@
+{
+ "sets": [
+  {
+   "id": "cam-wf-01",
+   "skill": "reading",
+   "title": "The rise of remote working",
+   "topic": "cambridge_word_formation",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text. Use the word given in capitals to form a word that fits in the gap. Write the new word.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1: use the word DEVELOP",
+     "key": {
+      "slots": [
+       [
+        "development"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'The': the development of remote working.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2: use the word FLEXIBLE",
+     "key": {
+      "slots": [
+       [
+        "flexibility"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'greater': flexibility.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3: use the word PRODUCE",
+     "key": {
+      "slots": [
+       [
+        "productive"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'more': more productive.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4: use the word SCEPTIC",
+     "key": {
+      "slots": [
+       [
+        "sceptical",
+        "skeptical"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'remain': sceptical (skeptical in US spelling).",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5: use the word ISOLATE",
+     "key": {
+      "slots": [
+       [
+        "isolated"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'feel': isolated.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6: use the word INNOVATE",
+     "key": {
+      "slots": [
+       [
+        "innovative"
+       ]
+      ]
+     },
+     "explanation": "An adjective before 'ideas': innovative.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7: use the word PRACTICE",
+     "key": {
+      "slots": [
+       [
+        "practical"
+       ]
+      ]
+     },
+     "explanation": "An adjective before 'solution': practical.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8: use the word PLAN",
+     "key": {
+      "slots": [
+       [
+        "planning"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'careful': planning.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "The rise of remote working\n\nThe (1) _____ of remote working has changed the way many companies think about their offices. Staff who once spent hours commuting now enjoy greater (2) _____ in organising their day, and surveys suggest they are often more (3) _____ at home than in a busy open-plan space. Some managers, however, remain (4) _____ about the idea, fearing that colleagues will feel (5) _____ from the team. They point out that spontaneous conversations, which often lead to (6) _____ ideas, are much harder to arrange online. The most successful firms have found a (7) _____ solution: employees come in for two or three days a week and work from home on the others. This arrangement requires careful (8) _____, but most staff agree that it is worth the effort."
+  },
+  {
+   "id": "cam-wf-02",
+   "skill": "reading",
+   "title": "Saving the sea turtles",
+   "topic": "cambridge_word_formation",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text. Use the word given in capitals to form a word that fits in the gap. Write the new word.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1: use the word SURVIVE",
+     "key": {
+      "slots": [
+       [
+        "survival"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'their': survival.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2: use the word DESTROY",
+     "key": {
+      "slots": [
+       [
+        "destruction"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'the': the destruction of beaches.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3: use the word DETERMINE",
+     "key": {
+      "slots": [
+       [
+        "determined"
+       ]
+      ]
+     },
+     "explanation": "An adjective before 'efforts': determined efforts.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4: use the word ENCOURAGE",
+     "key": {
+      "slots": [
+       [
+        "encouraging"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'have been': encouraging.",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5: use the word CAUTION",
+     "key": {
+      "slots": [
+       [
+        "cautious"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'remain': cautious.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6: use the word EFFECT",
+     "key": {
+      "slots": [
+       [
+        "effective"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'how': effective.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7: use the word COOPERATE",
+     "key": {
+      "slots": [
+       [
+        "cooperation",
+        "co-operation"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'the': the co-operation of local people.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8: use the word INVOLVE",
+     "key": {
+      "slots": [
+       [
+        "involvement"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'Without their': involvement.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "Saving the sea turtles\n\nSea turtles have lived in the oceans for millions of years, but their (1) _____ is now in danger. Fishing nets, plastic waste and the (2) _____ of beaches where they lay their eggs have all reduced their numbers. In many countries, however, there are (3) _____ efforts to protect them. Volunteers patrol the beaches at night and move eggs to safe places, and fishermen are being given nets that allow turtles to escape. The results have been (4) _____ in some areas, where the number of nests has doubled. Scientists remain (5) _____, though, because turtles take around thirty years to become adults, so it is hard to judge how (6) _____ the work has been. What is certain is that the (7) _____ of local people is essential. Without their (8) _____, no conservation programme can succeed."
+  },
+  {
+   "id": "cam-wf-03",
+   "skill": "reading",
+   "title": "A change of career",
+   "topic": "cambridge_word_formation",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text. Use the word given in capitals to form a word that fits in the gap. Write the new word.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1: use the word RISK",
+     "key": {
+      "slots": [
+       [
+        "risky"
+       ]
+      ]
+     },
+     "explanation": "An adjective before 'decision': risky.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2: use the word SURPRISE",
+     "key": {
+      "slots": [
+       [
+        "surprising"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'not': not surprising.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3: use the word COMFORT",
+     "key": {
+      "slots": [
+       [
+        "comfortable"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'rarely': comfortable.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4: use the word DETERMINE",
+     "key": {
+      "slots": [
+       [
+        "determination"
+       ]
+      ]
+     },
+     "explanation": "A noun as the subject: determination.",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5: use the word PRACTISE",
+     "key": {
+      "slots": [
+       [
+        "practical"
+       ]
+      ]
+     },
+     "explanation": "An adjective before 'advice': practical.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6: use the word SATISFY",
+     "key": {
+      "slots": [
+       [
+        "satisfaction"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'great': satisfaction.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7: use the word FULFIL",
+     "key": {
+      "slots": [
+       [
+        "fulfilled"
+       ]
+      ]
+     },
+     "explanation": "An adjective after 'felt so': fulfilled.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8: use the word EXCITE",
+     "key": {
+      "slots": [
+       [
+        "excitement"
+       ]
+      ]
+     },
+     "explanation": "A noun after 'no': excitement.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "A change of career\n\nChoosing a career at the age of eighteen can be a (1) _____ decision, since few young people really know what they want to do for the rest of their lives. It is therefore not (2) _____ that many adults decide to retrain in their thirties or forties. A teacher may become a nurse, or an accountant may open a restaurant. Such changes are rarely (3) _____ and usually involve a period of reduced income. Career advisers say that (4) _____ is the most important quality for anyone in this situation, because the first months are often difficult. They also give (5) _____ advice: talk to friends and family before taking the step. Those who have made the move generally express great (6) _____ with their new lives. One former lawyer, now a gardener, said that he had never felt so (7) _____ in his old job. 'It was well paid, but there was no (8) _____,' he explained."
+  }
+ ]
+}

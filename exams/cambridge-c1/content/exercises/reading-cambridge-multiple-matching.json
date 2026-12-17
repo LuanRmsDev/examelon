@@ -1,0 +1,612 @@
+{
+ "sets": [
+  {
+   "id": "cam-mm-01",
+   "skill": "reading",
+   "title": "Learning an instrument as an adult",
+   "topic": "cambridge_multiple_matching",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "You are going to read four short texts. For each question, choose from the sections (A-D). The sections may be chosen more than once.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "moved to another place to practise after the noise annoyed the neighbours",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Tomas began practising in the garage."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "reduced the noise of the instrument with special equipment",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Paul bought an electronic kit with headphones."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "learnt the wrong way of doing something and had to be corrected",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Hana picked up bad habits from videos; a teacher corrected her grip."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "returned to an instrument which he or she had given up as a child",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Ines had lessons as a child, gave up and started again at forty-five."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "has no wish to play in front of an audience",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Ines: 'I haven't performed for anyone yet, and I don't plan to.'"
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "has become less afraid of mistakes by playing with others of a similar standard",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Tomas: playing beside people who were no better made him less afraid of mistakes."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "set a deadline for a personal goal and reached it",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Paul wanted to play one complete song by Christmas, and managed it with a week to spare."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "enjoys making music with people from work",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Hana plays in a band with two colleagues."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "changed an opinion about whether a skill can be learnt",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Paul used to think rhythm could not be learnt, but his teacher has shown it can."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "found it hard to be patient with easy music at the beginning",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Ines wanted to play favourite pieces straight away; her teacher made her play simple tunes."
+    }
+   ],
+   "passage": "Learning an instrument as an adult\n\nA  Ines (piano)\nI had a few lessons as a child and gave up. At forty-five I bought a second-hand piano from a neighbour and started again, this time with an app. The biggest problem was patience: I wanted to play my favourite pieces straight away, and they were far too difficult. My teacher, whom I found later, made me play simple tunes slowly until my hands knew what to do. I now practise for twenty minutes every morning before work, and I have never missed more than two days in a row. I haven't performed for anyone yet, and I don't plan to. The pleasure is in playing for myself.\n\nB  Tomas (violin)\nI chose the violin because I loved the sound, and I was warned that it was the hardest instrument to start as an adult. For the first six months I produced a noise that made the neighbours knock on the wall, so I began practising in the garage. Joining a community orchestra changed everything. Playing beside people who were no better than me made me less afraid of mistakes. We rehearse every Wednesday, and last month we gave a concert in a church. My hands shook throughout, but afterwards a stranger said she had enjoyed it, and that was worth all the effort.\n\nC  Hana (guitar)\nI learnt almost everything from videos online. That was cheap, but I picked up some bad habits that a teacher would have corrected, and it took me a long time to realise it. When I finally booked a lesson, the teacher spent forty minutes showing me how to hold the guitar properly. I was embarrassed, but I am grateful. I now play in a small band with two colleagues. We write our own songs, and although we are not very good, we have never had more fun together.\n\nD  Paul (drums)\nI took up the drums at fifty because my son had left a kit in the spare room when he moved out. The noise was a real problem, so I bought an electronic kit with headphones. Nobody hears anything except me. My wife says it's the only way she could have lived with it. I'd always thought rhythm was something you either had or didn't, but my teacher has shown me that it can be learnt like anything else. I set myself the target of playing one complete song by Christmas, and I managed it with a week to spare."
+  },
+  {
+   "id": "cam-mm-02",
+   "skill": "reading",
+   "title": "Four people on working from home",
+   "topic": "cambridge_multiple_matching",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "You are going to read four short texts. For each question, choose from the sections (A-D). The sections may be chosen more than once.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "has found that he or she gets more done at home",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Daniel works faster because nobody interrupts him."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "spends the time once used for travelling on exercise",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Maya goes for a run in the time she used to spend on the train."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "has to change working hours because of family needs",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Elena works early or late because the children are at home in the holidays."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "finds it difficult to separate work from the rest of life",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Daniel finds it hard to switch off because the computer is always there."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "keeps in touch with colleagues in a planned way",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Maya arranged a weekly video call."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "has a plan for what to do if technology fails",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Kofi keeps a mobile phone as a back-up when the internet fails."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "was worried at first about whether he or she would be trusted",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Elena was nervous that her manager would not trust her."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "can afford a better home because of the job",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Kofi's salary pays for a bigger house than he could afford in the city."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "believes that written targets have improved the way he or she works",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Elena says the clear targets have made her more organised."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "misses casual contact with colleagues",
+     "options": [
+      {
+       "id": "a",
+       "text": "A"
+      },
+      {
+       "id": "b",
+       "text": "B"
+      },
+      {
+       "id": "c",
+       "text": "C"
+      },
+      {
+       "id": "d",
+       "text": "D"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Maya misses chatting with colleagues over coffee."
+    }
+   ],
+   "passage": "Four people on working from home\n\nA  Maya (graphic designer)\nSince I started working from home I've saved nearly two hours a day that I used to spend on the train. I use that time to go for a run before breakfast, which has made me much fitter. The only thing I miss is chatting with colleagues over coffee. To make up for it, I arranged a weekly video call where we talk about anything except work.\n\nB  Daniel (customer adviser)\nMy flat is small, so my desk is in the corner of the bedroom. I thought I wouldn't mind, but I find it hard to switch off at the end of the day because the computer is always there. I've started putting it away in a cupboard at six o'clock, which helps. I've also noticed that I work faster at home, since nobody interrupts me with questions every five minutes.\n\nC  Elena (accountant)\nI was nervous that my manager would not trust me to work without being watched. In fact, she asked me to write a weekly summary of what I had done, and I think the clear targets have made me more organised. The hardest part is that my children are at home in the holidays. I have to work in the early morning or late at night, which is tiring.\n\nD  Kofi (software developer)\nI was already working remotely before it became common, so it feels completely normal. I live in a village where I would never have found a job like this, and the salary pays for a bigger house than I could afford in the city. My biggest problem is the internet connection, which fails whenever there's a storm. I keep a mobile phone as a back-up so that I can finish important tasks."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "sets": [
+  {
+   "id": "cam-essay-01",
+   "skill": "writing",
+   "title": "Technology in education",
+   "topic": "cambridge_essay",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write an essay of 220-260 words. Discuss two of the three ideas in the notes and explain which is more important, giving reasons for your opinion. You may use your own ideas.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In your English class you have been talking about technology in schools. Now your teacher has asked you to write an essay.\n\nWrite an essay discussing two of the following ideas. You should explain which idea is more important, giving reasons for your opinion.\n\nTechnology in education has an effect on:\n- contact between teachers and students\n- access to information\n- preparing students for the workplace",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "Technology now plays a part in almost every classroom, and few people would argue that it should be removed altogether. Of the three ideas, I believe that preparing students for the workplace is the most important, although access to information also deserves attention.\n\nEmployers today expect new staff to be comfortable with digital tools, from spreadsheets to video meetings. A student who has used such tools at school will adapt far more quickly than one who has not. In this sense, technology in education is not an extra but a basic requirement, in the same way that reading and writing are.\n\nAccess to information is also valuable, since pupils can now find in seconds what once required a trip to the library. However, this advantage is less clear than it appears. Easy access encourages students to copy what they find rather than think for themselves, and a great deal of online material is unreliable. Teachers must therefore spend time teaching pupils how to judge sources, which reduces the benefit.\n\nContact between teachers and students seems to me the idea least affected by technology. A good teacher can inspire a class with or without a screen, and no program can replace the encouragement that a student receives from a person who knows them. For that reason I would not make it the main priority.\n\nIn conclusion, schools should use technology above all to equip young people for working life, while taking care that it supports, rather than replaces, the work of teachers."
+      ],
+      "slots": [
+       [
+        "workplace",
+        "employers",
+        "jobs",
+        "work"
+       ],
+       [
+        "information",
+        "internet",
+        "sources",
+        "research"
+       ],
+       [
+        "teachers",
+        "teacher",
+        "contact"
+       ],
+       [
+        "important",
+        "priority",
+        "believe",
+        "opinion"
+       ],
+       [
+        "conclusion",
+        "overall",
+        "in conclusion"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  },
+  {
+   "id": "cam-essay-02",
+   "skill": "writing",
+   "title": "Public parks",
+   "topic": "cambridge_essay",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write an essay of 220-260 words. Discuss two of the three ideas in the notes and explain which is more important, giving reasons for your opinion. You may use your own ideas.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In your English class you have been talking about green spaces in cities. Now your teacher has asked you to write an essay.\n\nWrite an essay discussing two of the following ideas. You should explain which idea is more important, giving reasons for your opinion.\n\nPublic parks are important because they:\n- improve people's health\n- reduce pollution\n- bring communities together",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "Anyone who has walked through a city park on a summer morning knows how different it feels from the streets around it. Of the three benefits mentioned, I would argue that improving people's health matters most, while the role of parks in bringing communities together comes second.\n\nThe health argument is the strongest because it affects every resident. Living in a city often means long hours indoors, little exercise and a great deal of stress. A park gives people a free and convenient place to walk, run or simply sit in the sun. Studies suggest that even short visits to green areas lower stress and improve sleep, which in turn reduces the cost of treating illness.\n\nParks also bring neighbours together. Football matches, children's playgrounds and weekend markets give people who would never otherwise meet a reason to talk. This is especially valuable in large cities, where many residents do not know the people living next door. Nevertheless, a park is only one of several places where such meetings can happen. Libraries, sports clubs and cafes do much the same, so I would not put this idea first.\n\nThe effect on pollution is real but smaller than people often claim. A few trees cannot clean the air of a busy road, and the main solution must be fewer cars rather than more gardens.\n\nTo sum up, public parks are above all a public health measure. Their social benefits are welcome, but it is the care of people's bodies and minds that justifies the largest share of the budget."
+      ],
+      "slots": [
+       [
+        "health",
+        "exercise",
+        "stress",
+        "fitness"
+       ],
+       [
+        "pollution",
+        "air",
+        "trees",
+        "carbon"
+       ],
+       [
+        "community",
+        "communities",
+        "neighbours",
+        "together"
+       ],
+       [
+        "important",
+        "priority",
+        "believe",
+        "opinion"
+       ],
+       [
+        "conclusion",
+        "overall",
+        "in conclusion"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  },
+  {
+   "id": "cam-essay-03",
+   "skill": "writing",
+   "title": "Work and free time",
+   "topic": "cambridge_essay",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write an essay of 220-260 words. Discuss two of the three ideas in the notes and explain which is more important, giving reasons for your opinion. You may use your own ideas.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "In your English class you have been talking about the balance between work and free time. Now your teacher has asked you to write an essay.\n\nWrite an essay discussing two of the following ideas. You should explain which idea is more important, giving reasons for your opinion.\n\nEmployers could improve their staff's quality of life by offering:\n- a shorter working week\n- flexible working hours\n- longer paid holidays",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "Many people feel that their jobs leave too little time for the rest of life, and employers are increasingly aware of the problem. Of the three options, flexible working hours seem to me the most valuable, with a shorter working week in second place.\n\nFlexibility matters because people's needs differ so much. A parent may need to leave early to collect a child, a student may work best in the evening, and someone who lives far from the office may wish to avoid the rush hour. Allowing staff to arrange their own hours costs the company little, yet it gives each person a degree of control over their day. Research has shown that such control reduces stress and makes employees more loyal.\n\nA shorter working week is attractive too, and some firms that have tried a four-day week report that output did not fall. However, the idea is hard to apply in every sector. A hospital or a restaurant cannot simply close for an extra day, so the benefit would go mainly to office workers, which seems unfair.\n\nLonger holidays, finally, give people a real chance to rest, but they do little for the other fifty weeks of the year. A person who is exhausted every evening will not be refreshed by two additional weeks in the summer.\n\nFor these reasons I would advise employers to begin with flexibility. It is inexpensive, it suits many kinds of job, and it improves daily life rather than just a few weeks of it."
+      ],
+      "slots": [
+       [
+        "flexible",
+        "flexibility",
+        "hours",
+        "schedule"
+       ],
+       [
+        "shorter",
+        "week",
+        "four-day",
+        "four day"
+       ],
+       [
+        "holidays",
+        "holiday",
+        "leave",
+        "vacation"
+       ],
+       [
+        "productive",
+        "productivity",
+        "stress",
+        "motivation"
+       ],
+       [
+        "conclusion",
+        "overall",
+        "in conclusion"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  }
+ ]
+}

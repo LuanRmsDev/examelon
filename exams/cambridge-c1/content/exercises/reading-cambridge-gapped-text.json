@@ -1,0 +1,524 @@
+{
+ "sets": [
+  {
+   "id": "cam-gt-01",
+   "skill": "reading",
+   "title": "The last bookshop on the island",
+   "topic": "cambridge_gapped_text",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Six sentences have been removed from the text. Choose from the sentences A-G the one which fits each gap (1-6). There is one extra sentence which you do not need to use.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Sentence A: 'she said' points back to Marion, and it explains why the shop was losing money before a neighbour steps in."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "e"
+      ]
+     },
+     "explanation": "Sentence E: 'Her answer' follows the neighbour's question, and 'She would let a group...' explains what the answer was."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Sentence B: It follows the village meeting, and 'Others offered time instead of money' contrasts with the people who put in money."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Sentence D: 'Few of them' refers to the villagers, and it prepares 'They quickly learnt...', which describes how they dealt with being beginners."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "g"
+      ]
+     },
+     "explanation": "Sentence G: 'Their answers' in the next sentence refers to what visitors said when they were asked."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 6: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Online shopping, she said, had taken most of her regular customers."
+      },
+      {
+       "id": "b",
+       "text": "Within a week, forty people had agreed to put in a small amount of money each."
+      },
+      {
+       "id": "c",
+       "text": "The island's population has grown steadily over the past twenty years."
+      },
+      {
+       "id": "d",
+       "text": "Few of them had ever run a shop, and some had never worked outside farming."
+      },
+      {
+       "id": "e",
+       "text": "Her answer surprised everyone: she would give them the keys."
+      },
+      {
+       "id": "f",
+       "text": "I can take very little credit for any of this,"
+      },
+      {
+       "id": "g",
+       "text": "The first thing they did was to ask visitors what they wanted to find on the shelves."
+      }
+     ],
+     "key": {
+      "correct": [
+       "f"
+      ]
+     },
+     "explanation": "Sentence F: It is the first half of Marion's words: the credit she refuses is explained by 'I only had to let go'."
+    }
+   ],
+   "passage": "The last bookshop on the island\n\nWhen the only bookshop on the island of Mull announced that it would close, many residents assumed that nothing could be done. The shop had been losing money for years, and its owner, Marion Cray, was sixty-eight and ready to retire. [1] _____ A neighbour, Callum Reid, who taught at the local school, asked her what it would take to keep the shop open.\n\n[2] _____ She would let a group of villagers run it as a community business, charging a rent so low that it would barely cover the heating. Callum put the idea to a village meeting. [3] _____ Others offered time instead of money, promising to serve behind the counter at weekends.\n\nRunning a shop turned out to be harder than anyone expected. [4] _____ They quickly learnt to order stock, keep accounts and deal with delivery companies that were reluctant to come to such a remote place. [5] _____ Their answers led to a section on local history, a shelf of walking guides and a table of children's books by island authors.\n\nThree years later the shop is open six days a week, and it has even started to make a small profit. Marion, who still drops in most mornings, says she never imagined it would survive. '[6] _____' she says. 'I only had to let go.'"
+  },
+  {
+   "id": "cam-gt-02",
+   "skill": "reading",
+   "title": "The orchard in the car park",
+   "topic": "cambridge_gapped_text",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Six sentences have been removed from the text. Choose from the sentences A-G the one which fits each gap (1-6). There is one extra sentence which you do not need to use.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "e"
+      ]
+     },
+     "explanation": "Sentence E: The car park was not used; rubbish and broken lighting explain why, and 'Then' introduces the change."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Sentence C: 'To his surprise' answers the request in the previous sentence: the council agreed."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "g"
+      ]
+     },
+     "explanation": "Sentence G: 'it' is the soil; carrying it took three weekends, and 'also' in the next sentence adds a second thing they learnt."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "f"
+      ]
+     },
+     "explanation": "Sentence F: The harvest was small; 'But the estate held a party' contrasts with how little fruit there was."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Sentence A: 'Not everyone is delighted' is followed by a complaint, and 'the complaint' in the next sentence refers to it."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 6: choose the sentence which fits the gap. There is one extra sentence you do not need.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A few residents complain that the beds have taken the last spaces where visitors can park."
+      },
+      {
+       "id": "b",
+       "text": "Apple trees have been grown in Britain for more than two thousand years."
+      },
+      {
+       "id": "c",
+       "text": "To his surprise, the answer was yes, as long as the estate paid for the work itself."
+      },
+      {
+       "id": "d",
+       "text": "It has changed the way people use the whole estate."
+      },
+      {
+       "id": "e",
+       "text": "Instead, rubbish collected in the corners, and the lighting stopped working after a few months."
+      },
+      {
+       "id": "f",
+       "text": "There was barely enough fruit to fill ten baskets, and half of it was eaten by birds."
+      },
+      {
+       "id": "g",
+       "text": "Carrying it from the lorry to the beds took three weekends."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Sentence D: It sums up what the researchers say; the next sentence gives examples of how the estate changed."
+    }
+   ],
+   "passage": "The orchard in the car park\n\nFor years the car park behind the Millfield estate was used by hardly anyone. Most of the residents had cars, but the spaces were too far from the flats to be convenient. [1] _____ Then a retired gardener, Ahmed Rana, noticed that weeds were growing through the cracks in the tarmac and wondered what else might grow there.\n\nHe asked the council for permission to remove a few paving stones and plant a single apple tree. [2] _____ Within a year the empty bays had been turned into forty raised beds, and children from the nearby school were visiting every week.\n\nFruit trees do not grow well in tarmac, so the volunteers brought in tonnes of soil. [3] _____ They also learnt that apples and pears need a second tree nearby to produce fruit, so they planted them in pairs.\n\nThe first harvest was small. [4] _____ But the estate held a party at which everyone was given a bag of apples, and the event has become an annual tradition.\n\nNot everyone is delighted. [5] _____ Mr Rana accepts the complaint, and the volunteers have promised to keep one row of bays free for visitors.\n\nResearchers who studied the project say it has done more than provide fruit. [6] _____ Neighbours who had never spoken now meet at the beds every weekend, and the number of reported crimes in the area has fallen."
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "sets": [
+  {
+   "id": "cam-part2-01",
+   "skill": "writing",
+   "title": "Article: a place that changed my life",
+   "topic": "cambridge_part_two",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write 220-260 words. Answer the question in an appropriate style and organise your answer clearly.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You see this announcement in an international magazine.\n\nA place that changed my life\nWe are looking for articles about a place that has had an important influence on you. Describe the place and explain how it changed your life. The best articles will be published in next month's issue.\n\nWrite your article.",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "A place that changed my life\n\nI was fifteen when my parents sent me to spend the summer with my grandfather in a small fishing village in the north of Portugal. I did not want to go. There was no cinema, the internet was slow, and the nearest town was an hour away by bus.\n\nWithin a week, however, the village had begun to work its magic. Every morning my grandfather and I walked down to the harbour at dawn to watch the boats come in. The fishermen, who had known him for fifty years, treated me as one of their own and taught me to mend nets and to recognise the weather from the colour of the sky. In the evenings the whole street seemed to eat outside, and nobody was ever in a hurry.\n\nWhat I learnt that summer has stayed with me. In my everyday life in the city I had never really spoken to my neighbours, but in the village a conversation with a stranger was simply part of the day. I came home with a new respect for patience and for people who work with their hands, and I decided to study marine biology, which is what I am doing now.\n\nI still return every year. The harbour is smaller than I remember, and my grandfather no longer comes down to the boats, but the village still reminds me that a good life does not need to be fast. I would recommend a visit to anyone who has forgotten how to slow down."
+      ],
+      "slots": [
+       [
+        "place",
+        "describe",
+        "visited",
+        "lived"
+       ],
+       [
+        "changed",
+        "influence",
+        "learnt",
+        "learned"
+       ],
+       [
+        "people",
+        "friends",
+        "family"
+       ],
+       [
+        "life",
+        "future",
+        "now"
+       ],
+       [
+        "recommend",
+        "readers",
+        "you"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  },
+  {
+   "id": "cam-part2-02",
+   "skill": "writing",
+   "title": "Report: improving the college",
+   "topic": "cambridge_part_two",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write 220-260 words. Answer the question in an appropriate style and organise your answer clearly.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Your college has received a small amount of money to improve its facilities. The principal has asked you, as a student representative, to write a report.\n\nYour report should briefly describe the facilities students use now, say which one most needs improvement, and recommend how the money should be spent.\n\nWrite your report.",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "Report on improving the college\n\nIntroduction\nThe aim of this report is to describe the facilities that students use most, to identify the one that most needs improvement and to recommend how the new funds should be spent. It is based on a short survey of about eighty students and on my own observation.\n\nCurrent facilities\nStudents use three areas regularly: the library, the canteen and the study rooms. The library is well stocked and widely appreciated. The canteen is popular at lunchtime but is often overcrowded, and the food is generally considered good value. The study rooms, by contrast, were criticised by nearly two thirds of the students who replied.\n\nThe main problem\nThe study rooms are too few and too small. Between two and five o'clock almost every room is occupied, and many students have to work in the corridors. In addition, the heating does not work well in winter and there are not enough power sockets for laptops.\n\nRecommendations\nI recommend that most of the money be used to create three additional study rooms by dividing the large, rarely used meeting hall. A smaller amount should repair the heating and add sockets to the existing rooms. This would cost less than building a new extension and could be completed during the summer break.\n\nConclusion\nImproving the study rooms would benefit the largest number of students at a reasonable cost, and I strongly recommend it as the first priority."
+      ],
+      "slots": [
+       [
+        "facilities",
+        "library",
+        "canteen",
+        "classrooms"
+       ],
+       [
+        "need",
+        "improvement",
+        "improve",
+        "problem"
+       ],
+       [
+        "recommend",
+        "recommendation",
+        "should"
+       ],
+       [
+        "students",
+        "survey",
+        "asked"
+       ],
+       [
+        "cost",
+        "money",
+        "budget"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  },
+  {
+   "id": "cam-part2-03",
+   "skill": "writing",
+   "title": "Review: a book that taught me something",
+   "topic": "cambridge_part_two",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Write 220-260 words. Answer the question in an appropriate style and organise your answer clearly.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "You see this notice on a book-lovers' website.\n\nReviews wanted: a book that taught you something\nHave you read a book that taught you something important or surprising? Write a review describing the book, explaining what you learnt and saying whether you would recommend it to other readers.\n\nWrite your review.",
+     "maxScore": 10,
+     "minWords": 220,
+     "maxWords": 260,
+     "key": {
+      "correct": [
+       "Review: The Hundred-Year Garden\n\nI came across this short book by chance, in a box of second-hand paperbacks outside a shop. It is only a hundred and twenty pages long, but it has stayed in my mind longer than many novels three times the length.\n\nThe story follows a gardener who, early in the last century, inherits a neglected piece of land on a windy hillside. Day after day, she plants and replants, learning from every failure, and over the following decades her patient work turns a bare slope into a garden that visitors travel miles to see. The author tells the story through the gardener's notebooks, so that we learn what she thought at each stage, not only what she did.\n\nWhat surprised me was how powerful such a quiet tale can be. The language is plain and nothing very dramatic happens, yet by the end I felt I had been shown something important: that a person who keeps working calmly can change a whole landscape. I also learnt a good deal about plants and about how long things really take, which made me more patient with my own projects.\n\nIf there is a weakness, it is that the other characters are barely described, so readers who enjoy complicated plots may be disappointed. However, I would recommend the book to everybody, particularly to anyone who feels that their own efforts are too small to matter. It can be read in an afternoon, and it is worth reading again."
+      ],
+      "slots": [
+       [
+        "book",
+        "author",
+        "story",
+        "chapters"
+       ],
+       [
+        "learnt",
+        "learned",
+        "taught",
+        "surprising"
+       ],
+       [
+        "recommend",
+        "recommended",
+        "readers"
+       ],
+       [
+        "style",
+        "written",
+        "characters",
+        "plot"
+       ],
+       [
+        "because",
+        "however",
+        "although"
+       ]
+      ]
+     },
+     "explanation": "A model answer to compare with yours: it answers every part of the task, is organised in clear paragraphs and keeps a consistent register."
+    }
+   ],
+   "timeLimitSec": 2700
+  }
+ ]
+}

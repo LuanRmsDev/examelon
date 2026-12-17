@@ -1,0 +1,742 @@
+{
+ "sets": [
+  {
+   "id": "cam-mcc-01",
+   "skill": "reading",
+   "title": "A new way to shop",
+   "topic": "cambridge_multiple_choice_cloze",
+   "level": "B1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and decide which answer fits each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "welcome"
+      },
+      {
+       "id": "b",
+       "text": "agree"
+      },
+      {
+       "id": "c",
+       "text": "admit"
+      },
+      {
+       "id": "d",
+       "text": "expect"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "We say 'welcome the chance' to do something."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "travelled"
+      },
+      {
+       "id": "b",
+       "text": "extended"
+      },
+      {
+       "id": "c",
+       "text": "passed"
+      },
+      {
+       "id": "d",
+       "text": "stayed"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Food travels long distances; the other verbs do not fit."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "offer"
+      },
+      {
+       "id": "b",
+       "text": "give"
+      },
+      {
+       "id": "c",
+       "text": "hold"
+      },
+      {
+       "id": "d",
+       "text": "lend"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Offer a wide range of goods' is the fixed phrase."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "carry"
+      },
+      {
+       "id": "b",
+       "text": "turn"
+      },
+      {
+       "id": "c",
+       "text": "point"
+      },
+      {
+       "id": "d",
+       "text": "break"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "'Point out that' means to draw attention to a fact."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "find"
+      },
+      {
+       "id": "b",
+       "text": "catch"
+      },
+      {
+       "id": "c",
+       "text": "meet"
+      },
+      {
+       "id": "d",
+       "text": "gain"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "You find a parking space."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 6: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "raised"
+      },
+      {
+       "id": "b",
+       "text": "risen"
+      },
+      {
+       "id": "c",
+       "text": "arisen"
+      },
+      {
+       "id": "d",
+       "text": "lifted"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "'Risen' has no object: the number has risen. 'Raised' needs an object."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 7: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "encourage"
+      },
+      {
+       "id": "b",
+       "text": "persuade"
+      },
+      {
+       "id": "c",
+       "text": "remind"
+      },
+      {
+       "id": "d",
+       "text": "admire"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Councils encourage a trend; 'persuade' and 'remind' need a person as the object."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 8: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "spend"
+      },
+      {
+       "id": "b",
+       "text": "owe"
+      },
+      {
+       "id": "c",
+       "text": "save"
+      },
+      {
+       "id": "d",
+       "text": "generate"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "Busy markets generate money for shops."
+    }
+   ],
+   "passage": "A new way to shop\n\nMore and more people are choosing to buy their food from local markets rather than large supermarkets. Many shoppers say they (1) _____ the chance to talk to the people who grow what they eat. Prices are often similar, and the fruit and vegetables are usually much fresher because they have not (2) _____ long distances. Some markets also (3) _____ a wide range of goods that are hard to find elsewhere, such as unusual kinds of apple or home-made cheese. Not everyone is convinced, however. A few customers (4) _____ out that markets are only open at inconvenient times, and that it is difficult to (5) _____ a parking space nearby. Even so, the number of markets has (6) _____ steadily over the past ten years, and many towns now have one every weekend. Local councils are keen to (7) _____ this trend, because busy markets bring visitors into the town centre and (8) _____ money for nearby shops and cafes."
+  },
+  {
+   "id": "cam-mcc-02",
+   "skill": "reading",
+   "title": "The village library",
+   "topic": "cambridge_multiple_choice_cloze",
+   "level": "B1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and decide which answer fits each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "borrow"
+      },
+      {
+       "id": "b",
+       "text": "lend"
+      },
+      {
+       "id": "c",
+       "text": "rent"
+      },
+      {
+       "id": "d",
+       "text": "hire"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "You borrow books from a library; the library lends them to you."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "launched"
+      },
+      {
+       "id": "b",
+       "text": "opened"
+      },
+      {
+       "id": "c",
+       "text": "put"
+      },
+      {
+       "id": "d",
+       "text": "made"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Launch a campaign' is the fixed phrase."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "signed"
+      },
+      {
+       "id": "b",
+       "text": "joined"
+      },
+      {
+       "id": "c",
+       "text": "filled"
+      },
+      {
+       "id": "d",
+       "text": "took"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "People sign a petition."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "reverse"
+      },
+      {
+       "id": "b",
+       "text": "execute"
+      },
+      {
+       "id": "c",
+       "text": "ignore"
+      },
+      {
+       "id": "d",
+       "text": "invent"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "To reverse a decision is to change it to the opposite."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "draw"
+      },
+      {
+       "id": "b",
+       "text": "hold"
+      },
+      {
+       "id": "c",
+       "text": "keep"
+      },
+      {
+       "id": "d",
+       "text": "bring"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Draw up a timetable' means to prepare one."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 6: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "succeeded"
+      },
+      {
+       "id": "b",
+       "text": "managed"
+      },
+      {
+       "id": "c",
+       "text": "achieved"
+      },
+      {
+       "id": "d",
+       "text": "won"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Succeed in' their aim; 'manage' and 'achieve' do not take 'in' here."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 7: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "higher"
+      },
+      {
+       "id": "b",
+       "text": "taller"
+      },
+      {
+       "id": "c",
+       "text": "wider"
+      },
+      {
+       "id": "d",
+       "text": "deeper"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A number is higher or lower than before."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 8: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "would"
+      },
+      {
+       "id": "b",
+       "text": "did"
+      },
+      {
+       "id": "c",
+       "text": "was"
+      },
+      {
+       "id": "d",
+       "text": "had"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Nobody would be willing' is the reported future."
+    }
+   ],
+   "passage": "The village library\n\nWhen the council announced that the village library would close, local people were angry. For many of them the library was not just a place to (1) _____ books, but a meeting point where neighbours could chat and children could do their homework. A group of residents (2) _____ a campaign and, within a month, over a thousand people had (3) _____ a petition. The council agreed to (4) _____ its decision if volunteers could run the library themselves. That was not easy. The volunteers had to (5) _____ up a timetable, learn how to use the computer system and raise money for repairs to the roof. Nevertheless, they (6) _____ in their aim, and the library reopened last spring. It is now open on four days a week, and the number of visitors is (7) _____ than it was before. 'We were afraid that nobody (8) _____ be willing to help,' says one volunteer, 'but the whole village has been wonderful.'"
+  },
+  {
+   "id": "cam-mcc-03",
+   "skill": "reading",
+   "title": "Learning to cook",
+   "topic": "cambridge_multiple_choice_cloze",
+   "level": "B1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and decide which answer fits each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 1: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "nervous"
+      },
+      {
+       "id": "b",
+       "text": "clever"
+      },
+      {
+       "id": "c",
+       "text": "healthy"
+      },
+      {
+       "id": "d",
+       "text": "silent"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "She burnt things because she was nervous at the start."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 2: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "patient"
+      },
+      {
+       "id": "b",
+       "text": "angry"
+      },
+      {
+       "id": "c",
+       "text": "curious"
+      },
+      {
+       "id": "d",
+       "text": "bored"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A teacher who says mistakes are part of learning is patient."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 3: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "do"
+      },
+      {
+       "id": "b",
+       "text": "make"
+      },
+      {
+       "id": "c",
+       "text": "take"
+      },
+      {
+       "id": "d",
+       "text": "get"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "We make progress."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 4: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "stir"
+      },
+      {
+       "id": "b",
+       "text": "chop"
+      },
+      {
+       "id": "c",
+       "text": "bake"
+      },
+      {
+       "id": "d",
+       "text": "peel"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "You stir a sauce; the others do not fit a sauce that must not boil."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 5: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "surprised"
+      },
+      {
+       "id": "b",
+       "text": "surprising"
+      },
+      {
+       "id": "c",
+       "text": "surprise"
+      },
+      {
+       "id": "d",
+       "text": "surprises"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The meal surprised us: past tense, because the story is in the past."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 6: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "eaten"
+      },
+      {
+       "id": "b",
+       "text": "ate"
+      },
+      {
+       "id": "c",
+       "text": "eat"
+      },
+      {
+       "id": "d",
+       "text": "eating"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Had eaten' is the past perfect."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 7: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "imagine"
+      },
+      {
+       "id": "b",
+       "text": "suggest"
+      },
+      {
+       "id": "c",
+       "text": "refuse"
+      },
+      {
+       "id": "d",
+       "text": "promise"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Can no longer imagine eating' takes the -ing form."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Gap 8: choose the word that fits.",
+     "options": [
+      {
+       "id": "a",
+       "text": "teach"
+      },
+      {
+       "id": "b",
+       "text": "learn"
+      },
+      {
+       "id": "c",
+       "text": "study"
+      },
+      {
+       "id": "d",
+       "text": "explain"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "'Teach me some recipes'; 'learn' and 'study' are what the learner does, and 'explain' needs 'to me'."
+    }
+   ],
+   "passage": "Learning to cook\n\nLast year my sister decided that she was tired of eating ready meals and signed up for a cookery course. At first she was extremely (1) _____ and burnt almost everything she tried to make. The teacher, however, was (2) _____ and kept telling the class that mistakes were part of learning. After a few weeks she began to (3) _____ progress. She learnt how to chop vegetables quickly, how to (4) _____ a sauce without letting it boil, and how to tell when meat was properly cooked. By the end of the course she was confident enough to cook for the whole family. The meal she prepared (5) _____ us all: it was far better than anything we had (6) _____. Now she cooks at least four evenings a week, and she says she can no longer (7) _____ eating food from a packet. She has even offered to (8) _____ me some of her favourite recipes."
+  }
+ ]
+}

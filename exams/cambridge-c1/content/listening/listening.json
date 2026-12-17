@@ -1,0 +1,2541 @@
+{
+ "passages": [
+  {
+   "id": "cam-l1-01",
+   "taskType": "cambridge_extracts",
+   "title": "Three short extracts: printing, a flat and a bike ride",
+   "accent": "UK",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Extract one.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "Did you manage to speak to the printing company about the leaflets?",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Yes, I rang them this morning. They said they can't deliver until Friday, which is two days after the event.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "That's no good at all. Can we use another firm?",
+     "speaker": "Anna"
+    },
+    {
+     "text": "I've already found one in the next town. It costs a bit more, but they can deliver on Tuesday.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Then book them. A little extra money doesn't matter if people actually receive the information.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Extract two.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "Hello, this is a message for Mr Patel. I'm calling about the flat on Mill Street that you wanted to see. Unfortunately, the owner has to be away on Saturday, so we'll have to change the viewing. Would Monday after work, about six o'clock, suit you? If not, I can offer you Wednesday morning. Please call me back on the office number, and ask for Joanna.",
+     "speaker": "Joanna"
+    },
+    {
+     "text": "Extract three.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "And now, some news for anyone who enjoys cycling. This Sunday, the city's annual ride takes place, and the organisers expect more than five thousand people to take part. The route has been changed this year to avoid the market square, so riders will start in the park and finish beside the river. Roads along the route will be closed from eight o'clock, and the council asks drivers to plan ahead. Anyone who hasn't registered yet can still do so online until midnight tonight.",
+     "speaker": "Presenter"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l1-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract one. What problem do the speakers discuss?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A printing firm has made a mistake."
+      },
+      {
+       "id": "b",
+       "text": "A delivery would arrive too late."
+      },
+      {
+       "id": "c",
+       "text": "A price has gone up."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The leaflets would come two days after the event.",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l1-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract one. What does Anna decide?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To cancel the event"
+      },
+      {
+       "id": "b",
+       "text": "To use a different company"
+      },
+      {
+       "id": "c",
+       "text": "To wait until Friday"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She tells Ben to book the other firm, even though it costs more.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "cam-l1-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract two. Why is the speaker calling?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To confirm an appointment"
+      },
+      {
+       "id": "b",
+       "text": "To change an arrangement"
+      },
+      {
+       "id": "c",
+       "text": "To ask for a payment"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The owner is away on Saturday, so the viewing must move.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l1-01-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract two. What should Mr Patel do next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Visit the flat on Saturday"
+      },
+      {
+       "id": "b",
+       "text": "Call the office"
+      },
+      {
+       "id": "c",
+       "text": "Contact the owner"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She asks him to call back on the office number.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l1-01-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract three. What has changed about this year's ride?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The date"
+      },
+      {
+       "id": "b",
+       "text": "The route"
+      },
+      {
+       "id": "c",
+       "text": "The number of riders"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The route now avoids the market square.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    },
+    {
+     "id": "cam-l1-01-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract three. What does the council ask drivers to do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Avoid the town centre on Monday"
+      },
+      {
+       "id": "b",
+       "text": "Plan their journeys in advance"
+      },
+      {
+       "id": "c",
+       "text": "Register online"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "'Plan ahead' means plan in advance.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l1-02",
+   "taskType": "cambridge_extracts",
+   "title": "Three short extracts: a restaurant, a school trip and running",
+   "accent": "US",
+   "cefrLevel": "B1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Extract one.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "I tried to book the restaurant for Saturday, but they're full until the end of the month.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "That's a shame. Everyone said the food there is amazing.",
+     "speaker": "Mark"
+    },
+    {
+     "text": "We could go on a weekday instead. They have a table free on Thursday at eight.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Thursday is difficult for me, because I finish work late. What about trying the new place by the station?",
+     "speaker": "Mark"
+    },
+    {
+     "text": "I don't know anything about it. But I'm happy to try, as long as it isn't too noisy.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Extract two.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "Good morning, everyone. This is Mr Wilson with a reminder about next week's school trip to the science museum. The coach will leave at eight thirty rather than nine, because we want to arrive before the crowds. Please make sure your child has a packed lunch, as the museum café is closed for repairs. Parents who haven't returned the permission form should do so by Wednesday.",
+     "speaker": "Mr Wilson"
+    },
+    {
+     "text": "Extract three.",
+     "speaker": "Narrator"
+    },
+    {
+     "text": "I started running last year, mostly because my doctor told me to lose some weight. At first I could hardly manage five minutes without stopping, and I nearly gave up after a week. What kept me going was joining a local running group. Having other people to meet every Saturday made it much harder to stay at home. I haven't lost as much weight as I hoped, but I sleep better and I feel less stressed at work, and for me that's far more important.",
+     "speaker": "Dan"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l1-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract one. Why can't they go to the restaurant on Saturday?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is closed for repairs."
+      },
+      {
+       "id": "b",
+       "text": "There are no tables available."
+      },
+      {
+       "id": "c",
+       "text": "It does not open at weekends."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The restaurant is full until the end of the month.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l1-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract one. What does Mark suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Going on Thursday"
+      },
+      {
+       "id": "b",
+       "text": "Trying a different restaurant"
+      },
+      {
+       "id": "c",
+       "text": "Waiting until the end of the month"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "He suggests the new place by the station, because Thursday is difficult.",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l1-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract two. Why will the coach leave earlier than planned?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The journey is longer than expected."
+      },
+      {
+       "id": "b",
+       "text": "The museum opens early."
+      },
+      {
+       "id": "c",
+       "text": "The group wants to avoid the crowds."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "'We want to arrive before the crowds.'",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l1-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract two. What must the children bring?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Money for the café"
+      },
+      {
+       "id": "b",
+       "text": "Their own lunch"
+      },
+      {
+       "id": "c",
+       "text": "A permission form"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "The café is closed, so each child needs a packed lunch.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l1-02-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract three. Why did the man start running?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A doctor advised him to."
+      },
+      {
+       "id": "b",
+       "text": "A friend invited him."
+      },
+      {
+       "id": "c",
+       "text": "He wanted to feel less stressed."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "His doctor told him to lose weight.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    },
+    {
+     "id": "cam-l1-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Extract three. What does he say is the main benefit of running?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He has lost a lot of weight."
+      },
+      {
+       "id": "b",
+       "text": "He enjoys meeting people."
+      },
+      {
+       "id": "c",
+       "text": "He sleeps better and is less stressed."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "He says sleeping better and feeling less stressed matter far more than weight.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l2-01",
+   "taskType": "cambridge_sentence_completion",
+   "title": "A talk about restoring a canal",
+   "accent": "UK",
+   "cefrLevel": "B2",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Good afternoon, everyone, and thank you for coming to hear about the Canal Restoration Project. I'd like to begin with a little history.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "The canal opened in eighteen oh four, and for nearly a century it carried coal and timber between the two towns. By the nineteen fifties, though, it had been abandoned, and for many years it was little more than a long, muddy ditch full of rubbish.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "The restoration began in nineteen ninety-eight, when a retired engineer called Frank Dodd persuaded a handful of neighbours to help him clear a single stretch near the old mill. Today, we have more than three hundred volunteers, and the work is organised in teams.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "The biggest task so far has been repairing the lock gates. Each gate is made of oak, and replacing one takes about six months. We have just finished the fourth gate, and there are two more to do.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "Of course, it costs money. Most of our funds come from donations, but we also earn a good deal from the boat trips that run from the café every weekend. A trip lasts ninety minutes, and tickets cost twelve pounds for adults.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "We always need new volunteers. You don't need any special skills, because everything is taught on the first day. The most popular job is working on the boats, but some people prefer helping in the café or looking after the garden along the towpath.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "If you'd like to join, we meet every Tuesday at nine o'clock outside the visitor centre. Please bring waterproof boots, because the ground can be very wet, and we'll provide gloves and a hot drink.",
+     "speaker": "Guide"
+    },
+    {
+     "text": "And one last thing: in June we are holding a festival to celebrate our twenty-fifth anniversary, with music, food stalls and a parade of decorated boats. I hope to see many of you there.",
+     "speaker": "Guide"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l2-01-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The canal first opened in the year ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "1804",
+        "eighteen oh four",
+        "eighteen hundred and four"
+       ]
+      ]
+     },
+     "explanation": "'The canal opened in eighteen oh four.'",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l2-01-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Frank Dodd was a retired ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "engineer"
+       ]
+      ]
+     },
+     "explanation": "'A retired engineer called Frank Dodd.'",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l2-01-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The first stretch to be cleared was close to the old ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "mill"
+       ]
+      ]
+     },
+     "explanation": "'A single stretch near the old mill.'",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l2-01-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "There are now more than ___ volunteers.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "300",
+        "three hundred"
+       ]
+      ]
+     },
+     "explanation": "'More than three hundred volunteers.'",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l2-01-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Replacing each lock gate takes about ___ months.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "six"
+       ]
+      ]
+     },
+     "explanation": "'Replacing one takes about six months.'",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l2-01-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The boat trips run from the ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "cafe",
+        "café"
+       ]
+      ]
+     },
+     "explanation": "'The boat trips that run from the café.'",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l2-01-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Tickets for adults cost ___ pounds.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "twelve"
+       ]
+      ]
+     },
+     "explanation": "'Tickets cost twelve pounds for adults.'",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l2-01-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Volunteers are asked to bring ___ boots.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "waterproof"
+       ]
+      ]
+     },
+     "explanation": "'Please bring waterproof boots.'",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l2-02",
+   "taskType": "cambridge_sentence_completion",
+   "title": "A talk about running a market stall",
+   "accent": "US",
+   "cefrLevel": "B2",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Welcome to the final session of our small business workshop. This evening I'm going to talk about running a market stall, which is a good way to start a business without spending a fortune.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "I began with a stall selling handmade candles. For the first month I sold almost nothing, and I nearly gave up. Then a customer told me that people liked the smell but could not tell which scent was which. So I added small labels with the name of each scent, and my sales doubled within two weeks.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "The first thing to decide is where to sell. Busy markets cost more to rent, but they bring more customers. I pay forty dollars a day at the Saturday market, and I usually earn four times that.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Your stall itself matters a great deal. Use a tablecloth in a bright colour, because people notice it from a distance, and arrange your goods in groups of three, which looks attractive. Don't put everything on the table; keep spare stock under it.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Keep records from the very first day. I write down what I sell, what I spend and the weather, because rain can reduce sales by half. After a year you will know which days are worth working.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "You will also need insurance in case a customer is hurt by something you sell. It costs about a hundred and twenty dollars a year, and many markets will not let you trade without it.",
+     "speaker": "Speaker"
+    },
+    {
+     "text": "Finally, talk to your customers. Most of my best ideas came from conversations at the stall, including my most popular product, a candle that smells of fresh bread.",
+     "speaker": "Speaker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l2-02-1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The speaker's first product was ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "candles",
+        "candle",
+        "handmade candles"
+       ]
+      ]
+     },
+     "explanation": "'A stall selling handmade candles.'",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l2-02-2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Her sales doubled after she added ___ to the candles.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "labels",
+        "label",
+        "small labels"
+       ]
+      ]
+     },
+     "explanation": "'I added small labels with the name of each scent.'",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l2-02-3",
+     "engine": "FILL_BLANKS",
+     "prompt": "She pays ___ dollars a day at the Saturday market.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "forty",
+        "40"
+       ]
+      ]
+     },
+     "explanation": "'I pay forty dollars a day.'",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l2-02-4",
+     "engine": "FILL_BLANKS",
+     "prompt": "A ___ in a bright colour can be seen from a distance.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "tablecloth",
+        "table cloth"
+       ]
+      ]
+     },
+     "explanation": "'Use a tablecloth in a bright colour.'",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l2-02-5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Goods look attractive when they are arranged in groups of ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "three"
+       ]
+      ]
+     },
+     "explanation": "'Arrange your goods in groups of three.'",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l2-02-6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Rain can reduce sales by ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "half",
+        "fifty percent",
+        "50 percent",
+        "fifty per cent",
+        "50 per cent"
+       ]
+      ]
+     },
+     "explanation": "'Rain can reduce sales by half.'",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l2-02-7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Insurance costs about ___ dollars a year.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "120",
+        "a hundred and twenty",
+        "one hundred and twenty"
+       ]
+      ]
+     },
+     "explanation": "'About a hundred and twenty dollars a year.'",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "cam-l2-02-8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Her most popular candle smells of fresh ___.",
+     "options": [],
+     "selectCount": 1,
+     "key": {
+      "correct": [],
+      "slots": [
+       [
+        "bread"
+       ]
+      ]
+     },
+     "explanation": "'A candle that smells of fresh bread.'",
+     "evidenceLines": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l3-01",
+   "taskType": "cambridge_interview",
+   "title": "An interview with a bee researcher",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "My guest today is Dr Clare Harding, who studies wild bees at the university. Clare, most people think of honey bees, but you work on the wild ones.",
+     "speaker": "Host"
+    },
+    {
+     "text": "That's right. There are about two hundred and fifty species of bee in this country, and only one of them makes honey in large quantities. The rest are solitary or live in very small colonies, and they do an enormous amount of the pollination that our crops depend on. People are often surprised when I tell them that.",
+     "speaker": "Clare"
+    },
+    {
+     "text": "How did you come to study them?",
+     "speaker": "Host"
+    },
+    {
+     "text": "By accident, really. I trained as a chemist, and I took a summer job counting insects on farmland to earn some money. I expected to be bored, but I found myself fascinated by how different each species was, and I never went back to the laboratory.",
+     "speaker": "Clare"
+    },
+    {
+     "text": "And the news about wild bees is not good.",
+     "speaker": "Host"
+    },
+    {
+     "text": "No. Numbers have fallen in most areas, and the causes are well known: loss of habitat, pesticides and a changing climate. What worries me most, though, is not any single cause. It is the fact that they act together, so that a population which could cope with one problem collapses when faced with two.",
+     "speaker": "Clare"
+    },
+    {
+     "text": "What can ordinary people do?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Quite a lot, and it needn't be complicated. The most useful thing is to leave a part of the garden untidy. Long grass and bare soil provide nesting sites, and dandelions in early spring are an important source of food. People often feel they ought to buy special bee hotels, and some of these do help, but many are badly designed and become infested with disease.",
+     "speaker": "Clare"
+    },
+    {
+     "text": "Is there any evidence that such small actions make a difference?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Yes. We tracked forty gardens over three summers. Those that stopped mowing for a few weeks in spring held twice as many species as those that carried on. What was encouraging was that the effect appeared within a single year.",
+     "speaker": "Clare"
+    },
+    {
+     "text": "Do you feel optimistic?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Cautiously. Governments have started to restrict some pesticides, which is a start. But I've learnt not to trust good news until it has been repeated. If you ask me again in ten years, I'll be able to give you a better answer.",
+     "speaker": "Clare"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l3-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Clare say that people are surprised to learn?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Few species of bee live alone."
+      },
+      {
+       "id": "b",
+       "text": "Many species of bee make honey."
+      },
+      {
+       "id": "c",
+       "text": "Wild bees do much of the pollination of crops."
+      },
+      {
+       "id": "d",
+       "text": "Wild bees are difficult to count."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "She says the wild species do an enormous amount of pollination.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l3-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did Clare become interested in bees?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She chose the work because it paid well."
+      },
+      {
+       "id": "b",
+       "text": "A job she expected to find dull changed her plans."
+      },
+      {
+       "id": "c",
+       "text": "Her research in chemistry involved insects."
+      },
+      {
+       "id": "d",
+       "text": "A teacher advised her to change subjects."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She expected to be bored but became fascinated and never went back to the laboratory.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l3-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What worries Clare most about the decline of wild bees?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pesticides are being used more widely."
+      },
+      {
+       "id": "b",
+       "text": "The causes of the decline are not understood."
+      },
+      {
+       "id": "c",
+       "text": "Several causes act at the same time."
+      },
+      {
+       "id": "d",
+       "text": "The climate is changing faster than expected."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "'It is the fact that they act together.'",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "cam-l3-01-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Clare say about bee hotels?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They are unnecessary in gardens with long grass."
+      },
+      {
+       "id": "b",
+       "text": "Poorly designed ones may spread disease."
+      },
+      {
+       "id": "c",
+       "text": "They are too expensive for most people."
+      },
+      {
+       "id": "d",
+       "text": "Most people put them in the wrong place."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "'Many are badly designed and become infested with disease.'",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l3-01-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the study of forty gardens show?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mowing less in spring had a quick effect."
+      },
+      {
+       "id": "b",
+       "text": "It takes years for a garden to attract bees."
+      },
+      {
+       "id": "c",
+       "text": "Large gardens held the most species."
+      },
+      {
+       "id": "d",
+       "text": "Dandelions were the bees' main food."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "The effect appeared within a single year.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    },
+    {
+     "id": "cam-l3-01-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How does Clare feel about the future?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She is sure that numbers will recover."
+      },
+      {
+       "id": "b",
+       "text": "She is hopeful but unwilling to be certain."
+      },
+      {
+       "id": "c",
+       "text": "She thinks governments have done enough."
+      },
+      {
+       "id": "d",
+       "text": "She believes it is already too late."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She says 'cautiously' and will not trust good news until it is repeated.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l3-02",
+   "taskType": "cambridge_interview",
+   "title": "An interview with a literary translator",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Today I'm talking to Sofia Reyes, who has translated more than thirty novels into English. Sofia, many people assume translation is mechanical, a matter of finding the right word.",
+     "speaker": "Host"
+    },
+    {
+     "text": "I wish it were that simple. A dictionary will give you five possible words, and none of them carries exactly what the author meant. The real work is deciding what the sentence is trying to do, then finding a way to do the same thing in another language, which often means changing almost everything on the surface.",
+     "speaker": "Sofia"
+    },
+    {
+     "text": "Have you ever disagreed with an author?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Once or twice, yes, though never seriously. With one writer, I felt that a joke could not possibly work in English. I proposed a replacement, and he was suspicious at first. But when I explained that the original relied on a pun that only exists in Spanish, he agreed, and he now sends me his manuscripts before his own editor sees them.",
+     "speaker": "Sofia"
+    },
+    {
+     "text": "Is there a book you found especially difficult?",
+     "speaker": "Host"
+    },
+    {
+     "text": "A novel written entirely in the dialect of a small fishing community. The author had invented half of the words, and nobody I asked could explain them. In the end, I spent a week in the village. I thought I'd come back with a list of definitions, but what I really brought back was a sense of the rhythm of how people there speak, and that was what mattered.",
+     "speaker": "Sofia"
+    },
+    {
+     "text": "Do you worry that something is always lost?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Everyone says so, but I'm not sure I agree. Something is changed, certainly. Yet readers who know both versions often tell me that the English book has qualities the original lacks, simply because a different language makes different things possible. I think of translation as a second performance of the same piece of music, not a copy of it.",
+     "speaker": "Sofia"
+    },
+    {
+     "text": "What would you say to someone thinking of becoming a translator?",
+     "speaker": "Host"
+    },
+    {
+     "text": "Read, constantly and in both languages. And don't expect to earn much, at least at first. I did commercial translations for years, manuals and brochures, to pay the rent, and I only took literary work when I could afford to. It is badly paid, but I can't imagine doing anything else.",
+     "speaker": "Sofia"
+    },
+    {
+     "text": "And will machines take over?",
+     "speaker": "Host"
+    },
+    {
+     "text": "They already produce readable summaries, and for instructions that is quite enough. But a novel depends on tone, on what is left unsaid, and I haven't yet seen a program that can tell when a character is lying. I may be proved wrong, but I'm not worried yet.",
+     "speaker": "Sofia"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l3-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Sofia say about translating a sentence?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A good dictionary usually gives the right word."
+      },
+      {
+       "id": "b",
+       "text": "The translator has to recreate what the sentence does."
+      },
+      {
+       "id": "c",
+       "text": "The surface of the sentence should stay close to the original."
+      },
+      {
+       "id": "d",
+       "text": "The author should help to choose the words."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She says the work is deciding what the sentence is trying to do and doing the same in another language.",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l3-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "How did the author react to her replacement for his joke?",
+     "options": [
+      {
+       "id": "a",
+       "text": "He refused it."
+      },
+      {
+       "id": "b",
+       "text": "He doubted it at first, then accepted it."
+      },
+      {
+       "id": "c",
+       "text": "He asked his editor for advice."
+      },
+      {
+       "id": "d",
+       "text": "He wrote a new joke himself."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "He was suspicious, but agreed when she explained the pun.",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l3-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did Sofia gain from her week in the village?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A list of definitions"
+      },
+      {
+       "id": "b",
+       "text": "An understanding of how people speak"
+      },
+      {
+       "id": "c",
+       "text": "The author's permission to use dialect"
+      },
+      {
+       "id": "d",
+       "text": "The words the author had invented"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She brought back 'a sense of the rhythm of how people there speak'.",
+     "evidenceLines": [
+      5,
+      5
+     ]
+    },
+    {
+     "id": "cam-l3-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Sofia's view of what is lost in translation?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A translation is always worse than the original."
+      },
+      {
+       "id": "b",
+       "text": "A translation may have qualities the original lacks."
+      },
+      {
+       "id": "c",
+       "text": "Few readers compare the two versions."
+      },
+      {
+       "id": "d",
+       "text": "A good translation is an exact copy."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Readers who know both versions say the English book has qualities the original lacks.",
+     "evidenceLines": [
+      7,
+      7
+     ]
+    },
+    {
+     "id": "cam-l3-02-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Sofia say about her early career?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She worked for a publisher."
+      },
+      {
+       "id": "b",
+       "text": "She did commercial translations to earn a living."
+      },
+      {
+       "id": "c",
+       "text": "She translated manuals for pleasure."
+      },
+      {
+       "id": "d",
+       "text": "She refused to do any literary work."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "She translated manuals and brochures 'to pay the rent'.",
+     "evidenceLines": [
+      9,
+      9
+     ]
+    },
+    {
+     "id": "cam-l3-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Sofia's opinion of machine translation?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It already translates novels well."
+      },
+      {
+       "id": "b",
+       "text": "It is useful for simple texts but cannot handle tone."
+      },
+      {
+       "id": "c",
+       "text": "It will soon replace human translators."
+      },
+      {
+       "id": "d",
+       "text": "It is poor even for instructions."
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Fine for instructions, but a novel depends on tone and what is left unsaid.",
+     "evidenceLines": [
+      11,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l4-01",
+   "taskType": "cambridge_listening_matching",
+   "title": "Five people talk about moving to a new place",
+   "accent": "UK",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "My company offered me a position in the Munich office, and since it came with a better salary and a chance to lead a team, I didn't hesitate. The city itself is lovely, but the paperwork nearly drove me mad. Every form seemed to need another form, and nobody could tell me which office to go to. Once that was finished, everything became easy.",
+     "speaker": "Speaker 1"
+    },
+    {
+     "text": "I'd always wanted to see how people live somewhere completely different, so I took a teaching post in Seoul. I loved it from the first week. The only thing I struggled with was the language: even buying a bus ticket took ten minutes at the start. But people were so patient that I never felt embarrassed, and now I can have a proper conversation.",
+     "speaker": "Speaker 2"
+    },
+    {
+     "text": "My parents are getting older, and my sister and I decided that one of us should be nearby. So I came back to the town where I grew up. You'd think that would be easy, but the rents have doubled since I left, and I spent three months in a friend's spare room before I found a flat I could pay for. I'm happy now, though; Sunday lunch at my mother's is the best part of my week.",
+     "speaker": "Speaker 3"
+    },
+    {
+     "text": "I followed my husband, whose research took us to Vancouver. I didn't plan to go, and for the first year I was lonely. He was at the laboratory all day, and I knew nobody. Then I joined a choir, and within a few weeks I had a group of friends who invited me everywhere. The climate was no problem at all; I'm used to rain.",
+     "speaker": "Speaker 4"
+    },
+    {
+     "text": "I wanted to open a bakery, and rents in the capital were far too high, so I moved to a small town two hours away. Business has been good. The one thing I hadn't expected was the daily journey: I still travel back to the city twice a week to buy ingredients, and the trains are unreliable. Otherwise I couldn't be happier.",
+     "speaker": "Speaker 5"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l4-01-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 1. What was the speaker's main reason for moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be closer to family"
+      },
+      {
+       "id": "b",
+       "text": "to take up a new job"
+      },
+      {
+       "id": "c",
+       "text": "to study"
+      },
+      {
+       "id": "d",
+       "text": "to experience a different culture"
+      },
+      {
+       "id": "e",
+       "text": "to start a business"
+      },
+      {
+       "id": "f",
+       "text": "to follow a partner"
+      },
+      {
+       "id": "g",
+       "text": "to retire"
+      },
+      {
+       "id": "h",
+       "text": "to escape bad weather"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 1 says: '...a better salary and a chance to lead...' (B: to take up a new job).",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cam-l4-01-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 2. What was the speaker's main reason for moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be closer to family"
+      },
+      {
+       "id": "b",
+       "text": "to take up a new job"
+      },
+      {
+       "id": "c",
+       "text": "to study"
+      },
+      {
+       "id": "d",
+       "text": "to experience a different culture"
+      },
+      {
+       "id": "e",
+       "text": "to start a business"
+      },
+      {
+       "id": "f",
+       "text": "to follow a partner"
+      },
+      {
+       "id": "g",
+       "text": "to retire"
+      },
+      {
+       "id": "h",
+       "text": "to escape bad weather"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 2 says: '...how people live somewhere completely different...' (D: to experience a different culture).",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l4-01-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 3. What was the speaker's main reason for moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be closer to family"
+      },
+      {
+       "id": "b",
+       "text": "to take up a new job"
+      },
+      {
+       "id": "c",
+       "text": "to study"
+      },
+      {
+       "id": "d",
+       "text": "to experience a different culture"
+      },
+      {
+       "id": "e",
+       "text": "to start a business"
+      },
+      {
+       "id": "f",
+       "text": "to follow a partner"
+      },
+      {
+       "id": "g",
+       "text": "to retire"
+      },
+      {
+       "id": "h",
+       "text": "to escape bad weather"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 3 says: '...one of us should be nearby...' (A: to be closer to family).",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l4-01-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 4. What was the speaker's main reason for moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be closer to family"
+      },
+      {
+       "id": "b",
+       "text": "to take up a new job"
+      },
+      {
+       "id": "c",
+       "text": "to study"
+      },
+      {
+       "id": "d",
+       "text": "to experience a different culture"
+      },
+      {
+       "id": "e",
+       "text": "to start a business"
+      },
+      {
+       "id": "f",
+       "text": "to follow a partner"
+      },
+      {
+       "id": "g",
+       "text": "to retire"
+      },
+      {
+       "id": "h",
+       "text": "to escape bad weather"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "f"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 4 says: '...I followed my husband...' (F: to follow a partner).",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l4-01-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 5. What was the speaker's main reason for moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "to be closer to family"
+      },
+      {
+       "id": "b",
+       "text": "to take up a new job"
+      },
+      {
+       "id": "c",
+       "text": "to study"
+      },
+      {
+       "id": "d",
+       "text": "to experience a different culture"
+      },
+      {
+       "id": "e",
+       "text": "to start a business"
+      },
+      {
+       "id": "f",
+       "text": "to follow a partner"
+      },
+      {
+       "id": "g",
+       "text": "to retire"
+      },
+      {
+       "id": "h",
+       "text": "to escape bad weather"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "e"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 5 says: '...I wanted to open a bakery...' (E: to start a business).",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l4-01-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 1. What did the speaker find most difficult after moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "making friends"
+      },
+      {
+       "id": "b",
+       "text": "finding a home he or she could afford"
+      },
+      {
+       "id": "c",
+       "text": "understanding local customs"
+      },
+      {
+       "id": "d",
+       "text": "the weather"
+      },
+      {
+       "id": "e",
+       "text": "the daily journey"
+      },
+      {
+       "id": "f",
+       "text": "learning the language"
+      },
+      {
+       "id": "g",
+       "text": "missing familiar food"
+      },
+      {
+       "id": "h",
+       "text": "dealing with official paperwork"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "h"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 1 says: '...the paperwork nearly drove me mad...' (H: dealing with official paperwork).",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cam-l4-01-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 2. What did the speaker find most difficult after moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "making friends"
+      },
+      {
+       "id": "b",
+       "text": "finding a home he or she could afford"
+      },
+      {
+       "id": "c",
+       "text": "understanding local customs"
+      },
+      {
+       "id": "d",
+       "text": "the weather"
+      },
+      {
+       "id": "e",
+       "text": "the daily journey"
+      },
+      {
+       "id": "f",
+       "text": "learning the language"
+      },
+      {
+       "id": "g",
+       "text": "missing familiar food"
+      },
+      {
+       "id": "h",
+       "text": "dealing with official paperwork"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "f"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 2 says: '...The only thing I struggled with was the language...' (F: learning the language).",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l4-01-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 3. What did the speaker find most difficult after moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "making friends"
+      },
+      {
+       "id": "b",
+       "text": "finding a home he or she could afford"
+      },
+      {
+       "id": "c",
+       "text": "understanding local customs"
+      },
+      {
+       "id": "d",
+       "text": "the weather"
+      },
+      {
+       "id": "e",
+       "text": "the daily journey"
+      },
+      {
+       "id": "f",
+       "text": "learning the language"
+      },
+      {
+       "id": "g",
+       "text": "missing familiar food"
+      },
+      {
+       "id": "h",
+       "text": "dealing with official paperwork"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 3 says: '...before I found a flat I could pay for...' (B: finding a home he or she could afford).",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l4-01-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 4. What did the speaker find most difficult after moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "making friends"
+      },
+      {
+       "id": "b",
+       "text": "finding a home he or she could afford"
+      },
+      {
+       "id": "c",
+       "text": "understanding local customs"
+      },
+      {
+       "id": "d",
+       "text": "the weather"
+      },
+      {
+       "id": "e",
+       "text": "the daily journey"
+      },
+      {
+       "id": "f",
+       "text": "learning the language"
+      },
+      {
+       "id": "g",
+       "text": "missing familiar food"
+      },
+      {
+       "id": "h",
+       "text": "dealing with official paperwork"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 4 says: '...for the first year I was lonely...' (A: making friends).",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l4-01-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 5. What did the speaker find most difficult after moving?",
+     "options": [
+      {
+       "id": "a",
+       "text": "making friends"
+      },
+      {
+       "id": "b",
+       "text": "finding a home he or she could afford"
+      },
+      {
+       "id": "c",
+       "text": "understanding local customs"
+      },
+      {
+       "id": "d",
+       "text": "the weather"
+      },
+      {
+       "id": "e",
+       "text": "the daily journey"
+      },
+      {
+       "id": "f",
+       "text": "learning the language"
+      },
+      {
+       "id": "g",
+       "text": "missing familiar food"
+      },
+      {
+       "id": "h",
+       "text": "dealing with official paperwork"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "e"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 5 says: '...The one thing I hadn't expected was the daily journey...' (E: the daily journey).",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam-l4-02",
+   "taskType": "cambridge_listening_matching",
+   "title": "Five people talk about a teacher who influenced them",
+   "accent": "US",
+   "cefrLevel": "C1",
+   "topics": [
+    "general"
+   ],
+   "transcript": [
+    {
+     "text": "Mr Alvarez taught me chemistry, and everyone knew that he never accepted second-best work. He'd hand an essay back and tell you, without any anger, that you could do much better. I resented it then, but it taught me to read criticism as help rather than an attack. I use that every day in my job.",
+     "speaker": "Speaker 1"
+    },
+    {
+     "text": "Miss Chen taught us music, and she had a way of making every lesson feel like a game. She'd have us act out the history of an opera or write a song about the weather. I was a terribly shy child, but the nonsense we did made me forget to be nervous. By the end of the year I was singing in front of the whole school.",
+     "speaker": "Speaker 2"
+    },
+    {
+     "text": "My geography teacher could make a joke out of anything, even a lesson on rivers. I had always disliked the subject, but her classes were so funny that I started to look forward to them, and in the end geography became my favourite subject.",
+     "speaker": "Speaker 3"
+    },
+    {
+     "text": "Mr Brown was my history teacher, and he was the first person who told me the truth about my writing: it was messy and disorganised, but my ideas were good. Nobody else had been so direct. He gave me a book on how to write essays, and I read it so many times that it fell apart. I went on to study journalism, and I now write for a newspaper.",
+     "speaker": "Speaker 4"
+    },
+    {
+     "text": "I didn't meet my best teacher until I was forty. I'd lost my job and enrolled on an evening course in programming, and the tutor, Ms Okoye, never lost patience, however many times I asked the same question. Her calm made me believe I could learn after all. I've since changed my whole attitude: I no longer see getting something wrong as a sign that I should stop.",
+     "speaker": "Speaker 5"
+    }
+   ],
+   "questions": [
+    {
+     "id": "cam-l4-02-1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 1. What did the speaker admire most about the teacher?",
+     "options": [
+      {
+       "id": "a",
+       "text": "patience"
+      },
+      {
+       "id": "b",
+       "text": "humour"
+      },
+      {
+       "id": "c",
+       "text": "high expectations"
+      },
+      {
+       "id": "d",
+       "text": "kindness outside lessons"
+      },
+      {
+       "id": "e",
+       "text": "knowledge of the subject"
+      },
+      {
+       "id": "f",
+       "text": "unusual methods"
+      },
+      {
+       "id": "g",
+       "text": "honesty"
+      },
+      {
+       "id": "h",
+       "text": "enthusiasm"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 1 says: '...never accepted second-best work...' (C: high expectations).",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cam-l4-02-2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 2. What did the speaker admire most about the teacher?",
+     "options": [
+      {
+       "id": "a",
+       "text": "patience"
+      },
+      {
+       "id": "b",
+       "text": "humour"
+      },
+      {
+       "id": "c",
+       "text": "high expectations"
+      },
+      {
+       "id": "d",
+       "text": "kindness outside lessons"
+      },
+      {
+       "id": "e",
+       "text": "knowledge of the subject"
+      },
+      {
+       "id": "f",
+       "text": "unusual methods"
+      },
+      {
+       "id": "g",
+       "text": "honesty"
+      },
+      {
+       "id": "h",
+       "text": "enthusiasm"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "f"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 2 says: '...making every lesson feel like a game...' (F: unusual methods).",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l4-02-3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 3. What did the speaker admire most about the teacher?",
+     "options": [
+      {
+       "id": "a",
+       "text": "patience"
+      },
+      {
+       "id": "b",
+       "text": "humour"
+      },
+      {
+       "id": "c",
+       "text": "high expectations"
+      },
+      {
+       "id": "d",
+       "text": "kindness outside lessons"
+      },
+      {
+       "id": "e",
+       "text": "knowledge of the subject"
+      },
+      {
+       "id": "f",
+       "text": "unusual methods"
+      },
+      {
+       "id": "g",
+       "text": "honesty"
+      },
+      {
+       "id": "h",
+       "text": "enthusiasm"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "b"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 3 says: '...make a joke out of anything...' (B: humour).",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l4-02-4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 4. What did the speaker admire most about the teacher?",
+     "options": [
+      {
+       "id": "a",
+       "text": "patience"
+      },
+      {
+       "id": "b",
+       "text": "humour"
+      },
+      {
+       "id": "c",
+       "text": "high expectations"
+      },
+      {
+       "id": "d",
+       "text": "kindness outside lessons"
+      },
+      {
+       "id": "e",
+       "text": "knowledge of the subject"
+      },
+      {
+       "id": "f",
+       "text": "unusual methods"
+      },
+      {
+       "id": "g",
+       "text": "honesty"
+      },
+      {
+       "id": "h",
+       "text": "enthusiasm"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "g"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 4 says: '...told me the truth about my writing...' (G: honesty).",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l4-02-5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task one, Speaker 5. What did the speaker admire most about the teacher?",
+     "options": [
+      {
+       "id": "a",
+       "text": "patience"
+      },
+      {
+       "id": "b",
+       "text": "humour"
+      },
+      {
+       "id": "c",
+       "text": "high expectations"
+      },
+      {
+       "id": "d",
+       "text": "kindness outside lessons"
+      },
+      {
+       "id": "e",
+       "text": "knowledge of the subject"
+      },
+      {
+       "id": "f",
+       "text": "unusual methods"
+      },
+      {
+       "id": "g",
+       "text": "honesty"
+      },
+      {
+       "id": "h",
+       "text": "enthusiasm"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 5 says: '...never lost patience...' (A: patience).",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "cam-l4-02-6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 1. How did the teacher influence the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "chose a career"
+      },
+      {
+       "id": "b",
+       "text": "took up a sport"
+      },
+      {
+       "id": "c",
+       "text": "began to enjoy a disliked subject"
+      },
+      {
+       "id": "d",
+       "text": "learnt to accept criticism"
+      },
+      {
+       "id": "e",
+       "text": "joined a club"
+      },
+      {
+       "id": "f",
+       "text": "stopped being shy"
+      },
+      {
+       "id": "g",
+       "text": "moved abroad"
+      },
+      {
+       "id": "h",
+       "text": "changed an attitude to failure"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "d"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 1 says: '...read criticism as help rather than an attack...' (D: learnt to accept criticism).",
+     "evidenceLines": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "cam-l4-02-7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 2. How did the teacher influence the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "chose a career"
+      },
+      {
+       "id": "b",
+       "text": "took up a sport"
+      },
+      {
+       "id": "c",
+       "text": "began to enjoy a disliked subject"
+      },
+      {
+       "id": "d",
+       "text": "learnt to accept criticism"
+      },
+      {
+       "id": "e",
+       "text": "joined a club"
+      },
+      {
+       "id": "f",
+       "text": "stopped being shy"
+      },
+      {
+       "id": "g",
+       "text": "moved abroad"
+      },
+      {
+       "id": "h",
+       "text": "changed an attitude to failure"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "f"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 2 says: '...I was a terribly shy child...' (F: stopped being shy).",
+     "evidenceLines": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "cam-l4-02-8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 3. How did the teacher influence the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "chose a career"
+      },
+      {
+       "id": "b",
+       "text": "took up a sport"
+      },
+      {
+       "id": "c",
+       "text": "began to enjoy a disliked subject"
+      },
+      {
+       "id": "d",
+       "text": "learnt to accept criticism"
+      },
+      {
+       "id": "e",
+       "text": "joined a club"
+      },
+      {
+       "id": "f",
+       "text": "stopped being shy"
+      },
+      {
+       "id": "g",
+       "text": "moved abroad"
+      },
+      {
+       "id": "h",
+       "text": "changed an attitude to failure"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "c"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 3 says: '...started to look forward to them...' (C: began to enjoy a disliked subject).",
+     "evidenceLines": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "cam-l4-02-9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 4. How did the teacher influence the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "chose a career"
+      },
+      {
+       "id": "b",
+       "text": "took up a sport"
+      },
+      {
+       "id": "c",
+       "text": "began to enjoy a disliked subject"
+      },
+      {
+       "id": "d",
+       "text": "learnt to accept criticism"
+      },
+      {
+       "id": "e",
+       "text": "joined a club"
+      },
+      {
+       "id": "f",
+       "text": "stopped being shy"
+      },
+      {
+       "id": "g",
+       "text": "moved abroad"
+      },
+      {
+       "id": "h",
+       "text": "changed an attitude to failure"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "a"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 4 says: '...I went on to study journalism...' (A: chose a career).",
+     "evidenceLines": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": "cam-l4-02-10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Task two, Speaker 5. How did the teacher influence the speaker?",
+     "options": [
+      {
+       "id": "a",
+       "text": "chose a career"
+      },
+      {
+       "id": "b",
+       "text": "took up a sport"
+      },
+      {
+       "id": "c",
+       "text": "began to enjoy a disliked subject"
+      },
+      {
+       "id": "d",
+       "text": "learnt to accept criticism"
+      },
+      {
+       "id": "e",
+       "text": "joined a club"
+      },
+      {
+       "id": "f",
+       "text": "stopped being shy"
+      },
+      {
+       "id": "g",
+       "text": "moved abroad"
+      },
+      {
+       "id": "h",
+       "text": "changed an attitude to failure"
+      }
+     ],
+     "selectCount": 1,
+     "key": {
+      "correct": [
+       "h"
+      ],
+      "slots": []
+     },
+     "explanation": "Speaker 5 says: '...changed my whole attitude...' (H: changed an attitude to failure).",
+     "evidenceLines": [
+      4,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": []
+}

@@ -1,0 +1,459 @@
+{
+ "sets": [
+  {
+   "id": "cam-oc-01",
+   "skill": "reading",
+   "title": "Learning on the move",
+   "topic": "cambridge_open_cloze",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "while",
+        "as",
+        "when"
+       ]
+      ]
+     },
+     "explanation": "A conjunction of time: they listen while they travel.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "as",
+        "since",
+        "because",
+        "for"
+       ]
+      ]
+     },
+     "explanation": "A reason: the journey would be wasted otherwise.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "more"
+       ]
+      ]
+     },
+     "explanation": "Comparative of 'effective': far more effective than.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "if",
+        "though",
+        "when"
+       ]
+      ]
+     },
+     "explanation": "'Even if' (or 'even though', 'even when') you have only ten minutes.",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "as",
+        "since",
+        "because",
+        "for"
+       ]
+      ]
+     },
+     "explanation": "A reason: repeating aloud is the best way to remember.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "all"
+       ]
+      ]
+     },
+     "explanation": "'Not all the apps' means that some are good and some are not.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "too",
+        "so"
+       ]
+      ]
+     },
+     "explanation": "'Too high' (or 'so high') describes targets that are higher than is sensible.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8 in the text 'Learning on the move'",
+     "key": {
+      "slots": [
+       [
+        "as",
+        "once",
+        "when"
+       ]
+      ]
+     },
+     "explanation": "'As you gain confidence' describes something that happens gradually.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "Learning on the move\n\nMany people now listen to language courses (1) _____ they travel to work. This is a sensible use of time, (2) _____ the journey might otherwise be wasted. Experts say that short, regular sessions are far (3) _____ effective than a single long one at the weekend. Even (4) _____ you have time to listen for only ten minutes a day, you will still make progress, provided that you practise regularly. It also helps to repeat phrases aloud, (5) _____ that is the best way to remember them. Not (6) _____ the apps on the market are of good quality, though, so it is worth reading reviews before you pay for one. Some learners lose interest after a few weeks because they have set themselves targets that are (7) _____ high. A better plan is to start small and, (8) _____ you gain confidence, to increase the amount you do."
+  },
+  {
+   "id": "cam-oc-02",
+   "skill": "reading",
+   "title": "The night shift",
+   "topic": "cambridge_open_cloze",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "on",
+        "upon"
+       ]
+      ]
+     },
+     "explanation": "'Depend on' is the fixed phrase.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "because",
+        "as",
+        "since"
+       ]
+      ]
+     },
+     "explanation": "A reason: bodies are designed to sleep in the dark.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "to"
+       ]
+      ]
+     },
+     "explanation": "'More likely to develop' is the structure.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "while",
+        "whereas",
+        "and",
+        "but"
+       ]
+      ]
+     },
+     "explanation": "Joins what two kinds of firm have done.",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "despite"
+       ]
+      ]
+     },
+     "explanation": "'Despite these measures' shows a contrast.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "whether",
+        "if"
+       ]
+      ]
+     },
+     "explanation": "'Find out whether' introduces an indirect question.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "if",
+        "whether"
+       ]
+      ]
+     },
+     "explanation": "'Ask if the company allows' is an indirect question.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8 in the text 'The night shift'",
+     "key": {
+      "slots": [
+       [
+        "want",
+        "wish",
+        "need",
+        "have",
+        "like"
+       ]
+      ]
+     },
+     "explanation": "'If you want to' (or 'wish to', 'need to', 'have to') completes the clause.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "The night shift\n\nWorking at night is becoming more common, and not only in hospitals and factories. Supermarkets, call centres and delivery companies all depend (1) _____ staff who are willing to work through the night. Most people find it hard to adjust, (2) _____ their bodies are designed to sleep in the dark. Doctors warn that those who work nights for many years are more likely (3) _____ develop health problems than people who work during the day. Some firms have tried to reduce the risk by giving employees longer breaks, (4) _____ others have introduced bright lighting in the workplace to keep staff awake. (5) _____ these measures, many night workers still complain of tiredness. If you are considering such a job, it is important to find out (6) _____ the pay is high enough to make up for the effect on your life. It may also be worth asking (7) _____ the company allows you to change back to day shifts if you (8) _____ to."
+  },
+  {
+   "id": "cam-oc-03",
+   "skill": "reading",
+   "title": "A walk through the city",
+   "topic": "cambridge_open_cloze",
+   "level": "B2",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and think of the word which best fits each gap. Use only one word in each gap.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 1 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "the"
+       ]
+      ]
+     },
+     "explanation": "'One of the most popular' is the superlative structure.",
+     "slotLabels": [
+      "Gap 1"
+     ]
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 2 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "on"
+       ]
+      ]
+     },
+     "explanation": "'On foot' is the fixed phrase.",
+     "slotLabels": [
+      "Gap 2"
+     ]
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 3 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "who"
+       ]
+      ]
+     },
+     "explanation": "A relative pronoun for people: the guides, who are usually residents.",
+     "slotLabels": [
+      "Gap 3"
+     ]
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 4 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "had"
+       ]
+      ]
+     },
+     "explanation": "'Had once lived' (past perfect), because it happened before the tour.",
+     "slotLabels": [
+      "Gap 4"
+     ]
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 5 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "although",
+        "though",
+        "but"
+       ]
+      ]
+     },
+     "explanation": "A contrast: no need to book, although the tours are popular.",
+     "slotLabels": [
+      "Gap 5"
+     ]
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 6 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "ever",
+        "already"
+       ]
+      ]
+     },
+     "explanation": "'People who have ever (or already) taken part in one'.",
+     "slotLabels": [
+      "Gap 6"
+     ]
+    },
+    {
+     "id": "q7",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 7 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "never",
+        "not"
+       ]
+      ]
+     },
+     "explanation": "'I had never known': the visitor learnt it only then.",
+     "slotLabels": [
+      "Gap 7"
+     ]
+    },
+    {
+     "id": "q8",
+     "engine": "FILL_BLANKS",
+     "prompt": "Gap 8 in the text 'A walk through the city'",
+     "key": {
+      "slots": [
+       [
+        "surprising"
+       ]
+      ]
+     },
+     "explanation": "'It is hardly surprising that' is the fixed phrase.",
+     "slotLabels": [
+      "Gap 8"
+     ]
+    }
+   ],
+   "passage": "A walk through the city\n\nGuided walking tours have become one of (1) _____ most popular activities for visitors to the city. Instead of looking at buildings from the window of a bus, tourists can now explore the streets (2) _____ foot with a local guide. The guides, (3) _____ are usually residents with a deep knowledge of the area, tell stories that you would never find in a guidebook. One tour even takes visitors to places where famous writers (4) _____ once lived and worked. Tickets are inexpensive, and there is no need to book in advance, (5) _____ the tours are very popular at weekends. People who have (6) _____ taken part in one often say that it changed the way they saw the city. 'I had walked past that bridge hundreds of times,' said one visitor, 'but I had (7) _____ known that it was built by prisoners.' It is hardly (8) _____ that the number of tours is growing every year."
+  }
+ ]
+}

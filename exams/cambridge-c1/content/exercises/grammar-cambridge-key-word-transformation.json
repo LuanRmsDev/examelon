@@ -1,0 +1,344 @@
+{
+ "sets": [
+  {
+   "id": "cam-kwt-01",
+   "skill": "grammar",
+   "title": "Key word transformation 1",
+   "topic": "cambridge_key_word_transformation",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "I'm sure she did not realise how late it was.\n\nKEY WORD: MUST\n\nShe ___ how late it was.",
+     "key": {
+      "slots": [
+       [
+        "must not have realised",
+        "must not have realized",
+        "mustn't have realised",
+        "mustn't have realized"
+       ]
+      ]
+     },
+     "explanation": "'Must not have' + past participle expresses a strong belief about the past."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The play only became interesting after the interval.\n\nKEY WORD: UNTIL\n\nThe play ___ the interval.",
+     "key": {
+      "slots": [
+       [
+        "did not become interesting until",
+        "didn't become interesting until",
+        "did not get interesting until",
+        "didn't get interesting until",
+        "was not interesting until",
+        "wasn't interesting until"
+       ]
+      ]
+     },
+     "explanation": "'Not ... until' expresses that something started only at that point."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "I regret not accepting the job offer.\n\nKEY WORD: WISH\n\nI ___ the job offer.",
+     "key": {
+      "slots": [
+       [
+        "wish i had accepted",
+        "wish i'd accepted",
+        "wish i had taken",
+        "wish i'd taken",
+        "wish i hadn't turned down",
+        "wish i had not turned down",
+        "wish i hadn't refused",
+        "wish i had not refused",
+        "wish i hadn't rejected",
+        "wish i had not rejected",
+        "wish i hadn't declined",
+        "wish i had not declined"
+       ]
+      ]
+     },
+     "explanation": "'Wish' + past perfect expresses regret about the past."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The company has not yet decided who to appoint.\n\nKEY WORD: DECISION\n\nThe company ___ yet about who to appoint.",
+     "key": {
+      "slots": [
+       [
+        "has not made a decision",
+        "hasn't made a decision",
+        "has made no decision",
+        "has not made any decision",
+        "hasn't made any decision",
+        "has not reached a decision",
+        "hasn't reached a decision",
+        "has not taken a decision",
+        "hasn't taken a decision",
+        "has not come to a decision",
+        "hasn't come to a decision"
+       ]
+      ]
+     },
+     "explanation": "'Make a decision' is the collocation."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Everyone was surprised that the film won an award.\n\nKEY WORD: CAME\n\nIt ___ to everyone that the film won an award.",
+     "key": {
+      "slots": [
+       [
+        "came as a surprise",
+        "came as a complete surprise",
+        "came as a big surprise",
+        "came as a great surprise",
+        "came as a real surprise",
+        "came as quite a surprise",
+        "came as a shock"
+       ]
+      ]
+     },
+     "explanation": "'Come as a surprise' is the fixed phrase."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "I find the noise from the street very annoying.\n\nKEY WORD: USED\n\nI can't ___ the noise from the street.",
+     "key": {
+      "slots": [
+       [
+        "get used to",
+        "become used to",
+        "grow used to"
+       ]
+      ]
+     },
+     "explanation": "'Get used to' + noun means to become accustomed to."
+    }
+   ]
+  },
+  {
+   "id": "cam-kwt-02",
+   "skill": "grammar",
+   "title": "Key word transformation 2",
+   "topic": "cambridge_key_word_transformation",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "If his friends hadn't persuaded him, he wouldn't have joined the club.\n\nKEY WORD: BEEN\n\nHad ___ his friends' persuasion, he wouldn't have joined the club.",
+     "key": {
+      "slots": [
+       [
+        "it not been for"
+       ]
+      ]
+     },
+     "explanation": "'Had it not been for' is the inverted third conditional."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "The manager said that the meeting would be postponed.\n\nKEY WORD: OFF\n\nThe manager said that the meeting ___.",
+     "key": {
+      "slots": [
+       [
+        "would be put off",
+        "was to be put off",
+        "was going to be put off"
+       ]
+      ]
+     },
+     "explanation": "'Put off' is the phrasal verb for postpone."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "I did not expect the exam to be so difficult.\n\nKEY WORD: THAN\n\nThe exam was ___ I had expected.",
+     "key": {
+      "slots": [
+       [
+        "more difficult than",
+        "harder than",
+        "much harder than",
+        "far harder than",
+        "much more difficult than",
+        "far more difficult than",
+        "a lot harder than",
+        "a lot more difficult than"
+       ]
+      ]
+     },
+     "explanation": "A comparative followed by 'than'."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "She continued working in spite of feeling exhausted.\n\nKEY WORD: EVEN\n\nShe continued working ___ exhausted.",
+     "key": {
+      "slots": [
+       [
+        "even though she was",
+        "even though she felt",
+        "even though she was feeling"
+       ]
+      ]
+     },
+     "explanation": "'Even though' + a clause replaces 'in spite of' + -ing."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "I would prefer not to discuss the matter now.\n\nKEY WORD: RATHER\n\nI ___ discuss the matter now.",
+     "key": {
+      "slots": [
+       [
+        "would rather not",
+        "would much rather not",
+        "would far rather not",
+        "'d rather not",
+        "d rather not"
+       ]
+      ]
+     },
+     "explanation": "'Would rather' + bare infinitive expresses preference."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "There is a strong possibility that prices will rise.\n\nKEY WORD: LIKELY\n\nPrices ___ rise.",
+     "key": {
+      "slots": [
+       [
+        "are very likely to",
+        "are highly likely to",
+        "are extremely likely to",
+        "are quite likely to",
+        "are likely to"
+       ]
+      ]
+     },
+     "explanation": "'Be likely to' + infinitive."
+    }
+   ]
+  },
+  {
+   "id": "cam-kwt-03",
+   "skill": "grammar",
+   "title": "Key word transformation 3",
+   "topic": "cambridge_key_word_transformation",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "I only learnt that the office was closed when I got there.\n\nKEY WORD: FIND\n\nI did not ___ the office was closed until I got there.",
+     "key": {
+      "slots": [
+       [
+        "find out",
+        "find out that"
+       ]
+      ]
+     },
+     "explanation": "'Find out' means to learn a fact."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "People say that Tom designed the building himself.\n\nKEY WORD: SAID\n\nTom ___ designed the building himself.",
+     "key": {
+      "slots": [
+       [
+        "is said to have"
+       ]
+      ]
+     },
+     "explanation": "'Is said to have' + past participle reports a belief about the past."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "I would like you to hand in the form by Friday.\n\nKEY WORD: HANDED\n\nI would like the form ___ by Friday.",
+     "key": {
+      "slots": [
+       [
+        "to be handed in"
+       ]
+      ]
+     },
+     "explanation": "A passive infinitive after 'would like'."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "They did not allow anyone to take photographs.\n\nKEY WORD: PERMITTED\n\nNobody ___ take photographs.",
+     "key": {
+      "slots": [
+       [
+        "was permitted to"
+       ]
+      ]
+     },
+     "explanation": "Passive: 'was permitted to'."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The result was much better than we had hoped.\n\nKEY WORD: FAR\n\nThe result ___ our hopes.",
+     "key": {
+      "slots": [
+       [
+        "far exceeded",
+        "far surpassed",
+        "went far beyond",
+        "was far better than",
+        "was far beyond"
+       ]
+      ]
+     },
+     "explanation": "'Far exceeded' means was much greater than."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "'I'm sorry I didn't reply sooner,' he said.\n\nKEY WORD: SORRY\n\nHe said he was ___ replied sooner.",
+     "key": {
+      "slots": [
+       [
+        "sorry he hadn't",
+        "sorry he had not",
+        "sorry that he hadn't",
+        "sorry that he had not",
+        "sorry for not having",
+        "sorry not to have",
+        "sorry about not having"
+       ]
+      ]
+     },
+     "explanation": "Reported speech: 'was sorry' + past perfect for the earlier action."
+    }
+   ]
+  }
+ ]
+}

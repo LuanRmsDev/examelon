@@ -1,6 +1,6 @@
 # Cambridge C1 Advanced
 
-Code `cambridge_c1_advanced`. Status: **planned 2026-12-16; slice 1 built (profile and score conversion in `shared/`).** The mock definition, the new item types and the content do not exist yet. Official sources: Cambridge's C1 Advanced format page and "Understanding the Statement of Results, C1 Advanced" (2026); `docs/02-exams-reference.md` lists them.
+Code `cambridge_c1_advanced`. Status: **first version built 2026-12-16** (profile, score conversion, mock definition, content). It passes the content gates; it needs its content loaded in production before it is offered, and a person must review every answer key first (the content is new and was checked only by software and a second reading). Official sources: Cambridge's C1 Advanced format page and "Understanding the Statement of Results, C1 Advanced" (2026); `docs/02-exams-reference.md` lists them.
 
 ## The real exam, as modelled
 
@@ -25,18 +25,51 @@ Part 4 of the first paper is marked 0 to 2 per question; the others are one mark
 
 ## Where each part's questions come from
 
-Not decided yet; it is slice 3 and 4 of the plan below. Everything is to be written for this exam and tagged `cambridge_c1_advanced`; nothing is shared with another exam.
+Defined in `server/domain/.../mock/cambridge/CambridgeC1Mock.kt` (`sources`). All of it is written for this exam and tagged `cambridge_c1_advanced`; nothing is shared with another exam. Every part draws one set (or recording) from its pool; the level of a part is fixed, as in the IELTS folder: the first part of each paper is B1 (so a weak learner can be placed below B2), the middle parts B2 and the long reading and the interview C1.
 
-## Plan
+| Part | Source | Content |
+| --- | --- | --- |
+| Reading 1 Multiple-choice cloze | reading sets, topic `cambridge_multiple_choice_cloze`, level B1 | `content/exercises/reading-cambridge-multiple-choice-cloze.json`: 3 texts of 8 gaps |
+| Reading 2 Open cloze | reading sets, topic `cambridge_open_cloze`, B2 | `reading-cambridge-open-cloze.json`: 3 texts of 8 gaps (fill-blanks, accepted variants) |
+| Reading 3 Word formation | reading sets, topic `cambridge_word_formation`, B2 | `reading-cambridge-word-formation.json`: 3 texts of 8 gaps |
+| Reading 4 Key word transformation | **grammar** sets, topic `cambridge_key_word_transformation`, C1 | `grammar-cambridge-key-word-transformation.json`: 3 sets of 6 (no passage, so they are grammar sets) |
+| Reading 5 Multiple-choice text | reading sets, topic `cambridge_multiple_choice_text`, C1 | `reading-cambridge-multiple-choice-text.json`: 2 texts of about 450 words, 6 questions each |
+| Reading 6 Cross-text matching | reading sets, topic `cambridge_cross_text_matching`, C1 | `reading-cambridge-cross-text-matching.json`: 2 sets of four short opinions, 4 questions each |
+| Reading 7 Gapped text | reading sets, topic `cambridge_gapped_text`, C1 | `reading-cambridge-gapped-text.json`: 2 texts with 6 gaps and 7 sentences |
+| Reading 8 Multiple matching | reading sets, topic `cambridge_multiple_matching`, B2 | `reading-cambridge-multiple-matching.json`: 2 sets of four sections, 10 statements each |
+| Writing 1 Essay | writing sets, topic `cambridge_essay` | `writing-cambridge-essay.json`: 3 essay questions with a model answer each |
+| Writing 2 | writing sets, topic `cambridge_part_two` | `writing-cambridge-part-two.json`: an article, a report and a review, with a model answer each |
+| Listening 1 to 4 | recordings of task types `cambridge_extracts`, `cambridge_sentence_completion`, `cambridge_interview`, `cambridge_listening_matching` (the task type allows no digits) | `content/listening/listening.json`: two recordings per part (ids `cam-lN-01`, `-02`) |
+| Speaking | the shared interview prompts (`speak_interview`) | shared `content/speaking`; nothing specific to this exam yet |
 
-1. **Profile and score conversion** (built): `shared/.../exam/cambridge/`, with tests.
-2. **Engine gaps.** Recordings that play twice (the profile says 2; check the audio player and the server rule support it). Item types for key word transformation and word formation, with one quality gate shared by import and editor, and an admin screen for them (`docs/engineering/new-feature-checklist.md`, section 2). Open cloze probably fits the existing fill-blanks engine; gapped text and multiple matching probably fit ordering and matching.
-3. **Mock definition** in `server/domain/.../mock/cambridge/`, registered in `MOCK_EXAMS` in `Application.kt` and in `AppNavigation.kt`.
-4. **Content**, as drafts for the owner's review: about three per part to start (as IELTS did), growing after.
-5. **Checklist**: OpenAPI and `security-review.md` rows if there is a new route or table, the flow rules in a real browser (Next only after an answer, the menu says "Exams"), and what the owner must do after the merge.
+(Paths are relative to this folder.)
 
-## Known gaps against the real exam (planned)
+How the format was mapped onto the engines we have: gaps are `FILL_BLANKS` items with one gap each and every accepted spelling listed; the multiple-choice parts are `MULTIPLE_CHOICE`; Part 7 and Part 8 are one multiple-choice item per gap or statement (each repeats the same lettered options), so that the item count equals the real exam's question count.
 
-- Speaking will be eight interview-style questions marked by software; the real test is paired, with pictures and two examiners. A long turn on pictures needs images in exercises, and the collaborative task needs an AI partner.
-- Writing is marked by the rules-based scorer, not an examiner.
+## Plan and what is done
+
+1. **Profile and score conversion** (done): `shared/.../exam/cambridge/`, with tests.
+2. **Engine gaps** (done, and smaller than planned): no new item types were needed, because `FILL_BLANKS` with accepted variants covers open cloze, word formation and key word transformation. What was missing was **recordings that play twice**: the mock client treated every recording as play-once. It now counts plays per recording and lets a section's rule (`audioPlays`) decide (`feature/mocktest`).
+3. **Mock definition** (done): `server/domain/.../mock/cambridge/CambridgeC1Mock.kt`, listed in `MOCK_EXAMS` in `Application.kt` and in `composeApp/.../navigation/AppNavigation.kt`. The result adds a `grade` to `MockScore` ("Grade B", "Level B2", "Below B2") and leaves `cefr` empty under 160.
+4. **Content** (done, small): see the table. A test (`CambridgeC1MockTest`) builds a whole test from these files.
+5. **Still to do:** review of every key by a person; load the content (below); grow the pools.
+
+## Known gaps against the real exam
+
+- **The pool is small.** Three sets per part for the first four parts and two for the rest, and two recordings per listening part: a learner sees repeats by the third or fourth test. Each part needs five to ten more.
+- **Key word transformation is marked right or wrong.** The real exam gives two marks, one for each half of the answer. Here an answer is correct when it matches one of the accepted answers listed for the item.
+- **Gapped text and multiple matching are lists of single questions.** Each question repeats the lettered options.
+- **Texts and recordings are shorter than the real ones.** The multiple-choice reading texts run about 450 words (the real ones 550 to 700); the listening scripts run 1 to 3 minutes (the real ones up to about 3.5 for the monologue and interview) and have two voices at most; Part 4 has five speakers but only two voices are available, so voices repeat.
+- **Writing Part 2** gives one task, not a choice of three, and is marked by the rules-based scorer, not an examiner.
+- **Speaking is not the real structure.** It is eight interview-style questions recorded and marked by software; the real test is paired, with pictures and two examiners. A long turn on pictures needs images in exercises, and the collaborative task needs an AI partner.
+- **Use of English counts as Reading.** One estimate (the paper's) feeds both components unless the test measures them apart, so Reading counts twice in the overall, as the two components do in the real average.
 - As in every Examelon mock test, the learner cannot go back inside a section.
+- Generated voices, not reviewed by a person.
+
+## Content: loading and rebuilding
+
+The texts, recordings and tasks were written for Examelon (our own work, no text from a real exam).
+
+- Exercises (reading, grammar, writing): dashboard import or the import token (`docs/engineering/operations.md`), status `published`; locally `./gradlew :server:loadContent -Pexercises=<absolute folder>` (the folder `exams/cambridge-c1/content/exercises`).
+- Listening: `tools/listening/build_kokoro_audio.py exams/cambridge-c1/content/listening OUT_DIR`, then `tools/listening/import.sh OUT_DIR published`. Listen before publishing.
+- `./gradlew :server:test` runs the quality gates over this folder, and `CambridgeC1MockTest` builds a whole test from these files.

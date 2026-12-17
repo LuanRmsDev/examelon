@@ -1,0 +1,380 @@
+{
+ "sets": [
+  {
+   "id": "cam-mct-01",
+   "skill": "reading",
+   "title": "The night train returns",
+   "topic": "cambridge_multiple_choice_text",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and choose the answer (A, B, C or D) which you think fits best according to the text.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is suggested about the night train in the first paragraph?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was more expensive than flying."
+      },
+      {
+       "id": "b",
+       "text": "It was regarded as belonging to the past."
+      },
+      {
+       "id": "c",
+       "text": "Few people had ever used it."
+      },
+      {
+       "id": "d",
+       "text": "It was widely used for business travel."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "By 2010 it 'seemed to be a relic'."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Elke Brandt say about the first train?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was fully booked because the tickets were cheap."
+      },
+      {
+       "id": "b",
+       "text": "The company had planned for even greater demand."
+      },
+      {
+       "id": "c",
+       "text": "Demand was much greater than the company had expected."
+      },
+      {
+       "id": "d",
+       "text": "Most of its passengers were railway enthusiasts."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She says they expected curiosity 'but not demand on that scale'."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Brandt say about government policy?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It was the main reason for the revival."
+      },
+      {
+       "id": "b",
+       "text": "It followed what passengers already wanted."
+      },
+      {
+       "id": "c",
+       "text": "It should have gone much further."
+      },
+      {
+       "id": "d",
+       "text": "It has made night trains cheaper than flying."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "'Politicians followed the passengers. They did not lead them.'"
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does a night train carry fewer passengers than a day train of the same length?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Its carriages are older."
+      },
+      {
+       "id": "b",
+       "text": "It stops at fewer stations."
+      },
+      {
+       "id": "c",
+       "text": "Beds need more room than seats."
+      },
+      {
+       "id": "d",
+       "text": "Passengers bring more luggage."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "'Beds take up far more space than seats.'"
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Brandt think about ticket prices?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They will soon be lower than air fares."
+      },
+      {
+       "id": "b",
+       "text": "They are unlikely to fall in the near future."
+      },
+      {
+       "id": "c",
+       "text": "They have been raised to pay for new carriages."
+      },
+      {
+       "id": "d",
+       "text": "They should depend on how far people travel."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Prices 'will have to stay high for the foreseeable future'."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Brandt's attitude to the future of night trains?",
+     "options": [
+      {
+       "id": "a",
+       "text": "She is worried that manufacturers will refuse to build new carriages."
+      },
+      {
+       "id": "b",
+       "text": "She expects demand to fall in time."
+      },
+      {
+       "id": "c",
+       "text": "She is confident that the revival will last."
+      },
+      {
+       "id": "d",
+       "text": "She regrets that the service was ever closed."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "'Brandt is confident' and she expects people to be surprised that the night train ever went."
+    }
+   ],
+   "passage": "The night train returns\n\nFor most of the last century, the night train was how Europeans travelled long distances. You boarded in the evening, slept as the countryside slid past, and woke up in a different capital. Then cheap flights arrived, and one route after another was closed. By 2010 the night train seemed to be a relic, kept alive only by enthusiasts who liked its slow, old-fashioned charm.\n\nYet in the past few years the picture has changed. A small Austrian company, working with partners in four countries, has relaunched services between cities that had not been linked by rail at night for a decade. The first train was fully booked within an hour. 'We had expected curiosity,' says the director, Elke Brandt, 'but not demand on that scale. People simply wanted an alternative to flying and had not been given one.'\n\nThe main reason for the revival is concern about the environment. A passenger on a train produces a small fraction of the carbon that the same journey by air would cause, and many travellers, especially younger ones, are now willing to take the slower option. Governments have helped by cutting the charges that railways pay for using the tracks at night. Even so, Brandt insists that it was not policy that made the difference. 'Politicians followed the passengers,' she says. 'They did not lead them.'\n\nRunning night trains remains expensive. Many of the carriages are more than forty years old, so they break down more often than modern stock. Beds take up far more space than seats, which means a night train carries fewer people than a day train of the same length. Brandt admits that ticket prices will have to stay high for the foreseeable future. 'We are not going to compete with budget airlines on price,' she says. 'We are offering something different: you arrive in the middle of the city, rested, without having queued at a security check.'\n\nThe company's next challenge is to persuade manufacturers to build new sleeping cars, which has not been done on a large scale for decades. Several firms have shown interest, but orders will not be placed until the operators can prove that demand is lasting. Brandt is confident. 'Ask me in five years,' she says, 'and I think you will find that people are no longer surprised that the night train came back. They will be surprised that it ever went.'"
+  },
+  {
+   "id": "cam-mct-02",
+   "skill": "reading",
+   "title": "The sound of the city",
+   "topic": "cambridge_multiple_choice_text",
+   "level": "C1",
+   "exams": [
+    "cambridge_c1_advanced"
+   ],
+   "instructions": "Read the text and choose the answer (A, B, C or D) which you think fits best according to the text.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Why does the writer mention Juvenal?",
+     "options": [
+      {
+       "id": "a",
+       "text": "To show that noise in cities is a recent problem."
+      },
+      {
+       "id": "b",
+       "text": "To show that noise has long been part of city life."
+      },
+      {
+       "id": "c",
+       "text": "To suggest that noise used to be worse in the past."
+      },
+      {
+       "id": "d",
+       "text": "To explain why poets disliked cities."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Cities 'have never been quiet'; Juvenal's complaint is an ancient example."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What does Hale say about her earlier career?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It taught her how to control everyday noise."
+      },
+      {
+       "id": "b",
+       "text": "It left her unprepared for studying street noise."
+      },
+      {
+       "id": "c",
+       "text": "It made her interested in people's heart rates."
+      },
+      {
+       "id": "d",
+       "text": "It was harder than her present work."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "She 'knew little about everyday noise' and in a street 'you control nothing'."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What did the volunteers' monitors suggest about noise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The loudest sounds disturbed people most."
+      },
+      {
+       "id": "b",
+       "text": "Sounds that came without warning disturbed people most."
+      },
+      {
+       "id": "c",
+       "text": "Mechanical sounds were worse than natural ones."
+      },
+      {
+       "id": "d",
+       "text": "Noise at night raised heart rates more than noise by day."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "People were most disturbed by sounds 'they could not predict'."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What is Hale's view of the older advice to city planners?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It concentrated too much on volume."
+      },
+      {
+       "id": "b",
+       "text": "It paid too little attention to motorways."
+      },
+      {
+       "id": "c",
+       "text": "It was based on poor measurements."
+      },
+      {
+       "id": "d",
+       "text": "It ignored the effect of night flights."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The aim 'was simply to reduce volume' and she thinks this 'is too limited'."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What criticism of the new projects is mentioned?",
+     "options": [
+      {
+       "id": "a",
+       "text": "They cost more than traditional noise barriers."
+      },
+      {
+       "id": "b",
+       "text": "They are not based on research."
+      },
+      {
+       "id": "c",
+       "text": "They mainly help wealthier districts."
+      },
+      {
+       "id": "d",
+       "text": "They make noisy areas noisier."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Such projects 'tend to be carried out in wealthier districts'."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "What do early results of Hale's classroom project suggest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Speech in the corridor does not affect concentration."
+      },
+      {
+       "id": "b",
+       "text": "A steady background hum is less harmful than speech."
+      },
+      {
+       "id": "c",
+       "text": "Schools should be built without corridors."
+      },
+      {
+       "id": "d",
+       "text": "Teachers should keep their rooms silent."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "A steady hum is 'far less harmful than speech from the corridor'."
+    }
+   ],
+   "passage": "The sound of the city\n\nCities have never been quiet. In ancient Rome, the poet Juvenal complained that sleep was impossible because of the carts that rumbled through the streets at night. What has changed is not the existence of noise but its character: the sounds of a modern city are constant, low and mechanical, and our bodies react to them in ways that scientists have only recently begun to measure.\n\nDr Imogen Hale, an acoustic researcher, has spent six years recording sounds in twelve cities. She began her career designing concert halls, and she admits that she knew little about everyday noise. 'In a concert hall you control everything,' she says. 'In a street you control nothing, and that is what makes it so interesting.' Her team fitted volunteers with small monitors that recorded both the noise around them and their heart rate. The results suggested that people were most disturbed not by the loudest sounds but by those they could not predict, such as a car alarm or a drill that starts and stops.\n\nThat finding has changed the advice given to city planners. For decades, the aim was simply to reduce volume, by building walls beside motorways or by banning night flights. Hale believes this approach is too limited. 'A fountain can be louder than a road and still make a square feel peaceful,' she explains. 'The question is not how much noise, but what kind, and whether people feel they can escape from it.' Several cities are now testing the idea. One has covered a busy junction with a garden that mixes bird sounds with plants and water; another has asked residents to record places in their district that they find calming, so that those places can be protected.\n\nNot everyone is convinced. Critics point out that such projects tend to be carried out in wealthier districts, while the noisiest areas, close to railways and factories, are home to people with the least influence over planning decisions. Hale accepts the criticism. 'It would be a mistake to think that a fountain can solve a problem which is really about inequality,' she says. 'But understanding what people actually hear gives us a better chance of making the right choices.'\n\nShe is now working on a project to measure how sound affects children's concentration in classrooms. Early results suggest that a steady background hum is far less harmful than speech from the corridor. If this is confirmed, it could change not only how schools are built but also how teachers arrange their rooms."
+  }
+ ]
+}
