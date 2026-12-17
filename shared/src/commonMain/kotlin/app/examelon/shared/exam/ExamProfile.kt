@@ -49,7 +49,10 @@ data class ExamProfile(
                 if (t.itemSeconds < 0 || t.partSeconds < 0 || t.prepSeconds < 0) add("$code ${s.skill} ${t.type}: times cannot be negative")
                 if (t.audioPlays != null && t.audioPlays < 0) add("$code ${s.skill} ${t.type}: audio plays cannot be negative")
                 if (t.writtenSkill != null && t.writtenSkill !in SKILLS) add("$code ${s.skill} ${t.type}: unknown skill ${t.writtenSkill}")
-                if (s.skill == "speaking" && t.speakingTask == null && !t.photo && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
+                if (t.alsoCounts != null && (t.alsoCounts !in SKILLS || t.alsoCounts == s.skill)) add("$code ${s.skill} ${t.type}: alsoCounts must be another skill")
+                if (t.listenFirst && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks play a recording before the answer this way")
+                if (t.listenFirst && (t.photo || t.speakingTask != null)) add("$code ${s.skill} ${t.type}: a recording task takes neither a photo nor prompts")
+                if (s.skill == "speaking" && t.speakingTask == null && !t.photo && !t.listenFirst && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
                 if (t.photo && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks take a photo this way")
             }
         }
@@ -112,6 +115,17 @@ data class ExamTask(
      * practice sets, whose instructions speak of practice ("listen as many times as you like", "check it against the model answer").
      */
     val instructions: String? = null,
+    /**
+     * A second skill this task's score counts toward, besides its section's: an integrated question (PTE Repeat Sentence counts for
+     * Listening and Speaking, Write from Dictation for Listening and Writing). Null: the section's skill only (or [writtenSkill]).
+     */
+    val alsoCounts: String? = null,
+    /**
+     * Speaking: the question is a recording (a lecture, a discussion, a spoken question) taken from the exam's listening recordings
+     * for this task. It plays once, by itself; then [prepSeconds] run and recording starts by itself, at once when [prepSeconds] is 0.
+     * The answer's content is marked against the key points written with the recording.
+     */
+    val listenFirst: Boolean = false,
 ) {
     companion object {
         const val UNLIMITED_PLAYS = 99

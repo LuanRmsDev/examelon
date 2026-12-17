@@ -1,6 +1,6 @@
 # PTE Academic
 
-Code `pte_academic`. Status: **planned 2026-12-17.** This file is the plan; it becomes the exam's notes as each phase lands, as in `det/`. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
+Code `pte_academic`. Status: **planned 2026-12-17; phase 1 (profile and score conversion) done.** This file is the plan; it becomes the exam's notes as each phase lands, as in `det/`. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
 
 Official sources, read on 2026-12-17:
 - *PTE Academic Score Guide, Test Taker*, July 2025 (pearsonpte.com, "Score_Guide (Test Taker) - PTE Academic - July 2025"): item counts, scoring and traits per question type (section 7), the CEFR alignment (page 11) and the IELTS concordance (page 12).
@@ -85,7 +85,7 @@ About two hours (the guide's glossary says at most 2 h 15 min), at a test centre
 
 ### Score conversion
 
-To build in `shared/.../exam/pte/PteAcademic.kt`, with tests.
+Built in `shared/.../exam/pte/PteAcademic.kt`, with tests (`PteAcademicTest`). The two task fields PTE needs, `ExamTask.alsoCounts` and `ExamTask.listenFirst`, are declared and checked by `ExamProfile.problems()`; phase 2 makes the engine honour them.
 
 - **Per skill:** each skill's estimate becomes a score inside the official CEFR band, by its position in the level, as DET and Cambridge do: below A2 10–29, A2 30–42, B1 43–58, B2 59–75, C1 76–84, C2 85–90. Whole points, with a range of ± 3 (ours: Pearson publishes none).
 - **Overall:** the average of the four, rounded (decision 7).
@@ -149,7 +149,7 @@ To start the pool, about three tests' worth of each new type:
 
 ## Phases
 
-1. **Profile and score conversion** (shared), with tests.
+1. **Profile and score conversion** (shared), with tests. **Done 2026-12-17.**
 2. **Engine work:** integrated scoring (`alsoCounts`), speaking questions after a recording, recording that starts when a recording ends, Reorder scored by pairs, the Highlight Incorrect Words engine. Each generic, each with tests.
 3. **Content:** the new types above, with their gates; Kokoro audio built and checked.
 4. **Mock definition** (`PteAcademicMock`), listed in `MOCK_EXAMS` on the server and in the app, with a test that builds a whole test from the files in git.
