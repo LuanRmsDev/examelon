@@ -1,6 +1,8 @@
 
 package app.examelon.navigation
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import app.examelon.core.AppConfig
 import app.examelon.domain.auth.Account
 import app.examelon.domain.billing.NoPurchases
@@ -304,7 +306,7 @@ private fun ComingSoonDialog(name: String, onDismiss: () -> Unit) {
         shape = RoundedCornerShape(16.dp),
         color = c.surface,
     ) {
-        Column(Modifier.padding(Space.s6).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.Start) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(Space.s6).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.s4), horizontalAlignment = Alignment.Start) {
             Text("Coming soon", style = Examelon.type.heading2, color = c.ink)
             Text("$name isn’t ready yet.", style = Examelon.type.body, color = c.inkMuted)
             ExButton("OK", onDismiss)
