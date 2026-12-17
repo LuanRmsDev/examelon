@@ -25,6 +25,7 @@ import app.examelon.server.domain.mock.MockRepository
 import app.examelon.server.domain.mock.MockTestService
 import app.examelon.server.domain.mock.cambridge.CambridgeC1Mock
 import app.examelon.server.domain.mock.det.DetMock
+import app.examelon.server.domain.mock.pte.PteAcademicMock
 import app.examelon.server.domain.mock.ielts.IeltsMock
 import app.examelon.server.domain.mock.toefl.ToeflMock
 import app.examelon.server.domain.mock.toeic.ToeicMock
@@ -250,7 +251,7 @@ fun Application.module(
 }
 
 /** The exams that have a mock test. A new exam is its own definition (`domain/mock/<exam>/`) listed here; exams never refer to each other. */
-private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock, DetMock)
+private val MOCK_EXAMS = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock, DetMock, PteAcademicMock)
 
 /** Only an exam whose result covers A1 to C2 moves the learner's level (`ExamProfile.resultLevels`). */
 private fun countsTowardLevel(exam: String): Boolean = MOCK_EXAMS.firstOrNull { it.profile.code == exam }?.profile?.countsTowardLevel ?: true
