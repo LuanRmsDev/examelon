@@ -7,7 +7,7 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
-import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.SidePanelPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.QuietAction
@@ -57,7 +57,7 @@ fun ReviewContent(state: ReviewState, onIntent: (ReviewIntent) -> Unit, onBack: 
         }
     }
     val c = Examelon.colors
-    FeatureScaffold(title = "Your test", subtitle = "${if (review.kind == "placement") "Placement test" else "Mock test"} · ${dateOf(review.takenAt)}", onBack = onBack, maxWidth = WidePageWidth) {
+    FeatureScaffold(title = "Your test", subtitle = "${if (review.kind == "placement") "Placement test" else "Mock test"} · ${dateOf(review.takenAt)}", onBack = onBack, maxWidth = PageWidth.Wide) {
         // The summary stays on the left of a wide window; the questions run down the right.
         SidePanelPage(side = {
             ExCard(spacing = Space.s2) {

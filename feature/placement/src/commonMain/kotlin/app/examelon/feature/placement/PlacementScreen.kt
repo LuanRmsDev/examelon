@@ -10,8 +10,7 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.FeatureScaffold
-import app.examelon.ui.components.FeatureColumnWidth
-import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LevelBadge
 import app.examelon.ui.components.ListenButton
@@ -134,7 +133,7 @@ fun PlacementContent(
         return
     }
     FeatureScaffold(
-        maxWidth = if (state.step == PlacementStep.PLAYING) WidePageWidth else FeatureColumnWidth,
+        maxWidth = if (state.step == PlacementStep.PLAYING) PageWidth.Wide else PageWidth.Reading,
         title = "Placement test",
         subtitle = if (state.step == PlacementStep.RESULT) "Your estimated level" else null,
         onBack = if (state.step == PlacementStep.RESULT) null else leave,
@@ -265,7 +264,8 @@ private fun Playing(state: PlacementState, onIntent: (PlacementIntent) -> Unit, 
         if (state.isLast) PrimaryButton("Finish the test", { scope.launch { onIntent(PlacementIntent.Submit) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
         else PrimaryButton("Next", { scope.launch { onIntent(PlacementIntent.Next) } }, Modifier.fillMaxWidth(), enabled = state.canContinue)
     }
-    SplitPage(left = left, right = right)
+    // Two columns only beside a passage (SplitPage's rules).
+    SplitPage(left = left, material = itemPart?.set?.passage != null, right = right)
 }
 
 /** Listen to the sentence, then say it back. The sentence is not written here: it is in the review afterwards. */

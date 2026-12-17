@@ -10,10 +10,10 @@ import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
 import app.examelon.ui.components.ExamTag
 import app.examelon.ui.components.FeatureScaffold
-import androidx.compose.ui.unit.dp
 import app.examelon.ui.components.Grid
+import app.examelon.ui.components.GridCell
 import app.examelon.ui.components.SplitPage
-import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.Message
 import app.examelon.ui.components.PreparesFor
@@ -88,7 +88,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
     FeatureScaffold(
         title = "Speaking",
         subtitle = "Record an answer and see how you did.",
-        maxWidth = WidePageWidth,
+        maxWidth = PageWidth.Wide,
         onBack = if (state.step == SpeakingStep.CHOOSE) onBack else { { onIntent(SpeakingIntent.BackToTasks) } },
         backEnabled = state.step != SpeakingStep.SCORING,
         headerTrailing = {
@@ -116,7 +116,7 @@ private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
     taskGroups.forEach { (heading, tasks) ->
         Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
             Text(heading, style = Examelon.type.heading2, color = c.ink)
-            Grid(tasks, minCell = 300.dp, maxColumns = 2) { TaskCard(it, onIntent) }
+            Grid(tasks, minCell = GridCell.Wide, maxColumns = 2) { TaskCard(it, onIntent) }
         }
     }
 }

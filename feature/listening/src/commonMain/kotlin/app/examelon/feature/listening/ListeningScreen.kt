@@ -19,15 +19,15 @@ import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.RemoteImage
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
-import androidx.compose.ui.unit.dp
 import app.examelon.ui.components.Grid
+import app.examelon.ui.components.GridCell
 import app.examelon.ui.components.ExIconView
 import app.examelon.ui.components.ExIcons
 import app.examelon.ui.components.ExTextField
 import app.examelon.ui.components.ExamHeader
 import app.examelon.ui.components.FeatureScaffold
 import app.examelon.ui.components.SplitPage
-import app.examelon.ui.components.WidePageWidth
+import app.examelon.ui.components.PageWidth
 import app.examelon.ui.components.ListenButton
 import app.examelon.ui.components.ListenState
 import app.examelon.ui.components.LoadingScreen
@@ -129,13 +129,13 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
             title = title,
             subtitle = "Practice with recordings and questions in each exam\u2019s format.",
             onBack = onBack,
-            maxWidth = WidePageWidth,
+            maxWidth = PageWidth.Wide,
             titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
         ) { TestList(state, onIntent) }
         Stage.RUNNING -> if (session != null) {
             val practice = session.mode == TestMode.PRACTICE
             FeatureScaffold(
-                maxWidth = WidePageWidth,
+                maxWidth = PageWidth.Wide,
                 title = if (practice) session.test.summary.title else null,
                 onBack = if (practice) leave else null,
                 headerTrailing = { Text("Part ${session.partIndex + 1} of ${session.test.parts.size}", style = Examelon.type.label, color = c.inkMuted) },
@@ -154,7 +154,7 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
                 } else null,
             ) { Running(state, session, playing, onIntent) }
         }
-        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave, maxWidth = WidePageWidth) { Result(state, it, onIntent) } }
+        Stage.RESULT -> state.result?.let { FeatureScaffold(title = null, onBack = leave, maxWidth = PageWidth.Wide) { Result(state, it, onIntent) } }
     }
 }
 
@@ -178,7 +178,7 @@ private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit)
     if (state.tests.isEmpty()) {
         Message("No listening tests for this exam yet. More are on the way.")
     } else {
-        Grid(state.tests, minCell = 300.dp) { TestCard(it) { onIntent(ListeningIntent.Start(it)) } }
+        Grid(state.tests, minCell = GridCell.Wide) { TestCard(it) { onIntent(ListeningIntent.Start(it)) } }
     }
 }
 
@@ -211,7 +211,8 @@ private fun Running(state: ListeningState, session: ListeningSession, playing: B
         if (part.instructions.isNotBlank()) Text(part.instructions, style = Examelon.type.body, color = c.inkMuted, modifier = Modifier.fillMaxWidth())
         part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
     }
-    SplitPage(left = left) {
+    // Two columns only beside a picture (SplitPage's rules).
+    SplitPage(left = left, material = part.imageUrl != null) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
             val canStart = playing || session.canPlay(part)
             ListenButton(
@@ -353,7 +354,7 @@ private fun Result(state: ListeningState, result: ListeningResult, onIntent: (Li
     session?.test?.parts?.forEach { part ->
         Text(part.title, style = Examelon.type.heading2, color = c.ink)
         part.imageUrl?.let { RemoteImage(it, part.imageAlt.orEmpty()) }
-        Grid(part.questions.mapNotNull { q -> reviews[q.id]?.let { q to it } }, minCell = 440.dp, maxColumns = 2) { (q, review) ->
+        Grid(part.questions.mapNotNull { q -> reviews[q.id]?.let { q to it } }, minCell = GridCell.Review, maxColumns = 2) { (q, review) ->
             Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
                 ResultQuestion(q, review)
                 Explanation(review, transcripts[part.passageId])
