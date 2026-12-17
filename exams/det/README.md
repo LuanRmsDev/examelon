@@ -141,16 +141,18 @@ All of it is generic: no DET-only code outside `exam/det/` and `mock/det/`. The 
 
 ## Content to create (draft, then review by a person)
 
-| What | First pool | Notes |
+Built 2026-12-17 as drafts (see "Phase 3" below for what a person still reviews).
+
+| What | First pool, as built | Where |
 | --- | --- | --- |
-| Read and Select words | 400 real words (A1–C2) + 400 pseudo-words | **Pseudo-words** must look English but not be words. Generate them, then check each against a public-domain word list, and have a person check them before publishing. **Real words** are taken from our own vocabulary content. |
-| Fill in the Blanks | 60 sentences | adjectives, adverbs, nouns and verbs; levels A2–C1 |
-| Read and Complete | 20 paragraphs | fiction, news, textbook; no proper nouns or acronyms cut |
-| Interactive Reading | 10 passages × 6 questions | half stories, half factual; Highlight keys with tolerated spans |
-| Interactive Listening | 6 scenarios | 3 student–student, 3 student–professor; Kokoro audio, listened to before publishing |
-| Photos | 20 CC0 photos | scenes and objects; avoid identifiable faces (`exams/README.md`) |
-| Interactive Writing | 10 prompt pairs | |
-| Speaking and writing prompts | reuse the shared ones tagged `det`; tag the interview prompts `det` | nothing new needed for a first version |
+| Read and Select | 8 sets × 12 words (A2–C1): 48 real words and 48 **pseudo-words**, each checked against a public-domain word list | `content/exercises/vocabulary-det-read-and-select.json` |
+| Fill in the Blanks | 8 sets × 6 words; the key accepts the missing letters or the whole word | `content/exercises/vocabulary-det-fill-in-the-blanks.json` |
+| Read and Complete | 12 paragraphs × 10 gaps (C-test), 3 per level | `content/exercises/reading-det-read-and-complete.json` |
+| Interactive Reading | 8 passages × 6 questions (4 stories, 4 factual), 2 Highlight questions each, with more than one accepted span where a shorter answer is also right | `content/exercises/reading-det-interactive-reading.json` (mock tests only: Practice does not list topic `det_interactive_reading`) |
+| Interactive Listening | 6 scenarios (A2–C1; 3 student–student, 3 student–professor), 9 questions each | `content/listening/listening.json` (`det_scenario`) |
+| Photos | 12 CC0 photos (scenes and objects, no recognisable faces), one written question each; the same pictures serve Speak About the Photo | `content/photographs/` (`det_photo`), sources in `images/SOURCES.md` |
+| Interactive Writing | 10 question and follow-up pairs, with a model answer and content points | `content/exercises/writing-det-interactive-writing.json` |
+| Speaking and writing prompts | the shared ones tagged `det`; the 152 interview prompts are now tagged `det` too | `content/speaking/` |
 
 A learner sees repeats from about the fourth test with these pools. They grow after the first version, as IELTS and Cambridge do.
 
@@ -158,7 +160,7 @@ A learner sees repeats from about the fourth test with these pools. They grow af
 
 1. **Profile and score conversion** in `shared/`, with tests. **Done 2026-12-17.** Section times are the sum of the real per-question timers, a ceiling until per-question timers exist.
 2. **Engine work.** **Done 2026-12-17** (see "Engine work").
-3. **Content**, as drafts with the quality gates, one type at a time, in this order: Read and Select, the C-tests, Interactive Reading, Interactive Listening, photos, prompts.
+3. **Content**, as drafts with the quality gates. **Done 2026-12-17** (see "Content to create").
 4. **Mock definition** `server/domain/.../mock/det/DetMock.kt`, listed in `MOCK_EXAMS` (server) and in `composeApp/.../AppNavigation.kt`. A test (`DetMockTest`) builds a whole test from the files.
 5. **Real run**:
    - in the local QA harness (`tools/qa/start.sh exams/det`), a whole test in the browser;

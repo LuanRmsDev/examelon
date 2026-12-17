@@ -1,0 +1,706 @@
+{
+ "sets": [
+  {
+   "id": "det-iw-free-time",
+   "skill": "writing",
+   "title": "Describe what you like to do in your free time and explain why you enjoy it.",
+   "topic": "det_interactive_writing",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Describe what you like to do in your free time and explain why you enjoy it. Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "In my free time I like to go hiking with my friends. We usually choose a trail near the city and walk for three or four hours. I enjoy it because it helps me forget about work and I feel healthier afterwards. It is also a good way to see beautiful places and talk with people I care about."
+      ],
+      "slots": [
+       [
+        "hobby",
+        "enjoy",
+        "like",
+        "free time"
+       ],
+       [
+        "because",
+        "reason",
+        "why"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: Would you recommend this activity to someone who is very busy? Why or why not? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Yes, I would recommend it, even to very busy people. A short walk of one hour at the weekend is enough to feel the benefits, and it does not cost anything."
+      ],
+      "slots": [
+       [
+        "recommend",
+        "suggest",
+        "advise"
+       ],
+       [
+        "busy",
+        "time",
+        "schedule"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-hometown",
+   "skill": "writing",
+   "title": "Describe your hometown. What is special about it?",
+   "topic": "det_interactive_writing",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Describe your hometown. What is special about it? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I grew up in a small coastal town in the south. It is special because of its old harbour, where fishermen still sell fresh fish every morning. In summer the streets fill with visitors, but in winter it is calm and quiet."
+      ],
+      "slots": [
+       [
+        "town",
+        "city",
+        "village",
+        "place"
+       ],
+       [
+        "special",
+        "famous",
+        "known",
+        "unique"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: What is one thing you would change about your hometown, and how would it help the people who live there? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I would build better bus connections to the nearest city. Many young people leave because it is hard to get to work or university, and better transport would let them stay."
+      ],
+      "slots": [
+       [
+        "change",
+        "improve"
+       ],
+       [
+        "help",
+        "people",
+        "residents",
+        "better"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-online-shopping",
+   "skill": "writing",
+   "title": "Do you prefer shopping online or in shops? Explain your choice.",
+   "topic": "det_interactive_writing",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Do you prefer shopping online or in shops? Explain your choice. Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I prefer shopping in shops, especially for clothes. I like to try things on and see the real colours before I pay. Online shopping is quick, but I often have to send things back because they do not fit."
+      ],
+      "slots": [
+       [
+        "online",
+        "internet",
+        "website"
+       ],
+       [
+        "shop",
+        "store"
+       ],
+       [
+        "prefer",
+        "better",
+        "because"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: Some people say online shopping is bad for small local businesses. What do you think? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I partly agree. Small shops find it hard to compete on price, but many of them now sell online too, so the internet can also help them reach new customers."
+      ],
+      "slots": [
+       [
+        "local",
+        "small",
+        "business"
+       ],
+       [
+        "agree",
+        "disagree",
+        "think"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-learning-skill",
+   "skill": "writing",
+   "title": "Write about a skill you learned outside school and how you learned it.",
+   "topic": "det_interactive_writing",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Write about a skill you learned outside school and how you learned it. Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I taught myself to play the guitar when I was fifteen. I watched free video lessons and practised every evening for about half an hour. At first my fingers hurt and progress was slow, but after a few months I could play songs I loved."
+      ],
+      "slots": [
+       [
+        "skill",
+        "learned",
+        "learnt"
+       ],
+       [
+        "how",
+        "practice",
+        "practise",
+        "taught"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: Do you think people learn better on their own or with a teacher? Give reasons. Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I think most people need both. Learning alone builds motivation and independence, but a teacher notices mistakes you cannot see yourself and saves you a lot of time."
+      ],
+      "slots": [
+       [
+        "teacher",
+        "alone",
+        "own"
+       ],
+       [
+        "because",
+        "reason",
+        "better"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-city-cars",
+   "skill": "writing",
+   "title": "Should cars be banned from city centres? Give your opinion.",
+   "topic": "det_interactive_writing",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Should cars be banned from city centres? Give your opinion. Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I believe cars should be banned from most city centres. Fewer cars would mean cleaner air, less noise and safer streets for children and cyclists. Many European cities have already done this, and their shops have not suffered."
+      ],
+      "slots": [
+       [
+        "cars",
+        "traffic",
+        "vehicles"
+       ],
+       [
+        "city",
+        "centre",
+        "center",
+        "town"
+       ],
+       [
+        "opinion",
+        "think",
+        "believe",
+        "should"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: What problems might a ban cause, and how could a city solve them? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "A ban would be difficult for older or disabled people and for deliveries. Cities could solve this with frequent free buses, special permits and delivery times early in the morning."
+      ],
+      "slots": [
+       [
+        "problem",
+        "difficult",
+        "issue"
+       ],
+       [
+        "solve",
+        "solution",
+        "could"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-technology-friends",
+   "skill": "writing",
+   "title": "How has technology changed the way people make and keep friends?",
+   "topic": "det_interactive_writing",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "How has technology changed the way people make and keep friends? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Technology has made it much easier to stay in touch with friends who live far away. We can send messages and photos instantly and even make video calls for free. However, some people spend so much time online that they see their friends in person less often."
+      ],
+      "slots": [
+       [
+        "technology",
+        "phone",
+        "internet",
+        "social media"
+       ],
+       [
+        "friends",
+        "friendship"
+       ],
+       [
+        "changed",
+        "change",
+        "different"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: Is it possible to have a real friendship with someone you have never met in person? Explain. Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I think it is possible. Some of my closest friends are people I met through an online game, and we support each other through difficult times. Meeting in person is special, but trust and honesty matter more."
+      ],
+      "slots": [
+       [
+        "real",
+        "true",
+        "possible"
+       ],
+       [
+        "never met",
+        "online",
+        "in person"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-tourism",
+   "skill": "writing",
+   "title": "What are the advantages and disadvantages of tourism for a small town?",
+   "topic": "det_interactive_writing",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "What are the advantages and disadvantages of tourism for a small town? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Tourism brings money and jobs to small towns, and it can help to protect historic buildings and local traditions. On the other hand, too many visitors can make housing expensive and crowd the streets so much that residents no longer enjoy living there."
+      ],
+      "slots": [
+       [
+        "advantage",
+        "benefit",
+        "positive"
+       ],
+       [
+        "disadvantage",
+        "problem",
+        "negative"
+       ],
+       [
+        "tourism",
+        "tourists",
+        "visitors"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: If you were the mayor of such a town, what one rule would you introduce for tourists? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I would introduce a small daily tourist tax. The money would pay for cleaning and public transport, and it might also encourage visitors to stay longer rather than come only for a few hours."
+      ],
+      "slots": [
+       [
+        "rule",
+        "law",
+        "introduce"
+       ],
+       [
+        "tourists",
+        "visitors"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-work-week",
+   "skill": "writing",
+   "title": "Some companies are trying a four-day working week. What effects might this have?",
+   "topic": "det_interactive_writing",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Some companies are trying a four-day working week. What effects might this have? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "A four-day week could improve employees' well-being, giving them more time for family, rest and personal projects. Several trials have reported that productivity stayed the same or even rose, because people were more focused. However, it may be harder to apply in sectors such as healthcare, where services must run every day."
+      ],
+      "slots": [
+       [
+        "four-day",
+        "four day",
+        "working week",
+        "week"
+       ],
+       [
+        "effect",
+        "impact",
+        "result"
+       ],
+       [
+        "productivity",
+        "staff",
+        "workers",
+        "employees"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: Do you think governments should encourage this change, or should it be left to companies? Why? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "I think governments should encourage experiments rather than impose the change. Tax incentives for companies that run trials would build evidence, while each sector could decide what suits its customers and staff."
+      ],
+      "slots": [
+       [
+        "government",
+        "law",
+        "state"
+       ],
+       [
+        "companies",
+        "business",
+        "employers"
+       ],
+       [
+        "because",
+        "why",
+        "should"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-art-funding",
+   "skill": "writing",
+   "title": "Should public money be spent on the arts when there are other urgent needs?",
+   "topic": "det_interactive_writing",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Should public money be spent on the arts when there are other urgent needs? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Public money for the arts is often criticised when hospitals and schools need funding, yet culture plays a vital role in a healthy society. Museums, theatres and libraries offer education, bring communities together and attract visitors who support local businesses. The amounts involved are usually small compared with other budgets."
+      ],
+      "slots": [
+       [
+        "public money",
+        "funding",
+        "taxes",
+        "government"
+       ],
+       [
+        "arts",
+        "art",
+        "culture",
+        "museum"
+       ],
+       [
+        "needs",
+        "health",
+        "education",
+        "priorities"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: How could arts organisations show that they deserve public funding? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "They could publish clear evidence of their impact, such as the number of school visits, free events and jobs created. Opening their doors to people who rarely visit cultural venues would also show their value to the whole community."
+      ],
+      "slots": [
+       [
+        "show",
+        "prove",
+        "demonstrate"
+       ],
+       [
+        "deserve",
+        "value",
+        "benefit"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  },
+  {
+   "id": "det-iw-ai-writing",
+   "skill": "writing",
+   "title": "Many students now use software to help them write. Is this a good thing?",
+   "topic": "det_interactive_writing",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Answer the question, then its follow-up. You have 30 seconds to read, 5 minutes for the first answer and 3 minutes for the follow-up.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Many students now use software to help them write. Is this a good thing? Write for 5 minutes (at least 50 words).",
+     "minWords": 50,
+     "maxWords": 300,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Writing software can be genuinely helpful: it corrects grammar, suggests clearer wording and helps students who find writing difficult to express their ideas. The risk is that some students rely on it so heavily that they never develop their own voice or the ability to organise an argument."
+      ],
+      "slots": [
+       [
+        "software",
+        "tools",
+        "technology",
+        "AI"
+       ],
+       [
+        "students",
+        "school",
+        "university"
+       ],
+       [
+        "good",
+        "bad",
+        "benefit",
+        "risk"
+       ]
+      ]
+     },
+     "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+    },
+    {
+     "id": "q2",
+     "engine": "WRITTEN_RESPONSE",
+     "prompt": "Follow-up: How should teachers adapt their assessments in response? Write for 3 minutes (at least 30 words).",
+     "minWords": 30,
+     "maxWords": 200,
+     "maxScore": 10,
+     "key": {
+      "correct": [
+       "Teachers could assess the process as well as the final text, for example through drafts, short conversations about the work and some writing done in class. This rewards genuine understanding while still allowing students to use tools sensibly."
+      ],
+      "slots": [
+       [
+        "teachers",
+        "assessment",
+        "exams",
+        "tests"
+       ],
+       [
+        "adapt",
+        "change",
+        "should"
+       ]
+      ]
+     },
+     "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,928 @@
+{
+ "sets": [
+  {
+   "id": "det-rc-a2-1",
+   "skill": "reading",
+   "title": "A day at the market",
+   "topic": "det_read_and_complete",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "A day at the market\n\nEvery Saturday my family goes to the market in the town centre. We (1) usua___ arrive (2) ear___ because (3) th___ fruit is (4) fre___ and (5) th___ streets (6) ar___ quiet. My (7) mot___ buys (8) veget___ and (9) bre___, and my (10) fat___ looks for fish. I like the stall that sells hot chocolate and small cakes. After shopping we sit in the park and eat our lunch together. It is my favourite part of the week.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “A day at the market”.",
+     "slotLabels": [
+      "1. usua…",
+      "2. ear…",
+      "3. th…",
+      "4. fre…",
+      "5. th…",
+      "6. ar…",
+      "7. mot…",
+      "8. veget…",
+      "9. bre…",
+      "10. fat…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "lly",
+        "usually"
+       ],
+       [
+        "ly",
+        "early"
+       ],
+       [
+        "e",
+        "the"
+       ],
+       [
+        "sh",
+        "fresh"
+       ],
+       [
+        "e",
+        "the"
+       ],
+       [
+        "e",
+        "are"
+       ],
+       [
+        "her",
+        "mother"
+       ],
+       [
+        "ables",
+        "vegetables"
+       ],
+       [
+        "ad",
+        "bread"
+       ],
+       [
+        "her",
+        "father"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: usually, early, the, fresh, the, are, mother, vegetables, bread, father."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-a2-2",
+   "skill": "reading",
+   "title": "My new bicycle",
+   "topic": "det_read_and_complete",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "My new bicycle\n\nLast month I got a new bicycle for my birthday. It is (1) bl___ and it (2) ha___ a small (3) bas___ at the (4) fro___. Now I ride it to (5) sch___ every (6) morn___ with my (7) fri___ Sam. The road is (8) fl___ and (9) the___ is a special (10) la___ for bikes, so it is safe. On Sundays we go to the lake and ride around it twice. My legs are getting much stronger.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “My new bicycle”.",
+     "slotLabels": [
+      "1. bl…",
+      "2. ha…",
+      "3. bas…",
+      "4. fro…",
+      "5. sch…",
+      "6. morn…",
+      "7. fri…",
+      "8. fl…",
+      "9. the…",
+      "10. la…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ue",
+        "blue"
+       ],
+       [
+        "s",
+        "has"
+       ],
+       [
+        "ket",
+        "basket"
+       ],
+       [
+        "nt",
+        "front"
+       ],
+       [
+        "ool",
+        "school"
+       ],
+       [
+        "ing",
+        "morning"
+       ],
+       [
+        "end",
+        "friend"
+       ],
+       [
+        "at",
+        "flat"
+       ],
+       [
+        "re",
+        "there"
+       ],
+       [
+        "ne",
+        "lane"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: blue, has, basket, front, school, morning, friend, flat, there, lane."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-a2-3",
+   "skill": "reading",
+   "title": "The school library",
+   "topic": "det_read_and_complete",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "The school library\n\nOur school library is on the second floor, next to the computer room. It (1) ope___ at eight in (2) th___ morning (3) an___ closes at (4) fi___. There are (5) thous___ of books, (6) an___ you (7) ca___ borrow (8) thr___ at a time (9) fo___ two (10) wee___. The librarian is very kind and helps students find what they need. I often go there at lunchtime to read comics. It is quiet and warm in winter.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “The school library”.",
+     "slotLabels": [
+      "1. ope…",
+      "2. th…",
+      "3. an…",
+      "4. fi…",
+      "5. thous…",
+      "6. an…",
+      "7. ca…",
+      "8. thr…",
+      "9. fo…",
+      "10. wee…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ns",
+        "opens"
+       ],
+       [
+        "e",
+        "the"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "ve",
+        "five"
+       ],
+       [
+        "ands",
+        "thousands"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "n",
+        "can"
+       ],
+       [
+        "ee",
+        "three"
+       ],
+       [
+        "r",
+        "for"
+       ],
+       [
+        "ks",
+        "weeks"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: opens, the, and, five, thousands, and, can, three, for, weeks."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b1-1",
+   "skill": "reading",
+   "title": "Learning to cook",
+   "topic": "det_read_and_complete",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "Learning to cook\n\nWhen I moved into my first flat, I could only make toast and boil eggs. My (1) frie___ laughed at me, so I (2) deci___ to take a (3) cook___ class at (4) th___ community (5) cen___. Every Tuesday evening we (6) lear___ a new (7) di___, from (8) sim___ soups to (9) fre___ pasta. The (10) teac___ showed us how to choose good ingredients and how to use a knife safely. After three months I was able to invite my friends for dinner. Now they ask me for recipes.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “Learning to cook”.",
+     "slotLabels": [
+      "1. frie…",
+      "2. deci…",
+      "3. cook…",
+      "4. th…",
+      "5. cen…",
+      "6. lear…",
+      "7. di…",
+      "8. sim…",
+      "9. fre…",
+      "10. teac…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "nds",
+        "friends"
+       ],
+       [
+        "ded",
+        "decided"
+       ],
+       [
+        "ing",
+        "cooking"
+       ],
+       [
+        "e",
+        "the"
+       ],
+       [
+        "tre",
+        "centre"
+       ],
+       [
+        "ned",
+        "learned"
+       ],
+       [
+        "sh",
+        "dish"
+       ],
+       [
+        "ple",
+        "simple"
+       ],
+       [
+        "sh",
+        "fresh"
+       ],
+       [
+        "her",
+        "teacher"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: friends, decided, cooking, the, centre, learned, dish, simple, fresh, teacher."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b1-2",
+   "skill": "reading",
+   "title": "Working from home",
+   "topic": "det_read_and_complete",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "Working from home\n\nMore people work from home than ever before, and many of them say they are happier. They (1) sa___ time (2) an___ money (3) beca___ they do (4) no___ travel to an (5) off___ every (6) da___. However, working (7) alo___ can (8) al___ be difficult, (9) espec___ for (10) peo___ who enjoy talking to colleagues. Some companies now ask staff to come in two or three days a week. This mix seems to suit most workers. It also means offices can be smaller.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “Working from home”.",
+     "slotLabels": [
+      "1. sa…",
+      "2. an…",
+      "3. beca…",
+      "4. no…",
+      "5. off…",
+      "6. da…",
+      "7. alo…",
+      "8. al…",
+      "9. espec…",
+      "10. peo…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ve",
+        "save"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "use",
+        "because"
+       ],
+       [
+        "t",
+        "not"
+       ],
+       [
+        "ice",
+        "office"
+       ],
+       [
+        "y",
+        "day"
+       ],
+       [
+        "ne",
+        "alone"
+       ],
+       [
+        "so",
+        "also"
+       ],
+       [
+        "ially",
+        "especially"
+       ],
+       [
+        "ple",
+        "people"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: save, and, because, not, office, day, alone, also, especially, people."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b1-3",
+   "skill": "reading",
+   "title": "A town festival",
+   "topic": "det_read_and_complete",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "A town festival\n\nEvery summer the small town of Hollin holds a festival that lasts for a whole weekend. Local (1) ban___ play (2) mus___ in the (3) ma___ square, (4) an___ families (5) bri___ food to (6) sha___. There is a race (7) fo___ children on Saturday (8) morn___ and a (9) bo___ competition on (10) th___ river in the afternoon. Visitors come from nearby villages, so the hotels are usually full. The money raised goes to the town's hospital. Everyone agrees it is the best weekend of the year.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “A town festival”.",
+     "slotLabels": [
+      "1. ban…",
+      "2. mus…",
+      "3. ma…",
+      "4. an…",
+      "5. bri…",
+      "6. sha…",
+      "7. fo…",
+      "8. morn…",
+      "9. bo…",
+      "10. th…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ds",
+        "bands"
+       ],
+       [
+        "ic",
+        "music"
+       ],
+       [
+        "in",
+        "main"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "ng",
+        "bring"
+       ],
+       [
+        "re",
+        "share"
+       ],
+       [
+        "r",
+        "for"
+       ],
+       [
+        "ing",
+        "morning"
+       ],
+       [
+        "at",
+        "boat"
+       ],
+       [
+        "e",
+        "the"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: bands, music, main, and, bring, share, for, morning, boat, the."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b2-1",
+   "skill": "reading",
+   "title": "The value of sleep",
+   "topic": "det_read_and_complete",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "The value of sleep\n\nScientists have long known that sleep matters, but recent research shows just how important it is. During (1) de___ sleep (2) th___ brain (3) sor___ the (4) inform___ collected (5) dur___ the (6) da___ and (7) sto___ what is (8) use___. People who (9) regul___ sleep (10) le___ than six hours tend to make more mistakes and find it harder to concentrate. They are also more likely to catch colds, because the body repairs itself while we rest. Experts recommend going to bed at the same time each night. Small habits can make a large difference.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “The value of sleep”.",
+     "slotLabels": [
+      "1. de…",
+      "2. th…",
+      "3. sor…",
+      "4. inform…",
+      "5. dur…",
+      "6. da…",
+      "7. sto…",
+      "8. use…",
+      "9. regul…",
+      "10. le…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ep",
+        "deep"
+       ],
+       [
+        "e",
+        "the"
+       ],
+       [
+        "ts",
+        "sorts"
+       ],
+       [
+        "ation",
+        "information"
+       ],
+       [
+        "ing",
+        "during"
+       ],
+       [
+        "y",
+        "day"
+       ],
+       [
+        "res",
+        "stores"
+       ],
+       [
+        "ful",
+        "useful"
+       ],
+       [
+        "arly",
+        "regularly"
+       ],
+       [
+        "ss",
+        "less"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: deep, the, sorts, information, during, day, stores, useful, regularly, less."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b2-2",
+   "skill": "reading",
+   "title": "City gardens",
+   "topic": "det_read_and_complete",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "City gardens\n\nIn many crowded cities, empty roofs and car parks are being turned into gardens. These (1) spa___ provide (2) fre___ vegetables (3) fo___ local (4) restau___ and (5) gi___ residents (6) somew___ green to (7) rel___. They also (8) he___ to cool (9) build___ in summer, (10) whi___ reduces the energy needed for air conditioning. Some projects are run by volunteers, while others are supported by local councils that see the benefits for public health. Critics argue that the gardens are expensive to maintain. Supporters reply that the rewards are worth the cost.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “City gardens”.",
+     "slotLabels": [
+      "1. spa…",
+      "2. fre…",
+      "3. fo…",
+      "4. restau…",
+      "5. gi…",
+      "6. somew…",
+      "7. rel…",
+      "8. he…",
+      "9. build…",
+      "10. whi…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ces",
+        "spaces"
+       ],
+       [
+        "sh",
+        "fresh"
+       ],
+       [
+        "r",
+        "for"
+       ],
+       [
+        "rants",
+        "restaurants"
+       ],
+       [
+        "ve",
+        "give"
+       ],
+       [
+        "here",
+        "somewhere"
+       ],
+       [
+        "ax",
+        "relax"
+       ],
+       [
+        "lp",
+        "help"
+       ],
+       [
+        "ings",
+        "buildings"
+       ],
+       [
+        "ch",
+        "which"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: spaces, fresh, for, restaurants, give, somewhere, relax, help, buildings, which."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-b2-3",
+   "skill": "reading",
+   "title": "Museums go digital",
+   "topic": "det_read_and_complete",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "Museums go digital\n\nMuseums around the world are putting their collections online so that anyone can explore them for free. High-quality (1) photog___ allow (2) visi___ to examine (3) paint___ in greater (4) det___ than (5) th___ could in a (6) crow___ gallery. Teachers (7) us___ these (8) ima___ in lessons, (9) an___ researchers (10) ca___ study objects without travelling long distances. Some curators worry that people will no longer visit in person, but early figures suggest the opposite. Online interest often leads to real visits. Digital access, it seems, encourages curiosity.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “Museums go digital”.",
+     "slotLabels": [
+      "1. photog…",
+      "2. visi…",
+      "3. paint…",
+      "4. det…",
+      "5. th…",
+      "6. crow…",
+      "7. us…",
+      "8. ima…",
+      "9. an…",
+      "10. ca…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "raphs",
+        "photographs"
+       ],
+       [
+        "tors",
+        "visitors"
+       ],
+       [
+        "ings",
+        "paintings"
+       ],
+       [
+        "ail",
+        "detail"
+       ],
+       [
+        "ey",
+        "they"
+       ],
+       [
+        "ded",
+        "crowded"
+       ],
+       [
+        "e",
+        "use"
+       ],
+       [
+        "ges",
+        "images"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "n",
+        "can"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: photographs, visitors, paintings, detail, they, crowded, use, images, and, can."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-c1-1",
+   "skill": "reading",
+   "title": "The economics of attention",
+   "topic": "det_read_and_complete",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "The economics of attention\n\nIn an age of constant notifications, attention has become one of the most valuable resources in the economy. Technology (1) compa___ compete (2) fier___ for (3) eve___ minute (4) use___ spend on (5) the___ platforms, (6) beca___ those (7) minu___ can be (8) so___ to advertisers. Critics (9) arg___ that (10) th___ business model rewards content designed to provoke strong emotions rather than to inform. Some governments are therefore considering regulations that would limit how apps collect and use personal data. Whether such rules can keep pace with innovation remains uncertain. What is clear is that attention is no longer free.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “The economics of attention”.",
+     "slotLabels": [
+      "1. compa…",
+      "2. fier…",
+      "3. eve…",
+      "4. use…",
+      "5. the…",
+      "6. beca…",
+      "7. minu…",
+      "8. so…",
+      "9. arg…",
+      "10. th…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "nies",
+        "companies"
+       ],
+       [
+        "cely",
+        "fiercely"
+       ],
+       [
+        "ry",
+        "every"
+       ],
+       [
+        "rs",
+        "users"
+       ],
+       [
+        "ir",
+        "their"
+       ],
+       [
+        "use",
+        "because"
+       ],
+       [
+        "tes",
+        "minutes"
+       ],
+       [
+        "ld",
+        "sold"
+       ],
+       [
+        "ue",
+        "argue"
+       ],
+       [
+        "is",
+        "this"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: companies, fiercely, every, users, their, because, minutes, sold, argue, this."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-c1-2",
+   "skill": "reading",
+   "title": "Rethinking failure",
+   "topic": "det_read_and_complete",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "Rethinking failure\n\nMost organisations claim to value innovation, yet few are genuinely comfortable with failure. Employees (1) quic___ learn (2) th___ mistakes (3) ca___ damage (4) the___ reputation, so (5) th___ avoid (6) ris___ ideas (7) an___ choose (8) fami___ solutions (9) inst___. Researchers who (10) stu___ successful teams have found that psychological safety, the belief that one will not be punished for speaking up, is a strong predictor of creativity. Leaders who openly discuss their own errors encourage others to experiment. Building such a culture takes years rather than months. The reward is an organisation that learns faster than its rivals.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “Rethinking failure”.",
+     "slotLabels": [
+      "1. quic…",
+      "2. th…",
+      "3. ca…",
+      "4. the…",
+      "5. th…",
+      "6. ris…",
+      "7. an…",
+      "8. fami…",
+      "9. inst…",
+      "10. stu…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "kly",
+        "quickly"
+       ],
+       [
+        "at",
+        "that"
+       ],
+       [
+        "n",
+        "can"
+       ],
+       [
+        "ir",
+        "their"
+       ],
+       [
+        "ey",
+        "they"
+       ],
+       [
+        "ky",
+        "risky"
+       ],
+       [
+        "d",
+        "and"
+       ],
+       [
+        "liar",
+        "familiar"
+       ],
+       [
+        "ead",
+        "instead"
+       ],
+       [
+        "dy",
+        "study"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: quickly, that, can, their, they, risky, and, familiar, instead, study."
+    }
+   ]
+  },
+  {
+   "id": "det-rc-c1-3",
+   "skill": "reading",
+   "title": "Language and thought",
+   "topic": "det_read_and_complete",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the text. You have 3 minutes.",
+   "passage": "Language and thought\n\nLinguists have long debated whether the language we speak shapes the way we think. Early (1) vers___ of the (2) the___ claimed (3) th___ people (4) sim___ cannot (5) under___ ideas (6) fo___ which (7) the___ language (8) ha___ no words, a (9) vi___ that is (10) no___ widely rejected. More recent studies suggest a subtler influence: speakers of different languages may pay attention to different details, such as direction or the timing of events. These differences are measurable but modest, and they can change when people learn another language. The question is far from settled. It continues to inspire careful experiments.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Type the missing letters of each word in “Language and thought”.",
+     "slotLabels": [
+      "1. vers…",
+      "2. the…",
+      "3. th…",
+      "4. sim…",
+      "5. under…",
+      "6. fo…",
+      "7. the…",
+      "8. ha…",
+      "9. vi…",
+      "10. no…"
+     ],
+     "key": {
+      "slots": [
+       [
+        "ions",
+        "versions"
+       ],
+       [
+        "ory",
+        "theory"
+       ],
+       [
+        "at",
+        "that"
+       ],
+       [
+        "ply",
+        "simply"
+       ],
+       [
+        "stand",
+        "understand"
+       ],
+       [
+        "r",
+        "for"
+       ],
+       [
+        "ir",
+        "their"
+       ],
+       [
+        "s",
+        "has"
+       ],
+       [
+        "ew",
+        "view"
+       ],
+       [
+        "w",
+        "now"
+       ]
+      ]
+     },
+     "maxScore": 10,
+     "explanation": "The words are: versions, theory, that, simply, understand, for, their, has, view, now."
+    }
+   ]
+  }
+ ]
+}

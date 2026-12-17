@@ -1,0 +1,1269 @@
+{
+ "sets": [
+  {
+   "id": "det-ir-lost-dog",
+   "skill": "reading",
+   "title": "The Lost Dog",
+   "topic": "det_interactive_reading",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "The Lost Dog\n\nOn Saturday morning, Lena found a small brown dog sitting outside the bakery. It had a red collar but no name tag. The dog looked ___ and hungry, so Lena gave it a piece of bread. [ … ] She took a photo of the dog and put it on the town's website. That evening, an old man called her. He said the dog was called Biscuit and that it had run away when he opened the garden gate. When he came to collect Biscuit, the dog jumped up and licked his face. The man gave Lena a box of chocolates to say thank you.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "tired"
+      },
+      {
+       "id": "b",
+       "text": "expensive"
+      },
+      {
+       "id": "c",
+       "text": "happy"
+      },
+      {
+       "id": "d",
+       "text": "tall"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "A lost dog sitting alone would look tired, not happy."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Then she wondered how to find its owner."
+      },
+      {
+       "id": "b",
+       "text": "Lena has two cats at home."
+      },
+      {
+       "id": "c",
+       "text": "It started to rain in the afternoon."
+      },
+      {
+       "id": "d",
+       "text": "The bakery sells bread and cakes."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The next sentence says she put a photo online, so she was trying to find the owner."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "Why did the dog run away?",
+     "key": {
+      "slots": [
+       [
+        "when he opened the garden gate",
+        "it had run away when he opened the garden gate"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “when he opened the garden gate”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "How did Lena try to find the owner?",
+     "key": {
+      "slots": [
+       [
+        "She took a photo of the dog and put it on the town's website",
+        "put it on the town's website"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “She took a photo of the dog and put it on the town's website”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A man opens a new bakery in town."
+      },
+      {
+       "id": "b",
+       "text": "A girl helps a lost dog get back to its owner."
+      },
+      {
+       "id": "c",
+       "text": "A girl buys chocolates for her friend."
+      },
+      {
+       "id": "d",
+       "text": "A dog learns to open a garden gate."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "A Dog Finds Its Way Home"
+      },
+      {
+       "id": "b",
+       "text": "The Best Bakery in Town"
+      },
+      {
+       "id": "c",
+       "text": "A Rainy Saturday"
+      },
+      {
+       "id": "d",
+       "text": "How to Train a Puppy"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-bees",
+   "skill": "reading",
+   "title": "Why Bees Matter",
+   "topic": "det_interactive_reading",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "Why Bees Matter\n\nBees are small insects, but they are very important for people. When a bee visits a flower, it collects a sweet liquid called nectar. At the same time, yellow powder from the flower sticks to its body. When the bee flies to the next flower, some of this powder falls off. This helps plants make fruit and seeds. [ … ] Without bees, we would have fewer apples, strawberries and tomatoes. Today, many bees are in ___ because there are fewer wild flowers. You can help them by growing flowers in your garden or on your balcony.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "danger"
+      },
+      {
+       "id": "b",
+       "text": "bed"
+      },
+      {
+       "id": "c",
+       "text": "water"
+      },
+      {
+       "id": "d",
+       "text": "school"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "There are fewer wild flowers, so bees are in danger."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Honey is sold in glass jars."
+      },
+      {
+       "id": "b",
+       "text": "About one third of the food we eat depends on this help."
+      },
+      {
+       "id": "c",
+       "text": "Bees have five eyes."
+      },
+      {
+       "id": "d",
+       "text": "Some people are afraid of insects."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The next sentence explains what we would lose: food that depends on bees."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "What do bees collect from flowers?",
+     "key": {
+      "slots": [
+       [
+        "a sweet liquid called nectar",
+        "nectar"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “a sweet liquid called nectar”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "How can people help bees?",
+     "key": {
+      "slots": [
+       [
+        "by growing flowers in your garden or on your balcony",
+        "growing flowers in your garden"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “by growing flowers in your garden or on your balcony”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Bees are dangerous insects."
+      },
+      {
+       "id": "b",
+       "text": "Strawberries grow best in summer."
+      },
+      {
+       "id": "c",
+       "text": "Bees help plants grow food, and they need our help."
+      },
+      {
+       "id": "d",
+       "text": "Gardens are better than balconies."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The Biggest Garden in the World"
+      },
+      {
+       "id": "b",
+       "text": "Fruit for Breakfast"
+      },
+      {
+       "id": "c",
+       "text": "Small Insects, Big Help"
+      },
+      {
+       "id": "d",
+       "text": "How to Make Honey"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-night-train",
+   "skill": "reading",
+   "title": "The Night Train",
+   "topic": "det_interactive_reading",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "The Night Train\n\nMarco had never travelled by night train before, so he was excited when he boarded the sleeper to Vienna. His cabin was tiny, with two narrow beds, a small sink and a window that did not open. He shared it with an elderly woman who was knitting a scarf for her grandson. At first they hardly spoke, but when the train stopped for an hour in a snowy station, she offered him a cup of tea from her flask. [ … ] She had been a ___ on this very line for thirty years and knew every station by heart. By the time they reached Vienna the next morning, Marco felt he had learned more about the country than any guidebook could teach him.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "student"
+      },
+      {
+       "id": "b",
+       "text": "customer"
+      },
+      {
+       "id": "c",
+       "text": "conductor"
+      },
+      {
+       "id": "d",
+       "text": "stranger"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "Someone who worked on a railway line for thirty years: a conductor."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "The train was ten minutes early."
+      },
+      {
+       "id": "b",
+       "text": "As they drank, she began to tell him stories about the railway."
+      },
+      {
+       "id": "c",
+       "text": "Marco had bought a new guidebook."
+      },
+      {
+       "id": "d",
+       "text": "The snow made the station look beautiful."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The following sentences are about her life on the railway, so she told him stories."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "What was the woman doing when Marco first met her?",
+     "key": {
+      "slots": [
+       [
+        "knitting a scarf for her grandson",
+        "knitting a scarf"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “knitting a scarf for her grandson”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "Why did the train stop?",
+     "key": {
+      "slots": [
+       [
+        "the train stopped for an hour in a snowy station",
+        "stopped for an hour in a snowy station"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “the train stopped for an hour in a snowy station”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A conversation on a night train teaches a young traveller a lot."
+      },
+      {
+       "id": "b",
+       "text": "Vienna is the most beautiful city in Europe."
+      },
+      {
+       "id": "c",
+       "text": "Night trains are faster than planes."
+      },
+      {
+       "id": "d",
+       "text": "An old woman knits scarves for her family."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The Fastest Way to Vienna"
+      },
+      {
+       "id": "b",
+       "text": "How to Knit a Scarf"
+      },
+      {
+       "id": "c",
+       "text": "A Cabin with a View"
+      },
+      {
+       "id": "d",
+       "text": "Stories on the Rails"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-plastic-free",
+   "skill": "reading",
+   "title": "A Plastic-Free Month",
+   "topic": "det_interactive_reading",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "A Plastic-Free Month\n\nLast year, the town of Westbury challenged its residents to live without single-use plastic for one month. Shops agreed to sell fruit and vegetables loose instead of in bags, and cafés offered a discount to customers who brought their own cups. At first, many people found the challenge ___, especially when shopping for cleaning products and snacks. [ … ] By the end of the month, the town's rubbish collection had fallen by almost a fifth. A survey later showed that most families had kept at least some of their new habits. The organisers now hope that other towns will try the same idea.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "cheap"
+      },
+      {
+       "id": "b",
+       "text": "boring"
+      },
+      {
+       "id": "c",
+       "text": "difficult"
+      },
+      {
+       "id": "d",
+       "text": "delicious"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The next part says shopping for some products was hard, so the challenge was difficult."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Westbury is a town in the south of England."
+      },
+      {
+       "id": "b",
+       "text": "Some cafés are open until midnight."
+      },
+      {
+       "id": "c",
+       "text": "However, local businesses soon began to offer refills and paper packaging."
+      },
+      {
+       "id": "d",
+       "text": "Plastic was invented more than a century ago."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "The word 'However' turns from the problem to the solution, which leads to the good result."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "What did cafés do to support the challenge?",
+     "key": {
+      "slots": [
+       [
+        "offered a discount to customers who brought their own cups",
+        "offered a discount"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “offered a discount to customers who brought their own cups”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "By how much did the town's rubbish fall?",
+     "key": {
+      "slots": [
+       [
+        "almost a fifth",
+        "by almost a fifth"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “almost a fifth”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Plastic bags are banned everywhere."
+      },
+      {
+       "id": "b",
+       "text": "A town's month without single-use plastic changed people's habits."
+      },
+      {
+       "id": "c",
+       "text": "Cafés in Westbury are very expensive."
+      },
+      {
+       "id": "d",
+       "text": "Recycling is too difficult for most families."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "One Town, One Month, Less Plastic"
+      },
+      {
+       "id": "b",
+       "text": "Westbury's Best Cafés"
+      },
+      {
+       "id": "c",
+       "text": "Cleaning Your Home"
+      },
+      {
+       "id": "d",
+       "text": "The History of Plastic"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-mapmaker",
+   "skill": "reading",
+   "title": "The Mapmaker's Daughter",
+   "topic": "det_interactive_reading",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "The Mapmaker's Daughter\n\nIsabel grew up surrounded by maps. Her father drew them by hand for a small company that sold walking guides, and their kitchen table was always covered in sheets of paper marked with rivers, paths and contour lines. When digital maps arrived, the company closed, and her father reluctantly took a job in a warehouse. For years he rarely mentioned his old work. [ … ] Inside, she found dozens of unfinished maps of the hills where he had walked as a boy, each one annotated with tiny notes about birds, ruined cottages and the best places to cross a stream. Isabel decided to ___ the project. Two years later, she published the maps as a book, and the first copy went, of course, to her father.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "forget"
+      },
+      {
+       "id": "b",
+       "text": "sell"
+      },
+      {
+       "id": "c",
+       "text": "complete"
+      },
+      {
+       "id": "d",
+       "text": "abandon"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "She published the maps two years later, so she decided to complete the project."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Then, while helping him move house, Isabel discovered an old leather folder in the attic."
+      },
+      {
+       "id": "b",
+       "text": "Walking guides are popular with tourists."
+      },
+      {
+       "id": "c",
+       "text": "Her father enjoyed his job at the warehouse."
+      },
+      {
+       "id": "d",
+       "text": "Isabel studied history at university."
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "The next sentence begins 'Inside, she found…', so it must follow the discovery of a container."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "What happened to her father's company?",
+     "key": {
+      "slots": [
+       [
+        "When digital maps arrived, the company closed",
+        "the company closed"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “When digital maps arrived, the company closed”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "What did the notes on the unfinished maps describe?",
+     "key": {
+      "slots": [
+       [
+        "birds, ruined cottages and the best places to cross a stream",
+        "tiny notes about birds, ruined cottages and the best places to cross a stream"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “birds, ruined cottages and the best places to cross a stream”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Digital maps are better than hand-drawn ones."
+      },
+      {
+       "id": "b",
+       "text": "A daughter finishes her father's forgotten maps and publishes them."
+      },
+      {
+       "id": "c",
+       "text": "Walking in the hills is good for your health."
+      },
+      {
+       "id": "d",
+       "text": "A warehouse worker moves to the countryside."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The End of Paper"
+      },
+      {
+       "id": "b",
+       "text": "Moving House Made Easy"
+      },
+      {
+       "id": "c",
+       "text": "A Guide to Birdwatching"
+      },
+      {
+       "id": "d",
+       "text": "Lines Left Unfinished"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-urban-heat",
+   "skill": "reading",
+   "title": "Cooling Down Cities",
+   "topic": "det_interactive_reading",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "Cooling Down Cities\n\nCities are often several degrees warmer than the countryside around them, an effect known as the urban heat island. Dark roads and roofs absorb sunlight during the day and release the heat slowly at night, while the lack of trees means there is little shade. As summers become hotter, this extra heat is a serious ___ to health, particularly for older people. [ … ] Some cities have painted roofs white to reflect sunlight, while others have planted thousands of trees along busy streets. In Paris, school playgrounds are being redesigned with grass and fountains so that they can be opened to the public during heatwaves. Such measures are relatively cheap, and their benefits can be felt within a few years.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "risk"
+      },
+      {
+       "id": "b",
+       "text": "benefit"
+      },
+      {
+       "id": "c",
+       "text": "solution"
+      },
+      {
+       "id": "d",
+       "text": "reward"
+      }
+     ],
+     "key": {
+      "correct": [
+       "a"
+      ]
+     },
+     "explanation": "Extra heat harms health, so it is a risk."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Roads are usually built by private companies."
+      },
+      {
+       "id": "b",
+       "text": "Most people prefer cold weather."
+      },
+      {
+       "id": "c",
+       "text": "Paris is the capital of France."
+      },
+      {
+       "id": "d",
+       "text": "Fortunately, there are several simple ways to reduce the problem."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The following sentences list solutions, so the missing sentence introduces them."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "Why do dark roads and roofs make cities warmer?",
+     "key": {
+      "slots": [
+       [
+        "absorb sunlight during the day and release the heat slowly at night",
+        "Dark roads and roofs absorb sunlight during the day"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “absorb sunlight during the day and release the heat slowly at night”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "How is Paris changing its school playgrounds?",
+     "key": {
+      "slots": [
+       [
+        "redesigned with grass and fountains",
+        "school playgrounds are being redesigned with grass and fountains"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “redesigned with grass and fountains”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Older people should move to the countryside."
+      },
+      {
+       "id": "b",
+       "text": "White paint is the most expensive solution."
+      },
+      {
+       "id": "c",
+       "text": "Cities are hotter than the countryside, but simple measures can cool them."
+      },
+      {
+       "id": "d",
+       "text": "Trees are only useful in parks."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The History of Paris"
+      },
+      {
+       "id": "b",
+       "text": "Building Better Roads"
+      },
+      {
+       "id": "c",
+       "text": "Why We Love Summer"
+      },
+      {
+       "id": "d",
+       "text": "How Cities Can Beat the Heat"
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-archive",
+   "skill": "reading",
+   "title": "The Archivist",
+   "topic": "det_interactive_reading",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "The Archivist\n\nFor thirty-one years, Edwin Hale catalogued the letters of a minor Victorian poet whose work almost nobody read. Colleagues regarded the task as a curious form of exile, and Hale himself sometimes joked that he was the poet's only remaining audience. Yet in his final year before retirement, a researcher from Toronto requested access to the collection, convinced that the poet had corresponded with several leading scientists of the age. [ … ] The letters revealed that the poet had quietly influenced a debate about the classification of plants, a contribution that had been entirely ___ by historians. Within months, Hale's patient, unglamorous work was being cited in academic journals, and the archive that had been nearly closed was suddenly receiving more visitors than ever.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "exaggerated"
+      },
+      {
+       "id": "b",
+       "text": "overlooked"
+      },
+      {
+       "id": "c",
+       "text": "invented"
+      },
+      {
+       "id": "d",
+       "text": "celebrated"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "Historians had not noticed the contribution: it had been overlooked."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hale planned to travel after he retired."
+      },
+      {
+       "id": "b",
+       "text": "Hale's meticulous index allowed her to confirm the theory in a matter of days."
+      },
+      {
+       "id": "c",
+       "text": "Toronto is the largest city in Canada."
+      },
+      {
+       "id": "d",
+       "text": "Victorian poetry is often difficult to read."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The next sentence reports what the letters revealed, so she must have been able to search them quickly thanks to Hale's index."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "How did Hale's colleagues view his work?",
+     "key": {
+      "slots": [
+       [
+        "as a curious form of exile",
+        "Colleagues regarded the task as a curious form of exile"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “as a curious form of exile”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "What did the letters show about the poet?",
+     "key": {
+      "slots": [
+       [
+        "the poet had quietly influenced a debate about the classification of plants",
+        "quietly influenced a debate about the classification of plants"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “the poet had quietly influenced a debate about the classification of plants”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A researcher from Toronto writes a book of poems."
+      },
+      {
+       "id": "b",
+       "text": "Victorian poets were also scientists."
+      },
+      {
+       "id": "c",
+       "text": "Years of unnoticed archival work suddenly prove valuable to historians."
+      },
+      {
+       "id": "d",
+       "text": "Archives should close when nobody visits them."
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "How to Classify Plants"
+      },
+      {
+       "id": "b",
+       "text": "A Poet Nobody Read"
+      },
+      {
+       "id": "c",
+       "text": "The Value of Patient Work"
+      },
+      {
+       "id": "d",
+       "text": "Retiring in Toronto"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  },
+  {
+   "id": "det-ir-microbiome",
+   "skill": "reading",
+   "title": "The Hidden Garden Inside Us",
+   "topic": "det_interactive_reading",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Read the passage and answer the questions. You have 7 minutes 30 seconds for the passage and its questions.",
+   "passage": "The Hidden Garden Inside Us\n\nThe human gut contains trillions of microorganisms, collectively known as the microbiome, and scientists are only beginning to understand their influence. Far from being passive passengers, these microbes help digest food, produce certain vitamins and train the immune system to distinguish between harmless substances and genuine threats. Recent studies have even suggested links between the composition of the microbiome and mood, although such findings remain ___. [ … ] Diet appears to be one of the most powerful factors: people who eat a wide variety of plants tend to host a more diverse range of microbes, which is generally associated with better health. Researchers caution, however, that commercial products promising to 'rebalance' the gut often make claims that go far beyond the evidence.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the sentence: choose the word that best fills the gap ___ in the passage.",
+     "options": [
+      {
+       "id": "a",
+       "text": "obvious"
+      },
+      {
+       "id": "b",
+       "text": "preliminary"
+      },
+      {
+       "id": "c",
+       "text": "conclusive"
+      },
+      {
+       "id": "d",
+       "text": "irrelevant"
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "The findings are early and not yet confirmed: preliminary."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Complete the passage: choose the sentence that best fills the gap [ … ].",
+     "options": [
+      {
+       "id": "a",
+       "text": "Many people dislike eating vegetables."
+      },
+      {
+       "id": "b",
+       "text": "The immune system protects the body from disease."
+      },
+      {
+       "id": "c",
+       "text": "Vitamins are sold in most supermarkets."
+      },
+      {
+       "id": "d",
+       "text": "What shapes the microbiome is therefore a question of growing interest."
+      }
+     ],
+     "key": {
+      "correct": [
+       "d"
+      ]
+     },
+     "explanation": "The next sentence names a factor that shapes the microbiome, so the missing sentence raises that question."
+    },
+    {
+     "id": "q3",
+     "engine": "HIGHLIGHT",
+     "prompt": "Name one thing the microbes do for the body.",
+     "key": {
+      "slots": [
+       [
+        "help digest food",
+        "produce certain vitamins",
+        "train the immune system"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “help digest food”."
+    },
+    {
+     "id": "q4",
+     "engine": "HIGHLIGHT",
+     "prompt": "What kind of diet is linked to a more diverse microbiome?",
+     "key": {
+      "slots": [
+       [
+        "a wide variety of plants",
+        "people who eat a wide variety of plants"
+       ]
+      ]
+     },
+     "explanation": "The answer is in the passage: “a wide variety of plants”."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Identify the idea: what is the passage mainly about?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Vitamins are produced only by food."
+      },
+      {
+       "id": "b",
+       "text": "Gut microbes affect our health in many ways, but some claims go beyond the evidence."
+      },
+      {
+       "id": "c",
+       "text": "Commercial products can rebalance the gut."
+      },
+      {
+       "id": "d",
+       "text": "Mood has nothing to do with health."
+      }
+     ],
+     "key": {
+      "correct": [
+       "b"
+      ]
+     },
+     "explanation": "This option sums up the whole passage; the others describe only a detail or something the passage does not say."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "Title the passage: choose the best title.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Why Plants Grow"
+      },
+      {
+       "id": "b",
+       "text": "A Guide to Vitamins"
+      },
+      {
+       "id": "c",
+       "text": "Our Inner Ecosystem"
+      },
+      {
+       "id": "d",
+       "text": "The Dangers of Bacteria"
+      }
+     ],
+     "key": {
+      "correct": [
+       "c"
+      ]
+     },
+     "explanation": "This title fits the whole passage; the others match only a detail or are not about it."
+    }
+   ]
+  }
+ ]
+}
