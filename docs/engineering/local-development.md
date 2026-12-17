@@ -4,6 +4,8 @@ How to run the apps and the server on your machine and test them. For production
 
 Requirements: JDK 17+, Android SDK (compileSdk 37), full Xcode for iOS.
 
+To test without any credentials, use `tools/qa/start.sh exams/<code>`. It starts a throwaway database, a fake sign-in, the content, the web app against the local API and a headless Chrome; see `tools/qa/README.md`. The commands below use the real Supabase project.
+
 ```sh
 SUPABASE_URL=https://<project-ref>.supabase.co ./gradlew :server:run   # API on http://localhost:8080
 ./gradlew :composeApp:wasmJsBrowserDevelopmentRun                      # web app on http://localhost:3000
