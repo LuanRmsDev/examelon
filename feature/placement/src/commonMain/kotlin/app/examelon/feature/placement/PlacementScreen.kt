@@ -1,5 +1,6 @@
 package app.examelon.feature.placement
 
+import app.examelon.ui.components.DialogText
 import app.examelon.core.audio.AudioRecorder
 import app.examelon.core.audio.rememberAudioPlayer
 import app.examelon.core.audio.rememberAudioRecorder
@@ -154,7 +155,7 @@ fun PlacementContent(
         AlertDialog(
             onDismissRequest = { confirmLeave = false },
             title = { Text("Leave the test?") },
-            text = { Text("Your answers will be lost, and today's free test is already used. Premium learners can start again at once.") },
+            text = { DialogText("Your answers will be lost, and today's free test is already used. Premium learners can start again at once.") },
             confirmButton = { TextButton({ confirmLeave = false; onBack() }) { Text("Leave") } },
             dismissButton = { TextButton({ confirmLeave = false }) { Text("Keep going") } },
         )

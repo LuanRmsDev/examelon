@@ -1,5 +1,6 @@
 package app.examelon.feature.mocktest
 
+import app.examelon.ui.components.DialogText
 import app.examelon.core.audio.AudioRecorder
 import app.examelon.core.audio.rememberAudioPlayer
 import app.examelon.core.audio.rememberAudioRecorder
@@ -115,7 +116,7 @@ fun MockContent(
             AlertDialog(
                 onDismissRequest = { confirmLeave = false },
                 title = { Text("Leave the test?") },
-                text = { Text("Your answers will be lost. The test was counted when you started it, and a section's clock does not stop.") },
+                text = { DialogText("Your answers will be lost. The test was counted when you started it, and a section's clock does not stop.") },
                 confirmButton = { TextButton({ confirmLeave = false; onHome() }) { Text("Leave") } },
                 dismissButton = { TextButton({ confirmLeave = false }) { Text("Keep going") } },
             )
@@ -348,7 +349,7 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
         AlertDialog(
             onDismissRequest = { asked = false },
             title = { Text("Send your answers?") },
-            text = { Text("You cannot come back to this ${if (stage.stage < stage.stages) "part" else "section"} afterwards.") },
+            text = { DialogText("You cannot come back to this ${if (stage.stage < stage.stages) "part" else "section"} afterwards.") },
             confirmButton = { TextButton({ asked = false; onIntent(MockIntent.FinishStage) }) { Text("Send") } },
             dismissButton = { TextButton({ asked = false }) { Text("Not yet") } },
         )
