@@ -50,10 +50,10 @@ def answer(item, mode):
         if mode == "right": return right
         wrong = [o["id"] for o in item.get("options", []) if o["id"] not in right]
         return wrong[:1] or ["xx"]
+    if engine == "WRITTEN_RESPONSE":  # before slots: a writing key's slots are its content points, not answers
+        return [key.get("correct", [""])[0]] if mode == "right" else ["Parks are good."]
     if key.get("slots"):
         return [s[0] for s in key["slots"]] if mode == "right" else ["xx"] * len(key["slots"])
-    if engine == "WRITTEN_RESPONSE" or item.get("maxScore"):
-        return [key.get("correct", [""])[0]] if mode == "right" else ["Parks are good."]
     return key.get("correct") if mode == "right" else ["xx"]
 
 

@@ -90,4 +90,9 @@ class IeltsAcademicTest {
         )
         assertEquals(Cefr.B2, r.sections.getValue("speaking").best.cefr)
     }
+
+    @Test
+    fun itsTestsCountTowardTheLevelBecauseItCoversA1ToC2() {
+        assertTrue(IeltsAcademic.profile.countsTowardLevel)
+    }
 }

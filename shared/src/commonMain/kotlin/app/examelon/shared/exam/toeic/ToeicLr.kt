@@ -20,6 +20,8 @@ object ToeicLr {
         code = CODE,
         title = "TOEIC Listening & Reading",
         checked = "2026-12",
+        // its CEFR table stops at C1, so its tests do not count toward the Examelon level.
+        resultLevels = Cefr.A1..Cefr.C1,
         sections = listOf(
             ExamSection(
                 "listening", "Listening", seconds = 45 * 60, audioPlays = 1,

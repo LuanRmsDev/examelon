@@ -112,4 +112,9 @@ class CambridgeC1AdvancedTest {
             assertNull(CambridgeC1Advanced.result(full - missing), "without $missing")
         }
     }
+
+    @Test
+    fun itsTestsDoNotCountTowardTheLevelBecauseItReportsNothingBelowB2() {
+        assertTrue(!CambridgeC1Advanced.profile.countsTowardLevel)
+    }
 }
