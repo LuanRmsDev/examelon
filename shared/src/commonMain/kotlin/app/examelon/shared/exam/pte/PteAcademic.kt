@@ -36,7 +36,7 @@ object PteAcademic {
                 tasks = listOf(
                     ExamTask("read_aloud", "Read Aloud", 6, ALL, itemSeconds = 40, prepSeconds = 35, speakingTask = "read_aloud", alsoCounts = "reading"),
                     ExamTask("listen_repeat", "Repeat Sentence", 10, ALL, itemSeconds = 15, alsoCounts = "listening"),
-                    ExamTask("describe_image", "Describe Image", 5, ALL, itemSeconds = 40, prepSeconds = 25, photo = true),
+                    ExamTask("describe_image", "Describe Image", 5, ALL, itemSeconds = 40, prepSeconds = 25, photo = true, speakingTask = "retell"),
                     ExamTask(
                         "retell_lecture", "Retell Lecture", 2, ALL, itemSeconds = 40, prepSeconds = 10, listenFirst = true, speakingTask = "retell", alsoCounts = "listening",
                         instructions = "Listen to the lecture. After it, you have 10 seconds to get ready, then 40 seconds to retell it in your own words.",

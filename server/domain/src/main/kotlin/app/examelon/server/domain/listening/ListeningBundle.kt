@@ -19,6 +19,9 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         /** Question types older apps cannot show: a recording that has one is for mock tests only, never in a practice test. */
         private val MOCK_ONLY = setOf(ListeningEngine.WRITTEN_RESPONSE, ListeningEngine.SELECT_WORDS)
 
+        /** Question types whose prompt can be a whole transcript (gaps to fill, words to select). */
+        private val LONG_PROMPTS = setOf(ListeningEngine.FILL_BLANKS, ListeningEngine.SELECT_WORDS)
+
         val ID = Regex("^[a-z0-9][a-z0-9-]{0,63}$")
         val TASK_TYPE = Regex("^[a-z][a-z_]{0,39}$")
         val IMAGE_FILE = Regex("^[a-z0-9][a-z0-9-]{0,63}\\.(jpg|png|webp)$")
@@ -62,7 +65,7 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
             }
             for (q in p.questions) {
                 val qa = "Question ${q.id}"
-                if (q.prompt.length > (if (q.engine == ListeningEngine.SELECT_WORDS) 1500 else 500) || q.explanation.length > 1500 || q.options.size > 10 || q.options.any { it.text.length > 300 || it.id.length > 16 } ||
+                if (q.prompt.length > (if (q.engine in LONG_PROMPTS) 1500 else 500) || q.explanation.length > 1500 || q.options.size > 10 || q.options.any { it.text.length > 300 || it.id.length > 16 } ||
                     q.slotLabels.size > 20 || q.key.slots.size > 20 || q.key.slots.any { s -> s.size > 12 || s.any { it.length > 300 } }) add("$qa has a text or a list that is too long")
                 if (q.explanation.isBlank()) add("$qa has no explanation")
                 if (q.prompt.isBlank()) add("$qa has no prompt")

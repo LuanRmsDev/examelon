@@ -17,11 +17,15 @@ from pathlib import Path
 import numpy as np
 from kokoro import KPipeline
 
-# accent -> (language code of the pipeline, voices: first speaker, second speaker)
+# accent -> (language code of the pipeline, voices: first speaker, second speaker, third speaker). The first two alternate as
+# before; the third is only for a recording with three speakers (PTE Summarize Group Discussion).
 VOICES = {
-    "US": ("a", ("af_heart", "am_michael")),
-    "UK": ("b", ("bf_emma", "bm_george")),
+    "US": ("a", ("af_heart", "am_michael", "af_bella")),
+    "UK": ("b", ("bf_emma", "bm_george", "bf_isabella")),
 }
+# A line spoken by TONE is not spoken: it is a short beep (PTE Select Missing Word replaces the last words with one).
+TONE = "Tone"
+TONE_MS = 1000
 RATE = 24000
 PAUSE_MS = 500
 SPEED = 0.95  # a little slower than natural: these are exam recordings
@@ -44,8 +48,13 @@ def main(src, out, only=""):
         chunks, t_ms = [], 0
         for line in p["transcript"]:
             who = line.get("speaker")
-            voice = voices[(start + speakers.setdefault(who, len(speakers))) % 2]
-            audio = np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in pipe(line["text"], voice=voice, speed=SPEED)])
+            if who == TONE:
+                n = np.arange(int(RATE * TONE_MS / 1000))
+                audio = (0.3 * np.sin(2 * np.pi * 1000 * n / RATE)).astype(np.float32)
+            else:
+                index = speakers.setdefault(who, len(speakers))
+                voice = voices[(start + index) % 2] if index < 2 else voices[2 + (index - 2) % (len(voices) - 2)]
+                audio = np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in pipe(line["text"], voice=voice, speed=SPEED)])
             ms = len(audio) * 1000 // RATE
             line["startMs"], line["endMs"] = t_ms, t_ms + ms
             chunks += [audio, silence]

@@ -1,0 +1,1954 @@
+{
+  "sets": [
+    {
+      "id": "pte-rwfib-01-recycling-at-home",
+      "skill": "reading",
+      "title": "Recycling at home",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Recycling at home\n\nMany families now (1) ________ their rubbish into different bins. Paper, glass and plastic are collected (2) ________, so they can be made into new products. This (3) ________ energy and reduces the amount of waste that goes to landfill. Some towns even give a small (4) ________ to households that recycle well.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "cut"
+            },
+            {
+              "id": "b",
+              "text": "lose"
+            },
+            {
+              "id": "c",
+              "text": "sort"
+            },
+            {
+              "id": "d",
+              "text": "pay"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“sort” fits the meaning and the grammar: “Many families now sort their rubbish into different bins.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "separately"
+            },
+            {
+              "id": "b",
+              "text": "quickly"
+            },
+            {
+              "id": "c",
+              "text": "loudly"
+            },
+            {
+              "id": "d",
+              "text": "rarely"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“separately” fits the meaning and the grammar: “Paper, glass and plastic are collected separately, so they can be made into new products.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "spends"
+            },
+            {
+              "id": "b",
+              "text": "hides"
+            },
+            {
+              "id": "c",
+              "text": "breaks"
+            },
+            {
+              "id": "d",
+              "text": "saves"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“saves” fits the meaning and the grammar: “This saves energy and reduces the amount of waste that goes to landfill.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "punishment"
+            },
+            {
+              "id": "b",
+              "text": "problem"
+            },
+            {
+              "id": "c",
+              "text": "reward"
+            },
+            {
+              "id": "d",
+              "text": "warning"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“reward” fits the meaning and the grammar: “Some towns even give a small reward to households that recycle well.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-02-learning-to-swim",
+      "skill": "reading",
+      "title": "Learning to swim",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Learning to swim\n\nSwimming is a useful skill at any age. Children usually learn in a shallow pool (1) ________ a teacher who stays close to them. At first they practise floating on their (2) ________. When they feel (3) ________, they start to move their arms and legs together. Most beginners can swim a short (4) ________ after a few weeks.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "from"
+            },
+            {
+              "id": "b",
+              "text": "with"
+            },
+            {
+              "id": "c",
+              "text": "until"
+            },
+            {
+              "id": "d",
+              "text": "without"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“with” fits the meaning and the grammar: “Children usually learn in a shallow pool with a teacher who stays close to them.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "backs"
+            },
+            {
+              "id": "b",
+              "text": "feet"
+            },
+            {
+              "id": "c",
+              "text": "heads"
+            },
+            {
+              "id": "d",
+              "text": "hands"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“backs” fits the meaning and the grammar: “At first they practise floating on their backs.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "empty"
+            },
+            {
+              "id": "b",
+              "text": "tired"
+            },
+            {
+              "id": "c",
+              "text": "angry"
+            },
+            {
+              "id": "d",
+              "text": "confident"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“confident” fits the meaning and the grammar: “When they feel confident, they start to move their arms and legs together.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "minute"
+            },
+            {
+              "id": "b",
+              "text": "journey"
+            },
+            {
+              "id": "c",
+              "text": "lesson"
+            },
+            {
+              "id": "d",
+              "text": "distance"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“distance” fits the meaning and the grammar: “Most beginners can swim a short distance after a few weeks.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-03-working-from-home",
+      "skill": "reading",
+      "title": "Working from home",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Working from home\n\nSince the early 2020s, a growing number of office workers have been allowed to work from home for part of the week. Supporters say this (1) ________ the time and money spent on travel. Critics, (2) ________, argue that new employees learn more (3) ________ when they cannot watch experienced colleagues. Many companies have therefore chosen a (4) ________ arrangement, with some days in the office and some at home.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "raises"
+            },
+            {
+              "id": "b",
+              "text": "refuses"
+            },
+            {
+              "id": "c",
+              "text": "reduces"
+            },
+            {
+              "id": "d",
+              "text": "repeats"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“reduces” fits the meaning and the grammar: “Supporters say this reduces the time and money spent on travel.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "however"
+            },
+            {
+              "id": "b",
+              "text": "therefore"
+            },
+            {
+              "id": "c",
+              "text": "besides"
+            },
+            {
+              "id": "d",
+              "text": "meanwhile"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“however” fits the meaning and the grammar: “Critics, however, argue that new employees learn more SLOWLY when they cannot watch experienced colleagues.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "slowly"
+            },
+            {
+              "id": "b",
+              "text": "hardly"
+            },
+            {
+              "id": "c",
+              "text": "recently"
+            },
+            {
+              "id": "d",
+              "text": "nearly"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“slowly” fits the meaning and the grammar: “Critics, HOWEVER, argue that new employees learn more slowly when they cannot watch experienced colleagues.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mixed"
+            },
+            {
+              "id": "b",
+              "text": "missing"
+            },
+            {
+              "id": "c",
+              "text": "silent"
+            },
+            {
+              "id": "d",
+              "text": "single"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“mixed” fits the meaning and the grammar: “Many companies have therefore chosen a mixed arrangement, with some days in the office and some at home.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-04-night-owls-and-early-birds",
+      "skill": "reading",
+      "title": "Night owls and early birds",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Night owls and early birds\n\nSome people feel most alert in the morning, while others do their best work late at night. Researchers believe that these differences are partly (1) ________ from our parents. Our internal clock (2) ________ when we feel sleepy and when we feel awake. Problems can (3) ________ when school or work timetables do not match a person's natural rhythm, (4) ________ to tiredness and poor concentration.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "included"
+            },
+            {
+              "id": "b",
+              "text": "invited"
+            },
+            {
+              "id": "c",
+              "text": "inherited"
+            },
+            {
+              "id": "d",
+              "text": "invented"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“inherited” fits the meaning and the grammar: “Researchers believe that these differences are partly inherited from our parents.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "contains"
+            },
+            {
+              "id": "b",
+              "text": "controls"
+            },
+            {
+              "id": "c",
+              "text": "considers"
+            },
+            {
+              "id": "d",
+              "text": "confirms"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“controls” fits the meaning and the grammar: “Our internal clock controls when we feel sleepy and when we feel awake.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "arrive"
+            },
+            {
+              "id": "b",
+              "text": "argue"
+            },
+            {
+              "id": "c",
+              "text": "arrange"
+            },
+            {
+              "id": "d",
+              "text": "arise"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“arise” fits the meaning and the grammar: “Problems can arise when school or work timetables do not match a person's natural rhythm, LEADING to tiredness and poor concentration.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "leaving"
+            },
+            {
+              "id": "b",
+              "text": "lifting"
+            },
+            {
+              "id": "c",
+              "text": "lending"
+            },
+            {
+              "id": "d",
+              "text": "leading"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“leading” fits the meaning and the grammar: “Problems can ARISE when school or work timetables do not match a person's natural rhythm, leading to tiredness and poor concentration.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-05-the-first-public-libraries",
+      "skill": "reading",
+      "title": "The first public libraries",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "The first public libraries\n\nFor most of history, books were expensive and only rich families could (1) ________ to own them. The first public libraries changed this by letting anyone borrow books (2) ________ of charge. In many cities they were paid for by local taxes or by wealthy donors who believed that education should be (3) ________ to everyone. Today, libraries also (4) ________ computers, courses and quiet places to study.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "allow"
+            },
+            {
+              "id": "b",
+              "text": "afford"
+            },
+            {
+              "id": "c",
+              "text": "offer"
+            },
+            {
+              "id": "d",
+              "text": "admit"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“afford” fits the meaning and the grammar: “For most of history, books were expensive and only rich families could afford to own them.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "freed"
+            },
+            {
+              "id": "b",
+              "text": "free"
+            },
+            {
+              "id": "c",
+              "text": "freely"
+            },
+            {
+              "id": "d",
+              "text": "freedom"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“free” fits the meaning and the grammar: “The first public libraries changed this by letting anyone borrow books free of charge.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "visible"
+            },
+            {
+              "id": "b",
+              "text": "valuable"
+            },
+            {
+              "id": "c",
+              "text": "variable"
+            },
+            {
+              "id": "d",
+              "text": "available"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“available” fits the meaning and the grammar: “In many cities they were paid for by local taxes or by wealthy donors who believed that education should be available to everyone.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "protect"
+            },
+            {
+              "id": "b",
+              "text": "provide"
+            },
+            {
+              "id": "c",
+              "text": "prevent"
+            },
+            {
+              "id": "d",
+              "text": "predict"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“provide” fits the meaning and the grammar: “Today, libraries also provide computers, courses and quiet places to study.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-06-urban-heat-islands",
+      "skill": "reading",
+      "title": "Urban heat islands",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Urban heat islands\n\nCities are often several degrees warmer than the countryside around them. This effect, known as an urban heat island, occurs because roads and buildings (1) ________ heat during the day and release it slowly at night. A lack of trees makes the problem (2) ________, since leaves provide shade and cool the air as water (3) ________ from them. Some cities are now painting roofs white and planting street trees to (4) ________ the effect.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "absolve"
+            },
+            {
+              "id": "b",
+              "text": "absorb"
+            },
+            {
+              "id": "c",
+              "text": "abolish"
+            },
+            {
+              "id": "d",
+              "text": "abandon"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“absorb” fits the meaning and the grammar: “This effect, known as an urban heat island, occurs because roads and buildings absorb heat during the day and release it slowly at night.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "worse"
+            },
+            {
+              "id": "b",
+              "text": "bad"
+            },
+            {
+              "id": "c",
+              "text": "badly"
+            },
+            {
+              "id": "d",
+              "text": "worst"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“worse” fits the meaning and the grammar: “A lack of trees makes the problem worse, since leaves provide shade and cool the air as water EVAPORATES from them.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "evades"
+            },
+            {
+              "id": "b",
+              "text": "evacuates"
+            },
+            {
+              "id": "c",
+              "text": "evaporates"
+            },
+            {
+              "id": "d",
+              "text": "evolves"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“evaporates” fits the meaning and the grammar: “A lack of trees makes the problem WORSE, since leaves provide shade and cool the air as water evaporates from them.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "count"
+            },
+            {
+              "id": "b",
+              "text": "counter"
+            },
+            {
+              "id": "c",
+              "text": "contour"
+            },
+            {
+              "id": "d",
+              "text": "counsel"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“counter” fits the meaning and the grammar: “Some cities are now painting roofs white and planting street trees to counter the effect.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-07-bilingual-advantage",
+      "skill": "reading",
+      "title": "Bilingual advantage",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Bilingual advantage\n\nIt was once widely believed that growing up with two languages (1) ________ children and slowed their development. More recent studies (2) ________ the opposite: bilingual children often become skilled at switching attention between tasks. (3) ________, researchers disagree about how large and how lasting this advantage is, and some experiments have (4) ________ to reproduce the original results.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "confused"
+            },
+            {
+              "id": "b",
+              "text": "consumed"
+            },
+            {
+              "id": "c",
+              "text": "confirmed"
+            },
+            {
+              "id": "d",
+              "text": "conveyed"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“confused” fits the meaning and the grammar: “It was once widely believed that growing up with two languages confused children and slowed their development.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "suppose"
+            },
+            {
+              "id": "b",
+              "text": "supply"
+            },
+            {
+              "id": "c",
+              "text": "support"
+            },
+            {
+              "id": "d",
+              "text": "suggest"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“suggest” fits the meaning and the grammar: “More recent studies suggest the opposite: bilingual children often become skilled at switching attention between tasks.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nevertheless"
+            },
+            {
+              "id": "b",
+              "text": "Likewise"
+            },
+            {
+              "id": "c",
+              "text": "Accordingly"
+            },
+            {
+              "id": "d",
+              "text": "Consequently"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“Nevertheless” fits the meaning and the grammar: “Nevertheless, researchers disagree about how large and how lasting this advantage is, and some experiments have FAILED to reproduce the original results.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "faded"
+            },
+            {
+              "id": "b",
+              "text": "fallen"
+            },
+            {
+              "id": "c",
+              "text": "filled"
+            },
+            {
+              "id": "d",
+              "text": "failed"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“failed” fits the meaning and the grammar: “NEVERTHELESS, researchers disagree about how large and how lasting this advantage is, and some experiments have failed to reproduce the original results.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-08-coral-reefs",
+      "skill": "reading",
+      "title": "Coral reefs",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Coral reefs\n\nCoral reefs cover less than one per cent of the ocean floor, yet they (1) ________ about a quarter of all marine species. Corals are tiny animals that live in (2) ________ with algae, which supply them with food. When the water becomes too warm, the corals expel the algae and turn white, a process called bleaching. If temperatures return to normal (3) ________, the reef can recover; if not, large (4) ________ of coral may die.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "support"
+            },
+            {
+              "id": "b",
+              "text": "suppress"
+            },
+            {
+              "id": "c",
+              "text": "suspend"
+            },
+            {
+              "id": "d",
+              "text": "surpass"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“support” fits the meaning and the grammar: “Coral reefs cover less than one per cent of the ocean floor, yet they support about a quarter of all marine species.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "partnership"
+            },
+            {
+              "id": "b",
+              "text": "membership"
+            },
+            {
+              "id": "c",
+              "text": "leadership"
+            },
+            {
+              "id": "d",
+              "text": "ownership"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“partnership” fits the meaning and the grammar: “Corals are tiny animals that live in partnership with algae, which supply them with food.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "greatly"
+            },
+            {
+              "id": "b",
+              "text": "quickly"
+            },
+            {
+              "id": "c",
+              "text": "largely"
+            },
+            {
+              "id": "d",
+              "text": "lately"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“quickly” fits the meaning and the grammar: “If temperatures return to normal quickly, the reef can recover; if not, large AREAS of coral may die.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "areas"
+            },
+            {
+              "id": "b",
+              "text": "ages"
+            },
+            {
+              "id": "c",
+              "text": "acts"
+            },
+            {
+              "id": "d",
+              "text": "aims"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“areas” fits the meaning and the grammar: “If temperatures return to normal QUICKLY, the reef can recover; if not, large areas of coral may die.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-09-the-economics-of-attention",
+      "skill": "reading",
+      "title": "The economics of attention",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "The economics of attention\n\nMany online services are free to use because their income comes from advertising. In this model, the user's attention is the real (1) ________ being sold. Designers are (2) ________ encouraged to keep people on the screen for as long as possible. Critics argue that features such as endless scrolling (3) ________ weaknesses in human psychology and (4) ________ users' ability to control how they spend their time.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "producer"
+            },
+            {
+              "id": "b",
+              "text": "product"
+            },
+            {
+              "id": "c",
+              "text": "process"
+            },
+            {
+              "id": "d",
+              "text": "profit"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“product” fits the meaning and the grammar: “In this model, the user's attention is the real product being sold.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "conversely"
+            },
+            {
+              "id": "b",
+              "text": "consequently"
+            },
+            {
+              "id": "c",
+              "text": "continuously"
+            },
+            {
+              "id": "d",
+              "text": "comparatively"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“consequently” fits the meaning and the grammar: “Designers are consequently encouraged to keep people on the screen for as long as possible.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "explore"
+            },
+            {
+              "id": "b",
+              "text": "explain"
+            },
+            {
+              "id": "c",
+              "text": "expand"
+            },
+            {
+              "id": "d",
+              "text": "exploit"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“exploit” fits the meaning and the grammar: “Critics argue that features such as endless scrolling exploit weaknesses in human psychology and UNDERMINE users' ability to control how they spend their time.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "undertake"
+            },
+            {
+              "id": "b",
+              "text": "undergo"
+            },
+            {
+              "id": "c",
+              "text": "underline"
+            },
+            {
+              "id": "d",
+              "text": "undermine"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“undermine” fits the meaning and the grammar: “Critics argue that features such as endless scrolling EXPLOIT weaknesses in human psychology and undermine users' ability to control how they spend their time.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-10-citizen-science",
+      "skill": "reading",
+      "title": "Citizen science",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Citizen science\n\nCitizen science projects invite members of the public to (1) ________ to genuine research, for example by counting birds or classifying galaxies in photographs. Such projects can gather data on a scale that would be (2) ________ expensive for professional scientists alone. Sceptics have questioned the (3) ________ of amateur observations, but careful training and the comparison of many independent reports tend to (4) ________ these concerns.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "attribute"
+            },
+            {
+              "id": "b",
+              "text": "contribute"
+            },
+            {
+              "id": "c",
+              "text": "constitute"
+            },
+            {
+              "id": "d",
+              "text": "distribute"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“contribute” fits the meaning and the grammar: “Citizen science projects invite members of the public to contribute to genuine research, for example by counting birds or classifying galaxies in photographs.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "prominently"
+            },
+            {
+              "id": "b",
+              "text": "profoundly"
+            },
+            {
+              "id": "c",
+              "text": "progressively"
+            },
+            {
+              "id": "d",
+              "text": "prohibitively"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“prohibitively” fits the meaning and the grammar: “Such projects can gather data on a scale that would be prohibitively expensive for professional scientists alone.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "flexibility"
+            },
+            {
+              "id": "b",
+              "text": "probability"
+            },
+            {
+              "id": "c",
+              "text": "liability"
+            },
+            {
+              "id": "d",
+              "text": "reliability"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“reliability” fits the meaning and the grammar: “Sceptics have questioned the reliability of amateur observations, but careful training and the comparison of many independent reports tend to MITIGATE these concerns.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mitigate"
+            },
+            {
+              "id": "b",
+              "text": "migrate"
+            },
+            {
+              "id": "c",
+              "text": "mediate"
+            },
+            {
+              "id": "d",
+              "text": "motivate"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“mitigate” fits the meaning and the grammar: “Sceptics have questioned the RELIABILITY of amateur observations, but careful training and the comparison of many independent reports tend to mitigate these concerns.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-11-antibiotic-resistance",
+      "skill": "reading",
+      "title": "Antibiotic resistance",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Antibiotic resistance\n\nBacteria evolve resistance to antibiotics through natural selection: when a drug kills most of a population, the few cells that happen to (1) ________ it survive and multiply. The (2) ________ of antibiotics in medicine and farming has greatly accelerated this process. Unless new drugs are developed, routine operations could become far more (3) ________, as infections that are currently easy to treat might once again prove (4) ________.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "withstand"
+            },
+            {
+              "id": "b",
+              "text": "withdraw"
+            },
+            {
+              "id": "c",
+              "text": "without"
+            },
+            {
+              "id": "d",
+              "text": "withhold"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“withstand” fits the meaning and the grammar: “Bacteria evolve resistance to antibiotics through natural selection: when a drug kills most of a population, the few cells that happen to withstand it survive and multiply.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "overlap"
+            },
+            {
+              "id": "b",
+              "text": "overuse"
+            },
+            {
+              "id": "c",
+              "text": "overview"
+            },
+            {
+              "id": "d",
+              "text": "overtime"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“overuse” fits the meaning and the grammar: “The overuse of antibiotics in medicine and farming has greatly accelerated this process.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "hazardous"
+            },
+            {
+              "id": "b",
+              "text": "harmonious"
+            },
+            {
+              "id": "c",
+              "text": "hilarious"
+            },
+            {
+              "id": "d",
+              "text": "humorous"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“hazardous” fits the meaning and the grammar: “Unless new drugs are developed, routine operations could become far more hazardous, as infections that are currently easy to treat might once again prove FATAL.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "formal"
+            },
+            {
+              "id": "b",
+              "text": "fatal"
+            },
+            {
+              "id": "c",
+              "text": "frugal"
+            },
+            {
+              "id": "d",
+              "text": "final"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“fatal” fits the meaning and the grammar: “Unless new drugs are developed, routine operations could become far more HAZARDOUS, as infections that are currently easy to treat might once again prove fatal.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-12-historical-memory",
+      "skill": "reading",
+      "title": "Historical memory",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Historical memory\n\nHistorians increasingly recognise that collective memory is not a simple record of the past but an active (1) ________. Communities select, emphasise and sometimes (2) ________ events according to present needs. Monuments, school textbooks and national holidays all (3) ________ which stories are remembered. This does not mean that the past is invented, but it does (4) ________ that memory deserves critical study in its own right.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "recollection"
+            },
+            {
+              "id": "b",
+              "text": "reconsideration"
+            },
+            {
+              "id": "c",
+              "text": "reconstruction"
+            },
+            {
+              "id": "d",
+              "text": "reconciliation"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“reconstruction” fits the meaning and the grammar: “Historians increasingly recognise that collective memory is not a simple record of the past but an active reconstruction.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "emit"
+            },
+            {
+              "id": "b",
+              "text": "admit"
+            },
+            {
+              "id": "c",
+              "text": "omit"
+            },
+            {
+              "id": "d",
+              "text": "commit"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“omit” fits the meaning and the grammar: “Communities select, emphasise and sometimes omit events according to present needs.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "shake"
+            },
+            {
+              "id": "b",
+              "text": "share"
+            },
+            {
+              "id": "c",
+              "text": "shape"
+            },
+            {
+              "id": "d",
+              "text": "shade"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“shape” fits the meaning and the grammar: “Monuments, school textbooks and national holidays all shape which stories are remembered.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "comply"
+            },
+            {
+              "id": "b",
+              "text": "apply"
+            },
+            {
+              "id": "c",
+              "text": "supply"
+            },
+            {
+              "id": "d",
+              "text": "imply"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“imply” fits the meaning and the grammar: “This does not mean that the past is invented, but it does imply that memory deserves critical study in its own right.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-13-sleep-and-memory",
+      "skill": "reading",
+      "title": "Sleep and memory",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Sleep and memory\n\nScientists have found that sleep plays an important role in memory. During deep sleep, the brain seems to (1) ________ information learned during the day and store it more firmly. Students who stay up all night before an exam may (2) ________ remember less than those who rest. A short nap after studying can also (3) ________ recall, according to (4) ________ small studies.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "report"
+            },
+            {
+              "id": "b",
+              "text": "replay"
+            },
+            {
+              "id": "c",
+              "text": "replace"
+            },
+            {
+              "id": "d",
+              "text": "repair"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“replay” fits the meaning and the grammar: “During deep sleep, the brain seems to replay information learned during the day and store it more firmly.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "whereas"
+            },
+            {
+              "id": "b",
+              "text": "therefore"
+            },
+            {
+              "id": "c",
+              "text": "unless"
+            },
+            {
+              "id": "d",
+              "text": "although"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "“therefore” fits the meaning and the grammar: “Students who stay up all night before an exam may therefore remember less than those who rest.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "imply"
+            },
+            {
+              "id": "b",
+              "text": "impress"
+            },
+            {
+              "id": "c",
+              "text": "import"
+            },
+            {
+              "id": "d",
+              "text": "improve"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“improve” fits the meaning and the grammar: “A short nap after studying can also improve recall, according to SEVERAL small studies.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "several"
+            },
+            {
+              "id": "b",
+              "text": "severe"
+            },
+            {
+              "id": "c",
+              "text": "serious"
+            },
+            {
+              "id": "d",
+              "text": "separate"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“several” fits the meaning and the grammar: “A short nap after studying can also IMPROVE recall, according to several small studies.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-14-plant-based-diets",
+      "skill": "reading",
+      "title": "Plant-based diets",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "Plant-based diets\n\nInterest in plant-based diets has grown rapidly in recent years. Some people make the change for health (1) ________, while others are motivated by concern for animals or the environment. Producing meat generally (2) ________ more land and water than growing crops for people to eat directly. (3) ________, nutritionists warn that those who give up animal products should plan their meals carefully to (4) ________ missing important nutrients such as vitamin B12.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "reasons"
+            },
+            {
+              "id": "b",
+              "text": "lessons"
+            },
+            {
+              "id": "c",
+              "text": "seasons"
+            },
+            {
+              "id": "d",
+              "text": "regions"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“reasons” fits the meaning and the grammar: “Some people make the change for health reasons, while others are motivated by concern for animals or the environment.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "retires"
+            },
+            {
+              "id": "b",
+              "text": "recovers"
+            },
+            {
+              "id": "c",
+              "text": "requires"
+            },
+            {
+              "id": "d",
+              "text": "reverses"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“requires” fits the meaning and the grammar: “Producing meat generally requires more land and water than growing crops for people to eat directly.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Even so"
+            },
+            {
+              "id": "b",
+              "text": "In short"
+            },
+            {
+              "id": "c",
+              "text": "For instance"
+            },
+            {
+              "id": "d",
+              "text": "As a result"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“Even so” fits the meaning and the grammar: “Even so, nutritionists warn that those who give up animal products should plan their meals carefully to AVOID missing important nutrients such as vitamin B12.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "avoid"
+            },
+            {
+              "id": "b",
+              "text": "avert"
+            },
+            {
+              "id": "c",
+              "text": "award"
+            },
+            {
+              "id": "d",
+              "text": "await"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“avoid” fits the meaning and the grammar: “EVEN SO, nutritionists warn that those who give up animal products should plan their meals carefully to avoid missing important nutrients such as vitamin B12.”"
+        }
+      ]
+    },
+    {
+      "id": "pte-rwfib-15-a-weekend-market",
+      "skill": "reading",
+      "title": "A weekend market",
+      "topic": "pte_rw_fill_in_the_blanks",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Below is a text with blanks. Choose the right word for each blank.",
+      "passage": "A weekend market\n\nEvery Sunday a small market opens in the main square of our town. Farmers (1) ________ fresh fruit, vegetables and cheese from the villages nearby. The prices are often (2) ________ than in the supermarket. Many people go there in the morning to buy food for the week and to (3) ________ their friends. The market (4) ________ at two o'clock in the afternoon.",
+      "items": [
+        {
+          "id": "g1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 1: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "bake"
+            },
+            {
+              "id": "b",
+              "text": "borrow"
+            },
+            {
+              "id": "c",
+              "text": "break"
+            },
+            {
+              "id": "d",
+              "text": "bring"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "“bring” fits the meaning and the grammar: “Farmers bring fresh fruit, vegetables and cheese from the villages nearby.”"
+        },
+        {
+          "id": "g2",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 2: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "louder"
+            },
+            {
+              "id": "b",
+              "text": "later"
+            },
+            {
+              "id": "c",
+              "text": "lower"
+            },
+            {
+              "id": "d",
+              "text": "longer"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“lower” fits the meaning and the grammar: “The prices are often lower than in the supermarket.”"
+        },
+        {
+          "id": "g3",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 3: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "melt"
+            },
+            {
+              "id": "b",
+              "text": "mend"
+            },
+            {
+              "id": "c",
+              "text": "meet"
+            },
+            {
+              "id": "d",
+              "text": "meat"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "“meet” fits the meaning and the grammar: “Many people go there in the morning to buy food for the week and to meet their friends.”"
+        },
+        {
+          "id": "g4",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Gap 4: choose the word that fits.",
+          "options": [
+            {
+              "id": "a",
+              "text": "closes"
+            },
+            {
+              "id": "b",
+              "text": "closing"
+            },
+            {
+              "id": "c",
+              "text": "close"
+            },
+            {
+              "id": "d",
+              "text": "closed"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "“closes” fits the meaning and the grammar: “The market closes at two o'clock in the afternoon.”"
+        }
+      ]
+    }
+  ]
+}

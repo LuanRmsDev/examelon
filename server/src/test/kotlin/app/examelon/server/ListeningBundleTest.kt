@@ -15,7 +15,7 @@ class ListeningBundleTest {
 
     // Shared recordings in content/listening/<set>/, and the ones only one exam uses in exams/<exam>/content/listening/.
     private fun bundles() = (contentRoot.listFiles { f -> f.isDirectory }.orEmpty().toList() +
-        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().flatMap { listOf(File(it, "content/listening"), File(it, "content/photographs")) })
+        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().flatMap { listOf(File(it, "content/listening"), File(it, "content/photographs"), File(it, "content/images")) })
         .map { it to File(it, "listening.json") }.filter { it.second.isFile }
 
     @Test
@@ -33,7 +33,7 @@ class ListeningBundleTest {
         for ((_, file) in bundles()) {
             // A written answer has no single right text: it is assessed like writing, not keyed.
             for (q in ListeningBundle.parse(file.readText()).passages.flatMap { it.questions }.filter { it.engine != ListeningEngine.WRITTEN_RESPONSE }) {
-                val perfect = if (q.key.slots.isNotEmpty()) q.key.slots.map { it.first() } else q.key.correct
+                val perfect = if (q.key.slots.isNotEmpty() && q.engine != ListeningEngine.SELECT_WORDS) q.key.slots.map { it.first() } else q.key.correct
                 val score = ListeningScoring.score(q.engine, q.key, perfect, q.maxScore.toDouble())
                 assertTrue(score.correct, "${q.id} does not give full marks for its own key")
             }

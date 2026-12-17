@@ -237,8 +237,8 @@ class MockTestService(
             slot.kind == PHOTO || slot.kind == LISTEN || slot.task != null -> {
                 val service = speaking ?: throw NotFound("This test has no speaking questions.")
                 val task = slot.task?.let { SpeakingTask.fromWire(it) } ?: SpeakingTask.SPEAK_TOPIC
-                // A recording's answer is marked against what was written with it: the accepted answers, or the key points.
-                val answers = if (slot.kind == LISTEN) listening?.questionsOf(listOf(slot.ref))?.minByOrNull { it.order }?.key?.correct.orEmpty() else emptyList()
+                // A recording's or a picture's answer is marked against what was written with it: the accepted answers, or the key points.
+                val answers = if (slot.kind == LISTEN || slot.kind == PHOTO) listening?.questionsOf(listOf(slot.ref))?.minByOrNull { it.order }?.key?.correct.orEmpty() else emptyList()
                 val feedback = service.examAttempt(slot.ref.takeIf { slot.kind == INTERVIEW }, task, slot.seconds.coerceAtLeast(1), wav, answers)
                 val content = feedback.criteria.firstOrNull { it.key == "content" || it.key == "accuracy" }?.score
                 Json.encodeToString(InterviewAnswer.serializer(), InterviewAnswer(feedback.overall, feedback.transcript, feedback.criteria.map { "${it.label}: ${it.note}" }, content))
@@ -410,7 +410,7 @@ class MockTestService(
                 val pool = photos(def, task).shuffled(random)
                 for (n in 0 until task.items) {
                     val photo = pool.getOrNull(n) ?: continue
-                    slots += SpeakSlot(PHOTO, photo.id, photo.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, type = task.type)
+                    slots += SpeakSlot(PHOTO, photo.id, photo.cefrLevel, seconds = speakSeconds(task), prepSeconds = task.prepSeconds, task = task.speakingTask, type = task.type)
                 }
             }
             task.speakingTask != null -> {

@@ -1,0 +1,418 @@
+{
+  "sets": [
+    {
+      "id": "pte-mcma-01-community-gardens",
+      "skill": "reading",
+      "title": "Community gardens",
+      "topic": "pte_reading_multiple_answers",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "Community gardens\n\nCommunity gardens are shared spaces where local residents grow fruit, vegetables and flowers together. They are often created on empty plots of land that would otherwise be left unused. Members usually pay a small annual fee and agree to look after their own section, as well as helping with shared tasks such as watering and composting.\n\nResearch suggests that these gardens bring several benefits. Gardeners tend to eat more fresh vegetables than people who do not garden, and the physical work provides gentle exercise. Perhaps more importantly, community gardens give neighbours a reason to meet and talk. In areas where people rarely know those living nearby, a garden can become a place where friendships form across generations.\n\nThere are also challenges. Land in cities is valuable, and gardens may be removed when an owner decides to build on the site. Some projects also struggle to keep volunteers involved after the first enthusiastic year.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the text, which of the following are benefits of community gardens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They provide some physical exercise."
+            },
+            {
+              "id": "b",
+              "text": "They are free for everyone to use."
+            },
+            {
+              "id": "c",
+              "text": "They help neighbours get to know each other."
+            },
+            {
+              "id": "d",
+              "text": "Members eat more fresh vegetables."
+            },
+            {
+              "id": "e",
+              "text": "They increase the value of land in cities."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "c",
+              "d"
+            ]
+          },
+          "explanation": "The second paragraph names three benefits: more fresh vegetables, gentle exercise, and a reason for neighbours to meet. Members pay a fee, and the value of land is a threat to the gardens, not a benefit."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-02-the-four-day-week",
+      "skill": "reading",
+      "title": "The four-day week",
+      "topic": "pte_reading_multiple_answers",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "The four-day week\n\nSeveral companies have experimented with a four-day working week in which employees work fewer hours for the same pay. The idea is not simply to give workers more free time. Supporters argue that shorter weeks force teams to cut unnecessary meetings and focus on the tasks that matter most, so that output stays the same or even rises.\n\nResults from trials have been encouraging but mixed. Many participating firms reported lower levels of staff illness and found it easier to recruit new employees. Workers said they felt less stressed and had more time for family and exercise. However, the model has proved harder to apply in sectors such as healthcare and retail, where a service must be available every day and shorter hours simply mean hiring more staff.\n\nEconomists also point out that companies which volunteer for trials may already be well organised and enthusiastic about the idea, so their results may not apply to businesses in general.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which of the following points are made in the text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The trial results may not represent all businesses."
+            },
+            {
+              "id": "b",
+              "text": "Output always fell during the trials."
+            },
+            {
+              "id": "c",
+              "text": "Trial companies found recruitment easier."
+            },
+            {
+              "id": "d",
+              "text": "Workers were paid less for working fewer days."
+            },
+            {
+              "id": "e",
+              "text": "The model is harder to use where services run every day."
+            },
+            {
+              "id": "f",
+              "text": "Most trials took place in hospitals."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "Recruitment was easier (paragraph 2), services that run every day make the model harder, and the last paragraph warns that volunteer firms may not be typical. Pay stayed the same, output stayed the same or rose, and hospitals are mentioned only as a difficult sector."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-03-why-we-procrastinate",
+      "skill": "reading",
+      "title": "Why we procrastinate",
+      "topic": "pte_reading_multiple_answers",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "Why we procrastinate\n\nProcrastination, the habit of delaying tasks that we know we should do, is often blamed on laziness or poor time management. Psychologists increasingly see it differently. In their view, procrastination is mainly a way of managing emotions. When a task makes us feel anxious, bored or unsure of ourselves, putting it off brings immediate relief, even though it creates more stress later.\n\nThis explains why simply buying a better diary rarely solves the problem. Strategies that address feelings tend to work better. Breaking a large task into very small first steps can make it seem less threatening, and being kind to ourselves after a delay, rather than harshly self-critical, appears to reduce future procrastination. Removing easy distractions, such as a phone on the desk, also helps.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the text, which strategies help to reduce procrastination?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Criticising yourself strongly."
+            },
+            {
+              "id": "b",
+              "text": "Being kind to yourself after a delay."
+            },
+            {
+              "id": "c",
+              "text": "Buying a better diary."
+            },
+            {
+              "id": "d",
+              "text": "Starting with a very small step."
+            },
+            {
+              "id": "e",
+              "text": "Keeping distractions out of reach."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "d",
+              "e"
+            ]
+          },
+          "explanation": "The second paragraph recommends small first steps, self-kindness and removing distractions. It says a better diary rarely helps and that harsh self-criticism makes things worse."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-04-rewilding",
+      "skill": "reading",
+      "title": "Rewilding",
+      "topic": "pte_reading_multiple_answers",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "Rewilding\n\nRewilding is an approach to conservation that aims to restore natural processes rather than to manage landscapes in detail. Instead of deciding exactly which species should live in an area, rewilding projects remove barriers such as drainage channels or fences and, in some cases, reintroduce animals that were lost, such as beavers or wild cattle. These animals then reshape the land through their own behaviour: beavers build dams that create wetlands, while grazing animals keep some areas open and allow others to become woodland.\n\nAdvocates argue that this produces richer and more resilient ecosystems at a lower long-term cost than traditional management. Critics are less convinced. Farmers worry that reintroduced predators could threaten livestock, and some ecologists warn that the outcomes of rewilding are difficult to predict, which makes it hard to set clear targets or measure success.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which concerns about rewilding are mentioned in the text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It removes too many fences used by tourists."
+            },
+            {
+              "id": "b",
+              "text": "It costs more than traditional management in the long run."
+            },
+            {
+              "id": "c",
+              "text": "Results are hard to predict and measure."
+            },
+            {
+              "id": "d",
+              "text": "Beavers destroy existing wetlands."
+            },
+            {
+              "id": "e",
+              "text": "Predators could harm farm animals."
+            }
+          ],
+          "selectCount": 2,
+          "maxScore": 2,
+          "key": {
+            "correct": [
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "The critics' points are the risk to livestock and the difficulty of predicting outcomes and measuring success. The text says rewilding may cost less, and beavers create wetlands."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-05-learning-a-musical-instrument",
+      "skill": "reading",
+      "title": "Learning a musical instrument",
+      "topic": "pte_reading_multiple_answers",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "Learning a musical instrument\n\nLearning to play a musical instrument takes time and patience, but many adults who start later in life say it is worth the effort. Music teachers note that adult learners are often more motivated than children because they chose to learn. They also understand theory more quickly. On the other hand, adults usually have less free time to practise, and they can become frustrated when progress is slow.\n\nTeachers recommend short, regular practice sessions rather than long ones once a week. Playing with other people, for example in a community band, keeps learners interested and helps them improve their sense of rhythm.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the text, which are advantages that adult learners have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They rarely feel frustrated."
+            },
+            {
+              "id": "b",
+              "text": "They are often more motivated."
+            },
+            {
+              "id": "c",
+              "text": "They understand theory more quickly."
+            },
+            {
+              "id": "d",
+              "text": "They always prefer to play alone."
+            },
+            {
+              "id": "e",
+              "text": "They have more free time to practise."
+            }
+          ],
+          "selectCount": 2,
+          "maxScore": 2,
+          "key": {
+            "correct": [
+              "b",
+              "c"
+            ]
+          },
+          "explanation": "Teachers say adults are more motivated and understand theory faster. Adults have less free time, can become frustrated, and the text recommends playing with others."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-06-the-placebo-effect",
+      "skill": "reading",
+      "title": "The placebo effect",
+      "topic": "pte_reading_multiple_answers",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "The placebo effect\n\nA placebo is a treatment with no active ingredient, such as a sugar pill, which nevertheless produces a measurable improvement in some patients. The effect is strongest for symptoms that are influenced by attention and expectation, such as pain, nausea and fatigue, and much weaker for conditions such as infections or broken bones.\n\nSurprisingly, placebos can work even when patients are told that the pill is inactive. Researchers think that the ritual of treatment itself, including a caring conversation with a doctor, triggers the body's own pain-relieving responses. Because of this, medical trials compare new drugs with placebos rather than with no treatment at all: a drug is only considered effective if it performs better than the placebo.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which statements about placebos are supported by the text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are an effective cure for infections."
+            },
+            {
+              "id": "b",
+              "text": "They can help even when patients know the pill is inactive."
+            },
+            {
+              "id": "c",
+              "text": "New drugs must perform better than a placebo in trials."
+            },
+            {
+              "id": "d",
+              "text": "Doctors give them instead of real drugs in trials."
+            },
+            {
+              "id": "e",
+              "text": "They work best on symptoms such as pain and nausea."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "Paragraph 1 links placebos to pain, nausea and fatigue; paragraph 2 says they work even when patients are told, and that drugs must beat a placebo. Infections respond weakly."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-07-fast-fashion",
+      "skill": "reading",
+      "title": "Fast fashion",
+      "topic": "pte_reading_multiple_answers",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "Fast fashion\n\nFast fashion refers to clothing that is designed, produced and sold very quickly and cheaply, so that shops can offer new styles every few weeks. For shoppers, the attraction is obvious: fashionable clothes at low prices. However, the environmental cost is high. The textile industry uses large amounts of water, and many cheap garments are made from synthetic fibres that release tiny plastic particles when washed. Because the clothes are not built to last, a large proportion end up in landfill within a year.\n\nSome brands now offer repair services or take back old clothes for recycling, and second-hand shopping has become more popular, particularly among young people.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which of these are problems of fast fashion mentioned in the text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "High water use."
+            },
+            {
+              "id": "b",
+              "text": "Shops change styles too rarely."
+            },
+            {
+              "id": "c",
+              "text": "Garments are thrown away quickly."
+            },
+            {
+              "id": "d",
+              "text": "Repair services are too expensive."
+            },
+            {
+              "id": "e",
+              "text": "Release of plastic particles in washing."
+            },
+            {
+              "id": "f",
+              "text": "Prices are too high for young people."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "The text names water use, microplastics from synthetic fibres and clothes ending in landfill within a year. Prices are low, styles change often, and repair is mentioned as a solution."
+        }
+      ]
+    },
+    {
+      "id": "pte-mcma-08-a-town-festival",
+      "skill": "reading",
+      "title": "A town festival",
+      "topic": "pte_reading_multiple_answers",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+      "passage": "A town festival\n\nEvery summer our town has a three-day festival in the park. On the first day there is a parade with music and dancers. On the second day local families sell food from around the world. The last day is for children, with games, face painting and a small theatre show. Entry to the park is free, but some activities cost a little money. The festival ends with fireworks over the lake.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which things happen at the festival?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A football match."
+            },
+            {
+              "id": "b",
+              "text": "Food from around the world."
+            },
+            {
+              "id": "c",
+              "text": "Fireworks over the lake."
+            },
+            {
+              "id": "d",
+              "text": "A concert in a theatre on the first day."
+            },
+            {
+              "id": "e",
+              "text": "A parade with music."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "The parade is on day one, world food on day two and fireworks at the end. There is no football match, and the theatre show is for children on the last day."
+        }
+      ]
+    }
+  ]
+}

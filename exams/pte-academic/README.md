@@ -1,6 +1,6 @@
 # PTE Academic
 
-Code `pte_academic`. Status: **planned 2026-12-17; phases 1 (profile and score conversion) and 2 (engine work) done.** This file is the plan; it becomes the exam's notes as each phase lands, as in `det/`. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
+Code `pte_academic`. Status: **planned 2026-12-17; phases 1 to 4 done (profile, engine, content, mock definition); phase 5 (QA) in progress.** This file is the plan; it becomes the exam's notes as each phase lands, as in `det/`. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
 
 Official sources, read on 2026-12-17:
 - *PTE Academic Score Guide, Test Taker*, July 2025 (pearsonpte.com, "Score_Guide (Test Taker) - PTE Academic - July 2025"): item counts, scoring and traits per question type (section 7), the CEFR alignment (page 11) and the IELTS concordance (page 12).
@@ -151,8 +151,8 @@ To start the pool, about three tests' worth of each new type:
 
 1. **Profile and score conversion** (shared), with tests. **Done 2026-12-17.**
 2. **Engine work:** integrated scoring (`alsoCounts`), speaking questions after a recording, recording that starts when a recording ends, Reorder scored by pairs, the Highlight Incorrect Words engine. Each generic, each with tests. **Done 2026-12-17**: `ExamTask.alsoCounts` and `listenFirst` (speaking `listen` slots, marked against the key written with the recording), ORDERING scored per pair when an item is worth more than one point, and the `SELECT_WORDS` engine (migration V37). Respond to a Situation uses written situation prompts (`speakingTask = situation`) shown on screen, not a recording.
-3. **Content:** the new types above, with their gates; Kokoro audio built and checked.
-4. **Mock definition** (`PteAcademicMock`), listed in `MOCK_EXAMS` on the server and in the app, with a test that builds a whole test from the files in git.
+3. **Content:** the new types above, with their gates; Kokoro audio built and checked. **Done 2026-12-17**: every amount in the table above, in `content/` (see `content/SOURCES.md`); 22 Answer Short Question recordings of the shared prompts. Describe Image is marked against the key points written with each chart (`speakingTask = retell` on a photo task). Recordings are on the short side of Pearson's ranges: lectures about 110–130 words, discussions 120–210 words, so about 50 s to 1.5 min of audio. Summarize Spoken Text has no word-count rule of its own (a listening written answer carries no range); the instructions say 50–70 words.
+4. **Mock definition** (`PteAcademicMock`), listed in `MOCK_EXAMS` on the server and in the app, with a test that builds a whole test from the files in git. **Done 2026-12-17** (`PteAcademicMockTest`). The result counts 80 questions, not 65: each gap of the five Reading and Writing fill-in texts is scored, and counted, on its own.
 5. **Real run** in the local QA harness: the flow rules, the per-question timers, audio playing once, the recording starting by itself, the result and the review; then the QA agent's review.
 
 ## Known gaps against the real exam (expected in the first version)

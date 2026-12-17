@@ -104,7 +104,11 @@ data class ExamTask(
     val feedback: Boolean = false,
     /** Each question of a recording plays only its own stretch of it (the question's evidence span): one line of a conversation. */
     val segments: Boolean = false,
-    /** Speaking: the published prompts the questions come from, by [app.examelon.shared.api.SpeakingTask] wire name. */
+    /**
+     * Speaking: the published prompts the questions come from, by [app.examelon.shared.api.SpeakingTask] wire name. For a [photo] or
+     * [listenFirst] task, which draws no prompts, how the answer is marked against the key written with the picture or the recording
+     * (`retell`: its key points; `short_answer`: its accepted answers); null marks it as free speech.
+     */
     val speakingTask: String? = null,
     /** Speaking: seconds to read and think before recording. */
     val prepSeconds: Int = 0,

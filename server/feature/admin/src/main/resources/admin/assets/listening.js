@@ -206,10 +206,11 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
       });
       const body = [];
       const words = q.engine === 'SELECT_WORDS';
+      const long = words || q.engine === 'FILL_BLANKS';
       const numbered = h('p', { class: 'small muted mono' });
       const number = () => { numbered.textContent = q.prompt.split(/\s+/).filter(Boolean).map((w, n) => n + ':' + w).join('  '); };
       body.push(field(words ? 'The transcript as shown, with the changed words in it' : 'Question',
-        h('textarea', { rows: words ? '5' : '2', maxlength: words ? '1500' : '500', value: q.prompt, oninput: (e) => { q.prompt = e.target.value; if (words) number(); } })));
+        h('textarea', { rows: words ? '5' : '2', maxlength: long ? '1500' : '500', value: q.prompt, oninput: (e) => { q.prompt = e.target.value; if (words) number(); } })));
       if (words) {
         number();
         body.push(numbered, field('Positions of the changed words (numbers above, separated by commas)',
