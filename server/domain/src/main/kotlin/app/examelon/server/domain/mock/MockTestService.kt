@@ -439,7 +439,7 @@ class MockTestService(
             val items = questions[p.id].orEmpty().sortedBy { it.order }.map { q ->
                 ItemFields(q.id, ExerciseEngine.valueOf(q.engine.name), q.prompt, q.options, q.slotLabels, q.selectCount, q.maxScore, key = q.key, explanation = q.explanation)
             }
-            StoredSet(p.id, ExerciseSkill.LISTEN_WRITE, p.title, p.taskType, p.cefrLevel, emptyList(), "Listen, then answer. You hear the recording once.", null, null, items, "published")
+            StoredSet(p.id, ExerciseSkill.LISTEN_WRITE, p.title, p.taskType, p.cefrLevel, emptyList(), "Listen, then answer. The rules for playing the recording are at the start of the section.", null, null, items, "published")
         }
     }
 

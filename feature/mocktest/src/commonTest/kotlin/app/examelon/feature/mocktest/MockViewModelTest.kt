@@ -51,7 +51,7 @@ private class FakeBackend : MockBackend {
     override suspend fun exams() = MockExamList(listOf(exam))
     override suspend fun start(exam: String): MockSession {
         startStatus?.let { throw ApiException("Today's free test is used.", it) }
-        return MockSession("m1", exam, "TOEFL iBT", SECTIONS, "2026-12-14T12:00:00Z")
+        return MockSession("m1", exam, "TOEFL iBT", this.exam.sections, "2026-12-14T12:00:00Z")
     }
     override suspend fun startSection(sessionId: String, section: Int): MockSectionStart { if (openFails) throw ApiException("Not ready"); opened += section; return stage(section, 1, stages = if (section == 0) 2 else 1) }
     override suspend fun submit(sessionId: String, section: Int, request: MockSubmit): MockSubmitted {
@@ -170,5 +170,26 @@ class MockViewModelTest {
         assertEquals(1, vm.state.value.position)
         vm.send(MockIntent.Next)
         assertEquals(1, vm.state.value.position, "the last question stays")
+    }
+
+    @Test
+    fun aRecordingPlaysAsManyTimesAsTheSectionAllowsAndNoMore() {
+        val backend = FakeBackend().apply { exam = EXAM.copy(sections = listOf(MockSectionInfo("listening", "Listening", 600, 2, listOf("Extracts"), audioPlays = 2))) }
+        val vm = model(backend); dispatcher.scheduler.runCurrent()
+        vm.send(MockIntent.Start, MockIntent.BeginSection)
+        assertEquals(2, vm.state.value.playsLeft("a.m4a"))
+        vm.send(MockIntent.Played("a.m4a"))
+        assertEquals(1, vm.state.value.playsLeft("a.m4a"))
+        vm.send(MockIntent.Played("a.m4a"), MockIntent.Played("a.m4a"))
+        assertEquals(0, vm.state.value.playsLeft("a.m4a"))
+        assertEquals(2, vm.state.value.plays["a.m4a"], "a third press is not counted")
+        assertEquals(2, vm.state.value.playsLeft("b.m4a"), "another recording has its own plays")
+    }
+
+    @Test
+    fun aSectionWithoutARuleAllowsOnePlay() {
+        val vm = model(FakeBackend()); dispatcher.scheduler.runCurrent()
+        vm.send(MockIntent.Start, MockIntent.BeginSection, MockIntent.Played("a.m4a"))
+        assertEquals(0, vm.state.value.playsLeft("a.m4a"))
     }
 }

@@ -51,8 +51,8 @@ data class MockState(
     val answers: Map<String, List<String>> = emptyMap(),
     val speak: Map<Int, SpeakStatus> = emptyMap(),
     val speakMessage: String? = null,
-    /** Recordings already played. A recording plays once (the exam's rule), so its address is kept here. */
-    val played: Set<String> = emptySet(),
+    /** How many times each recording has been started, by its address. The exam's rule (once, or twice for Cambridge) is [MockSectionInfo.audioPlays]. */
+    val plays: Map<String, Int> = emptyMap(),
     /** When the section ends, in the ViewModel's clock (epoch milliseconds). 0 when no section is open. */
     val deadlineMs: Long = 0,
     val result: MockResult? = null,
@@ -61,6 +61,9 @@ data class MockState(
     val info: MockSectionInfo? get() = (session?.sections ?: exam?.sections)?.getOrNull(section)
     val sections: List<MockSectionInfo> get() = session?.sections ?: exam?.sections.orEmpty()
     val isLastSection: Boolean get() = section >= sections.lastIndex
+
+    /** Plays a recording still has: the section's rule minus the plays used (a section without a rule allows one). */
+    fun playsLeft(url: String): Int = ((info?.audioPlays ?: 1) - (plays[url] ?: 0)).coerceAtLeast(0)
 
     val questions: List<MockQuestion> = stage?.let { s ->
         s.parts.flatMapIndexed { i, p -> p.set.items.map { ItemQuestion(i, p.task, it) } } + s.speaking.map { SpeakQuestion(it) }

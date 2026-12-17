@@ -83,7 +83,13 @@ data class MockSubmitted(val next: MockSectionStart? = null)
 
 /** An exam-scale score as an estimate: the best guess and the range it could fall in. */
 @Serializable
-data class MockScore(val label: String, val best: String, val low: String, val high: String, val cefr: String)
+data class MockScore(
+    val label: String, val best: String, val low: String, val high: String,
+    /** The CEFR level, or empty when the exam reports none for this score (Cambridge under 160). */
+    val cefr: String,
+    /** The exam's own grade for the score ("Grade B", "Level B2", "Below B2"), when it has one. Added later, so older servers leave it empty. */
+    val grade: String = "",
+)
 
 /** What `POST /v1/mock/{id}/finish` answers. [scale] names the exam's scale ("TOEFL iBT, 1 to 6"); [overall] and [sections] are null when a section was not taken. */
 @Serializable

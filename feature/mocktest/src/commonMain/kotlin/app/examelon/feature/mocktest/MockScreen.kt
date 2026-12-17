@@ -214,7 +214,7 @@ private fun Intro(state: MockState, onIntent: (MockIntent) -> Unit) {
             if ("listening" in sectionSkills || "speaking" in sectionSkills) add("use headphones")
         }.joinToString(" and ") + "."
         Text(
-            "• $tips" + (if ("listening" in sectionSkills) " Listening recordings play once." else "") + (if ("speaking" in sectionSkills) " Speaking uses your microphone." else ""),
+            "• $tips" + exam.sections.firstOrNull { it.skill == "listening" }?.audioPlays?.let { " Listening recordings play ${times(it)}." }.orEmpty() + (if ("speaking" in sectionSkills) " Speaking uses your microphone." else ""),
             style = Examelon.type.body, color = c.inkMuted,
         )
         Text("• It counts as your free test for today from the moment you start. Afterwards you can go through every question.", style = Examelon.type.body, color = c.inkMuted)
@@ -233,7 +233,7 @@ private fun SectionIntro(info: MockSectionInfo, index: Int, total: Int, onBegin:
         if (info.tasks.isNotEmpty()) Text("Task types: ${info.tasks.joinToString(", ")}.", style = Examelon.type.body, color = c.inkMuted)
         Text("• The ${minutes(info.seconds)} start when you press the button, and they keep running.", style = Examelon.type.body, color = c.inkMuted)
         if (!info.canGoBack) Text("• You cannot go back to an earlier question.", style = Examelon.type.body, color = c.inkMuted)
-        info.audioPlays?.let { Text("• Each recording plays ${if (it == 1) "once" else "$it times"}. Press play when you are ready.", style = Examelon.type.body, color = c.inkMuted) }
+        info.audioPlays?.let { Text("• Each recording plays ${times(it)}. Press play when you are ready.", style = Examelon.type.body, color = c.inkMuted) }
         if (info.adaptive) Text("• The section has two parts. How you do in the first decides how hard the second is.", style = Examelon.type.body, color = c.inkMuted)
         if (info.skill == "speaking") Text("• Allow the microphone. Record each answer, then go on. Speak clearly and at a natural pace.", style = Examelon.type.body, color = c.inkMuted)
         Text("Section ${index + 1} of $total", style = Examelon.type.caption, color = c.inkMuted)
@@ -308,15 +308,15 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
                     addPiece = { item, id -> onIntent(MockIntent.AddPiece(q.part, item, id)) },
                     removePiece = { item, id -> onIntent(MockIntent.RemovePiece(q.part, item, id)) },
                 )
-                // The recording is played by this button, once; the item itself carries no play button.
+                // The recording is played by this button, as many times as the exam allows; the item itself carries no play button.
                 q.item.audioUrl?.let { url ->
-                    Once(url in state.played, enabled = true) { onIntent(MockIntent.Played(url)); onPlay(url) }
+                    Plays(state.playsLeft(url), state.info?.audioPlays ?: 1) { onIntent(MockIntent.Played(url)); onPlay(url) }
                 }
                 ItemBlock(q.item.copy(audioUrl = null, imageUrl = null), state.answers[q.key].orEmpty(), actions = actions, onPlay = {})
             }
             is SpeakQuestion -> SpeakingBlock(
                 q, state.speak[q.item.index], micMessage ?: state.speakMessage.takeIf { state.speak[q.item.index] == SpeakStatus.FAILED }, recording, recordedMs, limitMs,
-                played = q.item.audioUrl?.let { it in state.played } ?: false,
+                played = q.item.audioUrl?.let { state.playsLeft(it) == 0 } ?: false,
                 onPlay = { url -> onIntent(MockIntent.Played(url)); onPlay(url) },
                 onRecord = {
                     scope.launch {
@@ -355,12 +355,21 @@ private fun Playing(state: MockState, onIntent: (MockIntent) -> Unit, onPlay: (S
     }
 }
 
-/** A recording button that works once: a second press is not allowed, as in the exam. */
+/** How many plays, in words: "once", "twice", "3 times". */
+private fun times(n: Int) = when (n) { 1 -> "once"; 2 -> "twice"; else -> "$n times" }
+
+/** A recording button that works as many times as the exam allows (once, or twice): a press after that is not allowed, as in the exam. */
 @Composable
-private fun Once(played: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun Plays(left: Int, allowed: Int, onClick: () -> Unit) {
+    val note = when {
+        left == 0 -> "You have heard this recording."
+        allowed == 1 -> "You hear it once."
+        left == allowed -> "You hear it ${times(allowed)}."
+        else -> "You can hear it once more."
+    }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s1)) {
-        ListenButton(if (played) ListenState.Done else ListenState.Ready, onClick, enabled = enabled && !played)
-        Text(if (played) "You have heard this recording." else "You hear it once.", style = Examelon.type.caption, color = Examelon.colors.inkMuted)
+        ListenButton(if (left == 0) ListenState.Done else ListenState.Ready, onClick, enabled = left > 0)
+        Text(note, style = Examelon.type.caption, color = Examelon.colors.inkMuted)
     }
 }
 
@@ -404,9 +413,10 @@ private fun Result(out: MockResult, onFinished: () -> Unit, onOpenReview: (Strin
     ExCard(padding = Space.s5) {
         out.overall?.let { overall ->
             Row(horizontalArrangement = Arrangement.spacedBy(Space.s4), verticalAlignment = Alignment.CenterVertically) {
-                LevelBadge(overall.cefr, large = true)
+                if (overall.cefr.isNotEmpty()) LevelBadge(overall.cefr, large = true)
                 Column {
                     Text(overall.best, style = Examelon.type.heading2, color = c.ink)
+                    if (overall.grade.isNotEmpty()) Text(overall.grade, style = Examelon.type.bodyStrong, color = c.ink)
                     Text("Overall, likely between ${overall.low} and ${overall.high} · ${out.scale}", style = Examelon.type.caption, color = c.inkMuted)
                 }
             }
@@ -424,8 +434,8 @@ private fun Score(s: MockScore) {
     val c = Examelon.colors
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(Space.s3), verticalAlignment = Alignment.CenterVertically) {
         Text(s.label, Modifier.weight(1f), style = Examelon.type.bodyStrong, color = c.ink)
-        Text("${s.best}  (${s.low}–${s.high})", style = Examelon.type.body, color = c.inkMuted)
-        LevelBadge(s.cefr)
+        Text(if (s.best == s.low && s.best == s.high) s.best else "${s.best}  (${s.low}–${s.high})", style = Examelon.type.body, color = c.inkMuted)
+        if (s.cefr.isNotEmpty()) LevelBadge(s.cefr)
     }
 }
 

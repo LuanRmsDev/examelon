@@ -53,7 +53,7 @@ class MockViewModel(
             is MockIntent.AddPiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.addPiece(it, intent.optionId) }
             is MockIntent.RemovePiece -> answer(intent.part, intent.item.id) { ExerciseAnswers.removePiece(it, intent.optionId) }
             MockIntent.Next -> _state.update { if (it.step == MockStep.PLAYING && !it.isLastQuestion) it.copy(position = it.position + 1) else it }
-            is MockIntent.Played -> _state.update { it.copy(played = it.played + intent.url) }
+            is MockIntent.Played -> _state.update { if (it.playsLeft(intent.url) > 0) it.copy(plays = it.plays + (intent.url to (it.plays[intent.url] ?: 0) + 1)) else it }
             is MockIntent.Speak -> speak(intent.index, intent.wav)
             MockIntent.FinishStage -> if (!_state.value.sending) submit()
             MockIntent.TimeUp -> submit()
@@ -110,7 +110,7 @@ class MockViewModel(
                 if (stage.parts.isEmpty() && stage.speaking.isEmpty()) {
                     _state.update { it.copy(step = MockStep.OPEN_FAILED, message = EMPTY) }
                 } else {
-                    _state.update { show(it.copy(answers = emptyMap(), speak = emptyMap(), played = emptySet()), stage) }
+                    _state.update { show(it.copy(answers = emptyMap(), speak = emptyMap(), plays = emptyMap()), stage) }
                 }
             } catch (e: CancellationException) {
                 throw e
