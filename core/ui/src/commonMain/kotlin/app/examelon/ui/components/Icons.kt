@@ -41,7 +41,8 @@ object ExIcons {
 
     // General interface icons, Lucide-style at 2px stroke (design-system README: Iconography).
     val Home = ExIcon(listOf("M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z"))
-    val Practice = ExIcon(listOf("M6.5 6.5v11", "M17.5 6.5v11", "M3.5 9.5v5", "M20.5 9.5v5", "M6.5 12h11"))
+    /** A graduation cap: studying, not working out. */
+    val Practice = ExIcon(listOf("M2 9.5 12 5l10 4.5-10 4.5z", "M6 11.3V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.7", "M22 9.5V15"))
     val Profile = ExIcon(listOf("M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"), circles = listOf(Triple(12f, 8f, 4f)))
     val Chevron = ExIcon(listOf("M9 6l6 6-6 6"))
     val ChevronLeft = ExIcon(listOf("M15 6l-6 6 6 6"))

@@ -26,7 +26,7 @@ Every app screen has the same bottom navigation bar with 4 tabs. It is one share
 | --- | --- | --- |
 | Home | House | Home |
 | Tests | Stopwatch (the design system's exam timer icon) | Tests |
-| Practice | Dumbbell | Practice |
+| Practice | Graduation cap | Practice |
 | Profile | Person | Profile |
 
 - Active tab: the icon sits on a `brand-soft` pill, and icon and label turn `brand` green. Inactive tabs use `ink-muted`. The pill marks the active tab by shape, not only by color.
@@ -124,7 +124,7 @@ Skill rows show the skill’s icon in its color on a matching soft tile. Combine
 
 Profile holds the user’s details, the theme setting, legal links and log out. It is drawn 980 px tall to show the whole page; on a phone it scrolls under the fixed navigation bar.
 
-- Header: initials avatar "MS", the name "Maya Santos" and the email maya@example.com.
+- Header: a full-width `brand` band with the initials avatar, the same greeting as Home ("Good afternoon, Maya"), the email and a small "Free plan" or "Premium plan" pill.
 - Your details (each row opens its setting): Native language, Portuguese; Target exam, IELTS Academic; Target score, Band 7.5; Exam date, Mar 14, 2027.
 - Appearance: a three-option selector, System (the default), Light and Dark, each with an icon, and the note "System follows your device setting." In the prototype, choosing Light or Dark switches the whole screen at once.
 - Legal: Terms of Service, Privacy Policy and Open-source licenses.
@@ -146,7 +146,7 @@ The web version has the same 5 screens and content as mobile, on the canvas’s 
 | Home, after placement test | Level card with the 6 skills in a 3-column grid; side column with the recommendation and a "Your goal" card (exam, target score, exam date) |
 | Tests | The 10 exams as a 3-column card grid |
 | Practice | Skills and Combined skills as 3-column card grids |
-| Profile | Account card on the left; Your details, Appearance, Legal and Log out on the right |
+| Profile | The greeting band across the top; below it two equal columns: the learner's things on the left (Your details, Your level, Plan) and the app's on the right (Appearance, Practice, Legal, Log out) |
 
 The "Your goal" card exists only on web; it reuses the target exam, target score and exam date from Profile.
 
