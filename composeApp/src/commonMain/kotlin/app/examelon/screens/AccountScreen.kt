@@ -1,5 +1,7 @@
 package app.examelon.screens
 
+import app.examelon.ui.components.DialogText
+import app.examelon.ui.components.DialogBody
 import app.examelon.data.auth.authMessage
 import app.examelon.domain.auth.Account
 import app.examelon.ui.components.ExTextField
@@ -58,7 +60,7 @@ private fun DeleteWarningDialog(account: Account, onContinue: () -> Unit, onDism
         onDismissRequest = onDismiss,
         title = { Text("Delete your account?") },
         text = {
-            Text(
+            DialogText(
                 "This permanently deletes the account${account.email?.let { " for $it" } ?: ""}, along with your settings and progress. " +
                     "It can't be undone. You can sign up again later, but you'll start from the beginning.",
             )
@@ -79,7 +81,7 @@ private fun DeleteAccountDialog(onDelete: suspend () -> Unit, onDismiss: () -> U
         onDismissRequest = { if (!working) onDismiss() },
         title = { Text("Type \"$DELETE_PHRASE\" to confirm") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+            DialogBody {
                 Text("This is the last step. Your account and its progress will be deleted for good.")
                 ExTextField(typed, { typed = it }, DELETE_PHRASE, labelInside = true, enabled = !working)
                 error?.let { Text(it, color = Examelon.colors.danger) }

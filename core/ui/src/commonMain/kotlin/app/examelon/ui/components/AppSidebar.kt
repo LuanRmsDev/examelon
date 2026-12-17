@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -39,7 +41,7 @@ fun AppSidebar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modi
     val c = Examelon.colors
     Row(modifier.width(241.dp).fillMaxHeight()) {
         Column(
-            Modifier.width(240.dp).fillMaxHeight().background(c.surface)
+            Modifier.width(240.dp).fillMaxHeight().background(c.surface).verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Start))
                 .padding(Space.s4), verticalArrangement = Arrangement.spacedBy(Space.s6),
         ) {

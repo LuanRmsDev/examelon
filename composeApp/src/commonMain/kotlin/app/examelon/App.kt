@@ -1,6 +1,7 @@
 
 package app.examelon
 
+import app.examelon.ui.components.DialogText
 import app.examelon.core.audio.rememberAudioCache
 import app.examelon.domain.auth.SessionState
 import app.examelon.domain.billing.Purchases
@@ -147,7 +148,7 @@ private fun CacheSpaceDialog() {
         onDismissRequest = cache::notNow,
         title = { Text("Make room for more clips?") },
         text = {
-            Text(
+            DialogText(
                 "Examelon keeps the clips you listen to on this device${if (size > 0) " (${size / 1_000_000} MB so far)" else ""}, " +
                     "so they play instantly and use no mobile data. That space is now full. " +
                     "May we delete the saved clips to make room? They will download again when you need them. " +

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,15 +36,22 @@ fun ErrorScreen(
     val c = Examelon.colors
     Box(modifier.fillMaxSize().safeDrawingPadding()) {
         if (onBack != null) FeatureBackAction(onBack)
+        // Centered while it fits; on a short window (a phone on its side) it scrolls, and it starts below the back control.
         Column(
-            Modifier.align(Alignment.Center).widthIn(max = 420.dp).padding(Space.s6),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = if (onBack != null) Space.s16 else 0.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Space.s4),
+            verticalArrangement = Arrangement.Center,
         ) {
+            Column(
+                Modifier.widthIn(max = 420.dp).padding(Space.s6),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Space.s4),
+            ) {
             Text(title, style = Examelon.type.heading2, color = c.ink, textAlign = TextAlign.Center)
             Text(message, style = Examelon.type.body, color = c.inkMuted, textAlign = TextAlign.Center)
             PrimaryButton(retryLabel, onRetry)
             if (secondaryLabel != null && onSecondary != null) QuietAction(secondaryLabel, onSecondary)
+            }
         }
     }
 }
