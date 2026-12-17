@@ -27,6 +27,35 @@ class ExerciseContentTest {
 
     @Test fun aGoodSetPasses() = assertEquals(emptyList(), problems(set(choice())))
 
+    private val passage = "The bridge was closed because of repairs. Traffic moved slowly through the town."
+    private fun highlight(vararg spans: String) = ItemFields("q1", ExerciseEngine.HIGHLIGHT, "Why was the bridge closed?", key = AnswerKey(slots = listOf(spans.toList())), explanation = "e")
+    private fun readingSet(item: ItemFields, topic: String = "det_interactive_reading", text: String? = passage) =
+        SetFields("det-ir-1", "reading", "A bridge", topic, "B1", listOf("det"), passage = text, items = listOf(item))
+
+    @Test fun aHighlightOfWordsOfThePassagePasses() = assertEquals(emptyList(), problems(readingSet(highlight("because of repairs", "Because of repairs."))))
+
+    @Test fun aHighlightMustBeWordsOfThePassageInOrder() {
+        assertTrue(problems(readingSet(highlight("repairs of because"))).any { "words of the passage" in it })
+        assertTrue(problems(readingSet(highlight("because of repairs"), text = null)).any { "needs a passage" in it || "needs the passage" in it })
+    }
+
+    @Test fun aHighlightNeedsOneSlotOfSpansAndNoOptions() {
+        assertTrue(problems(readingSet(highlight())).any { "accepted highlights" in it })
+        val twoSlots = ItemFields("q1", ExerciseEngine.HIGHLIGHT, "?", key = AnswerKey(slots = listOf(listOf("repairs"), listOf("town"))), explanation = "e")
+        assertTrue(problems(readingSet(twoSlots)).any { "accepted highlights" in it })
+    }
+
+    @Test fun aHighlightIsForMockTestsOnly() =
+        assertTrue(problems(readingSet(highlight("because of repairs"), topic = "academic_texts")).any { "mock tests only" in it })
+
+    @Test fun aParagraphToCompleteMayHaveManyGaps() {
+        val gaps = (1..12).map { listOf("w$it") }
+        val ok = ItemFields("q1", ExerciseEngine.FILL_BLANKS, (1..12).joinToString(" ") { "a___" }, key = AnswerKey(slots = gaps), explanation = "e")
+        assertEquals(emptyList(), problems(set(ok)))
+        val tooMany = ItemFields("q1", ExerciseEngine.FILL_BLANKS, (1..21).joinToString(" ") { "a___" }, key = AnswerKey(slots = (1..21).map { listOf("w") }), explanation = "e")
+        assertTrue(problems(set(tooMany)).any { "1 to 20 gaps" in it })
+    }
+
     @Test fun theKeyMustNameAnExistingOption() =
         assertTrue(problems(set(choice(correct = "zz"))).any { "key" in it })
 

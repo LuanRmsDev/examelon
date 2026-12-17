@@ -9,7 +9,8 @@
    "exams": [
     "ielts_academic",
     "ielts_general",
-    "toefl_ibt"
+    "toefl_ibt",
+    "det"
    ],
    "prepSeconds": 0,
    "responseSeconds": 30,
@@ -25,7 +26,8 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "cambridge_b2_first"
+    "cambridge_b2_first",
+    "det"
    ],
    "prepSeconds": 0,
    "responseSeconds": 40,

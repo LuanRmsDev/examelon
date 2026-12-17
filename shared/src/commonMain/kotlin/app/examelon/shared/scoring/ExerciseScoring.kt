@@ -21,6 +21,7 @@ object ExerciseScoring {
                 QuestionScore(it.fraction * maxScore, maxScore, it.wordCorrect)
             }
             ExerciseEngine.WRITTEN_RESPONSE -> throw IllegalArgumentException("A written response is assessed with WritingScoring")
+            ExerciseEngine.HIGHLIGHT -> HighlightScoring.score(key, answer, maxScore)
         }
 
     /** The accepted orders: the main one in [AnswerKey.correct], the others in [AnswerKey.slots] (one list each). */

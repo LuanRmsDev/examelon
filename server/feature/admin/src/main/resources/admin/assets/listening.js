@@ -1,7 +1,7 @@
 // Listening content in the admin dashboard: lists of tests and recordings, and the editors for both.
 // Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
-const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True / False / Not given'], ['FILL_BLANKS', 'Fill the gaps'], ['MATCHING', 'Matching'], ['DICTATION', 'Dictation (type the sentence)']];
+const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True / False / Not given'], ['FILL_BLANKS', 'Fill the gaps'], ['MATCHING', 'Matching'], ['DICTATION', 'Dictation (type the sentence)'], ['WRITTEN_RESPONSE', 'Written answer (mock tests only)']];
 const TASK_TYPES = [['listen_comprehension', 'Listen and answer'], ['choose_response', 'Choose the response'], ['dictation', 'Dictation']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const ACCENTS = ['US', 'UK', 'Australia', 'Canada', 'Ireland', 'India', 'Scotland'];
@@ -214,6 +214,8 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
       if (q.engine === 'MATCHING') body.push(matchesEditor(q));
       if (q.engine === 'DICTATION') body.push(field('The sentence (one accepted version per line)', h('textarea', { rows: '2', maxlength: '600', value: q.dictation, oninput: (e) => { q.dictation = e.target.value; } }),
         'Spelling and capital letters do not change the score.'));
+      if (q.engine === 'WRITTEN_RESPONSE') body.push(field('Points a good answer covers (one per line; words that show it separated by |)', h('textarea', { rows: '3', maxlength: '1200', value: q.dictation, oninput: (e) => { q.dictation = e.target.value; } }),
+        'Optional. A recording with a written answer can only be used by mock tests, not by a listening test.'));
       body.push(field('Explanation shown after answering', h('textarea', { rows: '2', maxlength: '1500', value: q.explanation, oninput: (e) => { q.explanation = e.target.value; } })));
       body.push(h('div', { class: 'upfields' }, from, to));
       return h('div', { class: 'qcard' },
@@ -295,6 +297,10 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
           return { ...base, options: q.options.map((o) => ({ id: o.id, text: o.text.trim() })), slotLabels: q.matches.map((m) => m.label.trim()),
             key: { slots: q.matches.map((m) => [m.answer]) }, maxScore: q.matches.length };
         }
+        if (q.engine === 'WRITTEN_RESPONSE') {
+          const points = q.dictation.split('\n').map((l) => l.split('|').map((w) => w.trim()).filter(Boolean)).filter((p) => p.length);
+          return { ...base, key: { slots: points } };
+        }
         const answers = q.dictation.split('\n').map((a) => a.trim()).filter(Boolean);
         if (!answers.length) throw new Error(at + ' needs the sentence.');
         return { ...base, key: { slots: [answers] } };
@@ -351,7 +357,7 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
           correct: q.key.correct || [],
           slots: q.engine === 'FILL_BLANKS' ? slots.map((s, i) => ({ label: q.slotLabels[i] || '', answers: s.join('\n') })) : [{ label: '', answers: '' }],
           matches: q.engine === 'MATCHING' ? slots.map((s, i) => ({ label: q.slotLabels[i] || '', answer: s[0] || '' })) : [{ label: '', answer: '' }],
-          dictation: q.engine === 'DICTATION' ? (slots[0] || []).join('\n') : '',
+          dictation: q.engine === 'DICTATION' ? (slots[0] || []).join('\n') : q.engine === 'WRITTEN_RESPONSE' ? slots.map((p) => p.join(' | ')).join('\n') : '',
           from: q.evidenceLines ? q.evidenceLines[0] : 0, to: q.evidenceLines ? q.evidenceLines[1] : 0 };
       }) };
   }

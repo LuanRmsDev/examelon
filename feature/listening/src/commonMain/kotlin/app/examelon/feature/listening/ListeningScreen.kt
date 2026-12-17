@@ -273,7 +273,7 @@ private fun QuestionBlock(q: ListeningQuestion, session: ListeningSession, revie
                 q.options.forEach { o ->
                     AnswerOption(optionKey(o.id), o.text, optionState(o.id, o.id in answer, review?.key?.correct), { onIntent(ListeningIntent.Choose(q, o.id)) }, enabled = !locked)
                 }
-            ListeningEngine.FILL_BLANKS, ListeningEngine.DICTATION ->
+            ListeningEngine.FILL_BLANKS, ListeningEngine.DICTATION, ListeningEngine.WRITTEN_RESPONSE ->
                 repeat(q.slotCount) { i ->
                     ExTextField(
                         value = answer.getOrNull(i).orEmpty(),
@@ -380,7 +380,7 @@ private fun ResultQuestion(q: ListeningQuestion, review: QuestionReview) {
                 q.options.forEach { o ->
                     AnswerOption(optionKey(o.id), o.text, optionState(o.id, o.id in review.answer, review.key.correct), {}, enabled = false)
                 }
-            ListeningEngine.FILL_BLANKS, ListeningEngine.DICTATION ->
+            ListeningEngine.FILL_BLANKS, ListeningEngine.DICTATION, ListeningEngine.WRITTEN_RESPONSE ->
                 repeat(q.slotCount) { i ->
                     val mine = review.answer.getOrNull(i).orEmpty()
                     Text(

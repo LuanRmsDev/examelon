@@ -88,23 +88,28 @@ About 2 hours and 200 multiple-choice questions.
 
 ## Duolingo English Test (DET)
 
-- **Length:** about 1 hour, taken at home: about 5 min of setup, about 45 min of adaptive graded questions, and about 10 min of ungraded Writing and Speaking samples that are sent to institutions.
-- **13 question types, in test order:**
-  1. Read and Select: decide whether each word is a real English word.
-  2. Fill in the Blanks: complete a word when only its first half is shown.
-  3. Read and Complete: type the missing endings of words in a paragraph.
-  4. Listen and Type: type the sentence you hear (up to 3 plays).
-  5. Interactive Reading: six questions on one passage.
-  6. Interactive Listening: a campus situation; fill in words, choose replies, write a summary.
+Checked 2026-12-17 against the *DET Question Guide (2026)* and the *Scoring Guide for Teachers, 2026*; details, timings and counts per type are in [`exams/det/README.md`](../exams/det/README.md).
+
+- **Length:** about 1 hour, at home. Every question has its own timer; most of the first part is adaptive after each answer.
+- **13 question types, in the guide's order:**
+  1. Read and Select (5 s each)
+  2. Fill in the Blanks (20 s)
+  3. Read and Complete (3 min)
+  4. Listen and Type (1 min, up to 3 plays)
+  5. Interactive Reading (six questions on one passage, including Highlight the Answer)
+  6. Interactive Listening (Listen and Complete, Listen and Respond, Summarize the Conversation)
   7. Write About the Photo
-  8. Interactive Writing: answer a question, then a follow-up on a new angle.
+  8. Interactive Writing
   9. Speak About the Photo
-  10. Read, Then Speak: answer a written question aloud.
-  11. Interactive Speaking: a short spoken conversation with a character; questions adapt to the answers.
-  12. Writing Sample (ungraded, sent to schools)
-  13. Speaking Sample (ungraded, video sent to schools)
-- **Scale:** 10–160 overall and for each subscore, in steps of 5.
-- **To simulate:** very short timed items; continuous adaptivity; a conversation with a character.
+  10. Read, Then Speak
+  11. Interactive Speaking
+  12. Writing Sample
+  13. Speaking Sample (12 and 13 are scored in 2026 and sent to schools)
+- **Scale:** 10–160 in steps of 5.
+  - Four subscores: Listening, Speaking, Reading, Writing. The overall is their average, rounded up to 5.
+  - Four combined subscores: Comprehension, Conversation, Literacy, Production.
+- **CEFR (official table):** C2 155–160, C1 130–150, B2 100–125, B1 60–95, A1–A2 10–55.
+- **To simulate:** very short timed items, adaptivity, a conversation with turns, photos.
 
 ## PTE Academic
 
@@ -181,7 +186,8 @@ Mappings between these scales and CEFR MUST come from each owner's official conc
 - [C1 Advanced exam format — Cambridge English](https://cambridgeenglish.org/exams-and-tests/advanced/exam-format/)
 - [TOEIC L&R test format — IIBC](https://www.iibc-global.org/english/toeic/test/lr/about/format.html)
 - [TOEIC listening — EF](https://www.ef.com/ca/english-tests/toeic/listening/)
-- [Duolingo English Test question types — LingoLeap](https://lingoleap.ai/duolingo-english-test)
+- [DET Question Guide (2026) — Duolingo](https://englishtest-static.duolingo.com/media/resources/Questions%20Guide%202026.pdf)
+- [DET Scoring Guide for Teachers (2026) — Duolingo](https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20(2026).pdf)
 - [PTE Academic format — PrepEx](https://prepex.ai/pte/format)
 - [SVAR Test 2026 guide — FACE Prep](https://faceprep.in/article/svar-test-complete-guide-2026/)
 - [SVAR Spoken English (U.S.) fact sheet — SHL](https://service.shl.com/docs/SVAR%20-%20Spoken%20English%20%28U.S.%29.pdf)

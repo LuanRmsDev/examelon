@@ -15,6 +15,20 @@ window.examelonAudio = (() => {
     a.play().catch(finish(false));
   }
 
+  // Plays startMs..endMs of the clip, then stops and reports it as played to the end.
+  function playRange(url, startMs, endMs, onEnd) {
+    stopPlayback();
+    const a = new Audio(url);
+    audio = a;
+    const finish = (completed) => () => { if (audio === a) { audio = null; a.pause(); onEnd(completed); } };
+    const end = endMs / 1000;
+    a.addEventListener('timeupdate', () => { if (a.currentTime >= end) finish(true)(); });
+    a.addEventListener('ended', finish(true));
+    a.addEventListener('error', finish(false));
+    a.addEventListener('loadedmetadata', () => { a.currentTime = startMs / 1000; a.play().catch(finish(false)); }, { once: true });
+    a.load();
+  }
+
   // Warms the browser's HTTP cache (the CDN marks clips as cacheable for a long time), so the next play needs no download.
   function prefetch(url) {
     try { fetch(url, { mode: 'no-cors' }).catch(() => {}); } catch (e) { /* offline: playback will try again */ }
@@ -111,5 +125,5 @@ window.examelonAudio = (() => {
     return btoa(bin);
   }
 
-  return { play, prefetch, stopPlayback, startRecording, stopRecording, cancelRecording };
+  return { play, playRange, prefetch, stopPlayback, startRecording, stopRecording, cancelRecording };
 })();

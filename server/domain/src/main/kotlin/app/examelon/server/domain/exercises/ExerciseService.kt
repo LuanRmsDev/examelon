@@ -43,7 +43,7 @@ class ExerciseService(
      */
     fun sets(skill: ExerciseSkill, topic: String?, level: String?, exam: String?, seed: Long, offset: Int, limit: Int): ExerciseSetList {
         val matching = repository.publishedRows(skill).filter { r ->
-            (topic.isNullOrBlank() || r.topic == topic) && (level.isNullOrBlank() || r.level == level) &&
+            r.topic !in ExerciseContent.MOCK_ONLY_TOPICS && (topic.isNullOrBlank() || r.topic == topic) && (level.isNullOrBlank() || r.level == level) &&
                 (exam.isNullOrBlank() || exam in r.exams)
         }
         val useSeed = if (seed != 0L) seed else Random.nextLong(1, Long.MAX_VALUE)
@@ -55,7 +55,7 @@ class ExerciseService(
     }
 
     fun facets(skill: ExerciseSkill): ExerciseFacets {
-        val rows = repository.publishedRows(skill)
+        val rows = repository.publishedRows(skill).filter { it.topic !in ExerciseContent.MOCK_ONLY_TOPICS }
         fun count(values: List<String>) = values.groupingBy { it }.eachCount().map { FacetCount(it.key, it.value) }.sortedBy { it.value }
         return ExerciseFacets(
             topics = count(rows.map { it.topic }), levels = count(rows.map { it.level }),
@@ -127,7 +127,9 @@ class ExerciseService(
         },
     )
 
-    private fun published(id: String): StoredSet = repository.set(id)?.takeIf { it.status == "published" } ?: throw NotFound("Unknown set")
+    /** A set Practice may open: published, and not one kept for mock tests. */
+    private fun published(id: String): StoredSet =
+        repository.set(id)?.takeIf { it.status == "published" && it.topic !in ExerciseContent.MOCK_ONLY_TOPICS } ?: throw NotFound("Unknown set")
 
     private fun summary(s: StoredSet) = ExerciseSetSummary(s.id, s.skill, s.title, s.topic, s.level, s.exams, s.items.size, s.passage != null, s.timeLimitSec)
 

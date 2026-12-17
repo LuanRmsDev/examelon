@@ -1,0 +1,794 @@
+{
+ "sets": [
+  {
+   "id": "det-fib-a2-1",
+   "skill": "vocabulary",
+   "title": "Complete the word A2 (1)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "We had lunch in the kitc___ because it was raining.",
+     "key": {
+      "slots": [
+       [
+        "hen",
+        "kitchen"
+       ]
+      ]
+     },
+     "explanation": "The word is “kitchen”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "My brother usua___ walks to school with his friends.",
+     "key": {
+      "slots": [
+       [
+        "lly",
+        "usually"
+       ]
+      ]
+     },
+     "explanation": "The word is “usually”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Please close the win___, it is cold in here.",
+     "key": {
+      "slots": [
+       [
+        "dow",
+        "window"
+       ]
+      ]
+     },
+     "explanation": "The word is “window”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "She bought a new jac___ for the winter.",
+     "key": {
+      "slots": [
+       [
+        "ket",
+        "jacket"
+       ]
+      ]
+     },
+     "explanation": "The word is “jacket”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The shop ope___ at nine o'clock every morning.",
+     "key": {
+      "slots": [
+       [
+        "ns",
+        "opens"
+       ]
+      ]
+     },
+     "explanation": "The word is “opens”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "I can't find my ke___ anywhere in the house.",
+     "key": {
+      "slots": [
+       [
+        "ys",
+        "keys"
+       ]
+      ]
+     },
+     "explanation": "The word is “keys”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-a2-2",
+   "skill": "vocabulary",
+   "title": "Complete the word A2 (2)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "It was a beaut___ day, so we went to the beach.",
+     "key": {
+      "slots": [
+       [
+        "iful",
+        "beautiful"
+       ]
+      ]
+     },
+     "explanation": "The word is “beautiful”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "He drinks a glass of wat___ after every meal.",
+     "key": {
+      "slots": [
+       [
+        "er",
+        "water"
+       ]
+      ]
+     },
+     "explanation": "The word is “water”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Our teac___ gave us a lot of homework today.",
+     "key": {
+      "slots": [
+       [
+        "her",
+        "teacher"
+       ]
+      ]
+     },
+     "explanation": "The word is “teacher”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "They visi___ their grandparents last weekend.",
+     "key": {
+      "slots": [
+       [
+        "ted",
+        "visited"
+       ]
+      ]
+     },
+     "explanation": "The word is “visited”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The bus was late, so I arri___ at work at ten.",
+     "key": {
+      "slots": [
+       [
+        "ved",
+        "arrived"
+       ]
+      ]
+     },
+     "explanation": "The word is “arrived”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "There is a small gar___ behind our house.",
+     "key": {
+      "slots": [
+       [
+        "den",
+        "garden"
+       ]
+      ]
+     },
+     "explanation": "The word is “garden”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-b1-1",
+   "skill": "vocabulary",
+   "title": "Complete the word B1 (1)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The museum was extre___ crowded on Sunday afternoon.",
+     "key": {
+      "slots": [
+       [
+        "mely",
+        "extremely"
+       ]
+      ]
+     },
+     "explanation": "The word is “extremely”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "You need a valid pass___ to travel abroad.",
+     "key": {
+      "slots": [
+       [
+        "port",
+        "passport"
+       ]
+      ]
+     },
+     "explanation": "The word is “passport”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "She apolo___ for being late to the meeting.",
+     "key": {
+      "slots": [
+       [
+        "gised",
+        "apologised",
+        "gized",
+        "apologized"
+       ]
+      ]
+     },
+     "explanation": "The word is “apologised”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The film was so bor___ that I fell asleep.",
+     "key": {
+      "slots": [
+       [
+        "ing",
+        "boring"
+       ]
+      ]
+     },
+     "explanation": "The word is “boring”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "We must red___ the amount of plastic we use.",
+     "key": {
+      "slots": [
+       [
+        "uce",
+        "reduce"
+       ]
+      ]
+     },
+     "explanation": "The word is “reduce”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The hotel offe___ free breakfast to all guests.",
+     "key": {
+      "slots": [
+       [
+        "red",
+        "offered",
+        "rs",
+        "offers"
+       ]
+      ]
+     },
+     "explanation": "The word is “offered”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-b1-2",
+   "skill": "vocabulary",
+   "title": "Complete the word B1 (2)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "He is respon___ for training new staff.",
+     "key": {
+      "slots": [
+       [
+        "sible",
+        "responsible"
+       ]
+      ]
+     },
+     "explanation": "The word is “responsible”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Prices have incre___ a lot since last year.",
+     "key": {
+      "slots": [
+       [
+        "ased",
+        "increased"
+       ]
+      ]
+     },
+     "explanation": "The word is “increased”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "I recom___ booking your tickets early.",
+     "key": {
+      "slots": [
+       [
+        "mend",
+        "recommend"
+       ]
+      ]
+     },
+     "explanation": "The word is “recommend”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The weat___ forecast says it will snow tomorrow.",
+     "key": {
+      "slots": [
+       [
+        "her",
+        "weather"
+       ]
+      ]
+     },
+     "explanation": "The word is “weather”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "Could you expl___ the rules of the game again?",
+     "key": {
+      "slots": [
+       [
+        "ain",
+        "explain"
+       ]
+      ]
+     },
+     "explanation": "The word is “explain”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Regular exer___ is good for your heart.",
+     "key": {
+      "slots": [
+       [
+        "cise",
+        "exercise"
+       ]
+      ]
+     },
+     "explanation": "The word is “exercise”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-b2-1",
+   "skill": "vocabulary",
+   "title": "Complete the word B2 (1)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The new policy had an immed___ effect on sales.",
+     "key": {
+      "slots": [
+       [
+        "iate",
+        "immediate"
+       ]
+      ]
+     },
+     "explanation": "The word is “immediate”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Scientists are still trying to deter___ the cause of the disease.",
+     "key": {
+      "slots": [
+       [
+        "mine",
+        "determine"
+       ]
+      ]
+     },
+     "explanation": "The word is “determine”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "Her argument was convi___ enough to change my mind.",
+     "key": {
+      "slots": [
+       [
+        "ncing",
+        "convincing"
+       ]
+      ]
+     },
+     "explanation": "The word is “convincing”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "The company was forced to post___ the launch until spring.",
+     "key": {
+      "slots": [
+       [
+        "pone",
+        "postpone"
+       ]
+      ]
+     },
+     "explanation": "The word is “postpone”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "There is consid___ evidence that sleep improves memory.",
+     "key": {
+      "slots": [
+       [
+        "erable",
+        "considerable"
+       ]
+      ]
+     },
+     "explanation": "The word is “considerable”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The report highl___ the need for better public transport.",
+     "key": {
+      "slots": [
+       [
+        "ights",
+        "highlights",
+        "ighted",
+        "highlighted"
+       ]
+      ]
+     },
+     "explanation": "The word is “highlights”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-b2-2",
+   "skill": "vocabulary",
+   "title": "Complete the word B2 (2)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "Volunteers contri___ hundreds of hours to the project.",
+     "key": {
+      "slots": [
+       [
+        "buted",
+        "contributed",
+        "bute",
+        "contribute"
+       ]
+      ]
+     },
+     "explanation": "The word is “contributed”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Access to the building is restr___ to staff only.",
+     "key": {
+      "slots": [
+       [
+        "icted",
+        "restricted"
+       ]
+      ]
+     },
+     "explanation": "The word is “restricted”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The two cities have a simi___ climate but very different cultures.",
+     "key": {
+      "slots": [
+       [
+        "lar",
+        "similar"
+       ]
+      ]
+     },
+     "explanation": "The word is “similar”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "He rar___ complains, even when things go wrong.",
+     "key": {
+      "slots": [
+       [
+        "ely",
+        "rarely"
+       ]
+      ]
+     },
+     "explanation": "The word is “rarely”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The museum acqu___ the painting at an auction in Paris.",
+     "key": {
+      "slots": [
+       [
+        "ired",
+        "acquired"
+       ]
+      ]
+     },
+     "explanation": "The word is “acquired”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Local farmers dep___ on the river for water.",
+     "key": {
+      "slots": [
+       [
+        "end",
+        "depend"
+       ]
+      ]
+     },
+     "explanation": "The word is “depend”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-c1-1",
+   "skill": "vocabulary",
+   "title": "Complete the word C1 (1)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The minister's speech was delibe___ vague about future taxes.",
+     "key": {
+      "slots": [
+       [
+        "rately",
+        "deliberately"
+       ]
+      ]
+     },
+     "explanation": "The word is “deliberately”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Her research chall___ long-held assumptions about early language learning.",
+     "key": {
+      "slots": [
+       [
+        "enged",
+        "challenged",
+        "enges",
+        "challenges"
+       ]
+      ]
+     },
+     "explanation": "The word is “challenged”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The negotiations reached a stale___ after three days of talks.",
+     "key": {
+      "slots": [
+       [
+        "mate",
+        "stalemate"
+       ]
+      ]
+     },
+     "explanation": "The word is “stalemate”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Critics praised the novel for its compe___ portrait of rural life.",
+     "key": {
+      "slots": [
+       [
+        "lling",
+        "compelling"
+       ]
+      ]
+     },
+     "explanation": "The word is “compelling”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The evidence was largely circums___, so the case collapsed.",
+     "key": {
+      "slots": [
+       [
+        "tantial",
+        "circumstantial"
+       ]
+      ]
+     },
+     "explanation": "The word is “circumstantial”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "Demand for the product sur___ after the advertising campaign.",
+     "key": {
+      "slots": [
+       [
+        "ged",
+        "surged"
+       ]
+      ]
+     },
+     "explanation": "The word is “surged”."
+    }
+   ]
+  },
+  {
+   "id": "det-fib-c1-2",
+   "skill": "vocabulary",
+   "title": "Complete the word C1 (2)",
+   "topic": "det_fill_in_the_blanks",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Type the missing letters to complete the word in the sentence. Each sentence has 20 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "FILL_BLANKS",
+     "prompt": "The architect's design incorp___ recycled materials throughout.",
+     "key": {
+      "slots": [
+       [
+        "orates",
+        "incorporates",
+        "orated",
+        "incorporated"
+       ]
+      ]
+     },
+     "explanation": "The word is “incorporates”."
+    },
+    {
+     "id": "q2",
+     "engine": "FILL_BLANKS",
+     "prompt": "Public trust in the institution has ero___ over the past decade.",
+     "key": {
+      "slots": [
+       [
+        "ded",
+        "eroded"
+       ]
+      ]
+     },
+     "explanation": "The word is “eroded”."
+    },
+    {
+     "id": "q3",
+     "engine": "FILL_BLANKS",
+     "prompt": "The committee will scrut___ every proposal before funding it.",
+     "key": {
+      "slots": [
+       [
+        "inise",
+        "scrutinise",
+        "inize",
+        "scrutinize"
+       ]
+      ]
+     },
+     "explanation": "The word is “scrutinise”."
+    },
+    {
+     "id": "q4",
+     "engine": "FILL_BLANKS",
+     "prompt": "Rising sea levels pose a substa___ threat to coastal towns.",
+     "key": {
+      "slots": [
+       [
+        "ntial",
+        "substantial"
+       ]
+      ]
+     },
+     "explanation": "The word is “substantial”."
+    },
+    {
+     "id": "q5",
+     "engine": "FILL_BLANKS",
+     "prompt": "The author meticu___ researched every historical detail.",
+     "key": {
+      "slots": [
+       [
+        "lously",
+        "meticulously"
+       ]
+      ]
+     },
+     "explanation": "The word is “meticulously”."
+    },
+    {
+     "id": "q6",
+     "engine": "FILL_BLANKS",
+     "prompt": "The treaty was rati___ by all member states in 2019.",
+     "key": {
+      "slots": [
+       [
+        "fied",
+        "ratified"
+       ]
+      ]
+     },
+     "explanation": "The word is “ratified”."
+    }
+   ]
+  }
+ ]
+}

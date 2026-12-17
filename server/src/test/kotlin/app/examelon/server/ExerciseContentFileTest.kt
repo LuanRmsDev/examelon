@@ -38,8 +38,10 @@ class ExerciseContentFileTest {
         assertTrue(sets.map { it.level }.toSet().containsAll(listOf("A2", "B1", "B2", "C1")), "A2 to C1 must all have sets")
         assertEquals(setOf("grammar", "vocabulary", "reading", "writing", "listen_write", "read_write"), sets.map { it.skill }.toSet())
         assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
-        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE", "DICTATION"), items.map { it.engine.name }.toSet())
-        assertTrue(sets.filter { it.skill != "writing" && it.skill != "read_write" }.all { it.items.size >= 4 }, "a set needs at least four items")
+        assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE", "DICTATION", "HIGHLIGHT"), items.map { it.engine.name }.toSet())
+        // Each gap of a text to complete (DET Read and Complete: one paragraph, ten gaps) counts as a question.
+        val small = sets.filter { it.skill != "writing" && it.skill != "read_write" }.filter { s -> s.items.sumOf { maxOf(1, if (it.engine.name == "FILL_BLANKS") it.key.slots.size else 1) } < 4 }
+        assertEquals(emptyList(), small.map { it.id }, "a set needs at least four questions")
     }
 
     @Test
@@ -55,7 +57,8 @@ class ExerciseContentFileTest {
     fun writingHasAThousandTasksOfEveryKindForManyExams() {
         val writing = sets.filter { it.skill == "writing" }
         assertTrue(writing.size >= 1_000, "only ${writing.size} writing tasks")
-        assertTrue(writing.all { it.items.size == 1 && it.items.single().engine.name == "WRITTEN_RESPONSE" })
+        // One task per set; DET Interactive Writing is a question and its follow-up.
+        assertTrue(writing.all { it.items.all { i -> i.engine.name == "WRITTEN_RESPONSE" } && (it.items.size == 1 || (it.topic == "det_interactive_writing" && it.items.size == 2)) })
         assertTrue(writing.map { it.topic }.toSet().size >= 14, "too few task types")
         val exams = writing.flatMap { it.exams }.toSet()
         assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")

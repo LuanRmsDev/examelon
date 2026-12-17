@@ -1,0 +1,2124 @@
+{
+ "sets": [
+  {
+   "id": "det-rs-a2-1",
+   "skill": "vocabulary",
+   "title": "Real English words A2 (1)",
+   "topic": "det_read_and_select",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "plome",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“plome” looks like English but is not a word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "tastry",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“tastry” looks like English but is not a word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "sneet",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“sneet” looks like English but is not a word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "drabbit",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“drabbit” looks like English but is not a word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "holiday",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“holiday” is a real English word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "garden",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“garden” is a real English word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "river",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“river” is a real English word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "ticket",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“ticket” is a real English word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "brask",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“brask” looks like English but is not a word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "window",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“window” is a real English word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "kitchen",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“kitchen” is a real English word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "fendle",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“fendle” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-a2-2",
+   "skill": "vocabulary",
+   "title": "Real English words A2 (2)",
+   "topic": "det_read_and_select",
+   "level": "A2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "wendow",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“wendow” looks like English but is not a word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "pocket",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“pocket” is a real English word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "trosk",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“trosk” looks like English but is not a word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "morp",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“morp” looks like English but is not a word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "sister",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“sister” is a real English word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "village",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“village” is a real English word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "weather",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“weather” is a real English word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "bodder",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“bodder” looks like English but is not a word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "market",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“market” is a real English word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "bottle",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“bottle” is a real English word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "clemp",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“clemp” looks like English but is not a word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "snorket",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“snorket” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-b1-1",
+   "skill": "vocabulary",
+   "title": "Real English words B1 (1)",
+   "topic": "det_read_and_select",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "ancient",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“ancient” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "glorrow",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“glorrow” looks like English but is not a word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "plusket",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“plusket” looks like English but is not a word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "framble",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“framble” looks like English but is not a word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "borrow",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“borrow” is a real English word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "morrage",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“morrage” looks like English but is not a word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "opinion",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“opinion” is a real English word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "receipt",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“receipt” is a real English word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "shubble",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“shubble” looks like English but is not a word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "salary",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“salary” is a real English word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "journey",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“journey” is a real English word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "berrish",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“berrish” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-b1-2",
+   "skill": "vocabulary",
+   "title": "Real English words B1 (2)",
+   "topic": "det_read_and_select",
+   "level": "B1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "permit",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“permit” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "blanket",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“blanket” is a real English word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "rescue",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“rescue” is a real English word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "furniture",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“furniture” is a real English word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "vostle",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“vostle” looks like English but is not a word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "parsh",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“parsh” looks like English but is not a word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "chorrow",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“chorrow” looks like English but is not a word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "stimber",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“stimber” looks like English but is not a word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "nervous",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“nervous” is a real English word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "climate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“climate” is a real English word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "fubble",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“fubble” looks like English but is not a word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "dransel",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“dransel” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-b2-1",
+   "skill": "vocabulary",
+   "title": "Real English words B2 (1)",
+   "topic": "det_read_and_select",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "thorough",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“thorough” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "reluctant",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“reluctant” is a real English word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "scarce",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“scarce” is a real English word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "outcome",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“outcome” is a real English word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "proctive",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“proctive” looks like English but is not a word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "inherit",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“inherit” is a real English word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "stellid",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“stellid” looks like English but is not a word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "renuble",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“renuble” looks like English but is not a word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "venture",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“venture” is a real English word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "fertacious",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“fertacious” looks like English but is not a word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "vasquent",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“vasquent” looks like English but is not a word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "ombrid",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“ombrid” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-b2-2",
+   "skill": "vocabulary",
+   "title": "Real English words B2 (2)",
+   "topic": "det_read_and_select",
+   "level": "B2",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "sturdy",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“sturdy” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "sporient",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“sporient” looks like English but is not a word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "mandrous",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“mandrous” looks like English but is not a word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "glissent",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“glissent” looks like English but is not a word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "brisk",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“brisk” is a real English word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "corvish",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“corvish” looks like English but is not a word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "cluster",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“cluster” is a real English word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "feasible",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“feasible” is a real English word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "notion",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“notion” is a real English word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "plenitize",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“plenitize” looks like English but is not a word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "dwell",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“dwell” is a real English word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "tarpidity",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“tarpidity” looks like English but is not a word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-c1-1",
+   "skill": "vocabulary",
+   "title": "Real English words C1 (1)",
+   "topic": "det_read_and_select",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "ubiquitous",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“ubiquitous” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "convoluted",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“convoluted” is a real English word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "quiscent",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“quiscent” looks like English but is not a word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "mitigate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“mitigate” is a real English word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "wane",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“wane” is a real English word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "obstrecate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“obstrecate” looks like English but is not a word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "malvorous",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“malvorous” looks like English but is not a word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "vellumine",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“vellumine” looks like English but is not a word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "perfolicate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“perfolicate” looks like English but is not a word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "dispunctive",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“dispunctive” looks like English but is not a word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "tenacious",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“tenacious” is a real English word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "meticulous",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“meticulous” is a real English word."
+    }
+   ]
+  },
+  {
+   "id": "det-rs-c1-2",
+   "skill": "vocabulary",
+   "title": "Real English words C1 (2)",
+   "topic": "det_read_and_select",
+   "level": "C1",
+   "exams": [
+    "det"
+   ],
+   "instructions": "Is this a real English word? Answer quickly: each word has 5 seconds.",
+   "items": [
+    {
+     "id": "q1",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "scrutiny",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“scrutiny” is a real English word."
+    },
+    {
+     "id": "q2",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "postulose",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“postulose” looks like English but is not a word."
+    },
+    {
+     "id": "q3",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "pervasive",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“pervasive” is a real English word."
+    },
+    {
+     "id": "q4",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "ostrepid",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“ostrepid” looks like English but is not a word."
+    },
+    {
+     "id": "q5",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "inveterize",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“inveterize” looks like English but is not a word."
+    },
+    {
+     "id": "q6",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "recrudate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“recrudate” looks like English but is not a word."
+    },
+    {
+     "id": "q7",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "fractulent",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“fractulent” looks like English but is not a word."
+    },
+    {
+     "id": "q8",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "juxtapose",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“juxtapose” is a real English word."
+    },
+    {
+     "id": "q9",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "eloquent",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“eloquent” is a real English word."
+    },
+    {
+     "id": "q10",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "nuance",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“nuance” is a real English word."
+    },
+    {
+     "id": "q11",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "alleviate",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "yes"
+      ]
+     },
+     "explanation": "“alleviate” is a real English word."
+    },
+    {
+     "id": "q12",
+     "engine": "MULTIPLE_CHOICE",
+     "prompt": "comberance",
+     "options": [
+      {
+       "id": "yes",
+       "text": "Yes, it is a real English word"
+      },
+      {
+       "id": "no",
+       "text": "No, it is not a word"
+      }
+     ],
+     "key": {
+      "correct": [
+       "no"
+      ]
+     },
+     "explanation": "“comberance” looks like English but is not a word."
+    }
+   ]
+  }
+ ]
+}

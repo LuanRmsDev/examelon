@@ -4,6 +4,7 @@ import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine
 import app.examelon.shared.api.ExerciseSkill
+import app.examelon.shared.scoring.HighlightScoring
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -26,6 +27,9 @@ class ItemFields(
     /** Choice and ordering: [AnswerKey.correct]. Typed and matching: [AnswerKey.slots]. Ordering alternatives: [AnswerKey.slots]. */
     val key: AnswerKey,
     val explanation: String,
+    /** A question of a long recording: where in it the answer is heard, so a task can play only that stretch. Not part of a set's JSON. */
+    val audioStartMs: Int? = null,
+    val audioEndMs: Int? = null,
 )
 
 /** What an author writes for one set. The same shape is the import bundle's and the editor's. */
@@ -76,6 +80,15 @@ object ExerciseContent {
     const val MAX_PASSAGE_WORDS = 900
     const val MAX_PROMPT = 600
     const val MAX_EXPLANATION = 500
+    /** A paragraph with words to complete (DET Read and Complete) has many gaps; anything else has a few. */
+    const val MAX_GAPS = 20
+
+    /**
+     * Topics whose sets are for mock tests only: Practice does not list or open them. They hold question types older apps cannot
+     * show (Highlight the Answer), and a set with such a question must use one of these topics.
+     */
+    val MOCK_ONLY_TOPICS = setOf("det_interactive_reading")
+    val MOCK_ONLY_ENGINES = setOf(ExerciseEngine.HIGHLIGHT)
 
     fun problems(s: SetFields): List<String> = buildList {
         val at = "Set ${s.id.take(40)}"
@@ -98,6 +111,15 @@ object ExerciseContent {
         if (s.items.isEmpty() || s.items.size > MAX_ITEMS) bad("a set needs 1 to $MAX_ITEMS items")
         s.items.groupBy { it.id }.filter { it.value.size > 1 }.keys.forEach { bad("the item id $it is used twice") }
         s.items.forEach { addAll(itemProblems(s.id, it)) }
+        if (s.items.any { it.engine in MOCK_ONLY_ENGINES } && s.topic !in MOCK_ONLY_TOPICS) bad("a highlight question is for mock tests only: use one of the topics ${MOCK_ONLY_TOPICS.joinToString()}")
+        // Each accepted highlight must be words of the passage, in order, or the learner could never select it.
+        val passageWords = HighlightScoring.words(passage.orEmpty()).joinToString(" ", " ", " ")
+        for (q in s.items.filter { it.engine == ExerciseEngine.HIGHLIGHT }) {
+            if (passage.isNullOrEmpty()) bad("item ${q.id.take(16)}: a highlight question needs the passage")
+            else if (q.key.slots.firstOrNull().orEmpty().any { span -> HighlightScoring.words(span).joinToString(" ", " ", " ") !in passageWords }) {
+                bad("item ${q.id.take(16)}: every accepted highlight must be words of the passage, in order")
+            }
+        }
     }
 
     private fun itemProblems(setId: String, q: ItemFields): List<String> = buildList {
@@ -127,7 +149,7 @@ object ExerciseContent {
             }
             ExerciseEngine.FILL_BLANKS -> {
                 val slots = q.key.slots
-                if (slots.isEmpty() || slots.size > 8) bad("a typed item needs 1 to 8 gaps")
+                if (slots.isEmpty() || slots.size > MAX_GAPS) bad("a typed item needs 1 to $MAX_GAPS gaps")
                 if (slots.any { it.isEmpty() || it.any { a -> a.isBlank() || a.length > 120 } }) bad("every gap needs at least one accepted answer of up to 120 characters")
                 val gaps = Regex(Regex.escape(GAP)).findAll(q.prompt).count()
                 if (q.slotLabels.isEmpty()) {
@@ -140,6 +162,13 @@ object ExerciseContent {
                 if (q.options.size !in 2..12) bad("a matching item needs 2 to 12 options")
                 if (slots.size !in 2..12 || q.slotLabels.size != slots.size) bad("a matching item needs 2 to 12 labelled slots")
                 if (slots.any { it.size != 1 || it.single() !in ids }) bad("each slot must have one right option")
+            }
+            ExerciseEngine.HIGHLIGHT -> {
+                if (q.options.isNotEmpty()) bad("a highlight question has no options")
+                val spans = q.key.slots.firstOrNull().orEmpty()
+                if (q.key.slots.size != 1 || spans.isEmpty() || spans.size > 6 || spans.any { it.isBlank() || it.length > 300 }) {
+                    bad("the key needs one slot with 1 to 6 accepted highlights of up to 300 characters, the best first")
+                }
             }
             ExerciseEngine.DICTATION -> {
                 if (q.options.isNotEmpty()) bad("a dictation has no options")

@@ -19,6 +19,9 @@ enum class ListeningEngine {
 
     /** For each slot pick one option (match speakers to opinions, label a map). */
     MATCHING,
+
+    /** Write a short text about the recording or its picture (a summary, a description). Assessed like a written answer. */
+    WRITTEN_RESPONSE,
 }
 
 @Serializable

@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,13 +43,27 @@ private class AndroidPlayer(private val cache: AndroidAudioCache) : AudioPlayer 
         loading = scope.launch { start(cache.get(url)?.path ?: url, onCompleted) }
     }
 
-    private fun start(source: String, onCompleted: () -> Unit) {
+    override fun playRange(url: String, startMs: Int, endMs: Int, onCompleted: () -> Unit) {
+        stop()
+        isPlaying = true
+        loading = scope.launch { start(cache.get(url)?.path ?: url, onCompleted, startMs, endMs) }
+    }
+
+    private fun start(source: String, onCompleted: () -> Unit, startMs: Int = 0, endMs: Int = 0) {
         val mp = MediaPlayer()
         player = mp
         fun finished() { if (player === mp) { release(); isPlaying = false } }
         try {
             mp.setDataSource(source)
-            mp.setOnPreparedListener { it.start() }
+            mp.setOnPreparedListener {
+                if (startMs > 0) it.seekTo(startMs)
+                it.start()
+                // A stretch ends at its last millisecond: stop there, as if the clip had ended.
+                if (endMs > startMs) scope.launch {
+                    delay((endMs - startMs).toLong())
+                    if (player === mp) { finished(); onCompleted() }
+                }
+            }
             mp.setOnCompletionListener { val mine = player === mp; finished(); if (mine) onCompleted() }
             mp.setOnErrorListener { _, _, _ -> finished(); true }
             mp.prepareAsync()
