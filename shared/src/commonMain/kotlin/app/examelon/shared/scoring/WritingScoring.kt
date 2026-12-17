@@ -7,6 +7,8 @@ data class WritingAssessment(val fraction: Double, val words: Int, val feedback:
  * Rule-based feedback on a written text, the same on the apps and the server. It is not a grade and does not read for
  * meaning: it checks what can be counted. Five parts: length (30%), content points (30%), structure (15%), linking
  * words (15%) and variety (10%). [points] lists, for each idea the task asks for, the words that show it was covered.
+ * A text shorter than half the minimum has its whole score scaled down in proportion, so that a sentence or two cannot
+ * collect the marks for content, linking and variety that a full answer would earn.
  */
 object WritingScoring {
     private val LINKERS = listOf(
@@ -78,7 +80,10 @@ object WritingScoring {
 
         if (OPENERS.none { lower.trimStart().startsWith(it) } && minWords in 40..400 && (lower.contains("dear ") || lower.contains("yours "))) notes += "Check the greeting and closing of your letter."
 
-        val fraction = 0.30 * length + 0.30 * content + 0.15 * structure + 0.15 * linking + 0.10 * variety.coerceAtMost(1.0)
+        val parts = 0.30 * length + 0.30 * content + 0.15 * structure + 0.15 * linking + 0.10 * variety.coerceAtMost(1.0)
+        // Far too short: what there is cannot be worth more than its share of half the minimum length.
+        val halfMinimum = minWords / 2.0
+        val fraction = if (words < halfMinimum) parts * (words / halfMinimum) else parts
         return WritingAssessment(fraction.coerceIn(0.0, 1.0), words, notes)
     }
 }
