@@ -5,6 +5,9 @@ import app.examelon.shared.api.SpeakingFeedback
 import app.examelon.shared.api.SpeakingPrompt
 import app.examelon.shared.api.SpeakingTask
 import app.examelon.shared.examLabels
+import app.examelon.domain.practice.isTargetExam
+import app.examelon.domain.practice.targetExamFirst
+import app.examelon.ui.components.TaskTypeCard
 import app.examelon.ui.components.ErrorScreen
 import app.examelon.ui.components.ExButton
 import app.examelon.ui.components.ExCard
@@ -51,7 +54,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Speaking practice: the route. It owns the microphone; the ViewModel asks for it with effects. */
 @Composable
-fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit) {
+fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit, targetExam: String? = null) {
     val recorder = rememberAudioRecorder()
     val viewModel = koinViewModel<SpeakingViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -67,7 +70,7 @@ fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit) {
     }
     // The screen going away takes the microphone with it.
     DisposableEffect(recorder) { onDispose { recorder.cancel() } }
-    SpeakingContent(state, viewModel::onIntent, onBack = { viewModel.onIntent(SpeakingIntent.Close); onBack() }, onOpenHistory = onOpenHistory)
+    SpeakingContent(state, viewModel::onIntent, onBack = { viewModel.onIntent(SpeakingIntent.Close); onBack() }, onOpenHistory = onOpenHistory, targetExam = targetExam)
 }
 
 /** The screen itself: draws [state] and reports what the learner does as intents. Previewable and testable. */
@@ -75,7 +78,7 @@ fun SpeakingScreen(onBack: () -> Unit, onOpenHistory: () -> Unit) {
 private const val SHOW_HISTORY = false
 
 @Composable
-fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, onBack: () -> Unit, onOpenHistory: () -> Unit) {
+fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, onBack: () -> Unit, onOpenHistory: () -> Unit, targetExam: String? = null) {
     val c = Examelon.colors
     if (state.step == SpeakingStep.LOADING) {
         LoadingScreen({ onIntent(SpeakingIntent.BackToTasks) })
@@ -98,7 +101,7 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
         titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Speaking) } },
     ) {
         when (state.step) {
-            SpeakingStep.CHOOSE -> ChooseTask(onIntent)
+            SpeakingStep.CHOOSE -> ChooseTask(targetExam, onIntent)
             SpeakingStep.LOADING -> Unit // drawn full screen above
             SpeakingStep.LOAD_FAILED -> Unit // drawn full screen above
             SpeakingStep.NO_PROMPTS -> Column(verticalArrangement = Arrangement.spacedBy(Space.s4)) {
@@ -110,26 +113,23 @@ fun SpeakingContent(state: SpeakingState, onIntent: (SpeakingIntent) -> Unit, on
     }
 }
 
+/** The task types in their groups; the target exam's types come first, and so do the groups that have them. */
 @Composable
-private fun ChooseTask(onIntent: (SpeakingIntent) -> Unit) {
+private fun ChooseTask(targetExam: String?, onIntent: (SpeakingIntent) -> Unit) {
     val c = Examelon.colors
-    taskGroups.forEach { (heading, tasks) ->
-        Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
-            Text(heading, style = Examelon.type.heading2, color = c.ink)
-            Grid(tasks, minCell = GridCell.Wide, maxColumns = 2) { TaskCard(it, onIntent) }
+    val target = targetExam?.takeIf(::isTargetExam)?.let { examLabels(listOf(it)).first() }
+    taskGroups
+        .map { (heading, tasks) -> heading to tasks.targetExamFirst(targetExam) { it.info().exams } }
+        .targetExamFirst(targetExam) { (_, tasks) -> tasks.flatMap { it.info().exams } }
+        .forEach { (heading, tasks) ->
+            Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
+                Text(heading, style = Examelon.type.heading2, color = c.ink)
+                Grid(tasks, minCell = GridCell.Wide, maxColumns = 2) { task ->
+                    val info = task.info()
+                    TaskTypeCard(info.title, info.description, null, examLabels(info.exams), target) { onIntent(SpeakingIntent.ChooseTask(task)) }
+                }
+            }
         }
-    }
-}
-
-@Composable
-private fun TaskCard(task: SpeakingTask, onIntent: (SpeakingIntent) -> Unit) {
-    val c = Examelon.colors
-    val info = task.info()
-    ExCard(spacing = Space.s2, onClick = { onIntent(SpeakingIntent.ChooseTask(task)) }) {
-        Text(info.title, style = Examelon.type.heading3, color = c.ink)
-        Text(info.description, style = Examelon.type.body, color = c.inkMuted)
-        PreparesFor(examLabels(info.exams))
-    }
 }
 
 @Composable

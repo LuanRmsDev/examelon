@@ -51,6 +51,25 @@ class ListeningServiceTest {
     }
 
     @Test
+    fun aTestIsGroupedUnderTheTaskTypeMostOfItsRecordingsHave() {
+        fun withType(id: String, type: String) = passage(id, "published").let {
+            StoredPassage(it.id, type, it.title, it.accent, it.cefrLevel, it.topics, it.transcript, it.audioKey, it.durationMs, it.status)
+        }
+        repository.savePassage(withType("talk", "listen_comprehension"))
+        repository.savePassage(withType("reply-1", "choose_response"))
+        repository.savePassage(withType("reply-2", "choose_response"))
+        repository.saveTest(StoredTest("t-mixed", "toeic_lr", "Mixed", "mini", null, null, listOf("talk", "reply-1", "reply-2").map { StoredPart(it, "Part") }, "published"))
+        repository.saveTest(StoredTest("t-tie", "toeic_lr", "Tie", "mini", null, null, listOf("talk", "reply-1").map { StoredPart(it, "Part") }, "published"))
+        val byId = service.tests(emptyList()).tests.associate { it.id to it.taskType }
+        assertEquals("choose_response", byId["t-mixed"])
+        assertEquals("listen_comprehension", byId["t-tie"], "a tie goes to the type that comes first")
+        assertEquals("choose_response", service.test("t-mixed").summary.taskType)
+        repository.savePassage(withType("photo", "toeic_photographs"))
+        repository.saveTest(StoredTest("t-photo", "toeic_lr", "Photo", "mini", null, null, listOf(StoredPart("photo", "Part")), "published"))
+        assertEquals("photo_description", service.tests(emptyList()).tests.single { it.id == "t-photo" }.taskType, "an exam's own name joins the shared type")
+    }
+
+    @Test
     fun onlyPublishedTestsAreListedAndBlankExamCodesAreIgnored() {
         seed()
         assertEquals(listOf("t-live"), service.tests(listOf("", " ")).tests.map { it.id })

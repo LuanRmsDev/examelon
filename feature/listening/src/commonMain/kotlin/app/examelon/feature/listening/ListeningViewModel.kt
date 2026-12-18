@@ -50,6 +50,7 @@ class ListeningViewModel(
             ListeningIntent.Close -> close()
             ListeningIntent.Reload -> load()
             is ListeningIntent.ChangeMode -> _state.update { it.copy(mode = intent.mode) }
+            is ListeningIntent.ChooseType -> _state.update { if (it.stage == Stage.LIST) it.copy(taskType = intent.taskType, message = null) else it }
             is ListeningIntent.Start -> start(intent.test)
             is ListeningIntent.TogglePlay -> togglePlay(intent.playing)
             is ListeningIntent.Choose -> withSession { it.choose(intent.question, intent.optionId) }

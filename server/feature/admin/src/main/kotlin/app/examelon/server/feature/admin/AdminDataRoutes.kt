@@ -19,6 +19,7 @@ import app.examelon.server.domain.admin.StatusRequest
 import app.examelon.server.domain.admin.SuspendRequest
 import app.examelon.server.domain.exercises.ExerciseContent
 import app.examelon.server.domain.exercises.SetFields
+import app.examelon.shared.exercise.TaskTypes
 import app.examelon.server.domain.listenrepeat.ClipQuery
 import app.examelon.server.domain.listenrepeat.ClipSort
 import app.examelon.server.domain.listenrepeat.NewClip
@@ -238,6 +239,8 @@ fun Route.dataRoutes(d: AdminDeps) {
     d.exercises?.let { ea ->
         route("/exercises") {
             get("/sets") { call.admin(d) { call.respond(ea.sets()) } }
+            // The names learners see for each topic (task type), by skill: the dashboard shows them beside the codes.
+            get("/task-types") { call.admin(d) { call.respond(TaskTypes.all()) } }
             get("/sets/{id}") { call.admin(d) { call.respond(ea.set(call.contentId()).let { s -> ExerciseSetEditDto(s.id, s.skill.wire, s.title, s.topic, s.level, s.exams, s.instructions, s.passage, s.timeLimitSec, s.items, s.status) }) } }
             post("/sets") {
                 call.admin(d) { who ->

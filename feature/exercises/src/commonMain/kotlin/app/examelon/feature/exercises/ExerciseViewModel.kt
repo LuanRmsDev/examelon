@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Drives one exercise session for a skill: choose a set (filtered by topic and level), answer its items one by one,
+ * Drives one exercise session for a skill: choose a task type (a topic), then a set (filtered by level), answer its items one by one,
  * send the answers, read the review. Survives rotation. Scoring happens on the server; the app never holds a key.
  */
 class ExerciseViewModel(
@@ -41,14 +41,14 @@ class ExerciseViewModel(
     fun onIntent(intent: ExerciseIntent) {
         when (intent) {
             ExerciseIntent.Open -> open()
-            is ExerciseIntent.SetTopic -> filter { it.copy(topic = intent.topic) }
+            is ExerciseIntent.SetTopic -> chooseTopic(intent.topic)
             is ExerciseIntent.SetLevel -> filter { it.copy(level = intent.level) }
             ExerciseIntent.LoadMore -> loadPage()
             is ExerciseIntent.StartSet -> start(intent.id)
             ExerciseIntent.Reload -> when (_state.value.step) {
                 ExerciseStep.LOAD_FAILED -> lastSetId?.let(::start)
                 ExerciseStep.SUBMIT_FAILED -> submit()
-                else -> reloadList()
+                else -> if (_state.value.topic == null) loadFacets() else reloadList()
             }
             ExerciseIntent.KeepEditing -> _state.update { if (it.step == ExerciseStep.SUBMIT_FAILED) it.copy(step = ExerciseStep.PLAYING, message = null) else it }
             is ExerciseIntent.Choose -> answer(intent.item.id) { ExerciseAnswers.choose(intent.item, it, intent.optionId) }
@@ -65,16 +65,33 @@ class ExerciseViewModel(
     private fun open() {
         if (opened) return
         opened = true
+        loadFacets()
+    }
+
+    /** The task types (topics) with their counts and exams: the first thing the learner chooses from. */
+    private fun loadFacets() {
+        _state.update { it.copy(message = null) }
         viewModelScope.launch {
             try {
-                _state.update { it.copy(facets = backend.facets(skill)) }
+                val facets = backend.facets(skill)
+                _state.update { it.copy(facets = facets) }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: ApiException) {
-                // The filters are a convenience; the list below reports a real problem.
+            } catch (e: ApiException) {
+                _state.update { it.copy(message = e.message) }
             }
         }
-        reloadList()
+    }
+
+    /** A task type was chosen (its sets load), or null: back to the task types. */
+    private fun chooseTopic(topic: String?) {
+        if (topic == null) {
+            listJob?.cancel()
+            nextOffset = null
+            _state.update { it.copy(topic = null, sets = emptyList(), total = 0, canLoadMore = false, loadingList = false, listLoaded = false, message = null) }
+        } else {
+            filter { it.copy(topic = topic) }
+        }
     }
 
     private fun filter(change: (ExerciseState) -> ExerciseState) {

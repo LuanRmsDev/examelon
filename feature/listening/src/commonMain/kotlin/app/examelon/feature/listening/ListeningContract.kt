@@ -13,6 +13,8 @@ enum class Stage { LOADING, LIST, LIST_FAILED, STARTING, START_FAILED, RUNNING, 
 data class ListeningState(
     val stage: Stage = Stage.LOADING,
     val tests: List<ListeningTestSummary> = emptyList(),
+    /** The task type whose tests are listed; null while the learner is choosing one. */
+    val taskType: String? = null,
     val mode: TestMode = TestMode.PRACTICE,
     val session: ListeningSession? = null,
     val result: ListeningResult? = null,
@@ -22,7 +24,15 @@ data class ListeningState(
     val feedback: Map<String, QuestionReview> = emptyMap(),
     /** The question being checked right now. */
     val checking: String? = null,
-)
+) {
+    /** The tests of the chosen task type. */
+    val testsOfType: List<ListeningTestSummary> get() = tests.filter { it.typeCode == taskType }
+}
+
+/** The task type a test is listed under. An older server sends none: those go under "Other". */
+val ListeningTestSummary.typeCode: String get() = taskType ?: OTHER_TASK_TYPE
+
+const val OTHER_TASK_TYPE = "other"
 
 /** What the learner or the system did. */
 sealed interface ListeningIntent {
@@ -32,6 +42,8 @@ sealed interface ListeningIntent {
     data object Close : ListeningIntent
     data object Reload : ListeningIntent
     data class ChangeMode(val mode: TestMode) : ListeningIntent
+    /** Lists the tests of a task type, or (null) goes back to the task types. */
+    data class ChooseType(val taskType: String?) : ListeningIntent
     data class Start(val test: ListeningTestSummary) : ListeningIntent
     /** [playing]: whether the recording is playing right now, which the player (not the ViewModel) knows. */
     data class TogglePlay(val playing: Boolean) : ListeningIntent

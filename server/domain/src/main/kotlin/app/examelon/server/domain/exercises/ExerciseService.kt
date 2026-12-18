@@ -14,6 +14,7 @@ import app.examelon.shared.api.ExerciseSetSummary
 import app.examelon.shared.api.ExerciseSkill
 import app.examelon.shared.api.ExerciseSubmit
 import app.examelon.shared.api.FacetCount
+import app.examelon.shared.api.TopicExams
 import app.examelon.shared.api.ItemReview
 import app.examelon.shared.scoring.DictationScoring
 import app.examelon.shared.scoring.ExerciseScoring
@@ -60,6 +61,7 @@ class ExerciseService(
         return ExerciseFacets(
             topics = count(rows.map { it.topic }), levels = count(rows.map { it.level }),
             exams = count(rows.flatMap { it.exams }), sets = rows.size, items = rows.sumOf { it.itemCount },
+            topicExams = rows.groupBy { it.topic }.map { (topic, sets) -> TopicExams(topic, sets.flatMap { it.exams }.distinct().sorted()) }.sortedBy { it.topic },
         )
     }
 

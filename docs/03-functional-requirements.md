@@ -52,6 +52,7 @@ The product is split into **modules** so it is easy to build and so new exercise
 | NAV-02 | A "Recommended for you" block. With a target exam, it is based on that exam's task types and the user's weak points. Without one, it is based on weak points only. | P1 |
 | NAV-03 | Free choice is always available. The user can browse any exercise and filter by skill, task type, exam, CEFR level, duration and mode (practice or exam). | P1 |
 | NAV-04 | Every exercise shows its exam tags, for example "Appears in: TOEFL · PTE · SVAR". | P1 |
+| NAV-07 | **Practice by task type.** After choosing a skill, the learner chooses a task type (for example "Dictation", "Opinion essay", "Choose the response"), each with its name, a one-line description, how many sets or tests it has and the exams it prepares for; then that type's sets. Practice is never split by exam. The target exam's task types come first and its tag leads the "Prepares for" line. Names and descriptions live in `shared/.../exercise/TaskTypes.kt` (a test fails when content uses a type without one); mock-only types stay out. | P1 |
 | NAV-05 | The user can change or remove the target exam at any time, and recommendations update immediately. | P1 |
 | NAV-06 | A "Continue where you left off" entry for unfinished exercises and mock tests. | P1 |
 | NAV-07 | Search across exercises and topics. | P2 |

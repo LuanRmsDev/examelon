@@ -976,6 +976,14 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }
 
+  /admin/api/exercises/task-types:
+    get:
+      tags: [Admin exercises]
+      summary: The names and descriptions learners see for each topic (task type), by skill, plus `listening`
+      security: [{ adminCookie: [] }]
+      responses:
+        '200': { description: 'Skill → topic code → { title, description }', content: { application/json: { schema: { type: object } } } }
+        '401': { description: Not signed in as an admin }
   /admin/api/exercises/sets:
     get:
       tags: [Admin exercises]

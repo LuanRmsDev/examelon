@@ -12,7 +12,11 @@ import app.examelon.shared.api.ListeningResult
 import app.examelon.shared.api.ListeningTestSummary
 import app.examelon.shared.api.QuestionReview
 import app.examelon.shared.api.TranscriptSegment
-import app.examelon.shared.examLabel
+import app.examelon.shared.examLabels
+import app.examelon.shared.exercise.TaskTypes
+import app.examelon.domain.practice.isTargetExam
+import app.examelon.domain.practice.targetExamFirst
+import app.examelon.ui.components.TaskTypeCard
 import app.examelon.ui.components.AnswerOption
 import app.examelon.ui.components.ButtonKind
 import app.examelon.ui.components.ErrorScreen
@@ -64,11 +68,12 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 /**
- * Listening practice tests. [exams] are the exam codes to list (empty: all); [title] names the screen.
+ * Listening practice tests, chosen by task type first. [exams] are the exam codes to list (empty: all); [title] names
+ * the screen; [targetExam] is the learner's target exam code, whose task types come first.
  * Built from the existing components; the spec has no design for these screens yet (design-spec "Open items").
  */
 @Composable
-fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit) {
+fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit, targetExam: String? = null) {
     val player = rememberAudioPlayer()
     val viewModel = koinViewModel<ListeningViewModel>(parameters = { parametersOf(exams) })
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -84,13 +89,13 @@ fun ListeningScreen(exams: List<String>, title: String, onBack: () -> Unit) {
     DisposableEffect(player) { onDispose { player.stop() } }
     ListeningContent(
         state = state, title = title, playing = player.isPlaying, onIntent = viewModel::onIntent,
-        onBack = { viewModel.onIntent(ListeningIntent.Close); onBack() },
+        onBack = { viewModel.onIntent(ListeningIntent.Close); onBack() }, targetExam = targetExam,
     )
 }
 
 /** The screen itself: draws [state] and reports what the learner does as intents. Previewable and testable. */
 @Composable
-fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onIntent: (ListeningIntent) -> Unit, onBack: () -> Unit) {
+fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onIntent: (ListeningIntent) -> Unit, onBack: () -> Unit, targetExam: String? = null) {
     val c = Examelon.colors
     val session = state.session
     val inExam = session != null && session.mode == TestMode.EXAM && state.stage in setOf(Stage.RUNNING, Stage.SUBMITTING)
@@ -125,13 +130,17 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
     when (state.stage) {
         Stage.LOADING, Stage.STARTING, Stage.SUBMITTING -> Unit // drawn full screen above
         Stage.LIST_FAILED, Stage.START_FAILED, Stage.SUBMIT_FAILED -> Unit // drawn full screen above
-        Stage.LIST -> FeatureScaffold(
-            title = title,
-            subtitle = "Practice with recordings and questions in each exam\u2019s format.",
-            onBack = onBack,
-            maxWidth = PageWidth.Wide,
-            titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
-        ) { TestList(state, onIntent) }
+        Stage.LIST -> {
+            val type = state.taskType?.let { TaskTypes.of(TaskTypes.LISTENING, it) }
+            val target = targetExam?.takeIf(::isTargetExam)?.let { examLabels(listOf(it)).first() }
+            FeatureScaffold(
+                title = type?.title ?: title,
+                subtitle = if (type != null) type.description.ifBlank { null } else "Practice with recordings and questions in each exam\u2019s format.",
+                onBack = if (type != null) { { onIntent(ListeningIntent.ChooseType(null)) } } else onBack,
+                maxWidth = PageWidth.Wide,
+                titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(SkillKind.Listening) } },
+            ) { if (type == null) TypeList(state, targetExam, target, onIntent) else TestList(state, targetExam, target, onIntent) }
+        }
         Stage.RUNNING -> if (session != null) {
             val practice = session.mode == TestMode.PRACTICE
             FeatureScaffold(
@@ -161,10 +170,29 @@ fun ListeningContent(state: ListeningState, title: String, playing: Boolean, onI
 @Composable
 private fun Message(text: String) = Text(text, style = Examelon.type.body, color = Examelon.colors.inkMuted)
 
-// ───────────────────────────── the list of tests ─────────────────────────────
+// ───────────────────────────── the task types, then the list of tests ─────────────────────────────
+
+/** [targetExam] is the code (for the order), [target] its label (for the tag). */
+@Composable
+private fun TypeList(state: ListeningState, targetExam: String?, target: String?, onIntent: (ListeningIntent) -> Unit) {
+    state.message?.let { Message(it) }
+    if (state.tests.isEmpty()) {
+        Message("No listening tests yet. More are on the way.")
+        return
+    }
+    val types = state.tests.groupBy { it.typeCode }
+        .map { (code, tests) -> Triple(code, TaskTypes.of(TaskTypes.LISTENING, code), tests) }
+        .sortedWith(compareBy({ it.first == OTHER_TASK_TYPE }, { it.second.title }))
+        .targetExamFirst(targetExam) { (_, _, tests) -> tests.map { it.exam } }
+    Text("Choose a type of task", style = Examelon.type.heading2, color = Examelon.colors.ink)
+    Grid(types, minCell = GridCell.Wide) { (code, type, tests) ->
+        val count = if (tests.size == 1) "1 test" else "${tests.size} tests"
+        TaskTypeCard(type.title, type.description, count, examLabels(tests.map { it.exam }.distinct().sorted()), target) { onIntent(ListeningIntent.ChooseType(code)) }
+    }
+}
 
 @Composable
-private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit) {
+private fun TestList(state: ListeningState, targetExam: String?, target: String?, onIntent: (ListeningIntent) -> Unit) {
     val c = Examelon.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         SegmentedControl(listOf("Practice", "Exam mode"), state.mode.ordinal, { onIntent(ListeningIntent.ChangeMode(TestMode.entries[it])) })
@@ -175,15 +203,16 @@ private fun TestList(state: ListeningState, onIntent: (ListeningIntent) -> Unit)
         )
     }
     state.message?.let { Message(it) }
-    if (state.tests.isEmpty()) {
-        Message("No listening tests for this exam yet. More are on the way.")
+    val tests = state.testsOfType.targetExamFirst(targetExam) { listOf(it.exam) }
+    if (tests.isEmpty()) {
+        Message("No tests of this type yet. More are on the way.")
     } else {
-        Grid(state.tests, minCell = GridCell.Wide) { TestCard(it) { onIntent(ListeningIntent.Start(it)) } }
+        Grid(tests, minCell = GridCell.Wide) { TestCard(it, target) { onIntent(ListeningIntent.Start(it)) } }
     }
 }
 
 @Composable
-private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
+private fun TestCard(test: ListeningTestSummary, target: String?, onClick: () -> Unit) {
     val c = Examelon.colors
     ExCard(onClick = onClick) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
@@ -191,7 +220,7 @@ private fun TestCard(test: ListeningTestSummary, onClick: () -> Unit) {
                 Text(test.title, style = Examelon.type.heading3.copy(fontFamily = Examelon.type.heading2.fontFamily), color = c.ink)
                 val minutes = test.timeLimitSec?.let { " · ${(it + 59) / 60} min" }.orEmpty()
                 Text("${test.questionCount} questions$minutes", style = Examelon.type.caption, color = c.inkMuted)
-                PreparesFor(listOf(examLabel(test.exam)))
+                PreparesFor(examLabels(listOf(test.exam)), target = target)
             }
             ExIconView(ExIcons.Chevron, c.inkSubtle, size = Space.s5)
         }

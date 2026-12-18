@@ -178,6 +178,7 @@ class AdminTest {
             listenRepeat = ListenRepeatAdmin(repo, audit, store, catalog, CDN), listening = ListeningAdmin(listening, audit, store, CDN), speaking = SpeakingAdmin(speaking, audit), plans = planAdmin, users = app.examelon.server.domain.users.UserAdmin(accounts, planAdmin, profiles, results, audit, FakeAccountAdmin(accounts), adminConfig::isAdmin), audit = audit,
             system = { SystemDto("test", "now", 1, 1, 1, CheckDto(true), CheckDto(true), CheckDto(true), CheckDto(true), 1, sessions.activeCount(), true) },
             publicBaseUrl = CDN, importToken = importToken,
+            exercises = app.examelon.server.domain.exercises.ExerciseAdmin(app.examelon.server.data.jdbc.JdbcExerciseRepository(db), audit),
         )
         return World(gotrue, store, catalog, deps, repo, listening, speaking, plans, accounts, profiles, results)
     }
@@ -278,9 +279,19 @@ class AdminTest {
     fun dataIsClosedToAnonymousVisitors() = testApplication {
         val w = world(); start(w)
         val c = browser()
-        for (path in listOf("/admin/api/features", "/admin/api/system", "/admin/api/audit", "/admin/api/listen-repeat/clips", "/admin/api/listen-repeat/summary", "/admin/api/session", "/admin/api/openapi.yaml")) {
+        for (path in listOf("/admin/api/features", "/admin/api/system", "/admin/api/audit", "/admin/api/listen-repeat/clips", "/admin/api/listen-repeat/summary", "/admin/api/session", "/admin/api/openapi.yaml", "/admin/api/exercises/task-types")) {
             assertEquals(HttpStatusCode.Unauthorized, c.get(path).status, path)
         }
+    }
+
+    @Test
+    fun theDashboardGetsTheTaskTypeNamesLearnersSee() = testApplication {
+        val w = world(); start(w)
+        val c = browser()
+        c.signInAsAdmin(w)
+        val types = json.parseToJsonElement(c.get("/admin/api/exercises/task-types").bodyAsText()).jsonObject
+        assertEquals("Dictation", types["listen_write"]!!.jsonObject["dictation"]!!.jsonObject["title"]!!.jsonPrimitive.content)
+        assertTrue("listening" in types)
     }
 
     @Test
@@ -464,7 +475,7 @@ class AdminTest {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         val cards = json.parseToJsonElement(c.get("/admin/api/features").bodyAsText()).jsonArray
-        assertEquals(listOf("listen-repeat", "listening", "speaking"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
+        assertEquals(listOf("listen-repeat", "listening", "speaking", "grammar", "vocabulary", "reading", "listen_write", "read_write", "writing"), cards.map { it.jsonObject["id"]!!.jsonPrimitive.content })
         val s = json.parseToJsonElement(c.get("/admin/api/listen-repeat/summary").bodyAsText()).jsonObject
         assertEquals(200, s["total"]!!.jsonPrimitive.int)
         assertEquals(200, s["active"]!!.jsonPrimitive.int)

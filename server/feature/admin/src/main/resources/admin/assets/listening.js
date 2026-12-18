@@ -2,7 +2,9 @@
 // Like admin.js: no framework, and everything from the server goes on the page with textContent only.
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
 const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True / False / Not given'], ['FILL_BLANKS', 'Fill the gaps'], ['MATCHING', 'Matching'], ['DICTATION', 'Dictation (type the sentence)'], ['WRITTEN_RESPONSE', 'Written answer (mock tests only)'], ['SELECT_WORDS', 'Select the changed words (mock tests only)']];
-const TASK_TYPES = [['listen_comprehension', 'Listen and answer'], ['choose_response', 'Choose the response'], ['dictation', 'Dictation']];
+// The names learners see in Practice (shared/.../exercise/TaskTypes.kt).
+const TASK_TYPES = [['listen_comprehension', 'Conversations and talks'], ['choose_response', 'Choose the response'], ['dictation', 'Dictation'],
+  ['conversation_scenario', 'Conversation scenarios'], ['photo_description', 'Photo descriptions']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const ACCENTS = ['US', 'UK', 'Australia', 'Canada', 'Ireland', 'India', 'Scotland'];
 const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['toeic_lr', 'TOEIC Listening & Reading'],

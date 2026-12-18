@@ -115,7 +115,13 @@ data class ExerciseFacets(
     val exams: List<FacetCount>,
     val sets: Int = 0,
     val items: Int = 0,
+    /** For each topic, the exams its published sets prepare for: Practice lists topics as task types with this line. */
+    val topicExams: List<TopicExams> = emptyList(),
 )
+
+/** The exams a topic's published sets prepare for. */
+@Serializable
+data class TopicExams(val topic: String, val exams: List<String>)
 
 @Serializable
 data class ExerciseSubmit(

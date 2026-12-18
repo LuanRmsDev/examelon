@@ -2,6 +2,7 @@
 package app.examelon.server
 
 import app.examelon.server.domain.exercises.ExerciseBundle
+import app.examelon.shared.exercise.TaskTypes
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,6 +22,17 @@ class ExerciseContentFileTest {
             assertTrue(file.length() <= 400_000, "${file.name} is ${file.length()} bytes: the dashboard accepts at most 400,000")
             assertEquals(emptyList(), ExerciseBundle.parse(file.readText()).problems(), file.name)
         }
+    }
+
+    @Test
+    fun everyTopicHasANameAndADescriptionForPractice() {
+        // Practice lists topics as task types: one without an entry in TaskTypes would show its code and no description.
+        val missing = sets.map { it.skill to it.topic }.distinct().filter { (area, topic) -> TaskTypes.of(area, topic).description.isBlank() }
+        assertEquals(emptyList(), missing, "add these to shared/.../exercise/TaskTypes.kt")
+        val listening = (sequenceOf(File("../content/listening")) + File("../exams").listFiles().orEmpty().map { File(it, "content") }.asSequence())
+            .flatMap { it.walk() }.filter { it.name == "listening.json" }
+            .flatMap { Regex("\"taskType\"\\s*:\\s*\"([a-z_]+)\"").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
+        assertEquals(emptySet(), listening.filter { TaskTypes.of(TaskTypes.LISTENING, it).description.isBlank() }.toSet(), "listening task types without an entry")
     }
 
     @Test
