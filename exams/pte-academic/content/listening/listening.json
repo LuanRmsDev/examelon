@@ -31,6 +31,12 @@
         },
         {
           "text": "Interestingly, this happens more often between friends and family members than between strangers."
+        },
+        {
+          "text": "Scientists are still debating these ideas, but the cooling explanation fits more of the evidence than any other so far."
+        },
+        {
+          "text": "So the next time you yawn in a meeting, it may not mean that you are bored, only that your brain is a little too warm."
         }
       ],
       "questions": [
@@ -49,7 +55,7 @@
           "explanation": "A good retelling covers the main points: The oxygen explanation was shown to be wrong; Yawning may cool the brain; People yawn less in hot weather; Yawning is contagious, especially between friends and family.",
           "evidenceLines": [
             0,
-            7
+            9
           ]
         }
       ]
@@ -82,6 +88,12 @@
         },
         {
           "text": "Historians often argue that the printing press helped make possible both the Reformation and the Scientific Revolution."
+        },
+        {
+          "text": "It is worth remembering, however, that the press did not spread everywhere at once."
+        },
+        {
+          "text": "In some parts of the world, hand copying and other printing methods remained common for centuries, for practical as well as cultural reasons."
         }
       ],
       "questions": [
@@ -100,7 +112,7 @@
           "explanation": "A good retelling covers the main points: Before printing, books were copied by hand and were expensive; Gutenberg's press used movable metal letters to make many copies; Printing spread quickly across Europe; Ideas spread and more people learned to read, helping the Reformation and the Scientific Revolution.",
           "evidenceLines": [
             0,
-            6
+            8
           ]
         }
       ]
@@ -133,6 +145,12 @@
         },
         {
           "text": "Together, melting land ice and the expansion of warmer water explain most of the rise in sea level that has been measured over the last century."
+        },
+        {
+          "text": "Scientists measure these changes using tide gauges along coasts and, since the 1990s, satellites that track the height of the ocean surface."
+        },
+        {
+          "text": "Both methods show that the rate of rise has increased in recent decades."
         }
       ],
       "questions": [
@@ -151,7 +169,7 @@
           "explanation": "A good retelling covers the main points: Floating sea ice does not raise sea level much when it melts; Land ice from glaciers and ice sheets adds water to the ocean; Warmer water expands; Together they explain most of the measured rise.",
           "evidenceLines": [
             0,
-            6
+            8
           ]
         }
       ]
@@ -184,6 +202,12 @@
         },
         {
           "text": "And replication, the repetition of a study by independent teams, tests whether a finding holds up when different people look for it."
+        },
+        {
+          "text": "None of these safeguards is perfect, and they all cost time and money."
+        },
+        {
+          "text": "But together they make it far more likely that a published result reflects the world rather than the hopes of the people who studied it."
         }
       ],
       "questions": [
@@ -202,7 +226,7 @@
           "explanation": "A good retelling covers the main points: Scientists are affected by confirmation bias; It can lead them to favour or stop at results they hope for; Double-blind trials hide who receives the treatment; Pre-registration and replication are further safeguards.",
           "evidenceLines": [
             0,
-            6
+            8
           ]
         }
       ]
@@ -235,6 +259,12 @@
         },
         {
           "text": "Some researchers also report that a short walk can help people think more creatively, which may be why many writers and scientists liked to walk when they had a problem to solve."
+        },
+        {
+          "text": "The good news is that the benefits begin at quite low levels."
+        },
+        {
+          "text": "Even people who walk for only ten minutes at a time, several times a day, seem to gain much of the advantage, so there is no need to train like an athlete."
         }
       ],
       "questions": [
@@ -253,7 +283,7 @@
           "explanation": "A good retelling covers the main points: Walking is simple and needs no equipment; Thirty minutes a day lowers the risk of heart disease and helps weight; It reduces stress and improves sleep and mood, especially outdoors; A short walk can help creative thinking.",
           "evidenceLines": [
             0,
-            6
+            8
           ]
         }
       ]
@@ -286,6 +316,9 @@
         },
         {
           "text": "Today, more than half of the world's population lives in urban areas, and that share is expected to keep rising throughout this century."
+        },
+        {
+          "text": "This growth brings opportunities, such as better access to jobs, education and health care, but it also creates challenges for planners, who must provide housing, transport and clean water for millions of new residents."
         }
       ],
       "questions": [
@@ -304,7 +337,7 @@
           "explanation": "A good retelling covers the main points: Most people used to live in the countryside; The Industrial Revolution and factories drew workers to cities; Rapid growth made conditions crowded and unhealthy; Today more than half the world lives in cities.",
           "evidenceLines": [
             0,
-            6
+            7
           ]
         }
       ]
@@ -334,6 +367,15 @@
         },
         {
           "text": "This is the main economic argument for governments funding public goods, such as national defence or basic scientific research, through taxation rather than leaving them to the market."
+        },
+        {
+          "text": "Of course, few goods fit the definition perfectly."
+        },
+        {
+          "text": "A road, for instance, is open to everyone, but it can become congested, so one driver's use does affect others."
+        },
+        {
+          "text": "Economists therefore often speak of goods being more or less public."
         }
       ],
       "questions": [
@@ -352,7 +394,7 @@
           "explanation": "A good retelling covers the main points: Public goods are non-excludable; They are non-rival; A lighthouse is an example; Free riders mean companies will not provide them, so governments fund them through taxes.",
           "evidenceLines": [
             0,
-            5
+            8
           ]
         }
       ]
@@ -385,6 +427,12 @@
         },
         {
           "text": "Red colours are different: they are made by some trees in autumn, especially when days are sunny and nights are cool."
+        },
+        {
+          "text": "Not every tree changes colour in the same way."
+        },
+        {
+          "text": "Evergreen trees, such as pines, keep their needles through the winter, while the brightest displays are often found in regions with warm, dry autumn days."
         }
       ],
       "questions": [
@@ -403,7 +451,7 @@
           "explanation": "A good retelling covers the main points: Green chlorophyll makes food from sunlight and hides other colours; Shorter, cooler days stop chlorophyll production; Yellow and orange were there all along; Red is made in autumn, especially with sunny days and cool nights.",
           "evidenceLines": [
             0,
-            6
+            8
           ]
         }
       ]
@@ -434,6 +482,22 @@
         },
         {
           "text": "And the cost isn't huge if it's only during exams. It's a few weeks a year, not the whole year.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "Even so, someone would need to be at the desk to help with problems, and they'd need to think about cleaning and heating.",
+          "speaker": "Priya"
+        },
+        {
+          "text": "True, but that's one member of staff for a few weeks. A whole building is a different matter, I admit.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "They could open just one floor at night. That would reduce the cost and make security easier to manage.",
+          "speaker": "Maya"
+        },
+        {
+          "text": "Good idea. One floor with desks and power sockets would be enough for most people.",
           "speaker": "Daniel"
         },
         {
@@ -470,7 +534,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: Daniel supports opening all night because many students work during the day; Priya worries about safety walking home at night; Maya suggests a night bus or security escort; Priya worries that staying up all night harms health and results; They agree on a trial with transport, security and advice about sleep.",
           "evidenceLines": [
             0,
-            8
+            12
           ]
         }
       ]
@@ -498,6 +562,22 @@
         {
           "text": "That would help. At least people who do nothing would get a lower mark.",
           "speaker": "Tom"
+        },
+        {
+          "text": "I also think projects would work better if groups were smaller. With five or six people, it's easy for someone to hide.",
+          "speaker": "Lena"
+        },
+        {
+          "text": "Agreed. Three or four is usually ideal. Everyone has a clear role, and it's easier to arrange meetings.",
+          "speaker": "Aisha"
+        },
+        {
+          "text": "And the lecturer could check progress halfway through, so problems are spotted before the deadline rather than after it.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes, a short meeting at the midpoint would help a lot.",
+          "speaker": "Lena"
         },
         {
           "text": "Another idea is to split the grade: half for the final product and half for an individual reflection on what each person contributed.",
@@ -529,7 +609,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: Tom thinks group projects are unfair when one person does most of the work; Aisha says teamwork prepares students for jobs; Lena suggests anonymous peer assessment; Aisha suggests splitting the grade with an individual reflection; Tom agrees if individual effort is counted.",
           "evidenceLines": [
             0,
-            6
+            10
           ]
         }
       ]
@@ -563,6 +643,22 @@
           "speaker": "Grace"
         },
         {
+          "text": "We should also think about air quality. Studies in other cities found that pollution near schools fell noticeably after similar bans.",
+          "speaker": "Grace"
+        },
+        {
+          "text": "That's a strong argument, especially for children. But the council needs to explain the plan clearly, or people will feel it's being forced on them.",
+          "speaker": "Marcus"
+        },
+        {
+          "text": "A gradual introduction might help: start with weekends, see how it works, and then extend it to weekdays.",
+          "speaker": "Ines"
+        },
+        {
+          "text": "I'd support that. A trial period would give shop owners time to adapt and give the council real data.",
+          "speaker": "Grace"
+        },
+        {
           "text": "And exemptions for disabled drivers and deliveries early in the morning. Otherwise the centre could become inaccessible for some people.",
           "speaker": "Ines"
         },
@@ -588,7 +684,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: Grace supports the ban because of narrow, polluted, dangerous streets; Marcus fears shops will lose customers to out-of-town centres; Ines says pedestrianised streets often attract more people; Better public transport and park-and-ride are needed; Ines adds exemptions for disabled drivers and deliveries.",
           "evidenceLines": [
             0,
-            6
+            10
           ]
         }
       ]
@@ -622,6 +718,22 @@
           "speaker": "Olivia"
         },
         {
+          "text": "One problem with online lectures is that people watch them at double speed and don't really take anything in.",
+          "speaker": "Raj"
+        },
+        {
+          "text": "That depends on the person. I take notes and pause the video when I need to think. It actually helps me.",
+          "speaker": "Olivia"
+        },
+        {
+          "text": "Maybe the university could add short quizzes to the recordings, so students check that they've understood.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That would be useful. And the seminars could start with questions about the lecture, so people come prepared.",
+          "speaker": "Raj"
+        },
+        {
           "text": "So maybe the best option is lectures online and seminars on campus.",
           "speaker": "Raj"
         },
@@ -646,7 +758,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: Olivia prefers online because she saves travel time and can watch recordings; Raj prefers in-person because it is easier to ask questions and concentrate; Sam thinks lectures work online but seminars are better face to face; They agree on online lectures and on-campus seminars.",
           "evidenceLines": [
             0,
-            6
+            10
           ]
         }
       ]
@@ -680,6 +792,22 @@
           "speaker": "Leo"
         },
         {
+          "text": "Another issue is teachers' workload. If the days are longer, teachers may have less time to prepare lessons and mark work.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Although some teachers might use the fifth day for planning, which could actually help them.",
+          "speaker": "Nadia"
+        },
+        {
+          "text": "That's a good point. In some schools that tried it, teachers said the extra day reduced stress and made them less likely to leave.",
+          "speaker": "Hannah"
+        },
+        {
+          "text": "Then the results really depend on how the fifth day is used, both for teachers and for children.",
+          "speaker": "Leo"
+        },
+        {
           "text": "Maybe it could be tried in secondary schools first, with a careful look at results and attendance.",
           "speaker": "Nadia"
         },
@@ -704,7 +832,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: A four-day week could save money and attract teachers; Leo says days would need to be longer and may tire young children; Nadia worries about childcare costs for working families; They suggest a trial in secondary schools with support for families.",
           "evidenceLines": [
             0,
-            6
+            10
           ]
         }
       ]
@@ -738,6 +866,22 @@
           "speaker": "James"
         },
         {
+          "text": "There's also a privacy question. If student essays are sent to an outside company, we need to know how that data is stored.",
+          "speaker": "Mina"
+        },
+        {
+          "text": "Good point. Ideally the software would run on university systems, so the essays never leave the institution.",
+          "speaker": "James"
+        },
+        {
+          "text": "That might cost more, but it would avoid a lot of problems. We could also start with a small group of courses.",
+          "speaker": "Ella"
+        },
+        {
+          "text": "Yes, and compare the software's feedback with human feedback before using it more widely.",
+          "speaker": "Mina"
+        },
+        {
           "text": "We'd also need to be transparent: students should know how the software is used and be able to ask for a human review.",
           "speaker": "Mina"
         },
@@ -763,7 +907,7 @@
           "explanation": "A good summary says what each speaker thought and what they agreed: Ella says software would give faster feedback; James doubts software can judge the quality of an argument; Mina says systems can be fooled and unfair to unusual writing; They agree on software feedback with lecturers giving the final mark; Mina adds transparency and a right to human review.",
           "evidenceLines": [
             0,
-            6
+            10
           ]
         }
       ]
@@ -799,6 +943,9 @@
         },
         {
           "text": "The lesson is not necessarily to ban laptops, but to encourage students to summarise rather than transcribe, whatever tool they use."
+        },
+        {
+          "text": "Some researchers have also suggested that the physical act of writing letters helps to fix information in memory, although this idea is less well supported than the role of summarising."
         }
       ],
       "questions": [
@@ -808,7 +955,7 @@
           "prompt": "Summarize what you heard in 50 to 70 words.",
           "key": {
             "correct": [
-              "The talk explains that laptop users type more of a lecture word for word, but students who take notes by hand must select and rephrase ideas, which helps them understand and remember better, so students should summarise rather than copy whatever tool they use."
+              "The talk explains that laptop users can type a lecture almost word for word, but several studies found that students who take notes by hand do better. Because they cannot write everything, they must listen, choose the important ideas and put them into their own words, which helps them understand and remember. The advice is to summarise rather than transcribe, whatever tool students use."
             ],
             "slots": [
               [
@@ -831,10 +978,10 @@
               ]
             ]
           },
-          "explanation": "A good summary gives the main point and the supporting details. For example: The talk explains that laptop users type more of a lecture word for word, but students who take notes by hand must select and rephrase ideas, which helps them understand and remember better, so students should summarise rather than copy whatever tool they use.",
+          "explanation": "A good summary gives the main point and the supporting details. For example: The talk explains that laptop users can type a lecture almost word for word, but several studies found that students who take notes by hand do better. Because they cannot write everything, they must listen, choose the important ideas and put them into their own words, which helps them understand and remember. The advice is to summarise rather than transcribe, whatever tool students use.",
           "evidenceLines": [
             0,
-            7
+            8
           ]
         }
       ]
@@ -864,6 +1011,9 @@
         },
         {
           "text": "Researchers say that simple actions, such as leaving wild areas in farms and gardens and reducing pesticide use, could help insect populations recover."
+        },
+        {
+          "text": "Because insects reproduce quickly, populations can recover faster than those of larger animals, but only if the conditions they need are restored over large enough areas."
         }
       ],
       "questions": [
@@ -873,7 +1023,7 @@
           "prompt": "Summarize what you heard in 50 to 70 words.",
           "key": {
             "correct": [
-              "The speaker reports large declines in insect numbers, which matter because insects pollinate plants, recycle nutrients and feed other animals, and blames habitat loss, pesticides, light pollution and climate change, suggesting wild areas and fewer pesticides could help."
+              "The speaker reports that insect numbers have fallen sharply in many parts of the world, in some studies by more than half. This matters because insects pollinate crops and wild plants, return nutrients to the soil and feed birds and fish. The causes include habitat loss, pesticides, light pollution and climate change, but wild areas and fewer pesticides could help them recover."
             ],
             "slots": [
               [
@@ -900,10 +1050,10 @@
               ]
             ]
           },
-          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker reports large declines in insect numbers, which matter because insects pollinate plants, recycle nutrients and feed other animals, and blames habitat loss, pesticides, light pollution and climate change, suggesting wild areas and fewer pesticides could help.",
+          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker reports that insect numbers have fallen sharply in many parts of the world, in some studies by more than half. This matters because insects pollinate crops and wild plants, return nutrients to the soil and feed birds and fish. The causes include habitat loss, pesticides, light pollution and climate change, but wild areas and fewer pesticides could help them recover.",
           "evidenceLines": [
             0,
-            5
+            6
           ]
         }
       ]
@@ -939,6 +1089,9 @@
         },
         {
           "text": "Later studies have shown the effect is not universal, but it is strongest when options are hard to compare."
+        },
+        {
+          "text": "For businesses, the practical lesson is that offering fewer, clearly different options can sometimes increase sales and leave customers happier with what they buy."
         }
       ],
       "questions": [
@@ -948,7 +1101,7 @@
           "prompt": "Summarize what you heard in 50 to 70 words.",
           "key": {
             "correct": [
-              "The lecture describes the paradox of choice: although people assume more options are better, a jam experiment showed that a larger display attracted interest but fewer purchases, because too much choice makes decisions harder and reduces satisfaction, especially when options are hard to compare."
+              "The lecture describes the paradox of choice. People assume more options are better, but in a well-known experiment a display of twenty-four jams attracted more shoppers than six while far fewer actually bought one. Too much choice makes decisions harder, increases the fear of choosing wrongly and reduces satisfaction afterwards, although the effect is strongest when options are hard to compare."
             ],
             "slots": [
               [
@@ -971,10 +1124,10 @@
               ]
             ]
           },
-          "explanation": "A good summary gives the main point and the supporting details. For example: The lecture describes the paradox of choice: although people assume more options are better, a jam experiment showed that a larger display attracted interest but fewer purchases, because too much choice makes decisions harder and reduces satisfaction, especially when options are hard to compare.",
+          "explanation": "A good summary gives the main point and the supporting details. For example: The lecture describes the paradox of choice. People assume more options are better, but in a well-known experiment a display of twenty-four jams attracted more shoppers than six while far fewer actually bought one. Too much choice makes decisions harder, increases the fear of choosing wrongly and reduces satisfaction afterwards, although the effect is strongest when options are hard to compare.",
           "evidenceLines": [
             0,
-            7
+            8
           ]
         }
       ]
@@ -1010,6 +1163,9 @@
         },
         {
           "text": "The best advice is probably to eat when you are hungry and to choose healthy food."
+        },
+        {
+          "text": "In other words, what you eat matters more than when you eat it, and a sugary breakfast may do more harm than skipping the meal altogether."
         }
       ],
       "questions": [
@@ -1019,7 +1175,7 @@
           "prompt": "Summarize what you heard in 50 to 70 words.",
           "key": {
             "correct": [
-              "The speaker explains that early studies linking breakfast with good health only observed people, while controlled experiments found little effect on weight, although breakfast does help children concentrate, so people should eat when hungry and choose healthy food."
+              "The speaker explains that early studies linked eating breakfast with being slimmer and healthier, but they only observed people and could not show cause and effect. Controlled experiments later found only small differences in weight between eaters and skippers. However, a healthy breakfast does seem to help children concentrate at school, so the best advice is to eat when hungry and choose healthy food."
             ],
             "slots": [
               [
@@ -1041,10 +1197,10 @@
               ]
             ]
           },
-          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker explains that early studies linking breakfast with good health only observed people, while controlled experiments found little effect on weight, although breakfast does help children concentrate, so people should eat when hungry and choose healthy food.",
+          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker explains that early studies linked eating breakfast with being slimmer and healthier, but they only observed people and could not show cause and effect. Controlled experiments later found only small differences in weight between eaters and skippers. However, a healthy breakfast does seem to help children concentrate at school, so the best advice is to eat when hungry and choose healthy food.",
           "evidenceLines": [
             0,
-            7
+            8
           ]
         }
       ]
@@ -1309,7 +1465,7 @@
           "options": [
             {
               "id": "a",
-              "text": "There are stations at the railway stations."
+              "text": "Bikes can be collected at the main railway stations."
             },
             {
               "id": "b",
@@ -1337,7 +1493,7 @@
               "d"
             ]
           },
-          "explanation": "Stations include the railway stations, the first half hour is free, and electric bikes cost a little more. Riders bring their own helmets and pay by card through the app.",
+          "explanation": "Bikes are at all the main railway stations, the first half hour is free, and electric bikes cost a little more. Riders bring their own helmets and pay by card through the app.",
           "evidenceLines": [
             0,
             6
@@ -1657,13 +1813,19 @@
         },
         {
           "text": "Remember that food is not allowed anywhere except the café."
+        },
+        {
+          "text": "If you need help finding a book, ask any of the staff, who wear green badges."
+        },
+        {
+          "text": "The library closes at midnight during the exam period."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-01-the-library-tour-1",
           "engine": "FILL_BLANKS",
-          "prompt": "Welcome to the university library. The main (1) ___ is on the ground floor, next to the information desk. On the first floor you'll find quiet study (2) ___, which you can book online for up to three hours. Printers and (3) ___ are on every floor, and you pay with your student card. Remember that food is not (4) ___ anywhere except the café.",
+          "prompt": "Welcome to the university library. The main (1) ___ is on the ground floor, next to the information desk. On the first floor you'll find quiet study (2) ___, which you can book online for up to three hours. Printers and (3) ___ are on every floor, and you pay with your student card. Remember that food is not (4) ___ anywhere except the café. If you need help finding a book, ask any of the staff, who wear green badges. The library closes at midnight during the exam period.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1690,7 +1852,7 @@
           "explanation": "The missing words are: entrance, rooms, scanners, allowed.",
           "evidenceLines": [
             0,
-            4
+            6
           ]
         }
       ]
@@ -1711,13 +1873,16 @@
         },
         {
           "text": "Farmers are responding by planting varieties that tolerate heat, changing their sowing dates and investing in more efficient irrigation."
+        },
+        {
+          "text": "Scientists warn that these measures can only go so far, and that some regions may need to change the crops they grow entirely."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-02-climate-and-crops-1",
           "engine": "FILL_BLANKS",
-          "prompt": "Rising temperatures are already affecting (1) ___ in many regions. In some places, longer growing seasons have increased (2) ___, but more frequent droughts and heatwaves are reducing harvests elsewhere. Farmers are responding by planting (3) ___ that tolerate heat, changing their sowing dates and investing in more efficient (4) ___.",
+          "prompt": "Rising temperatures are already affecting (1) ___ in many regions. In some places, longer growing seasons have increased (2) ___, but more frequent droughts and heatwaves are reducing harvests elsewhere. Farmers are responding by planting (3) ___ that tolerate heat, changing their sowing dates and investing in more efficient (4) ___. Scientists warn that these measures can only go so far, and that some regions may need to change the crops they grow entirely.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1744,7 +1909,7 @@
           "explanation": "The missing words are: agriculture, yields, varieties, irrigation.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -1765,13 +1930,16 @@
         },
         {
           "text": "This effect appears to be strongest for pain and fatigue, and researchers believe that expectation plays a major role."
+        },
+        {
+          "text": "Because of this, new medicines are always tested against a placebo, to make sure that any benefit comes from the drug itself."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-03-the-placebo-effect-1",
           "engine": "FILL_BLANKS",
-          "prompt": "A placebo is a treatment that contains no active (1) ___. Remarkably, many patients still report that their (2) ___ improve after taking one. This effect appears to be strongest for pain and (3) ___, and researchers believe that expectation plays a major (4) ___.",
+          "prompt": "A placebo is a treatment that contains no active (1) ___. Remarkably, many patients still report that their (2) ___ improve after taking one. This effect appears to be strongest for pain and (3) ___, and researchers believe that expectation plays a major (4) ___. Because of this, new medicines are always tested against a placebo, to make sure that any benefit comes from the drug itself.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1798,7 +1966,7 @@
           "explanation": "The missing words are: ingredient, symptoms, fatigue, role.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -1819,13 +1987,16 @@
         },
         {
           "text": "Governments now use these insights to design policies, for instance by making pension saving the default option."
+        },
+        {
+          "text": "The approach has been influential, but critics argue that it can be used to steer people without their knowledge."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-04-behavioural-economics-1",
           "engine": "FILL_BLANKS",
-          "prompt": "Traditional economics assumed that people make (1) ___ decisions based on complete information. Behavioural economists have challenged this (2) ___, showing that choices are often influenced by habits, emotions and the way options are (3) ___. Governments now use these (4) ___ to design policies, for instance by making pension saving the default option.",
+          "prompt": "Traditional economics assumed that people make (1) ___ decisions based on complete information. Behavioural economists have challenged this (2) ___, showing that choices are often influenced by habits, emotions and the way options are (3) ___. Governments now use these (4) ___ to design policies, for instance by making pension saving the default option. The approach has been influential, but critics argue that it can be used to steer people without their knowledge.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1852,7 +2023,7 @@
           "explanation": "The missing words are: rational, assumption, presented, insights.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -1876,13 +2047,16 @@
         },
         {
           "text": "Lessons for children start next week."
+        },
+        {
+          "text": "There is free parking behind the building, and the café on the first floor sells drinks and snacks all day."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-05-sports-centre-information-1",
           "engine": "FILL_BLANKS",
-          "prompt": "The sports centre is open from seven in the (1) ___ until ten at night. The swimming (2) ___ is closed on Mondays for cleaning. New members need to bring a (3) ___ and fill in a form at the reception desk. Lessons for children start next (4) ___.",
+          "prompt": "The sports centre is open from seven in the (1) ___ until ten at night. The swimming (2) ___ is closed on Mondays for cleaning. New members need to bring a (3) ___ and fill in a form at the reception desk. Lessons for children start next (4) ___. There is free parking behind the building, and the café on the first floor sells drinks and snacks all day.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1909,7 +2083,7 @@
           "explanation": "The missing words are: morning, pool, photo, week.",
           "evidenceLines": [
             0,
-            3
+            4
           ]
         }
       ]
@@ -1930,13 +2104,16 @@
         },
         {
           "text": "The number of bags used fell by more than eighty percent in the first year, and many shoppers now bring their own reusable bags."
+        },
+        {
+          "text": "Supporters say the policy shows that small charges can change everyday habits, while critics point out that thicker reusable bags must be used many times to be better for the environment."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-06-plastic-bags-1",
           "engine": "FILL_BLANKS",
-          "prompt": "Ten years ago, many shops gave away plastic bags for (1) ___. Then the government introduced a small (2) ___ for each bag. The number of bags used fell by more than eighty (3) ___ in the first year, and many shoppers now bring their own (4) ___ bags.",
+          "prompt": "Ten years ago, many shops gave away plastic bags for (1) ___. Then the government introduced a small (2) ___ for each bag. The number of bags used fell by more than eighty (3) ___ in the first year, and many shoppers now bring their own (4) ___ bags. Supporters say the policy shows that small charges can change everyday habits, while critics point out that thicker reusable bags must be used many times to be better for the environment.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -1952,7 +2129,8 @@
                 "charge"
               ],
               [
-                "percent"
+                "percent",
+                "per cent"
               ],
               [
                 "reusable"
@@ -1963,7 +2141,7 @@
           "explanation": "The missing words are: free, charge, percent, reusable.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -1984,13 +2162,16 @@
         },
         {
           "text": "However, pregnant women are still advised to limit how much caffeine they consume."
+        },
+        {
+          "text": "Experts also point out that sugar and cream added to coffee can cancel out some of its possible benefits."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-07-coffee-and-health-1",
           "engine": "FILL_BLANKS",
-          "prompt": "For years, coffee was considered bad for the (1) ___. More recent (2) ___ suggests that moderate coffee drinking, about three cups a day, is not harmful for most adults and may even reduce the (3) ___ of some diseases. However, pregnant women are still advised to (4) ___ how much caffeine they consume.",
+          "prompt": "For years, coffee was considered bad for the (1) ___. More recent (2) ___ suggests that moderate coffee drinking, about three cups a day, is not harmful for most adults and may even reduce the (3) ___ of some diseases. However, pregnant women are still advised to (4) ___ how much caffeine they consume. Experts also point out that sugar and cream added to coffee can cancel out some of its possible benefits.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -2017,7 +2198,7 @@
           "explanation": "The missing words are: heart, research, risk, limit.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2038,13 +2219,16 @@
         },
         {
           "text": "These methods are cheaper and less destructive than traditional excavation."
+        },
+        {
+          "text": "However, digging is still needed to date objects precisely and to understand how people actually lived at a site."
         }
       ],
       "questions": [
         {
           "id": "pte-fibl-08-archaeology-and-technology-1",
           "engine": "FILL_BLANKS",
-          "prompt": "Archaeologists increasingly rely on (1) ___ that allows them to study sites without digging. Ground-penetrating radar can (2) ___ walls and graves beneath the surface, while laser scanning from aircraft can detect ancient roads hidden under dense (3) ___. These methods are cheaper and less (4) ___ than traditional excavation.",
+          "prompt": "Archaeologists increasingly rely on (1) ___ that allows them to study sites without digging. Ground-penetrating radar can (2) ___ walls and graves beneath the surface, while laser scanning from aircraft can detect ancient roads hidden under dense (3) ___. These methods are cheaper and less (4) ___ than traditional excavation. However, digging is still needed to date objects precisely and to understand how people actually lived at a site.",
           "slotLabels": [
             "Blank 1",
             "Blank 2",
@@ -2071,7 +2255,7 @@
           "explanation": "The missing words are: technology, reveal, vegetation, destructive.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2095,6 +2279,9 @@
         },
         {
           "text": "So if you have trouble sleeping, try taking a short walk soon after you wake up."
+        },
+        {
+          "text": "Bright screens late in the evening have the opposite effect, so it can also help to dim them an hour before bed."
         }
       ],
       "questions": [
@@ -2105,7 +2292,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Walking in the evening is the best cure for sleep problems."
+              "text": "Exercise at any time of day sets the body clock, so people who sleep badly should take a long walk before going to bed."
             },
             {
               "id": "b",
@@ -2113,11 +2300,11 @@
             },
             {
               "id": "c",
-              "text": "Cloudy weather makes it hard to sleep, so people should stay indoors in the morning."
+              "text": "Morning daylight matters little on cloudy days, so bright indoor lamps are the better way to set the body clock."
             },
             {
               "id": "d",
-              "text": "Indoor lights are brighter than daylight and are the best way to set the body clock."
+              "text": "Evening light sets the body clock most strongly, so a walk after dinner is the simplest way to sleep better at night."
             }
           ],
           "key": {
@@ -2128,7 +2315,7 @@
           "explanation": "The talk says morning daylight sets the body clock and suggests a short walk after waking. Outdoor light is brighter than indoor light even on cloudy days.",
           "evidenceLines": [
             0,
-            3
+            4
           ]
         }
       ]
@@ -2152,6 +2339,9 @@
         },
         {
           "text": "Readers say they like the convenience of e-books for travel, but many still prefer paper for reading at home and for books they want to keep."
+        },
+        {
+          "text": "Audiobooks, on the other hand, have grown quickly in recent years, as people listen while commuting or exercising."
         }
       ],
       "questions": [
@@ -2166,15 +2356,15 @@
             },
             {
               "id": "b",
-              "text": "E-book sales are still growing rapidly and will soon overtake print."
+              "text": "E-book sales are still rising fast, and experts expect them to replace printed books within a few years in most countries."
             },
             {
               "id": "c",
-              "text": "Printed books are only bought by travellers who cannot use e-readers."
+              "text": "Printed book sales fell sharply as e-books grew, and most readers now keep paper books only for travel and holidays."
             },
             {
               "id": "d",
-              "text": "E-books have completely replaced printed books in most countries."
+              "text": "E-books grew quickly and have now overtaken printed books in most countries, although some readers still prefer paper."
             }
           ],
           "key": {
@@ -2185,7 +2375,7 @@
           "explanation": "Sales of e-books grew, then levelled off; print remains the larger market, and readers use e-books mainly for travel.",
           "evidenceLines": [
             0,
-            3
+            4
           ]
         }
       ]
@@ -2209,6 +2399,9 @@
         },
         {
           "text": "However, city trees need care: poor soil and limited space mean that many die young unless they are properly planted and watered."
+        },
+        {
+          "text": "Choosing species that suit local conditions is also important, since some trees cope much better with heat and drought than others."
         }
       ],
       "questions": [
@@ -2223,15 +2416,15 @@
             },
             {
               "id": "b",
-              "text": "Most city trees live for a very long time without any care."
+              "text": "City trees cool streets and reduce flooding, and because they need almost no care, planting more of them costs cities very little."
             },
             {
               "id": "c",
-              "text": "Trees cause flooding and pollution in cities and should be removed."
+              "text": "City trees cool streets and reduce pollution, but their roots damage pipes, so many cities are now replacing them with parks."
             },
             {
               "id": "d",
-              "text": "City trees are attractive but have few practical benefits."
+              "text": "City trees make streets more attractive and improve mood, but research shows they do little to cool streets or stop flooding."
             }
           ],
           "key": {
@@ -2242,7 +2435,7 @@
           "explanation": "The talk lists cooling, flood reduction, cleaner air and mental health, then warns that many trees die young without care.",
           "evidenceLines": [
             0,
-            3
+            4
           ]
         }
       ]
@@ -2269,6 +2462,9 @@
         },
         {
           "text": "Language seems to influence habits of attention, even if it does not limit thought."
+        },
+        {
+          "text": "Similar findings have been reported for colour words and for the way different languages describe time."
         }
       ],
       "questions": [
@@ -2279,19 +2475,19 @@
           "options": [
             {
               "id": "a",
-              "text": "Speakers of all languages have the same sense of direction."
+              "text": "Speakers of every language pay attention to the same things, although some languages have more words for directions."
             },
             {
               "id": "b",
-              "text": "Researchers have found no link at all between language and thought."
+              "text": "Researchers studying speakers who use compass directions found no evidence that language affects attention or thought."
             },
             {
               "id": "c",
-              "text": "Although language does not limit thought, it can influence what people pay attention to, as shown by speakers who use compass directions."
+              "text": "Language does not limit thought, but it can shape attention, as speakers who use compass directions show."
             },
             {
               "id": "d",
-              "text": "Language completely determines what people are able to think."
+              "text": "Language completely limits thought, so speakers who use compass directions cannot think about left and right at all."
             }
           ],
           "key": {
@@ -2302,7 +2498,7 @@
           "explanation": "The strong version is rejected; the evidence supports a weaker one, illustrated by speakers who use compass terms and track direction well.",
           "evidenceLines": [
             0,
-            4
+            5
           ]
         }
       ]
@@ -2323,6 +2519,9 @@
         },
         {
           "text": "Planning meals for the week, checking the fridge before shopping and freezing leftovers can all make a big difference."
+        },
+        {
+          "text": "Some supermarkets now help by selling single portions and by explaining the difference between a best-before date and a use-by date."
         }
       ],
       "questions": [
@@ -2333,19 +2532,19 @@
           "options": [
             {
               "id": "a",
-              "text": "Food should always be thrown away on the date printed on the packet."
+              "text": "Much food is wasted at home, mainly because people ignore the dates on packets, so stricter labels would solve the problem."
             },
             {
               "id": "b",
-              "text": "Supermarkets are responsible for all food waste."
+              "text": "Most food waste happens in supermarkets rather than at home, so planning meals and freezing food make little difference."
             },
             {
               "id": "c",
-              "text": "Freezing food makes it unsafe to eat."
+              "text": "People waste food mainly by cooking too much, and freezing leftovers is not recommended because it makes food unsafe."
             },
             {
               "id": "d",
-              "text": "Much food is wasted at home through overbuying, forgetting and confusion about dates, and simple planning and freezing can reduce it."
+              "text": "Much food is wasted at home through overbuying, forgetting and confusing dates; planning and freezing help."
             }
           ],
           "key": {
@@ -2356,7 +2555,7 @@
           "explanation": "The talk names overbuying, forgotten food and misunderstood dates, and suggests planning, checking and freezing.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2380,6 +2579,9 @@
         },
         {
           "text": "Many firms now combine open areas with quiet rooms where staff can concentrate."
+        },
+        {
+          "text": "The lesson for designers is that the way people actually use a space matters more than the intentions behind it."
         }
       ],
       "questions": [
@@ -2390,11 +2592,11 @@
           "options": [
             {
               "id": "a",
-              "text": "Open-plan offices greatly increased face-to-face conversation."
+              "text": "Open-plan offices increased face-to-face talk as planned, so most firms are now removing their remaining quiet rooms."
             },
             {
               "id": "b",
-              "text": "Employees prefer working without headphones in open offices."
+              "text": "Open-plan offices had no effect on teamwork, but employees liked them because they could wear headphones all day."
             },
             {
               "id": "c",
@@ -2402,7 +2604,7 @@
             },
             {
               "id": "d",
-              "text": "All companies have returned to private offices with walls."
+              "text": "Open-plan offices reduced face-to-face talk, so almost all companies have now gone back to private offices with walls."
             }
           ],
           "key": {
@@ -2413,7 +2615,7 @@
           "explanation": "Conversation often fell after walls were removed, people used headphones and email, and firms now mix open areas with quiet rooms.",
           "evidenceLines": [
             0,
-            3
+            4
           ]
         }
       ]
@@ -2434,6 +2636,9 @@
         },
         {
           "text": "The idea has also been used to criticise government rescues of banks, on the grounds that the expectation of a rescue may encourage risky lending in the future."
+        },
+        {
+          "text": "To reduce the problem, insurers often require customers to pay part of any loss themselves, which keeps them careful."
         }
       ],
       "questions": [
@@ -2444,11 +2649,11 @@
           "options": [
             {
               "id": "a",
-              "text": "Economists believe that people should not insure their bicycles."
+              "text": "Moral hazard describes people taking fewer risks when insured, which is why economists advise everyone to buy insurance."
             },
             {
               "id": "b",
-              "text": "Banks are never rescued by governments because of moral hazard."
+              "text": "Moral hazard explains why governments never rescue banks, since a rescue would make all banks take fewer risks afterwards."
             },
             {
               "id": "c",
@@ -2456,7 +2661,7 @@
             },
             {
               "id": "d",
-              "text": "Moral hazard means that insurance always makes people more careful."
+              "text": "Moral hazard describes how insurance makes people more careful, because they want to avoid paying higher prices later."
             }
           ],
           "key": {
@@ -2467,7 +2672,7 @@
           "explanation": "The definition is taking more risk when protected; the examples are an insured bicycle and expected bank rescues.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2488,6 +2693,9 @@
         },
         {
           "text": "It also helps to learn words in sentences rather than alone, because the context makes them easier to remember and use."
+        },
+        {
+          "text": "Many apps now schedule these reviews automatically, showing each word again just before the learner is likely to forget it."
         }
       ],
       "questions": [
@@ -2498,11 +2706,11 @@
           "options": [
             {
               "id": "a",
-              "text": "Learning long lists of words in one session is the most effective method."
+              "text": "Learning long lists of words in one long session and reviewing them the next day helps learners remember the most words."
             },
             {
               "id": "b",
-              "text": "Context makes words harder to remember."
+              "text": "Learning words in sentences makes them harder to remember, so learners should study single words and review them daily."
             },
             {
               "id": "c",
@@ -2510,7 +2718,7 @@
             },
             {
               "id": "d",
-              "text": "Learners should never review words they have already studied."
+              "text": "Reviewing words at the same short gap every day works best, and context matters less than the number of repetitions."
             }
           ],
           "key": {
@@ -2521,7 +2729,7 @@
           "explanation": "The talk recommends spaced repetition and learning words in context instead of long lists.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2542,6 +2750,12 @@
         },
         {
           "text": "The number twelve will continue to serve the shopping centre and the university as before."
+        },
+        {
+          "text": "We apologise for any inconvenience."
+        },
+        {
+          "text": "Updated timetables are available at the station and on the city transport website."
         }
       ],
       "questions": [
@@ -2552,11 +2766,11 @@
           "options": [
             {
               "id": "a",
-              "text": "The number fifteen will stop at the university."
+              "text": "The number fifteen will no longer stop at the hospital."
             },
             {
               "id": "b",
-              "text": "Buses will run every ten minutes."
+              "text": "Buses from the station to the hospital will now run every ten minutes."
             },
             {
               "id": "c",
@@ -2564,7 +2778,7 @@
             },
             {
               "id": "d",
-              "text": "The number twelve will stop running."
+              "text": "The number twelve will run less often in the evenings."
             }
           ],
           "key": {
@@ -2575,7 +2789,7 @@
           "explanation": "The announcement says the number twelve will no longer stop at the hospital; passengers should take the fifteen.",
           "evidenceLines": [
             0,
-            2
+            4
           ]
         }
       ]
@@ -2596,6 +2810,9 @@
         },
         {
           "text": "One reason may be their unusual nervous system: about two thirds of their neurons are in their arms rather than their brain, so each arm can explore and react partly on its own."
+        },
+        {
+          "text": "They also learn quickly: in experiments, some octopuses have learned to solve a puzzle simply by watching another octopus do it first."
         }
       ],
       "questions": [
@@ -2606,7 +2823,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Their large brain compared with fish."
+              "text": "Their brain, which is larger than that of most fish."
             },
             {
               "id": "b",
@@ -2614,11 +2831,11 @@
             },
             {
               "id": "c",
-              "text": "Their long life."
+              "text": "Their very long life, which gives them time to learn."
             },
             {
               "id": "d",
-              "text": "They live in groups."
+              "text": "They live in large groups and learn from one another."
             }
           ],
           "key": {
@@ -2629,7 +2846,7 @@
           "explanation": "The speaker links intelligence to the nervous system, with about two thirds of neurons in the arms.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2650,6 +2867,9 @@
         },
         {
           "text": "Employers also say they value this experience."
+        },
+        {
+          "text": "Many universities now offer grants to help students cover the cost of living abroad, so the experience is open to more people than before."
         }
       ],
       "questions": [
@@ -2660,7 +2880,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Employers dislike students who study abroad."
+              "text": "Employers value language skills more than anything else."
             },
             {
               "id": "b",
@@ -2668,11 +2888,11 @@
             },
             {
               "id": "c",
-              "text": "Studying abroad mainly improves language skills."
+              "text": "Studying abroad mainly improves students' language skills."
             },
             {
               "id": "d",
-              "text": "Students should study abroad for a whole year."
+              "text": "Students should study abroad for at least a whole year."
             }
           ],
           "key": {
@@ -2683,7 +2903,7 @@
           "explanation": "The talk says the benefits go beyond language: independence and problem solving, which employers value.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2704,6 +2924,9 @@
         },
         {
           "text": "Physicists have proposed several explanations, such as evaporation reducing the amount of hot water, but experiments have produced inconsistent results, and some researchers doubt the effect exists at all."
+        },
+        {
+          "text": "Part of the difficulty is that small differences in containers, water quality and freezer conditions can change the outcome."
         }
       ],
       "questions": [
@@ -2718,15 +2941,15 @@
             },
             {
               "id": "b",
-              "text": "It has been proved in every experiment."
+              "text": "It has been confirmed by every careful experiment."
             },
             {
               "id": "c",
-              "text": "It was discovered by physicists in a laboratory."
+              "text": "It was first observed by physicists in a laboratory."
             },
             {
               "id": "d",
-              "text": "It only happens with salt water."
+              "text": "It only happens when the water contains a lot of salt."
             }
           ],
           "key": {
@@ -2737,7 +2960,7 @@
           "explanation": "Experiments are inconsistent and some researchers doubt it exists, so it is still debated.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2758,6 +2981,9 @@
         },
         {
           "text": "Entry is free for children under twelve."
+        },
+        {
+          "text": "Adults pay eight pounds, and there is a café on the ground floor that is open during the same hours as the museum."
         }
       ],
       "questions": [
@@ -2791,7 +3017,7 @@
           "explanation": "The museum is open every day except Tuesday.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2812,6 +3038,9 @@
         },
         {
           "text": "Because learners understand most of the words, they can read quickly and pick up new vocabulary naturally from context."
+        },
+        {
+          "text": "Research suggests that learners who read this way also improve their grammar and writing, not only their vocabulary."
         }
       ],
       "questions": [
@@ -2822,7 +3051,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Translating every word into your own language."
+              "text": "Translating every new word into your own language."
             },
             {
               "id": "b",
@@ -2830,11 +3059,11 @@
             },
             {
               "id": "c",
-              "text": "Reading only textbooks."
+              "text": "Reading only textbooks chosen by the teacher."
             },
             {
               "id": "d",
-              "text": "Reading a few very difficult texts slowly."
+              "text": "Reading a few very difficult texts slowly and carefully."
             }
           ],
           "key": {
@@ -2845,7 +3074,7 @@
           "explanation": "Extensive reading means lots of easy, enjoyable books.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2866,6 +3095,9 @@
         },
         {
           "text": "Smart chargers can also delay charging until the cheapest or least busy times, which helps spread the load."
+        },
+        {
+          "text": "In the future, car batteries may even send electricity back to the grid at busy times, helping to balance supply and demand."
         }
       ],
       "questions": [
@@ -2876,11 +3108,11 @@
           "options": [
             {
               "id": "a",
-              "text": "People will stop buying electric cars."
+              "text": "Most people will charge their cars at work during the day, when power is cheapest."
             },
             {
               "id": "b",
-              "text": "Power stations are being closed."
+              "text": "New power stations are being built to meet the extra demand."
             },
             {
               "id": "c",
@@ -2888,7 +3120,7 @@
             },
             {
               "id": "d",
-              "text": "Electric cars use very little electricity."
+              "text": "Electric cars use far less electricity than most people think."
             }
           ],
           "key": {
@@ -2899,7 +3131,7 @@
           "explanation": "Charging is mostly at night, and smart chargers move it to quiet times.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -2920,6 +3152,9 @@
         },
         {
           "text": "To prevent it, some organisations appoint a person whose role is to argue against the group's preferred option."
+        },
+        {
+          "text": "Leaders can also help by asking for opinions before giving their own, so that members feel free to disagree."
         }
       ],
       "questions": [
@@ -2930,7 +3165,7 @@
           "options": [
             {
               "id": "a",
-              "text": "By choosing a stronger leader."
+              "text": "By choosing a strong leader who makes the final decision."
             },
             {
               "id": "b",
@@ -2938,11 +3173,11 @@
             },
             {
               "id": "c",
-              "text": "By making groups more close-knit."
+              "text": "By making groups more close-knit and loyal to each other."
             },
             {
               "id": "d",
-              "text": "By avoiding outside advice."
+              "text": "By avoiding outside advice that could slow down decisions."
             }
           ],
           "key": {
@@ -2953,7 +3188,7 @@
           "explanation": "They appoint someone whose role is to argue against the preferred option.",
           "evidenceLines": [
             0,
-            2
+            3
           ]
         }
       ]
@@ -3223,7 +3458,7 @@
           "options": [
             {
               "id": "a",
-              "text": "swim in the sea"
+              "text": "lesson"
             },
             {
               "id": "b",
@@ -3692,13 +3927,15 @@
             "correct": [
               "atlantic",
               "the atlantic",
-              "atlantic ocean"
+              "atlantic ocean",
+              "the atlantic ocean"
             ],
             "slots": [
               [
                 "atlantic",
                 "the atlantic",
-                "atlantic ocean"
+                "atlantic ocean",
+                "the atlantic ocean"
               ]
             ]
           },
@@ -3732,14 +3969,20 @@
               "boat",
               "ship",
               "a boat",
-              "a ship"
+              "a ship",
+              "ferry",
+              "yacht",
+              "canoe"
             ],
             "slots": [
               [
                 "boat",
                 "ship",
                 "a boat",
-                "a ship"
+                "a ship",
+                "ferry",
+                "yacht",
+                "canoe"
               ]
             ]
           },
@@ -3807,13 +4050,17 @@
             "correct": [
               "three hundred and sixty six",
               "three hundred sixty six",
-              "366"
+              "366",
+              "three hundred and sixty-six",
+              "three hundred sixty-six"
             ],
             "slots": [
               [
                 "three hundred and sixty six",
                 "three hundred sixty six",
-                "366"
+                "366",
+                "three hundred and sixty-six",
+                "three hundred sixty-six"
               ]
             ]
           },
@@ -3959,13 +4206,19 @@
             "correct": [
               "homework",
               "essay",
-              "assignment"
+              "assignment",
+              "project",
+              "report",
+              "coursework"
             ],
             "slots": [
               [
                 "homework",
                 "essay",
-                "assignment"
+                "assignment",
+                "project",
+                "report",
+                "coursework"
               ]
             ]
           },
@@ -4338,12 +4591,16 @@
           "key": {
             "correct": [
               "physics",
-              "mechanics"
+              "mechanics",
+              "classical mechanics",
+              "dynamics"
             ],
             "slots": [
               [
                 "physics",
-                "mechanics"
+                "mechanics",
+                "classical mechanics",
+                "dynamics"
               ]
             ]
           },

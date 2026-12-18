@@ -119,12 +119,14 @@ private fun Writing(item: ExerciseItem, text: String, onChange: (String) -> Unit
     Text("$words words", style = Examelon.type.label, color = if (inRange) c.success else c.inkMuted)
 }
 
-/** The pieces still to place, then the sentence so far: tap a piece to add it, tap it in the sentence to take it back. */
+/** The order so far, then the pieces still to place: tap a piece to add it, tap it in the order to take it back. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Ordering(item: ExerciseItem, answer: List<String>, actions: ItemActions) {
     val c = Examelon.colors
-    Text("Your sentence", style = Examelon.type.label, color = c.ink)
+    // Pieces that are all whole sentences (two or more, each ending in . ! or ?) make a text to put in order, not a sentence.
+    val whole = item.options.size > 1 && item.options.all { it.text.trimEnd().lastOrNull() in setOf('.', '!', '?') }
+    Text(if (whole) "Your order" else "Your sentence", style = Examelon.type.label, color = c.ink)
     FlowRow(
         Modifier.fillMaxWidth().defaultMinSize(minHeight = 56.dp).background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s2),
         horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2),

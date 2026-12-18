@@ -120,6 +120,10 @@ class PteAcademicMockTest {
         assertTrue(recordings.all { it.kind == "listen" && it.audioUrl?.startsWith("https://cdn.test/audio/pte-") == true }, "lectures, questions and discussions are heard, not read")
         assertEquals(listOf(40, 40, 10, 10, 10, 10, 10, 120, 120), recordings.map { it.seconds })
         assertEquals(listOf(10, 10, 0, 0, 0, 0, 0, 10, 10), recordings.map { it.prepSeconds }, "Answer Short Question records as soon as the question ends")
+        assertTrue(speakingItems.filter { it.kind != "repeat" }.all { it.instructions != null }, "each task says what to do; a sentence to repeat keeps the app's own line")
+        assertTrue(speakingItems.take(6).all { it.instructions!!.startsWith("Read the text aloud") })
+        val academic = speaking.examPrompts(SpeakingTask.READ_ALOUD, "pte_academic").filter { it.level in setOf("B2", "C1") }.map { it.text }.toSet()
+        assertTrue(speakingItems.take(6).all { it.prompt in academic }, "Read Aloud texts are B2 and C1: PTE's are academic")
         val situations = speakingItems.takeLast(2)
         assertTrue(situations.all { it.kind == "interview" && it.prompt != null && it.seconds == 40 && it.prepSeconds == 10 })
         s.submit("u1", session.id, 0, MockSubmit(emptyList()))
@@ -127,6 +131,8 @@ class PteAcademicMockTest {
         val writing = s.startSection("u1", session.id, 1)
         assertEquals(mapOf("Summarize Written Text" to 2, "Write Essay" to 1), byTask(writing))
         assertTrue(writing.parts.all { it.itemSeconds in setOf(600, 1200) })
+        val essay = writing.parts.single { it.task == "Write Essay" }.set.items.single()
+        assertEquals(200 to 300, essay.minWords to essay.maxWords, "the exam's length, not the shared set's")
         s.submit("u1", session.id, 1, MockSubmit(emptyList()))
 
         val reading = s.startSection("u1", session.id, 2)
@@ -148,7 +154,9 @@ class PteAcademicMockTest {
         )
         val words = listening.parts.filter { it.task == "Highlight Incorrect Words" }.flatMap { it.set.items }
         assertTrue(words.all { it.engine == ExerciseEngine.SELECT_WORDS && it.audioUrl != null })
-        assertTrue(listening.parts.filter { it.task == "Summarize Spoken Text" }.single().set.items.single().audioUrl != null, "the summary is written about a recording the learner hears")
+        val sst = listening.parts.filter { it.task == "Summarize Spoken Text" }.single().set.items.single()
+        assertTrue(sst.audioUrl != null, "the summary is written about a recording the learner hears")
+        assertEquals(50 to 70, sst.minWords to sst.maxWords, "shown and scored with the exam's length")
         assertTrue(listening.parts.all { it.set.passage == null }, "no transcript is sent before the answers")
     } }
 
@@ -172,6 +180,10 @@ class PteAcademicMockTest {
         assertEquals(listOf("Listening", "Reading", "Speaking", "Writing"), result.sections.map { it.label })
         assertTrue(result.notes.any { "not an official PTE Academic score" in it })
         assertEquals(65 - 5 + 20, result.total, "the 65 questions, each counted once, with each gap of the five fill-in texts counted on its own")
+        val spoken = results.review("u1", result.result.id).questions.mapNotNull { it.speaking }
+        assertEquals("Read Aloud", spoken.first().title)
+        assertTrue(spoken.filter { it.kind == "interview" && it.recorded }.all { it.referenceText.isNotBlank() }, "the text read or the question answered")
+        assertTrue(spoken.filter { it.kind == "listen" }.all { it.referenceText.isNotBlank() }, "what the recording said")
     } }
 
     @Test

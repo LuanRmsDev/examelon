@@ -151,9 +151,9 @@ To start the pool, about three tests' worth of each new type:
 
 1. **Profile and score conversion** (shared), with tests. **Done 2026-12-17.**
 2. **Engine work:** integrated scoring (`alsoCounts`), speaking questions after a recording, recording that starts when a recording ends, Reorder scored by pairs, the Highlight Incorrect Words engine. Each generic, each with tests. **Done 2026-12-17**: `ExamTask.alsoCounts` and `listenFirst` (speaking `listen` slots, marked against the key written with the recording), ORDERING scored per pair when an item is worth more than one point, and the `SELECT_WORDS` engine (migration V37). Respond to a Situation uses written situation prompts (`speakingTask = situation`) shown on screen, not a recording.
-3. **Content:** the new types above, with their gates; Kokoro audio built and checked. **Done 2026-12-17**: every amount in the table above, in `content/` (see `content/SOURCES.md`); 22 Answer Short Question recordings of the shared prompts. Describe Image is marked against the key points written with each chart (`speakingTask = retell` on a photo task). Recordings are on the short side of Pearson's ranges: lectures about 110–130 words, discussions 120–210 words, so about 50 s to 1.5 min of audio. Summarize Spoken Text has no word-count rule of its own (a listening written answer carries no range); the instructions say 50–70 words.
+3. **Content:** the new types above, with their gates; Kokoro audio built and checked. **Done 2026-12-17**: every amount in the table above, in `content/` (see `content/SOURCES.md`); 22 Answer Short Question recordings of the shared prompts. Describe Image is marked against the key points written with each chart (`speakingTask = retell` on a photo task). Recording lengths (Kokoro build): Retell Lecture 64–73 s, Summarize Group Discussion 81–116 s (three speakers), Summarize Spoken Text 63–65 s, Multiple Choice (listening) 23–57 s, Fill in the Blanks 25–35 s, Highlight Correct Summary 31–43 s, Select Missing Word 18–23 s, Highlight Incorrect Words 15–22 s. These are at the short end of Pearson's ranges (lectures up to 90 s, discussions up to 3 min, Summarize Spoken Text 60–90 s). Write Essay (200–300 words) and Summarize Spoken Text (50–70 words) are shown and scored with Pearson's lengths through the task's word range (`ExamTask.minWords`/`maxWords`), not the shared set's.
 4. **Mock definition** (`PteAcademicMock`), listed in `MOCK_EXAMS` on the server and in the app, with a test that builds a whole test from the files in git. **Done 2026-12-17** (`PteAcademicMockTest`). The result counts 80 questions, not 65: each gap of the five Reading and Writing fill-in texts is scored, and counted, on its own.
-5. **Real run** in the local QA harness: the flow rules, the per-question timers, audio playing once, the recording starting by itself, the result and the review; then the QA agent's review.
+5. **Real run** in the local QA harness: the flow rules, the per-question timers, audio playing once, the recording starting by itself, the result and the review; then the QA agent's review. **Done 2026-12-18**: every question type was taken in the browser, plus API runs with right, wrong and blank answers (right answers: overall about 60; speaking is low there only because one recording is sent for every answer). Fixed on the way: per-task speaking instructions, Read Aloud texts at B2–C1, the speaking time shown as 36 minutes, the microphone held until the recording has played, a used play button shown as "Played", the scroll reset between questions, the review naming each speaking task with what it was about, keys with two defensible answers, model summaries inside the word range, and distractors rewritten so the right answer is not the longest.
 
 ## Known gaps against the real exam (expected in the first version)
 
@@ -162,6 +162,15 @@ To start the pool, about three tests' worth of each new type:
 - No Personal Introduction.
 - Recordings use generated voices; the real exam uses human voices with several accents.
 - The test is taken at home, not at a test centre.
+- Respond to a Situation shows the situation as text; the real exam plays it as a recording.
+- Multiple Choice, Multiple Answers says how many answers to choose; the real exam does not.
+- Some shared Reorder and reading texts are A2–B1, easier than the real exam.
+- The Describe Image charts have no unit on the y-axis label.
+
+## Follow-ups (not in this version)
+
+- The shared `academic_texts` reading sets (also used by other exams) often make the right option the longest; rewrite those distractors.
+- Longer recordings, closer to the middle of Pearson's ranges.
 
 ## What the owner does after the merge of each phase
 

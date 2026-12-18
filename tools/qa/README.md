@@ -17,7 +17,7 @@ What `start.sh` starts:
 | 54322 | Local CDN | Serves the audio and pictures, the way R2 does. |
 | 8080 | Server | Loaded with the shared content and the named exams' content, published. Recordings use the macOS voices (QA only, never shipped). |
 | 3000 | Web app | Built with the local API and the local sign-in. |
-| 9333 | Headless Chrome (`browser.mjs`) | Controlled over HTTP, see below. Its fake microphone plays a short sentence. |
+| 9333 | Headless Chrome (`browser.mjs`) | Controlled over HTTP, see below. Its microphone plays a short sentence in a loop, given to the pages through `getUserMedia` (Chrome's sandbox cannot read a fake-capture file). |
 
 The first run takes about 3 minutes for one exam (and 9 for `all`, because of the audio). Later runs reuse the database, the audio and the build: about 20 s, plus a web rebuild when the client changed. Running `start.sh` again with everything up only reloads content. Files go to `$QA_DIR`, which defaults to `$CLAUDE_JOB_DIR/tmp/qa-harness`, or `/tmp/examelon-qa` when that is not set. Logs are in `$QA_DIR/logs` and screenshots in `$QA_DIR/shots`.
 
@@ -30,7 +30,7 @@ Every command is a GET to `localhost:9333`:
 | Command | Does |
 | --- | --- |
 | `/signin?email=E&exam=CODE` | Creates the learner profile through the API, then signs in. The app opens on Home, with no onboarding. |
-| `/short?on=1` | **Short sections.** Mock test sections show one question each, and the server counts the rest as unanswered. A whole test reaches the result screen in about a minute. `on=0` turns it off. |
+| `/short?on=1` | **Short sections.** Mock test sections show one question each, and the server counts the rest as unanswered. A whole test reaches the result screen in about a minute. `on=types` keeps one question of every kind instead (every part with its first question, one speaking question per kind and timing), to see each screen of an exam. `on=0` turns it off. |
 | `/go?url=U` | Opens a URL. |
 | `/click?x=&y=` | Clicks at a point of the 1280×900 page. |
 | `/insert?text=` | Types into the focused field. |
@@ -57,5 +57,6 @@ Coordinates that hold at 1280×900:
 ## Limits
 
 - The macOS voices and the fake microphone are not what a learner hears or says. Real audio quality is checked by listening to the Kokoro build before an import.
+- Only the 200 Listen & Repeat clips bundled with the server are loaded. Questions built on other clips of the production catalog (the shared dictation sets, for example) show no play button here.
 - Android and iOS are not covered.
 - Production settings (CORS, the proxy, R2) are not covered.

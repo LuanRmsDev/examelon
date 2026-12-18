@@ -6,10 +6,10 @@ const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chro
 for (let i=0;i<30;i++){ try { await fetch('http://127.0.0.1:9444/json'); break; } catch { await new Promise(r => setTimeout(r, 1000)); } }
 const targets = await (await fetch('http://127.0.0.1:9444/json')).json();
 const page = targets.find(t => t.type === 'page');
-const ws = new WebSocket(page.webSocketDebuggerUrl);
+let ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
 let id = 0; const pending = new Map(); const logs = [];
-ws.onmessage = ev => {
+const onMessage = ev => {
   const m = JSON.parse(ev.data);
   if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); return; }
   if (m.method === 'Fetch.requestPaused') { shorten(m.params); return; }
@@ -20,6 +20,7 @@ ws.onmessage = ev => {
   else if (m.method === 'Network.loadingFailed') logs.push('[netfail] ' + m.params.errorText + ' ' + (reqs.get(m.params.requestId) || ''));
   else if (m.method === 'Network.loadingFinished') { const u = reqs.get(m.params.requestId); if (u && /\/v1\/mock\/.*(section|start)/.test(u)) bodies.push([u, m.params.requestId]); }
 };
+ws.onmessage = onMessage;
 
 function decode(buf){let pos=8,w,h,ct=6,idat=[];while(pos<buf.length){const len=buf.readUInt32BE(pos),type=buf.toString('ascii',pos+4,pos+8);const d=buf.subarray(pos+8,pos+8+len);if(type==='IHDR'){w=d.readUInt32BE(0);h=d.readUInt32BE(4);ct=d[9];}if(type==='IDAT')idat.push(d);pos+=12+len;}
 const raw=zlib.inflateSync(Buffer.concat(idat));const bpp=ct===6?4:3,stride=w*bpp;const out=Buffer.alloc(h*stride);
@@ -44,9 +45,18 @@ async function signin(email, exam) {
   return 'profile ' + r.status + ', signed in as ' + email;
 }
 // Short sections (/short?on=1): the mock test's section bodies keep one question each, so the browser reaches the result
-// screen in a few clicks. The server counts the questions the page never showed as unanswered.
+// screen in a few clicks. /short?on=types keeps one question of every kind instead: each part with its first question
+// (answers name their part by position, so no part is dropped) and one speaking question per kind and timing.
+// The server counts the questions the page never showed as unanswered.
+let shortMode = 'off';
+const SHORT_PATTERNS = [{ urlPattern: '*/v1/mock/*/sections/*/start', requestStage: 'Response' }, { urlPattern: '*/v1/mock/*/sections/*/submit', requestStage: 'Response' }];
 function trim(stage) {
   if (!stage) return stage;
+  if (shortMode === 'types') {
+    if (stage.parts?.length) stage.parts = stage.parts.map(p => ({ ...p, set: { ...p.set, items: p.set.items.slice(0, 1) } }));
+    if (stage.speaking?.length) { const seen = new Set(); stage.speaking = stage.speaking.filter(s => { const k = [s.kind, s.seconds, s.prepSeconds].join('/'); if (seen.has(k)) return false; seen.add(k); return true; }); }
+    return stage;
+  }
   if (stage.parts?.length) stage.parts = stage.parts.slice(0, 1).map(p => ({ ...p, set: { ...p.set, items: p.set.items.slice(0, 1) } }));
   if (stage.speaking?.length) stage.speaking = stage.speaking.slice(0, 1);
   return stage;
@@ -63,11 +73,52 @@ async function shorten(p) {
     await send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: p.responseHeaders.filter(h => !/^content-(length|encoding)$/i.test(h.name)), body: Buffer.from(text).toString('base64') });
   } catch (e) { logs.push('[short failed] ' + e); await send('Fetch.continueRequest', { requestId: p.requestId }); }
 }
-const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable'); await send('Page.enable');
-await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__plays=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__plays.push(this.src);console.log('PLAY '+this.src);return o.apply(this,arguments)};` });
-await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
-await send('Emulation.setFocusEmulationEnabled',{enabled:true}); await send('Page.bringToFront');
+// Every call gives up after 10 s. Then the session is replaced: with a recording playing and the microphone open, Chrome
+// sometimes stops answering a session for good while a new one works. The call is tried once more on the new session.
+const call = (method, params = {}) => new Promise(r => {
+  const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params }));
+  setTimeout(() => { if (pending.delete(i)) r({ timedOut: true, error: { message: 'timeout: ' + method } }); }, 10000);
+});
+let reconnecting = null;
+const send = async (method, params = {}) => {
+  if (reconnecting) await reconnecting;
+  const m = await call(method, params);
+  if (!m.timedOut) return m;
+  logs.push('[cdp timeout, new session] ' + method);
+  reconnecting ??= reconnect().finally(() => { reconnecting = null; });
+  await reconnecting;
+  return call(method, params);
+};
+async function reconnect() {
+  try { ws.close(); } catch (e) {}
+  const t = (await (await fetch('http://127.0.0.1:9444/json')).json()).find(t => t.type === 'page');
+  ws = new WebSocket(t.webSocketDebuggerUrl); ws.onmessage = onMessage;
+  await new Promise(r => ws.onopen = r);
+  await setup(call);
+}
+// What a session needs: the events read by /logs, the page scripts, the 1280×900 page and focus, and short sections if on.
+async function setup(c) {
+await c('Runtime.enable'); await c('Log.enable'); await c('Network.enable'); await c('Page.enable');
+await c('Page.addScriptToEvaluateOnNewDocument', { source: `window.__plays=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__plays.push(this.src);console.log('PLAY '+this.src);return o.apply(this,arguments)};` });
+// The fake microphone. Chrome's sandbox cannot read --use-file-for-fake-audio-capture, so the pages get the sentence from
+// the local CDN (start.sh puts it at /qa-mic.wav) through a getUserMedia of their own, played in a loop.
+await c('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+  if (!navigator.mediaDevices) return;
+  let audio = null; const ctx = new AudioContext();
+  const load = () => audio ? Promise.resolve(audio) : fetch('http://localhost:54322/qa-mic.wav').then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(a => audio = a);
+  navigator.mediaDevices.getUserMedia = async () => {
+    const a = await load(); if (ctx.state !== 'running') await ctx.resume();
+    const src = ctx.createBufferSource(); src.buffer = a; src.loop = true;
+    const dst = ctx.createMediaStreamDestination(); src.connect(dst); src.start();
+    dst.stream.getAudioTracks().forEach(t => { const stop = t.stop.bind(t); t.stop = () => { try { src.stop(); } catch (e) {} stop(); }; });
+    return dst.stream;
+  };
+})();` });
+await c('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+await c('Emulation.setFocusEmulationEnabled',{enabled:true}); await c('Page.bringToFront');
+  if (shortMode !== 'off') await c('Fetch.enable', { patterns: SHORT_PATTERNS });
+}
+await setup(send);
 let n = 0;
 const key = async (k, code, vk, text) => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, text }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); };
 http.createServer(async (req, res) => {
@@ -85,7 +136,7 @@ http.createServer(async (req, res) => {
     else if (u.pathname === '/bodies') { out = ''; for (const [url, rid] of bodies.splice(0)) { const b = await send('Network.getResponseBody', { requestId: rid }); fs.writeFileSync(`${OUT}/body-${++n}.json`, b.result.body || ''); out += url + ' -> ' + `${OUT}/body-${n}.json\n`; } }
     else if (u.pathname === '/green') { out = JSON.stringify(await greenButtons()); }
     else if (u.pathname === '/next') { const g = (await greenButtons()).filter(b => b.h > 25); if (!g.length) out = 'NONE'; else { const b = g[g.length-1]; for (const t of ['mouseMoved','mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent', { type: t, x: b.x, y: b.y, button: 'left', clickCount: 1 }); out = JSON.stringify(b); } }
-    else if (u.pathname === '/short') { if (q.on === '1') await send('Fetch.enable', { patterns: [{ urlPattern: '*/v1/mock/*/sections/*/start', requestStage: 'Response' }, { urlPattern: '*/v1/mock/*/sections/*/submit', requestStage: 'Response' }] }); else await send('Fetch.disable'); out = 'short ' + (q.on === '1' ? 'on' : 'off'); }
+    else if (u.pathname === '/short') { shortMode = q.on === 'types' ? 'types' : q.on === '1' ? 'one' : 'off'; if (shortMode !== 'off') await send('Fetch.enable', { patterns: SHORT_PATTERNS }); else await send('Fetch.disable'); out = 'short ' + shortMode; }
     else if (u.pathname === '/signin') out = await signin(q.email || 'qa@example.test', q.exam || '');
     else if (u.pathname === '/quit') { out = 'bye'; res.end(out); chrome.kill(); process.exit(0); }
   } catch (e) { out = 'ERR ' + e; }

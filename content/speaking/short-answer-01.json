@@ -247,7 +247,9 @@
    "answers": [
     "three hundred and sixty six",
     "three hundred sixty six",
-    "366"
+    "366",
+    "three hundred and sixty-six",
+    "three hundred sixty-six"
    ]
   },
   {
@@ -1745,7 +1747,8 @@
    "answers": [
     "atlantic",
     "the atlantic",
-    "atlantic ocean"
+    "atlantic ocean",
+    "the atlantic ocean"
    ]
   },
   {
@@ -2227,7 +2230,10 @@
    "answers": [
     "homework",
     "essay",
-    "assignment"
+    "assignment",
+    "project",
+    "report",
+    "coursework"
    ]
   },
   {

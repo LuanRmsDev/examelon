@@ -178,6 +178,8 @@ fun MockContent(
             else -> null
         },
         onBack = if (state.step == MockStep.RESULT) null else leave,
+        // Each question, section page and the result open at the top, not where the last one was scrolled to.
+        scrollKey = listOf(state.step, state.section, state.stage?.stage, state.position),
         headerTrailing = {
             if (state.step == MockStep.PLAYING) Text("Question ${state.position + 1} of ${state.questions.size}", style = Examelon.type.label, color = Examelon.colors.inkMuted)
         },
@@ -461,7 +463,7 @@ private fun SpeakingBlock(
     val repeat = q.item.kind == "repeat"
     val listen = q.item.kind == LISTEN
     Text(
-        when {
+        q.item.instructions ?: when {
             repeat -> "Listen to the sentence, then say it back exactly as you heard it."
             listen -> q.item.prompt ?: "Listen to the recording, then answer. It plays once; recording starts by itself when it ends."
             q.item.kind == "photo" -> "Describe the image in as much detail as you can, for as long as the time allows."
@@ -471,7 +473,10 @@ private fun SpeakingBlock(
     )
     q.item.imageUrl?.let { RemoteImage(it, q.item.imageAlt.orEmpty()) }
     if (!repeat && !listen) q.item.prompt?.let { ExCard { Text(it, style = Examelon.type.heading3, color = c.ink) } }
-    if (listening) Text("Listen. Recording starts by itself when the recording ends.", style = Examelon.type.bodyStrong, color = c.ink)
+    if (listening) {
+        val then = if (q.item.prepSeconds > 0) "you have ${q.item.prepSeconds} s to get ready, then your answer is recorded" else "your answer is recorded at once"
+        Text("Listen. When it ends, $then.", style = Examelon.type.bodyStrong, color = c.ink)
+    }
     else if (prepLeftMs > 0 && !recording && status == null && (!listen || played)) {
         val secs = ((prepLeftMs + 999) / 1000).toInt()
         Text("Get ready: recording starts by itself in $secs s. You can start sooner.", style = Examelon.type.bodyStrong, color = c.ink)
@@ -488,7 +493,9 @@ private fun SpeakingBlock(
                 },
                 onClick = onRecord,
                 elapsed = formatTime(recordedMs), allowed = formatTime(limitMs),
-                enabled = status != SpeakStatus.SENDING && status != SpeakStatus.SENT,
+                // A recording to answer is heard first, as in the exam: the microphone waits until it has played. With no recording
+                // to play (missing audio), the microphone is not held back, or the question could never be answered.
+                enabled = status != SpeakStatus.SENDING && status != SpeakStatus.SENT && (!listen || q.item.audioUrl == null || (played && !listening)),
                 caption = if (status == SpeakStatus.SENT) "Recorded" else null,
             )
         }

@@ -343,7 +343,7 @@
         "pte_academic"
       ],
       "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
-      "passage": "Peer review\n\nBefore a study is published, it is usually (1) ________ by other experts in the field. This process of peer review is meant to (2) ________ errors and weak arguments, although it cannot (3) ________ fraud entirely.",
+      "passage": "Peer review\n\nBefore a study is published, it is usually (1) ________ by other experts in the field. This process of peer review is meant to (2) ________ errors and weak arguments, although it cannot (3) ________ that every result is honest.",
       "items": [
         {
           "id": "q1",
@@ -360,7 +360,7 @@
             },
             {
               "id": "w3",
-              "text": "eliminate"
+              "text": "guarantee"
             },
             {
               "id": "w4",
@@ -394,7 +394,7 @@
             ]
           },
           "maxScore": 3,
-          "explanation": "The complete text: Before a study is published, it is usually scrutinised by other experts in the field. This process of peer review is meant to detect errors and weak arguments, although it cannot eliminate fraud entirely."
+          "explanation": "The complete text: Before a study is published, it is usually scrutinised by other experts in the field. This process of peer review is meant to detect errors and weak arguments, although it cannot guarantee that every result is honest."
         }
       ]
     },
@@ -567,7 +567,7 @@
             },
             {
               "id": "w6",
-              "text": "lonely"
+              "text": "expensive"
             }
           ],
           "slotLabels": [

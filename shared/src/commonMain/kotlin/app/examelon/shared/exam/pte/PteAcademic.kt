@@ -31,12 +31,18 @@ object PteAcademic {
             ExamSection(
                 // Read Aloud 6 × (35 s + 40 s); Repeat Sentence 10 × (7 s + 15 s); Describe Image 5 × (25 s + 40 s); Retell Lecture
                 // 2 × (90 s + 10 s + 40 s); Answer Short Question 5 × (6 s + 10 s); Summarize Group Discussion 2 × (3 min + 10 s +
-                // 2 min); Respond to a Situation 2 × (20 s + 10 s + 40 s).
-                "speaking", "Speaking", seconds = 6 * 75 + 10 * 22 + 5 * 65 + 2 * 140 + 5 * 16 + 2 * 310 + 2 * 70, audioPlays = 1,
+                // 2 min); Respond to a Situation 2 × (20 s + 10 s + 40 s). That is 35 min 15 s, given as 36 whole minutes.
+                "speaking", "Speaking", seconds = 36 * 60, audioPlays = 1,
                 tasks = listOf(
-                    ExamTask("read_aloud", "Read Aloud", 6, ALL, itemSeconds = 40, prepSeconds = 35, speakingTask = "read_aloud", alsoCounts = "reading"),
+                    ExamTask(
+                        "read_aloud", "Read Aloud", 6, listOf("B2", "C1"), itemSeconds = 40, prepSeconds = 35, speakingTask = "read_aloud", alsoCounts = "reading",
+                        instructions = "Read the text aloud, as naturally and clearly as you can. You have 35 seconds to get ready, then 40 seconds to read.",
+                    ),
                     ExamTask("listen_repeat", "Repeat Sentence", 10, ALL, itemSeconds = 15, alsoCounts = "listening"),
-                    ExamTask("describe_image", "Describe Image", 5, ALL, itemSeconds = 40, prepSeconds = 25, photo = true, speakingTask = "retell"),
+                    ExamTask(
+                        "describe_image", "Describe Image", 5, ALL, itemSeconds = 40, prepSeconds = 25, photo = true, speakingTask = "retell",
+                        instructions = "Look at the image. You have 25 seconds to study it, then 40 seconds to describe it in detail: the main features, the trends and what they show.",
+                    ),
                     ExamTask(
                         "retell_lecture", "Retell Lecture", 2, ALL, itemSeconds = 40, prepSeconds = 10, listenFirst = true, speakingTask = "retell", alsoCounts = "listening",
                         instructions = "Listen to the lecture. After it, you have 10 seconds to get ready, then 40 seconds to retell it in your own words.",
@@ -50,7 +56,10 @@ object PteAcademic {
                         listenFirst = true, speakingTask = "retell", alsoCounts = "listening",
                         instructions = "Listen to the discussion. After it, you have 10 seconds to get ready, then 2 minutes to summarize what each speaker said.",
                     ),
-                    ExamTask("respond_to_situation", "Respond to a Situation", 2, ALL, itemSeconds = 40, prepSeconds = 10, speakingTask = "situation"),
+                    ExamTask(
+                        "respond_to_situation", "Respond to a Situation", 2, ALL, itemSeconds = 40, prepSeconds = 10, speakingTask = "situation",
+                        instructions = "Read the situation and respond to it as if you were speaking to the person. You have 10 seconds to get ready, then 40 seconds to answer.",
+                    ),
                 ),
             ),
             ExamSection(
@@ -62,7 +71,7 @@ object PteAcademic {
                         instructions = "Read the passage and summarize it in one sentence of 5 to 75 words. You have 10 minutes.",
                     ),
                     ExamTask(
-                        "write_essay", "Write Essay", 1, ALL, itemSeconds = 1200,
+                        "write_essay", "Write Essay", 1, ALL, itemSeconds = 1200, minWords = 200, maxWords = 300,
                         instructions = "Write an essay of 200 to 300 words on the topic. You have 20 minutes.",
                     ),
                 ),
@@ -84,7 +93,7 @@ object PteAcademic {
                 "listening", "Listening", seconds = 35 * 60, audioPlays = 1,
                 tasks = listOf(
                     ExamTask(
-                        "summarize_spoken_text", "Summarize Spoken Text", 1, ALL, itemSeconds = 600, alsoCounts = "writing",
+                        "summarize_spoken_text", "Summarize Spoken Text", 1, ALL, itemSeconds = 600, alsoCounts = "writing", minWords = 50, maxWords = 70,
                         instructions = "Listen to the recording, then summarize it in 50 to 70 words. It plays once. You have 10 minutes.",
                     ),
                     ExamTask("listening_multiple_answers", "Multiple Choice, Multiple Answers", 2, ALL),

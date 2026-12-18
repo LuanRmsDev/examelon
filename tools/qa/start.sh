@@ -52,6 +52,7 @@ log "loading content (shared, and ${exams[*]})"
 for exam in "${exams[@]}"; do
   [ -d "$repo/$exam/content" ] || { echo "no content folder in $exam" >&2; exit 2; }
   [ -d "$repo/$exam/content/exercises" ] && (cd "$repo" && ./gradlew -q :server:loadContent -Pexercises="$repo/$exam/content/exercises") >> "$qa/logs/load.log" 2>&1
+  [ -d "$repo/$exam/content/speaking" ] && (cd "$repo" && ./gradlew -q :server:loadContent -Pspeaking="$repo/$exam/content/speaking") >> "$qa/logs/load.log" 2>&1
   for src in "$repo/$exam"/content/*/; do
     src="${src%/}"; [ -f "$src/listening.json" ] || continue
     out="$qa/audio-$(basename "$exam")-$(basename "$src")"
@@ -64,7 +65,36 @@ for exam in "${exams[@]}"; do
   done
 done
 
+# Listen & Repeat: the 200 clips bundled with the server, in the clips table and on the local CDN (production loads them into R2
+# with :server:migrateAudio, which needs R2). Repeat-a-sentence questions (TOEFL, PTE) draw from them.
+clips_json="$repo/server/data/src/main/resources/listen-repeat/clips.json"
+if [ "$("$pg_bin/psql" -tA -h localhost -p 54329 -U qa examelon -c "SELECT count(*) FROM clips" 2>/dev/null || echo 0)" = 0 ] && [ -f "$clips_json" ]; then
+  log "loading the bundled listen & repeat clips"
+  python3 - "$clips_json" <<'PY' | "$pg_bin/psql" -q -h localhost -p 54329 -U qa examelon >/dev/null
+import json, sys
+def q(s): return "'" + str(s).replace("'", "''") + "'"
+for c in json.load(open(sys.argv[1])):
+    words = len([w for w in c["text"].split(" ") if w.strip()])
+    length = "short" if words <= 5 else "medium" if words <= 8 else "long"
+    print(f"INSERT INTO clips (id, exercise, skill, language, text, accent, length, word_count, duration_ms, audio_key, source, source_clip, license) VALUES "
+          f"({q(c['id'])}, 'listen-repeat', 'speaking', 'en', {q(c['text'])}, {q(c['accent'])}, '{length}', {words}, {int(c['durationMs'])}, "
+          f"{q('listen-repeat/audio/' + c['id'] + '.mp3')}, {q(c['source'])}, {q(c['sourceClip'])}, 'CC0-1.0') ON CONFLICT DO NOTHING;")
+PY
+  mkdir -p "$qa/cdn/listen-repeat"; rsync -a "$(dirname "$clips_json")/audio/" "$qa/cdn/listen-repeat/audio/"
+  clips_loaded=1
+fi
+
 # 4. The server.
+# The clip catalog is read when the server starts: restart it when clips were just loaded.
+if [ "${clips_loaded:-0}" = 1 ] && curl -s -o /dev/null localhost:8080/health; then
+  # Only a server run from this checkout is restarted; any other program on the port is left alone.
+  pid="$(lsof -tiTCP:8080 -sTCP:LISTEN || true)"
+  if [ -n "$pid" ] && ps -o command= -p "$pid" | grep -q "$repo/server"; then
+    kill "$pid" && sleep 3
+  elif [ -n "$pid" ]; then
+    log "another program serves port 8080: restart it yourself so it reads the clips just loaded"
+  fi
+fi
 if ! curl -s -o /dev/null localhost:8080/health; then
   log "starting the server"
   (cd "$repo" && ./gradlew -q :server:run) > "$qa/logs/server.log" 2>&1 & echo $! >> "$pids"
@@ -87,7 +117,21 @@ fi
 
 # 6. The browser.
 if [ "$web" = 1 ] && [ "$browser" = 1 ] && ! curl -s -o /dev/null localhost:9333/logs; then
-  wav="$qa/mic.wav"; [ -f "$wav" ] || { say -o "$qa/mic.aiff" "I like reading books in the evening because it helps me relax." 2>/dev/null && afconvert -f WAVE -d LEI16@16000 "$qa/mic.aiff" "$wav" 2>/dev/null || true; }
+  wav="$qa/mic.wav"
+  if [ ! -f "$wav" ]; then
+    # A plain WAV (afconvert adds a filler chunk). The pages fetch it from the local CDN: see the microphone in browser.mjs.
+    say -o "$qa/mic.aiff" "I like reading books in the evening because it helps me relax." 2>/dev/null && afconvert -f WAVE -d LEI16@16000 -c 1 "$qa/mic.aiff" "$qa/mic-raw.wav" 2>/dev/null &&
+      python3 - "$qa/mic-raw.wav" "$wav" <<'PY' || true
+import sys, wave
+src, i, data = open(sys.argv[1], 'rb').read(), 12, b''
+while i < len(src):
+    n = int.from_bytes(src[i + 4:i + 8], 'little')
+    if src[i:i + 4] == b'data': data = src[i + 8:i + 8 + n]
+    i += 8 + n + (n & 1)
+with wave.open(sys.argv[2], 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(data)
+PY
+  fi
+  [ -f "$wav" ] && cp "$wav" "$qa/cdn/qa-mic.wav"
   node "$repo/tools/qa/browser.mjs" "$qa/shots" "$( [ -f "$wav" ] && echo "$wav" )" > "$qa/logs/browser.log" 2>&1 & echo $! >> "$pids"
   wait_for localhost:9333/logs 40
 fi
