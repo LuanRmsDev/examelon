@@ -13,8 +13,11 @@ What `start.sh` starts:
 | Port | What | Notes |
 | --- | --- | --- |
 | 54329 | Throwaway PostgreSQL | It also creates the Supabase pieces the migrations expect: the roles, `auth.users` and `auth.uid()`. |
-| 54321 | Fake sign-in (`fakeauth.mjs`) | Any e-mail and any password sign in. The same e-mail always gives the same user. |
+| 54321 | Fake sign-in (`fakeauth.mjs`) | Any e-mail and any password sign in. The same e-mail always gives the same user. Every user has an authenticator: any 6-digit code passes. |
 | 54322 | Local CDN | Serves the audio and pictures, the way R2 does. |
+| 54323 | Fake S3 (`fakeauth.mjs`) | The bucket, over the CDN folder: the dashboard's uploads and deletes land there (`R2_ENDPOINT`). |
+
+**Admin dashboard:** http://localhost:8080/admin, e-mail `qa-admin@example.com` (`ADMIN_EMAILS`), any password, any 6-digit code.
 | 8080 | Server | Loaded with the shared content and the named exams' content, published. Recordings use the macOS voices (QA only, never shipped). |
 | 3000 | Web app | Built with the local API and the local sign-in. |
 | 9333 | Headless Chrome (`browser.mjs`) | Controlled over HTTP, see below. Its microphone plays a short sentence in a loop, given to the pages through `getUserMedia` (Chrome's sandbox cannot read a fake-capture file). |

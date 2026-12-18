@@ -12,12 +12,18 @@ import app.examelon.server.domain.admin.ListeningTestDetail
 import app.examelon.server.domain.admin.ListeningTestDto
 import app.examelon.server.domain.admin.ListeningTestWrite
 import app.examelon.server.domain.admin.StatusResponse
+import app.examelon.server.domain.admin.UnusedFile
+import app.examelon.server.domain.admin.UnusedFiles
+import app.examelon.server.domain.admin.UnusedFilesDeleted
 import app.examelon.server.domain.storage.IMMUTABLE
 import app.examelon.server.domain.storage.Mp3
 import app.examelon.server.domain.storage.ObjectStore
 import app.examelon.server.domain.storage.ObjectUpload
+import app.examelon.server.domain.storage.StoredObject
 import app.examelon.server.domain.storage.asciiSafe
 import java.security.MessageDigest
+import java.time.Clock
+import java.time.Duration
 import kotlinx.serialization.SerializationException
 import org.slf4j.LoggerFactory
 
@@ -33,8 +39,36 @@ class ListeningAdmin(
     private val audit: AuditLog,
     private val store: ObjectStore,
     private val publicBaseUrl: String,
+    private val clock: Clock = Clock.systemUTC(),
 ) {
     private val log = LoggerFactory.getLogger(ListeningAdmin::class.java)
+
+    /**
+     * Files under `listening/` that no recording points to: left behind by content removed in a migration, or by an
+     * upload whose save failed. Files younger than [FRESH] are left alone, because an import uploads its files a moment
+     * before it saves the recordings that use them.
+     */
+    fun unusedFiles(): UnusedFiles {
+        val files = findUnused()
+        return UnusedFiles(files.map { UnusedFile(it.key, it.bytes, it.lastModified.toString()) }, files.sumOf { it.bytes })
+    }
+
+    /** Deletes what [unusedFiles] lists, worked out again at this moment. */
+    fun deleteUnusedFiles(actor: String, ip: String?): UnusedFilesDeleted {
+        val files = findUnused()
+        val failed = files.filter { f -> runCatching { store.delete(f.key) }.onFailure { log.warn("Could not delete {}", f.key, it) }.isFailure }
+        val bytes = files.sumOf { it.bytes } - failed.sumOf { it.bytes }
+        audit.record(actor, "listening.files.delete_unused", null, """{"deleted":${files.size - failed.size},"failed":${failed.size},"bytes":$bytes}""", ip)
+        return UnusedFilesDeleted(files.size - failed.size, failed.size, bytes)
+    }
+
+    private fun findUnused(): List<StoredObject> {
+        val listed = FILE_PREFIXES.flatMap(store::list)
+        // Read after listing, so a recording saved in between still counts as using its file.
+        val used = repository.allPassages().flatMap { listOfNotNull(it.audioKey, it.imageKey) }.toSet()
+        val cutoff = clock.instant().minus(FRESH)
+        return listed.filter { it.key !in used && it.lastModified.isBefore(cutoff) }.sortedBy { it.key }
+    }
 
     fun card(): FeatureCard {
         val tests = repository.allTests()
@@ -52,8 +86,10 @@ class ListeningAdmin(
     fun passages(): List<ListeningPassageDto> {
         val questions = questionCounts()
         val base = publicBaseUrl.trimEnd('/')
+        val usedBy = repository.allTests().flatMap { t -> t.parts.map { it.passageId to t.id } }.groupBy({ it.first }, { it.second })
         return repository.allPassages().map {
-            ListeningPassageDto(it.id, it.title, it.taskType, it.accent, it.cefrLevel, it.status, it.durationMs, questions[it.id] ?: 0, "$base/${it.audioKey}")
+            ListeningPassageDto(it.id, it.title, it.taskType, it.accent, it.cefrLevel, it.status, it.durationMs, questions[it.id] ?: 0, "$base/${it.audioKey}",
+                usedBy[it.id].orEmpty().distinct())
         }
     }
 
@@ -213,10 +249,13 @@ class ListeningAdmin(
 
     fun deletePassage(actor: String, ip: String?, id: String): ContentDeleted {
         val p = repository.passage(id) ?: notFound("recording")
+        // Mock tests pick published recordings by type, so a live one is retired first and leaves them at once.
+        if (p.status == "published") conflict("Retire the recording before deleting it")
         val using = repository.allTests().filter { t -> t.parts.any { it.passageId == id } }
-        if (using.isNotEmpty()) conflict("These tests use this recording: ${using.joinToString { it.id }}. Remove it from them first")
+        if (using.isNotEmpty()) conflict("These tests use this recording: ${using.joinToString { it.id }}. Delete them or remove it from them first")
         val questions = repository.questionsOf(listOf(id)).map { it.id }
-        if (repository.answeredQuestions(questions).isNotEmpty()) conflict("Learners have answered its questions. Retire the recording instead of deleting it")
+        // Answers stored before attempts were switched off; nothing shows them any more.
+        repository.deleteAnswersTo(questions)
         questions.forEach(repository::deleteQuestion)
         repository.deletePassage(id)
         val audioDeleted = runCatching { store.delete(p.audioKey) }.isSuccess
@@ -262,7 +301,8 @@ class ListeningAdmin(
     fun deleteTest(actor: String, ip: String?, id: String): ContentDeleted {
         val t = repository.test(id) ?: notFound("test")
         if (t.status == "published") conflict("Retire the test before deleting it")
-        if (repository.testHasAttempts(id)) conflict("Learners have taken this test. Retire it instead of deleting it")
+        // Attempts stored before attempts were switched off; nothing shows them any more.
+        repository.deleteAttemptsOfTest(id)
         repository.deleteTest(id)
         audit.record(actor, "listening.test.delete", id, null, ip)
         return ContentDeleted(id)
@@ -337,6 +377,10 @@ class ListeningAdmin(
 
     companion object {
         val STATUSES = setOf("draft", "in_review", "published", "retired")
+        /** Where listening files live in the bucket; only these are checked for unused files. */
+        val FILE_PREFIXES = listOf("listening/audio/", "listening/images/")
+        /** How old an unused file must be before it is listed and deleted. */
+        val FRESH: Duration = Duration.ofHours(1)
         const val MAX_AUDIO_BYTES = 8_000_000
         const val MAX_IMAGE_BYTES = 600_000
         const val MAX_FILES = 60

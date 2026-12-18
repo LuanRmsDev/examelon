@@ -80,6 +80,7 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 
 private const val ISSUER = "https://test-project.supabase.co/auth/v1"
 private const val CDN = "https://cdn.test"
@@ -88,8 +89,12 @@ private const val GOOD_CODE = "123456"
 
 private class FakeStore : ObjectStore {
     val objects = ConcurrentHashMap<String, ObjectUpload>()
+    /** When each file was written; a test can make one look older. */
+    val written = ConcurrentHashMap<String, java.time.Instant>()
     var failDeletes = false
-    override fun put(upload: ObjectUpload) { objects[upload.key] = upload }
+    override fun put(upload: ObjectUpload) { objects[upload.key] = upload; written[upload.key] = java.time.Instant.now() }
+    override fun list(prefix: String) = objects.values.filter { it.key.startsWith(prefix) }
+        .map { app.examelon.server.domain.storage.StoredObject(it.key, it.bytes.size.toLong(), written[it.key] ?: java.time.Instant.now()) }
     override fun delete(key: String) { if (failDeletes) error("storage is down"); objects.remove(key) }
     override fun exists(key: String) = objects.containsKey(key)
     override fun usage(prefix: String) = StorageUsage(objects.size.toLong(), objects.values.sumOf { it.bytes.size.toLong() })
@@ -991,7 +996,11 @@ class AdminTest {
         assertEquals(2, w.listening.questionsOf(listOf("p9")).size)
         c.setStatus("tests", "t9", "retired")
         val deleted = c.request("/admin/api/listening/tests/t9") { method = HttpMethod.Delete; header("X-Confirm-Delete", "t9") }.status
-        assertEquals(HttpStatusCode.Conflict, deleted, "a test with attempts is retired, not deleted")
+        assertEquals(HttpStatusCode.OK, deleted, "a retired test goes, with the attempts stored before attempts were switched off")
+        assertEquals(HttpStatusCode.OK, c.setStatus("passages", "p9", "retired").status)
+        val gone = c.request("/admin/api/listening/passages/p9") { method = HttpMethod.Delete; header("X-Confirm-Delete", "p9") }
+        assertEquals(HttpStatusCode.OK, gone.status, gone.bodyAsText())
+        assertTrue(w.listening.answeredQuestions(listOf("p9-1", "p9-2")).isEmpty() && w.listening.passage("p9") == null)
     }
 
     @Test
@@ -1014,7 +1023,7 @@ class AdminTest {
     }
 
     @Test
-    fun deletingNeedsTheIdTypedInAndRespectsWhatUsesIt() = testApplication {
+    fun deletingNeedsTheIdSentAgainAndRespectsWhatUsesIt() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)
         c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
@@ -1023,13 +1032,51 @@ class AdminTest {
             c.request("/admin/api/listening/$kind/$id") { method = HttpMethod.Delete; confirm?.let { header("X-Confirm-Delete", it) } }.status
         assertEquals(HttpStatusCode.PreconditionFailed, delete("passages", "p9", confirm = null))
         assertEquals(HttpStatusCode.Conflict, delete("passages", "p9"), "a test still uses it")
+        assertEquals(listOf("t9"), json.parseToJsonElement(c.get("/admin/api/listening/passages").bodyAsText()).jsonArray[0].jsonObject["usedBy"]!!.jsonArray.map { it.jsonPrimitive.content })
         c.setStatus("passages", "p9", "published"); c.setStatus("tests", "t9", "published")
         assertEquals(HttpStatusCode.Conflict, delete("tests", "t9"), "retire a published test first")
         c.setStatus("tests", "t9", "retired")
         assertEquals(HttpStatusCode.OK, delete("tests", "t9"))
+        assertEquals(HttpStatusCode.Conflict, delete("passages", "p9"), "retire a published recording first")
+        c.setStatus("passages", "p9", "retired")
         assertEquals(HttpStatusCode.OK, delete("passages", "p9"))
         assertTrue(w.listening.passage("p9") == null && w.listening.question("p9-1") == null)
         assertTrue(w.store.objects.keys.none { it.startsWith("listening/") }, "the audio file is removed too")
+    }
+
+    @Test
+    fun filesNoRecordingUsesAreListedAndDeleted() = testApplication {
+        val w = world(importToken = tokenFor()); start(w)
+        val anonymous = browser()
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.get("/admin/api/listening/unused-files").status)
+        assertEquals(HttpStatusCode.Unauthorized, anonymous.delete("/admin/api/listening/unused-files") { header("X-Examelon-Admin", "1") }.status)
+        val script = createClient { }
+        assertEquals(HttpStatusCode.Unauthorized, script.delete("/admin/api/listening/unused-files") { header(HttpHeaders.Authorization, "Bearer $importSecret"); header("X-Examelon-Admin", "1") }.status,
+            "the import token cannot delete files")
+        val c = browser(); c.signInAsAdmin(w)
+        c.savePassage(HttpMethod.Post, "/admin/api/listening/passages", passageJson(), mapOf("n.m4a" to m4a(1)))
+        val used = w.store.objects.keys.single { it.startsWith("listening/audio/p9-") }
+        val old = java.time.Instant.now().minus(java.time.Duration.ofDays(3))
+        fun file(key: String, age: java.time.Instant) {
+            w.store.put(ObjectUpload(key, ByteArray(10), "audio/mp4", "x")); w.store.written[key] = age
+        }
+        file("listening/audio/det-sc-library-1a2b3c4d.m4a", old)
+        file("listening/images/det-ph-harbour-town-1a2b3c4d.jpg", old)
+        file("listening/audio/just-uploaded-1a2b3c4d.m4a", java.time.Instant.now())
+        file("listen-repeat/audio/someone-else.mp3", old)
+        w.store.written[used] = old
+
+        val listed = json.parseToJsonElement(c.get("/admin/api/listening/unused-files").bodyAsText()).jsonObject
+        assertEquals(listOf("listening/audio/det-sc-library-1a2b3c4d.m4a", "listening/images/det-ph-harbour-town-1a2b3c4d.jpg"),
+            listed["files"]!!.jsonArray.map { it.jsonObject["key"]!!.jsonPrimitive.content }, "not a used file, a new upload or another feature's file")
+        assertEquals(20L, listed["bytes"]!!.jsonPrimitive.long)
+
+        val res = c.delete("/admin/api/listening/unused-files") { header("X-Examelon-Admin", "1") }
+        assertEquals(HttpStatusCode.OK, res.status, res.bodyAsText())
+        assertEquals("""{"deleted":2,"failed":0,"bytes":20}""", res.bodyAsText())
+        assertEquals(setOf(used, "listening/audio/just-uploaded-1a2b3c4d.m4a"), w.store.objects.keys.filter { it.startsWith("listening/") }.toSet())
+        assertTrue(w.store.objects.containsKey("listen-repeat/audio/someone-else.mp3"), "other features' files stay")
+        assertTrue(w.deps.audit.list(1, 20, null).items.any { it.action == "listening.files.delete_unused" && it.actor == ADMIN_EMAIL })
     }
 
     /** A browser sends `Origin` on its own PUT, PATCH and DELETE too; CORS must not turn the editor's writes into errors. */

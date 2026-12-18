@@ -111,6 +111,8 @@ data class ListeningPassageDto(
     val durationMs: Int,
     val questions: Int,
     val audioUrl: String,
+    /** The tests that use the recording; it can be deleted only when this is empty. */
+    val usedBy: List<String> = emptyList(),
 )
 
 @Serializable data class ListeningImportResult(val status: String, val passages: Int, val questions: Int, val tests: Int, val audioBytes: Long)
@@ -160,6 +162,11 @@ class ListeningTestWrite(
 )
 
 @Serializable data class ContentDeleted(val id: String, val audioDeleted: Boolean = true)
+
+/** A file in the bucket that no listening recording points to. */
+@Serializable data class UnusedFile(val key: String, val bytes: Long, val lastModified: String)
+@Serializable data class UnusedFiles(val files: List<UnusedFile>, val bytes: Long)
+@Serializable data class UnusedFilesDeleted(val deleted: Int, val failed: Int, val bytes: Long)
 
 /** One speaking prompt as the dashboard lists and edits it: the learner's fields plus status and how often it was tried. */
 @Serializable

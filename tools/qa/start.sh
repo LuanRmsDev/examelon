@@ -37,6 +37,10 @@ SQL
 fi
 export DATABASE_URL="jdbc:postgresql://localhost:54329/examelon" DATABASE_USER=qa DATABASE_PASSWORD=qa
 export SUPABASE_URL="http://localhost:54321" R2_PUBLIC_BASE_URL="http://localhost:54322"
+# The admin dashboard: sign in at http://localhost:8080/admin as qa-admin@example.com, any password, any 6-digit code.
+# Files go to the fake S3 on :54323, which writes into the CDN folder.
+export ADMIN_EMAILS="${ADMIN_EMAILS:-qa-admin@example.com}" SUPABASE_ANON_KEY=qa R2_ENDPOINT="http://localhost:54323"
+export R2_ACCOUNT_ID=qa R2_ACCESS_KEY_ID=qa R2_SECRET_ACCESS_KEY=qa R2_BUCKET=qa-content
 # Speaking is marked only with a Whisper model (docs/engineering/local-development.md); without it, speaking answers stay unmarked.
 [ -z "${WHISPER_MODEL:-}" ] && [ -f "$HOME/.examelon/ggml-base.en.bin" ] && export WHISPER_MODEL="$HOME/.examelon/ggml-base.en.bin"
 

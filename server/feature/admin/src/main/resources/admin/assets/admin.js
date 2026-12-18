@@ -436,14 +436,12 @@ function editDialog(clip, accents, reload) {
 }
 
 function deleteDialog(clip, reload) {
-  const confirmBox = h('input', { autocomplete: 'off', placeholder: clip.id, 'aria-label': 'Type the clip id to confirm' });
-  const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good', disabled: true });
+  const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good' });
   const error = h('div', { class: 'error', role: 'alert', hidden: true });
-  confirmBox.addEventListener('input', () => { go.disabled = confirmBox.value !== clip.id; });
   const d = dialog('Delete ' + clip.id + '?',
     h('p', {}, 'This removes the clip from the database ', h('b', { text: 'and' }), ' deletes its audio file from the CDN. It cannot be undone.'),
     h('blockquote', { class: 'muted', text: clip.text }),
-    h('label', {}, 'Type ' + clip.id + ' to confirm', confirmBox), error,
+    error,
     h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
   d.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault(); go.disabled = true;

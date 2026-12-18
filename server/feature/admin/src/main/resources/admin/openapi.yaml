@@ -618,7 +618,7 @@ paths:
     delete:
       tags: [Admin listening]
       summary: Delete a recording, its questions and its audio file
-      description: Refused (409) while a test uses it or learners have answered its questions. Send the id in `X-Confirm-Delete`.
+      description: Refused (409) while it is published or a test uses it. Practice answers stored before attempts were switched off go with it. Send the id in `X-Confirm-Delete`.
       security: [{ adminCookie: [] }]
       parameters:
         - { $ref: '#/components/parameters/ContentId' }
@@ -630,6 +630,35 @@ paths:
         '409': { $ref: '#/components/responses/Error' }
         '412': { $ref: '#/components/responses/Error' }
 
+
+  /admin/api/listening/unused-files:
+    get:
+      tags: [Admin listening]
+      summary: Files under listening/ in the bucket that no recording uses
+      description: Left by content removed in a migration, or by an upload whose save failed. Files uploaded in the last hour are not listed, because an import uploads its files just before it saves the recordings.
+      security: [{ adminCookie: [] }]
+      responses:
+        '200':
+          description: The files and their total size
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  files: { type: array, items: { type: object, properties: { key: { type: string }, bytes: { type: integer }, lastModified: { type: string, format: date-time } } } }
+                  bytes: { type: integer }
+    delete:
+      tags: [Admin listening]
+      summary: Delete the files the list above shows
+      description: The list is worked out again at that moment, so a file a recording uses by then is kept. Signed-in admins only (not the import token); recorded in the audit log.
+      security: [{ adminCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/AdminHeader' }]
+      responses:
+        '200':
+          description: How many files were deleted
+          content:
+            application/json:
+              schema: { type: object, properties: { deleted: { type: integer }, failed: { type: integer }, bytes: { type: integer } } }
 
   /admin/api/listening/tests/{id}:
     get:
@@ -659,7 +688,7 @@ paths:
     delete:
       tags: [Admin listening]
       summary: Delete a test
-      description: Refused (409) while it is published or if learners have taken it; retire it instead. Send the id in `X-Confirm-Delete`.
+      description: Refused (409) while it is published; retire it first. Practice attempts stored before attempts were switched off go with it. Send the id in `X-Confirm-Delete`.
       security: [{ adminCookie: [] }]
       parameters:
         - { $ref: '#/components/parameters/ContentId' }

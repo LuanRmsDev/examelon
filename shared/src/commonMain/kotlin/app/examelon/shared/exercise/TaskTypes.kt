@@ -48,7 +48,9 @@ object TaskTypes {
     /** Every named type, by area and code, for the admin dashboard. */
     fun all(): Map<String, Map<String, TaskType>> {
         val areas = listOf("grammar", "vocabulary", "reading", "writing", "listen_write", "read_write", LISTENING)
-        return areas.associateWith { area -> (codesByArea[area].orEmpty()).associateWith { of(area, it) } }
+        // Listening also lists the exams' own codes, under the name of the shared type they join, for the dashboard.
+        fun codes(area: String) = codesByArea[area].orEmpty() + if (area == LISTENING) listeningAliases.keys else emptySet()
+        return areas.associateWith { area -> codes(area).associateWith { of(area, it) } }
     }
 
     /** The name a code gets when it has no entry: its words, the first capitalised. */

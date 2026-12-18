@@ -3,6 +3,7 @@ package app.examelon.server.data.storage
 import app.examelon.server.domain.storage.ObjectStore
 import app.examelon.server.domain.storage.ObjectUpload
 import app.examelon.server.domain.storage.StorageUsage
+import app.examelon.server.domain.storage.StoredObject
 import java.net.URI
 import org.slf4j.LoggerFactory
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials
@@ -40,6 +41,12 @@ class R2Storage(
             page.contents().forEach { objects++; bytes += it.size() }
         }
         return StorageUsage(objects, bytes)
+    }
+
+    override fun list(prefix: String): List<StoredObject> = buildList {
+        client.listObjectsV2Paginator(ListObjectsV2Request.builder().bucket(bucket).prefix(prefix).build()).forEach { page ->
+            page.contents().forEach { add(StoredObject(it.key(), it.size(), it.lastModified())) }
+        }
     }
 
     override fun ping(): Boolean = problem() == null
@@ -81,7 +88,7 @@ class R2Storage(
         val BUCKET_NAME = Regex("^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$")
 
         /**
-         * Reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
+         * Reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` (and `R2_ENDPOINT`, development only).
          * Fails with the list of missing variables.
          */
         val WRITE_SETTINGS = listOf("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
@@ -95,8 +102,11 @@ class R2Storage(
             val missing = names.filter { env(it) == null }
             require(missing.isEmpty()) { "Missing environment variables: ${missing.joinToString()}" }
             require(BUCKET_NAME.matches(env("R2_BUCKET")!!)) { "R2_BUCKET is not a valid bucket name (lowercase letters, digits and hyphens only)" }
+            // R2_ENDPOINT is for development only (tools/qa runs a fake S3 on localhost); production uses the account's R2 address.
+            val endpoint = env("R2_ENDPOINT")?.also { log.warn("R2_ENDPOINT is set: files go to {}, not to Cloudflare R2", it) }
+                ?: "https://${env("R2_ACCOUNT_ID")}.r2.cloudflarestorage.com"
             val client = S3Client.builder()
-                .endpointOverride(URI.create("https://${env("R2_ACCOUNT_ID")}.r2.cloudflarestorage.com"))
+                .endpointOverride(URI.create(endpoint))
                 .region(Region.of("auto"))
                 .credentialsProvider(
                     StaticCredentialsProvider.create(AwsBasicCredentials.create(env("R2_ACCESS_KEY_ID"), env("R2_SECRET_ACCESS_KEY"))),

@@ -68,6 +68,8 @@ fun Route.dataRoutes(d: AdminDeps) {
         route("/listening") {
             get("/tests") { call.admin(d) { call.respond(la.tests()) } }
             get("/passages") { call.admin(d) { call.respond(la.passages()) } }
+            get("/unused-files") { call.admin(d) { call.respond(la.unusedFiles()) } }
+            delete("/unused-files") { call.admin(d) { who -> call.respond(la.deleteUnusedFiles(who.email, call.clientIp())) } }
 
             post("/import") {
                 call.adminOrImportToken(d) { actor ->
