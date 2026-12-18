@@ -1,4 +1,5 @@
-# The API behind Caddy, which gets and renews the HTTPS certificate on its own.
+# The API. HTTPS comes from the server's shared Caddy (deploy/proxy), which reaches it on the "proxy" network
+# under the name examelon-api; the site file is deploy/Caddyfile.
 # Container logs hold IP addresses and request details. The privacy policy says server logs are kept 30 days at most:
 # rotating files of limited size, and docs/engineering/operations.md has the monthly clean-up that makes the 30 days true.
 x-logging: &logging
@@ -19,6 +20,11 @@ services:
         required: false
     expose:
       - "8080"
+    networks:
+      proxy:
+        # Unique on the shared network: other apps may have an "api" service too.
+        aliases:
+          - examelon-api
     healthcheck:
       test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
       interval: 30s
@@ -26,22 +32,7 @@ services:
       retries: 3
       start_period: 30s
 
-  caddy:
-    image: caddy:2
-    logging: *logging
-    restart: unless-stopped
-    depends_on:
-      - api
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      API_DOMAIN: ${API_DOMAIN:-api.examelon.app}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-
-volumes:
-  caddy_data:
-  caddy_config:
+networks:
+  # Made by the shared proxy stack (deploy/proxy); it must be running before this one starts.
+  proxy:
+    external: true

@@ -12,7 +12,7 @@ Product definition and requirements: [docs/README.md](docs/README.md). Engineeri
 | `composeApp/` | Compose Multiplatform UI shared by Android, iOS and web |
 | `androidApp/`, `iosApp/` | Platform entry points (iOS is a SwiftUI host for the Compose UI) |
 | `server/` | Ktor backend, including the admin dashboard (`resources/admin`) and the database migrations (`resources/db`) |
-| `deploy/` | Dockerfile, Compose file, Caddyfile and `.env.example` of the production server |
+| `deploy/` | Dockerfile, Compose file, Caddy site file and `.env.example` of the production server; `deploy/proxy/` is the server's shared Caddy, set up once by hand |
 | `design-system/` | Tokens, components, screens, logos, app icons. Start at `design-system/CLAUDE.md` |
 | `docs/` | Product context pack, and the engineering guides in `docs/engineering/` |
 

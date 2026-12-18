@@ -1,0 +1,34 @@
+# The shared HTTPS proxy of the server: one Caddy on ports 80/443 for every app on the VM.
+# It is not part of Examelon's deploy: copy this folder to ~/proxy once, by hand (environment-setup.md, step 3).
+# Each app joins the "proxy" network and drops its own site file into ~/proxy/sites/, then reloads Caddy.
+# Caddy's logs can hold IP addresses: same rotation as the apps, and the monthly clean-up in operations.md.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy:
+    image: caddy:2
+    logging: *logging
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - proxy
+
+networks:
+  # Made here with a fixed name; the apps declare it as external.
+  proxy:
+    name: proxy
+
+volumes:
+  caddy_data:
+  caddy_config:
