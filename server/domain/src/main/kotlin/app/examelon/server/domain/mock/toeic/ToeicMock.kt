@@ -15,6 +15,16 @@ object ToeicMock : MockExamDefinition {
 
     private val CHOICE = setOf(ExerciseEngine.MULTIPLE_CHOICE)
 
+    override val differences = listOf(
+        "The real Listening section is paced by the recording. Here you move on when you are ready, inside the same 45 minutes.",
+        "In the real Reading section you can go back to earlier questions. Here you cannot go back.",
+        "Part 1 photos are free-licence pictures, mostly of scenes and objects. The real ones show more people doing things.",
+        "Reading passages and talks are shorter than the real ones. Part 6 has no \"insert the sentence\" questions, and Part 7 has no text-message chains or charts.",
+        "Part 3 conversations have two speakers at most and no questions about a graphic. Accents are US and UK only.",
+        "The question pool is small, so a second test repeats many questions.",
+        "The recordings use generated voices.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         "photographs" to TaskSource(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toeic_photographs")),
         "question_response" to TaskSource(listOf(ExerciseSkill.LISTEN_WRITE), setOf("toeic_question_response")),

@@ -39,7 +39,7 @@ Use only public domain, CC0 or our own work: texts, pictures, audio and voices. 
 
 1. Copy `toefl-ibt/README.md` as the start of `exams/<exam>/README.md` and fill it from the official sources (`docs/02`).
 2. `shared/.../exam/<exam>/`: the `ExamProfile` and the conversion to the exam's scale, with tests.
-3. `server/domain/.../mock/<exam>/`: a `MockExamDefinition`. Add it to `MOCK_EXAMS`.
+3. `server/domain/.../mock/<exam>/`: a `MockExamDefinition`. Add it to `MOCK_EXAMS`, and to `MockDifferencesTest`. Its `differences` tell the learner, on the start screen, how this test differs from the real exam and what it leaves out (marked by software, shorter texts, missing parts, a different order or pace, a small pool). Keep them in step with the README's known gaps: a change to one is a change to the other, in the same pull request.
 4. Author the content that only this exam needs under `exams/<exam>/content/`. `./gradlew :server:test` checks it.
 5. Check the flow rules in a browser (shared by every exam, so no exception per exam): Next appears only after an answer, or once the server has processed a spoken answer; the menu says "Exams".
 6. Add the exam to `MOCK_EXAMS` in `composeApp/.../navigation/AppNavigation.kt` so its card opens the test.

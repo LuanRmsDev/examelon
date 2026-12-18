@@ -56,6 +56,7 @@ class MockIntegratedRulesTest {
     }
 
     private object IntegratedMock : MockExamDefinition {
+        override val differences = listOf("A test exam.")
         private val levels = listOf("B1")
         override val profile = ExamProfile(
             "integrated_exam", "Integrated", "2026-12",

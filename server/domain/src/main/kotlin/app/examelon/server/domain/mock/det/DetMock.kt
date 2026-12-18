@@ -15,6 +15,15 @@ object DetMock : MockExamDefinition {
 
     private fun source(skill: ExerciseSkill, topic: String) = TaskSource(listOf(skill), setOf(topic))
 
+    override val differences = listOf(
+        "The real test mixes the skills and adapts after every question. Here each skill has its own section, which adapts once, halfway through.",
+        "Writing and speaking are marked by our software only. Duolingo also uses its own AI and human review.",
+        "Interactive Speaking asks fixed questions. In the real test they follow from your answers.",
+        "Listen and Complete is marked against a list of accepted answers, not by meaning.",
+        "The Speaking Sample lasts up to 2 minutes (the real one allows 3). The Writing and Speaking Samples are not sent to anyone.",
+        "The recordings use generated voices, and the photos are our own.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         "read_and_select" to source(ExerciseSkill.VOCABULARY, "det_read_and_select"),
         "fill_in_the_blanks" to source(ExerciseSkill.VOCABULARY, "det_fill_in_the_blanks"),

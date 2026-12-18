@@ -99,6 +99,8 @@ async function reconnect() {
 // What a session needs: the events read by /logs, the page scripts, the 1280×900 page and focus, and short sections if on.
 async function setup(c) {
 await c('Runtime.enable'); await c('Log.enable'); await c('Network.enable'); await c('Page.enable');
+// No cache: a rebuilt web app (start.sh after a client change) is what the next page load gets, not the copy from before.
+await c('Network.setCacheDisabled', { cacheDisabled: true });
 await c('Page.addScriptToEvaluateOnNewDocument', { source: `window.__plays=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__plays.push(this.src);console.log('PLAY '+this.src);return o.apply(this,arguments)};` });
 // The fake microphone. Chrome's sandbox cannot read --use-file-for-fake-audio-capture, so the pages get the sentence from
 // the local CDN (start.sh puts it at /qa-mic.wav) through a getUserMedia of their own, played in a loop.

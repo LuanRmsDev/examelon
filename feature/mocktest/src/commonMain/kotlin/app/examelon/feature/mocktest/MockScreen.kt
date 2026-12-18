@@ -204,7 +204,7 @@ private fun Intro(state: MockState, onIntent: (MockIntent) -> Unit) {
     ExCard(padding = Space.s5) {
         Text("A full ${exam.title} practice test", style = Examelon.type.heading2, color = c.ink)
         Text(
-            "It follows the exam's format: the same sections in the same order, with the time the exam gives each one. " +
+            "It follows the exam's format as closely as we can: its sections, question types and time limits. " +
                 "Plan for about ${exam.totalSeconds / 60} minutes without a break.",
             style = Examelon.type.body, color = c.inkMuted,
         )
@@ -225,6 +225,14 @@ private fun Intro(state: MockState, onIntent: (MockIntent) -> Unit) {
             style = Examelon.type.body, color = c.inkMuted,
         )
         Text("• It counts as your free test for today from the moment you start. Afterwards you can go through every question.", style = Examelon.type.body, color = c.inkMuted)
+        // What a learner should know before relying on the result: where this test is not the real exam.
+        Text("How it differs from the real exam", style = Examelon.type.bodyStrong, color = c.ink)
+        (exam.differences + "It is not supervised: there is no test centre, ID check or proctor.").forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                Text("\u2022", style = Examelon.type.body, color = c.inkMuted)
+                Text(line, Modifier.weight(1f), style = Examelon.type.body, color = c.inkMuted)
+            }
+        }
         Text("The result is an Examelon estimate, shown as a range, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
         if (!exam.available) Message(exam.note ?: "This test is not available yet.")
         PrimaryButton("Start the test", { onIntent(MockIntent.Start) }, Modifier.fillMaxWidth(), enabled = exam.available)

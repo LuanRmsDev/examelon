@@ -13,6 +13,15 @@ import app.examelon.shared.level.SkillEstimate
 object ToeflMock : MockExamDefinition {
     override val profile = ToeflIbt.profile
 
+    override val differences = listOf(
+        "Writing and Speaking are marked by software only. In the real exam trained raters also mark them.",
+        "Reading passages and listening talks are shorter than the real ones: talks run about one minute, not two.",
+        "Some reading sets include heading-matching questions, which the real TOEFL does not use.",
+        "The second stage of Reading and Listening is chosen by our own rule, not by ETS's calibrated model.",
+        "The question pool is small, so a second test repeats some questions.",
+        "The recordings use generated voices.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         "complete_words" to TaskSource(listOf(ExerciseSkill.READING), setOf("complete_words")),
         "read_daily_life" to TaskSource(listOf(ExerciseSkill.READING), setOf("notices_and_ads", "emails_and_letters", "workplace_documents")),

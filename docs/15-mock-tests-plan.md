@@ -11,6 +11,7 @@ This fills step 8 of [14-plans-limits-and-progress-plan.md](14-plans-limits-and-
 - **Nothing is stored beyond what the placement test stores:** the result, the level snapshot, and a **review** (answers, right answers, explanations, speaking transcript) until the account is deleted. No recordings, no written text outside the review. The privacy page already says this for tests; a mock test is a test.
 - **Limits:** a mock test is a *test*: free users get one a day (the `TEST` counter, counted when it starts, refunded if the server fails to build it); premium has no cap.
 - **Content is original or properly licensed**; exam names appear only to say what a test is modelled on, with the non-affiliation notice.
+- **Every mock test says how it differs from the real exam, before it starts.** Each definition lists its `differences` (required by `MockExamDefinition`, checked by `MockDifferencesTest`): what is marked by software instead of people, what is shorter, missing or taken differently, in words a learner reads. The start screen shows them, with a line that the test is not supervised. When a gap in `exams/<exam>/README.md` changes, change the list in the same pull request.
 - One exam at a time, one pull-sized slice per commit: engine first, then each exam.
 
 ## What the research found
