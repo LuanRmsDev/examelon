@@ -33,7 +33,10 @@
     "boat",
     "ship",
     "a boat",
-    "a ship"
+    "a ship",
+    "ferry",
+    "yacht",
+    "canoe"
    ]
   },
   {
@@ -1704,7 +1707,9 @@
    "responseSeconds": 10,
    "answers": [
     "physics",
-    "mechanics"
+    "mechanics",
+    "classical mechanics",
+    "dynamics"
    ]
   },
   {

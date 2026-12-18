@@ -53,7 +53,9 @@ fun ListenButton(state: ListenState, onClick: () -> Unit, modifier: Modifier = M
         state == ListenState.Done -> c.ink
         else -> c.onBrand
     }
-    val label = when (state) { ListenState.Ready -> "Play the audio"; ListenState.Playing -> "Stop the audio"; ListenState.Done -> "Play the audio again" }
+    // Played and not playable again (a recording that plays once): say so, not "again".
+    val spent = state == ListenState.Done && !enabled
+    val label = when (state) { ListenState.Ready -> "Play the audio"; ListenState.Playing -> "Stop the audio"; ListenState.Done -> if (spent) "The audio has played" else "Play the audio again" }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s2)) {
         Box(
             Modifier
@@ -73,7 +75,7 @@ fun ListenButton(state: ListenState, onClick: () -> Unit, modifier: Modifier = M
             else PlayGlyph(content)
         }
         Text(
-            when (state) { ListenState.Ready -> "Listen"; ListenState.Playing -> "Stop"; ListenState.Done -> "Listen again" },
+            when (state) { ListenState.Ready -> "Listen"; ListenState.Playing -> "Stop"; ListenState.Done -> if (spent) "Played" else "Listen again" },
             style = Examelon.type.label,
             color = Examelon.colors.inkMuted,
         )

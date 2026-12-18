@@ -1,0 +1,385 @@
+{
+  "sets": [
+    {
+      "id": "pte-reorder-01-the-history-of-the-bicycle",
+      "skill": "reading",
+      "title": "The history of the bicycle",
+      "topic": "pte_reorder_paragraphs",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “The history of the bicycle” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "Pedals were added a few decades later, but early pedal bicycles were heavy and uncomfortable."
+            },
+            {
+              "id": "p2",
+              "text": "The first machines, built in the early nineteenth century, had no pedals: riders pushed themselves along with their feet."
+            },
+            {
+              "id": "p3",
+              "text": "Finally, the invention of air-filled tyres in the 1880s made cycling far more comfortable and popular."
+            },
+            {
+              "id": "p4",
+              "text": "The bicycle has a surprisingly short history."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p4",
+              "p2",
+              "p1",
+              "p3"
+            ]
+          },
+          "explanation": "The text moves through time: an introduction, the first machines, the addition of pedals, then air-filled tyres."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-02-how-vaccines-work",
+      "skill": "reading",
+      "title": "How vaccines work",
+      "topic": "pte_reorder_paragraphs",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “How vaccines work” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "As a result, if the person later meets the real germ, their immune system can respond quickly and strongly."
+            },
+            {
+              "id": "p2",
+              "text": "To do this, they contain a weakened or harmless part of the germ, such as a protein from its surface."
+            },
+            {
+              "id": "p3",
+              "text": "Vaccines train the immune system to recognise a disease without causing the illness itself."
+            },
+            {
+              "id": "p4",
+              "text": "When this is injected, the body produces antibodies and memory cells that target that specific protein."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p3",
+              "p2",
+              "p4",
+              "p1"
+            ]
+          },
+          "explanation": "A general statement, then 'To do this' (how), 'When this is injected' (what happens), and 'As a result' (the outcome)."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-03-choosing-a-research-topic",
+      "skill": "reading",
+      "title": "Choosing a research topic",
+      "topic": "pte_reorder_paragraphs",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “Choosing a research topic” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "A good starting point is to list subjects from your course that you found genuinely interesting."
+            },
+            {
+              "id": "p2",
+              "text": "Choosing a topic is one of the most difficult stages of writing a dissertation."
+            },
+            {
+              "id": "p3",
+              "text": "This conversation can save weeks of work on a topic that is too broad or too narrow."
+            },
+            {
+              "id": "p4",
+              "text": "Once you have a possible question, discuss it with your supervisor before committing to it."
+            },
+            {
+              "id": "p5",
+              "text": "Next, read recent articles on these subjects to find questions that have not yet been fully answered."
+            }
+          ],
+          "maxScore": 4,
+          "key": {
+            "correct": [
+              "p2",
+              "p1",
+              "p5",
+              "p4",
+              "p3"
+            ]
+          },
+          "explanation": "The steps are signalled by 'A good starting point', 'Next', 'Once you have'; the last sentence refers back to 'this conversation'."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-04-the-green-revolution",
+      "skill": "reading",
+      "title": "The Green Revolution",
+      "topic": "pte_reorder_paragraphs",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “The Green Revolution” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "Between the 1950s and the 1970s, agricultural output in many developing countries rose dramatically."
+            },
+            {
+              "id": "p2",
+              "text": "These crops, however, needed large quantities of fertiliser and irrigation to reach their potential."
+            },
+            {
+              "id": "p3",
+              "text": "This so-called Green Revolution was driven by new high-yielding varieties of wheat and rice."
+            },
+            {
+              "id": "p4",
+              "text": "Consequently, the benefits went mainly to farmers who could afford such inputs, and inequality in rural areas sometimes increased."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p1",
+              "p3",
+              "p2",
+              "p4"
+            ]
+          },
+          "explanation": "'This so-called Green Revolution' names the rise just described; 'These crops, however' adds a problem; 'Consequently' gives its result."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-05-making-a-cup-of-tea",
+      "skill": "reading",
+      "title": "Making a cup of tea",
+      "topic": "pte_reorder_paragraphs",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “Making a cup of tea” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "First, boil some fresh water in a kettle."
+            },
+            {
+              "id": "p2",
+              "text": "Finally, take out the tea bag and add milk if you like."
+            },
+            {
+              "id": "p3",
+              "text": "Then pour the hot water over the tea bag and wait for three minutes."
+            },
+            {
+              "id": "p4",
+              "text": "While the water is heating, put a tea bag in a cup."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p1",
+              "p4",
+              "p3",
+              "p2"
+            ]
+          },
+          "explanation": "The order words show the steps: First, While, Then, Finally."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-06-a-new-library",
+      "skill": "reading",
+      "title": "A new library",
+      "topic": "pte_reorder_paragraphs",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “A new library” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "The old building was too small and did not have enough computers for visitors."
+            },
+            {
+              "id": "p2",
+              "text": "Since then, the number of visitors has almost doubled."
+            },
+            {
+              "id": "p3",
+              "text": "Last year the city council decided to build a new central library."
+            },
+            {
+              "id": "p4",
+              "text": "The new library opened in March and has three floors, a café and a children's area."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p3",
+              "p1",
+              "p4",
+              "p2"
+            ]
+          },
+          "explanation": "The decision comes first, then the reason (the old building), the opening, and 'Since then' for what happened after."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-07-sleep-and-teenagers",
+      "skill": "reading",
+      "title": "Sleep and teenagers",
+      "topic": "pte_reorder_paragraphs",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “Sleep and teenagers” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "Many teenagers find it hard to fall asleep before eleven o'clock at night."
+            },
+            {
+              "id": "p2",
+              "text": "Yet most secondary schools start early in the morning, so teenagers regularly get less sleep than they need."
+            },
+            {
+              "id": "p3",
+              "text": "This is not simply a bad habit: during adolescence, the body releases the sleep hormone melatonin later in the evening."
+            },
+            {
+              "id": "p4",
+              "text": "For this reason, some school districts have moved their start times later, with improvements in attendance and attention."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p1",
+              "p3",
+              "p2",
+              "p4"
+            ]
+          },
+          "explanation": "'This is not simply a bad habit' explains the first sentence; 'Yet' introduces the conflict with school times; 'For this reason' gives the response."
+        }
+      ]
+    },
+    {
+      "id": "pte-reorder-08-measuring-happiness",
+      "skill": "reading",
+      "title": "Measuring happiness",
+      "topic": "pte_reorder_paragraphs",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "The text boxes are in a random order. Put them in the correct order.",
+      "passage": "Put the text boxes in the correct order. Each pair of boxes in the right order earns a point.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "ORDERING",
+          "prompt": "Put the text boxes about “Measuring happiness” in the correct order.",
+          "options": [
+            {
+              "id": "p1",
+              "text": "In response, several countries now publish measures of well-being alongside their economic statistics."
+            },
+            {
+              "id": "p2",
+              "text": "Critics have long argued that this approach ignores much of what makes life worthwhile, such as health, relationships and free time."
+            },
+            {
+              "id": "p3",
+              "text": "Governments have traditionally measured national progress through economic output alone."
+            },
+            {
+              "id": "p4",
+              "text": "Such measures remain controversial, however, because people's reports of their own happiness are influenced by culture and expectations."
+            }
+          ],
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "p3",
+              "p2",
+              "p1",
+              "p4"
+            ]
+          },
+          "explanation": "The traditional approach, the criticism of it, the response to that criticism, and finally a reservation ('Such measures ... however')."
+        }
+      ]
+    }
+  ]
+}

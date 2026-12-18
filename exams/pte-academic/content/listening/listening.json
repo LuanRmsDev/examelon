@@ -1,0 +1,4654 @@
+{
+  "passages": [
+    {
+      "id": "pte-rl-01-why-we-yawn",
+      "taskType": "pte_retell_lecture",
+      "title": "Why we yawn",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Today I want to talk about something everyone does but few people think about: yawning."
+        },
+        {
+          "text": "For a long time, people believed that we yawn because our bodies need more oxygen."
+        },
+        {
+          "text": "However, experiments have shown that breathing extra oxygen does not reduce yawning."
+        },
+        {
+          "text": "A more recent idea is that yawning helps to cool the brain."
+        },
+        {
+          "text": "When we yawn, we take in a large amount of air, and this may lower the temperature of the blood flowing to the head."
+        },
+        {
+          "text": "Supporting this idea, people yawn less often in very hot weather, when the outside air cannot cool them."
+        },
+        {
+          "text": "Yawning is also contagious: seeing or even reading about a yawn can make us yawn too."
+        },
+        {
+          "text": "Interestingly, this happens more often between friends and family members than between strangers."
+        },
+        {
+          "text": "Scientists are still debating these ideas, but the cooling explanation fits more of the evidence than any other so far."
+        },
+        {
+          "text": "So the next time you yawn in a meeting, it may not mean that you are bored, only that your brain is a little too warm."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-01-why-we-yawn-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "The oxygen explanation was shown to be wrong :: oxygen",
+              "Yawning may cool the brain :: cool|temperature",
+              "People yawn less in hot weather :: hot|heat",
+              "Yawning is contagious, especially between friends and family :: contagious|friends|family"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: The oxygen explanation was shown to be wrong; Yawning may cool the brain; People yawn less in hot weather; Yawning is contagious, especially between friends and family.",
+          "evidenceLines": [
+            0,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-02-the-invention-of-the-printing-press",
+      "taskType": "pte_retell_lecture",
+      "title": "The invention of the printing press",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "In the middle of the fifteenth century, Johannes Gutenberg developed a printing press that used movable metal letters."
+        },
+        {
+          "text": "Before this, books in Europe were copied by hand, a slow and expensive process, so only churches, universities and wealthy individuals owned them."
+        },
+        {
+          "text": "Gutenberg's system allowed hundreds of identical copies to be produced quickly."
+        },
+        {
+          "text": "Within fifty years, printing presses were operating in more than two hundred European cities, and millions of books had been printed."
+        },
+        {
+          "text": "The consequences were enormous."
+        },
+        {
+          "text": "Ideas could spread far faster than before, scientists could share and check each other's results, and more ordinary people learned to read."
+        },
+        {
+          "text": "Historians often argue that the printing press helped make possible both the Reformation and the Scientific Revolution."
+        },
+        {
+          "text": "It is worth remembering, however, that the press did not spread everywhere at once."
+        },
+        {
+          "text": "In some parts of the world, hand copying and other printing methods remained common for centuries, for practical as well as cultural reasons."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-02-the-invention-of-the-printing-press-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Before printing, books were copied by hand and were expensive :: hand|expensive",
+              "Gutenberg's press used movable metal letters to make many copies :: movable|copies|Gutenberg",
+              "Printing spread quickly across Europe :: spread|cities|Europe",
+              "Ideas spread and more people learned to read, helping the Reformation and the Scientific Revolution :: read|ideas|Reformation|scientific"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Before printing, books were copied by hand and were expensive; Gutenberg's press used movable metal letters to make many copies; Printing spread quickly across Europe; Ideas spread and more people learned to read, helping the Reformation and the Scientific Revolution.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-03-glaciers-and-sea-level",
+      "taskType": "pte_retell_lecture",
+      "title": "Glaciers and sea level",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Let's look at how melting ice affects sea levels."
+        },
+        {
+          "text": "There are two kinds of ice to consider."
+        },
+        {
+          "text": "Sea ice, which floats on the ocean, does not raise sea levels much when it melts, for the same reason that a melting ice cube does not make a glass of water overflow."
+        },
+        {
+          "text": "Land ice is different."
+        },
+        {
+          "text": "Glaciers and the great ice sheets of Greenland and Antarctica sit on land, so when they melt, the water flows into the ocean and adds to its volume."
+        },
+        {
+          "text": "There is a second effect as well: as ocean water warms, it expands and takes up more space."
+        },
+        {
+          "text": "Together, melting land ice and the expansion of warmer water explain most of the rise in sea level that has been measured over the last century."
+        },
+        {
+          "text": "Scientists measure these changes using tide gauges along coasts and, since the 1990s, satellites that track the height of the ocean surface."
+        },
+        {
+          "text": "Both methods show that the rate of rise has increased in recent decades."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-03-glaciers-and-sea-level-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Floating sea ice does not raise sea level much when it melts :: sea ice|floats|ice cube",
+              "Land ice from glaciers and ice sheets adds water to the ocean :: land|glacier|Greenland|Antarctica",
+              "Warmer water expands :: expand|expands|warm",
+              "Together they explain most of the measured rise :: rise|century"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Floating sea ice does not raise sea level much when it melts; Land ice from glaciers and ice sheets adds water to the ocean; Warmer water expands; Together they explain most of the measured rise.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-04-confirmation-bias-in-science",
+      "taskType": "pte_retell_lecture",
+      "title": "Confirmation bias in science",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Scientists like to think of themselves as objective, but they are subject to the same biases as everyone else."
+        },
+        {
+          "text": "One of the most important is confirmation bias, the tendency to favour evidence that supports what we already believe."
+        },
+        {
+          "text": "In research, this can lead a scientist to stop analysing data once a hoped-for result appears, or to explain away results that do not fit."
+        },
+        {
+          "text": "The scientific method has developed several safeguards against this."
+        },
+        {
+          "text": "In double-blind trials, neither the participants nor the researchers know who has received the real treatment."
+        },
+        {
+          "text": "Pre-registration requires researchers to publish their hypotheses and methods before collecting data, so they cannot change their analysis afterwards."
+        },
+        {
+          "text": "And replication, the repetition of a study by independent teams, tests whether a finding holds up when different people look for it."
+        },
+        {
+          "text": "None of these safeguards is perfect, and they all cost time and money."
+        },
+        {
+          "text": "But together they make it far more likely that a published result reflects the world rather than the hopes of the people who studied it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-04-confirmation-bias-in-science-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Scientists are affected by confirmation bias :: bias|confirmation",
+              "It can lead them to favour or stop at results they hope for :: favour|hoped|expected|believe",
+              "Double-blind trials hide who receives the treatment :: double-blind|blind",
+              "Pre-registration and replication are further safeguards :: pre-registration|register|replication|repeat"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Scientists are affected by confirmation bias; It can lead them to favour or stop at results they hope for; Double-blind trials hide who receives the treatment; Pre-registration and replication are further safeguards.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-05-the-benefits-of-walking",
+      "taskType": "pte_retell_lecture",
+      "title": "The benefits of walking",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Walking is probably the simplest form of exercise there is."
+        },
+        {
+          "text": "You don't need special equipment, and you can do it almost anywhere."
+        },
+        {
+          "text": "Research shows that walking for about thirty minutes a day can lower the risk of heart disease and help people control their weight."
+        },
+        {
+          "text": "But the benefits are not only physical."
+        },
+        {
+          "text": "Several studies have found that people who walk regularly feel less stressed and sleep better."
+        },
+        {
+          "text": "Walking outdoors, especially in parks or near trees, seems to improve mood even more than walking on a machine indoors."
+        },
+        {
+          "text": "Some researchers also report that a short walk can help people think more creatively, which may be why many writers and scientists liked to walk when they had a problem to solve."
+        },
+        {
+          "text": "The good news is that the benefits begin at quite low levels."
+        },
+        {
+          "text": "Even people who walk for only ten minutes at a time, several times a day, seem to gain much of the advantage, so there is no need to train like an athlete."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-05-the-benefits-of-walking-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Walking is simple and needs no equipment :: equipment|simple|anywhere",
+              "Thirty minutes a day lowers the risk of heart disease and helps weight :: heart|weight|thirty",
+              "It reduces stress and improves sleep and mood, especially outdoors :: stress|sleep|mood|outdoors|park",
+              "A short walk can help creative thinking :: creative|creatively|ideas"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Walking is simple and needs no equipment; Thirty minutes a day lowers the risk of heart disease and helps weight; It reduces stress and improves sleep and mood, especially outdoors; A short walk can help creative thinking.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-06-how-cities-grew",
+      "taskType": "pte_retell_lecture",
+      "title": "How cities grew",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "For most of human history, the great majority of people lived in the countryside and worked on the land."
+        },
+        {
+          "text": "Cities existed, but they were small by modern standards."
+        },
+        {
+          "text": "This began to change with the Industrial Revolution in the late eighteenth century."
+        },
+        {
+          "text": "New factories needed large numbers of workers, and people moved from villages into towns in search of jobs."
+        },
+        {
+          "text": "Cities grew rapidly, often faster than housing, water supplies and sewers could be built, so living conditions were frequently crowded and unhealthy."
+        },
+        {
+          "text": "Over time, improvements in public health, transport and building gradually made cities safer."
+        },
+        {
+          "text": "Today, more than half of the world's population lives in urban areas, and that share is expected to keep rising throughout this century."
+        },
+        {
+          "text": "This growth brings opportunities, such as better access to jobs, education and health care, but it also creates challenges for planners, who must provide housing, transport and clean water for millions of new residents."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-06-how-cities-grew-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Most people used to live in the countryside :: countryside|villages|land",
+              "The Industrial Revolution and factories drew workers to cities :: industrial|factories|jobs",
+              "Rapid growth made conditions crowded and unhealthy :: crowded|unhealthy|housing|sewers",
+              "Today more than half the world lives in cities :: half|urban|today"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Most people used to live in the countryside; The Industrial Revolution and factories drew workers to cities; Rapid growth made conditions crowded and unhealthy; Today more than half the world lives in cities.",
+          "evidenceLines": [
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-07-the-economics-of-public-goods",
+      "taskType": "pte_retell_lecture",
+      "title": "The economics of public goods",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Economists use the term public good to describe something that has two particular features."
+        },
+        {
+          "text": "First, it is non-excludable: once it exists, it is very difficult to stop anyone from using it."
+        },
+        {
+          "text": "Second, it is non-rival: one person's use does not reduce the amount available to others."
+        },
+        {
+          "text": "A classic example is a lighthouse, whose light guides every passing ship regardless of whether its owner has paid."
+        },
+        {
+          "text": "Because people can benefit without paying, private companies often have little incentive to provide such goods, a situation known as the free-rider problem."
+        },
+        {
+          "text": "This is the main economic argument for governments funding public goods, such as national defence or basic scientific research, through taxation rather than leaving them to the market."
+        },
+        {
+          "text": "Of course, few goods fit the definition perfectly."
+        },
+        {
+          "text": "A road, for instance, is open to everyone, but it can become congested, so one driver's use does affect others."
+        },
+        {
+          "text": "Economists therefore often speak of goods being more or less public."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-07-the-economics-of-public-goods-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Public goods are non-excludable :: excludable|stop anyone",
+              "They are non-rival :: rival|reduce",
+              "A lighthouse is an example :: lighthouse",
+              "Free riders mean companies will not provide them, so governments fund them through taxes :: free-rider|free rider|government|tax"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Public goods are non-excludable; They are non-rival; A lighthouse is an example; Free riders mean companies will not provide them, so governments fund them through taxes.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-rl-08-why-leaves-change-colour",
+      "taskType": "pte_retell_lecture",
+      "title": "Why leaves change colour",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Every autumn, the leaves of many trees turn from green to yellow, orange and red."
+        },
+        {
+          "text": "To understand why, we need to know that leaves contain several coloured chemicals."
+        },
+        {
+          "text": "The most important is chlorophyll, which is green and which plants use to make food from sunlight."
+        },
+        {
+          "text": "In summer, there is so much chlorophyll that it hides the other colours."
+        },
+        {
+          "text": "As the days become shorter and cooler, trees stop producing chlorophyll, and it slowly breaks down."
+        },
+        {
+          "text": "The yellow and orange colours, which were there all along, can then be seen."
+        },
+        {
+          "text": "Red colours are different: they are made by some trees in autumn, especially when days are sunny and nights are cool."
+        },
+        {
+          "text": "Not every tree changes colour in the same way."
+        },
+        {
+          "text": "Evergreen trees, such as pines, keep their needles through the winter, while the brightest displays are often found in regions with warm, dry autumn days."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-rl-08-why-leaves-change-colour-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Retell the lecture in your own words.",
+          "key": {
+            "correct": [
+              "Green chlorophyll makes food from sunlight and hides other colours :: chlorophyll|green",
+              "Shorter, cooler days stop chlorophyll production :: shorter|cooler|autumn",
+              "Yellow and orange were there all along :: yellow|orange",
+              "Red is made in autumn, especially with sunny days and cool nights :: red|sunny|cool nights"
+            ]
+          },
+          "explanation": "A good retelling covers the main points: Green chlorophyll makes food from sunlight and hides other colours; Shorter, cooler days stop chlorophyll production; Yellow and orange were there all along; Red is made in autumn, especially with sunny days and cool nights.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-01-should-the-library-stay-open-all-night",
+      "taskType": "pte_group_discussion",
+      "title": "Should the library stay open all night?",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "So the university is asking for opinions on keeping the main library open twenty-four hours a day during exam periods. What do you both think?",
+          "speaker": "Maya"
+        },
+        {
+          "text": "I'm in favour. Lots of students have jobs during the day, and the only time they can study is late at night. At the moment they have nowhere quiet to go after ten.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "I see that, but I'm worried about safety. Walking home across campus at three in the morning isn't ideal, and the library would need security staff all night.",
+          "speaker": "Priya"
+        },
+        {
+          "text": "That's a fair point. Maybe they could run a night bus, or a service where security staff walk students to their accommodation.",
+          "speaker": "Maya"
+        },
+        {
+          "text": "And the cost isn't huge if it's only during exams. It's a few weeks a year, not the whole year.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "Even so, someone would need to be at the desk to help with problems, and they'd need to think about cleaning and heating.",
+          "speaker": "Priya"
+        },
+        {
+          "text": "True, but that's one member of staff for a few weeks. A whole building is a different matter, I admit.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "They could open just one floor at night. That would reduce the cost and make security easier to manage.",
+          "speaker": "Maya"
+        },
+        {
+          "text": "Good idea. One floor with desks and power sockets would be enough for most people.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "My other concern is that it might encourage people to stay up all night, which is bad for their health and probably for their exam results too.",
+          "speaker": "Priya"
+        },
+        {
+          "text": "Perhaps the library could open all night but also run a campaign about sleep, so students know the risks.",
+          "speaker": "Maya"
+        },
+        {
+          "text": "I'd agree with that. Give people the option, but make sure they understand how to use it sensibly.",
+          "speaker": "Daniel"
+        },
+        {
+          "text": "All right. If there's transport and security, and some advice about sleep, I could support a trial during the next exam period.",
+          "speaker": "Priya"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-01-should-the-library-stay-open-all-night-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "Daniel supports opening all night because many students work during the day :: work|jobs|day",
+              "Priya worries about safety walking home at night :: safety|safe|security|walking",
+              "Maya suggests a night bus or security escort :: bus|escort|walk",
+              "Priya worries that staying up all night harms health and results :: health|sleep",
+              "They agree on a trial with transport, security and advice about sleep :: trial|agree|advice"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: Daniel supports opening all night because many students work during the day; Priya worries about safety walking home at night; Maya suggests a night bus or security escort; Priya worries that staying up all night harms health and results; They agree on a trial with transport, security and advice about sleep.",
+          "evidenceLines": [
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-02-group-projects",
+      "taskType": "pte_group_discussion",
+      "title": "Group projects",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "I think group projects should count for less of our final grade. It isn't fair when one person does most of the work and everyone gets the same mark.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I understand the frustration, but in most jobs you have to work in teams. Group projects are practice for that.",
+          "speaker": "Aisha"
+        },
+        {
+          "text": "Maybe the problem is how they're marked, not the projects themselves. Some courses ask each member to assess the others anonymously.",
+          "speaker": "Lena"
+        },
+        {
+          "text": "That would help. At least people who do nothing would get a lower mark.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I also think projects would work better if groups were smaller. With five or six people, it's easy for someone to hide.",
+          "speaker": "Lena"
+        },
+        {
+          "text": "Agreed. Three or four is usually ideal. Everyone has a clear role, and it's easier to arrange meetings.",
+          "speaker": "Aisha"
+        },
+        {
+          "text": "And the lecturer could check progress halfway through, so problems are spotted before the deadline rather than after it.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes, a short meeting at the midpoint would help a lot.",
+          "speaker": "Lena"
+        },
+        {
+          "text": "Another idea is to split the grade: half for the final product and half for an individual reflection on what each person contributed.",
+          "speaker": "Aisha"
+        },
+        {
+          "text": "I like that, because it rewards people for thinking about the teamwork, not just the result.",
+          "speaker": "Lena"
+        },
+        {
+          "text": "Fine. I'd be happy to keep group projects if the marking took individual effort into account.",
+          "speaker": "Tom"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-02-group-projects-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "Tom thinks group projects are unfair when one person does most of the work :: unfair|fair|one person",
+              "Aisha says teamwork prepares students for jobs :: jobs|teams|work",
+              "Lena suggests anonymous peer assessment :: assess|anonymous|peer",
+              "Aisha suggests splitting the grade with an individual reflection :: reflection|split|individual",
+              "Tom agrees if individual effort is counted :: effort|individual"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: Tom thinks group projects are unfair when one person does most of the work; Aisha says teamwork prepares students for jobs; Lena suggests anonymous peer assessment; Aisha suggests splitting the grade with an individual reflection; Tom agrees if individual effort is counted.",
+          "evidenceLines": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-03-banning-cars-from-the-city-centre",
+      "taskType": "pte_group_discussion",
+      "title": "Banning cars from the city centre",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "The council wants to ban private cars from the historic centre. I think it's long overdue: the streets are narrow, polluted and dangerous for pedestrians.",
+          "speaker": "Grace"
+        },
+        {
+          "text": "I'm less sure. Shop owners in the centre are worried that customers who drive in from the suburbs will simply go to out-of-town shopping centres instead.",
+          "speaker": "Marcus"
+        },
+        {
+          "text": "There's evidence from other cities, though. When streets were pedestrianised, footfall often went up, because people enjoyed spending time there.",
+          "speaker": "Ines"
+        },
+        {
+          "text": "Perhaps, but that depends on good public transport. If the buses are unreliable, older people and families with small children will struggle to get in.",
+          "speaker": "Marcus"
+        },
+        {
+          "text": "Then the ban should come with investment in transport: more frequent buses and park-and-ride sites at the edge of town.",
+          "speaker": "Grace"
+        },
+        {
+          "text": "We should also think about air quality. Studies in other cities found that pollution near schools fell noticeably after similar bans.",
+          "speaker": "Grace"
+        },
+        {
+          "text": "That's a strong argument, especially for children. But the council needs to explain the plan clearly, or people will feel it's being forced on them.",
+          "speaker": "Marcus"
+        },
+        {
+          "text": "A gradual introduction might help: start with weekends, see how it works, and then extend it to weekdays.",
+          "speaker": "Ines"
+        },
+        {
+          "text": "I'd support that. A trial period would give shop owners time to adapt and give the council real data.",
+          "speaker": "Grace"
+        },
+        {
+          "text": "And exemptions for disabled drivers and deliveries early in the morning. Otherwise the centre could become inaccessible for some people.",
+          "speaker": "Ines"
+        },
+        {
+          "text": "If those conditions are met, I could accept it. My worry is a ban without the alternatives in place.",
+          "speaker": "Marcus"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-03-banning-cars-from-the-city-centre-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "Grace supports the ban because of narrow, polluted, dangerous streets :: pollut|pedestrians|dangerous",
+              "Marcus fears shops will lose customers to out-of-town centres :: shops|customers|out-of-town",
+              "Ines says pedestrianised streets often attract more people :: footfall|pedestrianised|more people|evidence",
+              "Better public transport and park-and-ride are needed :: transport|bus|park-and-ride",
+              "Ines adds exemptions for disabled drivers and deliveries :: disabled|deliveries|exemption"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: Grace supports the ban because of narrow, polluted, dangerous streets; Marcus fears shops will lose customers to out-of-town centres; Ines says pedestrianised streets often attract more people; Better public transport and park-and-ride are needed; Ines adds exemptions for disabled drivers and deliveries.",
+          "evidenceLines": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-04-online-or-in-person-classes",
+      "taskType": "pte_group_discussion",
+      "title": "Online or in-person classes",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Now that the course offers both online and in-person classes, which do you prefer?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Online, definitely. I live an hour away, so I save two hours of travel every day, and I can watch the recordings again later.",
+          "speaker": "Olivia"
+        },
+        {
+          "text": "I prefer coming in. It's easier to ask questions, and I concentrate better in a classroom than at home with my phone next to me.",
+          "speaker": "Raj"
+        },
+        {
+          "text": "I'm somewhere in the middle. Lectures work well online, but I think seminars and discussions are much better face to face.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That's true. Group discussions on video calls can be awkward because people talk over each other.",
+          "speaker": "Olivia"
+        },
+        {
+          "text": "One problem with online lectures is that people watch them at double speed and don't really take anything in.",
+          "speaker": "Raj"
+        },
+        {
+          "text": "That depends on the person. I take notes and pause the video when I need to think. It actually helps me.",
+          "speaker": "Olivia"
+        },
+        {
+          "text": "Maybe the university could add short quizzes to the recordings, so students check that they've understood.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That would be useful. And the seminars could start with questions about the lecture, so people come prepared.",
+          "speaker": "Raj"
+        },
+        {
+          "text": "So maybe the best option is lectures online and seminars on campus.",
+          "speaker": "Raj"
+        },
+        {
+          "text": "Yes, I think most students would be happy with that.",
+          "speaker": "Sam"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-04-online-or-in-person-classes-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "Olivia prefers online because she saves travel time and can watch recordings :: travel|recordings|online",
+              "Raj prefers in-person because it is easier to ask questions and concentrate :: questions|concentrate",
+              "Sam thinks lectures work online but seminars are better face to face :: lectures|seminars|face to face",
+              "They agree on online lectures and on-campus seminars :: agree|campus|both"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: Olivia prefers online because she saves travel time and can watch recordings; Raj prefers in-person because it is easier to ask questions and concentrate; Sam thinks lectures work online but seminars are better face to face; They agree on online lectures and on-campus seminars.",
+          "evidenceLines": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-05-a-four-day-school-week",
+      "taskType": "pte_group_discussion",
+      "title": "A four-day school week",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "I read that some schools have moved to a four-day week to save money and attract teachers. Would that work here?",
+          "speaker": "Hannah"
+        },
+        {
+          "text": "Teachers might like it, and the schools would save on heating and buses. But the school days would have to be longer to cover the same material.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "My concern is families. If both parents work, who looks after the children on the fifth day? That could be expensive for low-income families.",
+          "speaker": "Nadia"
+        },
+        {
+          "text": "Some schools offer optional activities or childcare on the fifth day, but that costs money too, which reduces the savings.",
+          "speaker": "Hannah"
+        },
+        {
+          "text": "And younger children may find longer days tiring. I'm not sure it suits primary schools.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Another issue is teachers' workload. If the days are longer, teachers may have less time to prepare lessons and mark work.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Although some teachers might use the fifth day for planning, which could actually help them.",
+          "speaker": "Nadia"
+        },
+        {
+          "text": "That's a good point. In some schools that tried it, teachers said the extra day reduced stress and made them less likely to leave.",
+          "speaker": "Hannah"
+        },
+        {
+          "text": "Then the results really depend on how the fifth day is used, both for teachers and for children.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Maybe it could be tried in secondary schools first, with a careful look at results and attendance.",
+          "speaker": "Nadia"
+        },
+        {
+          "text": "That sounds reasonable: a limited trial, and support for families who need childcare.",
+          "speaker": "Hannah"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-05-a-four-day-school-week-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "A four-day week could save money and attract teachers :: save|money|teachers|attract",
+              "Leo says days would need to be longer and may tire young children :: longer|tiring|tired",
+              "Nadia worries about childcare costs for working families :: childcare|families|parents",
+              "They suggest a trial in secondary schools with support for families :: trial|secondary"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: A four-day week could save money and attract teachers; Leo says days would need to be longer and may tire young children; Nadia worries about childcare costs for working families; They suggest a trial in secondary schools with support for families.",
+          "evidenceLines": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sgd-06-artificial-intelligence-in-marking",
+      "taskType": "pte_group_discussion",
+      "title": "Artificial intelligence in marking",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "The department is considering using software to mark first-year essays. It would give students feedback much faster.",
+          "speaker": "Ella"
+        },
+        {
+          "text": "Speed is useful, but I doubt software can judge the quality of an argument. It may reward essays that use the right vocabulary without saying anything original.",
+          "speaker": "James"
+        },
+        {
+          "text": "Studies suggest these systems agree with human markers quite closely on average, but they can be fooled, and they may be unfair to students who write in unusual ways.",
+          "speaker": "Mina"
+        },
+        {
+          "text": "What if the software gave quick feedback on structure and language, and a lecturer still decided the final mark?",
+          "speaker": "Ella"
+        },
+        {
+          "text": "That's more acceptable. Students would get faster help without a machine making the important decision.",
+          "speaker": "James"
+        },
+        {
+          "text": "There's also a privacy question. If student essays are sent to an outside company, we need to know how that data is stored.",
+          "speaker": "Mina"
+        },
+        {
+          "text": "Good point. Ideally the software would run on university systems, so the essays never leave the institution.",
+          "speaker": "James"
+        },
+        {
+          "text": "That might cost more, but it would avoid a lot of problems. We could also start with a small group of courses.",
+          "speaker": "Ella"
+        },
+        {
+          "text": "Yes, and compare the software's feedback with human feedback before using it more widely.",
+          "speaker": "Mina"
+        },
+        {
+          "text": "We'd also need to be transparent: students should know how the software is used and be able to ask for a human review.",
+          "speaker": "Mina"
+        },
+        {
+          "text": "So feedback from the software, marks from people, and a clear right to appeal. I think the department could accept that.",
+          "speaker": "Ella"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sgd-06-artificial-intelligence-in-marking-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the discussion.",
+          "key": {
+            "correct": [
+              "Ella says software would give faster feedback :: faster|feedback|speed",
+              "James doubts software can judge the quality of an argument :: argument|original|quality",
+              "Mina says systems can be fooled and unfair to unusual writing :: fooled|unfair|unusual",
+              "They agree on software feedback with lecturers giving the final mark :: lecturer|final mark|human",
+              "Mina adds transparency and a right to human review :: transparent|review|appeal"
+            ]
+          },
+          "explanation": "A good summary says what each speaker thought and what they agreed: Ella says software would give faster feedback; James doubts software can judge the quality of an argument; Mina says systems can be fooled and unfair to unusual writing; They agree on software feedback with lecturers giving the final mark; Mina adds transparency and a right to human review.",
+          "evidenceLines": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sst-01-memory-and-handwriting",
+      "taskType": "pte_spoken_text",
+      "title": "Memory and handwriting",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "There has been a lot of debate about whether students should take notes by hand or on a laptop."
+        },
+        {
+          "text": "Typing is faster, so laptop users can record more of what a lecturer says, often almost word for word."
+        },
+        {
+          "text": "You might expect that to help them."
+        },
+        {
+          "text": "However, several studies have found the opposite."
+        },
+        {
+          "text": "Students who write by hand cannot keep up with every word, so they have to listen, decide what is important, and put it into their own words."
+        },
+        {
+          "text": "That extra processing seems to help them understand and remember the material."
+        },
+        {
+          "text": "In tests a week later, hand writers often answered conceptual questions better than typists."
+        },
+        {
+          "text": "The lesson is not necessarily to ban laptops, but to encourage students to summarise rather than transcribe, whatever tool they use."
+        },
+        {
+          "text": "Some researchers have also suggested that the physical act of writing letters helps to fix information in memory, although this idea is less well supported than the role of summarising."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sst-01-memory-and-handwriting-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize what you heard in 50 to 70 words.",
+          "key": {
+            "correct": [
+              "The talk explains that laptop users can type a lecture almost word for word, but several studies found that students who take notes by hand do better. Because they cannot write everything, they must listen, choose the important ideas and put them into their own words, which helps them understand and remember. The advice is to summarise rather than transcribe, whatever tool students use."
+            ],
+            "slots": [
+              [
+                "hand",
+                "handwriting",
+                "writing by hand"
+              ],
+              [
+                "laptop",
+                "typ"
+              ],
+              [
+                "remember",
+                "understand",
+                "memory"
+              ],
+              [
+                "summar",
+                "own words"
+              ]
+            ]
+          },
+          "explanation": "A good summary gives the main point and the supporting details. For example: The talk explains that laptop users can type a lecture almost word for word, but several studies found that students who take notes by hand do better. Because they cannot write everything, they must listen, choose the important ideas and put them into their own words, which helps them understand and remember. The advice is to summarise rather than transcribe, whatever tool students use.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sst-02-the-decline-of-insects",
+      "taskType": "pte_spoken_text",
+      "title": "The decline of insects",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Over the past few decades, scientists in many parts of the world have recorded large falls in the number of insects."
+        },
+        {
+          "text": "In some long-term studies, the total weight of flying insects has dropped by more than half."
+        },
+        {
+          "text": "This matters because insects do essential work."
+        },
+        {
+          "text": "They pollinate many crops and wild plants, they break down dead material and return nutrients to the soil, and they are food for birds, fish and other animals."
+        },
+        {
+          "text": "The causes include the loss of natural habitats to farming and building, the heavy use of pesticides, light pollution at night, and climate change."
+        },
+        {
+          "text": "Researchers say that simple actions, such as leaving wild areas in farms and gardens and reducing pesticide use, could help insect populations recover."
+        },
+        {
+          "text": "Because insects reproduce quickly, populations can recover faster than those of larger animals, but only if the conditions they need are restored over large enough areas."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sst-02-the-decline-of-insects-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize what you heard in 50 to 70 words.",
+          "key": {
+            "correct": [
+              "The speaker reports that insect numbers have fallen sharply in many parts of the world, in some studies by more than half. This matters because insects pollinate crops and wild plants, return nutrients to the soil and feed birds and fish. The causes include habitat loss, pesticides, light pollution and climate change, but wild areas and fewer pesticides could help them recover."
+            ],
+            "slots": [
+              [
+                "decline",
+                "fall",
+                "drop",
+                "fewer"
+              ],
+              [
+                "pollinat",
+                "food",
+                "nutrients"
+              ],
+              [
+                "habitat",
+                "pesticide",
+                "climate",
+                "light"
+              ],
+              [
+                "wild",
+                "reduc",
+                "recover"
+              ]
+            ]
+          },
+          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker reports that insect numbers have fallen sharply in many parts of the world, in some studies by more than half. This matters because insects pollinate crops and wild plants, return nutrients to the soil and feed birds and fish. The causes include habitat loss, pesticides, light pollution and climate change, but wild areas and fewer pesticides could help them recover.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sst-03-the-paradox-of-choice",
+      "taskType": "pte_spoken_text",
+      "title": "The paradox of choice",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "We tend to assume that more choice is always better."
+        },
+        {
+          "text": "If a shop offers fifty kinds of jam rather than five, surely customers are more likely to find one they like."
+        },
+        {
+          "text": "Yet a well-known experiment suggested otherwise."
+        },
+        {
+          "text": "When a supermarket displayed twenty-four jams, many more people stopped to look, but far fewer actually bought one than when only six were on display."
+        },
+        {
+          "text": "Psychologists call this the paradox of choice."
+        },
+        {
+          "text": "Too many options can make decisions feel difficult and increase the fear of choosing wrongly, so people delay or give up."
+        },
+        {
+          "text": "Even when they do choose, they may feel less satisfied, imagining that one of the alternatives might have been better."
+        },
+        {
+          "text": "Later studies have shown the effect is not universal, but it is strongest when options are hard to compare."
+        },
+        {
+          "text": "For businesses, the practical lesson is that offering fewer, clearly different options can sometimes increase sales and leave customers happier with what they buy."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sst-03-the-paradox-of-choice-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize what you heard in 50 to 70 words.",
+          "key": {
+            "correct": [
+              "The lecture describes the paradox of choice. People assume more options are better, but in a well-known experiment a display of twenty-four jams attracted more shoppers than six while far fewer actually bought one. Too much choice makes decisions harder, increases the fear of choosing wrongly and reduces satisfaction afterwards, although the effect is strongest when options are hard to compare."
+            ],
+            "slots": [
+              [
+                "choice",
+                "options"
+              ],
+              [
+                "jam",
+                "experiment",
+                "fewer"
+              ],
+              [
+                "difficult",
+                "harder",
+                "fear",
+                "delay"
+              ],
+              [
+                "satisf"
+              ]
+            ]
+          },
+          "explanation": "A good summary gives the main point and the supporting details. For example: The lecture describes the paradox of choice. People assume more options are better, but in a well-known experiment a display of twenty-four jams attracted more shoppers than six while far fewer actually bought one. Too much choice makes decisions harder, increases the fear of choosing wrongly and reduces satisfaction afterwards, although the effect is strongest when options are hard to compare.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-sst-04-why-breakfast-matters-or-does-it",
+      "taskType": "pte_spoken_text",
+      "title": "Why breakfast matters, or does it?",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "You have probably heard that breakfast is the most important meal of the day."
+        },
+        {
+          "text": "For years, studies seemed to support this: people who ate breakfast were, on average, slimmer and healthier than people who skipped it."
+        },
+        {
+          "text": "But these studies only observed people; they did not test cause and effect."
+        },
+        {
+          "text": "People who eat breakfast may also exercise more or sleep better."
+        },
+        {
+          "text": "When researchers ran controlled experiments, asking some people to eat breakfast and others to skip it, the differences in weight were small."
+        },
+        {
+          "text": "So breakfast is not magic."
+        },
+        {
+          "text": "For children, however, there is good evidence that a healthy breakfast helps concentration at school."
+        },
+        {
+          "text": "The best advice is probably to eat when you are hungry and to choose healthy food."
+        },
+        {
+          "text": "In other words, what you eat matters more than when you eat it, and a sugary breakfast may do more harm than skipping the meal altogether."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-sst-04-why-breakfast-matters-or-does-it-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize what you heard in 50 to 70 words.",
+          "key": {
+            "correct": [
+              "The speaker explains that early studies linked eating breakfast with being slimmer and healthier, but they only observed people and could not show cause and effect. Controlled experiments later found only small differences in weight between eaters and skippers. However, a healthy breakfast does seem to help children concentrate at school, so the best advice is to eat when hungry and choose healthy food."
+            ],
+            "slots": [
+              [
+                "breakfast"
+              ],
+              [
+                "observ",
+                "cause"
+              ],
+              [
+                "experiment",
+                "weight",
+                "small"
+              ],
+              [
+                "children",
+                "concentrat",
+                "school"
+              ]
+            ]
+          },
+          "explanation": "A good summary gives the main point and the supporting details. For example: The speaker explains that early studies linked eating breakfast with being slimmer and healthier, but they only observed people and could not show cause and effect. Controlled experiments later found only small differences in weight between eaters and skippers. However, a healthy breakfast does seem to help children concentrate at school, so the best advice is to eat when hungry and choose healthy food.",
+          "evidenceLines": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-01-urban-beekeeping",
+      "taskType": "pte_listening_multiple",
+      "title": "Urban beekeeping",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Beekeeping in cities has become surprisingly popular."
+        },
+        {
+          "text": "You can now find hives on the roofs of hotels, offices and even some railway stations."
+        },
+        {
+          "text": "City bees often do quite well, because parks, gardens and street trees offer a wide variety of flowers through a long season, and cities tend to use fewer pesticides than intensive farms."
+        },
+        {
+          "text": "Urban honey also has a distinctive taste, which reflects the mix of plants in the area."
+        },
+        {
+          "text": "However, some ecologists are worried."
+        },
+        {
+          "text": "Honeybees compete with wild bees for the same flowers, and in areas with a lot of hives, there may simply not be enough food to go round."
+        },
+        {
+          "text": "They argue that if people want to help pollinators, planting flowers is more useful than adding more hives."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-01-urban-beekeeping-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which points does the speaker make?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Urban honey tastes the same everywhere."
+            },
+            {
+              "id": "b",
+              "text": "City bees benefit from a long flowering season."
+            },
+            {
+              "id": "c",
+              "text": "Ecologists recommend adding more hives."
+            },
+            {
+              "id": "d",
+              "text": "Cities use fewer pesticides than intensive farms."
+            },
+            {
+              "id": "e",
+              "text": "Honeybees may compete with wild bees for food."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "d",
+              "e"
+            ]
+          },
+          "explanation": "The speaker mentions the long season of varied flowers, fewer pesticides, and competition with wild bees. Honey tastes of the local plants, and ecologists prefer planting flowers to adding hives.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-02-learning-from-failure",
+      "taskType": "pte_listening_multiple",
+      "title": "Learning from failure",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "In many schools, mistakes are treated as something to avoid."
+        },
+        {
+          "text": "Pupils who get an answer wrong may feel embarrassed and stop trying."
+        },
+        {
+          "text": "Research on learning suggests this is a missed opportunity."
+        },
+        {
+          "text": "When students attempt a difficult problem before they are taught how to solve it, they often fail, but they then learn the solution more deeply than students who were shown the method first."
+        },
+        {
+          "text": "This approach is called productive failure."
+        },
+        {
+          "text": "It works because the struggle makes students notice what they do not understand."
+        },
+        {
+          "text": "It does have limits: if a task is far too hard, students simply become frustrated."
+        },
+        {
+          "text": "Teachers therefore need to choose problems that are challenging but within reach, and to make the classroom a place where errors are discussed openly rather than punished."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-02-learning-from-failure-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the speaker, which statements about productive failure are true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It works best with tasks that are far too hard."
+            },
+            {
+              "id": "b",
+              "text": "Students try a problem before being taught the method."
+            },
+            {
+              "id": "c",
+              "text": "It helps students notice what they do not understand."
+            },
+            {
+              "id": "d",
+              "text": "Students who fail should be given lower marks."
+            },
+            {
+              "id": "e",
+              "text": "Teachers should discuss errors openly."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "Productive failure means trying first, it helps students notice gaps, and errors should be discussed openly. Tasks that are far too hard only frustrate students.",
+          "evidenceLines": [
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-03-sleep-and-memory-consolidation",
+      "taskType": "pte_listening_multiple",
+      "title": "Sleep and memory consolidation",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Sleep is not simply a period of rest for the brain."
+        },
+        {
+          "text": "During the night, the brain appears to replay and reorganise information acquired during the day, a process known as consolidation."
+        },
+        {
+          "text": "Different stages of sleep seem to serve different purposes."
+        },
+        {
+          "text": "Deep, slow-wave sleep, which is concentrated early in the night, has been linked to the consolidation of facts, such as vocabulary or historical dates."
+        },
+        {
+          "text": "Rapid eye movement sleep, which becomes longer towards morning, appears to support emotional memory and creative problem solving."
+        },
+        {
+          "text": "One practical consequence is that cutting sleep short, for example by waking early before an exam, may disproportionately reduce REM sleep and therefore some of its benefits."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-03-sleep-and-memory-consolidation-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which points about sleep are made in the talk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "REM sleep is longest early in the night."
+            },
+            {
+              "id": "b",
+              "text": "Deep sleep is linked to remembering facts."
+            },
+            {
+              "id": "c",
+              "text": "Waking early may reduce REM sleep in particular."
+            },
+            {
+              "id": "d",
+              "text": "The brain reorganises information during sleep."
+            },
+            {
+              "id": "e",
+              "text": "Sleep has no effect on creative problem solving."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "explanation": "The talk says the brain reorganises information, deep sleep consolidates facts, and waking early cuts REM sleep, which comes towards morning. REM supports creative problem solving.",
+          "evidenceLines": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-04-a-new-cycling-scheme",
+      "taskType": "pte_listening_multiple",
+      "title": "A new cycling scheme",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Good morning."
+        },
+        {
+          "text": "I'd like to tell you about the city's new bike-sharing scheme, which starts next month."
+        },
+        {
+          "text": "There will be two hundred bicycles at forty stations across the city, including all the main railway stations and the university."
+        },
+        {
+          "text": "To use a bike, you download the app, register with a payment card, and scan the code on the bike."
+        },
+        {
+          "text": "The first thirty minutes of every journey are free; after that, it costs one pound for each extra half hour."
+        },
+        {
+          "text": "There are also electric bikes for longer trips, but these cost a little more."
+        },
+        {
+          "text": "Helmets are not provided, so riders are asked to bring their own."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-04-a-new-cycling-scheme-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which statements about the scheme are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bikes can be collected at the main railway stations."
+            },
+            {
+              "id": "b",
+              "text": "Electric bikes cost more."
+            },
+            {
+              "id": "c",
+              "text": "Helmets are provided at every station."
+            },
+            {
+              "id": "d",
+              "text": "The first thirty minutes are free."
+            },
+            {
+              "id": "e",
+              "text": "You pay in cash at the station."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "explanation": "Bikes are at all the main railway stations, the first half hour is free, and electric bikes cost a little more. Riders bring their own helmets and pay by card through the app.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-05-why-some-songs-get-stuck-in-our-heads",
+      "taskType": "pte_listening_multiple",
+      "title": "Why some songs get stuck in our heads",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Almost everyone has experienced an earworm, a piece of music that repeats in your mind for hours."
+        },
+        {
+          "text": "Researchers who study earworms have found that the songs most likely to stick share certain features."
+        },
+        {
+          "text": "They tend to have a fast tempo and a simple, easy-to-sing melody, often with an unusual jump or repetition that makes them distinctive."
+        },
+        {
+          "text": "Earworms are also more likely when we are tired or stressed, or when we are doing a task that needs little attention, such as walking or washing up."
+        },
+        {
+          "text": "Interestingly, trying hard not to think about the song usually makes it worse."
+        },
+        {
+          "text": "Some studies suggest that chewing gum or doing a puzzle that occupies the mind can help to get rid of it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-05-why-some-songs-get-stuck-in-our-heads-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the talk, which things make earworms more likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A fast tempo."
+            },
+            {
+              "id": "b",
+              "text": "Doing an easy task such as walking."
+            },
+            {
+              "id": "c",
+              "text": "Being tired or stressed."
+            },
+            {
+              "id": "d",
+              "text": "Chewing gum."
+            },
+            {
+              "id": "e",
+              "text": "A complicated melody."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "explanation": "Fast tempo, tiredness or stress, and tasks that need little attention make earworms likely. Melodies are simple, and chewing gum is suggested as a cure.",
+          "evidenceLines": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-06-the-history-of-timekeeping",
+      "taskType": "pte_listening_multiple",
+      "title": "The history of timekeeping",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Before the nineteenth century, every town kept its own local time, based on the position of the sun."
+        },
+        {
+          "text": "Noon in one city might be several minutes different from noon in a city just fifty miles away."
+        },
+        {
+          "text": "For most people this hardly mattered."
+        },
+        {
+          "text": "The arrival of the railways changed that."
+        },
+        {
+          "text": "Timetables became confusing, and the risk of collisions on single tracks made accurate, shared time a matter of safety."
+        },
+        {
+          "text": "British railway companies adopted a single standard time in the 1840s, and the rest of the country gradually followed."
+        },
+        {
+          "text": "In 1884, an international conference established a system of time zones based on the meridian at Greenwich, although some countries took decades to adopt it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-06-the-history-of-timekeeping-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which statements does the speaker make about the history of timekeeping?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every country adopted time zones in 1884."
+            },
+            {
+              "id": "b",
+              "text": "British railways adopted standard time in the 1840s."
+            },
+            {
+              "id": "c",
+              "text": "Railways made shared time necessary for safety."
+            },
+            {
+              "id": "d",
+              "text": "Local time differences were large, often several hours."
+            },
+            {
+              "id": "e",
+              "text": "Towns once kept their own time based on the sun."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "b",
+              "c",
+              "e"
+            ]
+          },
+          "explanation": "Towns used local solar time, railways made shared time a safety matter, and British railways adopted standard time in the 1840s. Some countries took decades to adopt time zones, and differences were minutes.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-07-volunteer-tourism",
+      "taskType": "pte_listening_multiple",
+      "title": "Volunteer tourism",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Volunteer tourism, sometimes called voluntourism, combines travel with unpaid work on projects such as building schools or caring for animals."
+        },
+        {
+          "text": "It is popular with young people who want their travel to be meaningful."
+        },
+        {
+          "text": "However, it has attracted criticism."
+        },
+        {
+          "text": "Short-term volunteers often lack the skills needed for the work, and local workers could sometimes do the same jobs for pay."
+        },
+        {
+          "text": "In orphanage projects in particular, a constant flow of visitors can harm children who form attachments and then lose them."
+        },
+        {
+          "text": "Responsible organisations now recommend that volunteers choose longer placements that match their skills, and that projects be led by local communities rather than by the wishes of visitors."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-07-volunteer-tourism-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which criticisms of volunteer tourism are mentioned?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It can take paid work from local people."
+            },
+            {
+              "id": "b",
+              "text": "Volunteers often lack the right skills."
+            },
+            {
+              "id": "c",
+              "text": "Projects last too long."
+            },
+            {
+              "id": "d",
+              "text": "Short visits can harm children in orphanages."
+            },
+            {
+              "id": "e",
+              "text": "It is too expensive for young people."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "explanation": "The criticisms are a lack of skills, unpaid work that local people could be paid for, and harm to children from changing visitors. Cost is not mentioned, and longer placements are recommended.",
+          "evidenceLines": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcmal-08-starting-a-vegetable-garden",
+      "taskType": "pte_listening_multiple",
+      "title": "Starting a vegetable garden",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "If you want to start growing vegetables, the most important thing is to choose the right spot."
+        },
+        {
+          "text": "Most vegetables need at least six hours of sunlight a day, so avoid areas in the shade of buildings or trees."
+        },
+        {
+          "text": "Start small: a couple of raised beds are easier to look after than a large plot, and you're less likely to give up."
+        },
+        {
+          "text": "Good soil matters too."
+        },
+        {
+          "text": "Add compost before you plant to give the vegetables the nutrients they need."
+        },
+        {
+          "text": "For beginners, I'd recommend easy crops such as lettuce, beans and courgettes."
+        },
+        {
+          "text": "And remember to water regularly, ideally early in the morning, when less water is lost in the heat of the day."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcmal-08-starting-a-vegetable-garden-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which pieces of advice does the speaker give?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add compost to the soil."
+            },
+            {
+              "id": "b",
+              "text": "Water in the early morning."
+            },
+            {
+              "id": "c",
+              "text": "Choose a place with plenty of sunlight."
+            },
+            {
+              "id": "d",
+              "text": "Start with a large plot."
+            },
+            {
+              "id": "e",
+              "text": "Grow difficult crops first."
+            }
+          ],
+          "selectCount": 3,
+          "maxScore": 3,
+          "key": {
+            "correct": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "explanation": "The advice is to choose a sunny spot, add compost, and water early in the morning. The speaker says to start small and recommends easy crops.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-01-the-library-tour",
+      "taskType": "pte_listening_gaps",
+      "title": "The library tour",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Welcome to the university library."
+        },
+        {
+          "text": "The main entrance is on the ground floor, next to the information desk."
+        },
+        {
+          "text": "On the first floor you'll find quiet study rooms, which you can book online for up to three hours."
+        },
+        {
+          "text": "Printers and scanners are on every floor, and you pay with your student card."
+        },
+        {
+          "text": "Remember that food is not allowed anywhere except the café."
+        },
+        {
+          "text": "If you need help finding a book, ask any of the staff, who wear green badges."
+        },
+        {
+          "text": "The library closes at midnight during the exam period."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-01-the-library-tour-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Welcome to the university library. The main (1) ___ is on the ground floor, next to the information desk. On the first floor you'll find quiet study (2) ___, which you can book online for up to three hours. Printers and (3) ___ are on every floor, and you pay with your student card. Remember that food is not (4) ___ anywhere except the café. If you need help finding a book, ask any of the staff, who wear green badges. The library closes at midnight during the exam period.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "entrance"
+              ],
+              [
+                "rooms"
+              ],
+              [
+                "scanners"
+              ],
+              [
+                "allowed"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: entrance, rooms, scanners, allowed.",
+          "evidenceLines": [
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-02-climate-and-crops",
+      "taskType": "pte_listening_gaps",
+      "title": "Climate and crops",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Rising temperatures are already affecting agriculture in many regions."
+        },
+        {
+          "text": "In some places, longer growing seasons have increased yields, but more frequent droughts and heatwaves are reducing harvests elsewhere."
+        },
+        {
+          "text": "Farmers are responding by planting varieties that tolerate heat, changing their sowing dates and investing in more efficient irrigation."
+        },
+        {
+          "text": "Scientists warn that these measures can only go so far, and that some regions may need to change the crops they grow entirely."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-02-climate-and-crops-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Rising temperatures are already affecting (1) ___ in many regions. In some places, longer growing seasons have increased (2) ___, but more frequent droughts and heatwaves are reducing harvests elsewhere. Farmers are responding by planting (3) ___ that tolerate heat, changing their sowing dates and investing in more efficient (4) ___. Scientists warn that these measures can only go so far, and that some regions may need to change the crops they grow entirely.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "agriculture"
+              ],
+              [
+                "yields"
+              ],
+              [
+                "varieties"
+              ],
+              [
+                "irrigation"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: agriculture, yields, varieties, irrigation.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-03-the-placebo-effect",
+      "taskType": "pte_listening_gaps",
+      "title": "The placebo effect",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "A placebo is a treatment that contains no active ingredient."
+        },
+        {
+          "text": "Remarkably, many patients still report that their symptoms improve after taking one."
+        },
+        {
+          "text": "This effect appears to be strongest for pain and fatigue, and researchers believe that expectation plays a major role."
+        },
+        {
+          "text": "Because of this, new medicines are always tested against a placebo, to make sure that any benefit comes from the drug itself."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-03-the-placebo-effect-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "A placebo is a treatment that contains no active (1) ___. Remarkably, many patients still report that their (2) ___ improve after taking one. This effect appears to be strongest for pain and (3) ___, and researchers believe that expectation plays a major (4) ___. Because of this, new medicines are always tested against a placebo, to make sure that any benefit comes from the drug itself.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "ingredient"
+              ],
+              [
+                "symptoms"
+              ],
+              [
+                "fatigue"
+              ],
+              [
+                "role"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: ingredient, symptoms, fatigue, role.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-04-behavioural-economics",
+      "taskType": "pte_listening_gaps",
+      "title": "Behavioural economics",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Traditional economics assumed that people make rational decisions based on complete information."
+        },
+        {
+          "text": "Behavioural economists have challenged this assumption, showing that choices are often influenced by habits, emotions and the way options are presented."
+        },
+        {
+          "text": "Governments now use these insights to design policies, for instance by making pension saving the default option."
+        },
+        {
+          "text": "The approach has been influential, but critics argue that it can be used to steer people without their knowledge."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-04-behavioural-economics-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Traditional economics assumed that people make (1) ___ decisions based on complete information. Behavioural economists have challenged this (2) ___, showing that choices are often influenced by habits, emotions and the way options are (3) ___. Governments now use these (4) ___ to design policies, for instance by making pension saving the default option. The approach has been influential, but critics argue that it can be used to steer people without their knowledge.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "rational"
+              ],
+              [
+                "assumption"
+              ],
+              [
+                "presented"
+              ],
+              [
+                "insights"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: rational, assumption, presented, insights.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-05-sports-centre-information",
+      "taskType": "pte_listening_gaps",
+      "title": "Sports centre information",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "The sports centre is open from seven in the morning until ten at night."
+        },
+        {
+          "text": "The swimming pool is closed on Mondays for cleaning."
+        },
+        {
+          "text": "New members need to bring a photo and fill in a form at the reception desk."
+        },
+        {
+          "text": "Lessons for children start next week."
+        },
+        {
+          "text": "There is free parking behind the building, and the café on the first floor sells drinks and snacks all day."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-05-sports-centre-information-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "The sports centre is open from seven in the (1) ___ until ten at night. The swimming (2) ___ is closed on Mondays for cleaning. New members need to bring a (3) ___ and fill in a form at the reception desk. Lessons for children start next (4) ___. There is free parking behind the building, and the café on the first floor sells drinks and snacks all day.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "morning"
+              ],
+              [
+                "pool"
+              ],
+              [
+                "photo"
+              ],
+              [
+                "week"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: morning, pool, photo, week.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-06-plastic-bags",
+      "taskType": "pte_listening_gaps",
+      "title": "Plastic bags",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Ten years ago, many shops gave away plastic bags for free."
+        },
+        {
+          "text": "Then the government introduced a small charge for each bag."
+        },
+        {
+          "text": "The number of bags used fell by more than eighty percent in the first year, and many shoppers now bring their own reusable bags."
+        },
+        {
+          "text": "Supporters say the policy shows that small charges can change everyday habits, while critics point out that thicker reusable bags must be used many times to be better for the environment."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-06-plastic-bags-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Ten years ago, many shops gave away plastic bags for (1) ___. Then the government introduced a small (2) ___ for each bag. The number of bags used fell by more than eighty (3) ___ in the first year, and many shoppers now bring their own (4) ___ bags. Supporters say the policy shows that small charges can change everyday habits, while critics point out that thicker reusable bags must be used many times to be better for the environment.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "free"
+              ],
+              [
+                "charge"
+              ],
+              [
+                "percent",
+                "per cent"
+              ],
+              [
+                "reusable"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: free, charge, percent, reusable.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-07-coffee-and-health",
+      "taskType": "pte_listening_gaps",
+      "title": "Coffee and health",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "For years, coffee was considered bad for the heart."
+        },
+        {
+          "text": "More recent research suggests that moderate coffee drinking, about three cups a day, is not harmful for most adults and may even reduce the risk of some diseases."
+        },
+        {
+          "text": "However, pregnant women are still advised to limit how much caffeine they consume."
+        },
+        {
+          "text": "Experts also point out that sugar and cream added to coffee can cancel out some of its possible benefits."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-07-coffee-and-health-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "For years, coffee was considered bad for the (1) ___. More recent (2) ___ suggests that moderate coffee drinking, about three cups a day, is not harmful for most adults and may even reduce the (3) ___ of some diseases. However, pregnant women are still advised to (4) ___ how much caffeine they consume. Experts also point out that sugar and cream added to coffee can cancel out some of its possible benefits.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "heart"
+              ],
+              [
+                "research"
+              ],
+              [
+                "risk"
+              ],
+              [
+                "limit"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: heart, research, risk, limit.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-fibl-08-archaeology-and-technology",
+      "taskType": "pte_listening_gaps",
+      "title": "Archaeology and technology",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Archaeologists increasingly rely on technology that allows them to study sites without digging."
+        },
+        {
+          "text": "Ground-penetrating radar can reveal walls and graves beneath the surface, while laser scanning from aircraft can detect ancient roads hidden under dense vegetation."
+        },
+        {
+          "text": "These methods are cheaper and less destructive than traditional excavation."
+        },
+        {
+          "text": "However, digging is still needed to date objects precisely and to understand how people actually lived at a site."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-fibl-08-archaeology-and-technology-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Archaeologists increasingly rely on (1) ___ that allows them to study sites without digging. Ground-penetrating radar can (2) ___ walls and graves beneath the surface, while laser scanning from aircraft can detect ancient roads hidden under dense (3) ___. These methods are cheaper and less (4) ___ than traditional excavation. However, digging is still needed to date objects precisely and to understand how people actually lived at a site.",
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "technology"
+              ],
+              [
+                "reveal"
+              ],
+              [
+                "vegetation"
+              ],
+              [
+                "destructive"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The missing words are: technology, reveal, vegetation, destructive.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-01-morning-light",
+      "taskType": "pte_correct_summary",
+      "title": "Morning light",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Getting outside in the morning can help you sleep better at night."
+        },
+        {
+          "text": "Natural light early in the day tells your body clock that it is daytime, and this makes you feel sleepy at the right time in the evening."
+        },
+        {
+          "text": "Even on cloudy days, outdoor light is much brighter than the light inside most homes."
+        },
+        {
+          "text": "So if you have trouble sleeping, try taking a short walk soon after you wake up."
+        },
+        {
+          "text": "Bright screens late in the evening have the opposite effect, so it can also help to dim them an hour before bed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-01-morning-light-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Exercise at any time of day sets the body clock, so people who sleep badly should take a long walk before going to bed."
+            },
+            {
+              "id": "b",
+              "text": "Morning daylight sets the body clock and can improve sleep at night, so a short morning walk may help."
+            },
+            {
+              "id": "c",
+              "text": "Morning daylight matters little on cloudy days, so bright indoor lamps are the better way to set the body clock."
+            },
+            {
+              "id": "d",
+              "text": "Evening light sets the body clock most strongly, so a walk after dinner is the simplest way to sleep better at night."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The talk says morning daylight sets the body clock and suggests a short walk after waking. Outdoor light is brighter than indoor light even on cloudy days.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-02-the-rise-of-e-books",
+      "taskType": "pte_correct_summary",
+      "title": "The rise of e-books",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "When e-books first became popular, many people predicted the end of printed books."
+        },
+        {
+          "text": "That has not happened."
+        },
+        {
+          "text": "After a period of rapid growth, e-book sales levelled off, and printed books remain the larger part of the market in most countries."
+        },
+        {
+          "text": "Readers say they like the convenience of e-books for travel, but many still prefer paper for reading at home and for books they want to keep."
+        },
+        {
+          "text": "Audiobooks, on the other hand, have grown quickly in recent years, as people listen while commuting or exercising."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-02-the-rise-of-e-books-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "E-books grew quickly but then levelled off, and printed books still dominate, partly because many readers prefer paper at home."
+            },
+            {
+              "id": "b",
+              "text": "E-book sales are still rising fast, and experts expect them to replace printed books within a few years in most countries."
+            },
+            {
+              "id": "c",
+              "text": "Printed book sales fell sharply as e-books grew, and most readers now keep paper books only for travel and holidays."
+            },
+            {
+              "id": "d",
+              "text": "E-books grew quickly and have now overtaken printed books in most countries, although some readers still prefer paper."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Sales of e-books grew, then levelled off; print remains the larger market, and readers use e-books mainly for travel.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-03-urban-trees",
+      "taskType": "pte_correct_summary",
+      "title": "Urban trees",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Trees in cities do much more than make streets look attractive."
+        },
+        {
+          "text": "They provide shade that can lower summer temperatures by several degrees, they absorb rainwater and reduce flooding, and they filter some pollution from the air."
+        },
+        {
+          "text": "Studies have also linked green streets with lower stress and better mental health."
+        },
+        {
+          "text": "However, city trees need care: poor soil and limited space mean that many die young unless they are properly planted and watered."
+        },
+        {
+          "text": "Choosing species that suit local conditions is also important, since some trees cope much better with heat and drought than others."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-03-urban-trees-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "City trees cool streets, reduce flooding and pollution and support mental health, but they need proper care to survive."
+            },
+            {
+              "id": "b",
+              "text": "City trees cool streets and reduce flooding, and because they need almost no care, planting more of them costs cities very little."
+            },
+            {
+              "id": "c",
+              "text": "City trees cool streets and reduce pollution, but their roots damage pipes, so many cities are now replacing them with parks."
+            },
+            {
+              "id": "d",
+              "text": "City trees make streets more attractive and improve mood, but research shows they do little to cool streets or stop flooding."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The talk lists cooling, flood reduction, cleaner air and mental health, then warns that many trees die young without care.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-04-language-and-thought",
+      "taskType": "pte_correct_summary",
+      "title": "Language and thought",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Does the language we speak shape the way we think?"
+        },
+        {
+          "text": "An extreme version of this idea, that language determines what we can think, is rejected by most researchers today."
+        },
+        {
+          "text": "However, there is evidence for a weaker version."
+        },
+        {
+          "text": "For instance, speakers of languages that describe directions using north, south, east and west, rather than left and right, tend to keep track of compass directions remarkably well."
+        },
+        {
+          "text": "Language seems to influence habits of attention, even if it does not limit thought."
+        },
+        {
+          "text": "Similar findings have been reported for colour words and for the way different languages describe time."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-04-language-and-thought-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speakers of every language pay attention to the same things, although some languages have more words for directions."
+            },
+            {
+              "id": "b",
+              "text": "Researchers studying speakers who use compass directions found no evidence that language affects attention or thought."
+            },
+            {
+              "id": "c",
+              "text": "Language does not limit thought, but it can shape attention, as speakers who use compass directions show."
+            },
+            {
+              "id": "d",
+              "text": "Language completely limits thought, so speakers who use compass directions cannot think about left and right at all."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The strong version is rejected; the evidence supports a weaker one, illustrated by speakers who use compass terms and track direction well.",
+          "evidenceLines": [
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-05-food-waste-at-home",
+      "taskType": "pte_correct_summary",
+      "title": "Food waste at home",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "A large share of food waste happens in our own kitchens."
+        },
+        {
+          "text": "People often buy more than they need, forget what is in the fridge, or throw away food that is still safe because they misunderstand the dates on packets."
+        },
+        {
+          "text": "Planning meals for the week, checking the fridge before shopping and freezing leftovers can all make a big difference."
+        },
+        {
+          "text": "Some supermarkets now help by selling single portions and by explaining the difference between a best-before date and a use-by date."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-05-food-waste-at-home-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Much food is wasted at home, mainly because people ignore the dates on packets, so stricter labels would solve the problem."
+            },
+            {
+              "id": "b",
+              "text": "Most food waste happens in supermarkets rather than at home, so planning meals and freezing food make little difference."
+            },
+            {
+              "id": "c",
+              "text": "People waste food mainly by cooking too much, and freezing leftovers is not recommended because it makes food unsafe."
+            },
+            {
+              "id": "d",
+              "text": "Much food is wasted at home through overbuying, forgetting and confusing dates; planning and freezing help."
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "The talk names overbuying, forgotten food and misunderstood dates, and suggests planning, checking and freezing.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-06-open-plan-offices",
+      "taskType": "pte_correct_summary",
+      "title": "Open-plan offices",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Open-plan offices were introduced to encourage communication and teamwork."
+        },
+        {
+          "text": "Yet when researchers measured how employees actually behaved, they found that face-to-face conversation often decreased after companies removed walls."
+        },
+        {
+          "text": "People wore headphones to avoid noise and sent more emails instead."
+        },
+        {
+          "text": "Many firms now combine open areas with quiet rooms where staff can concentrate."
+        },
+        {
+          "text": "The lesson for designers is that the way people actually use a space matters more than the intentions behind it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-06-open-plan-offices-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Open-plan offices increased face-to-face talk as planned, so most firms are now removing their remaining quiet rooms."
+            },
+            {
+              "id": "b",
+              "text": "Open-plan offices had no effect on teamwork, but employees liked them because they could wear headphones all day."
+            },
+            {
+              "id": "c",
+              "text": "Open-plan offices meant to increase teamwork often reduced face-to-face talk, so many firms now add quiet rooms."
+            },
+            {
+              "id": "d",
+              "text": "Open-plan offices reduced face-to-face talk, so almost all companies have now gone back to private offices with walls."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Conversation often fell after walls were removed, people used headphones and email, and firms now mix open areas with quiet rooms.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-07-moral-hazard",
+      "taskType": "pte_correct_summary",
+      "title": "Moral hazard",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Economists use the term moral hazard to describe situations in which people take more risks because they are protected from the consequences."
+        },
+        {
+          "text": "A classic example is insurance: someone whose bicycle is insured may be less careful about locking it."
+        },
+        {
+          "text": "The idea has also been used to criticise government rescues of banks, on the grounds that the expectation of a rescue may encourage risky lending in the future."
+        },
+        {
+          "text": "To reduce the problem, insurers often require customers to pay part of any loss themselves, which keeps them careful."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-07-moral-hazard-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moral hazard describes people taking fewer risks when insured, which is why economists advise everyone to buy insurance."
+            },
+            {
+              "id": "b",
+              "text": "Moral hazard explains why governments never rescue banks, since a rescue would make all banks take fewer risks afterwards."
+            },
+            {
+              "id": "c",
+              "text": "Moral hazard describes taking more risks when protected from the consequences, as with insurance or expected bank rescues."
+            },
+            {
+              "id": "d",
+              "text": "Moral hazard describes how insurance makes people more careful, because they want to avoid paying higher prices later."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The definition is taking more risk when protected; the examples are an insured bicycle and expected bank rescues.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hcs-08-learning-vocabulary",
+      "taskType": "pte_correct_summary",
+      "title": "Learning vocabulary",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Many language learners try to memorise long lists of words, but they often forget them quickly."
+        },
+        {
+          "text": "A more effective method is spaced repetition: reviewing words several times with longer gaps between each review."
+        },
+        {
+          "text": "It also helps to learn words in sentences rather than alone, because the context makes them easier to remember and use."
+        },
+        {
+          "text": "Many apps now schedule these reviews automatically, showing each word again just before the learner is likely to forget it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hcs-08-learning-vocabulary-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which paragraph best summarizes the recording?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Learning long lists of words in one long session and reviewing them the next day helps learners remember the most words."
+            },
+            {
+              "id": "b",
+              "text": "Learning words in sentences makes them harder to remember, so learners should study single words and review them daily."
+            },
+            {
+              "id": "c",
+              "text": "Reviewing words with increasing gaps and learning them in sentences helps learners remember vocabulary."
+            },
+            {
+              "id": "d",
+              "text": "Reviewing words at the same short gap every day works best, and context matters less than the number of repetitions."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The talk recommends spaced repetition and learning words in context instead of long lists.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-01-bus-timetable-change",
+      "taskType": "pte_listening_single",
+      "title": "Bus timetable change",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Please note that from next Monday, the number twelve bus will no longer stop at the hospital."
+        },
+        {
+          "text": "Passengers going to the hospital should take the number fifteen instead, which runs every twenty minutes from the station."
+        },
+        {
+          "text": "The number twelve will continue to serve the shopping centre and the university as before."
+        },
+        {
+          "text": "We apologise for any inconvenience."
+        },
+        {
+          "text": "Updated timetables are available at the station and on the city transport website."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-01-bus-timetable-change-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the main change announced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The number fifteen will no longer stop at the hospital."
+            },
+            {
+              "id": "b",
+              "text": "Buses from the station to the hospital will now run every ten minutes."
+            },
+            {
+              "id": "c",
+              "text": "The number twelve will no longer stop at the hospital."
+            },
+            {
+              "id": "d",
+              "text": "The number twelve will run less often in the evenings."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "The announcement says the number twelve will no longer stop at the hospital; passengers should take the fifteen.",
+          "evidenceLines": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-02-why-octopuses-are-clever",
+      "taskType": "pte_listening_single",
+      "title": "Why octopuses are clever",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Octopuses are surprisingly intelligent for animals without a backbone."
+        },
+        {
+          "text": "They can open jars, escape from tanks and recognise individual people."
+        },
+        {
+          "text": "One reason may be their unusual nervous system: about two thirds of their neurons are in their arms rather than their brain, so each arm can explore and react partly on its own."
+        },
+        {
+          "text": "They also learn quickly: in experiments, some octopuses have learned to solve a puzzle simply by watching another octopus do it first."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-02-why-octopuses-are-clever-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "According to the speaker, what may help explain octopus intelligence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Their brain, which is larger than that of most fish."
+            },
+            {
+              "id": "b",
+              "text": "Many of their neurons are in their arms."
+            },
+            {
+              "id": "c",
+              "text": "Their very long life, which gives them time to learn."
+            },
+            {
+              "id": "d",
+              "text": "They live in large groups and learn from one another."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The speaker links intelligence to the nervous system, with about two thirds of neurons in the arms.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-03-studying-abroad",
+      "taskType": "pte_listening_single",
+      "title": "Studying abroad",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Students who spend a semester abroad often return with more than improved language skills."
+        },
+        {
+          "text": "Surveys show that they tend to become more independent and better at solving problems, because they have had to manage unfamiliar situations on their own."
+        },
+        {
+          "text": "Employers also say they value this experience."
+        },
+        {
+          "text": "Many universities now offer grants to help students cover the cost of living abroad, so the experience is open to more people than before."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-03-studying-abroad-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is the speaker's main point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Employers value language skills more than anything else."
+            },
+            {
+              "id": "b",
+              "text": "Studying abroad also develops independence and problem solving."
+            },
+            {
+              "id": "c",
+              "text": "Studying abroad mainly improves students' language skills."
+            },
+            {
+              "id": "d",
+              "text": "Students should study abroad for at least a whole year."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "The talk says the benefits go beyond language: independence and problem solving, which employers value.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-04-the-mpemba-effect",
+      "taskType": "pte_listening_single",
+      "title": "The Mpemba effect",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "There is an old claim that hot water can freeze faster than cold water under certain conditions."
+        },
+        {
+          "text": "It is known as the Mpemba effect, after a Tanzanian student who reported it in the 1960s."
+        },
+        {
+          "text": "Physicists have proposed several explanations, such as evaporation reducing the amount of hot water, but experiments have produced inconsistent results, and some researchers doubt the effect exists at all."
+        },
+        {
+          "text": "Part of the difficulty is that small differences in containers, water quality and freezer conditions can change the outcome."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-04-the-mpemba-effect-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What does the speaker say about the Mpemba effect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its existence and causes are still debated."
+            },
+            {
+              "id": "b",
+              "text": "It has been confirmed by every careful experiment."
+            },
+            {
+              "id": "c",
+              "text": "It was first observed by physicists in a laboratory."
+            },
+            {
+              "id": "d",
+              "text": "It only happens when the water contains a lot of salt."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "Experiments are inconsistent and some researchers doubt it exists, so it is still debated.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-05-museum-opening-hours",
+      "taskType": "pte_listening_single",
+      "title": "Museum opening hours",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "The city museum is open every day except Tuesday, from ten in the morning to five in the afternoon."
+        },
+        {
+          "text": "On Fridays it stays open until eight in the evening."
+        },
+        {
+          "text": "Entry is free for children under twelve."
+        },
+        {
+          "text": "Adults pay eight pounds, and there is a café on the ground floor that is open during the same hours as the museum."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-05-museum-opening-hours-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "When is the museum closed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tuesdays."
+            },
+            {
+              "id": "b",
+              "text": "Sundays."
+            },
+            {
+              "id": "c",
+              "text": "Fridays."
+            },
+            {
+              "id": "d",
+              "text": "Mondays."
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The museum is open every day except Tuesday.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-06-reading-in-a-second-language",
+      "taskType": "pte_listening_single",
+      "title": "Reading in a second language",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Many teachers recommend extensive reading for language learners."
+        },
+        {
+          "text": "This means reading lots of easy, enjoyable books rather than a few difficult texts."
+        },
+        {
+          "text": "Because learners understand most of the words, they can read quickly and pick up new vocabulary naturally from context."
+        },
+        {
+          "text": "Research suggests that learners who read this way also improve their grammar and writing, not only their vocabulary."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-06-reading-in-a-second-language-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "What is extensive reading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Translating every new word into your own language."
+            },
+            {
+              "id": "b",
+              "text": "Reading many easy and enjoyable books."
+            },
+            {
+              "id": "c",
+              "text": "Reading only textbooks chosen by the teacher."
+            },
+            {
+              "id": "d",
+              "text": "Reading a few very difficult texts slowly and carefully."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "Extensive reading means lots of easy, enjoyable books.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-07-electric-cars-and-the-grid",
+      "taskType": "pte_listening_single",
+      "title": "Electric cars and the grid",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "As more people buy electric cars, some worry that the electricity grid will not cope."
+        },
+        {
+          "text": "In practice, most charging happens at night, when demand for electricity is low."
+        },
+        {
+          "text": "Smart chargers can also delay charging until the cheapest or least busy times, which helps spread the load."
+        },
+        {
+          "text": "In the future, car batteries may even send electricity back to the grid at busy times, helping to balance supply and demand."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-07-electric-cars-and-the-grid-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Why does the speaker think the grid can cope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Most people will charge their cars at work during the day, when power is cheapest."
+            },
+            {
+              "id": "b",
+              "text": "New power stations are being built to meet the extra demand."
+            },
+            {
+              "id": "c",
+              "text": "Most charging happens at night and can be timed by smart chargers."
+            },
+            {
+              "id": "d",
+              "text": "Electric cars use far less electricity than most people think."
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Charging is mostly at night, and smart chargers move it to quiet times.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-mcsal-08-groupthink",
+      "taskType": "pte_listening_single",
+      "title": "Groupthink",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Groupthink occurs when the desire for agreement within a group leads members to ignore doubts and alternative views."
+        },
+        {
+          "text": "It is most likely in close-knit groups with a strong leader and little outside input."
+        },
+        {
+          "text": "To prevent it, some organisations appoint a person whose role is to argue against the group's preferred option."
+        },
+        {
+          "text": "Leaders can also help by asking for opinions before giving their own, so that members feel free to disagree."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-mcsal-08-groupthink-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "How do some organisations try to prevent groupthink?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By choosing a strong leader who makes the final decision."
+            },
+            {
+              "id": "b",
+              "text": "By appointing someone to argue against the preferred option."
+            },
+            {
+              "id": "c",
+              "text": "By making groups more close-knit and loyal to each other."
+            },
+            {
+              "id": "d",
+              "text": "By avoiding outside advice that could slow down decisions."
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "They appoint someone whose role is to argue against the preferred option.",
+          "evidenceLines": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-smw-01-saving-energy-at-home",
+      "taskType": "pte_missing_word",
+      "title": "Saving energy at home",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "There are many simple ways to save energy at home."
+        },
+        {
+          "text": "Turn off lights when you leave a room, and do not leave televisions on standby."
+        },
+        {
+          "text": "Washing clothes at a lower temperature also helps."
+        },
+        {
+          "text": "All of these small changes can add up to a noticeable reduction in your"
+        },
+        {
+          "text": "(beep)",
+          "speaker": "Tone"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-smw-01-saving-energy-at-home-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which words best complete the recording, where the beep is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "electricity bill"
+            },
+            {
+              "id": "b",
+              "text": "favourite music"
+            },
+            {
+              "id": "c",
+              "text": "free time"
+            },
+            {
+              "id": "d",
+              "text": "train ticket"
+            }
+          ],
+          "key": {
+            "correct": [
+              "a"
+            ]
+          },
+          "explanation": "The talk is about saving energy, so the changes reduce the electricity bill.",
+          "evidenceLines": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-smw-02-the-benefits-of-bilingualism",
+      "taskType": "pte_missing_word",
+      "title": "The benefits of bilingualism",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Children who grow up speaking two languages constantly switch between them, depending on who they are talking to."
+        },
+        {
+          "text": "Researchers believe this daily practice may strengthen the brain's ability to control attention and to move between tasks."
+        },
+        {
+          "text": "In other words, being bilingual may give children a kind of mental"
+        },
+        {
+          "text": "(beep)",
+          "speaker": "Tone"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-smw-02-the-benefits-of-bilingualism-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which words best complete the recording, where the beep is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "silence"
+            },
+            {
+              "id": "b",
+              "text": "holiday"
+            },
+            {
+              "id": "c",
+              "text": "exercise"
+            },
+            {
+              "id": "d",
+              "text": "illness"
+            }
+          ],
+          "key": {
+            "correct": [
+              "c"
+            ]
+          },
+          "explanation": "Switching languages is daily practice for attention: a kind of mental exercise.",
+          "evidenceLines": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-smw-03-fresh-water",
+      "taskType": "pte_missing_word",
+      "title": "Fresh water",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Although seventy percent of the Earth's surface is covered with water, most of it is salty."
+        },
+        {
+          "text": "Less than three percent is fresh water, and much of that is frozen in ice caps and glaciers."
+        },
+        {
+          "text": "This means that the water available for drinking and farming is actually quite"
+        },
+        {
+          "text": "(beep)",
+          "speaker": "Tone"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-smw-03-fresh-water-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which words best complete the recording, where the beep is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "frozen"
+            },
+            {
+              "id": "b",
+              "text": "unlimited"
+            },
+            {
+              "id": "c",
+              "text": "salty"
+            },
+            {
+              "id": "d",
+              "text": "limited"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "Most water is salty or frozen, so drinkable water is limited.",
+          "evidenceLines": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-smw-04-scientific-consensus",
+      "taskType": "pte_missing_word",
+      "title": "Scientific consensus",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "No single study ever settles a scientific question."
+        },
+        {
+          "text": "Results must be repeated by independent researchers, and different methods must point in the same direction."
+        },
+        {
+          "text": "Only when many lines of evidence agree do scientists speak of a"
+        },
+        {
+          "text": "(beep)",
+          "speaker": "Tone"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-smw-04-scientific-consensus-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which words best complete the recording, where the beep is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "contradiction"
+            },
+            {
+              "id": "b",
+              "text": "consensus"
+            },
+            {
+              "id": "c",
+              "text": "conspiracy"
+            },
+            {
+              "id": "d",
+              "text": "coincidence"
+            }
+          ],
+          "key": {
+            "correct": [
+              "b"
+            ]
+          },
+          "explanation": "When many lines of evidence agree, scientists speak of a consensus.",
+          "evidenceLines": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-smw-05-a-rainy-weekend",
+      "taskType": "pte_missing_word",
+      "title": "A rainy weekend",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "The weather forecast says it will rain all weekend, so we won't go to the beach."
+        },
+        {
+          "text": "Instead, we're going to stay at home, watch films and maybe bake a cake."
+        },
+        {
+          "text": "If it stops raining on Sunday afternoon, we might go for a short"
+        },
+        {
+          "text": "(beep)",
+          "speaker": "Tone"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-smw-05-a-rainy-weekend-1",
+          "engine": "MULTIPLE_CHOICE",
+          "prompt": "Which words best complete the recording, where the beep is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "lesson"
+            },
+            {
+              "id": "b",
+              "text": "flight"
+            },
+            {
+              "id": "c",
+              "text": "exam"
+            },
+            {
+              "id": "d",
+              "text": "walk"
+            }
+          ],
+          "key": {
+            "correct": [
+              "d"
+            ]
+          },
+          "explanation": "If the rain stops they might go out briefly: a short walk fits the plan.",
+          "evidenceLines": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-01-caf-rules",
+      "taskType": "pte_incorrect_words",
+      "title": "Café rules",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Our café is open from eight in the morning until six."
+        },
+        {
+          "text": "We serve hot drinks, sandwiches and cakes, and all our bread is baked here every day."
+        },
+        {
+          "text": "Please order at the counter and we will bring your food to your table."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-01-caf-rules-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Our café is open from eight in the evening until six. We serve hot drinks, sandwiches and cars, and all our bread is baked here every day. Please order at the garden and we will bring your food to your table.",
+          "key": {
+            "correct": [
+              "8",
+              "17",
+              "31"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “evening” should be “morning”; “cars” should be “cakes”; “garden” should be “counter”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-02-volcanoes",
+      "taskType": "pte_incorrect_words",
+      "title": "Volcanoes",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Most volcanoes are found along the edges of the tectonic plates that make up the Earth's surface."
+        },
+        {
+          "text": "Where plates move apart or one slides beneath another, molten rock can rise towards the surface."
+        },
+        {
+          "text": "Scientists monitor small earthquakes and changes in the shape of the ground to predict eruptions."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-02-volcanoes-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Most volcanoes are found along the edges of the electronic plates that make up the Earth's surface. Where plates move apart or one slides beneath another, molten rock can rise towards the surface. Scientists ignore small earthquakes and changes in the shape of the ground to predict elections.",
+          "key": {
+            "correct": [
+              "9",
+              "34",
+              "47"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “electronic” should be “tectonic”; “ignore” should be “monitor”; “elections” should be “eruptions”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-03-online-learning",
+      "taskType": "pte_incorrect_words",
+      "title": "Online learning",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Online courses allow students to study at their own pace and to repeat lessons as often as they need."
+        },
+        {
+          "text": "However, completion rates are often low, because learners without a fixed timetable can lose motivation after the first few weeks."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-03-online-learning-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Online courses allow students to study at their own place and to repeat lessons as often as they need. However, completion rates are often slow, because learners without a fixed timetable can lose location after the first few weeks.",
+          "key": {
+            "correct": [
+              "9",
+              "24",
+              "33"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “place” should be “pace”; “slow” should be “low”; “location” should be “motivation”.",
+          "evidenceLines": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-04-the-history-of-money",
+      "taskType": "pte_incorrect_words",
+      "title": "The history of money",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Before coins were invented, many societies relied on barter, exchanging goods directly."
+        },
+        {
+          "text": "Coins made trade far more efficient, since their value was widely accepted."
+        },
+        {
+          "text": "Paper money appeared later in China, initially as a receipt for coins deposited with a merchant."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-04-the-history-of-money-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Before coins were invented, many societies relied on butter, exchanging goods directly. Coins made trade far more sufficient, since their value was widely accepted. Paper money appeared later in China, initially as a recipe for coins deposited with a merchant.",
+          "key": {
+            "correct": [
+              "8",
+              "17",
+              "33"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “butter” should be “barter”; “sufficient” should be “efficient”; “recipe” should be “receipt”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-05-a-school-trip",
+      "taskType": "pte_incorrect_words",
+      "title": "A school trip",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Next Friday our class is going to the science museum."
+        },
+        {
+          "text": "The bus leaves school at nine o'clock, so please don't be late."
+        },
+        {
+          "text": "Bring a packed lunch and some money for the gift shop."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-05-a-school-trip-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Next Saturday our class is going to the science museum. The bus leaves school at nine o'clock, so please don't be lazy. Bring a packed bag and some money for the gift shop.",
+          "key": {
+            "correct": [
+              "1",
+              "21",
+              "25"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “Saturday” should be “Friday”; “lazy” should be “late”; “bag” should be “lunch”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-06-healthy-sleep",
+      "taskType": "pte_incorrect_words",
+      "title": "Healthy sleep",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Most adults need between seven and nine hours of sleep each night."
+        },
+        {
+          "text": "Going to bed at the same time every day helps your body clock."
+        },
+        {
+          "text": "Try to avoid screens for an hour before bed, because the light can keep you awake."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-06-healthy-sleep-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Most adults need between seven and nine days of sleep each night. Going to bed at the same time every day helps your body clock. Try to avoid scenes for an hour before bed, because the light can keep you asleep.",
+          "key": {
+            "correct": [
+              "7",
+              "28",
+              "40"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “days” should be “hours”; “scenes” should be “screens”; “asleep” should be “awake”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-07-renewable-energy",
+      "taskType": "pte_incorrect_words",
+      "title": "Renewable energy",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Solar and wind power have become much cheaper over the last decade."
+        },
+        {
+          "text": "In many countries, building a new wind farm now costs less than building a coal plant."
+        },
+        {
+          "text": "The main challenge is storing energy for times when the wind does not blow."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-07-renewable-energy-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Solar and wind power have become much cleaner over the last decade. In many countries, building a new wind farm now costs less than building a coal planet. The main challenge is storing energy for times when the wind does not grow.",
+          "key": {
+            "correct": [
+              "7",
+              "27",
+              "41"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “cleaner” should be “cheaper”; “planet” should be “plant”; “grow” should be “blow”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-hiw-08-urban-planning",
+      "taskType": "pte_incorrect_words",
+      "title": "Urban planning",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Many planners now favour compact cities, in which homes, shops and workplaces are close together."
+        },
+        {
+          "text": "This reduces the need for long car journeys and makes public transport more viable."
+        },
+        {
+          "text": "Critics argue, however, that high density can raise housing costs."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-hiw-08-urban-planning-1",
+          "engine": "SELECT_WORDS",
+          "prompt": "Many planners now favour complete cities, in which homes, shops and workplaces are close together. This reduces the need for long car journeys and makes public transport more visible. Critics argue, however, that high density can raise hospital costs.",
+          "key": {
+            "correct": [
+              "4",
+              "28",
+              "37"
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The changed words: “complete” should be “compact”; “visible” should be “viable”; “hospital” should be “housing”.",
+          "evidenceLines": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-01-short-time-001",
+      "taskType": "pte_short_question",
+      "title": "How many days are there in a week?",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "How many days are there in a week?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-01-short-time-001-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "seven",
+              "7"
+            ],
+            "slots": [
+              [
+                "seven",
+                "7"
+              ]
+            ]
+          },
+          "explanation": "The answer: seven. (Shared prompt short-time-001.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-02-short-animals-008",
+      "taskType": "pte_short_question",
+      "title": "What animal lives in water and has fins?",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What animal lives in water and has fins?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-02-short-animals-008-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "fish",
+              "a fish"
+            ],
+            "slots": [
+              [
+                "fish",
+                "a fish"
+              ]
+            ]
+          },
+          "explanation": "The answer: fish. (Shared prompt short-animals-008.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-03-short-body-006",
+      "taskType": "pte_short_question",
+      "title": "How many eyes do people have?",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "How many eyes do people have?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-03-short-body-006-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "two",
+              "2"
+            ],
+            "slots": [
+              [
+                "two",
+                "2"
+              ]
+            ]
+          },
+          "explanation": "The answer: two. (Shared prompt short-body-006.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-04-short-geography-009",
+      "taskType": "pte_short_question",
+      "title": "Which ocean is between Europe and America?",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Which ocean is between Europe and America?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-04-short-geography-009-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "atlantic",
+              "the atlantic",
+              "atlantic ocean",
+              "the atlantic ocean"
+            ],
+            "slots": [
+              [
+                "atlantic",
+                "the atlantic",
+                "atlantic ocean",
+                "the atlantic ocean"
+              ]
+            ]
+          },
+          "explanation": "The answer: atlantic. (Shared prompt short-geography-009.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-05-short-transport-004",
+      "taskType": "pte_short_question",
+      "title": "What carries people on water?",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What carries people on water?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-05-short-transport-004-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "boat",
+              "ship",
+              "a boat",
+              "a ship",
+              "ferry",
+              "yacht",
+              "canoe"
+            ],
+            "slots": [
+              [
+                "boat",
+                "ship",
+                "a boat",
+                "a ship",
+                "ferry",
+                "yacht",
+                "canoe"
+              ]
+            ]
+          },
+          "explanation": "The answer: boat. (Shared prompt short-transport-004.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-06-short-language-001",
+      "taskType": "pte_short_question",
+      "title": "What language do people speak in Spain?",
+      "accent": "UK",
+      "cefrLevel": "A2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What language do people speak in Spain?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-06-short-language-001-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "spanish"
+            ],
+            "slots": [
+              [
+                "spanish"
+              ]
+            ]
+          },
+          "explanation": "The answer: spanish. (Shared prompt short-language-001.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-07-short-time-015",
+      "taskType": "pte_short_question",
+      "title": "How many days are there in a leap year?",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "How many days are there in a leap year?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-07-short-time-015-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "three hundred and sixty six",
+              "three hundred sixty six",
+              "366",
+              "three hundred and sixty-six",
+              "three hundred sixty-six"
+            ],
+            "slots": [
+              [
+                "three hundred and sixty six",
+                "three hundred sixty six",
+                "366",
+                "three hundred and sixty-six",
+                "three hundred sixty-six"
+              ]
+            ]
+          },
+          "explanation": "The answer: three hundred and sixty six. (Shared prompt short-time-015.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-08-short-animals-021",
+      "taskType": "pte_short_question",
+      "title": "What do caterpillars turn into?",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do caterpillars turn into?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-08-short-animals-021-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "butterfly",
+              "a butterfly",
+              "butterflies",
+              "moth"
+            ],
+            "slots": [
+              [
+                "butterfly",
+                "a butterfly",
+                "butterflies",
+                "moth"
+              ]
+            ]
+          },
+          "explanation": "The answer: butterfly. (Shared prompt short-animals-021.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-09-short-body-015",
+      "taskType": "pte_short_question",
+      "title": "What do we call a doctor who looks after your teeth?",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call a doctor who looks after your teeth?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-09-short-body-015-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "dentist",
+              "a dentist"
+            ],
+            "slots": [
+              [
+                "dentist",
+                "a dentist"
+              ]
+            ]
+          },
+          "explanation": "The answer: dentist. (Shared prompt short-body-015.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-10-short-geography-012",
+      "taskType": "pte_short_question",
+      "title": "What is the capital of Portugal?",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What is the capital of Portugal?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-10-short-geography-012-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "lisbon"
+            ],
+            "slots": [
+              [
+                "lisbon"
+              ]
+            ]
+          },
+          "explanation": "The answer: lisbon. (Shared prompt short-geography-012.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-11-short-school-014",
+      "taskType": "pte_short_question",
+      "title": "What do you call a long piece of writing students must do at home?",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do you call a long piece of writing students must do at home?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-11-short-school-014-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "homework",
+              "essay",
+              "assignment",
+              "project",
+              "report",
+              "coursework"
+            ],
+            "slots": [
+              [
+                "homework",
+                "essay",
+                "assignment",
+                "project",
+                "report",
+                "coursework"
+              ]
+            ]
+          },
+          "explanation": "The answer: homework. (Shared prompt short-school-014.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-12-short-colours-009",
+      "taskType": "pte_short_question",
+      "title": "What colour do you get when you mix red and blue?",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What colour do you get when you mix red and blue?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-12-short-colours-009-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "purple",
+              "violet"
+            ],
+            "slots": [
+              [
+                "purple",
+                "violet"
+              ]
+            ]
+          },
+          "explanation": "The answer: purple. (Shared prompt short-colours-009.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-13-short-language-013",
+      "taskType": "pte_short_question",
+      "title": "What do we call a word that replaces a noun, like he or she?",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call a word that replaces a noun, like he or she?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-13-short-language-013-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "pronoun",
+              "a pronoun"
+            ],
+            "slots": [
+              [
+                "pronoun",
+                "a pronoun"
+              ]
+            ]
+          },
+          "explanation": "The answer: pronoun. (Shared prompt short-language-013.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-14-short-science-002",
+      "taskType": "pte_short_question",
+      "title": "What is water called when it freezes?",
+      "accent": "UK",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What is water called when it freezes?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-14-short-science-002-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "ice"
+            ],
+            "slots": [
+              [
+                "ice"
+              ]
+            ]
+          },
+          "explanation": "The answer: ice. (Shared prompt short-science-002.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-15-short-nature-017",
+      "taskType": "pte_short_question",
+      "title": "What do we call the layer of gases around the Earth?",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call the layer of gases around the Earth?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-15-short-nature-017-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "atmosphere",
+              "the atmosphere"
+            ],
+            "slots": [
+              [
+                "atmosphere",
+                "the atmosphere"
+              ]
+            ]
+          },
+          "explanation": "The answer: atmosphere. (Shared prompt short-nature-017.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-16-short-geography-022",
+      "taskType": "pte_short_question",
+      "title": "Which sea lies between Europe and Africa?",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Which sea lies between Europe and Africa?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-16-short-geography-022-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "mediterranean",
+              "the mediterranean",
+              "mediterranean sea"
+            ],
+            "slots": [
+              [
+                "mediterranean",
+                "the mediterranean",
+                "mediterranean sea"
+              ]
+            ]
+          },
+          "explanation": "The answer: mediterranean. (Shared prompt short-geography-022.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-17-short-transport-014",
+      "taskType": "pte_short_question",
+      "title": "What is the name for the road that has no junctions and allows fast traffic?",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What is the name for the road that has no junctions and allows fast traffic?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-17-short-transport-014-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "motorway",
+              "highway",
+              "freeway",
+              "expressway"
+            ],
+            "slots": [
+              [
+                "motorway",
+                "highway",
+                "freeway",
+                "expressway"
+              ]
+            ]
+          },
+          "explanation": "The answer: motorway. (Shared prompt short-transport-014.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-18-short-language-017",
+      "taskType": "pte_short_question",
+      "title": "What do we call words that sound the same but have different meanings, like see ",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call words that sound the same but have different meanings, like see and sea?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-18-short-language-017-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "homophones",
+              "homophone"
+            ],
+            "slots": [
+              [
+                "homophones",
+                "homophone"
+              ]
+            ]
+          },
+          "explanation": "The answer: homophones. (Shared prompt short-language-017.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-19-short-daily-021",
+      "taskType": "pte_short_question",
+      "title": "What is the name of the meeting you go to before you are offered a job?",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What is the name of the meeting you go to before you are offered a job?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-19-short-daily-021-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "interview",
+              "job interview",
+              "an interview"
+            ],
+            "slots": [
+              [
+                "interview",
+                "job interview",
+                "an interview"
+              ]
+            ]
+          },
+          "explanation": "The answer: interview. (Shared prompt short-daily-021.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-20-short-science-013",
+      "taskType": "pte_short_question",
+      "title": "What do we call animals that eat only plants?",
+      "accent": "UK",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call animals that eat only plants?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-20-short-science-013-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "herbivores",
+              "herbivore",
+              "vegetarians"
+            ],
+            "slots": [
+              [
+                "herbivores",
+                "herbivore",
+                "vegetarians"
+              ]
+            ]
+          },
+          "explanation": "The answer: herbivores. (Shared prompt short-science-013.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-21-short-science-015",
+      "taskType": "pte_short_question",
+      "title": "What do we call the scientific study of the way things move and the forces that ",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call the scientific study of the way things move and the forces that act on them?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-21-short-science-015-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "physics",
+              "mechanics",
+              "classical mechanics",
+              "dynamics"
+            ],
+            "slots": [
+              [
+                "physics",
+                "mechanics",
+                "classical mechanics",
+                "dynamics"
+              ]
+            ]
+          },
+          "explanation": "The answer: physics. (Shared prompt short-science-015.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pte-asq-22-short-work-012",
+      "taskType": "pte_short_question",
+      "title": "What do we call the idea of balancing the time you spend working and your person",
+      "accent": "UK",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "What do we call the idea of balancing the time you spend working and your personal life?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-asq-22-short-work-012-1",
+          "engine": "FILL_BLANKS",
+          "prompt": "Answer the question in a word or a few words.",
+          "key": {
+            "correct": [
+              "work-life balance",
+              "work life balance"
+            ],
+            "slots": [
+              [
+                "work-life balance",
+                "work life balance"
+              ]
+            ]
+          },
+          "explanation": "The answer: work-life balance. (Shared prompt short-work-012.)",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": []
+}

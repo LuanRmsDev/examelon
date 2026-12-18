@@ -1,0 +1,399 @@
+{
+  "sets": [
+    {
+      "id": "pte-swt-01-urban-farming",
+      "skill": "read_write",
+      "title": "Urban farming",
+      "topic": "pte_summarize_written_text",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Urban farming\n\nAs cities grow, so does interest in producing food within them. Urban farming takes many forms, from rooftop vegetable plots and community gardens to large indoor facilities where crops grow under artificial light without soil. Supporters point to several advantages. Food grown close to where it is eaten needs less transport, so it can be fresher and may have a smaller carbon footprint. Urban farms can also turn unused spaces into productive ones, provide jobs, and teach city residents, particularly children, where their food comes from.\n\nHowever, urban farming faces real limits. Land in cities is expensive, and indoor farms use large amounts of electricity for lighting and climate control, which can cancel out the environmental benefit of shorter transport. Most urban farms also concentrate on high-value crops such as salad leaves and herbs; staple foods such as wheat and rice need far more space than cities can offer. For these reasons, most experts see urban agriculture as a useful addition to rural farming rather than a replacement for it. Its greatest value may lie less in the quantity of food it produces than in its contribution to education, community life and the reuse of neglected urban land.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Urban farming” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Urban farming offers fresher food, local jobs and education, but high land and energy costs and its focus on high-value crops mean it can only add to, not replace, rural farming."
+            ],
+            "slots": [
+              [
+                "fresh",
+                "transport",
+                "local"
+              ],
+              [
+                "cost",
+                "expensive",
+                "electricity",
+                "energy"
+              ],
+              [
+                "replace",
+                "addition",
+                "add",
+                "rural"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Urban farming offers fresher food, local jobs and education, but high land and energy costs and its focus on high-value crops mean it can only add to, not replace, rural farming."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-02-microplastics",
+      "skill": "read_write",
+      "title": "Microplastics",
+      "topic": "pte_summarize_written_text",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Microplastics\n\nMicroplastics are pieces of plastic smaller than five millimetres. Some are manufactured at this size, for example the tiny beads once common in face scrubs, but most form when larger items such as bottles, bags and synthetic clothing break down. Because they are so small and so numerous, microplastics have now been found almost everywhere scientists have looked, from the deep ocean floor to Arctic ice and the air in cities.\n\nThe effects on living things are still being studied. Marine animals can mistake the particles for food, which may reduce their appetite for real nutrition, and chemicals attached to the plastic can enter their bodies. Microplastics have also been detected in drinking water, seafood and human blood, although it is not yet clear whether the amounts involved pose a serious risk to human health.\n\nSeveral governments have banned microbeads in cosmetics, but this addresses only a small share of the problem. Researchers argue that reducing plastic waste overall, improving waste collection and designing washing machines that filter fibres will be needed to slow the spread of particles that, once released, are almost impossible to remove from the environment.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Microplastics” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Microplastics, mostly from larger plastic items breaking down, are now found everywhere and can harm animals, with uncertain effects on humans, so wider waste reduction is needed beyond banning microbeads."
+            ],
+            "slots": [
+              [
+                "everywhere",
+                "found",
+                "ocean"
+              ],
+              [
+                "animal",
+                "harm",
+                "food"
+              ],
+              [
+                "human",
+                "health"
+              ],
+              [
+                "waste",
+                "reduce",
+                "reducing",
+                "ban"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Microplastics, mostly from larger plastic items breaking down, are now found everywhere and can harm animals, with uncertain effects on humans, so wider waste reduction is needed beyond banning microbeads."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-03-the-value-of-boredom",
+      "skill": "read_write",
+      "title": "The value of boredom",
+      "topic": "pte_summarize_written_text",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "The value of boredom\n\nBoredom is usually regarded as an unpleasant state to be avoided, and modern technology makes avoiding it easier than ever: a phone offers instant entertainment whenever attention begins to wander. Yet a number of psychologists have begun to argue that boredom serves a useful function and that eliminating it entirely may carry hidden costs.\n\nIn one frequently cited experiment, participants who first completed a dull task, copying numbers from a telephone directory, later produced more creative ideas than a control group. The researchers suggested that boredom prompts the mind to wander and to search for something more stimulating, a process that can lead to original thinking. Other work frames boredom as a signal, comparable to pain or hunger, which tells us that our current activity is not meeting our needs and encourages us to change it.\n\nIf this view is correct, constantly filling every idle moment with digital stimulation may deprive us of both the creative benefits and the motivating signal. This does not mean that boredom should be sought for its own sake, but it does suggest that occasional periods without distraction may be more valuable than we assume.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “The value of boredom” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Although boredom is usually avoided, research suggests it encourages creativity and signals that we need a change, so constantly filling idle moments with technology may deprive us of these benefits."
+            ],
+            "slots": [
+              [
+                "creative",
+                "creativity",
+                "ideas"
+              ],
+              [
+                "signal",
+                "change",
+                "needs"
+              ],
+              [
+                "technology",
+                "phone",
+                "digital",
+                "distraction"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Although boredom is usually avoided, research suggests it encourages creativity and signals that we need a change, so constantly filling idle moments with technology may deprive us of these benefits."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-04-learning-a-second-language-as-an-adult",
+      "skill": "read_write",
+      "title": "Learning a second language as an adult",
+      "topic": "pte_summarize_written_text",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Learning a second language as an adult\n\nMany adults believe that it is too late for them to learn a new language well. It is true that young children often develop a more natural accent, and they pick up languages simply by hearing them around them. However, adults have important advantages too.\n\nAdults usually have a much larger vocabulary in their first language, and they understand how grammar works. This means that they can often learn the rules of a new language faster than children, especially in the first months. Adults can also choose effective study methods, such as using flashcards, reading graded books or practising with a conversation partner online.\n\nThe main difficulty for adults is usually time. Work and family responsibilities make it hard to study regularly, and progress can be slow without daily practice. Teachers therefore recommend short sessions every day rather than long sessions once a week. They also suggest that learners find a real reason to use the language, such as travel, a hobby or friendship, because a clear purpose helps people keep going when the first excitement disappears. With regular practice and a clear purpose, most adults can reach a good level of communication.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Learning a second language as an adult” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Although children may develop a better accent, adults learn rules faster and can choose good methods, and with short daily practice and a clear purpose most can communicate well despite having little time."
+            ],
+            "slots": [
+              [
+                "children",
+                "accent"
+              ],
+              [
+                "adults",
+                "rules",
+                "faster",
+                "grammar"
+              ],
+              [
+                "time",
+                "daily",
+                "regular",
+                "practice"
+              ],
+              [
+                "purpose",
+                "reason"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Although children may develop a better accent, adults learn rules faster and can choose good methods, and with short daily practice and a clear purpose most can communicate well despite having little time."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-05-self-driving-cars",
+      "skill": "read_write",
+      "title": "Self-driving cars",
+      "topic": "pte_summarize_written_text",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Self-driving cars\n\nSelf-driving cars use cameras, radar and artificial intelligence to steer, brake and accelerate without a human driver. Their supporters argue that they could prevent most road accidents, since the great majority of crashes are caused by human error such as speeding, tiredness or distraction. They could also give independence to people who cannot drive, including many elderly and disabled people, and reduce traffic jams by communicating with one another.\n\nDespite rapid progress, however, fully autonomous vehicles are not yet common on public roads. Bad weather, unusual road layouts and the unpredictable behaviour of pedestrians remain difficult for computer systems to handle safely. There are also unresolved legal and ethical questions: if a self-driving car causes an accident, it is not clear whether the owner, the manufacturer or the software developer should be held responsible.\n\nPublic trust is a further obstacle. Surveys suggest that many people feel uncomfortable about travelling in a car they cannot control, and each accident involving an autonomous vehicle receives wide media attention. Most experts therefore expect a gradual transition, with cars taking over more driving tasks step by step over the coming decades.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Self-driving cars” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Self-driving cars could reduce accidents and help people who cannot drive, but technical limits, unclear legal responsibility and low public trust mean they are likely to be introduced only gradually."
+            ],
+            "slots": [
+              [
+                "accident",
+                "accidents",
+                "safety",
+                "safer"
+              ],
+              [
+                "weather",
+                "technical",
+                "pedestrians"
+              ],
+              [
+                "legal",
+                "responsible",
+                "responsibility"
+              ],
+              [
+                "trust",
+                "gradual",
+                "gradually"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Self-driving cars could reduce accidents and help people who cannot drive, but technical limits, unclear legal responsibility and low public trust mean they are likely to be introduced only gradually."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-06-the-decline-of-the-high-street",
+      "skill": "read_write",
+      "title": "The decline of the high street",
+      "topic": "pte_summarize_written_text",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "The decline of the high street\n\nAcross many developed countries, traditional shopping streets have been losing shops for more than a decade. Online retailers can offer wider choice and lower prices because they do not pay for expensive premises in town centres, and the convenience of home delivery has changed the habits of millions of consumers. Large out-of-town retail parks with free parking have drawn further trade away from central streets.\n\nThe consequences extend beyond the closure of individual businesses. Empty shop fronts make a street feel neglected, which discourages visitors and can lead to a cycle of further decline. Local authorities lose income from business taxes, and residents who do not shop online, often older or poorer people, find it harder to obtain basic goods and services.\n\nSome towns have responded by reinventing their centres as places for experiences rather than purchases. Cafés, gyms, health clinics, cultural venues and housing are replacing some former shops, and markets and events attract people who might otherwise stay at home. Commentators argue that the high street is unlikely to return to its former role, but that a mixed centre built around services and social activity may prove more resilient.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “The decline of the high street” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Online shopping and retail parks have emptied traditional high streets, harming communities and local finances, so towns are turning centres into places for services and social activity rather than shopping alone."
+            ],
+            "slots": [
+              [
+                "online",
+                "internet"
+              ],
+              [
+                "empty",
+                "decline",
+                "closure",
+                "neglected"
+              ],
+              [
+                "experiences",
+                "services",
+                "social",
+                "cafés",
+                "housing"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Online shopping and retail parks have emptied traditional high streets, harming communities and local finances, so towns are turning centres into places for services and social activity rather than shopping alone."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-07-bees-and-pollination",
+      "skill": "read_write",
+      "title": "Bees and pollination",
+      "topic": "pte_summarize_written_text",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Bees and pollination\n\nAround three quarters of the world's main food crops depend at least partly on animals, mostly insects, to carry pollen from one flower to another. Bees are the most important of these pollinators. Without them, the harvests of fruits such as apples, cherries and almonds would fall sharply, and many vegetables and nuts would become scarce and expensive.\n\nIn recent decades, however, populations of many bee species have declined. Scientists have identified several causes that often act together. The loss of wild flowers and natural habitats leaves bees with less food and fewer places to nest. Certain pesticides can damage their ability to navigate and to reproduce. Diseases and parasites spread more easily between weakened colonies, and climate change is altering the timing of flowering, so that plants and their pollinators are no longer active at the same moments.\n\nThere are practical steps that can help. Farmers can leave strips of wild flowers at the edges of fields, governments can restrict the most harmful chemicals, and gardeners can plant a variety of flowers that bloom from spring to autumn. Because so much of our food depends on pollinators, protecting bees is increasingly seen as a matter of food security rather than only of nature conservation.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Bees and pollination” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Bees pollinate most major food crops, but habitat loss, pesticides, disease and climate change are reducing their numbers, so steps such as planting wild flowers and limiting chemicals are needed to protect food supplies."
+            ],
+            "slots": [
+              [
+                "crops",
+                "food",
+                "pollinat"
+              ],
+              [
+                "decline",
+                "declining",
+                "reducing",
+                "loss"
+              ],
+              [
+                "pesticide",
+                "pesticides",
+                "habitat",
+                "climate",
+                "disease"
+              ],
+              [
+                "protect",
+                "flowers",
+                "plant"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Bees pollinate most major food crops, but habitat loss, pesticides, disease and climate change are reducing their numbers, so steps such as planting wild flowers and limiting chemicals are needed to protect food supplies."
+        }
+      ]
+    },
+    {
+      "id": "pte-swt-08-open-access-publishing",
+      "skill": "read_write",
+      "title": "Open access publishing",
+      "topic": "pte_summarize_written_text",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "Read the passage and summarize it in one sentence of 5 to 75 words.",
+      "passage": "Open access publishing\n\nFor most of the twentieth century, the results of academic research were published in journals that libraries and individuals had to pay to read. As subscription prices rose much faster than inflation, many universities, especially in poorer countries, could no longer afford access to important journals. This created an awkward situation in which research funded by taxpayers was unavailable to the very public that had paid for it.\n\nThe open access movement aims to make research freely available online. In one model, authors or their funders pay a fee to the publisher so that the article can be read by anyone without charge. In another, researchers place a copy of their work in a free online archive. Many research funders now require the work they support to be published in one of these ways.\n\nOpen access is not without problems. Publication fees can be high, which may disadvantage researchers without generous funding, and the model has encouraged the appearance of so-called predatory journals that charge fees while offering little genuine peer review. Nevertheless, the proportion of research that is freely available has grown steadily, and most observers believe the shift is irreversible.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Summarize the passage “Open access publishing” in one sentence.",
+          "minWords": 5,
+          "maxWords": 75,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Open access publishing makes publicly funded research free to read through author fees or free archives, but high fees and predatory journals are problems, even though the shift to it continues."
+            ],
+            "slots": [
+              [
+                "free",
+                "freely",
+                "available"
+              ],
+              [
+                "fee",
+                "fees",
+                "pay"
+              ],
+              [
+                "predatory",
+                "problems",
+                "high"
+              ],
+              [
+                "subscription",
+                "afford",
+                "price",
+                "prices"
+              ]
+            ]
+          },
+          "explanation": "A good summary is one sentence that gives the main idea and the key supporting points. For example: Open access publishing makes publicly funded research free to read through author fees or free archives, but high fees and predatory journals are problems, even though the shift to it continues."
+        }
+      ]
+    }
+  ]
+}

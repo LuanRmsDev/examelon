@@ -63,6 +63,8 @@ data class MockSpeakingItem(
     /** A photo to describe, with what it shows in words. */
     val imageUrl: String? = null,
     val imageAlt: String? = null,
+    /** What to do, from the exam's task (for example "Read the text aloud"); null: the app's own line for the [kind]. */
+    val instructions: String? = null,
 )
 
 /**

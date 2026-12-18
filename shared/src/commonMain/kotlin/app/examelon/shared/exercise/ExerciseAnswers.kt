@@ -17,6 +17,7 @@ val ExerciseItem.slotCount: Int
 /** Pure rules for building an answer; the ViewModel applies them and the tests cover them. */
 object ExerciseAnswers {
     fun choose(item: ExerciseItem, current: List<String>, optionId: String): List<String> = when {
+        item.engine == ExerciseEngine.SELECT_WORDS -> optionId.toIntOrNull()?.let { toggleWord(current, it) } ?: current
         item.selectCount <= 1 -> listOf(optionId)
         optionId in current -> current - optionId
         current.size < item.selectCount -> current + optionId
@@ -48,6 +49,19 @@ object ExerciseAnswers {
         ExerciseEngine.WRITTEN_RESPONSE, ExerciseEngine.DICTATION, ExerciseEngine.HIGHLIGHT -> answer.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING ->
             answer.mapIndexedNotNull { i, id -> item.options.firstOrNull { it.id == id }?.let { "${item.slotLabels.getOrNull(i).orEmpty()} → ${it.text}" } }.joinToString("; ")
+        ExerciseEngine.SELECT_WORDS -> selectedWords(item.prompt, answer)
+    }
+
+    /** A select-words answer with word [index] tapped: added when it was not selected, taken away when it was. Kept in text order. */
+    fun toggleWord(current: List<String>, index: Int): List<String> {
+        val id = index.toString()
+        return (if (id in current) current - id else current + id).sortedBy { it.toIntOrNull() ?: Int.MAX_VALUE }
+    }
+
+    /** The words of [text] at the [positions] of a select-words answer or key, as words: "cheap, Tuesday". */
+    fun selectedWords(text: String, positions: List<String>): String {
+        val words = passageWords(text)
+        return positions.mapNotNull { it.toIntOrNull() }.sorted().mapNotNull { words.getOrNull(it) }.joinToString(", ")
     }
 
     /** A highlight answer: the passage's words [first]..[last] (word indexes, either order) as text, and the range itself. */
@@ -74,5 +88,6 @@ object ExerciseAnswers {
         ExerciseEngine.WRITTEN_RESPONSE, ExerciseEngine.DICTATION -> key.correct.firstOrNull().orEmpty()
         ExerciseEngine.HIGHLIGHT -> key.slots.firstOrNull()?.firstOrNull().orEmpty()
         ExerciseEngine.MATCHING -> describe(item, key.slots.map { it.firstOrNull().orEmpty() })
+        ExerciseEngine.SELECT_WORDS -> selectedWords(item.prompt, key.correct)
     }
 }

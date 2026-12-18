@@ -103,11 +103,14 @@ class ExerciseService(
         return ExerciseResult(attemptId, s.id, earned, max, if (max > 0) (100 * earned / max).roundToInt() else 0, reviews)
     }
 
-    /** Scores one answer against its item's key. The one place an exercise answer is scored, shared with the placement test. */
-    fun scoreItem(q: ItemFields, answer: List<String>): ItemReview {
+    /**
+     * Scores one answer against its item's key. The one place an exercise answer is scored, shared with the placement test.
+     * [words]: the length a mock test's task asks for, in place of the item's own range (written responses only).
+     */
+    fun scoreItem(q: ItemFields, answer: List<String>, words: IntRange? = null): ItemReview {
         if (q.engine == ExerciseEngine.WRITTEN_RESPONSE) {
             val text = answer.firstOrNull().orEmpty()
-            val a = WritingScoring.assess(text, q.minWords, q.maxWords, q.key.slots)
+            val a = WritingScoring.assess(text, words?.first ?: q.minWords, words?.last ?: q.maxWords, q.key.slots)
             val earned = (a.fraction * q.maxScore * 2).roundToInt() / 2.0
             return ItemReview(q.id, earned, q.maxScore.toDouble(), earned >= q.maxScore * 0.8, answer, q.key, q.explanation, a.feedback)
         }

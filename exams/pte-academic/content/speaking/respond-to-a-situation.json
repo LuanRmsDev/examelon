@@ -1,0 +1,134 @@
+{
+  "prompts": [
+    {
+      "id": "pte-rts-late-assignment",
+      "task": "situation",
+      "title": "A late assignment",
+      "text": "You have been ill for a week and could not finish an assignment that is due tomorrow. Your tutor is in her office. Explain what happened and ask politely for more time to complete the work.",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-noisy-neighbour",
+      "task": "situation",
+      "title": "A noisy neighbour",
+      "text": "Your neighbour often plays loud music late at night, and you have an important exam next week. You meet him in the corridor. Explain the problem politely and suggest a solution.",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-group-member",
+      "task": "situation",
+      "title": "A group member who does not help",
+      "text": "You are working on a group project, and one member has not done any of the tasks he agreed to do. The deadline is in three days. Talk to him about the situation and agree on what he will do.",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-wrong-order",
+      "task": "situation",
+      "title": "A wrong order",
+      "text": "You ordered a vegetarian meal in a restaurant, but the dish you received contains meat. Speak to the waiter, explain the problem and say what you would like them to do.",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-cancel-meeting",
+      "task": "situation",
+      "title": "Cancelling a meeting",
+      "text": "You arranged to meet a classmate tomorrow to prepare a presentation, but your manager has asked you to work an extra shift. Call your classmate, explain why you cannot come and suggest another time.",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-recommendation",
+      "task": "situation",
+      "title": "Asking for a reference",
+      "text": "You are applying for a summer internship and need a reference letter. Your former lecturer taught you last year. Ask her for a reference, explain why the internship interests you and tell her when the deadline is.",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-library-fine",
+      "task": "situation",
+      "title": "A library fine",
+      "text": "You returned a library book on time, but the library has sent you a message saying the book is late and you must pay a fine. Go to the desk and explain the situation to the librarian.",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-welcome-student",
+      "task": "situation",
+      "title": "Welcoming a new student",
+      "text": "A new international student has just joined your course and looks a little lost. Introduce yourself, offer some useful advice about the university and suggest meeting for coffee.",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-feedback",
+      "task": "situation",
+      "title": "Disagreeing with feedback",
+      "text": "Your professor gave your essay a lower mark than you expected, and you think some comments misunderstood your argument. Go to her office hours, explain your view respectfully and ask how you could improve.",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    },
+    {
+      "id": "pte-rts-room-booking",
+      "task": "situation",
+      "title": "A double booking",
+      "text": "You booked a study room for your group, but when you arrive another group is using it and says they also booked it. Talk to them, explain the situation and suggest a fair way to solve the problem.",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "prepSeconds": 10,
+      "responseSeconds": 40,
+      "answers": []
+    }
+  ]
+}

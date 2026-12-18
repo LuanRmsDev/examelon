@@ -51,7 +51,8 @@ fun ItemBlock(
 ) {
     val c = Examelon.colors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s3)) {
-        Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
+        // A select-words question's prompt is the text itself, shown as words to tap.
+        if (item.engine != ExerciseEngine.SELECT_WORDS) Text(item.prompt, style = Examelon.type.heading3, color = c.ink)
         item.imageUrl?.let { RemoteImage(it, item.imageAlt.orEmpty()) }
         item.audioUrl?.let { url -> PrimaryButton("Play the audio", { onPlay(url) }, Modifier.fillMaxWidth()) }
         if (item.engine == ExerciseEngine.MULTIPLE_CHOICE && item.selectCount > 1) {
@@ -87,6 +88,7 @@ fun ItemBlock(
                 actions.setSlot(item, 0, chosen.getOrElse(0) { "" })
                 actions.setSlot(item, 1, chosen.getOrElse(1) { "" })
             }
+            ExerciseEngine.SELECT_WORDS -> SelectWords(item.prompt, answer) { i -> actions.choose(item, i.toString()) }
         }
     }
 }
@@ -117,12 +119,14 @@ private fun Writing(item: ExerciseItem, text: String, onChange: (String) -> Unit
     Text("$words words", style = Examelon.type.label, color = if (inRange) c.success else c.inkMuted)
 }
 
-/** The pieces still to place, then the sentence so far: tap a piece to add it, tap it in the sentence to take it back. */
+/** The order so far, then the pieces still to place: tap a piece to add it, tap it in the order to take it back. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Ordering(item: ExerciseItem, answer: List<String>, actions: ItemActions) {
     val c = Examelon.colors
-    Text("Your sentence", style = Examelon.type.label, color = c.ink)
+    // Pieces that are all whole sentences (two or more, each ending in . ! or ?) make a text to put in order, not a sentence.
+    val whole = item.options.size > 1 && item.options.all { it.text.trimEnd().lastOrNull() in setOf('.', '!', '?') }
+    Text(if (whole) "Your order" else "Your sentence", style = Examelon.type.label, color = c.ink)
     FlowRow(
         Modifier.fillMaxWidth().defaultMinSize(minHeight = 56.dp).background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s2),
         horizontalArrangement = Arrangement.spacedBy(Space.s2), verticalArrangement = Arrangement.spacedBy(Space.s2),
@@ -173,6 +177,31 @@ private fun Highlight(passage: String, answer: List<String>, onSelect: (first: I
         }
     }
     answer.firstOrNull()?.takeIf { it.isNotBlank() }?.let { Text("Your answer: $it", style = Examelon.type.bodyStrong, color = c.ink) }
+}
+
+/** Tap any words of the text; tap again to take one away. [answer] holds the positions of the tapped words. */
+@Composable
+private fun SelectWords(text: String, answer: List<String>, onTap: (Int) -> Unit) {
+    val c = Examelon.colors
+    val words = remember(text) { ExerciseAnswers.passageWords(text) }
+    Text("Tap each word that is different from what you hear. Tap it again to take it away.", style = Examelon.type.caption, color = c.inkMuted)
+    FlowRow(
+        Modifier.fillMaxWidth().background(c.surfaceSunken, RoundedCornerShape(Radius.md)).padding(Space.s3),
+        horizontalArrangement = Arrangement.spacedBy(1.dp), verticalArrangement = Arrangement.spacedBy(Space.s1),
+    ) {
+        words.forEachIndexed { i, w ->
+            val selected = i.toString() in answer
+            Text(
+                w,
+                Modifier
+                    .background(if (selected) c.brandSoft else Color.Transparent, RoundedCornerShape(Radius.sm))
+                    .clickable(role = Role.Checkbox) { onTap(i) }
+                    .padding(horizontal = 2.dp, vertical = 2.dp),
+                style = Examelon.type.body, color = if (selected) c.onBrandSoft else c.ink,
+            )
+        }
+    }
+    if (answer.isNotEmpty()) Text("Selected: ${ExerciseAnswers.selectedWords(text, answer)}", style = Examelon.type.bodyStrong, color = c.ink)
 }
 
 @Composable

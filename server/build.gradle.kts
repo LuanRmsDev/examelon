@@ -56,6 +56,12 @@ dependencies {
     testImplementation(libs.h2)
 }
 
+// The content tests read ../content and ../exams: declare them, or a content change alone leaves the last (cached) result in place.
+tasks.withType<Test>().configureEach {
+    inputs.dir(rootProject.file("content")).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("content")
+    inputs.dir(rootProject.file("exams")).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("exams")
+}
+
 // Loads the bundled clips into R2 and the database from a dev machine. On a server use the jar directly (docs/engineering/environment-setup.md, "Load the catalog").
 tasks.register<JavaExec>("migrateAudio") {
     group = "application"

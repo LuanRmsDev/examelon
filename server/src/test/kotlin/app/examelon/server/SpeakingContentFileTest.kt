@@ -11,6 +11,22 @@ import kotlin.test.assertTrue
 class SpeakingContentFileTest {
     private val files = File("../content/speaking").listFiles { f -> f.extension == "json" }.orEmpty().sortedBy { it.name }
 
+    /** Prompts only one exam uses, in `exams/<exam>/content/speaking/`: the same gate, and ids unique with the shared ones. */
+    private val examFiles = File("../exams").listFiles { f -> f.isDirectory }.orEmpty()
+        .flatMap { File(it, "content/speaking").listFiles { f -> f.extension == "json" }.orEmpty().toList() }.sortedBy { it.path }
+
+    @Test
+    fun everyExamsOwnPromptPassesTheGateAndIsTaggedForThatExamOnly() {
+        for (file in examFiles) {
+            val bundle = SpeakingBundle.parse(file.readText())
+            assertEquals(emptyList(), bundle.problems(), file.path)
+            val exam = file.parentFile.parentFile.parentFile.name.replace('-', '_')
+            assertTrue(bundle.prompts.all { it.exams == listOf(exam) }, "${file.path}: an exam's own prompts are tagged for it alone ($exam)")
+        }
+        val ids = (files + examFiles).flatMap { SpeakingBundle.parse(it.readText()).prompts }.groupBy { it.id }.filter { it.value.size > 1 }.keys
+        assertEquals(emptySet(), ids, "duplicate ids")
+    }
+
     @Test
     fun everyFilePassesTheQualityGateAndFitsAnImport() {
         assertTrue(files.isNotEmpty(), "no JSON files in content/speaking (tests run from server/)")

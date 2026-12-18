@@ -4,6 +4,7 @@ import app.examelon.shared.api.AnswerKey
 import app.examelon.shared.api.ChoiceOption
 import app.examelon.shared.api.ExerciseEngine
 import app.examelon.shared.api.ExerciseSkill
+import app.examelon.shared.exercise.ExerciseAnswers
 import app.examelon.shared.scoring.HighlightScoring
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -85,10 +86,10 @@ object ExerciseContent {
 
     /**
      * Topics whose sets are for mock tests only: Practice does not list or open them. They hold question types older apps cannot
-     * show (Highlight the Answer), and a set with such a question must use one of these topics.
+     * show (Highlight the Answer, Select Words), and a set with such a question must use one of these topics.
      */
     val MOCK_ONLY_TOPICS = setOf("det_interactive_reading")
-    val MOCK_ONLY_ENGINES = setOf(ExerciseEngine.HIGHLIGHT)
+    val MOCK_ONLY_ENGINES = setOf(ExerciseEngine.HIGHLIGHT, ExerciseEngine.SELECT_WORDS)
 
     fun problems(s: SetFields): List<String> = buildList {
         val at = "Set ${s.id.take(40)}"
@@ -111,7 +112,7 @@ object ExerciseContent {
         if (s.items.isEmpty() || s.items.size > MAX_ITEMS) bad("a set needs 1 to $MAX_ITEMS items")
         s.items.groupBy { it.id }.filter { it.value.size > 1 }.keys.forEach { bad("the item id $it is used twice") }
         s.items.forEach { addAll(itemProblems(s.id, it)) }
-        if (s.items.any { it.engine in MOCK_ONLY_ENGINES } && s.topic !in MOCK_ONLY_TOPICS) bad("a highlight question is for mock tests only: use one of the topics ${MOCK_ONLY_TOPICS.joinToString()}")
+        if (s.items.any { it.engine in MOCK_ONLY_ENGINES } && s.topic !in MOCK_ONLY_TOPICS) bad("a highlight or select-words question is for mock tests only: use one of the topics ${MOCK_ONLY_TOPICS.joinToString()}")
         // Each accepted highlight must be words of the passage, in order, or the learner could never select it.
         val passageWords = HighlightScoring.words(passage.orEmpty()).joinToString(" ", " ", " ")
         for (q in s.items.filter { it.engine == ExerciseEngine.HIGHLIGHT }) {
@@ -119,6 +120,18 @@ object ExerciseContent {
             else if (q.key.slots.firstOrNull().orEmpty().any { span -> HighlightScoring.words(span).joinToString(" ", " ", " ") !in passageWords }) {
                 bad("item ${q.id.take(16)}: every accepted highlight must be words of the passage, in order")
             }
+        }
+    }
+
+    /** What is wrong with a select-words key: it must name 1 to 10 different word positions of the [text]. Null when it is sound. */
+    fun selectWordsProblem(text: String, key: List<String>): String? {
+        val words = ExerciseAnswers.passageWords(text).size
+        val at = key.map { it.toIntOrNull() }
+        return when {
+            key.isEmpty() || key.size > 10 -> "the key needs 1 to 10 word positions"
+            at.any { it == null || it !in 0 until words } -> "every word position in the key must be a word of the prompt (counted from 0)"
+            at.toSet().size != at.size -> "the key names a word position twice"
+            else -> null
         }
     }
 
@@ -162,6 +175,10 @@ object ExerciseContent {
                 if (q.options.size !in 2..12) bad("a matching item needs 2 to 12 options")
                 if (slots.size !in 2..12 || q.slotLabels.size != slots.size) bad("a matching item needs 2 to 12 labelled slots")
                 if (slots.any { it.size != 1 || it.single() !in ids }) bad("each slot must have one right option")
+            }
+            ExerciseEngine.SELECT_WORDS -> {
+                if (q.options.isNotEmpty()) bad("a select-words question has no options: its text is the prompt")
+                selectWordsProblem(q.prompt, q.key.correct)?.let { bad(it) }
             }
             ExerciseEngine.HIGHLIGHT -> {
                 if (q.options.isNotEmpty()) bad("a highlight question has no options")

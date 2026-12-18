@@ -15,7 +15,7 @@ class ListeningBundleTest {
 
     // Shared recordings in content/listening/<set>/, and the ones only one exam uses in exams/<exam>/content/listening/.
     private fun bundles() = (contentRoot.listFiles { f -> f.isDirectory }.orEmpty().toList() +
-        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().flatMap { listOf(File(it, "content/listening"), File(it, "content/photographs")) })
+        File("../exams").listFiles { f -> f.isDirectory }.orEmpty().flatMap { listOf(File(it, "content/listening"), File(it, "content/photographs"), File(it, "content/images")) })
         .map { it to File(it, "listening.json") }.filter { it.second.isFile }
 
     @Test
@@ -33,7 +33,7 @@ class ListeningBundleTest {
         for ((_, file) in bundles()) {
             // A written answer has no single right text: it is assessed like writing, not keyed.
             for (q in ListeningBundle.parse(file.readText()).passages.flatMap { it.questions }.filter { it.engine != ListeningEngine.WRITTEN_RESPONSE }) {
-                val perfect = if (q.key.slots.isNotEmpty()) q.key.slots.map { it.first() } else q.key.correct
+                val perfect = if (q.key.slots.isNotEmpty() && q.engine != ListeningEngine.SELECT_WORDS) q.key.slots.map { it.first() } else q.key.correct
                 val score = ListeningScoring.score(q.engine, q.key, perfect, q.maxScore.toDouble())
                 assertTrue(score.correct, "${q.id} does not give full marks for its own key")
             }
@@ -51,6 +51,18 @@ class ListeningBundleTest {
             assertTrue(expected in problems, "missing: $expected in\n$problems")
         }
         assertTrue(ListeningBundle.parse(text).problems(built = true).any { "no audio file" in it })
+    }
+
+    @Test
+    fun aSelectWordsQuestionNamesWordsOfItsTextAndIsForMockTestsOnly() {
+        fun bundle(key: String, max: Int, tests: String = "[]") = """{"passages":[{"id":"p","taskType":"pte_hiw","title":"t","accent":"US","cefrLevel":"B1",
+          "transcript":[{"text":"The museum opens at ten."}],"questions":[{"id":"q","engine":"SELECT_WORDS","prompt":"The museum opens at nine.",
+          "key":{"correct":$key},"maxScore":$max,"explanation":"e","evidenceLines":[0,0]}]}],"tests":$tests}"""
+        assertEquals(emptyList(), ListeningBundle.parse(bundle("[\"4\"]", 1)).problems(built = false))
+        val problems = listOf(bundle("[\"5\"]", 1), bundle("[]", 0), bundle("[\"1\",\"1\"]", 2), bundle("[\"4\"]", 2)).map { ListeningBundle.parse(it).problems(built = false) }
+        assertTrue(problems.all { it.isNotEmpty() }, problems.toString())
+        val inTest = bundle("[\"4\"]", 1, """[{"id":"t","exam":"pte_academic","title":"t","kind":"mini","parts":[{"passageId":"p","title":"x"}]}]""")
+        assertTrue(ListeningBundle.parse(inTest).problems(built = false).any { "only for mock tests" in it })
     }
 
     @Test

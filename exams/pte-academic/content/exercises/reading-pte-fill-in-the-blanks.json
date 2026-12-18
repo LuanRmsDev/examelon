@@ -1,0 +1,792 @@
+{
+  "sets": [
+    {
+      "id": "pte-dnd-01-healthy-habits",
+      "skill": "reading",
+      "title": "Healthy habits",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Healthy habits\n\nDoctors say that adults should (1) ________ plenty of water every day. They also (2) ________ at least thirty minutes of exercise, such as walking or cycling. Eating fruit and vegetables gives the body important (3) ________.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "silent"
+            },
+            {
+              "id": "w2",
+              "text": "sleeps"
+            },
+            {
+              "id": "w3",
+              "text": "recommend"
+            },
+            {
+              "id": "w4",
+              "text": "vitamins"
+            },
+            {
+              "id": "w5",
+              "text": "drink"
+            },
+            {
+              "id": "w6",
+              "text": "forget"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w5"
+              ],
+              [
+                "w3"
+              ],
+              [
+                "w4"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Doctors say that adults should drink plenty of water every day. They also recommend at least thirty minutes of exercise, such as walking or cycling. Eating fruit and vegetables gives the body important vitamins."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-02-museums-online",
+      "skill": "reading",
+      "title": "Museums online",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Museums online\n\nMany museums now offer online tours of their (1) ________. Visitors can (2) ________ the rooms from home and zoom in on paintings in great (3) ________. This is especially useful for people who cannot (4) ________ easily.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "detail"
+            },
+            {
+              "id": "w2",
+              "text": "quietly"
+            },
+            {
+              "id": "w3",
+              "text": "collections"
+            },
+            {
+              "id": "w4",
+              "text": "explore"
+            },
+            {
+              "id": "w5",
+              "text": "border"
+            },
+            {
+              "id": "w6",
+              "text": "travel"
+            },
+            {
+              "id": "w7",
+              "text": "expense"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3",
+            "Blank 4"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w3"
+              ],
+              [
+                "w4"
+              ],
+              [
+                "w1"
+              ],
+              [
+                "w6"
+              ]
+            ]
+          },
+          "maxScore": 4,
+          "explanation": "The complete text: Many museums now offer online tours of their collections. Visitors can explore the rooms from home and zoom in on paintings in great detail. This is especially useful for people who cannot travel easily."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-03-bicycle-cities",
+      "skill": "reading",
+      "title": "Bicycle cities",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Bicycle cities\n\nIn some European cities, more people travel by bicycle than by car. Wide, (1) ________ cycle lanes make riding (2) ________, and secure parking at stations (3) ________ commuters to leave their cars at home.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "prevents"
+            },
+            {
+              "id": "w2",
+              "text": "encourages"
+            },
+            {
+              "id": "w3",
+              "text": "safer"
+            },
+            {
+              "id": "w4",
+              "text": "narrow"
+            },
+            {
+              "id": "w5",
+              "text": "separate"
+            },
+            {
+              "id": "w6",
+              "text": "heavier"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w5"
+              ],
+              [
+                "w3"
+              ],
+              [
+                "w2"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: In some European cities, more people travel by bicycle than by car. Wide, separate cycle lanes make riding safer, and secure parking at stations encourages commuters to leave their cars at home."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-04-deep-sea-exploration",
+      "skill": "reading",
+      "title": "Deep-sea exploration",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Deep-sea exploration\n\nLess is known about the deep ocean than about the surface of the Moon. The extreme (1) ________ and total darkness make exploration (2) ________, so scientists rely on remotely operated vehicles to (3) ________ samples and images.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "collect"
+            },
+            {
+              "id": "w2",
+              "text": "simple"
+            },
+            {
+              "id": "w3",
+              "text": "brightness"
+            },
+            {
+              "id": "w4",
+              "text": "abandon"
+            },
+            {
+              "id": "w5",
+              "text": "difficult"
+            },
+            {
+              "id": "w6",
+              "text": "pressure"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w6"
+              ],
+              [
+                "w5"
+              ],
+              [
+                "w1"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Less is known about the deep ocean than about the surface of the Moon. The extreme pressure and total darkness make exploration difficult, so scientists rely on remotely operated vehicles to collect samples and images."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-05-fair-trade",
+      "skill": "reading",
+      "title": "Fair trade",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Fair trade\n\nFair trade schemes aim to (1) ________ a minimum price for farmers in developing countries. In return, producers must meet certain (2) ________ on working conditions. Critics argue that the extra cost to (3) ________ does not always reach the workers.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "consumers"
+            },
+            {
+              "id": "w2",
+              "text": "suppliers"
+            },
+            {
+              "id": "w3",
+              "text": "obstacles"
+            },
+            {
+              "id": "w4",
+              "text": "neglect"
+            },
+            {
+              "id": "w5",
+              "text": "standards"
+            },
+            {
+              "id": "w6",
+              "text": "guarantee"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w6"
+              ],
+              [
+                "w5"
+              ],
+              [
+                "w1"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Fair trade schemes aim to guarantee a minimum price for farmers in developing countries. In return, producers must meet certain standards on working conditions. Critics argue that the extra cost to consumers does not always reach the workers."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-06-peer-review",
+      "skill": "reading",
+      "title": "Peer review",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Peer review\n\nBefore a study is published, it is usually (1) ________ by other experts in the field. This process of peer review is meant to (2) ________ errors and weak arguments, although it cannot (3) ________ that every result is honest.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "endorse"
+            },
+            {
+              "id": "w2",
+              "text": "detect"
+            },
+            {
+              "id": "w3",
+              "text": "guarantee"
+            },
+            {
+              "id": "w4",
+              "text": "fabricated"
+            },
+            {
+              "id": "w5",
+              "text": "overlook"
+            },
+            {
+              "id": "w6",
+              "text": "scrutinised"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w6"
+              ],
+              [
+                "w2"
+              ],
+              [
+                "w3"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Before a study is published, it is usually scrutinised by other experts in the field. This process of peer review is meant to detect errors and weak arguments, although it cannot guarantee that every result is honest."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-07-language-extinction",
+      "skill": "reading",
+      "title": "Language extinction",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Language extinction\n\nLinguists estimate that nearly half of the world's languages are (1) ________. When the last fluent speakers die, unique ways of describing the world (2) ________ with them. Recording elderly speakers is one way to (3) ________ at least part of this heritage.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "vanish"
+            },
+            {
+              "id": "w2",
+              "text": "preserve"
+            },
+            {
+              "id": "w3",
+              "text": "neglect"
+            },
+            {
+              "id": "w4",
+              "text": "flourish"
+            },
+            {
+              "id": "w5",
+              "text": "endangered"
+            },
+            {
+              "id": "w6",
+              "text": "abundant"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w5"
+              ],
+              [
+                "w1"
+              ],
+              [
+                "w2"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Linguists estimate that nearly half of the world's languages are endangered. When the last fluent speakers die, unique ways of describing the world vanish with them. Recording elderly speakers is one way to preserve at least part of this heritage."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-08-the-school-garden",
+      "skill": "reading",
+      "title": "The school garden",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "A2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "The school garden\n\nOur school has a small garden behind the library. Students (1) ________ vegetables in spring and (2) ________ them every day. In autumn they (3) ________ the vegetables and cook them in class.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "pick"
+            },
+            {
+              "id": "w2",
+              "text": "plant"
+            },
+            {
+              "id": "w3",
+              "text": "water"
+            },
+            {
+              "id": "w4",
+              "text": "sell"
+            },
+            {
+              "id": "w5",
+              "text": "paint"
+            },
+            {
+              "id": "w6",
+              "text": "sleep"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w2"
+              ],
+              [
+                "w3"
+              ],
+              [
+                "w1"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Our school has a small garden behind the library. Students plant vegetables in spring and water them every day. In autumn they pick the vegetables and cook them in class."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-09-volunteering",
+      "skill": "reading",
+      "title": "Volunteering",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Volunteering\n\nVolunteering can be good for your health as well as for your (1) ________. People who give their time to help others often report feeling less (2) ________ and more (3) ________ to the people around them.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "stressed"
+            },
+            {
+              "id": "w2",
+              "text": "business"
+            },
+            {
+              "id": "w3",
+              "text": "wealthier"
+            },
+            {
+              "id": "w4",
+              "text": "community"
+            },
+            {
+              "id": "w5",
+              "text": "connected"
+            },
+            {
+              "id": "w6",
+              "text": "expensive"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w4"
+              ],
+              [
+                "w1"
+              ],
+              [
+                "w5"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Volunteering can be good for your health as well as for your community. People who give their time to help others often report feeling less stressed and more connected to the people around them."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-10-remote-sensing",
+      "skill": "reading",
+      "title": "Remote sensing",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Remote sensing\n\nSatellites allow researchers to (1) ________ changes in forests, ice and farmland across the whole planet. Images taken years apart can be (2) ________ to measure how quickly an area is changing, even in (3) ________ regions.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "ignored"
+            },
+            {
+              "id": "w2",
+              "text": "remote"
+            },
+            {
+              "id": "w3",
+              "text": "monitor"
+            },
+            {
+              "id": "w4",
+              "text": "invent"
+            },
+            {
+              "id": "w5",
+              "text": "crowded"
+            },
+            {
+              "id": "w6",
+              "text": "compared"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w3"
+              ],
+              [
+                "w6"
+              ],
+              [
+                "w2"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Satellites allow researchers to monitor changes in forests, ice and farmland across the whole planet. Images taken years apart can be compared to measure how quickly an area is changing, even in remote regions."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-11-noise-pollution",
+      "skill": "reading",
+      "title": "Noise pollution",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "B2",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Noise pollution\n\nLong-term exposure to traffic noise has been (1) ________ to poor sleep and higher blood pressure. Quieter road surfaces and lower speed limits can (2) ________ noise levels, while trees provide a natural (3) ________.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "barrier"
+            },
+            {
+              "id": "w2",
+              "text": "unrelated"
+            },
+            {
+              "id": "w3",
+              "text": "silence"
+            },
+            {
+              "id": "w4",
+              "text": "increase"
+            },
+            {
+              "id": "w5",
+              "text": "linked"
+            },
+            {
+              "id": "w6",
+              "text": "reduce"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w5"
+              ],
+              [
+                "w6"
+              ],
+              [
+                "w1"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Long-term exposure to traffic noise has been linked to poor sleep and higher blood pressure. Quieter road surfaces and lower speed limits can reduce noise levels, while trees provide a natural barrier."
+        }
+      ]
+    },
+    {
+      "id": "pte-dnd-12-cognitive-bias",
+      "skill": "reading",
+      "title": "Cognitive bias",
+      "topic": "pte_fill_in_the_blanks",
+      "level": "C1",
+      "exams": [
+        "pte_academic"
+      ],
+      "instructions": "In the text below some words are missing. Choose a word from the box for each blank.",
+      "passage": "Cognitive bias\n\nConfirmation bias is the (1) ________ to notice evidence that supports what we already believe and to (2) ________ evidence that contradicts it. Being aware of the bias does not make us (3) ________ to it, but it can help.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "MATCHING",
+          "prompt": "Choose a word from the box for each blank. Some words are not used.",
+          "options": [
+            {
+              "id": "w1",
+              "text": "dismiss"
+            },
+            {
+              "id": "w2",
+              "text": "tendency"
+            },
+            {
+              "id": "w3",
+              "text": "prone"
+            },
+            {
+              "id": "w4",
+              "text": "embrace"
+            },
+            {
+              "id": "w5",
+              "text": "reluctance"
+            },
+            {
+              "id": "w6",
+              "text": "immune"
+            }
+          ],
+          "slotLabels": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ],
+          "key": {
+            "slots": [
+              [
+                "w2"
+              ],
+              [
+                "w1"
+              ],
+              [
+                "w6"
+              ]
+            ]
+          },
+          "maxScore": 3,
+          "explanation": "The complete text: Confirmation bias is the tendency to notice evidence that supports what we already believe and to dismiss evidence that contradicts it. Being aware of the bias does not make us immune to it, but it can help."
+        }
+      ]
+    }
+  ]
+}

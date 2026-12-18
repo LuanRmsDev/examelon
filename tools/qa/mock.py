@@ -8,7 +8,7 @@ Usage: mock.py EXAM_CODE EXAM_FOLDER [--answers right|wrong|blank] [--email E] [
   --speech     a 16 kHz mono WAV sent for every speaking item (default: none, so speaking is left blank)
 Use it to check scoring and the result's wording for many answer patterns in seconds; use the browser only for the screens.
 """
-import argparse, json, sys, urllib.request
+import argparse, json, sys, time, urllib.request
 from pathlib import Path
 
 API, AUTH = "http://localhost:8080", "http://localhost:54321"
@@ -19,12 +19,16 @@ def call(method, url, token=None, body=None, content_type="application/json"):
     req = urllib.request.Request(url, data=data, method=method)
     if data is not None: req.add_header("content-type", content_type)
     if token: req.add_header("authorization", "Bearer " + token)
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            text = r.read().decode()
-            return json.loads(text) if text else None
-    except urllib.error.HTTPError as e:
-        sys.exit(f"{method} {url} -> {e.code} {e.read().decode()[:300]}")
+    for wait in (0, 30, 60):  # a test with many recordings goes faster than the per-minute limit a person never reaches
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                text = r.read().decode()
+                return json.loads(text) if text else None
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and wait < 60:
+                print(f"rate limited, waiting {30 if wait == 0 else 60} s", file=sys.stderr); continue
+            sys.exit(f"{method} {url} -> {e.code} {e.read().decode()[:300]}")
 
 
 def keys(repo, folder):
@@ -46,7 +50,8 @@ def answer(item, mode):
     if item is None or mode == "blank": return None
     key, engine = item.get("key", {}), item.get("engine")
     if engine in ("MULTIPLE_CHOICE", "MATCHING") or (key.get("correct") and item.get("options")):
-        right = key.get("correct", [])
+        # A drag-and-drop text (MATCHING with gaps) keys each gap in slots; a plain matching keys the pairs in correct.
+        right = key.get("correct") or [s[0] for s in key.get("slots", []) if s]
         if mode == "right": return right
         wrong = [o["id"] for o in item.get("options", []) if o["id"] not in right]
         return wrong[:1] or ["xx"]

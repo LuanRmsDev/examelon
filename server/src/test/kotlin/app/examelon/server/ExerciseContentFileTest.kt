@@ -39,8 +39,11 @@ class ExerciseContentFileTest {
         assertEquals(setOf("grammar", "vocabulary", "reading", "writing", "listen_write", "read_write"), sets.map { it.skill }.toSet())
         assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
         assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE", "DICTATION", "HIGHLIGHT"), items.map { it.engine.name }.toSet())
-        // Each gap of a text to complete (DET Read and Complete: one paragraph, ten gaps) counts as a question.
-        val small = sets.filter { it.skill != "writing" && it.skill != "read_write" }.filter { s -> s.items.sumOf { maxOf(1, if (it.engine.name == "FILL_BLANKS") it.key.slots.size else 1) } < 4 }
+        // Each gap of a text to complete (DET Read and Complete: one paragraph, ten gaps) counts as a question. An exam's own set may
+        // be one task of that exam's format, as the exam gives it: one passage and its question (PTE Reorder Paragraphs).
+        val ownTopics = File("../exams").listFiles { f -> f.isDirectory }.orEmpty().map { it.name.substringBefore('-') + "_" }
+        val small = sets.filter { it.skill != "writing" && it.skill != "read_write" && ownTopics.none { p -> it.topic.startsWith(p) } }
+            .filter { s -> s.items.sumOf { maxOf(1, if (it.engine.name == "FILL_BLANKS") it.key.slots.size else 1) } < 4 }
         assertEquals(emptyList(), small.map { it.id }, "a set needs at least four questions")
     }
 

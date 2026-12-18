@@ -13,10 +13,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.Dp
  *
  * [titleExtras] go under the subtitle (exam tags, skill chips). A null [title] leaves the title block out and a null
  * [onBack] leaves the back row out (a timed exam). [pinnedHeader] stays at the top while the content scrolls (the exam clock).
+ * When [scrollKey] changes the page starts again at the top (the next question of a test).
  */
 @Composable
 fun FeatureScaffold(
@@ -43,6 +45,7 @@ fun FeatureScaffold(
     headerTrailing: @Composable () -> Unit = {},
     titleExtras: @Composable ColumnScope.() -> Unit = {},
     pinnedHeader: (@Composable () -> Unit)? = null,
+    scrollKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = Examelon.colors
@@ -50,7 +53,7 @@ fun FeatureScaffold(
         Column(Modifier.widthIn(max = maxWidth).fillMaxSize()) {
             pinnedHeader?.invoke()
             Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.s4, vertical = Space.s4),
+                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberSaveable(scrollKey, saver = ScrollState.Saver) { ScrollState(0) }).padding(horizontal = Space.s4, vertical = Space.s4),
                 verticalArrangement = Arrangement.spacedBy(Space.s6),
             ) {
                 if (onBack != null) {

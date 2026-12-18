@@ -49,7 +49,11 @@ data class ExamProfile(
                 if (t.itemSeconds < 0 || t.partSeconds < 0 || t.prepSeconds < 0) add("$code ${s.skill} ${t.type}: times cannot be negative")
                 if (t.audioPlays != null && t.audioPlays < 0) add("$code ${s.skill} ${t.type}: audio plays cannot be negative")
                 if (t.writtenSkill != null && t.writtenSkill !in SKILLS) add("$code ${s.skill} ${t.type}: unknown skill ${t.writtenSkill}")
-                if (s.skill == "speaking" && t.speakingTask == null && !t.photo && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
+                if (t.alsoCounts != null && (t.alsoCounts !in SKILLS || t.alsoCounts == s.skill)) add("$code ${s.skill} ${t.type}: alsoCounts must be another skill")
+                if (t.listenFirst && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks play a recording before the answer this way")
+                if (t.minWords < 0 || (t.minWords > 0 && t.maxWords < t.minWords) || (t.minWords == 0 && t.maxWords != 0)) add("$code ${s.skill} ${t.type}: the word range needs a minimum and a maximum not below it")
+                if (t.listenFirst && t.photo) add("$code ${s.skill} ${t.type}: a recording task takes no photo")
+                if (s.skill == "speaking" && t.speakingTask == null && !t.photo && !t.listenFirst && t.type !in LEGACY_SPEAKING) add("$code ${s.skill} ${t.type}: a speaking task needs its prompts (speakingTask)")
                 if (t.photo && s.skill != "speaking") add("$code ${s.skill} ${t.type}: only speaking tasks take a photo this way")
             }
         }
@@ -101,7 +105,11 @@ data class ExamTask(
     val feedback: Boolean = false,
     /** Each question of a recording plays only its own stretch of it (the question's evidence span): one line of a conversation. */
     val segments: Boolean = false,
-    /** Speaking: the published prompts the questions come from, by [app.examelon.shared.api.SpeakingTask] wire name. */
+    /**
+     * Speaking: the published prompts the questions come from, by [app.examelon.shared.api.SpeakingTask] wire name. For a [photo] or
+     * [listenFirst] task, which draws no prompts, how the answer is marked against the key written with the picture or the recording
+     * (`retell`: its key points; `short_answer`: its accepted answers); null marks it as free speech.
+     */
     val speakingTask: String? = null,
     /** Speaking: seconds to read and think before recording. */
     val prepSeconds: Int = 0,
@@ -112,6 +120,24 @@ data class ExamTask(
      * practice sets, whose instructions speak of practice ("listen as many times as you like", "check it against the model answer").
      */
     val instructions: String? = null,
+    /**
+     * A second skill this task's score counts toward, besides its section's: an integrated question (PTE Repeat Sentence counts for
+     * Listening and Speaking, Write from Dictation for Listening and Writing). Null: the section's skill only (or [writtenSkill]).
+     */
+    val alsoCounts: String? = null,
+    /**
+     * The length the exam asks for a written answer, in place of the range of the shared set the question comes from (PTE Write
+     * Essay: 200 to 300 words). Shown and scored with it. 0: the set's own range.
+     */
+    val minWords: Int = 0,
+    val maxWords: Int = 0,
+    /**
+     * Speaking: the question is a recording (a lecture, a discussion, a spoken question) taken from the exam's listening recordings
+     * for this task. It plays once, by itself; then [prepSeconds] run and recording starts by itself, at once when [prepSeconds] is 0.
+     * The answer's content is marked against what was written with the recording (its first question's key: the accepted answers, or
+     * the key points), as [speakingTask] says: `short_answer`, `retell`; free speech when it is null. No prompts are drawn for it.
+     */
+    val listenFirst: Boolean = false,
 ) {
     companion object {
         const val UNLIMITED_PLAYS = 99

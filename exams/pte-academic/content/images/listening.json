@@ -1,0 +1,545 @@
+{
+  "passages": [
+    {
+      "id": "pte-di-bar-transport",
+      "taskType": "pte_describe_image",
+      "title": "How students travel to campus (%)",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-bar-transport-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Walking is the most common way, at 32 percent :: walk|walking|32",
+              "The bus is second at 27 percent :: bus|27",
+              "Bicycles and cars are in the middle :: bicycle|bike|car",
+              "The train is least common at 8 percent :: train|8|eight"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Walking is the most common way, at 32 percent; The bus is second at 27 percent; Bicycles and cars are in the middle; The train is least common at 8 percent.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "bar-transport.png",
+      "imageAlt": "A bar chart of how students travel to campus: walk 32%, bus 27%, bicycle 18%, car 15%, train 8%."
+    },
+    {
+      "id": "pte-di-line-temperature",
+      "taskType": "pte_describe_image",
+      "title": "Average monthly temperature in a coastal city (°C)",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-line-temperature-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "The lowest temperature is in January, about 6 degrees :: January|6|six|lowest",
+              "Temperatures rise steadily through spring :: rise|rises|increase|spring",
+              "The peak is 23 degrees in July and August :: July|August|23|peak|highest",
+              "They fall again in autumn and winter :: fall|falls|decrease|drop"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: The lowest temperature is in January, about 6 degrees; Temperatures rise steadily through spring; The peak is 23 degrees in July and August; They fall again in autumn and winter.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "line-temperature.png",
+      "imageAlt": "A line graph of average monthly temperature in a coastal city, from 6 °C in January rising to a peak of 23 °C in July and August, then falling to 7 °C in December."
+    },
+    {
+      "id": "pte-di-pie-energy",
+      "taskType": "pte_describe_image",
+      "title": "Electricity generation by source, 2025",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-pie-energy-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Gas is the largest source at 34 percent :: gas|34",
+              "Wind provides about a quarter :: wind|26|quarter",
+              "Nuclear and solar each provide over ten percent :: nuclear|solar",
+              "Coal is the smallest share at 5 percent :: coal|5|five|smallest"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Gas is the largest source at 34 percent; Wind provides about a quarter; Nuclear and solar each provide over ten percent; Coal is the smallest share at 5 percent.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "pie-energy.png",
+      "imageAlt": "A pie chart of electricity generation by source in 2025: gas 34%, wind 26%, nuclear 15%, solar 12%, hydro 8%, coal 5%."
+    },
+    {
+      "id": "pte-di-bar-reading",
+      "taskType": "pte_describe_image",
+      "title": "Hours spent reading per week, by age group",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-bar-reading-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Younger people read more on screens :: screen|younger|16",
+              "Older people read more in print :: print|older|65",
+              "Print reading rises with age :: rise|increase|age",
+              "Screen reading falls with age :: fall|decrease|less"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Younger people read more on screens; Older people read more in print; Print reading rises with age; Screen reading falls with age.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "bar-reading.png",
+      "imageAlt": "A grouped bar chart of hours spent reading per week by age group. Print reading rises with age from 1.5 to 5 hours; screen reading falls with age from 4 to 1.5 hours."
+    },
+    {
+      "id": "pte-di-table-cities",
+      "taskType": "pte_describe_image",
+      "title": "Four cities compared",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-table-cities-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Southbay has the largest population, 3.4 million :: Southbay|3.4|largest",
+              "Northport is the wettest with the fewest sunny days :: Northport|wettest|rain",
+              "Westfield is the driest and sunniest :: Westfield|driest|sunniest|260",
+              "Eastvale is the smallest city :: Eastvale|smallest|0.8"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Southbay has the largest population, 3.4 million; Northport is the wettest with the fewest sunny days; Westfield is the driest and sunniest; Eastvale is the smallest city.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "table-cities.png",
+      "imageAlt": "A table comparing four cities. Northport: 2.1 million people, 1,150 mm of rain, 120 sunny days. Eastvale: 0.8 million, 640 mm, 210 days. Southbay: 3.4 million, 900 mm, 180 days. Westfield: 1.2 million, 430 mm, 260 days."
+    },
+    {
+      "id": "pte-di-process-recycling",
+      "taskType": "pte_describe_image",
+      "title": "How paper is recycled",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-process-recycling-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "The process starts with collection :: collect|collection|first",
+              "Paper is sorted and turned into pulp :: sort|pulp",
+              "The pulp is cleaned and dried into rolls :: clean|dry|rolls",
+              "It ends as new products :: new products|finally|end"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: The process starts with collection; Paper is sorted and turned into pulp; The pulp is cleaned and dried into rolls; It ends as new products.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "process-recycling.png",
+      "imageAlt": "A process diagram of paper recycling in six steps: collection, sorting, pulping, cleaning, drying into rolls, and new products."
+    },
+    {
+      "id": "pte-di-line-internet",
+      "taskType": "pte_describe_image",
+      "title": "Share of households with internet access (%)",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-line-internet-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Access rose sharply in both areas :: rose|rise|increase|grew",
+              "Urban access was always higher :: urban|higher|always",
+              "Rural access rose from 10 to 92 percent :: rural|92|10",
+              "The gap between them narrowed :: gap|narrow|closer"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Access rose sharply in both areas; Urban access was always higher; Rural access rose from 10 to 92 percent; The gap between them narrowed.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "line-internet.png",
+      "imageAlt": "A line graph of households with internet access from 2000 to 2025. Urban access rises from 25% to 98%, rural from 10% to 92%; the gap narrows from 15 points to 6."
+    },
+    {
+      "id": "pte-di-pie-spending",
+      "taskType": "pte_describe_image",
+      "title": "How a student spends a monthly budget",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-pie-spending-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Rent is almost half of the budget :: rent|45|half",
+              "Food is the second largest at 22 percent :: food|22",
+              "Transport and leisure are 10 percent each :: transport|leisure|10",
+              "Books and other costs are the smallest :: books|other|smallest"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Rent is almost half of the budget; Food is the second largest at 22 percent; Transport and leisure are 10 percent each; Books and other costs are the smallest.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "pie-spending.png",
+      "imageAlt": "A pie chart of a student's monthly budget: rent 45%, food 22%, transport 10%, leisure 10%, books 8%, other 5%."
+    },
+    {
+      "id": "pte-di-bar-languages",
+      "taskType": "pte_describe_image",
+      "title": "Languages studied at a language school",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-bar-languages-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "English is by far the most popular with 420 students :: English|420|most",
+              "Spanish is second with 260 :: Spanish|260",
+              "French and Mandarin are in the middle :: French|Mandarin",
+              "German has the fewest students, 90 :: German|90|fewest"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: English is by far the most popular with 420 students; Spanish is second with 260; French and Mandarin are in the middle; German has the fewest students, 90.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "bar-languages.png",
+      "imageAlt": "A bar chart of the number of students studying each language at a school: English 420, Spanish 260, French 180, Mandarin 140, German 90."
+    },
+    {
+      "id": "pte-di-process-water",
+      "taskType": "pte_describe_image",
+      "title": "Treating drinking water",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-process-water-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Water is taken from a river :: river|intake",
+              "Large objects are screened and particles settle :: screen|settle",
+              "The water is filtered and disinfected :: filter|disinfect",
+              "It is stored and supplied to homes :: store|supply|homes"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Water is taken from a river; Large objects are screened and particles settle; The water is filtered and disinfected; It is stored and supplied to homes.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "process-water.png",
+      "imageAlt": "A process diagram of drinking water treatment: river intake, screening, settling tanks, filtration, disinfection, and storage and supply."
+    },
+    {
+      "id": "pte-di-groupbar-exercise",
+      "taskType": "pte_describe_image",
+      "title": "Weekly minutes of exercise, by gender",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-groupbar-exercise-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Exercise increased for both women and men :: increase|rose|both",
+              "Women's exercise rose sharply from 110 to 170 minutes :: women|170|110",
+              "Men's rose only slightly :: men|slightly|155",
+              "They were equal in 2020 and women did more by 2025 :: equal|2020|overtook|more"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Exercise increased for both women and men; Women's exercise rose sharply from 110 to 170 minutes; Men's rose only slightly; They were equal in 2020 and women did more by 2025.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "groupbar-exercise.png",
+      "imageAlt": "A grouped bar chart of weekly minutes of exercise from 2010 to 2025. Women rose from 110 to 170 minutes; men rose slowly from 140 to 155. They were equal at 150 in 2020."
+    },
+    {
+      "id": "pte-di-table-sales",
+      "taskType": "pte_describe_image",
+      "title": "Quarterly sales of three products (thousand units)",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-table-sales-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Tablet sales rose every quarter and peaked at 90 :: tablet|90",
+              "Laptop sales dipped and then recovered in the fourth quarter :: laptop|dip|recover|fell",
+              "Watch sales grew steadily from a low base :: watch|grew|41",
+              "All products sold most in the fourth quarter :: fourth|Q4|last quarter"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Tablet sales rose every quarter and peaked at 90; Laptop sales dipped and then recovered in the fourth quarter; Watch sales grew steadily from a low base; All products sold most in the fourth quarter.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "table-sales.png",
+      "imageAlt": "A table of quarterly sales in thousands of units. Tablets: 48, 52, 61, 90. Laptops: 70, 66, 63, 75. Watches: 15, 22, 30, 41."
+    },
+    {
+      "id": "pte-di-line-population",
+      "taskType": "pte_describe_image",
+      "title": "Population of two towns (thousands)",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-line-population-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Millbrook's population fell from 40,000 to 30,000 :: Millbrook|fell|decline|30",
+              "Riverton's grew from 20,000 to 52,000 :: Riverton|grew|52",
+              "Riverton overtook Millbrook around 2000 :: overtook|overtake|2000|1990s",
+              "The towns show opposite trends :: opposite|contrast|while|whereas"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Millbrook's population fell from 40,000 to 30,000; Riverton's grew from 20,000 to 52,000; Riverton overtook Millbrook around 2000; The towns show opposite trends.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "line-population.png",
+      "imageAlt": "A line graph of the population of two towns from 1980 to 2020. Millbrook falls from 40,000 to 30,000; Riverton grows from 20,000 to 52,000, overtaking Millbrook in the late 1990s."
+    },
+    {
+      "id": "pte-di-bar-water",
+      "taskType": "pte_describe_image",
+      "title": "Water used to produce 1 kg of food (litres)",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-bar-water-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Beef needs by far the most water :: beef|15|most",
+              "Cheese is second at 5,000 litres :: cheese|5,000|5000",
+              "Rice and bread need less :: rice|bread",
+              "Potatoes need the least, only 290 litres :: potato|290|least"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Beef needs by far the most water; Cheese is second at 5,000 litres; Rice and bread need less; Potatoes need the least, only 290 litres.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "bar-water.png",
+      "imageAlt": "A bar chart of the water used to produce one kilogram of food: beef 15,400 litres, cheese 5,000, rice 2,500, bread 1,600, potatoes 290."
+    },
+    {
+      "id": "pte-di-pie-waste",
+      "taskType": "pte_describe_image",
+      "title": "Household waste by type",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [],
+      "transcript": [
+        {
+          "text": "Describe the image in detail.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pte-di-pie-waste-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe the image in detail.",
+          "key": {
+            "correct": [
+              "Food is the largest type of waste at 30 percent :: food|30",
+              "Paper and plastic together are over 40 percent :: paper|plastic",
+              "Glass and metal are small shares :: glass|metal",
+              "Metal is the smallest at 6 percent :: metal|6|smallest"
+            ]
+          },
+          "explanation": "A good description names what the image shows, the main features and the most important details: Food is the largest type of waste at 30 percent; Paper and plastic together are over 40 percent; Glass and metal are small shares; Metal is the smallest at 6 percent.",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ],
+      "image": "pie-waste.png",
+      "imageAlt": "A pie chart of household waste by type: food 30%, paper 24%, plastic 18%, other 12%, glass 10%, metal 6%."
+    }
+  ],
+  "tests": []
+}

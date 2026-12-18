@@ -34,6 +34,13 @@ enum class ExerciseEngine {
 
     /** Select the words of the passage that answer the question (DET Highlight the Answer). The answer is the selected text. */
     HIGHLIGHT,
+
+    /**
+     * Tap any number of single words of the text in [ExerciseItem.prompt] (PTE Highlight Incorrect Words). The answer and the key are
+     * word positions, counted from 0 in the text's words ([app.examelon.shared.exercise.ExerciseAnswers.passageWords]); scored by
+     * [app.examelon.shared.scoring.SelectWordsScoring]: a point for each right word, minus one for each wrong one, never below 0.
+     */
+    SELECT_WORDS,
 }
 
 /** One question as the learner sees it before answering: no key and no explanation. */

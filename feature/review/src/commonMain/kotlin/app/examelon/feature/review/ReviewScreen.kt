@@ -103,9 +103,10 @@ private fun SpeakingCard(number: Int, s: SpeakingReview, earned: Double, onPlay:
         earned >= 0.5 -> "Almost"
         else -> "Not quite"
     }
+    if (s.kind != null && s.kind != "repeat") return SpokenAnswerCard(number, s, label, earned)
     ExCard(spacing = Space.s3) {
         Text(label, style = Examelon.type.label, color = if (s.recorded && earned >= 0.75) c.success else c.danger)
-        Text("$number. Say the sentence back", style = Examelon.type.heading3, color = c.ink)
+        Text("$number. ${s.title ?: "Say the sentence back"}", style = Examelon.type.heading3, color = c.ink)
         Text("The sentence", style = Examelon.type.label, color = c.inkMuted)
         Text(s.referenceText, style = Examelon.type.body, color = c.ink)
         s.audioUrl?.let { url -> QuietAction("Listen again", { onPlay(url) }) }
@@ -132,6 +133,42 @@ private fun SpeakingCard(number: Int, s: SpeakingReview, earned: Double, onPlay:
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Fluency", style = Examelon.type.bodyStrong, color = c.ink)
                 Text("${s.fluency} of 100", style = Examelon.type.body, color = c.ink)
+            }
+            s.notes.forEach { note ->
+                Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {
+                    Text("\u2022", style = Examelon.type.body, color = c.inkMuted)
+                    Text(note, Modifier.weight(1f), style = Examelon.type.body, color = c.ink)
+                }
+            }
+            Text("Estimates from what the recording shows, not an official score.", style = Examelon.type.caption, color = c.inkMuted)
+        } else {
+            Text("There was no recording for this question.", style = Examelon.type.body, color = c.inkMuted)
+        }
+    }
+}
+
+/** A spoken answer that is not a sentence said back: a question, a text read aloud, a picture or a recording. One score, its notes. */
+@Composable
+private fun SpokenAnswerCard(number: Int, s: SpeakingReview, label: String, earned: Double) {
+    val c = Examelon.colors
+    ExCard(spacing = Space.s3) {
+        Text(label, style = Examelon.type.label, color = if (s.recorded && earned >= 0.75) c.success else c.danger)
+        Text("$number. ${s.title ?: "Spoken answer"}", style = Examelon.type.heading3, color = c.ink)
+        if (s.referenceText.isNotBlank()) {
+            val about = when (s.kind) {
+                "listen" -> "What the recording said"
+                "photo" -> "The picture"
+                else -> "What you were given"
+            }
+            Text(about, style = Examelon.type.label, color = c.inkMuted)
+            Text(s.referenceText, style = Examelon.type.body, color = c.ink)
+        }
+        if (s.recorded) {
+            Text("What we heard", style = Examelon.type.label, color = c.inkMuted)
+            Text(s.transcript?.ifBlank { null } ?: "Nothing we could make out", style = Examelon.type.body, color = c.ink)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Score", style = Examelon.type.bodyStrong, color = c.ink)
+                Text("${s.score} of 100", style = Examelon.type.body, color = c.ink)
             }
             s.notes.forEach { note ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) {

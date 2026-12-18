@@ -5,14 +5,18 @@ import app.examelon.shared.api.ReviewQuestion
 import java.time.Instant
 import kotlinx.serialization.Serializable
 
-/** One scored item, kept as plain data until the test ends: the skill it counts for, its CEFR level and the points. */
+/**
+ * One scored item, kept as plain data until the test ends: the skill it counts for, its CEFR level and the points. An integrated
+ * question is kept twice, once per skill; the second copy is [extra], so the question is counted once in the totals.
+ */
 @Serializable
-class ScoredItem(val skill: String, val level: String, val earned: Double, val max: Double)
+class ScoredItem(val skill: String, val level: String, val earned: Double, val max: Double, val extra: Boolean = false)
 
 /**
  * One speaking question of a speaking section and its scored result once recorded: a clip to repeat (`repeat`), a published prompt
- * (`interview`, whatever its task) or a photo to describe (`photo`, [ref] is the picture's recording). [seconds] and [prepSeconds]
- * are the exam's times (0: the service's defaults); [task] is the speaking task the answer is scored as, when the exam names one.
+ * (`interview`, whatever its task), a photo to describe (`photo`, [ref] is the picture's recording) or a recording to answer (`listen`,
+ * [ref] is the recording: a lecture, a discussion, a spoken question). [seconds] and [prepSeconds] are the exam's times (0: the service's
+ * defaults); [task] is the speaking task the answer is scored as, when the exam names one; [type] is the exam task it was built for.
  */
 @Serializable
 class SpeakSlot(
@@ -23,8 +27,9 @@ class SpeakSlot(
     val seconds: Int = 0,
     val prepSeconds: Int = 0,
     val task: String? = null,
+    val type: String? = null,
 ) {
-    fun withResult(json: String) = SpeakSlot(kind, ref, level, json, seconds, prepSeconds, task)
+    fun withResult(json: String) = SpeakSlot(kind, ref, level, json, seconds, prepSeconds, task, type)
 }
 
 /** Everything the server remembers about one section of an open test. Never an answer: what was asked, and how it scored. */

@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 /** What the learner said in a speaking question, with how it was heard. Shown only in the review, after the test. */
 @Serializable
 data class SpeakingReview(
-    /** The sentence that was to be repeated. */
+    /** The sentence that was to be repeated, or what the answer was about (see [kind]). */
     val referenceText: String,
     /** What the speech recognizer heard. Null when the learner did not record. */
     val transcript: String? = null,
@@ -21,6 +21,14 @@ data class SpeakingReview(
     val fluency: Int = 0,
     /** What to improve, one short line each. */
     val notes: List<String> = emptyList(),
+    /**
+     * `repeat` (null in older reviews): a sentence said back, with [words], [pronunciation] and [fluency]. `interview` (a question or a
+     * text to read aloud, in [referenceText]), `photo` ([referenceText]: the picture in words) or `listen` ([referenceText]: what the
+     * recording said): one [score] and its [notes].
+     */
+    val kind: String? = null,
+    /** The exam's name for the task, such as "Read Aloud"; null: a sentence to say back. */
+    val title: String? = null,
 )
 
 /** One question of a finished test, as it was asked, what was answered and the right answer. */
