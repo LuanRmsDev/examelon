@@ -67,7 +67,12 @@ class ListeningAdmin(
     fun import(actor: String, ip: String?, bundleText: String, audio: Map<String, ByteArray>, status: String, images: Map<String, ByteArray> = emptyMap()): ListeningImportResult {
         if (status !in STATUSES) bad("status must be one of ${STATUSES.joinToString()}")
         val bundle = parseBundle(bundleText)
-        val problems = bundle.problems(built = true).toMutableList()
+        // A test may use recordings already on the server (a bundle of tests only needs no audio again).
+        val elsewhere = bundle.tests.flatMap { t -> t.parts.map { it.passageId } }.toSet() - bundle.passages.map { it.id }.toSet()
+        val found = if (elsewhere.isEmpty()) emptyList() else repository.passages(elsewhere).map { it.id }
+        val engines = repository.questionsOf(found).groupBy({ it.passageId }, { it.engine })
+        val onServer = found.associateWith { engines[it].orEmpty().toSet() }
+        val problems = bundle.problems(built = true, onServer = onServer).toMutableList()
         val files = mutableMapOf<String, Checked>()
         for (p in bundle.passages) {
             val name = p.audio
@@ -104,7 +109,9 @@ class ListeningAdmin(
             }
             bundle.storedPassages(status, imageKey = { newImages[it.id] }) { newKeys.getValue(it.id) }.forEach(repository::savePassage)
             bundle.storedQuestions().forEach(repository::saveQuestion)
-            bundle.storedTests(status).forEach(repository::saveTest)
+            // A test already on the server keeps its status (publishing is its own step), like recordings in the other imports.
+            bundle.storedTests(status).map { t -> repository.test(t.id)?.let { old -> StoredTest(t.id, t.exam, t.title, t.kind, t.timeLimitSec, t.formatVersion, t.parts, old.status) } ?: t }
+                .forEach(repository::saveTest)
         } catch (e: Exception) {
             uploaded.forEach { runCatching { store.delete(it) } }
             log.error("Could not import the listening bundle", e)

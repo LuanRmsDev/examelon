@@ -63,6 +63,10 @@ class ListeningBundleTest {
         assertTrue(problems.all { it.isNotEmpty() }, problems.toString())
         val inTest = bundle("[\"4\"]", 1, """[{"id":"t","exam":"pte_academic","title":"t","kind":"mini","parts":[{"passageId":"p","title":"x"}]}]""")
         assertTrue(ListeningBundle.parse(inTest).problems(built = false).any { "only for mock tests" in it })
+        // The same rule for a recording already on the server that a bundle of tests uses.
+        val testsOnly = ListeningBundle.parse("""{"passages":[],"tests":[{"id":"t","exam":"pte_academic","title":"T","kind":"mini","parts":[{"passageId":"p","title":"P"}]}]}""")
+        assertTrue(testsOnly.problems(built = true, onServer = mapOf("p" to setOf(ListeningEngine.SELECT_WORDS))).any { "only for mock tests" in it })
+        assertEquals(emptyList(), testsOnly.problems(built = true, onServer = mapOf("p" to setOf(ListeningEngine.MULTIPLE_CHOICE))))
     }
 
     @Test

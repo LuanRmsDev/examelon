@@ -2537,5 +2537,134 @@
    ]
   }
  ],
- "tests": []
+ "tests": [
+  {
+   "id": "cambridge-practice-short-extracts-01",
+   "exam": "cambridge_c1_advanced",
+   "title": "Short extracts, set 1",
+   "kind": "mini",
+   "timeLimitSec": 300,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l1-01",
+     "title": "Three short extracts: printing, a flat and a bike ride",
+     "instructions": "Listen to the extracts and answer the questions. You will hear each one twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-short-extracts-02",
+   "exam": "cambridge_c1_advanced",
+   "title": "Short extracts, set 2",
+   "kind": "mini",
+   "timeLimitSec": 300,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l1-02",
+     "title": "Three short extracts: a restaurant, a school trip and running",
+     "instructions": "Listen to the extracts and answer the questions. You will hear each one twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-complete-the-sentences-01",
+   "exam": "cambridge_c1_advanced",
+   "title": "Complete the sentences, set 1",
+   "kind": "mini",
+   "timeLimitSec": 420,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l2-01",
+     "title": "A talk about restoring a canal",
+     "instructions": "Listen and complete the sentences with a word or short phrase you hear. You will hear it twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-complete-the-sentences-02",
+   "exam": "cambridge_c1_advanced",
+   "title": "Complete the sentences, set 2",
+   "kind": "mini",
+   "timeLimitSec": 420,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l2-02",
+     "title": "A talk about running a market stall",
+     "instructions": "Listen and complete the sentences with a word or short phrase you hear. You will hear it twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-interview-01",
+   "exam": "cambridge_c1_advanced",
+   "title": "Interview, set 1",
+   "kind": "mini",
+   "timeLimitSec": 300,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l3-01",
+     "title": "An interview with a bee researcher",
+     "instructions": "Listen to the interview and choose the best answer. You will hear it twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-interview-02",
+   "exam": "cambridge_c1_advanced",
+   "title": "Interview, set 2",
+   "kind": "mini",
+   "timeLimitSec": 300,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l3-02",
+     "title": "An interview with a literary translator",
+     "instructions": "Listen to the interview and choose the best answer. You will hear it twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-match-the-speakers-01",
+   "exam": "cambridge_c1_advanced",
+   "title": "Match the speakers, set 1",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l4-01",
+     "title": "Five people talk about moving to a new place",
+     "instructions": "Listen to five speakers and match each one to what they say. You will hear them twice.",
+     "replayLimit": 2
+    }
+   ]
+  },
+  {
+   "id": "cambridge-practice-match-the-speakers-02",
+   "exam": "cambridge_c1_advanced",
+   "title": "Match the speakers, set 2",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "cam-l4-02",
+     "title": "Five people talk about a teacher who influenced them",
+     "instructions": "Listen to five speakers and match each one to what they say. You will hear them twice.",
+     "replayLimit": 2
+    }
+   ]
+  }
+ ]
 }

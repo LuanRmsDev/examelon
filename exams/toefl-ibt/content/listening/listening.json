@@ -3821,5 +3821,408 @@
       ]
     }
   ],
-  "tests": []
+  "tests": [
+    {
+      "id": "toefl-practice-choose-the-response-01",
+      "exam": "toefl_ibt",
+      "title": "Choose the response, set 1",
+      "kind": "mini",
+      "timeLimitSec": 540,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cr-01",
+          "title": "Response 1",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-02",
+          "title": "Response 2",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-03",
+          "title": "Response 3",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-04",
+          "title": "Response 4",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-05",
+          "title": "Response 5",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-choose-the-response-02",
+      "exam": "toefl_ibt",
+      "title": "Choose the response, set 2",
+      "kind": "mini",
+      "timeLimitSec": 540,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cr-06",
+          "title": "Response 1",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-07",
+          "title": "Response 2",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-08",
+          "title": "Response 3",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-09",
+          "title": "Response 4",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-10",
+          "title": "Response 5",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-choose-the-response-03",
+      "exam": "toefl_ibt",
+      "title": "Choose the response, set 3",
+      "kind": "mini",
+      "timeLimitSec": 540,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cr-11",
+          "title": "Response 1",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-12",
+          "title": "Response 2",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-13",
+          "title": "Response 3",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-14",
+          "title": "Response 4",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-15",
+          "title": "Response 5",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-choose-the-response-04",
+      "exam": "toefl_ibt",
+      "title": "Choose the response, set 4",
+      "kind": "mini",
+      "timeLimitSec": 540,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cr-16",
+          "title": "Response 1",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-17",
+          "title": "Response 2",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-18",
+          "title": "Response 3",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-19",
+          "title": "Response 4",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cr-20",
+          "title": "Response 5",
+          "instructions": "Listen and choose the best response.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-campus-conversations-01",
+      "exam": "toefl_ibt",
+      "title": "Campus conversations, set 1",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cv-01",
+          "title": "Conversation 1",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cv-02",
+          "title": "Conversation 2",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-campus-conversations-02",
+      "exam": "toefl_ibt",
+      "title": "Campus conversations, set 2",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cv-03",
+          "title": "Conversation 1",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cv-04",
+          "title": "Conversation 2",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-campus-conversations-03",
+      "exam": "toefl_ibt",
+      "title": "Campus conversations, set 3",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cv-05",
+          "title": "Conversation 1",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cv-06",
+          "title": "Conversation 2",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-campus-conversations-04",
+      "exam": "toefl_ibt",
+      "title": "Campus conversations, set 4",
+      "kind": "mini",
+      "timeLimitSec": 360,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-cv-07",
+          "title": "Conversation 1",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-cv-08",
+          "title": "Conversation 2",
+          "instructions": "Listen to the conversation and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-announcements-01",
+      "exam": "toefl_ibt",
+      "title": "Announcements, set 1",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-an-01",
+          "title": "Announcement 1",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-an-02",
+          "title": "Announcement 2",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-announcements-02",
+      "exam": "toefl_ibt",
+      "title": "Announcements, set 2",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-an-03",
+          "title": "Announcement 1",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-an-04",
+          "title": "Announcement 2",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-announcements-03",
+      "exam": "toefl_ibt",
+      "title": "Announcements, set 3",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-an-05",
+          "title": "Announcement 1",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-an-06",
+          "title": "Announcement 2",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-announcements-04",
+      "exam": "toefl_ibt",
+      "title": "Announcements, set 4",
+      "kind": "mini",
+      "timeLimitSec": 300,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-an-07",
+          "title": "Announcement 1",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-an-08",
+          "title": "Announcement 2",
+          "instructions": "Listen to the announcement and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-academic-talks-01",
+      "exam": "toefl_ibt",
+      "title": "Academic talks, set 1",
+      "kind": "mini",
+      "timeLimitSec": 480,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-tk-01",
+          "title": "Talk 1",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-tk-02",
+          "title": "Talk 2",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-academic-talks-02",
+      "exam": "toefl_ibt",
+      "title": "Academic talks, set 2",
+      "kind": "mini",
+      "timeLimitSec": 480,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-tk-03",
+          "title": "Talk 1",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-tk-04",
+          "title": "Talk 2",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "toefl-practice-academic-talks-03",
+      "exam": "toefl_ibt",
+      "title": "Academic talks, set 3",
+      "kind": "mini",
+      "timeLimitSec": 480,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "toefl-tk-05",
+          "title": "Talk 1",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "toefl-tk-06",
+          "title": "Talk 2",
+          "instructions": "Listen to the talk and answer the questions.",
+          "replayLimit": 1
+        }
+      ]
+    }
+  ]
 }

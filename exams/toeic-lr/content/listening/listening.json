@@ -6661,5 +6661,628 @@
    ]
   }
  ],
- "tests": []
+ "tests": [
+  {
+   "id": "toeic-practice-question-and-response-01",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 1",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-01",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-02",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-03",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-04",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-05",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-02",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 2",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-06",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-07",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-08",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-09",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-10",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-03",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 3",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-11",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-12",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-13",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-14",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-15",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-04",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 4",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-16",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-17",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-18",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-19",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-20",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-05",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 5",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-21",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-22",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-23",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-24",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-25",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-06",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 6",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-26",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-27",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-28",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-29",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-30",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-07",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 7",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-31",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-32",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-33",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-34",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-35",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-question-and-response-08",
+   "exam": "toeic_lr",
+   "title": "Question and response, set 8",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-qr-36",
+     "title": "Question 1",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-37",
+     "title": "Question 2",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-38",
+     "title": "Question 3",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-39",
+     "title": "Question 4",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-qr-40",
+     "title": "Question 5",
+     "instructions": "Listen to the question or statement and choose the best response. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-01",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 1",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-01",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-02",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-03",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-02",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 2",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-04",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-05",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-06",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-03",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 3",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-07",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-08",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-09",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-04",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 4",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-10",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-11",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-12",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-05",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 5",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-13",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-14",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-15",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-workplace-conversations-06",
+   "exam": "toeic_lr",
+   "title": "Workplace conversations, set 6",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-cv-16",
+     "title": "Conversation 1",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-17",
+     "title": "Conversation 2",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-cv-18",
+     "title": "Conversation 3",
+     "instructions": "Listen to the conversation and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-short-talks-01",
+   "exam": "toeic_lr",
+   "title": "Short talks, set 1",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-tk-01",
+     "title": "Talk 1",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-02",
+     "title": "Talk 2",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-03",
+     "title": "Talk 3",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-short-talks-02",
+   "exam": "toeic_lr",
+   "title": "Short talks, set 2",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-tk-04",
+     "title": "Talk 1",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-05",
+     "title": "Talk 2",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-06",
+     "title": "Talk 3",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-short-talks-03",
+   "exam": "toeic_lr",
+   "title": "Short talks, set 3",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-tk-07",
+     "title": "Talk 1",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-08",
+     "title": "Talk 2",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-09",
+     "title": "Talk 3",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-short-talks-04",
+   "exam": "toeic_lr",
+   "title": "Short talks, set 4",
+   "kind": "mini",
+   "timeLimitSec": 540,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-tk-10",
+     "title": "Talk 1",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-11",
+     "title": "Talk 2",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-12",
+     "title": "Talk 3",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "toeic-practice-short-talks-05",
+   "exam": "toeic_lr",
+   "title": "Short talks, set 5",
+   "kind": "mini",
+   "timeLimitSec": 360,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "toeic-tk-13",
+     "title": "Talk 1",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    },
+    {
+     "passageId": "toeic-tk-14",
+     "title": "Talk 2",
+     "instructions": "Listen to the talk and answer the questions. You will hear it once.",
+     "replayLimit": 1
+    }
+   ]
+  }
+ ]
 }

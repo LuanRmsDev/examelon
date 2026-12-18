@@ -545,6 +545,8 @@ paths:
       description: |
         The same content `:server:loadListening` reads: `listening.json` (recordings with their questions, and tests) plus the audio files it names.
         See `tools/listening/README.md` for how the folder is made.
+        A test may use recordings already on the server: a bundle of tests only (`"passages": []`) needs no audio.
+        New items start with the chosen status; a test already on the server keeps its own.
 
         The whole import is checked first and **nothing is stored if anything is wrong**: every recording needs its audio, transcript, timings, and every
         question a key, an explanation and an evidence span. Audio is `.mp3` (its real length is checked) or `.m4a`, up to 8 MB each, at most 40 files and 50 MB in all.

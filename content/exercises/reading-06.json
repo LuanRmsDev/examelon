@@ -3610,7 +3610,7 @@
   {
    "id": "read-cloze-office-email",
    "skill": "reading",
-   "title": "Office email (TOEIC style)",
+   "title": "Office email",
    "topic": "text_completion",
    "level": "B1",
    "exams": [

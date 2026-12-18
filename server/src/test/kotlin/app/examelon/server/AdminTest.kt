@@ -733,6 +733,27 @@ class AdminTest {
     }
 
     @Test
+    fun aBundleOfTestsOnlyUsesRecordingsOnTheServerAndATestKeepsItsStatus() = testApplication {
+        val w = world(); start(w)
+        val c = browser(); c.signInAsAdmin(w)
+        assertEquals(HttpStatusCode.Created, c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1))).status)
+        c.setStatus("passages", "p1", "published"); c.setStatus("tests", "t1", "published")
+        fun test(id: String, title: String, passage: String = "p1") =
+            """{"id":"$id","exam":"pte_academic","title":"$title","kind":"mini","parts":[{"passageId":"$passage","title":"Part 1"}]}"""
+
+        val res = c.importBundle("""{"passages":[],"tests":[${test("t1", "Renamed")},${test("t2", "New")}]}""", emptyMap())
+        assertEquals(HttpStatusCode.Created, res.status, res.bodyAsText())
+        assertEquals("Renamed", w.listening.test("t1")!!.title)
+        assertEquals("published", w.listening.test("t1")!!.status, "importing again keeps a test's status")
+        assertEquals("draft", w.listening.test("t2")!!.status, "a new test starts as a draft")
+
+        val unknown = c.importBundle("""{"passages":[],"tests":[${test("t3", "Lost", "nope")}]}""", emptyMap())
+        assertEquals(HttpStatusCode.BadRequest, unknown.status)
+        assertTrue(unknown.bodyAsText().contains("unknown passage nope"))
+        assertNull(w.listening.test("t3"))
+    }
+
+    @Test
     fun anImportedBundleStaysHiddenUntilItIsPublished() = testApplication {
         val w = world(); start(w)
         val c = browser(); c.signInAsAdmin(w)

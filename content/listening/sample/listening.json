@@ -154,13 +154,13 @@
   "tests": [
     {
       "id": "ielts-listening-sample-1", "exam": "ielts_academic", "kind": "mini", "timeLimitSec": 420,
-      "title": "IELTS Listening, sample part 1: a conversation",
+      "title": "Everyday conversation, sample",
       "formatVersion": "2026-11",
       "parts": [{"passageId": "ls-ielts-accommodation", "title": "Part 1", "instructions": "You will hear a conversation once. Answer the questions as you listen.", "replayLimit": 1}]
     },
     {
       "id": "toeic-listening-sample-1", "exam": "toeic_lr", "kind": "mini", "timeLimitSec": 300,
-      "title": "TOEIC Listening, sample: responses and a conversation",
+      "title": "Responses and a conversation, sample",
       "formatVersion": "2026-11",
       "parts": [
         {"passageId": "ls-toeic-qr-1", "title": "Question and response", "instructions": "Choose the best response to the question. You will hear it once.", "replayLimit": 1},

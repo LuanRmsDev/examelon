@@ -4650,5 +4650,490 @@
       ]
     }
   ],
-  "tests": []
+  "tests": [
+    {
+      "id": "pte-practice-choose-all-that-apply-01",
+      "exam": "pte_academic",
+      "title": "Choose all that apply, set 1",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-mcmal-01-urban-beekeeping",
+          "title": "Recording 1",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-02-learning-from-failure",
+          "title": "Recording 2",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-03-sleep-and-memory-consolidation",
+          "title": "Recording 3",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-04-a-new-cycling-scheme",
+          "title": "Recording 4",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-choose-all-that-apply-02",
+      "exam": "pte_academic",
+      "title": "Choose all that apply, set 2",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-mcmal-05-why-some-songs-get-stuck-in-our-heads",
+          "title": "Recording 1",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-06-the-history-of-timekeeping",
+          "title": "Recording 2",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-07-volunteer-tourism",
+          "title": "Recording 3",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcmal-08-starting-a-vegetable-garden",
+          "title": "Recording 4",
+          "instructions": "Listen and choose every answer that is right.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-fill-in-the-gaps-01",
+      "exam": "pte_academic",
+      "title": "Fill in the gaps, set 1",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-fibl-01-the-library-tour",
+          "title": "Recording 1",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-02-climate-and-crops",
+          "title": "Recording 2",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-03-the-placebo-effect",
+          "title": "Recording 3",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-04-behavioural-economics",
+          "title": "Recording 4",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-fill-in-the-gaps-02",
+      "exam": "pte_academic",
+      "title": "Fill in the gaps, set 2",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-fibl-05-sports-centre-information",
+          "title": "Recording 1",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-06-plastic-bags",
+          "title": "Recording 2",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-07-coffee-and-health",
+          "title": "Recording 3",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-fibl-08-archaeology-and-technology",
+          "title": "Recording 4",
+          "instructions": "Type the missing words in the transcript as you listen.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-choose-the-right-summary-01",
+      "exam": "pte_academic",
+      "title": "Choose the right summary, set 1",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-hcs-01-morning-light",
+          "title": "Recording 1",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-02-the-rise-of-e-books",
+          "title": "Recording 2",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-03-urban-trees",
+          "title": "Recording 3",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-04-language-and-thought",
+          "title": "Recording 4",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-choose-the-right-summary-02",
+      "exam": "pte_academic",
+      "title": "Choose the right summary, set 2",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-hcs-05-food-waste-at-home",
+          "title": "Recording 1",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-06-open-plan-offices",
+          "title": "Recording 2",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-07-moral-hazard",
+          "title": "Recording 3",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-hcs-08-learning-vocabulary",
+          "title": "Recording 4",
+          "instructions": "Listen and choose the summary that matches the recording.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-choose-one-answer-01",
+      "exam": "pte_academic",
+      "title": "Choose one answer, set 1",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-mcsal-01-bus-timetable-change",
+          "title": "Recording 1",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-02-why-octopuses-are-clever",
+          "title": "Recording 2",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-03-studying-abroad",
+          "title": "Recording 3",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-04-the-mpemba-effect",
+          "title": "Recording 4",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-choose-one-answer-02",
+      "exam": "pte_academic",
+      "title": "Choose one answer, set 2",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-mcsal-05-museum-opening-hours",
+          "title": "Recording 1",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-06-reading-in-a-second-language",
+          "title": "Recording 2",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-07-electric-cars-and-the-grid",
+          "title": "Recording 3",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-mcsal-08-groupthink",
+          "title": "Recording 4",
+          "instructions": "Listen and choose the best answer.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-missing-last-word-01",
+      "exam": "pte_academic",
+      "title": "Missing last word, set 1",
+      "kind": "mini",
+      "timeLimitSec": 540,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-smw-01-saving-energy-at-home",
+          "title": "Recording 1",
+          "instructions": "The end of the recording is replaced by a beep. Choose the word or words that should come next.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-smw-02-the-benefits-of-bilingualism",
+          "title": "Recording 2",
+          "instructions": "The end of the recording is replaced by a beep. Choose the word or words that should come next.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-smw-03-fresh-water",
+          "title": "Recording 3",
+          "instructions": "The end of the recording is replaced by a beep. Choose the word or words that should come next.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-smw-04-scientific-consensus",
+          "title": "Recording 4",
+          "instructions": "The end of the recording is replaced by a beep. Choose the word or words that should come next.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-smw-05-a-rainy-weekend",
+          "title": "Recording 5",
+          "instructions": "The end of the recording is replaced by a beep. Choose the word or words that should come next.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-short-questions-01",
+      "exam": "pte_academic",
+      "title": "Short questions, set 1",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-asq-01-short-time-001",
+          "title": "Question 1",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-02-short-animals-008",
+          "title": "Question 2",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-03-short-body-006",
+          "title": "Question 3",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-04-short-geography-009",
+          "title": "Question 4",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-05-short-transport-004",
+          "title": "Question 5",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-06-short-language-001",
+          "title": "Question 6",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-short-questions-02",
+      "exam": "pte_academic",
+      "title": "Short questions, set 2",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-asq-07-short-time-015",
+          "title": "Question 1",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-08-short-animals-021",
+          "title": "Question 2",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-09-short-body-015",
+          "title": "Question 3",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-10-short-geography-012",
+          "title": "Question 4",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-11-short-school-014",
+          "title": "Question 5",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-12-short-colours-009",
+          "title": "Question 6",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-short-questions-03",
+      "exam": "pte_academic",
+      "title": "Short questions, set 3",
+      "kind": "mini",
+      "timeLimitSec": 600,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-asq-13-short-language-013",
+          "title": "Question 1",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-14-short-science-002",
+          "title": "Question 2",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-15-short-nature-017",
+          "title": "Question 3",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-16-short-geography-022",
+          "title": "Question 4",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-17-short-transport-014",
+          "title": "Question 5",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-18-short-language-017",
+          "title": "Question 6",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "pte-practice-short-questions-04",
+      "exam": "pte_academic",
+      "title": "Short questions, set 4",
+      "kind": "mini",
+      "timeLimitSec": 420,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "pte-asq-19-short-daily-021",
+          "title": "Question 1",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-20-short-science-013",
+          "title": "Question 2",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-21-short-science-015",
+          "title": "Question 3",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "pte-asq-22-short-work-012",
+          "title": "Question 4",
+          "instructions": "Listen to the question and type a word or a few words to answer it.",
+          "replayLimit": 1
+        }
+      ]
+    }
+  ]
 }
