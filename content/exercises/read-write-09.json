@@ -70,7 +70,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -179,7 +178,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -239,8 +237,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Mr Evans, I am writing about the heating in my flat, which has not worked since Monday. It is very cold, especially in the evenings, and I have a small baby. I called your office twice, but nobody answered. Could you please arrange for someone to come and repair it as soon as possible? I am at home all day, so any time is fine. Thank you for your help. Kind regards, Marta Lopes",
@@ -352,7 +349,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -400,7 +396,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -452,7 +447,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -514,7 +508,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -565,7 +558,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -616,7 +608,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -730,7 +721,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -778,7 +768,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -832,7 +821,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1008,7 +996,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1067,7 +1054,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1189,8 +1175,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Giving children smartphones is attracting more and more attention. Phones keep children safe, help them learn and let parents stay in contact. Many people add that the effects can already be seen in everyday life. Others are less sure. Phones distract children, harm sleep and expose them to unsuitable content. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -1244,7 +1229,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1303,8 +1287,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about a four-day working week. According to the researchers, shorter weeks reduce stress and can raise productivity. However, a large minority disagreed. They argued that some jobs cannot be shortened, and customers may be served less well. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1355,7 +1338,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1409,7 +1391,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1534,7 +1515,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1637,7 +1617,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1752,7 +1731,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1924,7 +1902,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1975,7 +1952,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2034,7 +2010,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2140,7 +2115,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2251,7 +2225,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2363,7 +2336,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2480,7 +2452,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2537,7 +2508,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2596,7 +2566,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2710,8 +2679,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about teaching mental health at school. According to the researchers, young people learn to recognise stress and ask for help. However, a large minority disagreed. They argued that lessons are already full, and parents and doctors are better placed to help. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -2765,7 +2733,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2813,7 +2780,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2920,7 +2886,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2977,8 +2942,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "By the time they reached the ridge, the wind had risen to a pitch that made conversation impossible, and Marek, who had insisted on the route against the guide's advice, stared at the summit with an expression that was difficult to read. Was it determination or the first flicker of doubt? Ines, walking behind, decided not to ask. She had known him long enough to understand that questions merely hardened his resolve, whereas silence, in her experience, occasionally gave him room to change his mind. Ahead, the cloud began to close around the final slope.",
@@ -3032,8 +2996,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about protecting endangered species. According to the researchers, species once lost cannot return, and nature supports human life. However, a large minority disagreed. They argued that poor countries need roads, farms and jobs, which sometimes conflict with wildlife. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -3084,7 +3047,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3141,8 +3103,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Councillor Reed, I am writing on behalf of residents of Elm Road to express our concern about the speed of traffic on our street. Despite the thirty-kilometre limit, vehicles regularly travel much faster, and last month a child was nearly hit near the school entrance. We would like the council to consider installing speed bumps or a pedestrian crossing. A petition signed by ninety-four residents is enclosed. We would appreciate a reply within three weeks and would be glad to meet you to discuss the matter.",
@@ -3314,7 +3275,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3485,7 +3445,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3544,7 +3503,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3595,8 +3553,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Living with noise is attracting more and more attention. Noise causes stress and poor sleep and can harm hearing. Many people add that the effects can already be seen in everyday life. Others are less sure. People get used to noise, and cities will always be noisy. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -3647,7 +3604,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3704,8 +3660,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Noise is one of the most common but least discussed urban problems. Long exposure to traffic noise has been linked to sleep disturbance, high blood pressure and difficulty concentrating, particularly among children at school. Quiet streets, by contrast, tend to have higher property prices. Cities have begun to respond with lower speed limits, quieter road surfaces and tree barriers that absorb sound. But the simplest remedy may be the most effective: fewer cars. Cities that restricted traffic in their centres reported noise reductions of up to ten decibels.",
@@ -3814,8 +3769,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Early retirement is attracting more and more attention. Early retirement gives people more years to enjoy hobbies and family and opens jobs for the young. Many people add that the effects can already be seen in everyday life. Others are less sure. Societies need experienced workers, and pensions would become too expensive. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -3866,7 +3820,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4097,7 +4050,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4159,8 +4111,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "To rent a car from Swift Rentals, drivers must be at least twenty-three years old and have held a full licence for two years. A deposit of 300 euros is taken on a credit card and returned when the car comes back undamaged. The car must be returned with a full tank, or a refuelling charge will apply. Unlimited mileage is included on rentals of three days or more; shorter rentals are limited to 100 kilometres a day. Additional drivers can be added for ten euros a day.",
@@ -4211,7 +4162,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4268,7 +4218,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4319,7 +4268,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4428,7 +4376,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4487,7 +4434,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4543,7 +4489,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4598,7 +4543,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4654,7 +4598,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4708,7 +4651,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4762,7 +4704,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4819,7 +4760,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4980,7 +4920,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -5039,7 +4978,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5094,7 +5032,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5153,8 +5090,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about providing free water. According to the researchers, water is a basic human right and should not depend on income. However, a large minority disagreed. They argued that free water would be wasted, and treatment and pipes cost money. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -5206,8 +5142,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Mr Hall, I hope you don't mind me writing. I am your neighbour in flat 6, and I wanted to mention that the music from your flat has been quite loud in the evenings recently, sometimes until after midnight. I have an early start for work, and it is difficult for me to sleep. I am sure you do not realise how much sound travels through the floor. Would it be possible to turn it down after ten o'clock? Thank you very much for understanding. Best wishes, Laura",
@@ -5316,7 +5251,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -5378,7 +5312,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5429,8 +5362,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Scientists have long known that sleep is essential, but they have only recently begun to understand why. During sleep, the brain moves information from short-term to long-term memory and clears away waste products that build up during the day. People who sleep fewer than six hours a night perform worse on tests of attention and memory, and they are more likely to develop health problems. Teenagers need more sleep than adults, yet many go to bed late because their body clocks shift during adolescence. Some schools have responded by starting lessons later, and early results suggest that students' grades improve.",
@@ -5540,8 +5472,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Join us for a free summer concert in Riverside Park on Saturday 14 July from 5 p.m. Three local bands will play, and there will be food stalls and games for children. Bring a blanket or a chair. In case of rain, the concert will move to the Town Hall, where space is limited, so please arrive early. Donations will go to the local youth centre.",

@@ -9,7 +9,6 @@
 | **Calibration** | Adjusting AI scores and scale mappings using human-rated and official results |
 | **CEFR** | Common European Framework of Reference for Languages (A1–C2). Examelon's internal common scale. Not an exam. |
 | **CMS** | The admin area where content is created, reviewed and published |
-| **DET** | Duolingo English Test |
 | **Current level** | The user's estimated CEFR level, overall and for each skill, shown on the Progress tab with a status: Not assessed, Provisional, Established or Needs update |
 | **Established level** | A skill level backed by the minimum evidence defined in 05 |
 | **Diagnostic** | The optional initial adaptive test that estimates the level per skill |

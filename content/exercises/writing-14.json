@@ -64,7 +64,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -335,8 +334,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -388,7 +386,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -500,7 +497,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -712,7 +708,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -825,8 +820,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -935,7 +929,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1045,7 +1038,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1088,7 +1080,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1371,8 +1362,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether everyone in the world should learn English. Please post your view and explain it with a reason or an example.\n\nAnna: A shared language helps trade, science and travel.\n\nBen: Local languages and cultures may disappear.",
@@ -1535,7 +1525,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1644,8 +1633,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether schools should teach students how to look after their mental health. Please post your view and explain it with a reason or an example.\n\nAnna: Young people learn to recognise stress and ask for help.\n\nBen: Lessons are already full, and parents and doctors are better placed to help.",
@@ -1699,7 +1687,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1752,7 +1739,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1795,7 +1781,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1907,8 +1892,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2019,8 +2003,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2133,7 +2116,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2407,8 +2389,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2516,8 +2497,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2569,7 +2549,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2621,8 +2600,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether professional athletes are paid too much. Please post your view and explain it with a reason or an example.\n\nAnna: Athletes train for years and earn money because millions of people pay to watch them.\n\nBen: Nurses and teachers do more useful work and earn far less.",
@@ -2677,7 +2655,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2777,7 +2754,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2891,8 +2867,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3001,7 +2976,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3110,7 +3084,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -3501,8 +3474,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether teachers should give much less homework to children. Please post your view and explain it with a reason or an example.\n\nAnna: Homework helps pupils practise and learn to work alone.\n\nBen: Too much homework leaves children no time to rest, play or spend with their family.",
@@ -3617,8 +3589,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3673,8 +3644,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,

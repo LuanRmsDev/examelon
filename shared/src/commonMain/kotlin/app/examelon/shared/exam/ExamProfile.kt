@@ -87,7 +87,7 @@ data class ExamTask(
     val label: String,
     val items: Int,
     val levels: List<String>,
-    /** Seconds for each question, on top of the section's clock; when it runs out the app moves on (DET Read and Select: 5). 0: none. */
+    /** Seconds for each question, on top of the section's clock; when it runs out the app moves on (real-or-fake words: 5). 0: none. */
     val itemSeconds: Int = 0,
     /** Seconds for each block of this task (one passage with its questions, one listening scenario). 0: none. */
     val partSeconds: Int = 0,
@@ -96,11 +96,11 @@ data class ExamTask(
      * task plays no audio at all (a photo task whose content happens to be a recording); [UNLIMITED_PLAYS] means as often as wanted.
      */
     val audioPlays: Int? = null,
-    /** The skill a written answer in this task counts toward when it is not the section's (DET Summarize the Conversation: writing). */
+    /** The skill a written answer in this task counts toward when it is not the section's (a summary of a conversation: writing). */
     val writtenSkill: String? = null,
     /**
      * Each choice is marked as soon as it is made, and the right answer is shown before the next question, as in a conversation
-     * (DET Listen and Respond). A choice question of such a task plays its recording once, whatever [audioPlays] says.
+     * (choosing the reply in a conversation). A choice question of such a task plays its recording once, whatever [audioPlays] says.
      */
     val feedback: Boolean = false,
     /** Each question of a recording plays only its own stretch of it (the question's evidence span): one line of a conversation. */

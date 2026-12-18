@@ -39,7 +39,6 @@ Two tracks, one engine:
 | Cambridge C1 Advanced | 4 parts, 30 q, ~40 min | **twice** | `multiple_choice`, `fill_blanks`, `matching` | 2 |
 | TOEFL iBT (2026) | Choose a Response, Conversation, Announcement, Academic Talk; ~47 items, two-stage adaptive | once | `multiple_choice`; adaptivity later | 2 |
 | PTE Academic | Dictation, Select Missing Word, Highlight Incorrect Words, MCQ, Fill in the Blanks, Highlight Correct Summary | mostly once **(verify)** | `dictation`, `highlight`, `fill_blanks` | 3 |
-| Duolingo English Test | Listen and Type (3 plays); Interactive Listening later | up to 3 | `dictation` | 3 |
 | SVAR | Listening comprehension (workplace conversation + MCQ), spoken error identification | once | `multiple_choice`, audio options | 3 |
 | Cambridge B2 First, C2 Proficiency | Same family as C1 | twice | reuse C1 | **Verify format first**, then clone C1 |
 
@@ -124,7 +123,7 @@ Each phase is one or more PRs, shippable on its own.
 | **2. Test runner + first content** | Runner and review screens, replay/speed rules, 1 mini test per wave-1 exam as a vertical slice, then Listening tile opens the hub. Admin: create/review passages and questions | ~1.5 weeks |
 | **3. Content pipeline + wave 1/2 tests** | TTS script in `tools/listening/`, review workflow in the dashboard, full IELTS and TOEIC tests, then C1 and TOEFL | content-bound, ongoing |
 | **4. Watch & Learn** | Licence ledger and ingest script, `VideoPlayer` on 3 platforms, captions overlay, comprehension + dictation tasks, 15–20 verified launch clips | ~2–3 weeks |
-| **5. Wave 3 + integration** | PTE, DET, SVAR task types; feed attempts into the skill level (PRG-12) and recommendations by target exam | ~1 week |
+| **5. Wave 3 + integration** | PTE, SVAR task types; feed attempts into the skill level (PRG-12) and recommendations by target exam | ~1 week |
 
 Phase 3's content work runs in parallel with Phase 4's engineering.
 

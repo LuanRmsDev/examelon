@@ -28,7 +28,7 @@ Consequence: the "improved model answer" and the grammar/coherence feedback (SPK
 
 ## 1. Product fit
 
-- Skill-first: opened from Practice → Speaking. Exams served: Read aloud (PTE, SVAR), Speak on a topic (IELTS, DET, SVAR), tagged on each prompt, not split per exam.
+- Skill-first: opened from Practice → Speaking. Exams served: Read aloud (PTE, SVAR), Speak on a topic (IELTS, SVAR), tagged on each prompt, not split per exam.
 - Scores are shown as **estimates** with the criteria that were measured. No exam-scale band (SPK-12 is P3).
 - Content is original (written by us, kept in `content/speaking/`). No model-audio voice is shipped; if a TTS voice is added later it must be licence-checked (the macOS voices are development only).
 - Recordings are personal data: held in memory only for the request, never written to disk beyond Whisper's temp file (deleted in `finally`, as today), never logged.
@@ -126,11 +126,11 @@ Added after the first slice, on the same tables, gate, import and dashboard. Cho
 
 | Task | Wire name | Resembles | Scoring |
 | --- | --- | --- | --- |
-| Read aloud | `read_aloud` | PTE, Duolingo, SVAR | word match against the text, plus fluency |
-| Speak on a topic | `speak_topic` | IELTS, TOEFL, Duolingo, SVAR | fluency, vocabulary, amount |
+| Read aloud | `read_aloud` | PTE, SVAR | word match against the text, plus fluency |
+| Speak on a topic | `speak_topic` | IELTS, TOEFL, SVAR | fluency, vocabulary, amount |
 | Interview question | `interview` | IELTS part 1, TOEFL interview, Cambridge | as a topic, short answer time, no preparation |
 | Cue card | `cue_card` | IELTS part 2, Cambridge long turn | as a topic, 1 minute to prepare, up to 2 to speak |
-| Situation | `situation` | TOEIC Speaking, Cambridge, Duolingo | as a topic |
+| Situation | `situation` | TOEIC Speaking, Cambridge | as a topic |
 | Short answer | `short_answer` | PTE, SVAR | right or wrong against accepted answers |
 | Opposites | `opposite` | SVAR | right or wrong against accepted answers |
 | Sentence build | `sentence_build` | SVAR | word match against the model sentence, plus fluency |
@@ -138,6 +138,6 @@ Added after the first slice, on the same tables, gate, import and dashboard. Cho
 
 - **Answer key.** A new `answers` column (migration V10) holds the accepted answers, the model sentence or the key ideas (`what it says :: keyword|another`). It never reaches a learner before they answer; the feedback then carries `correct` and `answerKey`.
 - **Gate.** `SpeakingContent.RULES` gives each task its word range, answer count and times. A sentence build must use exactly the words of its parts.
-- **Not built: describe an image** (PTE, Duolingo, Cambridge). It needs licensed images and somewhere to host them. Listen-and-repeat already exists as its own feature.
+- **Not built: describe an image** (PTE, Cambridge). It needs licensed images and somewhere to host them. Listen-and-repeat already exists as its own feature.
 - **Old apps.** A history that holds a new task type cannot be read by an app that does not know it yet (the enum is closed). Web users get the new version on the next load.
 - **Content.** About 940 prompts for the new types, original, B1 to C1 mostly (the quick drills include A2). More batches follow the same files.

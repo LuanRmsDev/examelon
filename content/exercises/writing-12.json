@@ -7,8 +7,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether cash will disappear completely within twenty years. Please post your view and explain it with a reason or an example.\n\nAnna: Cards and apps are fast, hygienic and easy to track.\n\nBen: Cash is private and works for people without banks or in a power cut.",
@@ -180,8 +179,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -290,7 +288,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -460,8 +457,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -572,8 +568,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether animal testing for medicine should be forbidden. Please post your view and explain it with a reason or an example.\n\nAnna: Animal tests have helped develop vaccines and treatments that save human lives.\n\nBen: Animals suffer, and modern methods such as computer models can often replace them.",
@@ -686,8 +681,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -792,7 +786,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -844,7 +837,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -954,7 +946,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1006,8 +997,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether single-use plastic should be banned completely. Please post your view and explain it with a reason or an example.\n\nAnna: A ban would protect wildlife and push companies to find better materials.\n\nBen: Plastic is cheap and useful in medicine and food safety, so a total ban may be unrealistic.",
@@ -1062,7 +1052,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1167,8 +1156,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether advertising directed at children should be banned. Please post your view and explain it with a reason or an example.\n\nAnna: Children are easily influenced and can be harmed by adverts for sweets and expensive toys.\n\nBen: Advertising pays for children's television and parents decide what to buy.",
@@ -1223,8 +1211,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1558,8 +1545,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether working in a team produces better results than working alone. Please post your view and explain it with a reason or an example.\n\nAnna: Teams share ideas and skills and solve problems faster.\n\nBen: Some people work better alone, and teams can waste time on arguments.",
@@ -1613,8 +1599,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether the minimum age for driving should be raised to twenty-one. Please post your view and explain it with a reason or an example.\n\nAnna: Young drivers have more accidents and take more risks.\n\nBen: Many young people need cars for work, and training is better than age limits.",
@@ -1886,7 +1871,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1930,7 +1914,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1974,7 +1957,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2020,8 +2002,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2073,8 +2054,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether water should be free for everyone. Please post your view and explain it with a reason or an example.\n\nAnna: Water is a basic human right and should not depend on income.\n\nBen: Free water would be wasted, and treatment and pipes cost money.",
@@ -2129,7 +2109,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2342,8 +2321,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2563,8 +2541,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether all young people should take a year off between school and university. Please post your view and explain it with a reason or an example.\n\nAnna: A gap year lets young people travel, work and mature before they study.\n\nBen: It costs money and some students lose the habit of study and never return.",
@@ -2618,7 +2595,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -2785,7 +2761,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2840,8 +2815,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3008,7 +2982,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3061,7 +3034,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3502,7 +3474,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3659,7 +3630,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3702,7 +3672,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -3754,8 +3723,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether genetically modified food should be sold freely. Please post your view and explain it with a reason or an example.\n\nAnna: Modified crops give bigger harvests and can resist disease and drought.\n\nBen: Long-term effects on health and nature are unknown.",

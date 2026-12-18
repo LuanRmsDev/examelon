@@ -198,7 +198,7 @@ class MockTestService(
     }
 
     /**
-     * Marks one choice of a block that is marked as it goes (DET Listen and Respond): the learner hears whether it was right and which
+     * Marks one choice of a block that is marked as it goes (choosing replies in a conversation): the learner hears whether it was right and which
      * line was, as in the exam, and the choice is fixed. Asking again for the same question gives the first answer's result.
      */
     fun check(userId: String, id: String, index: Int, request: MockCheck): MockChecked {

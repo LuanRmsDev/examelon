@@ -11,8 +11,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "When Antonie van Leeuwenhoek, a Dutch cloth merchant, ground his own lenses in the 1670s, he did not set out to found a science. He wanted to examine the quality of thread. What he saw in a drop of pond water, however, astonished him: tiny living creatures, which he called \"animalcules\". The Royal Society in London was initially sceptical, but after its own members confirmed his observations, microscopy transformed biology. Two centuries later, it would help to establish that diseases are caused by microorganisms, overturning long-held beliefs.",
@@ -174,8 +173,7 @@
    "exams": [
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "The envelope had been sitting behind the radiator for years, and when Clara finally pulled it out, the stamp was a currency that no longer existed. She hesitated. The handwriting was her grandmother's, and the address was her own, though she had moved away long before the letter could have arrived. Inside was a single sheet, folded in three. \"I never told you,\" it began, \"why I left the village.\" Clara sat on the floor, forgetting the boxes that still needed packing, and began to read.",
@@ -341,8 +339,7 @@
    "exams": [
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Many students now take a year off between school and university, and views on this are sharply divided. Some argue that travel and work experience make students more mature and more focused when they finally begin their studies. Others fear that a year away breaks the habit of learning and that some students never return. Having met both kinds, I am inclined to say that the outcome depends on the plan: those who set clear goals, such as learning a language or earning money for fees, nearly always benefit, whereas those who simply drift rarely do.",
@@ -479,8 +476,7 @@
    "exams": [
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "By morning the village had assumed the faintly sheepish air of a place that has survived something and does not yet know what to make of it. Branches littered the lanes; the church clock, stopped at ten past three, would remain so until the repairer came. Nobody talked of the storm directly. Instead, neighbours who had barely exchanged a word in years stood at their gates comparing the damage with elaborate understatement, as though the real subject were something else entirely, a closeness that no one wished to name.",
@@ -646,8 +642,7 @@
    "exams": [
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "The silence in the hall was of the particular kind that only large numbers of people trying not to make noise can produce. Imran turned the paper over and felt, to his considerable surprise, nothing at all. Weeks of dread had apparently exhausted themselves in advance. He read the first question twice, then a third time, and slowly understood that he knew the answer. A few rows ahead, someone began writing at once, a rapid scratching that, in other circumstances, would have unsettled him.",
@@ -1361,7 +1356,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1499,7 +1493,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1637,7 +1630,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -1779,8 +1771,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A lighthouse on the northern coast, which was decommissioned in 2005, has been put up for sale for 350,000 euros. The tower, built in 1871, is 28 metres tall and includes two keepers' cottages. Estate agents say that interest has been high, but warn that the building needs major repairs and that planning rules strictly limit any changes. Previous owners have used it as a guesthouse, but a local historical society hopes to buy it and open it to visitors. A fundraising campaign has so far collected 40,000 euros.",
@@ -1944,7 +1935,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2107,7 +2097,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2269,7 +2258,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2383,7 +2371,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2509,7 +2496,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2623,7 +2609,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2762,7 +2747,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2917,7 +2901,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3031,7 +3014,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3170,7 +3152,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3338,7 +3319,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3477,7 +3457,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3645,7 +3624,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -3784,7 +3762,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],

@@ -316,4 +316,4 @@ private fun ComingSoonDialog(name: String, onDismiss: () -> Unit) {
 }
 
 /** The mock tests that are built: the exam name on the Tests screen, and its exam code on the server. */
-private val MOCK_EXAMS = mapOf("TOEFL iBT" to "toefl_ibt", "TOEIC Listening & Reading" to "toeic_lr", "IELTS Academic" to "ielts_academic", "Cambridge C1 Advanced" to "cambridge_c1_advanced", "Duolingo English Test" to "det", "PTE Academic" to "pte_academic")
+private val MOCK_EXAMS = mapOf("TOEFL iBT" to "toefl_ibt", "TOEIC Listening & Reading" to "toeic_lr", "IELTS Academic" to "ielts_academic", "Cambridge C1 Advanced" to "cambridge_c1_advanced", "PTE Academic" to "pte_academic")

@@ -29,7 +29,7 @@ import kotlinx.io.readByteArray
  * - `POST /mock/{exam}/start`                 starts a test (counts as the day's test); no questions yet.
  * - `POST /mock/{id}/sections/{n}/start`      hands out a section's questions and starts its clock; again while open, hands out the stage in progress.
  * - `POST /mock/{id}/sections/{n}/submit`     the answers of a stage; an adaptive section answers with its second stage.
- * - `POST /mock/{id}/sections/{n}/check`      marks one choice of a block marked as it goes (DET Listen and Respond); the choice is then fixed.
+ * - `POST /mock/{id}/sections/{n}/check`      marks one choice of a block marked as it goes (choosing replies in a conversation); the choice is then fixed.
  * - `POST /mock/{id}/speaking/{index}`        the WAV recording (16 kHz mono) of one speaking question, up to about two minutes.
  * - `POST /mock/{id}/finish`                  scores the test, sets the level, gives the result on the exam's scale. Once per test.
  *

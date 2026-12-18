@@ -176,8 +176,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -339,7 +338,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -444,8 +442,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -724,8 +721,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether reading books is more valuable than watching television. Please post your view and explain it with a reason or an example.\n\nAnna: Books build vocabulary, imagination and concentration.\n\nBen: Television and films can also teach, and many people enjoy them more.",
@@ -780,8 +776,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -946,7 +941,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1154,8 +1148,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether governments should spend more on public transport than on building new roads. Please post your view and explain it with a reason or an example.\n\nAnna: Buses and trains reduce traffic and pollution and are cheaper for most families.\n\nBen: Roads are still needed for goods, emergency services and people in remote areas.",
@@ -1323,8 +1316,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1433,7 +1425,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1539,7 +1530,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1585,8 +1575,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1641,8 +1630,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1807,8 +1795,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1918,7 +1905,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1961,7 +1947,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -2130,7 +2115,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2230,7 +2214,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2451,7 +2434,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2662,7 +2644,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2763,8 +2744,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether robots and artificial intelligence will take away more jobs than they create. Please post your view and explain it with a reason or an example.\n\nAnna: Machines do dangerous and boring work and create new jobs in technology.\n\nBen: Many workers in factories and offices may lose their jobs and find it hard to retrain.",
@@ -2819,7 +2799,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2862,8 +2841,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether tourism brings more problems than benefits to local communities. Please post your view and explain it with a reason or an example.\n\nAnna: Tourism creates jobs and income and encourages people to protect local culture.\n\nBen: It raises prices, damages nature and fills towns with crowds and noise.",
@@ -2918,7 +2896,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2962,7 +2939,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3006,7 +2982,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3214,8 +3189,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3494,7 +3468,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3600,7 +3573,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",

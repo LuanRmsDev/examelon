@@ -8,7 +8,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -22,7 +21,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -36,7 +34,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -50,7 +47,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -64,7 +60,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -78,7 +73,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -92,7 +86,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -106,7 +99,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -120,7 +112,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -134,7 +125,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -148,7 +138,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -162,7 +151,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -176,7 +164,6 @@
    "level": "C1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -190,7 +177,6 @@
    "level": "C1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -204,7 +190,6 @@
    "level": "C1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -218,7 +203,6 @@
    "level": "C1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -232,7 +216,6 @@
    "level": "C1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -246,7 +229,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -260,7 +242,6 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -274,7 +255,6 @@
    "level": "B2",
    "exams": [
     "pte_academic",
-    "det",
     "svar"
    ],
    "prepSeconds": 0,
@@ -290,7 +270,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -306,7 +285,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -322,7 +300,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 20,
@@ -338,7 +315,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -354,7 +330,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -370,7 +345,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -386,7 +360,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar"
    ],
    "prepSeconds": 15,
@@ -402,7 +375,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -419,7 +391,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -436,7 +407,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -453,7 +423,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -470,7 +439,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -487,7 +455,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -504,7 +471,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -521,7 +487,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -538,7 +503,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_c1_advanced"
    ],
@@ -555,7 +519,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_c1_advanced"
    ],
@@ -572,7 +535,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_c1_advanced"
    ],
@@ -589,7 +551,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_c1_advanced"
    ],
@@ -606,7 +567,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "svar",
     "cambridge_c1_advanced"
    ],

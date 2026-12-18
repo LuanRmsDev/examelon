@@ -96,7 +96,6 @@ Tests lists the 10 official exams Examelon prepares for, under the subtitle "Moc
 | Cambridge C1 Advanced | 4 skills · Cambridge English Scale |
 | Cambridge C2 Proficiency | 4 skills · Cambridge English Scale |
 | TOEIC Listening & Reading | 2 skills · Score 10–990 |
-| Duolingo English Test | Adaptive · Score 10–160 |
 | PTE Academic | 4 skills · Score 10–90 |
 | SVAR Spoken English | Speaking only · 6 subscores |
 

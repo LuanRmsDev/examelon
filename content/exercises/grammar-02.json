@@ -8,8 +8,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Answer each question. Type, choose or order as shown.",
    "items": [
@@ -266,8 +265,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Answer each question. Type, choose or order as shown.",
    "items": [
@@ -526,7 +524,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -823,7 +820,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -1113,7 +1109,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -1463,7 +1458,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -1775,7 +1769,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -2055,7 +2048,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -2308,7 +2300,6 @@
    "topic": "tenses",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -2510,7 +2501,6 @@
    "topic": "tenses",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -2717,7 +2707,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toefl_ibt"
@@ -3031,7 +3020,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",

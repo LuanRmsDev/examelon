@@ -55,7 +55,6 @@ flowchart LR
 - [ ] IELTS simulation (Academic and General Training)
 - [ ] TOEFL iBT simulation (2026 format, multistage adaptive)
 - [ ] Cambridge simulation (B2 First, C1 Advanced, C2 Proficiency)
-- [ ] Duolingo English Test simulation (item-level adaptive)
 - [ ] PTE Academic simulation
 - [ ] TOEIC Listening & Reading simulation
 - [ ] SVAR simulation

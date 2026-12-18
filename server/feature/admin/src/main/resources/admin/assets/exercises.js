@@ -3,7 +3,7 @@
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['retired', 'Retired']];
 const SKILLS = [['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['reading', 'Reading'], ['writing', 'Writing'], ['listen_write', 'Listening & writing'], ['read_write', 'Reading & writing']];
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2'];
-const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['det', 'Duolingo English Test'], ['toefl_ibt', 'TOEFL iBT'],
+const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['toefl_ibt', 'TOEFL iBT'],
   ['pte_academic', 'PTE Academic'], ['toeic_speaking', 'TOEIC Speaking'], ['toeic_lr', 'TOEIC'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
   ['cambridge_c2_proficiency', 'Cambridge C2 Proficiency'], ['svar', 'SVAR Spoken English']];
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -189,7 +189,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
         field('Passage (reading) or the text to answer (writing)', passage, 'The text the questions are about.')),
       h('section', { class: 'card' }, h('h2', { text: 'Exams this set prepares for' }), h('div', { class: 'stack' }, examBoxes)),
       h('section', { class: 'card' }, h('h2', { text: 'Items' }),
-        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, DICTATION (audioClipId, the sentence in key.correct), WRITTEN_RESPONSE (minWords, maxWords, content points in key.slots, model answer in key.correct), HIGHLIGHT (mock tests only: the accepted spans of the passage in key.slots[0], best first; the set needs a mock-only topic such as det_interactive_reading), SELECT_WORDS (mock tests only: the text in prompt, the positions of the words to select in key.correct, counted from 0; same topic rule). The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
+        h('p', { class: 'small muted', text: 'A JSON list. Engines: MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, DICTATION (audioClipId, the sentence in key.correct), WRITTEN_RESPONSE (minWords, maxWords, content points in key.slots, model answer in key.correct), HIGHLIGHT (mock tests only: the accepted spans of the passage in key.slots[0], best first; the set needs a mock-only topic such as reading_with_tasks), SELECT_WORDS (mock tests only: the text in prompt, the positions of the words to select in key.correct, counted from 0; same topic rule). The server checks every rule when you save and says what is wrong. Never shown to learners: key and explanation.' }),
         itemsBox),
       error, h('div', { class: 'row' }, save, h('a', { class: 'btn', href: '#/' + section, text: 'Cancel' })));
     shell('features', crumbs(section, old ? 'Edit ' + old.id : 'New set'),

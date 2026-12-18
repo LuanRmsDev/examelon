@@ -70,5 +70,5 @@ fun TargetExamTag(text: String, modifier: Modifier = Modifier, prefixed: Boolean
 @Preview
 @Composable
 private fun ExamTagPreview() = ThemesSideBySide {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) { ExamTag("TOEFL iBT"); ExamTag("DET"); TargetExamTag("IELTS Academic", prefixed = true) }
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.s2)) { ExamTag("TOEFL iBT"); ExamTag("PTE Academic"); TargetExamTag("IELTS Academic", prefixed = true) }
 }

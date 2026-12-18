@@ -14,7 +14,7 @@ class ExamLabelsTest {
     }
 
     @Test fun ieltsVariantsCollapseAndOrderIsKept() {
-        assertEquals(listOf("IELTS", "TOEFL iBT", "Duolingo"), examLabels(listOf("ielts_academic", "ielts_general", "toefl_ibt", "det")))
+        assertEquals(listOf("IELTS", "TOEFL iBT", "PTE Academic"), examLabels(listOf("ielts_academic", "ielts_general", "toefl_ibt", "pte_academic")))
         assertEquals(emptyList(), examLabels(emptyList()))
     }
 }

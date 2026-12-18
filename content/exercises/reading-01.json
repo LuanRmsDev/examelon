@@ -9,7 +9,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -148,7 +147,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -261,7 +259,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -400,7 +397,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -538,7 +534,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -676,7 +671,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -815,7 +809,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -969,7 +962,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1108,7 +1100,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1262,7 +1253,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1400,7 +1390,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1538,7 +1527,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1677,7 +1665,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1815,7 +1802,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1928,7 +1914,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2053,7 +2038,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2192,7 +2176,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2346,7 +2329,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2485,7 +2467,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2639,7 +2620,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2779,8 +2759,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Antibiotics have saved millions of lives since the discovery of penicillin in 1928, but their power is fading. Bacteria evolve quickly, and each time an antibiotic is used, a few resistant bacteria survive and multiply. Using the drugs when they are not needed, for example against viral infections like colds, speeds up this process. Farmers also contribute by giving antibiotics to healthy animals to make them grow faster. Few new antibiotics are being developed because they are less profitable than medicines taken every day for chronic conditions. Experts warn that, without action, routine operations could become dangerous within decades.",
@@ -2969,8 +2948,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Wolves were hunted to extinction in Yellowstone National Park by the 1920s, and for decades the park's elk population grew unchecked. The elk overgrazed young trees along the rivers, and the banks began to erode. When wolves were reintroduced in 1995, the elk changed their behaviour, avoiding open valleys where they were easy prey. Willows and aspens recovered, beavers returned to build dams, and songbirds nested in the new growth. Ecologists call this chain of effects a trophic cascade, although some now argue that its impact has been overstated.",
@@ -3134,8 +3112,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "For centuries, universities have defined themselves by place: lecture halls, libraries, campus life. The expansion of online courses has challenged that model, offering degrees to students who cannot attend in person. Supporters see an opportunity to widen access and lower costs; critics note that completion rates for online courses are far lower, and that much of the value of a degree lies in networks formed in person. Many institutions are therefore moving towards blended models, which combine online lectures with small in-person seminars, an approach that appears to preserve the advantages of both.",
@@ -3324,8 +3301,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Over the last century, the variety of crops grown around the world has narrowed sharply. Farmers have abandoned traditional varieties in favour of a few high-yield types, and today just three crops, wheat, rice and maize, provide over half of the calories people eat. This uniformity is efficient but risky: a single disease can devastate fields planted with identical plants. Seed banks, such as the one in Svalbard, store thousands of old varieties as insurance, and some farmers are returning to traditional crops that tolerate drought or poor soil.",
@@ -3489,8 +3465,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Ancient Greek orators memorised speeches by imagining a familiar building and placing each idea in a different room. To recall the speech, they simply walked through the building in their mind. Modern memory champions use the same technique, known as the method of loci, to memorise thousands of digits or the order of a shuffled pack of cards in minutes. Brain scans show that using the method activates regions responsible for spatial navigation, which may explain why it works: humans evolved to remember places far better than abstract lists. Anyone, researchers say, can learn it with a few weeks of practice.",

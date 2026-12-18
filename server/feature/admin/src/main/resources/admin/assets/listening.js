@@ -5,7 +5,7 @@ const ENGINES = [['MULTIPLE_CHOICE', 'Multiple choice'], ['TRUE_FALSE_NG', 'True
 const TASK_TYPES = [['listen_comprehension', 'Listen and answer'], ['choose_response', 'Choose the response'], ['dictation', 'Dictation']];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const ACCENTS = ['US', 'UK', 'Australia', 'Canada', 'Ireland', 'India', 'Scotland'];
-const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['toeic_lr', 'TOEIC Listening & Reading'], ['det', 'Duolingo English Test'],
+const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['toeic_lr', 'TOEIC Listening & Reading'],
   ['toefl_ibt', 'TOEFL iBT'], ['pte_academic', 'PTE Academic'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
   ['cambridge_c2_proficiency', 'Cambridge C2 Proficiency'], ['svar', 'SVAR Spoken English']];
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;

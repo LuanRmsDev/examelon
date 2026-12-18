@@ -73,8 +73,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Learning to code at school is attracting more and more attention. Coding develops logic and prepares students for modern jobs. Many people add that the effects can already be seen in everyday life. Others are less sure. Not every student needs it, and basic subjects might suffer. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -128,8 +127,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Plans for a second runway at the regional airport have divided the community. Supporters, including the chamber of commerce, say the expansion would create two thousand jobs and attract new airlines. Residents living near the airport worry about noise and the loss of green land. The airport's owners have promised to fund soundproofing for nearby homes and to plant ten thousand trees elsewhere. A public inquiry will begin in March, and a final decision is not expected before next year.",
@@ -181,8 +179,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Hi everyone, I'm organising a day trip to the mountains on Saturday 11 May. The coach will leave from the town square at 7.30 a.m. and return at about 8 p.m. The price is twenty-five euros, which covers transport and a guide, but not lunch. Please bring walking shoes and a waterproof jacket, as the weather can change quickly. If you would like to come, send me your name and the money by Friday 3 May. Places are limited to forty. Thanks, Pablo",
@@ -359,7 +356,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -413,7 +409,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -589,7 +584,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -645,7 +639,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -699,7 +692,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -809,8 +801,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Visiting national parks is attracting more and more attention. Fewer visitors would protect wildlife and plants. Many people add that the effects can already be seen in everyday life. Others are less sure. Parks need tourist money, and visitors learn to value nature. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -1035,7 +1026,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1087,7 +1077,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1204,8 +1193,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about paying by card or phone. According to the researchers, cards and apps are fast, hygienic and easy to track. However, a large minority disagreed. They argued that cash is private and works for people without banks or in a power cut. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1256,7 +1244,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1311,7 +1298,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1360,8 +1346,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The new rota for the warehouse starts on Monday. Early shifts will run from 6 a.m. to 2 p.m., and late shifts from 2 p.m. to 10 p.m. Staff will change between early and late shifts every two weeks. Anyone who wants to swap a shift must find a colleague and tell the supervisor at least 24 hours in advance. Overtime is paid at one and a half times the normal rate, but it must be approved by a supervisor beforehand.",
@@ -1528,7 +1513,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1708,7 +1692,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1770,8 +1753,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Mr Wallace, thank you for contacting us about the faulty washing machine you bought on 3 May. We are sorry to hear that it stopped working after only two weeks. As the machine is still under guarantee, we will arrange for an engineer to visit you between 9 a.m. and 1 p.m. on Thursday. If the machine cannot be repaired, we will replace it. We apologise for the inconvenience. Yours sincerely, Customer Care",
@@ -1825,8 +1807,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Letting teenagers drive is attracting more and more attention. Young drivers have more accidents and take more risks. Many people add that the effects can already be seen in everyday life. Others are less sure. Many young people need cars for work, and training is better than age limits. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2053,7 +2034,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2178,8 +2158,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Watching reality television is attracting more and more attention. Reality shows give cheap entertainment and chances to become famous. Many people add that the effects can already be seen in everyday life. Others are less sure. They encourage bad behaviour, false values and privacy intrusion. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2233,8 +2212,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A lighthouse on the northern coast, which was decommissioned in 2005, has been put up for sale for 350,000 euros. The tower, built in 1871, is 28 metres tall and includes two keepers' cottages. Estate agents say that interest has been high, but warn that the building needs major repairs and that planning rules strictly limit any changes. Previous owners have used it as a guesthouse, but a local historical society hopes to buy it and open it to visitors. A fundraising campaign has so far collected 40,000 euros.",
@@ -2285,7 +2263,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2394,7 +2371,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2562,8 +2538,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A decade ago, the idea of ordinary people paying to travel to space seemed fanciful. Today, several private firms offer short suborbital flights costing hundreds of thousands of dollars, and a few billionaires have bought seats on longer trips to orbit. Supporters claim that tourism will fund technology that makes space travel cheaper for everyone, much as early aviation did. Critics respond that the flights emit large amounts of carbon per passenger and serve only the very wealthy. The debate, they say, is less about science than about who should benefit from humanity's shared frontier.",
@@ -2735,7 +2710,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2797,7 +2771,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2845,7 +2818,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2902,7 +2874,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3019,7 +2990,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3075,7 +3045,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3190,8 +3159,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "As wind and solar power expand, the main challenge is no longer generating electricity but managing it. Wind turbines produce power only when the wind blows, and solar panels only when the sun shines, so supply does not always match demand. Large batteries can store surplus energy for a few hours, but storing it for weeks is far more difficult and costly. Engineers are therefore exploring alternatives such as hydrogen, which can be produced from surplus electricity and used later, and smarter grids that adjust demand by encouraging households to use power when it is plentiful. None of these solutions is sufficient alone.",
@@ -3305,7 +3273,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3360,7 +3327,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3472,8 +3438,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Residents of Millbrook voted yesterday to elect a new mayor after the retirement of Tom Hale, who held the post for twelve years. Turnout was 58%, higher than in the last election. Sandra Kowalski won with 46% of the votes, and she promised to focus on improving public transport and building affordable homes. Her main rival, Peter Lang, congratulated her but said he would continue to campaign for a new sports centre. Ms Kowalski will take office on 1 January.",
@@ -3582,7 +3547,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3639,8 +3603,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about going to university. According to the researchers, degrees lead to better jobs, higher pay and a more educated society. However, a large minority disagreed. They argued that many good careers need practical training, and university is costly and not right for everyone. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -3691,7 +3654,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3746,7 +3708,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3794,7 +3755,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3849,7 +3809,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3905,7 +3864,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3959,7 +3917,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4014,7 +3971,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4136,7 +4092,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4187,7 +4142,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4243,7 +4197,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4300,8 +4253,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about banning cars from city centres. According to the researchers, fewer cars means cleaner air, safer streets and quieter evenings. However, a large minority disagreed. They argued that shops lose customers, and disabled or elderly people may find it hard to travel. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -4355,7 +4307,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4404,8 +4355,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "On 20 July 1969, Neil Armstrong became the first person to walk on the moon. The Apollo 11 crew, which also included Buzz Aldrin and Michael Collins, had travelled for four days. While Armstrong and Aldrin explored the surface for about two and a half hours, Collins stayed in orbit in the command module. They collected rocks, took photographs and left a flag and scientific instruments. About 600 million people watched the landing on television, making it one of the most widely seen broadcasts of its time.",
@@ -4514,7 +4464,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4634,7 +4583,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4682,7 +4630,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4744,8 +4691,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Many everyday objects were discovered by accident. In 1928, Alexander Fleming noticed that mould growing on a forgotten dish had killed the bacteria around it, leading to penicillin. The microwave oven was invented when an engineer working on radar found that a chocolate bar in his pocket had melted. Even the sticky note began as a failure: a scientist had been trying to make a strong glue and produced a weak one that could be peeled off, which, years later, a colleague realised was ideal for marking pages. Such stories show that success often depends on noticing the unexpected.",
@@ -4799,7 +4745,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4855,7 +4800,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4972,7 +4916,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5024,7 +4967,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5079,8 +5021,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome judging students by exams? Supporters say that exams are fair, simple and give clear results. Critics reply that projects and continuous assessment show real skills better and reduce stress. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -5134,7 +5075,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5185,8 +5125,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Before 2020, only about five per cent of employees in Europe regularly worked from home. Today the figure is closer to twenty-five per cent, and many companies have kept flexible policies. Supporters point to saved commuting time, lower office costs and greater freedom for workers. Critics, however, warn of isolation, blurred boundaries between work and private life, and fewer chances for junior staff to learn from colleagues. Some employers have settled on a hybrid model, with two or three days in the office. Surveys suggest that most employees prefer this arrangement to a full return or full remote work.",
@@ -5240,7 +5179,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5297,8 +5235,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Agenda for the weekly team meeting, Tuesday 9.30 a.m., Room 5. 1. Welcome and apologies (5 minutes). 2. Review of last week's sales figures (15 minutes). 3. The new customer database: training dates (10 minutes). 4. Plans for the product launch in May (20 minutes). 5. Any other business (5 minutes). Please read the sales report before the meeting. Coffee will be provided.",
@@ -5405,8 +5342,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Hillcrest Water would like to inform customers in the Meadow Park area that the water supply will be interrupted on Wednesday 16 June from 9 a.m. to 3 p.m. while engineers replace an old pipe. We advise customers to store water for drinking and cooking beforehand. When the supply returns, the water may look cloudy for a short time; this is harmless and will clear if you let the tap run for a few minutes. We apologise for any inconvenience.",
@@ -5457,7 +5393,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5511,7 +5446,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5565,7 +5499,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"

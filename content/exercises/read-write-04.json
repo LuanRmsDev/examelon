@@ -7,7 +7,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -117,7 +116,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -165,7 +163,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -219,7 +216,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -450,8 +446,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Reading the news online is attracting more and more attention. Online news is free, fast and available everywhere. Many people add that the effects can already be seen in everyday life. Others are less sure. Newspapers check facts, while the internet spreads rumours and false stories. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -628,7 +623,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -685,8 +679,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "By morning the village had assumed the faintly sheepish air of a place that has survived something and does not yet know what to make of it. Branches littered the lanes; the church clock, stopped at ten past three, would remain so until the repairer came. Nobody talked of the storm directly. Instead, neighbours who had barely exchanged a word in years stood at their gates comparing the damage with elaborate understatement, as though the real subject were something else entirely, a closeness that no one wished to name.",
@@ -974,7 +967,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1080,7 +1072,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1137,8 +1128,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The Romans built more than 80,000 kilometres of paved roads, which allowed armies and officials to move quickly across their empire. The roads were constructed in layers: large stones at the bottom, then gravel, and finally flat paving stones set in a curve so that rain ran off. Every few kilometres there were stations where travellers could rest and change horses. Although the roads were built for military reasons, they soon carried merchants, pilgrims and ordinary travellers, helping ideas as well as goods to spread. Many modern European routes still follow the original lines.",
@@ -1189,7 +1179,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1244,8 +1233,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Predictions about artificial intelligence often swing between utopia and catastrophe. A more measured view starts from the observation that jobs consist of many tasks, and technology typically automates some of these rather than whole occupations. Radiologists, for instance, now use software to flag unusual scans, which saves time but does not remove the need for a human to interpret ambiguous cases and to speak to patients. Economists expect the greatest changes in routine analytical work, while jobs involving physical dexterity and personal care are harder to automate. Whether workers benefit will depend largely on training and on how the gains are shared.",
@@ -1299,7 +1287,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1347,7 +1334,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1401,7 +1387,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1455,7 +1440,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1573,8 +1557,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "After sixty years, the Corner Café on High Street will close its doors at the end of the month. The owner, Rita Moss, 72, says she is ready to retire. The café, known for its homemade apple pie, has been a meeting place for generations of local families. Regular customers have been leaving flowers and cards, and a petition to save it has collected nearly two thousand signatures. However, Ms Moss says her decision is final, and the building will be sold to a developer who plans to open a bank.",
@@ -1628,8 +1611,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The employee will work 38 hours a week, normally Monday to Friday. The first three months are a probationary period, during which either party may end the contract with one week's notice. After probation, the notice period is one month. The employee is entitled to twenty-five days of paid holiday each year, in addition to public holidays. Any inventions made during working hours belong to the company. The employee must not work for a competitor for six months after leaving.",
@@ -1746,8 +1728,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Tea was first drunk in China more than two thousand years ago, originally as a medicine. It reached Europe in the seventeenth century, when Dutch traders began importing it, and it became fashionable in Britain after Catherine of Braganza introduced the habit to the royal court. High taxes encouraged smuggling, and in 1773 a protest against a tea tax in Boston became one of the sparks of the American Revolution. By the nineteenth century, large plantations in India and Sri Lanka had made tea cheap enough for ordinary households.",
@@ -1798,7 +1779,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1860,7 +1840,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1911,8 +1890,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Vertical farms grow crops in stacked layers inside buildings, using artificial light and very little soil. Because they sit close to the people who eat the food, vegetables arrive fresh and transport costs are low.\n\nThe main disadvantage is energy. Lamps and climate control use large amounts of electricity, which makes many vertical farms expensive to run and, unless powered by renewables, less green than they sound.\n\nSupporters say the technology is still young. Costs are falling as lights become more efficient, and farms in cities such as Singapore already supply a growing share of the local market.",
@@ -2029,7 +2007,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2085,7 +2062,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2197,7 +2173,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2311,8 +2286,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome starting school later? Supporters say that teenagers need more sleep, and later starts improve results and mood. Critics reply that later starts disturb parents' work and after-school activities. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -2366,7 +2340,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2530,8 +2503,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome space tourism for the rich? Supporters say that it helps develop technology and may be affordable in the future. Critics reply that it pollutes, costs huge sums and serves only the very rich. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -2582,7 +2554,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2697,8 +2668,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Hi Jamie, I hope the new project is going well. I wondered if you could help me with a problem. I am preparing the quarterly report, but the sales figures I received from the Madrid office do not match the ones in the central database. I have checked my calculations twice, so I think the error must be in the original data. Could we speak for ten minutes tomorrow morning? If you are busy, I can send you the files by email first. Many thanks, Carlos",
@@ -2752,8 +2722,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "In many cities, empty plots of land have been turned into gardens run by local residents. Neighbours grow vegetables, share tools and organise weekly work sessions.\n\nThe benefits go beyond food. Studies show that people who take part feel less lonely, and children learn where their food comes from.\n\nProblems can arise when the land is needed for building. Many gardens have no legal protection, and the owners may sell the plot with little warning.",
@@ -2870,7 +2839,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2918,7 +2886,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3088,7 +3055,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3443,7 +3409,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3502,8 +3467,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Many museums now allow visitors to explore their collections online. A person in Brazil can zoom into a painting in Amsterdam in such detail that individual brushstrokes are visible.\n\nSome curators fear that digital access will keep people away from the real objects. Surveys, however, show the opposite: people who see an object online are more likely to visit.\n\nThe greatest challenge is cost. Photographing and cataloguing millions of objects requires specialist equipment and staff, and smaller museums often cannot afford it.",
@@ -3557,8 +3521,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Our recent survey of 500 customers shows that 82% are satisfied with the quality of our products, up from 75% last year. However, only 54% are happy with delivery times, and complaints about late deliveries have doubled. Customers who contacted our helpline rated the staff highly, with an average score of 4.6 out of 5. Based on these findings, we recommend improving the delivery process as the first priority, and we propose to hire two more drivers by the end of the year.",
@@ -3609,7 +3572,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3661,7 +3623,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3713,7 +3674,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3775,7 +3735,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3834,8 +3793,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about investing in public transport. According to the researchers, buses and trains reduce traffic and pollution and are cheaper for most families. However, a large minority disagreed. They argued that roads are still needed for goods, emergency services and people in remote areas. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -3889,8 +3847,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Thank you for registering for the Digital Marketing Summit, which takes place on 18 and 19 October at the Grand Plaza Hotel. Your ticket gives you access to all talks and workshops, although places in the workshops are allocated on a first-come basis. To reserve a place, log in to your account by 5 October. Lunch is provided on both days, and the evening reception on the 18th is open to all delegates. Cancellations made before 1 October will be fully refunded.",
@@ -3941,7 +3898,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3996,8 +3952,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "People have enjoyed frozen desserts for thousands of years. In ancient China, a mixture of rice and milk was frozen in the snow. Later, Italian merchants brought the idea to Europe, and by the seventeenth century ice cream was served at the courts of France and England. At first it was a luxury for the rich because ice was expensive to store. This changed in the nineteenth century, when ice houses and then freezers made it possible to produce ice cream cheaply, and it became a popular treat for everyone.",
@@ -4109,7 +4064,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4157,7 +4111,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4272,7 +4225,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4381,7 +4333,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4552,8 +4503,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear customers, we are writing to inform you that from 1 July the price of our standard paper will rise by four per cent because of higher production costs. Orders placed before 30 June will be charged at the current price. We value your business and will keep other prices unchanged until the end of the year. If you wish to order a larger quantity at the current price, please contact your account manager this week.",
@@ -4731,8 +4681,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear parents, I am writing to remind you that parents' evening will be held on Wednesday 17 October from 4 to 7 p.m. Each meeting lasts ten minutes, and you can choose a time on the school website. If you cannot attend, please let me know so that we can arrange a phone call instead. I would also like to thank everyone who helped with the school fair last month, which raised over 1,200 euros for new library books. Kind regards, Mrs Adams",
@@ -4841,7 +4790,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4900,7 +4848,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -5191,7 +5138,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5305,7 +5251,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5425,8 +5370,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The main stage hosts the best-known acts, with performances from 4 p.m. until midnight. Arrive early for a good view, as the area fills quickly after sunset.\n\nThe family zone, open until 6 p.m., offers face painting, storytelling and a petting farm. Children under twelve must be accompanied by an adult.\n\nFood stalls line the riverside, serving dishes from twenty countries. Vegetarian and gluten-free options are marked, and drinking water is free at all fountains.",
@@ -5538,8 +5482,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome keeping animals in zoos? Supporters say that zoos protect endangered species and teach children about wildlife. Critics reply that animals in small cages suffer, and wildlife parks are more natural. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -5593,7 +5536,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",

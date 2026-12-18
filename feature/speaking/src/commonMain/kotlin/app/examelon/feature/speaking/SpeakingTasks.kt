@@ -9,11 +9,11 @@ class TaskInfo(val title: String, val description: String, val instruction: Stri
 fun SpeakingTask.info(): TaskInfo = when (this) {
     SpeakingTask.READ_ALOUD -> TaskInfo(
         "Read aloud", "Read a short text out loud. We compare what we hear with the text.", "Read this aloud",
-        listOf("pte_academic", "det", "svar"),
+        listOf("pte_academic", "svar"),
     )
     SpeakingTask.SPEAK_TOPIC -> TaskInfo(
         "Speak on a topic", "Answer a question in your own words. You get time to prepare first.", "Answer this question",
-        listOf("ielts_academic", "toefl_ibt", "det", "svar"),
+        listOf("ielts_academic", "toefl_ibt", "svar"),
     )
     SpeakingTask.INTERVIEW -> TaskInfo(
         "Interview question", "Answer a short question straight away, as in an interview.", "Answer this question",
@@ -25,7 +25,7 @@ fun SpeakingTask.info(): TaskInfo = when (this) {
     )
     SpeakingTask.SITUATION -> TaskInfo(
         "Situation", "Respond to a real-life situation: ask, explain or suggest a solution.", "What would you say?",
-        listOf("toeic_speaking", "cambridge_b2_first", "det"),
+        listOf("toeic_speaking", "cambridge_b2_first"),
     )
     SpeakingTask.SHORT_ANSWER -> TaskInfo(
         "Short answer", "Answer a quick question in a word or a few words.", "Answer briefly",

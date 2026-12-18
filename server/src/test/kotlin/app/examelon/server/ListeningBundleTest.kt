@@ -45,7 +45,7 @@ class ListeningBundleTest {
         val text = """{"passages":[{"id":"p","taskType":"x","title":"t","accent":"UK","cefrLevel":"B1",
           "transcript":[{"text":"hi"}],"questions":[{"id":"q","engine":"MULTIPLE_CHOICE","prompt":"?",
           "options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],"key":{"correct":["z"]},"explanation":""}]}],
-          "tests":[{"id":"t","exam":"det","title":"t","kind":"huge","parts":[{"passageId":"nope","title":"x"}]}]}"""
+          "tests":[{"id":"t","exam":"pte_academic","title":"t","kind":"huge","parts":[{"passageId":"nope","title":"x"}]}]}"""
         val problems = ListeningBundle.parse(text).problems(built = false).joinToString("\n")
         for (expected in listOf("no explanation", "not among its options", "evidenceLines", "unknown passage nope", "kind huge")) {
             assertTrue(expected in problems, "missing: $expected in\n$problems")
@@ -67,13 +67,13 @@ class ListeningBundleTest {
 
     @Test
     fun aRecordingWithAWrittenAnswerIsForMockTestsOnly() {
-        fun bundle(points: String, tests: String) = """{"passages":[{"id":"p","taskType":"det_photo","title":"t","accent":"US","cefrLevel":"B1",
+        fun bundle(points: String, tests: String) = """{"passages":[{"id":"p","taskType":"photo_description","title":"t","accent":"US","cefrLevel":"B1",
           "transcript":[{"text":"Describe the photo."}],"questions":[{"id":"q","engine":"WRITTEN_RESPONSE","prompt":"Write about the photo.",
           "key":{"slots":$points},"explanation":"e","evidenceLines":[0,0]}]}],"tests":$tests}"""
         assertEquals(emptyList(), ListeningBundle.parse(bundle("[]", "[]")).problems(built = false), "no content points is allowed")
         assertEquals(emptyList(), ListeningBundle.parse(bundle("[[\"market\",\"stall\"]]", "[]")).problems(built = false))
         assertTrue(ListeningBundle.parse(bundle("[[\" \"]]", "[]")).problems(built = false).any { "empty content point" in it })
-        val inATest = ListeningBundle.parse(bundle("[]", "[{\"id\":\"t\",\"exam\":\"det\",\"title\":\"t\",\"kind\":\"mini\",\"parts\":[{\"passageId\":\"p\",\"title\":\"x\"}]}]"))
+        val inATest = ListeningBundle.parse(bundle("[]", "[{\"id\":\"t\",\"exam\":\"pte_academic\",\"title\":\"t\",\"kind\":\"mini\",\"parts\":[{\"passageId\":\"p\",\"title\":\"x\"}]}]"))
         assertTrue(inATest.problems(built = false).any { "only for mock tests" in it }, inATest.problems(built = false).toString())
     }
 }

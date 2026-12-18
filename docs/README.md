@@ -13,7 +13,7 @@ Status: product definition; the first feature (listen & repeat) and the admin da
 ## Examelon in 60 seconds
 
 - **What:** an English exam-preparation platform. It has practice tests for Listening, Speaking, Reading, Writing, and Grammar & Vocabulary, plus optional mock exams, AI feedback and an AI tutor.
-- **Who:** people who already speak English (about CEFR B1 and above). They are preparing for TOEFL iBT, IELTS, Cambridge English (B2 First, C1 Advanced, C2 Proficiency), TOEIC, Duolingo English Test (DET), PTE Academic or SVAR.
+- **Who:** people who already speak English (about CEFR B1 and above). They are preparing for TOEFL iBT, IELTS, Cambridge English (B2 First, C1 Advanced, C2 Proficiency), TOEIC, PTE Academic or SVAR.
 - **How:** the app is organized **by skill, not by exam**. Users can set a target exam if they want. Examelon then recommends the skills and task types that matter most for that exam. Users can always pick any exercise freely.
 - **Language:** the whole app is in English: interface, content and feedback. It teaches **the exam**, not the language from scratch.
 - **Progress:** users follow their evolution in each test type, see their current English level (CEFR) in each skill and overall, and can share everything as a PDF report.

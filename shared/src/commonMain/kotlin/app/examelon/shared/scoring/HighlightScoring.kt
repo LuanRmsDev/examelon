@@ -5,7 +5,7 @@ import app.examelon.shared.api.AnswerKey
 /**
  * Highlight the Answer: the learner selects words of the passage. The key's first slot lists the accepted spans, the best one
  * first. The selection is compared word by word with each accepted span (the overlap as an F1 measure) and the best match counts:
- * at least 0.9 is full marks, at least 0.5 half, less is nothing. That is the DET's rule in words ("you get the most credit when your
+ * at least 0.9 is full marks, at least 0.5 half, less is nothing. That is the usual rule for this question type, in words ("you get the most credit when your
  * highlight is exactly right; if it's close, you still get some credit"), made exact so the same selection always scores the same.
  */
 object HighlightScoring {

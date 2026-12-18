@@ -10,7 +10,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -173,7 +172,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -336,7 +334,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -499,7 +496,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -661,7 +657,6 @@
    "exams": [
     "toeic_lr",
     "cambridge_b2_first",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -824,7 +819,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -986,7 +980,6 @@
    "exams": [
     "toeic_lr",
     "cambridge_b2_first",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1149,7 +1142,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1312,7 +1304,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1475,7 +1466,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -1638,7 +1628,6 @@
     "toeic_lr",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "det",
     "toefl_ibt"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -2868,8 +2857,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Vertical farms grow crops in stacked layers inside buildings, using artificial light and very little soil. Because they sit close to the people who eat the food, vegetables arrive fresh and transport costs are low.\n\nB. The main disadvantage is energy. Lamps and climate control use large amounts of electricity, which makes many vertical farms expensive to run and, unless powered by renewables, less green than they sound.\n\nC. Supporters say the technology is still young. Costs are falling as lights become more efficient, and farms in cities such as Singapore already supply a growing share of the local market.",
@@ -3025,8 +3013,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Dolphins and some birds sleep with only half of their brain at a time, keeping the other half awake. This allows a dolphin to keep swimming to the surface to breathe and to watch for predators.\n\nB. Other animals take the opposite approach and sleep deeply but briefly. Giraffes, for example, rarely sleep for more than thirty minutes a day in total, usually in short naps.\n\nC. In contrast, some mammals sleep for most of the day. Koalas can sleep for twenty hours, mainly because their diet of leaves provides very little energy.",
@@ -3194,8 +3181,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Many museums now allow visitors to explore their collections online. A person in Brazil can zoom into a painting in Amsterdam in such detail that individual brushstrokes are visible.\n\nB. Some curators fear that digital access will keep people away from the real objects. Surveys, however, show the opposite: people who see an object online are more likely to visit.\n\nC. The greatest challenge is cost. Photographing and cataloguing millions of objects requires specialist equipment and staff, and smaller museums often cannot afford it.",
@@ -3351,8 +3337,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. In many cities, empty plots of land have been turned into gardens run by local residents. Neighbours grow vegetables, share tools and organise weekly work sessions.\n\nB. The benefits go beyond food. Studies show that people who take part feel less lonely, and children learn where their food comes from.\n\nC. Problems can arise when the land is needed for building. Many gardens have no legal protection, and the owners may sell the plot with little warning.",
@@ -3508,8 +3493,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Ocean currents act as a global conveyor belt, carrying warm water from the equator towards the poles and returning cold water at depth. This circulation moves enormous quantities of heat and strongly influences regional climates.\n\nB. Northern Europe is a striking case. Thanks to the warm Gulf Stream, its winters are far milder than those of Canada at the same latitude.\n\nC. Scientists are concerned that melting ice could slow the circulation. Fresh water from glaciers is less dense than salt water, and if it accumulates in the North Atlantic, it may weaken the system that drives the current.",
@@ -3690,8 +3674,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Open-plan offices were introduced to encourage collaboration, and they also made it cheaper to fit more workers into a given space. Architects promised that removing walls would lead to more conversations and better ideas.\n\nB. Research, however, tells a different story. A study of two companies that adopted open plans found that face-to-face interaction fell by about seventy per cent, as employees withdrew behind headphones and used email instead.\n\nC. Not everyone suffers equally. Workers who do routine tasks cope better than those who need deep concentration, which suggests that offices should offer a range of spaces to match different kinds of work.",
@@ -3847,8 +3830,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. The Renaissance, which began in Italy in the fourteenth century, marked a revival of interest in classical Greek and Roman learning. Scholars rediscovered ancient texts, and artists studied Roman sculpture and architecture.\n\nB. Wealthy families such as the Medici played a crucial role by paying for art and scholarship. Their patronage allowed painters, sculptors and thinkers to work full time on ambitious projects.\n\nC. The movement soon spread north. By the sixteenth century, ideas from Italy had inspired writers and artists in England, France and the Netherlands, and the printing press helped them travel.",
@@ -4004,8 +3986,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Every year millions of people give their time to charities. Some help in shops, others serve meals to people without homes, and some walk dogs at animal shelters.\n\nB. Volunteers often say that they gain as much as they give. Many learn new skills, meet new friends, and find that helping others makes them feel happier.\n\nC. For employers, voluntary work can also be valuable. Managers say that people who have volunteered often show more confidence and better teamwork.",
@@ -4161,8 +4142,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A. Accidents can happen anywhere, and knowing what to do in the first few minutes can save a life. Many people, however, say they would not know how to help.\n\nB. First aid courses are short and inexpensive. In one day, you can learn how to stop bleeding, help someone who is choking and perform chest compressions.\n\nC. Some schools now teach first aid to children as young as ten. Teachers say that the pupils take the lessons seriously and often teach their families what they have learned.",
@@ -4317,7 +4297,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",

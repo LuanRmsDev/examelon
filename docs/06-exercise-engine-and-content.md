@@ -34,13 +34,13 @@ Many task types reuse the same engine type. Adding a new task type usually means
 | `listen_comprehension` | Listening | `multiple_choice`, `fill_blanks`, `true_false_ng` | All exams |
 | `choose_response` | Listening | `multiple_choice` | TOEFL, TOEIC |
 | `photo_statement` | Listening | `multiple_choice` | TOEIC (Photographs) |
-| `dictation` | Listening | `dictation` | PTE, DET |
+| `dictation` | Listening | `dictation` | PTE |
 | `highlight_incorrect_words` | Listening | `highlight` | PTE |
-| `read_comprehension` | Reading | `multiple_choice`, `true_false_ng`, `matching` | IELTS, TOEFL, TOEIC, PTE, Cambridge, DET |
+| `read_comprehension` | Reading | `multiple_choice`, `true_false_ng`, `matching` | IELTS, TOEFL, TOEIC, PTE, Cambridge |
 | `matching_headings` | Reading | `matching` | IELTS |
-| `complete_words` | Reading/Vocab | `word_completion` | TOEFL, DET |
+| `complete_words` | Reading/Vocab | `word_completion` | TOEFL |
 | `reorder_paragraphs` | Reading | `ordering` | PTE |
-| `read_and_select` | Vocabulary | `multiple_choice` | DET |
+| `read_and_select` | Vocabulary | `multiple_choice` | general practice (real or fake words) |
 | `grammar_choose_correct` | Grammar | `multiple_choice` | TOEIC, SVAR, Cambridge |
 | `grammar_gap` | Grammar | `fill_blanks` | TOEIC, Cambridge |
 | `build_sentence` | Grammar/Writing | `ordering` | TOEFL |
@@ -50,16 +50,16 @@ Many task types reuse the same engine type. Adding a new task type usually means
 | `read_aloud` | Speaking | `audio_recording` | PTE, SVAR |
 | `listen_repeat` | Speaking | `audio_recording` | TOEFL, PTE, SVAR |
 | `answer_short_question` | Speaking | `audio_recording` | PTE |
-| `describe_image` | Speaking/Writing | `image_description` | PTE, DET, Cambridge |
-| `speak_free_topic` | Speaking | `audio_recording` | IELTS, DET, SVAR |
-| `speak_interview` | Speaking | `conversation` | IELTS, TOEFL, Cambridge, DET |
+| `describe_image` | Speaking/Writing | `image_description` | PTE, Cambridge |
+| `speak_free_topic` | Speaking | `audio_recording` | IELTS, SVAR |
+| `speak_interview` | Speaking | `conversation` | IELTS, TOEFL, Cambridge |
 | `retell_lecture` | Speaking | `audio_recording` | PTE |
 | `respond_to_situation` | Speaking | `audio_recording` | PTE |
 | `write_essay` | Writing | `essay` | IELTS, Cambridge, PTE |
 | `write_discussion` | Writing | `essay` | TOEFL |
 | `write_email_letter` | Writing | `essay` | TOEFL, IELTS General Training |
 | `describe_visual_data` | Writing | `essay` | IELTS Academic |
-| `summarize` | Writing | `free_text` / `essay` | PTE, DET |
+| `summarize` | Writing | `free_text` / `essay` | PTE |
 
 Extend this table as new exam task types are added. Keep the IDs stable once content exists.
 

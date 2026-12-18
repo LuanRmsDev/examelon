@@ -169,8 +169,8 @@
       ]
     },
     {
-      "id": "det-listening-sample-1", "exam": "det", "kind": "mini", "timeLimitSec": 240,
-      "title": "Duolingo English Test, sample: listen and type",
+      "id": "det-listening-sample-1", "exam": "pte_academic", "kind": "mini", "timeLimitSec": 240,
+      "title": "Write from dictation, sample",
       "formatVersion": "2026-11",
       "parts": [
         {"passageId": "ls-det-dictation-1", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3},

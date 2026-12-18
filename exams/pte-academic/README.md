@@ -1,6 +1,6 @@
 # PTE Academic
 
-Code `pte_academic`. Status: **planned 2026-12-17; phases 1 to 4 done (profile, engine, content, mock definition); phase 5 (QA) in progress.** This file is the plan; it becomes the exam's notes as each phase lands, as in `det/`. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
+Code `pte_academic`. Status: **planned 2026-12-17; phases 1 to 4 done (profile, engine, content, mock definition); phase 5 (QA) in progress.** This file is the plan; it becomes the exam's notes as each phase lands. The owner accepted the recommended decisions below on 2026-12-17 ("you can go ahead").
 
 Official sources, read on 2026-12-17:
 - *PTE Academic Score Guide, Test Taker*, July 2025 (pearsonpte.com, "Score_Guide (Test Taker) - PTE Academic - July 2025"): item counts, scoring and traits per question type (section 7), the CEFR alignment (page 11) and the IELTS concordance (page 12).
@@ -80,14 +80,14 @@ About two hours (the guide's glossary says at most 2 h 15 min), at a test centre
    - **Multiple answers:** the existing scoring already gives +1 / −1, never below 0.
 6. **Does a PTE test change the learner's level?**
    - **The case for:** the scale covers A2 to C2, and below 30 is below A2.
-   - **Recommendation:** count it, as TOEFL, IELTS and DET do: `resultLevels = A1..C2`. Below 30 the result says "below A2", never A1 on its own.
+   - **Recommendation:** count it, as TOEFL and IELTS do: `resultLevels = A1..C2`. Below 30 the result says "below A2", never A1 on its own.
 7. **Overall score.** Pearson does not publish how the overall is made, only that it is not the average. Recommendation: the average of the four, rounded, and the result says so ("Examelon's estimate; Pearson does not use a plain average").
 
 ### Score conversion
 
 Built in `shared/.../exam/pte/PteAcademic.kt`, with tests (`PteAcademicTest`). The two task fields PTE needs, `ExamTask.alsoCounts` and `ExamTask.listenFirst`, are declared and checked by `ExamProfile.problems()`; phase 2 makes the engine honour them.
 
-- **Per skill:** each skill's estimate becomes a score inside the official CEFR band, by its position in the level, as DET and Cambridge do: below A2 10–29, A2 30–42, B1 43–58, B2 59–75, C1 76–84, C2 85–90. Whole points, with a range of ± 3 (ours: Pearson publishes none).
+- **Per skill:** each skill's estimate becomes a score inside the official CEFR band, by its position in the level, as Cambridge does: below A2 10–29, A2 30–42, B1 43–58, B2 59–75, C1 76–84, C2 85–90. Whole points, with a range of ± 3 (ours: Pearson publishes none).
 - **Overall:** the average of the four, rounded (decision 7).
 - **Tests:** every band edge, the ends of the scale (10 and 90), and the rounding.
 

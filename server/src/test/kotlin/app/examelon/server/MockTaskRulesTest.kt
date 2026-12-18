@@ -49,7 +49,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
 /**
- * The per-task rules of a mock test (written for the Duolingo English Test, but any exam may use them), on a small exam made up for
+ * The per-task rules of a mock test (any exam may use them), on a small exam made up for
  * the test: a conversation whose turns are marked as they go and play only their own line, a summary that counts toward Writing,
  * a photo that plays nothing, and speaking questions with a photo, preparation time and the exam's own answer length.
  */

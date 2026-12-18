@@ -62,7 +62,7 @@ Extra conditions:
 
 ### Overall level
 
-- The overall level is the **average of the four core skills** (Listening, Reading, Speaking, Writing) on the internal scale, mapped to CEFR. This follows the market standard: TOEFL, IELTS and DET overall scores are averages of the four skills.
+- The overall level is the **average of the four core skills** (Listening, Reading, Speaking, Writing) on the internal scale, mapped to CEFR. This follows the market standard: TOEFL and IELTS overall scores are averages of the four skills.
 - Grammar and Vocabulary are shown separately and do not count in the overall level.
 - The overall level is "Established" only when all four core skills are established. Otherwise it is "Provisional", and the app lists the skills still missing.
 - Skills that have not been assessed do not count.
@@ -126,7 +126,7 @@ Each exam profile defines its own criteria and scale. Build them from **official
 | IELTS Writing | Task Achievement (Task 1) / Task Response (Task 2); Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy |
 | IELTS Speaking | Fluency and Coherence; Lexical Resource; Grammatical Range and Accuracy; Pronunciation |
 | SVAR | Subscores: pronunciation, fluency, active listening, spoken English understanding, vocabulary, grammar |
-| TOEFL, PTE, DET, Cambridge, TOEIC | Use each owner's published scoring guides (to be collected when implementing) |
+| TOEFL, PTE, Cambridge, TOEIC | Use each owner's published scoring guides (to be collected when implementing) |
 
 ## Feedback principles
 
@@ -184,4 +184,4 @@ Each exam profile defines its own criteria and scale. Build them from **official
 
 Show near any exam-scale estimate, and in the app's terms:
 
-> "Estimated score based on Examelon practice. It is not an official score. Official scores are only available from the official test. Examelon is not affiliated with or endorsed by ETS, the IELTS partners, Cambridge University Press & Assessment, Duolingo, Pearson or SHL."
+> "Estimated score based on Examelon practice. It is not an official score. Official scores are only available from the official test. Examelon is not affiliated with or endorsed by ETS, the IELTS partners, Cambridge University Press & Assessment, Pearson or SHL."
