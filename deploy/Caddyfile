@@ -1,3 +1,5 @@
+# Examelon's site in the server's shared Caddy (deploy/proxy). The deploy puts the real domain in the placeholder below
+# and copies the result to ~/proxy/sites/examelon.caddy, then reloads Caddy.
 {$API_DOMAIN} {
 	encode zstd gzip
 
@@ -12,7 +14,7 @@
 		request_body {
 			max_size 60MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 
 	# The listening editor saves one recording at a time (one audio file of up to 8 MB).
@@ -20,7 +22,7 @@
 		request_body {
 			max_size 10MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 
 	# The admin dashboard uploads audio files (up to 2 MB each).
@@ -28,7 +30,7 @@
 		request_body {
 			max_size 3MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 
 	# A Speaking answer is a WAV of up to two minutes (3.84 MB at 16 kHz mono); the server refuses anything over 4,000,000 bytes.
@@ -36,7 +38,7 @@
 		request_body {
 			max_size 4MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 
 	# A mock test's speaking answer can be as long (a spoken sample can last up to two minutes); the server checks the same 4,000,000 bytes.
@@ -44,7 +46,7 @@
 		request_body {
 			max_size 4MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 
 	# Everything else is small: a learner's recording is a few hundred KB of WAV.
@@ -52,6 +54,6 @@
 		request_body {
 			max_size 2MB
 		}
-		reverse_proxy api:8080
+		reverse_proxy examelon-api:8080
 	}
 }

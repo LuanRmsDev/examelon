@@ -1,0 +1,3 @@
+# Every app adds one file to ~/proxy/sites/ (Examelon: examelon.caddy, written by its deploy).
+# No file yet only gives a warning: Caddy starts and serves nothing.
+import /etc/caddy/sites/*.caddy

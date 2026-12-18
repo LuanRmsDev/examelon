@@ -159,24 +159,35 @@ jobs:
           done
           # The server must recognise its own origin: browsers send Origin even for the dashboard's own scripts.
           printf "PUBLIC_ORIGIN='https://%s'\n" "${API_DOMAIN:-api.examelon.app}" >> server.env
+      # The server's shared Caddy (deploy/proxy) must already run in ~/proxy: it is set up once by hand, never by a deploy.
       - name: Roll out
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API_DOMAIN: ${{ vars.API_DOMAIN || 'api.examelon.app' }}
         run: |
           SSH="ssh -i ~/.ssh/deploy_key $TARGET"
+          if ! $SSH 'test -d proxy/sites && docker network inspect proxy >/dev/null 2>&1'; then
+            echo "::error::The shared proxy is not running on the server (docs/engineering/environment-setup.md, step 3)"; exit 1
+          fi
+          sed "s/{\$API_DOMAIN}/$API_DOMAIN/" deploy/Caddyfile > examelon.caddy
           $SSH 'mkdir -p examelon'
-          scp -i ~/.ssh/deploy_key deploy/docker-compose.yml deploy/Caddyfile "$TARGET:examelon/"
+          scp -i ~/.ssh/deploy_key deploy/docker-compose.yml "$TARGET:examelon/"
           scp -i ~/.ssh/deploy_key server.env "$TARGET:examelon/.env"
           $SSH 'chmod 600 examelon/.env'
           # The job token only lives for this run, so log in, pull and log out in one go.
           echo "$GH_TOKEN" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin >/dev/null"
-          $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && docker image prune -f >/dev/null"
+          $SSH "cd examelon && API_IMAGE=$IMAGE:${{ github.sha }} docker compose pull api && API_IMAGE=$IMAGE:${{ github.sha }} docker compose up -d --remove-orphans && docker image prune -f >/dev/null"
           $SSH 'docker logout ghcr.io >/dev/null'
+          # The site goes in after the API is up, then Caddy reloads (it keeps serving the other apps meanwhile).
+          scp -i ~/.ssh/deploy_key examelon.caddy "$TARGET:proxy/sites/examelon.caddy"
+          $SSH 'cd proxy && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile'
       - name: Check it is up
+        env:
+          API_DOMAIN: ${{ vars.API_DOMAIN || 'api.examelon.app' }}
         run: |
           for i in $(seq 1 12); do
-            curl -fsS https://api.examelon.app/health && exit 0
+            curl -fsS "https://$API_DOMAIN/health" && exit 0
             sleep 10
           done
           echo "Health check failed"; exit 1

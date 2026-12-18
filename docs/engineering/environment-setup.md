@@ -95,7 +95,13 @@ The Always Free ARM shape is enough: `VM.Standard.A1.Flex` (the free tier allows
    sudo netfilter-persistent save
    sudo usermod -aG docker ubuntu && sudo systemctl enable --now docker
    ```
-6. Check from your machine before the first deploy: `ssh ubuntu@<ip>` works; `dig +short api.<domain>` returns the IP; `nc -vz <ip> 80` says *refused* (nothing listens yet) and not *timed out*. A timeout means a firewall layer is still closed: the security list, or the iptables order.
+6. **The shared proxy** (once per VM). One Caddy on 80/443 serves every app on the server; each app's deploy adds its own site file to `~/proxy/sites/` and reloads it. From the repository on your machine:
+   ```sh
+   scp -r deploy/proxy ubuntu@<ip>:proxy
+   ssh ubuntu@<ip> 'mkdir -p proxy/sites && cd proxy && docker compose up -d'
+   ```
+   It starts with no sites (a warning about an empty import is expected). The deploy refuses to run until it is up. Another app on the same VM joins the external `proxy` network under a unique alias and adds its own `~/proxy/sites/<app>.caddy`.
+7. Check from your machine before the first deploy: `ssh ubuntu@<ip>` works; `dig +short api.<domain>` returns the IP; `nc -vz <ip> 80` says *refused* (nothing listens yet) and not *timed out*. A timeout means a firewall layer is still closed: the security list, or the iptables order.
 
 ### 4. GitHub
 

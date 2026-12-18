@@ -62,7 +62,7 @@ All-or-nothing and idempotent; new sets are **drafts**. Read the sets on the das
 | Deploy | Merge to `main`, or Actions → Backend → Run workflow. Config changes (variables, secrets) apply on the next deploy |
 | Logs | `ssh ubuntu@<host> 'cd examelon && docker compose logs -f api'` |
 | Roll back | Re-run the deploy of an earlier commit, or on the VM `API_IMAGE=ghcr.io/<owner>/examelon-api:<sha> docker compose up -d` |
-| Reload Caddy by hand | `docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` (deploys already do this) |
+| Reload Caddy by hand | `cd ~/proxy && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` (deploys already do this). Caddy is shared by every app on the VM; Examelon's site is `~/proxy/sites/examelon.caddy` |
 | Rotate the R2 token | Create a new token, update the two secrets, redeploy, revoke the old one in Cloudflare |
 | Change the database password | Supabase → Project Settings → Database, update `DATABASE_PASSWORD`, redeploy |
 | Resize the VM | Edit the instance shape in Oracle; no rebuild |
@@ -79,8 +79,9 @@ Containers restart on their own after a reboot, and the VM keeps nothing irrepla
 | "Wrong e-mail or password" for a correct password | The user does not exist, its e-mail is not confirmed, or it is not in `ADMIN_EMAILS`. The page gives the same answer for all three on purpose |
 | QR code is a broken image | Fixed in the current dashboard. Supabase returns raw SVG, the page wraps it. Use the typed key under the QR meanwhile |
 | System: "File storage ... Cannot reach / Access denied" | `R2_BUCKET` is not exactly the bucket name (a stray `)` once caused this), or the token lacks Object Read & Write on that bucket. Test from the VM with the real keys: `curl --aws-sigv4 "aws:amz:auto:s3" --user "$R2_ACCESS_KEY_ID:$R2_SECRET_ACCESS_KEY" -I https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com/$R2_BUCKET` |
-| Port 80/443 times out | Cloud security list or the VM's iptables is closed ([step 3](environment-setup.md#3-oracle-cloud-vm)). *Refused* means the network is fine and nothing listens yet |
-| A Caddyfile change (headers, upload limit) has no effect | Caddy keeps the old config until reloaded. Deploys do it; by hand: `docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` |
+| Port 80/443 times out | Cloud security list or the VM's iptables is closed ([step 3](environment-setup.md#3-oracle-cloud-vm)). *Refused* means the network is fine and nothing listens yet: start the shared proxy (`cd ~/proxy && docker compose up -d`) |
+| Deploy fails with "The shared proxy is not running" | The VM has no `~/proxy` stack yet, or its network is gone. Set it up ([step 3](environment-setup.md#3-oracle-cloud-vm), the shared proxy) and run the deploy again |
+| A Caddyfile change (headers, upload limit) has no effect | Caddy keeps the old config until reloaded. Deploys do it; by hand: `cd ~/proxy && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` |
 | Server fails to start, "DATABASE_URL is set but R2_PUBLIC_BASE_URL is not" | Set both or neither |
 | Flyway or connection errors on start | `DATABASE_URL` is the direct host (IPv6 only) or the transaction pooler (6543). Use the session pooler, port 5432, user `postgres.<ref>` |
 | Deploy fails at "Write server settings" | The message names the variable: missing `SUPABASE_URL`, a partial group, an invalid `R2_BUCKET`, or a value with a quote or newline. It fails before touching the server |
@@ -91,11 +92,11 @@ Containers restart on their own after a reboot, and the VM keeps nothing irrepla
 
 ## Log retention (privacy policy: 30 days at most)
 
-Container logs hold IP addresses, so the privacy policy promises they are kept 30 days at most. `deploy/docker-compose.yml` rotates them by size (10 MB, 3 files), which alone does not bound the time on a quiet server. **Once, on the VM**, add a monthly job that recreates the containers (Docker deletes a removed container's logs):
+Container logs hold IP addresses, so the privacy policy promises they are kept 30 days at most. `deploy/docker-compose.yml` and the shared proxy's `deploy/proxy/docker-compose.yml` rotate them by size (10 MB, 3 files), which alone does not bound the time on a quiet server. **Once, on the VM**, add a monthly job that recreates the containers (Docker deletes a removed container's logs):
 
 ```
 crontab -e
-0 4 1 * *  cd ~/examelon && docker compose up -d --force-recreate >/dev/null 2>&1
+0 4 1 * *  cd ~/examelon && docker compose up -d --force-recreate >/dev/null 2>&1; cd ~/proxy && docker compose up -d --force-recreate >/dev/null 2>&1
 ```
 
 Every deploy also recreates the containers, which clears the logs too. Check with `docker inspect --format '{{.State.StartedAt}}' examelon-api-1` that the container is younger than 30 days.
