@@ -22,6 +22,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .top nav a[aria-current="page"] { background: var(--brand-soft); color: var(--on-brand-soft); }
 .who { display: flex; align-items: center; gap: 12px; }
 main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+/* Grid items default to min-width:auto, so a wide table would widen the page; .scroll scrolls it instead. */
+main > *, .card > * { min-width: 0; }
 .crumbs { font-size: 13px; color: var(--ink-muted); }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .row.between { justify-content: space-between; }
@@ -73,7 +75,12 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: v
 th button { all: unset; cursor: pointer; }
 tr.off td { opacity: .55; }
 td.sentence { min-width: 260px; max-width: 420px; }
-td.actions { white-space: nowrap; display: flex; gap: 6px; }
+/* A cell must stay a table cell: display:flex here took it out of the row and squeezed the other columns. */
+td.actions { white-space: nowrap; display: table-cell; }
+td.actions > * + * { margin-left: 6px; }
+td select { min-width: 8.5em; }
+.row > select { width: auto; }
+.row input[type="number"] { width: 5em; }
 .pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
 
 .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }

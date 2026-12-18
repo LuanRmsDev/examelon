@@ -12,12 +12,17 @@ data class ObjectUpload(
 
 data class StorageUsage(val objects: Long, val bytes: Long)
 
+/** One file in the bucket, as a listing shows it. */
+data class StoredObject(val key: String, val bytes: Long, val lastModified: java.time.Instant)
+
 /** What the server needs from the bucket. [R2Storage] is the real thing; tests use an in-memory one. */
 interface ObjectStore {
     fun put(upload: ObjectUpload)
     fun delete(key: String)
     fun exists(key: String): Boolean
     fun usage(prefix: String): StorageUsage
+    /** Every file whose key starts with [prefix]. */
+    fun list(prefix: String): List<StoredObject>
     fun ping(): Boolean
 
     /** Null when the bucket answers, otherwise a short, secret-free reason for the System page. */

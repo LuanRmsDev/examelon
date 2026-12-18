@@ -77,7 +77,12 @@ interface ListeningRepository {
 
     /** The ids among [ids] that a learner has already answered; those rows must stay. */
     fun answeredQuestions(ids: Collection<String>): Set<String>
-    fun testHasAttempts(id: String): Boolean
+    /**
+     * Removes the stored practice attempts of a test, or the stored answers to these questions. The server has not stored
+     * either since attempts were switched off (`recordAttempts`); this clears older rows so retired content can be deleted.
+     */
+    fun deleteAttemptsOfTest(id: String)
+    fun deleteAnswersTo(questionIds: Collection<String>)
     fun deleteQuestion(id: String)
     fun deletePassage(id: String)
     fun deleteTest(id: String)

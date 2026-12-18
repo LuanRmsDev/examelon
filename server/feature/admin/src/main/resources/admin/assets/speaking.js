@@ -42,12 +42,10 @@ export function speakingViews({ h, api, shell, toast, dialog, select, route, run
   }
 
   function confirmDelete(item) {
-    const confirmBox = h('input', { autocomplete: 'off', placeholder: item.id, 'aria-label': 'Type the id to confirm' });
-    const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good', disabled: true });
+    const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good' });
     const error = h('div', { class: 'error', role: 'alert', hidden: true });
-    confirmBox.addEventListener('input', () => { go.disabled = confirmBox.value !== item.id; });
     const d = dialog('Delete ' + item.id + '?', h('p', { text: 'The prompt is removed. A published prompt, or one that learners have answered, cannot be deleted: retire it instead.' }),
-      h('label', {}, 'Type ' + item.id + ' to confirm', confirmBox), error,
+      error,
       h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
     d.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault(); go.disabled = true;

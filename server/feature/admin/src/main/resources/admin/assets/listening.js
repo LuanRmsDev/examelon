@@ -33,11 +33,9 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
   }
 
   function confirmDelete(kind, item, what, extra) {
-    const confirmBox = h('input', { autocomplete: 'off', placeholder: item.id, 'aria-label': 'Type the id to confirm' });
-    const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good', disabled: true });
+    const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good' });
     const error = h('div', { class: 'error', role: 'alert', hidden: true });
-    confirmBox.addEventListener('input', () => { go.disabled = confirmBox.value !== item.id; });
-    const d = dialog('Delete ' + item.id + '?', h('p', {}, extra), h('label', {}, 'Type ' + item.id + ' to confirm', confirmBox), error,
+    const d = dialog('Delete ' + item.id + '?', h('p', {}, extra), error,
       h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
     d.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault(); go.disabled = true;
@@ -52,26 +50,95 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
 
   async function viewListening(tab) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
-    const [tests, passages] = await Promise.all([api('/listening/tests'), api('/listening/passages')]);
+    const [tests, passages, types] = await Promise.all([api('/listening/tests'), api('/listening/passages'), api('/exercises/task-types').catch(() => ({}))]);
+    const typeName = (code) => (types.listening && types.listening[code] && types.listening[code].title) || label(TASK_TYPES, code);
     const published = tests.filter((t) => t.status === 'published').length;
     const tile = (value, text) => h('div', { class: 'tile' }, h('b', { text: value }), h('span', { text }));
-    const testRows = tests.map((t) => h('tr', { class: t.status === 'published' ? '' : 'off' },
+    const isTests = tab === 'tests';
+    const filter = { q: '', status: '', type: '', level: '', exam: '', page: 1, size: 50 };
+    const body = h('div', {});
+
+    const testRow = (t) => h('tr', { class: t.status === 'published' ? '' : 'off' },
       h('td', { class: 'mono', text: t.id }), h('td', { class: 'sentence', text: t.title }), h('td', { text: label(EXAMS, t.exam) }),
       h('td', { text: cap(t.kind) }), h('td', { text: t.parts + ' parts · ' + t.questions + ' questions' }), h('td', { text: t.timeLimitSec ? Math.round(t.timeLimitSec / 60) + ' min' : '—' }),
       h('td', {}, statusSelect('tests', t)),
       h('td', { class: 'actions' },
         h('a', { class: 'btn small', href: '#/listening/test/' + t.id, text: 'Edit' }),
-        h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete('tests', t, 'Test', 'The test is removed. Its recordings stay. A test that learners have taken cannot be deleted; retire it instead.') }))));
-    const passageRows = passages.map((p) => h('tr', { class: p.status === 'published' ? '' : 'off' },
-      h('td', { class: 'mono', text: p.id }), h('td', { class: 'sentence', text: p.title }), h('td', { text: label(TASK_TYPES, p.taskType) }),
-      h('td', { text: p.accent + ' · ' + p.cefrLevel }), h('td', { text: fmtSeconds(p.durationMs) }), h('td', { text: p.questions }),
+        h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete('tests', t, 'Test', 'The test is removed. Its recordings stay. A published test cannot be deleted: retire it first.') })));
+    const passageRow = (p) => h('tr', { class: p.status === 'published' ? '' : 'off' },
+      h('td', { class: 'mono', text: p.id }), h('td', { class: 'sentence', text: p.title }), h('td', { text: typeName(p.taskType), title: p.taskType }),
+      h('td', { text: p.cefrLevel + ' · ' + p.accent }), h('td', { text: fmtSeconds(p.durationMs) + ' · ' + p.questions + (p.questions === 1 ? ' question' : ' questions') }),
+      h('td', { text: (p.usedBy || []).length ? (p.usedBy.length === 1 ? '1 test' : p.usedBy.length + ' tests') : '—', title: (p.usedBy || []).join('\n') }),
       h('td', {}, statusSelect('passages', p)),
       h('td', { class: 'actions' },
         h('button', { class: 'btn small', text: 'Play', onclick: (e) => togglePlay(p.audioUrl, e.target) }),
         h('a', { class: 'btn small', href: '#/listening/passage/' + p.id, text: 'Edit' }),
-        h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete('passages', p, 'Recording', 'The recording, its questions and its audio file are removed. A recording that a test uses, or whose questions learners answered, cannot be deleted.') }))));
-    const table = (head, rows, empty) => h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
-      h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted', text: empty }))))); 
+        h('button', { class: 'btn small danger', text: 'Delete', onclick: () => confirmDelete('passages', p, 'Recording',
+          (p.usedBy || []).length ? 'These tests use it: ' + p.usedBy.join(', ') + '. Delete them, or remove it from them, first.'
+            : 'The recording, its questions and its audio file are removed. A published recording cannot be deleted: retire it first.') })));
+
+    const items = isTests ? tests : passages;
+    const matches = () => items.filter((x) => (!filter.status || x.status === filter.status)
+      && (isTests ? (!filter.exam || x.exam === filter.exam) : (!filter.type || x.taskType === filter.type) && (!filter.level || x.cefrLevel === filter.level))
+      && (!filter.q || [x.id, x.title, isTests ? label(EXAMS, x.exam) : typeName(x.taskType) + ' ' + (x.usedBy || []).join(' ')].join(' ').toLowerCase().includes(filter.q)));
+
+    // Deletes one by one: each keeps its own checks (a published item or a recording still in a test is refused).
+    function deleteRetired(list) {
+      const kind = isTests ? 'tests' : 'passages';
+      const what = isTests ? 'tests' : 'recordings';
+      const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete ' + list.length + ' ' + what });
+      const error = h('div', { class: 'error', role: 'alert', hidden: true });
+      const d = dialog('Delete ' + list.length + ' retired ' + what + '?',
+        h('p', { text: isTests ? 'They are removed for good. Their recordings stay.' : 'They are removed for good, with their questions and audio files. A recording a test still uses is skipped: delete the test first.' }),
+        h('p', { class: 'small muted mono', text: list.map((x) => x.id).join(', ') }), error,
+        h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
+      d.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault(); go.disabled = true;
+        const refused = [];
+        for (const x of list) {
+          go.textContent = 'Deleting ' + x.id + '…';
+          try { await api(`/listening/${kind}/${x.id}`, { method: 'DELETE', headers: { 'X-Confirm-Delete': x.id } }); } catch (err) { refused.push(x.id + ': ' + err.message); }
+        }
+        if (refused.length) { error.textContent = (list.length - refused.length) + ' deleted. Not deleted: ' + refused.join(' · '); error.hidden = false; go.hidden = true; d.addEventListener('close', route, { once: true }); }
+        else { d.close(); toast(list.length + ' ' + what + ' deleted'); route(); }
+      });
+    }
+
+    function draw() {
+      const all = matches();
+      const pages = Math.max(1, Math.ceil(all.length / filter.size));
+      filter.page = Math.min(filter.page, pages);
+      const shown = all.slice((filter.page - 1) * filter.size, filter.page * filter.size);
+      const retired = all.filter((x) => x.status === 'retired');
+      const go = (n) => { filter.page = Math.min(Math.max(1, n), pages); draw(); };
+      const sizeBox = h('select', { 'aria-label': 'Rows per page', onchange: (e) => { filter.size = Number(e.target.value); filter.page = 1; draw(); } },
+        [25, 50, 100, 250, 500].map((n) => h('option', { value: String(n), selected: n === filter.size, text: n + ' per page' })));
+      const pager = () => h('div', { class: 'pager' },
+        h('button', { class: 'btn small', text: 'Previous', disabled: filter.page <= 1, onclick: () => go(filter.page - 1) }),
+        h('span', { class: 'muted small', text: 'Page ' + filter.page + ' of ' + pages }),
+        h('button', { class: 'btn small', text: 'Next', disabled: filter.page >= pages, onclick: () => go(filter.page + 1) }));
+      const head = isTests ? ['Id', 'Title', 'Exam', 'Kind', 'Content', 'Time', 'Status', ''] : ['Id', 'Title', 'Type', 'Level', 'Content', 'Used by', 'Status', ''];
+      const rows = shown.map(isTests ? testRow : passageRow);
+      body.replaceChildren(
+        h('div', { class: 'row between' },
+          h('span', { class: 'muted small', text: all.length + ' of ' + items.length + (isTests ? ' tests' : ' recordings') + ' match' }),
+          h('div', { class: 'row' }, sizeBox, pager(),
+            h('button', { class: 'btn small danger', text: 'Delete the ' + retired.length + ' retired that match', disabled: retired.length === 0, onclick: () => deleteRetired(retired) }))),
+        h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((t) => h('th', { text: t })))),
+          h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: String(head.length), class: 'muted',
+            text: items.length ? 'Nothing matches.' : isTests ? 'No tests yet. Create one from recordings.' : 'No recordings yet.' }))))),
+        h('div', { class: 'row' }, pager()));
+    }
+
+    const search = h('input', { type: 'search', placeholder: isTests ? 'Search id, title or exam' : 'Search id, title, type or test', 'aria-label': 'Search',
+      oninput: (e) => { filter.q = e.target.value.trim().toLowerCase(); filter.page = 1; draw(); } });
+    const pick = (name, options, key) => { const el = select(name, options, ''); el.addEventListener('change', () => { filter[key] = el.value; filter.page = 1; draw(); }); return el; };
+    const usedTypes = [...new Set(passages.map((p) => p.taskType))].map((c) => [c, typeName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
+    const filters = isTests
+      ? [search, pick('Exam', [['', 'All exams'], ...EXAMS.filter(([v]) => tests.some((t) => t.exam === v))], 'exam'), pick('Status', [['', 'Any status'], ...STATUSES], 'status')]
+      : [search, pick('Type', [['', 'All types'], ...usedTypes], 'type'), pick('Level', [['', 'All levels'], ...LEVELS.map((l) => [l, l])], 'level'), pick('Status', [['', 'Any status'], ...STATUSES], 'status')];
+    draw();
+
     shell('features',
       h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / Listening'),
       h('div', { class: 'row between' },
@@ -80,11 +147,47 @@ export function listeningViews({ h, api, shell, toast, dialog, fmtSeconds, cap, 
       h('section', { class: 'card' }, h('div', { class: 'tiles' }, tile(tests.length, 'Tests'), tile(published, 'Published tests'), tile(passages.length, 'Recordings'),
         tile(passages.reduce((n, p) => n + p.questions, 0), 'Questions'))),
       h('div', { class: 'tabs', role: 'tablist' },
-        h('a', { href: '#/listening', 'aria-current': tab === 'tests' ? 'page' : null, text: 'Tests' }),
-        h('a', { href: '#/listening/passages', 'aria-current': tab === 'passages' ? 'page' : null, text: 'Recordings' })),
-      h('section', { class: 'card' }, tab === 'tests'
-        ? table(['Id', 'Title', 'Exam', 'Kind', 'Content', 'Time', 'Status', ''], testRows, 'No tests yet. Create one from recordings.')
-        : table(['Id', 'Title', 'Type', 'Accent · level', 'Length', 'Questions', 'Status', ''], passageRows, 'No recordings yet.')));
+        h('a', { href: '#/listening', 'aria-current': isTests ? 'page' : null, text: 'Tests' }),
+        h('a', { href: '#/listening/passages', 'aria-current': isTests ? null : 'page', text: 'Recordings' })),
+      h('section', { class: 'card' }, h('div', { class: 'filters' }, filters), body),
+      unusedFilesCard());
+  }
+
+  // Files in the bucket that no recording points to: left by content removed in a migration, or by an upload whose save failed.
+  function unusedFilesCard() {
+    const out = h('div', {});
+    const find = h('button', { class: 'btn', type: 'button', text: 'Find unused files' });
+    const mb = (b) => (b / 1e6).toFixed(1) + ' MB';
+    find.addEventListener('click', async () => {
+      find.disabled = true; out.replaceChildren(h('p', { class: 'muted', text: 'Looking through the bucket…' }));
+      try {
+        const r = await api('/listening/unused-files');
+        if (!r.files.length) { out.replaceChildren(h('p', { class: 'muted', text: 'No unused files. Every file under listening/ belongs to a recording.' })); return; }
+        const del = h('button', { class: 'btn danger', type: 'button', text: 'Delete these ' + r.files.length + ' files' });
+        del.addEventListener('click', () => {
+          const go = h('button', { class: 'btn danger', type: 'submit', text: 'Delete for good' });
+          const error = h('div', { class: 'error', role: 'alert', hidden: true });
+          const d = dialog('Delete ' + r.files.length + ' unused files?', h('p', { text: 'They are removed from the bucket for good (' + mb(r.bytes) + '). The list is checked again first, so a file a recording uses now is kept.' }), error,
+            h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => d.close() })));
+          d.querySelector('form').addEventListener('submit', async (e) => {
+            e.preventDefault(); go.disabled = true;
+            try {
+              const res = await api('/listening/unused-files', { method: 'DELETE' });
+              d.close(); toast(res.failed ? res.deleted + ' files deleted, ' + res.failed + ' could not be. Try again' : res.deleted + ' files deleted (' + mb(res.bytes) + ')', res.failed > 0);
+              out.replaceChildren(); find.click();
+            } catch (err) { error.textContent = err.message; error.hidden = false; go.disabled = false; }
+          });
+        });
+        out.replaceChildren(h('p', { text: r.files.length + ' files, ' + mb(r.bytes) + '. Files uploaded in the last hour are not listed.' }),
+          h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['File', 'Size', 'Uploaded'].map((t) => h('th', { text: t })))),
+            h('tbody', {}, r.files.map((f) => h('tr', {}, h('td', { class: 'mono', text: f.key }), h('td', { text: (f.bytes / 1000).toFixed(0) + ' KB' }),
+              h('td', { text: new Date(f.lastModified).toLocaleString() })))))),
+          h('div', { class: 'row' }, del));
+      } catch (err) { out.replaceChildren(h('div', { class: 'error', role: 'alert', text: err.message })); } finally { find.disabled = false; }
+    });
+    return h('section', { class: 'card' }, h('h2', { text: 'Unused files' }),
+      h('p', { class: 'muted', text: 'Audio and pictures in the bucket that no recording uses, such as files of content removed in an update. Deleting a recording here removes its own files already.' }),
+      h('div', { class: 'row' }, find), out);
   }
 
   let playingUrl = null;

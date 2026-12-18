@@ -22,7 +22,7 @@ Listening content is added through the admin API, not by running a loader with s
 2. **Publish:** `PATCH /admin/api/listening/passages/{id}/status` for each recording, then `PATCH /admin/api/listening/tests/{id}/status` with `{"status":"published"}`. A test cannot be published before its recordings.
 3. **Check:** `curl https://api.<domain>/v1/listening/tests` lists the published tests.
 
-Day to day, use the **Listening** screen of the dashboard instead: it lists tests and recordings, changes their status, edits text, questions and keys, adds a recording (audio upload plus typed transcript) and builds tests. Deleting is refused while a test uses an item or learners have answered or taken it; retire it instead.
+Day to day, use the **Listening** screen of the dashboard instead: it lists tests and recordings, changes their status, edits text, questions and keys, adds a recording (audio upload plus typed transcript) and builds tests. Search and filter both lists by type, level, exam or status. Delete is refused while an item is published (retire it first) or while a test uses a recording (the *Used by* column names them); *Delete the N retired that match* removes every retired item the filters show. **Unused files**, at the bottom, finds files under `listening/` that no recording uses (such as files of content removed in a migration) and deletes them.
 4. **Take something down:** retire the test first, then its recordings. Retiring is reversible; nothing is deleted.
 
 Importing an id again updates it. A changed recording is stored under a new file name (files are cached for a year) and the old file is removed. Every step is in the audit log.

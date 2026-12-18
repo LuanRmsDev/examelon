@@ -133,13 +133,24 @@ class JdbcListeningRepository(private val dataSource: DataSource) : ListeningRep
         }
     }
 
-    override fun testHasAttempts(id: String): Boolean = dataSource.connection.use { conn ->
-        conn.prepareStatement("SELECT 1 FROM listening_attempts WHERE test_id = ? LIMIT 1").use { st ->
-            st.setString(1, id); st.executeQuery().use { it.next() }
+    override fun deleteQuestion(id: String) = deleteById("listening_questions", id)
+    override fun deleteAttemptsOfTest(id: String) {
+        // listening_answers goes with its attempt (ON DELETE CASCADE).
+        dataSource.connection.use { conn ->
+            conn.prepareStatement("DELETE FROM listening_attempts WHERE test_id = ?").use { st -> st.setString(1, id); st.executeUpdate() }
         }
     }
 
-    override fun deleteQuestion(id: String) = deleteById("listening_questions", id)
+    override fun deleteAnswersTo(questionIds: Collection<String>) {
+        if (questionIds.isEmpty()) return
+        dataSource.connection.use { conn ->
+            conn.prepareStatement("DELETE FROM listening_answers WHERE question_id IN (${questionIds.joinToString { "?" }})").use { st ->
+                questionIds.forEachIndexed { i, q -> st.setString(i + 1, q) }
+                st.executeUpdate()
+            }
+        }
+    }
+
     override fun deletePassage(id: String) = deleteById("listening_passages", id)
     override fun deleteTest(id: String) = deleteById("listening_tests", id)
 
