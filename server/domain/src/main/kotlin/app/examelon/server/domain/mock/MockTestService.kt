@@ -103,7 +103,8 @@ class MockTestService(
             val p = d.profile
             val missing = missing(d, rows)
             MockExam(p.code, p.title, p.totalSeconds, p.sections.map(::info), available = missing.isEmpty() || allowPartial,
-                note = if (missing.isEmpty()) null else "Not available yet: it still needs content for ${missing.joinToString(", ")}.")
+                note = if (missing.isEmpty()) null else "Not available yet: it still needs content for ${missing.joinToString(", ")}.",
+                differences = d.differences)
         })
     }
 

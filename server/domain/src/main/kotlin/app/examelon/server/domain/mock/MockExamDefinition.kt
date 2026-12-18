@@ -26,6 +26,12 @@ interface MockExamDefinition {
     /** The source of each [app.examelon.shared.exam.ExamTask.type] of the profile that is built from sets. Speaking tasks are handled by the service. */
     val sources: Map<String, TaskSource>
 
+    /**
+     * How this mock test differs from the real exam and what it leaves out, one short sentence each in words a learner reads: shown
+     * before the test starts. Required, so every exam says it; keep it in step with the known gaps in `exams/<exam>/README.md`.
+     */
+    val differences: List<String>
+
     /** The result on the exam's scale from the learner's estimated skills (keyed by skill name, as in the level estimator). */
     fun report(skills: Map<String, SkillEstimate>): MockScoreReport
 }

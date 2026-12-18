@@ -61,6 +61,7 @@ class MockTaskRulesTest {
     }
 
     private object RulesMock : MockExamDefinition {
+        override val differences = listOf("A test exam.")
         private val levels = listOf("B1")
         override val profile = ExamProfile(
             "rules_exam", "Rules", "2026-12",

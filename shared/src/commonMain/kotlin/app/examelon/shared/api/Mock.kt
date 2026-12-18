@@ -16,6 +16,8 @@ data class MockExam(
     val available: Boolean,
     /** Why a test is not available yet, in words the learner can read. */
     val note: String? = null,
+    /** How this mock test differs from the real exam, one short sentence each, shown before the learner starts. Added later. */
+    val differences: List<String> = emptyList(),
 )
 
 /** One section of an exam as the learner is told about it before starting: its length and the rules it follows. */

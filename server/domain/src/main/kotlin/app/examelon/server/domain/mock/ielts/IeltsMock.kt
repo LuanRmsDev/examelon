@@ -12,6 +12,15 @@ import app.examelon.shared.level.SkillEstimate
 object IeltsMock : MockExamDefinition {
     override val profile = IeltsAcademic.profile
 
+    override val differences = listOf(
+        "Speaking is eight recorded questions marked by software. The real test is a live, three-part conversation with an examiner, including a one-minute talk.",
+        "Writing is marked by software. Task 1 shows tables only (the real one also uses graphs, charts, maps and processes), and Task 2 does not count double.",
+        "Reading passages and recordings are shorter than the real ones, and matching headings, diagram and map questions are not included yet.",
+        "In the real Reading and Writing you can move back and forth. Here you cannot go back.",
+        "The question pool is small, so you will see repeats after a few tests.",
+        "The recordings use generated voices, two at most in each.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         "part_1_conversation" to TaskSource(listOf(ExerciseSkill.LISTEN_WRITE), setOf("ielts_part_one")),
         "part_2_monologue" to TaskSource(listOf(ExerciseSkill.LISTEN_WRITE), setOf("ielts_part_two")),

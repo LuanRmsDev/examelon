@@ -18,6 +18,15 @@ object PteAcademicMock : MockExamDefinition {
     /** A recording of the exam's own: a listening question, or a speaking question that plays it first, or a picture to describe. */
     private fun recording(topic: String) = own(ExerciseSkill.LISTEN_WRITE, topic)
 
+    override val differences = listOf(
+        "Speaking and writing are marked by our software, not by Pearson's scoring models.",
+        "The overall score is the average of the four skills. Pearson's own formula is not published.",
+        "There is no Personal Introduction.",
+        "Respond to a Situation shows the situation as text. The real exam plays it as a recording.",
+        "Multiple Choice, Multiple Answers tells you how many answers to choose. The real exam does not.",
+        "Recordings use generated voices and are shorter than most real ones. Some reading texts are easier than in the real exam.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         // Speaking. Read Aloud, Respond to a Situation: prompts tagged for the exam. Repeat Sentence: the shared Listen & Repeat clips.
         "describe_image" to recording("pte_describe_image"),

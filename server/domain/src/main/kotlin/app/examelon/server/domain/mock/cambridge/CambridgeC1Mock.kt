@@ -15,6 +15,16 @@ object CambridgeC1Mock : MockExamDefinition {
     private fun reading(topic: String) = TaskSource(listOf(ExerciseSkill.READING), setOf(topic))
     private fun listening(topic: String) = TaskSource(listOf(ExerciseSkill.LISTEN_WRITE), setOf(topic))
 
+    override val differences = listOf(
+        "Speaking is eight recorded questions marked by software. The real test is paired, with pictures and two examiners.",
+        "Writing is marked by software, and Part 2 gives one task instead of a choice of three.",
+        "Key word transformations are marked right or wrong. The real exam gives a mark for each half of the answer.",
+        "Texts and recordings are shorter than the real ones, with two voices at most.",
+        "In the real exam you can go back inside a paper. Here you cannot go back.",
+        "The question pool is small, so you will see repeats after a few tests.",
+        "The recordings use generated voices.",
+    )
+
     override val sources: Map<String, TaskSource> = mapOf(
         "multiple_choice_cloze" to reading("cambridge_multiple_choice_cloze"),
         "open_cloze" to reading("cambridge_open_cloze"),
