@@ -66,8 +66,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "From next month, the staff car park behind Building C will be reserved for people with a permit. Permits are free but must be requested through the facilities office by 28 February. Employees who cycle to work can use the new bike shelter, which has space for sixty bicycles. Visitors should use the car park at the front, where the first hour is free.",
@@ -118,7 +117,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -172,7 +170,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -289,7 +286,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -351,7 +347,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -410,7 +405,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -532,7 +526,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -638,7 +631,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -692,7 +684,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -751,7 +742,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -810,7 +800,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -864,7 +853,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -980,8 +968,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear passenger, your flight BA204 to Madrid on 6 June has been moved from 9.15 a.m. to 11.40 a.m. because of a problem with the aircraft. You do not need to do anything, as your seat remains the same. If the new time is not suitable, you can change to another date free of charge or ask for a full refund within thirty days. We are very sorry for the inconvenience and thank you for your patience.",
@@ -1032,7 +1019,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1089,8 +1075,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "In most countries, women earn less on average than men, but the reasons are disputed. Part of the gap is explained by differences in occupation and working hours, since women are more likely to work part-time or to take career breaks for childcare. When these factors are accounted for, a smaller difference remains, which some economists attribute to discrimination and others to differences in negotiation. Policies such as shared parental leave and pay transparency have narrowed the gap in some countries, though progress has been slow, and few experts believe that any single measure will close it.",
@@ -1141,7 +1126,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1256,7 +1240,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1307,8 +1290,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear client, we are pleased to inform you that from 2 November our office will move to larger premises at 45 Harbour Street, only five minutes from our current address. Our telephone numbers and email addresses will stay the same. During the move on 30 and 31 October, the office will be closed, but we will check emails twice a day. Parking is available behind the new building, and the nearest station is two blocks away. We look forward to welcoming you.",
@@ -1362,8 +1344,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Taking action on climate change is attracting more and more attention. Everyday choices such as travel and food add up and show leaders that people care. Many people add that the effects can already be seen in everyday life. Others are less sure. Only governments and big companies can change energy, industry and transport on the needed scale. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -1475,8 +1456,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about leading a healthy lifestyle. According to the researchers, diet, exercise and sleep are personal choices that only individuals control. However, a large minority disagreed. They argued that governments set food rules, build parks and run hospitals, so they share responsibility. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1583,8 +1563,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The city council has approved plans to build forty kilometres of new bike lanes over the next three years. The project, which will cost twelve million euros, aims to persuade more people to cycle to work and school. Currently, only six per cent of journeys in the city are made by bicycle, compared with twenty-five per cent in neighbouring Aarhus. Some shop owners have objected, saying that removing parking spaces will reduce their customers. The council says that studies in other cities show that cyclists shop more often and spend as much as drivers.",
@@ -1693,7 +1672,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1744,7 +1722,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1853,7 +1830,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1901,7 +1877,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2020,8 +1995,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Once a thriving resort, the town of Ravensea fell into decline in the 1980s as holidaymakers began to choose cheaper flights abroad. Shops closed, hotels were converted into flats and the young left for the cities. In the past decade, however, an unlikely revival has begun, led by artists who were drawn by low rents and the quality of the light. Galleries and studios have opened in the old amusement arcades, and a yearly arts festival now attracts visitors from across the country. Locals are cautiously optimistic, though some fear that rising prices will eventually drive out the very artists who revived the town.",
@@ -2075,7 +2049,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2192,7 +2165,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2301,8 +2273,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about gender equality in business leadership. According to the researchers, quotas correct old unfairness and bring different views to decisions. However, a large minority disagreed. They argued that jobs should go to the best person, whatever their sex. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -2356,7 +2327,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2407,8 +2377,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome meeting people online? Supporters say that apps widen the circle and help busy people to meet. Critics reply that meeting in person shows personality and is safer. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -2462,7 +2431,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2513,8 +2481,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear colleagues, I am pleased to announce that Priya Nair will join us as head of finance on 1 September, replacing Henry Coates, who is retiring after twenty-two years with the company. Priya brings extensive experience from the banking sector and will be introduced to the team at the staff meeting on 2 September. Henry's farewell lunch will take place on Friday 29 August; if you would like to attend, please let Sarah know by Monday. Best regards, Jon Ellis, Managing Director",
@@ -2681,8 +2648,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Present: J. Kim (chair), R. Alvarez, S. Osei, T. Brandt. Apologies: M. Lund. Item 1: The budget for the third quarter was approved with one change: marketing will receive an additional 5,000 euros for the autumn campaign. Item 2: The move to the new offices has been delayed until November because of building work. S. Osei will update staff by email. Item 3: R. Alvarez proposed a quarterly staff survey. The committee agreed to discuss it at the next meeting on 14 September. Action: T. Brandt to send the revised budget by Friday.",
@@ -2736,7 +2702,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2784,7 +2749,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2841,7 +2805,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3076,8 +3039,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "When Johannes Gutenberg introduced movable type to Europe around 1450, the cost of producing books fell dramatically. Before then, a book had to be copied by hand, which took months and made it a luxury. Within fifty years, millions of books had been printed, and literacy began to spread beyond the church and the nobility. Ideas travelled faster than ever before, helping to fuel the Reformation and the growth of science. Some historians argue that the printing press shaped modern society as profoundly as the internet has shaped ours.",
@@ -3128,7 +3090,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3185,8 +3146,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The envelope had been sitting behind the radiator for years, and when Clara finally pulled it out, the stamp was a currency that no longer existed. She hesitated. The handwriting was her grandmother's, and the address was her own, though she had moved away long before the letter could have arrived. Inside was a single sheet, folded in three. \"I never told you,\" it began, \"why I left the village.\" Clara sat on the floor, forgetting the boxes that still needed packing, and began to read.",
@@ -3408,7 +3368,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3464,7 +3423,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3519,7 +3477,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3570,7 +3527,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3676,7 +3632,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3728,7 +3683,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3785,8 +3739,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about public funding for the arts. According to the researchers, museums, music and theatre give people culture, jobs and a reason to visit a city. However, a large minority disagreed. They argued that public money should go first to health, schools and transport. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -4187,8 +4140,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome the future of public libraries? Supporters say that libraries offer free books, internet and quiet places to study. Critics reply that books and information are available online, and libraries cost money. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -4239,7 +4191,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4414,7 +4365,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4474,8 +4424,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The village library in Oakham, which was due to close in March, has been saved by a group of volunteers. Forty residents have agreed to run it in shifts so that it can stay open five days a week. The council will continue to pay for heating and electricity, while the volunteers will organise events such as reading groups for children. Library manager Jo Weston said that without the community's support the building would have been sold. The library will reopen next week with a party for everyone.",
@@ -4526,7 +4475,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4580,7 +4528,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4703,8 +4650,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Home & Style is closing its old town branch after twenty years, and everything must go. All furniture is reduced by 30%, and some items by up to 60%. Delivery is free within ten kilometres. Sale items cannot be returned, but faulty goods will be replaced. The sale ends when the stock is gone, and no later than 30 November.",
@@ -4758,7 +4704,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4817,8 +4762,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "In 1950, fewer than one in three people lived in cities; today more than half do, and the proportion continues to rise. The fastest growth is in Asia and Africa, where cities such as Lagos and Dhaka add hundreds of thousands of residents each year. Planners warn that infrastructure often fails to keep pace: housing, water and transport lag behind arrivals, and informal settlements spread at the edges. Yet cities are also engines of prosperity, and their density can reduce the per capita use of energy. Whether urban growth proves a blessing or a burden depends largely on how well it is managed.",
@@ -4932,7 +4876,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4987,8 +4930,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Ms Tanaka, thank you for taking the time to interview me yesterday for the project coordinator position. I enjoyed learning more about your team and the exciting work you are doing in renewable energy. Our conversation has strengthened my interest in the role, and I believe my experience of managing small teams would be a good match. If you need any further information, please do not hesitate to contact me. I look forward to hearing from you. Sincerely, Omar Haddad",
@@ -5039,7 +4981,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5093,7 +5034,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5202,7 +5142,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5493,7 +5432,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -5552,7 +5490,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],

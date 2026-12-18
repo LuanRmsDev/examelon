@@ -1,6 +1,6 @@
 # Pictures: sources and licenses
 
-Every picture here is CC0 1.0 (public domain dedication), checked through the Wikimedia Commons API (the file's own license field) on 2026-12-17, and looked at by eye: no recognisable faces, and no brand, logo, business name or address that can be read. Files are re-encoded as JPEG, 860 px at most on the longer side; nothing else was changed. Add a row, with the source page and the license you saw there, before adding a picture. Only CC0, public domain or our own work is allowed. These pictures are the Duolingo English Test's own: no other exam uses them.
+Every picture here is CC0 1.0 (public domain dedication), checked through the Wikimedia Commons API (the file's own license field) on 2026-12-17, and looked at by eye: no recognisable faces, and no brand, logo, business name or address that can be read. Files are re-encoded as JPEG, 860 px at most on the longer side; nothing else was changed. Add a row, with the source page and the license you saw there, before adding a picture. Only CC0, public domain or our own work is allowed.
 
 | File | Original | Author | License | Source page |
 | --- | --- | --- | --- | --- |

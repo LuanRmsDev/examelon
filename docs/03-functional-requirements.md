@@ -66,7 +66,7 @@ The product is split into **modules** so it is easy to build and so new exercise
 | LIS-04 | Audio content types: short utterances, dialogues and conversations, announcements, lectures and academic talks, workplace conversations. | P1 |
 | LIS-05 | After answering, show the transcript and highlight the segment that contains the answer. | P1 |
 | LIS-06 | An explanation for each answer. | P1 |
-| LIS-07 | In exam mode, limit replays according to the exam's rule (once for TOEIC, twice for Cambridge, up to three times for DET Listen and Type). | P1 |
+| LIS-07 | In exam mode, limit replays according to the exam's rule (once for TOEIC, twice for Cambridge). | P1 |
 | LIS-08 | Summarize a spoken text in writing, corrected by AI. | P2 |
 | LIS-09 | A note-taking pad, switched on or off according to the exam's rule. | P2 |
 
@@ -88,7 +88,7 @@ The product is split into **modules** so it is easy to build and so new exercise
 | SPK-10 | Improvement suggestions and an improved model answer. | P1 |
 | SPK-11 | A score for each criterion on the CEFR-based internal scale. | P1 |
 | SPK-12 | Scores on the target exam's rubric and scale, shown as ranges. | P3 |
-| SPK-13 | An AI examiner by voice that asks follow-up questions adapted to the answers (IELTS Speaking, TOEFL Take an Interview, DET Interactive Speaking). | P2 |
+| SPK-13 | An AI examiner by voice that asks follow-up questions adapted to the answers (IELTS Speaking, TOEFL Take an Interview). | P2 |
 | SPK-14 | An AI partner candidate for paired tasks (Cambridge Speaking). | P3 |
 | SPK-15 | A history of recordings, so the user can hear their own progress. | P1 |
 | SPK-16 | Detect memorized or template-like answers and warn the user. | P2 |
@@ -138,7 +138,7 @@ The user picks an exam and takes a mock test. **Each exam has its own format and
 | SIM-01 | Mock tests by skill or section (for example, "IELTS Listening" only). | P2 |
 | SIM-02 | Full mock tests. | P2 (generic), P3 (exam-specific) |
 | SIM-03 | Exam-specific structure: section order, timing, item types and rules (replay limits, adaptive stages, no pause where the real exam has none). | P3 |
-| SIM-04 | An adaptive engine that can be configured per exam: linear, multistage (TOEFL Reading and Listening) or adaptive item by item (DET). | P3 |
+| SIM-04 | An adaptive engine that can be configured per exam: linear, multistage (TOEFL Reading and Listening) or adaptive item by item. | P3 |
 | SIM-05 | An instructions screen before each section. | P2 |
 | SIM-06 | Rules specific to each question type. | P3 |
 | SIM-07 | A layout that resembles the exam's (timer, navigation, screen structure) without using logos or official content. | P3 |
@@ -147,7 +147,7 @@ The user picks an exam and takes a mock test. **Each exam has its own format and
 | SIM-10 | Mock test history and comparison over time. | P3 |
 | SIM-11 | Resume an interrupted mock test, with a note when the real exam would not allow it. | P2 |
 
-Exams supported over time: IELTS (Academic and General Training), TOEFL iBT, Cambridge (B2 First, C1 Advanced, C2 Proficiency), TOEIC L&R, Duolingo English Test, PTE Academic, SVAR. CEFR is used as a common level scale, not as an exam.
+Exams supported over time: IELTS (Academic and General Training), TOEFL iBT, Cambridge (B2 First, C1 Advanced, C2 Proficiency), TOEIC L&R, PTE Academic, SVAR. CEFR is used as a common level scale, not as an exam.
 
 ## PRG — Progress & analytics
 

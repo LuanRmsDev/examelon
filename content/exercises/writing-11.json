@@ -7,7 +7,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -59,7 +58,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -228,8 +226,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -340,7 +337,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -392,7 +388,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -616,7 +611,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -719,7 +713,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -762,7 +755,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1045,8 +1037,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1099,7 +1090,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1143,8 +1133,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1196,7 +1185,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1306,8 +1294,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether traditional festivals and customs are losing importance and that is a good thing. Please post your view and explain it with a reason or an example.\n\nAnna: Customs give people identity, history and a sense of community.\n\nBen: Some traditions are outdated, and societies must change with time.",
@@ -1361,8 +1348,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether meeting partners online is better than meeting people in person. Please post your view and explain it with a reason or an example.\n\nAnna: Apps widen the circle and help busy people to meet.\n\nBen: Meeting in person shows personality and is safer.",
@@ -1469,7 +1455,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1580,7 +1565,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1688,7 +1672,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1741,7 +1724,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1842,8 +1824,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1952,7 +1933,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2111,7 +2091,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2154,7 +2133,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2428,7 +2406,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2538,7 +2515,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2581,7 +2557,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -2853,7 +2828,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2905,7 +2879,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3016,8 +2989,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether noise in cities is a serious health problem. Please post your view and explain it with a reason or an example.\n\nAnna: Noise causes stress and poor sleep and can harm hearing.\n\nBen: People get used to noise, and cities will always be noisy.",
@@ -3130,7 +3102,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3409,8 +3380,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3519,7 +3489,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"

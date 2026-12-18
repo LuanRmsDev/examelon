@@ -7,8 +7,7 @@
    "text": "You bought a pair of headphones last week and one side has stopped working. Go back to the shop and explain the problem to the assistant. Say what you would like them to do.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -21,8 +20,7 @@
    "text": "You bought a jacket online, but it is too small. Call the customer service department, explain the problem and ask what you can do.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -36,7 +34,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -51,7 +48,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -66,7 +62,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -80,8 +75,7 @@
    "text": "You cannot find the section with batteries in a big supermarket. Ask an assistant for help and explain exactly what kind of batteries you need.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -95,7 +89,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -109,8 +102,7 @@
    "text": "You missed the last train home. Go to the information desk, explain the situation and ask about other ways to get home tonight.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -123,8 +115,7 @@
    "text": "Your suitcase did not arrive at the airport. Explain the problem to the airline staff, describe the suitcase and say where you can be contacted.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -138,7 +129,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -153,7 +143,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -167,8 +156,7 @@
    "text": "You are in a new city and need to find the central station. Ask a passer by for directions and check that you understood the instructions.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -182,7 +170,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -197,7 +184,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -211,8 +197,7 @@
    "text": "You want to buy two train tickets to the coast for Saturday. Speak to the ticket seller, say when you want to travel and ask about the cheapest option.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -225,8 +210,7 @@
    "text": "You need a day off next week to go to a family wedding. Speak to your manager, explain why you need the time and suggest how your work can be covered.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -240,7 +224,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -255,7 +238,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -270,7 +252,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -285,7 +266,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -299,8 +279,7 @@
    "text": "It is your first day at a new job. Introduce yourself to the team, say what you did before and mention what you hope to learn.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -314,7 +293,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -329,7 +307,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -343,8 +320,7 @@
    "text": "Your colleague is out of the office and someone phones for them. Take a message and make sure you have the caller's name, number and reason for calling.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -358,7 +334,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -372,8 +347,7 @@
    "text": "You did not understand part of a lesson. Go to your teacher after class, explain what you did not understand and ask for help.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -387,7 +361,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -402,7 +375,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -416,8 +388,7 @@
    "text": "You want to join an evening course. Phone the college, ask about the days, the price and whether beginners are accepted.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -431,7 +402,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -446,7 +416,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -460,8 +429,7 @@
    "text": "You would like to find someone to practise English with. Speak to a classmate, suggest meeting regularly and say what you would like to practise.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -475,7 +443,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -489,8 +456,7 @@
    "text": "The heating in your flat has stopped working in winter. Phone your landlord, explain the problem and ask when it can be repaired.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -504,7 +470,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -519,7 +484,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -533,8 +497,7 @@
    "text": "You need a ladder to change a light bulb. Ask your neighbour if you can borrow theirs, explain why and say when you will return it.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -548,7 +511,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -562,8 +524,7 @@
    "text": "You want to invite friends to dinner on Saturday. Phone one of them, explain the plan and ask whether they have any food they cannot eat.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -577,7 +538,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -591,8 +551,7 @@
    "text": "You have a bad toothache. Phone the dentist's office, explain the problem and ask for the earliest possible appointment.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -605,8 +564,7 @@
    "text": "You have a sore throat and a cough. Explain your symptoms to the pharmacist and ask what medicine would help.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -620,7 +578,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -635,7 +592,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -650,7 +606,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -664,8 +619,7 @@
    "text": "You would like to join a gym. Ask the receptionist about the price, the opening hours and whether there are classes for beginners.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -679,7 +633,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -693,8 +646,7 @@
    "text": "You want to invite a friend to the cinema this weekend. Phone them, suggest a film and a time, and agree on where to meet.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -707,8 +659,7 @@
    "text": "A colleague invites you to a party, but you cannot go. Thank them, explain why and suggest meeting another time.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -722,7 +673,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -737,7 +687,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -751,8 +700,7 @@
    "text": "You meet a new person at a party. Introduce yourself, ask about their job and their interests and share some information about yourself.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -766,7 +714,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -781,7 +728,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -795,8 +741,7 @@
    "text": "Your friend suggests going hiking on Sunday, but the forecast is for rain. Say what you think and suggest an alternative.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -809,8 +754,7 @@
    "text": "You want to open a bank account. Speak to the bank clerk, explain what you need and ask what documents you must bring.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -824,7 +768,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -839,7 +782,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -853,8 +795,7 @@
    "text": "You want to send a parcel abroad. Ask the clerk about the cost, how long it will take and whether you can track it.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -868,7 +809,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -882,8 +822,7 @@
    "text": "You are phoning a restaurant to order a takeaway. Say what you would like, ask how long it will take and give your address.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -897,7 +836,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -912,7 +850,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -926,8 +863,7 @@
    "text": "There is a broken street light on your road. Phone the council, describe where it is and ask when it will be fixed.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -941,7 +877,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -956,7 +891,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,
@@ -971,7 +905,6 @@
    "level": "C1",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_c1_advanced"
    ],
    "prepSeconds": 30,
@@ -985,8 +918,7 @@
    "text": "Your cat has been missing for two days. Speak to a neighbour, describe the cat and ask them to let you know if they see it.",
    "level": "B1",
    "exams": [
-    "toeic_speaking",
-    "det"
+    "toeic_speaking"
    ],
    "prepSeconds": 15,
    "responseSeconds": 40,
@@ -1000,7 +932,6 @@
    "level": "B2",
    "exams": [
     "toeic_speaking",
-    "det",
     "cambridge_b2_first"
    ],
    "prepSeconds": 20,

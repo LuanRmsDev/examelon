@@ -10,7 +10,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -119,8 +118,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Eating genetically modified food is attracting more and more attention. Modified crops give bigger harvests and can resist disease and drought. Many people add that the effects can already be seen in everyday life. Others are less sure. Long-term effects on health and nature are unknown. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -174,7 +172,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -291,7 +288,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -402,7 +398,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -461,7 +456,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -573,7 +567,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -630,8 +623,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The Renaissance, which began in Italy in the fourteenth century, marked a revival of interest in classical Greek and Roman learning. Scholars rediscovered ancient texts, and artists studied Roman sculpture and architecture.\n\nWealthy families such as the Medici played a crucial role by paying for art and scholarship. Their patronage allowed painters, sculptors and thinkers to work full time on ambitious projects.\n\nThe movement soon spread north. By the sixteenth century, ideas from Italy had inspired writers and artists in England, France and the Netherlands, and the printing press helped them travel.",
@@ -743,7 +735,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -857,7 +848,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -905,7 +895,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -965,8 +954,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Welcome to Sunrise Language School! Your first class is on Monday at 9 a.m. in Room 12. Please arrive fifteen minutes early to take a short test. Bring a pen, a notebook and your passport. The school café is on the ground floor, and lunch is from 12.30 to 1.30 p.m. We look forward to seeing you. Best wishes, The Student Team",
@@ -1017,7 +1005,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1071,7 +1058,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1124,8 +1110,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A school in Bristol has decided to drop its compulsory uniform after a vote by students and parents. Supporters of the change say that uniforms are expensive and that children should be free to express themselves. Opponents argue that uniforms make all pupils equal and save time in the morning. The head teacher said the school will introduce a simple dress code instead, banning only clothes with offensive slogans. The new rules start in September.",
@@ -1242,8 +1227,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Planting trees in cities is often presented as a simple way to improve urban life. Trees provide shade, which can lower temperatures by several degrees on hot days, and they absorb pollution from traffic. Residents who live near green spaces also report lower stress. However, trees need space for their roots and regular care, and planting the wrong species can cause problems such as damaged pavements. Planners therefore argue that cities should choose trees carefully and involve local people, who are more likely to protect the trees they helped to plant.",
@@ -1352,7 +1336,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1403,8 +1386,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about cycling to work. According to the researchers, cycling is healthy, cheap and does not pollute. However, a large minority disagreed. They argued that weather, distance and safety make cycling impossible for many people. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1455,7 +1437,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1570,7 +1551,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1627,7 +1607,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1734,8 +1713,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Katie, I hope you're well. I have some news: we're moving to Manchester in August because Paul has a new job there. I'm excited but also a bit nervous, as I won't know anyone. The new flat is bigger and has a garden, which the children will love. You must come and visit us in the autumn. I'll send you the address when we have it. Write soon! Love, Beth",
@@ -1786,7 +1764,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1840,7 +1817,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2007,7 +1983,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2124,7 +2099,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2478,8 +2452,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Despite decades of research, scientists still disagree about why we dream. One theory holds that dreams help to consolidate memories, sorting the important from the trivial. Another suggests that they serve as a kind of emotional rehearsal, allowing the brain to process fears in safety. A third, more sceptical view regards dreams as a by-product of random brain activity, to which the mind simply adds a story. Experiments show that people deprived of dreaming become irritable and find it harder to learn, a result that seems to favour the first two explanations, though it cannot decide between them.",
@@ -2530,7 +2503,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2763,8 +2735,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about using social media. According to the researchers, social media helps young people stay in touch, find information and share their interests. However, a large minority disagreed. They argued that it can cause anxiety, waste time and expose teenagers to bullying and false news. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -2815,7 +2786,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2982,7 +2952,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3036,7 +3005,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3153,7 +3121,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3210,7 +3177,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3316,7 +3282,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3373,8 +3338,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Much of what we do each day is driven by habit rather than conscious decision. Psychologists describe a habit loop in three parts: a cue, a routine and a reward. The cue, such as the smell of coffee, triggers the routine, such as buying a cup, and the reward, a feeling of alertness, reinforces the pattern. Because the loop operates automatically, simply deciding to stop a habit rarely works. A more successful approach is to keep the cue and the reward but replace the routine with a healthier one. Studies also show that habits form more reliably when the new behaviour is attached to an existing routine.",
@@ -3428,7 +3392,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3542,8 +3505,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Repairs to the Victoria Bridge begin on Monday and will continue for nine months, causing delays for thousands of commuters. The bridge, built in 1932, was found to have cracks in its supports after an inspection last year. During the work, one lane in each direction will remain open, and a temporary footbridge will be built for pedestrians. Officials advise drivers to use the ring road or take the train, and a free shuttle bus will run between the two sides of the river at peak times.",
@@ -3597,7 +3559,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3657,8 +3618,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about competitive sport for children. According to the researchers, sport teaches teamwork, discipline and health from an early age. However, a large minority disagreed. They argued that competition can cause stress and injuries and spoil the fun. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -3712,8 +3672,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Wolves were hunted to extinction in Yellowstone National Park by the 1920s, and for decades the park's elk population grew unchecked. The elk overgrazed young trees along the rivers, and the banks began to erode. When wolves were reintroduced in 1995, the elk changed their behaviour, avoiding open valleys where they were easy prey. Willows and aspens recovered, beavers returned to build dams, and songbirds nested in the new growth. Ecologists call this chain of effects a trophic cascade, although some now argue that its impact has been overstated.",
@@ -3767,8 +3726,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "When the invitation arrived, Daniel's first instinct was to decline. Twenty years had passed since he had last set foot in the school hall, and he suspected that the passage of time had done little to soften the memories attached to it. Yet curiosity, that most unreliable of advisers, won in the end. He found that the faces had altered more than the room; the boys who had once seemed invincible now spoke gently about mortgages and bad backs. By the end of the evening, Daniel realised that he had been carrying a grievance against people who no longer existed.",
@@ -3819,7 +3777,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3871,7 +3828,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3993,7 +3949,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4052,7 +4007,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4167,8 +4121,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Bilingual people constantly manage two languages, even when only one is in use, and this seems to train the brain's executive functions: the ability to focus, switch between tasks and ignore distractions. Some studies suggest that bilinguals develop symptoms of dementia several years later than monolinguals. However, not all research confirms a cognitive advantage in young adults, and critics argue that earlier positive results may have been influenced by differences in education and background. The most cautious conclusion is that bilingualism is beneficial in later life, while its effects earlier on are uncertain.",
@@ -4220,8 +4173,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A bus driver from Leeds who won three million euros on the lottery says he will keep working. Frank Dillon, 54, said that he loves his job and would miss the passengers. He plans to buy a new house for his family and give some money to the local hospital. His wife said she was so shocked when she heard the news that she dropped a cup of tea. The couple will go on holiday to Australia, which they have wanted to visit for years.",
@@ -4338,7 +4290,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4389,7 +4340,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4437,7 +4387,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4550,7 +4499,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4601,7 +4549,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4649,7 +4596,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4704,8 +4650,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Antarctica is the coldest, windiest and driest continent. No one lives there permanently, but about five thousand scientists stay at research stations during the summer, falling to around one thousand in winter. Under an international treaty signed in 1959, the continent is reserved for peaceful, scientific purposes, and mining is banned. Researchers drill deep into the ice to extract cores that contain bubbles of ancient air, giving a record of the atmosphere going back 800,000 years. Tourists also visit, and regulations limit the number allowed ashore at one time.",
@@ -4817,7 +4762,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4868,8 +4812,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Teenagers spend an average of seven hours a day looking at screens, not counting schoolwork. Researchers have linked heavy use with poorer sleep, lower concentration and, in some studies, anxiety. Yet the evidence is mixed, and many scientists warn against alarm: the link may run in both directions, since unhappy teenagers may turn to screens for comfort. What seems to matter is not simply the number of hours but what teenagers do online and whether it replaces sleep, exercise and face-to-face contact. Parents are therefore advised to focus on habits, such as keeping phones out of bedrooms at night.",
@@ -4920,7 +4863,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4982,7 +4924,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5093,7 +5034,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5147,7 +5087,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5204,7 +5143,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5255,7 +5193,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5427,7 +5364,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5486,7 +5422,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5537,7 +5472,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",

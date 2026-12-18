@@ -2552,8 +2552,8 @@
     },
     {
       "id": "det-listening-set-1-type-a",
-      "exam": "det",
-      "title": "Duolingo English Test: listen and type, set A",
+      "exam": "pte_academic",
+      "title": "Write from dictation, set A",
       "kind": "mini",
       "timeLimitSec": 300,
       "formatVersion": "2026-11",
@@ -2592,8 +2592,8 @@
     },
     {
       "id": "det-listening-set-1-type-b",
-      "exam": "det",
-      "title": "Duolingo English Test: listen and type, set B",
+      "exam": "pte_academic",
+      "title": "Write from dictation, set B",
       "kind": "mini",
       "timeLimitSec": 300,
       "formatVersion": "2026-11",

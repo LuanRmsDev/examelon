@@ -9,7 +9,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toefl_ibt",
@@ -377,7 +376,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -685,7 +683,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -994,7 +991,6 @@
    "topic": "academic",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -1374,8 +1370,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -1650,8 +1645,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -1927,7 +1921,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -2247,7 +2240,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -2538,7 +2530,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -2904,7 +2895,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -3271,7 +3261,6 @@
    "topic": "collocations",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -3521,7 +3510,6 @@
    "topic": "collocations",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -3743,8 +3731,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -3904,7 +3891,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -4153,7 +4139,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -4433,7 +4418,6 @@
    "topic": "confusing_words",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -4597,8 +4581,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -4903,7 +4886,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -5165,7 +5147,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -5398,7 +5379,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -5665,7 +5645,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -5947,7 +5926,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -6254,7 +6232,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -6650,7 +6627,6 @@
    "topic": "idioms",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -6930,8 +6906,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -7177,8 +7152,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -7396,7 +7370,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -7745,7 +7718,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -8065,7 +8037,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -8447,7 +8418,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -8798,7 +8768,6 @@
    "topic": "phrasal_verbs",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -9195,7 +9164,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -9386,7 +9354,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -9637,7 +9604,6 @@
    "topic": "prepositions_vocab",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -9830,8 +9796,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -9991,7 +9956,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -10182,7 +10146,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -10433,7 +10396,6 @@
    "topic": "synonyms",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -10656,7 +10618,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt"
@@ -10932,7 +10893,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "cambridge_c1_advanced",
@@ -11209,7 +11169,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "cambridge_c1_advanced",
@@ -11457,7 +11416,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -11723,7 +11681,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -11973,7 +11930,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -12192,7 +12148,6 @@
    "topic": "word_formation",
    "level": "C1",
    "exams": [
-    "det",
     "cambridge_c1_advanced",
     "cambridge_c2_proficiency",
     "toefl_ibt",
@@ -12525,8 +12480,7 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Choose the best answer for each question.",
    "items": [
@@ -12744,7 +12698,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -13049,7 +13002,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "ielts_general"
    ],
@@ -13356,7 +13308,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",
@@ -13680,7 +13631,6 @@
    "exams": [
     "toeic_lr",
     "svar",
-    "det",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
     "toefl_ibt",

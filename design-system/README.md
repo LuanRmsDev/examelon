@@ -1,12 +1,12 @@
 # Examelon design system
 
-Examelon is an English exam-prep app for people who already speak English: one place to practise every skill, with an optional target exam (TOEFL iBT, IELTS, Cambridge, TOEIC, DET, PTE Academic, SVAR) that shapes the recommendations. The brand idea is the chameleon: the app adapts to whichever exam you face, and you change color as you grow. The system should feel like a calm, precise coach, encouraging but never hyped.
+Examelon is an English exam-prep app for people who already speak English: one place to practise every skill, with an optional target exam (TOEFL iBT, IELTS, Cambridge, TOEIC, PTE Academic, SVAR) that shapes the recommendations. The brand idea is the chameleon: the app adapts to whichever exam you face, and you change color as you grow. The system should feel like a calm, precise coach, encouraging but never hyped.
 
 ## Content fundamentals
 
 - Write in English only, US spelling for interface copy. Exam content keeps the variety of its source (an IELTS passage may use British spelling).
 - Speak to the learner as "you". Use "we" only for what Examelon does ("We estimate your level from your last 20 answers"). Never "I".
-- Sentence case everywhere: buttons, titles, tabs, tags. Exam names are written exactly as their owners write them: TOEFL iBT, IELTS Academic, IELTS General Training, Cambridge C1 Advanced, TOEIC L&R, DET, PTE Academic, SVAR.
+- Sentence case everywhere: buttons, titles, tabs, tags. Exam names are written exactly as their owners write them: TOEFL iBT, IELTS Academic, IELTS General Training, Cambridge C1 Advanced, TOEIC L&R, PTE Academic, SVAR.
 - Buttons start with a verb and stay at three words or fewer: "Start practice", "Start mock test", "Review answers", "Share as PDF".
 - Feedback names one thing that worked and one thing to fix, in plain words: "Your linking words made the argument easy to follow. Your second example drifted from the question."
 - Scores and levels are estimates, and copy says so: "Estimated band 7.0", "B1 · Provisional, 2 more responses to confirm". Never "official score", never "certified", never "guaranteed". Level statuses are exactly: Not assessed, Provisional, Established, Needs update.

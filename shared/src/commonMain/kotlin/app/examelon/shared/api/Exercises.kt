@@ -32,7 +32,7 @@ enum class ExerciseSkill(val wire: String) {
 enum class ExerciseEngine {
     MULTIPLE_CHOICE, TRUE_FALSE_NG, FILL_BLANKS, MATCHING, ORDERING, WRITTEN_RESPONSE, DICTATION,
 
-    /** Select the words of the passage that answer the question (DET Highlight the Answer). The answer is the selected text. */
+    /** Select the words of the passage that answer the question (highlight the answer). The answer is the selected text. */
     HIGHLIGHT,
 
     /**

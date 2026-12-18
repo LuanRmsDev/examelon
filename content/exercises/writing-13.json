@@ -120,8 +120,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether everyone should have the chance to go to university. Please post your view and explain it with a reason or an example.\n\nAnna: Degrees lead to better jobs, higher pay and a more educated society.\n\nBen: Many good careers need practical training, and university is costly and not right for everyone.",
@@ -175,8 +174,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether schools should start later so that teenagers can sleep more. Please post your view and explain it with a reason or an example.\n\nAnna: Teenagers need more sleep, and later starts improve results and mood.\n\nBen: Later starts disturb parents' work and after-school activities.",
@@ -230,7 +228,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -282,7 +279,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -554,7 +550,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -722,7 +717,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -765,7 +759,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1154,8 +1147,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1322,7 +1314,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1374,8 +1365,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether online courses will soon replace classroom teaching at universities. Please post your view and explain it with a reason or an example.\n\nAnna: Online courses are flexible, cheaper and open to people who cannot attend in person.\n\nBen: Students miss discussion, teamwork and the support of teachers on campus.",
@@ -1429,7 +1419,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -1591,7 +1580,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1691,7 +1679,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -1801,7 +1788,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -1847,8 +1833,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -1901,8 +1886,7 @@
    "level": "B1",
    "exams": [
     "ielts_general",
-    "cambridge_b2_first",
-    "det"
+    "cambridge_b2_first"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2012,7 +1996,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2056,7 +2039,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2214,7 +2196,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2258,7 +2239,6 @@
    "level": "A2",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2357,7 +2337,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -2409,8 +2388,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether governments should stop spending money on space exploration. Please post your view and explain it with a reason or an example.\n\nAnna: Space programmes produce new technology and inspire young scientists.\n\nBen: The money could be used to fight poverty, disease and climate change on Earth.",
@@ -2693,8 +2671,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2802,8 +2779,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -2912,7 +2888,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -2955,7 +2930,6 @@
    "topic": "personal_response",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "cambridge_b2_first",
     "toeic_speaking"
@@ -3230,8 +3204,7 @@
     "ielts_general",
     "cambridge_b2_first",
     "toeic_lr",
-    "svar",
-    "det"
+    "svar"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": null,
@@ -3283,7 +3256,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3448,7 +3420,6 @@
    "level": "B1",
    "exams": [
     "toeic_lr",
-    "det",
     "svar"
    ],
    "instructions": "Write one sentence.",
@@ -3491,7 +3462,6 @@
    "topic": "short_opinion",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "svar",
     "toefl_ibt"
@@ -3599,8 +3569,7 @@
    "topic": "academic_discussion",
    "level": "B2",
    "exams": [
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Write your answer, then check it against the feedback and the model answer.",
    "passage": "Professor: This week we are discussing whether old buildings should always be preserved rather than replaced. Please post your view and explain it with a reason or an example.\n\nAnna: Old buildings give a town character and attract visitors.\n\nBen: Modern buildings are safer, bigger and more energy efficient.",

@@ -81,14 +81,14 @@ object ExerciseContent {
     const val MAX_PASSAGE_WORDS = 900
     const val MAX_PROMPT = 600
     const val MAX_EXPLANATION = 500
-    /** A paragraph with words to complete (DET Read and Complete) has many gaps; anything else has a few. */
+    /** A paragraph with words to complete (complete the text) has many gaps; anything else has a few. */
     const val MAX_GAPS = 20
 
     /**
      * Topics whose sets are for mock tests only: Practice does not list or open them. They hold question types older apps cannot
      * show (Highlight the Answer, Select Words), and a set with such a question must use one of these topics.
      */
-    val MOCK_ONLY_TOPICS = setOf("det_interactive_reading")
+    val MOCK_ONLY_TOPICS = setOf("reading_with_tasks")
     val MOCK_ONLY_ENGINES = setOf(ExerciseEngine.HIGHLIGHT, ExerciseEngine.SELECT_WORDS)
 
     fun problems(s: SetFields): List<String> = buildList {

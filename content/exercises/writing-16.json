@@ -1,0 +1,716 @@
+{
+  "sets": [
+    {
+      "id": "af-free-time",
+      "skill": "writing",
+      "title": "Describe what you like to do in your free time and explain why you enjoy it.",
+      "topic": "answer_and_follow_up",
+      "level": "B1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe what you like to do in your free time and explain why you enjoy it. Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "In my free time I like to go hiking with my friends. We usually choose a trail near the city and walk for three or four hours on a Saturday. I enjoy it because it helps me forget about work, and I feel healthier and calmer afterwards. It is also a good way to see beautiful places and to talk with people I care about."
+            ],
+            "slots": [
+              [
+                "hobby",
+                "enjoy",
+                "like",
+                "free time"
+              ],
+              [
+                "because",
+                "reason",
+                "why"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: Would you recommend this activity to someone who is very busy? Why or why not? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Yes, I would recommend it, even to someone who is very busy. A short walk of one hour at the weekend fits into almost any schedule, it costs nothing, and it gives you more energy for the rest of the week."
+            ],
+            "slots": [
+              [
+                "recommend",
+                "suggest",
+                "advise"
+              ],
+              [
+                "busy",
+                "time",
+                "schedule"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-hometown",
+      "skill": "writing",
+      "title": "Describe your hometown. What is special about it?",
+      "topic": "answer_and_follow_up",
+      "level": "B1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Describe your hometown. What is special about it? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I grew up in a small coastal town in the south of my country. This place is special because of its old harbour, where fishermen still sell fresh fish every morning. In summer the streets fill with visitors from the city, but in winter the town is calm and quiet, and everyone seems to know each other."
+            ],
+            "slots": [
+              [
+                "town",
+                "city",
+                "village",
+                "place"
+              ],
+              [
+                "special",
+                "famous",
+                "known",
+                "unique"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: What is one thing you would change about your hometown, and how would it help the people who live there? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I would change the bus connections to the nearest city and improve them. Many young people leave because it is hard to get to work or university, and better buses would help them stay and keep the town alive."
+            ],
+            "slots": [
+              [
+                "change",
+                "improve"
+              ],
+              [
+                "help",
+                "people",
+                "residents",
+                "better"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-online-shopping",
+      "skill": "writing",
+      "title": "Do you prefer shopping online or in shops? Explain your choice.",
+      "topic": "answer_and_follow_up",
+      "level": "B1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Do you prefer shopping online or in shops? Explain your choice. Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I prefer shopping in a real shop, especially for clothes and shoes. I like to try things on and see the real colours before I pay, because photos on a website can be misleading. Online shopping is quick and sometimes cheaper, but I often have to send things back because they do not fit, and that takes a lot of time."
+            ],
+            "slots": [
+              [
+                "online",
+                "internet",
+                "website"
+              ],
+              [
+                "shop",
+                "store"
+              ],
+              [
+                "prefer",
+                "better",
+                "because"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: Some people say online shopping is bad for small local businesses. What do you think? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I partly agree. Small local shops find it hard to compete on price, and some business owners have closed. However, many of them now sell online too, so the internet can also help them reach new customers far away."
+            ],
+            "slots": [
+              [
+                "local",
+                "small",
+                "business"
+              ],
+              [
+                "agree",
+                "disagree",
+                "think"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-learning-skill",
+      "skill": "writing",
+      "title": "Write about a skill you learned outside school and how you learned it.",
+      "topic": "answer_and_follow_up",
+      "level": "B2",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write about a skill you learned outside school and how you learned it. Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "One skill I learned outside school is playing the guitar. I taught myself when I was fifteen. I watched free video lessons and practised every evening for about half an hour, and a friend showed me some chords. At first my fingers hurt and progress was slow, but after a few months I could play the songs I loved, and I felt very proud."
+            ],
+            "slots": [
+              [
+                "skill",
+                "learned",
+                "learnt"
+              ],
+              [
+                "how",
+                "practice",
+                "practise",
+                "taught"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: Do you think people learn better on their own or with a teacher? Give reasons. Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I think most people learn better with a teacher, at least at the start, because a teacher notices mistakes you cannot see yourself. Learning on your own builds motivation, but the best reason to have a teacher is that it saves time."
+            ],
+            "slots": [
+              [
+                "teacher",
+                "alone",
+                "own"
+              ],
+              [
+                "because",
+                "reason",
+                "better"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-city-cars",
+      "skill": "writing",
+      "title": "Should cars be banned from city centres? Give your opinion.",
+      "topic": "answer_and_follow_up",
+      "level": "B2",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Should cars be banned from city centres? Give your opinion. Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "In my opinion, cars should be banned from most city centres. Fewer cars would mean cleaner air, less noise and safer streets for children and cyclists. I believe people would also walk more and enjoy the centre more. Many European cities have already closed their central streets to traffic, and their shops and cafés have not suffered at all."
+            ],
+            "slots": [
+              [
+                "cars",
+                "traffic",
+                "vehicles"
+              ],
+              [
+                "city",
+                "centre",
+                "center",
+                "town"
+              ],
+              [
+                "opinion",
+                "think",
+                "believe",
+                "should"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: What problems might a ban cause, and how could a city solve them? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "A ban could be a problem for older or disabled people and for deliveries. A city could solve this with frequent free buses, special permits for people who need a car, and delivery times early in the morning."
+            ],
+            "slots": [
+              [
+                "problem",
+                "difficult",
+                "issue"
+              ],
+              [
+                "solve",
+                "solution",
+                "could"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-technology-friends",
+      "skill": "writing",
+      "title": "How has technology changed the way people make and keep friends?",
+      "topic": "answer_and_follow_up",
+      "level": "B2",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "How has technology changed the way people make and keep friends? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Technology has changed the way we make and keep friends. With a phone and social media, it is much easier to stay in touch with friends who live far away. We can send messages and photos instantly and even make video calls for free. However, some people now spend so much time online that friendship feels different, and they see their friends in person less often."
+            ],
+            "slots": [
+              [
+                "technology",
+                "phone",
+                "internet",
+                "social media"
+              ],
+              [
+                "friends",
+                "friendship"
+              ],
+              [
+                "changed",
+                "change",
+                "different"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: Is it possible to have a real friendship with someone you have never met in person? Explain. Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I think it is possible to have a real friendship online. Some of my closest friends are people I have never met in person; we met through an online game, and we support each other through difficult times. Trust matters more than distance."
+            ],
+            "slots": [
+              [
+                "real",
+                "true",
+                "possible"
+              ],
+              [
+                "never met",
+                "online",
+                "in person"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-tourism",
+      "skill": "writing",
+      "title": "What are the advantages and disadvantages of tourism for a small town?",
+      "topic": "answer_and_follow_up",
+      "level": "B2",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "What are the advantages and disadvantages of tourism for a small town? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Tourism has clear advantages for a small town. It brings money and jobs, and the benefit can help protect historic buildings and local traditions. On the other hand, there are also disadvantages. Too many visitors can make housing expensive, which is a real problem for local families, and the streets can become so crowded that residents no longer enjoy living there."
+            ],
+            "slots": [
+              [
+                "advantage",
+                "benefit",
+                "positive"
+              ],
+              [
+                "disadvantage",
+                "problem",
+                "negative"
+              ],
+              [
+                "tourism",
+                "tourists",
+                "visitors"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: If you were the mayor of such a town, what one rule would you introduce for tourists? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "If I were the mayor, I would introduce a small daily tax for tourists. The money would pay for cleaning and public transport, and it might also encourage visitors to stay longer instead of coming for just a few hours."
+            ],
+            "slots": [
+              [
+                "rule",
+                "law",
+                "introduce"
+              ],
+              [
+                "tourists",
+                "visitors"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-work-week",
+      "skill": "writing",
+      "title": "Some companies are trying a four-day working week. What effects might this have?",
+      "topic": "answer_and_follow_up",
+      "level": "C1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Some companies are trying a four-day working week. What effects might this have? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "A four-day working week could have several positive effects. It would improve the well-being of employees and staff, giving them more time for family, rest and personal projects. Several trials have reported that productivity stayed the same or even rose, because workers were more focused. However, the impact would be harder to manage in sectors such as healthcare, where services must run every day."
+            ],
+            "slots": [
+              [
+                "four-day",
+                "four day",
+                "working week",
+                "week"
+              ],
+              [
+                "effect",
+                "impact",
+                "result"
+              ],
+              [
+                "productivity",
+                "staff",
+                "workers",
+                "employees"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: Do you think governments should encourage this change, or should it be left to companies? Why? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "I think the government should encourage experiments rather than impose a law. Tax incentives for companies that run trials would build evidence, because every business is different, and each employer could then decide what suits its customers and staff."
+            ],
+            "slots": [
+              [
+                "government",
+                "law",
+                "state"
+              ],
+              [
+                "companies",
+                "business",
+                "employers"
+              ],
+              [
+                "because",
+                "why",
+                "should"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-art-funding",
+      "skill": "writing",
+      "title": "Should public money be spent on the arts when there are other urgent needs?",
+      "topic": "answer_and_follow_up",
+      "level": "C1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Should public money be spent on the arts when there are other urgent needs? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Public money for the arts is often criticised when hospitals and schools need funding, yet culture plays a vital role in a healthy society. Museums, theatres and libraries offer education, bring communities together and attract visitors who support local businesses. Compared with other priorities, such as health, the amounts spent on art are usually small, so I think this funding is justified."
+            ],
+            "slots": [
+              [
+                "public money",
+                "funding",
+                "taxes",
+                "government"
+              ],
+              [
+                "arts",
+                "art",
+                "culture",
+                "museum"
+              ],
+              [
+                "needs",
+                "health",
+                "education",
+                "priorities"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: How could arts organisations show that they deserve public funding? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Arts organisations could show their value by publishing clear evidence of their benefit, such as school visits, free events and jobs created. Opening their doors to people who rarely visit would demonstrate that they deserve the money they receive."
+            ],
+            "slots": [
+              [
+                "show",
+                "prove",
+                "demonstrate"
+              ],
+              [
+                "deserve",
+                "value",
+                "benefit"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    },
+    {
+      "id": "af-ai-writing",
+      "skill": "writing",
+      "title": "Many students now use software to help them write. Is this a good thing?",
+      "topic": "answer_and_follow_up",
+      "level": "C1",
+      "exams": [
+        "toefl_ibt",
+        "cambridge_b2_first"
+      ],
+      "instructions": "Answer the question, then its follow-up.",
+      "items": [
+        {
+          "id": "q1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Many students now use software to help them write. Is this a good thing? Write for 5 minutes (at least 50 words).",
+          "minWords": 50,
+          "maxWords": 300,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Writing software and AI tools can be genuinely helpful for students at school and university. They correct grammar, suggest clearer wording and help students who find writing difficult to express their ideas. The risk is that some students rely on these tools so heavily that they never develop their own voice, which is bad for learning, or the ability to organise an argument without help."
+            ],
+            "slots": [
+              [
+                "software",
+                "tools",
+                "technology",
+                "AI"
+              ],
+              [
+                "students",
+                "school",
+                "university"
+              ],
+              [
+                "good",
+                "bad",
+                "benefit",
+                "risk"
+              ]
+            ]
+          },
+          "explanation": "A good answer answers the question directly, gives reasons or examples, and is organised in clear sentences."
+        },
+        {
+          "id": "q2",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Follow-up: How should teachers adapt their assessments in response? Write for 3 minutes (at least 30 words).",
+          "minWords": 30,
+          "maxWords": 200,
+          "maxScore": 10,
+          "key": {
+            "correct": [
+              "Teachers should adapt their assessments rather than ban the tools. They could change exams to include some writing done in class, look at drafts as well as the final text, and talk with students about their work, so that tests reward real understanding."
+            ],
+            "slots": [
+              [
+                "teachers",
+                "assessment",
+                "exams",
+                "tests"
+              ],
+              [
+                "adapt",
+                "change",
+                "should"
+              ]
+            ]
+          },
+          "explanation": "A good follow-up answers the new question and adds a new idea instead of repeating the first answer."
+        }
+      ]
+    }
+  ]
+}

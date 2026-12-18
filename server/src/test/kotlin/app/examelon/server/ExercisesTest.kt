@@ -191,7 +191,7 @@ class ExercisesTest {
     @Test
     fun aDictationShowsTheAudioAddressHidesTheSentenceAndIsScoredByWords() = testApplication {
         val item = ItemFields("q1", ExerciseEngine.DICTATION, "Type what you hear.", audioClipId = "lr-001", key = AnswerKey(correct = listOf("The train leaves at six.")), explanation = "Listen again.")
-        admin.save("a", null, null, SetFields("d1", "listen_write", "Dictation", "dictation", "A2", listOf("det"), items = listOf(item)))
+        admin.save("a", null, null, SetFields("d1", "listen_write", "Dictation", "dictation", "A2", listOf("pte_academic"), items = listOf(item)))
         admin.setStatusBulk("a", null, listOf("d1"), "published")
         application { module(SupabaseAuthConfig(issuer = issuer, jwkProvider = jwkProvider), exercises = repository) }
         val shown = client.get("/v1/exercises/sets/d1") { bearerAuth(token()) }.bodyAsText()

@@ -207,7 +207,7 @@ class ListeningTest {
         // A draft test with its own recording, and a retired recording.
         repository.savePassage(passage("p3", "Draft").let { StoredPassage(it.id, it.taskType, it.title, it.accent, it.cefrLevel, it.topics, it.transcript, it.audioKey, it.durationMs, "draft") })
         repository.saveQuestion(question("q9", "p3", 1, ListeningEngine.MULTIPLE_CHOICE, AnswerKey(correct = listOf("a")), options = listOf(ChoiceOption("a", "A"), ChoiceOption("b", "B"))))
-        repository.saveTest(StoredTest("t3", "det", "Draft", "mini", null, null, listOf(StoredPart("p3", "x")), "draft"))
+        repository.saveTest(StoredTest("t3", "pte_academic", "Draft", "mini", null, null, listOf(StoredPart("p3", "x")), "draft"))
         val client = app()
         suspend fun check(id: String) = client.post("/v1/listening/questions/$id/check") {
             bearerAuth(token()); contentType(ContentType.Application.Json); setBody(json.encodeToString(CheckRequest(listOf("a"))))

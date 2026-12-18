@@ -29,8 +29,8 @@ class ExerciseContentTest {
 
     private val passage = "The bridge was closed because of repairs. Traffic moved slowly through the town."
     private fun highlight(vararg spans: String) = ItemFields("q1", ExerciseEngine.HIGHLIGHT, "Why was the bridge closed?", key = AnswerKey(slots = listOf(spans.toList())), explanation = "e")
-    private fun readingSet(item: ItemFields, topic: String = "det_interactive_reading", text: String? = passage) =
-        SetFields("det-ir-1", "reading", "A bridge", topic, "B1", listOf("det"), passage = text, items = listOf(item))
+    private fun readingSet(item: ItemFields, topic: String = "reading_with_tasks", text: String? = passage) =
+        SetFields("rt-1", "reading", "A bridge", topic, "B1", listOf("pte_academic"), passage = text, items = listOf(item))
 
     @Test fun aHighlightOfWordsOfThePassagePasses() = assertEquals(emptyList(), problems(readingSet(highlight("because of repairs", "Because of repairs."))))
 

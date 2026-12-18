@@ -29,7 +29,6 @@ private val exams = listOf(
     Exam("Cambridge C1 Advanced", "4 skills · Cambridge English Scale"),
     Exam("Cambridge C2 Proficiency", "4 skills · Cambridge English Scale"),
     Exam("TOEIC Listening & Reading", "2 skills · Score 10–990"),
-    Exam("Duolingo English Test", "Adaptive · Score 10–160"),
     Exam("PTE Academic", "4 skills · Score 10–90"),
     Exam("SVAR Spoken English", "Speaking only · 6 subscores"),
 )

@@ -29,7 +29,7 @@ object ProfileOptions {
     /** The exams the app has content for, then "none". */
     val exams = listOf(
         "ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency",
-        "toeic_lr", "det", "pte_academic", "svar",
+        "toeic_lr", "pte_academic", "svar",
     ).map { ProfileChoice(it, examLabel(it)) } + ProfileChoice(NO_EXAM, "No exam, I just want to improve")
 
     /** Minutes a day the learner wants to practise. */

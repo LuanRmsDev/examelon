@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * The Speaking task types. Each one mirrors a task that real exams use (the exams are tagged on every prompt):
- * read aloud (PTE, Duolingo, SVAR), speak on a topic, interview (IELTS part 1, TOEFL), cue card (IELTS part 2,
+ * read aloud (PTE, SVAR), speak on a topic, interview (IELTS part 1, TOEFL), cue card (IELTS part 2,
  * Cambridge long turn), situation (TOEIC, Cambridge), short answer (PTE, SVAR), opposites (SVAR), sentence build
  * (SVAR) and re-tell (PTE, SVAR).
  */

@@ -11,8 +11,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "On 20 July 1969, Neil Armstrong became the first person to walk on the moon. The Apollo 11 crew, which also included Buzz Aldrin and Michael Collins, had travelled for four days. While Armstrong and Aldrin explored the surface for about two and a half hours, Collins stayed in orbit in the command module. They collected rocks, took photographs and left a flag and scientific instruments. About 600 million people watched the landing on television, making it one of the most widely seen broadcasts of its time.",
@@ -176,8 +175,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Chocolate is made from the beans of the cacao tree, which grows only in hot, humid regions near the equator. About seventy per cent of the world's cacao comes from West Africa. After the beans are harvested, they are left to ferment for several days, then dried, roasted and ground into a paste. Farmers usually earn very little, and many struggle to make a living. Some companies now pay higher prices to farmers who follow fair trade rules, and consumers can recognise these products by a special label.",
@@ -316,8 +314,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Teenagers spend an average of seven hours a day looking at screens, not counting schoolwork. Researchers have linked heavy use with poorer sleep, lower concentration and, in some studies, anxiety. Yet the evidence is mixed, and many scientists warn against alarm: the link may run in both directions, since unhappy teenagers may turn to screens for comfort. What seems to matter is not simply the number of hours but what teenagers do online and whether it replaces sleep, exercise and face-to-face contact. Parents are therefore advised to focus on habits, such as keeping phones out of bedrooms at night.",
@@ -481,8 +478,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Many everyday objects were discovered by accident. In 1928, Alexander Fleming noticed that mould growing on a forgotten dish had killed the bacteria around it, leading to penicillin. The microwave oven was invented when an engineer working on radar found that a chocolate bar in his pocket had melted. Even the sticky note began as a failure: a scientist had been trying to make a strong glue and produced a weak one that could be peeled off, which, years later, a colleague realised was ideal for marking pages. Such stories show that success often depends on noticing the unexpected.",
@@ -646,8 +642,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Antarctica is the coldest, windiest and driest continent. No one lives there permanently, but about five thousand scientists stay at research stations during the summer, falling to around one thousand in winter. Under an international treaty signed in 1959, the continent is reserved for peaceful, scientific purposes, and mining is banned. Researchers drill deep into the ice to extract cores that contain bubbles of ancient air, giving a record of the atmosphere going back 800,000 years. Tourists also visit, and regulations limit the number allowed ashore at one time.",
@@ -811,8 +806,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Despite decades of research, scientists still disagree about why we dream. One theory holds that dreams help to consolidate memories, sorting the important from the trivial. Another suggests that they serve as a kind of emotional rehearsal, allowing the brain to process fears in safety. A third, more sceptical view regards dreams as a by-product of random brain activity, to which the mind simply adds a story. Experiments show that people deprived of dreaming become irritable and find it harder to learn, a result that seems to favour the first two explanations, though it cannot decide between them.",
@@ -976,8 +970,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "In 1906 the scientist Francis Galton collected the guesses of 800 visitors at a country fair who tried to estimate the weight of an ox. Though few were experts, the average of their guesses was within one per cent of the true weight. The result is often cited to support the idea that groups can be wiser than individuals. Yet the effect depends on conditions: members must reach their judgements independently, and their errors must not all point in the same direction. When people are influenced by one another, as in social media, crowds can become more extreme rather than more accurate.",
@@ -1141,8 +1134,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "In 1950, fewer than one in three people lived in cities; today more than half do, and the proportion continues to rise. The fastest growth is in Asia and Africa, where cities such as Lagos and Dhaka add hundreds of thousands of residents each year. Planners warn that infrastructure often fails to keep pace: housing, water and transport lag behind arrivals, and informal settlements spread at the edges. Yet cities are also engines of prosperity, and their density can reduce the per capita use of energy. Whether urban growth proves a blessing or a burden depends largely on how well it is managed.",
@@ -1304,7 +1296,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -1414,7 +1405,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -1553,7 +1543,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2293,8 +2282,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "A new study of polar bears in the Arctic suggests that populations are declining fastest in regions where sea ice disappears earliest in spring. Bears hunt seals from the ice, and when it melts, they are forced to fast on land, living off stored fat. Researchers tracked two hundred bears over ten years and found that those which spent longer on land were thinner and produced fewer cubs. The scientists stress that polar bears can survive short fasts, but warn that the periods are growing longer, leaving the animals less time to recover.",
@@ -2458,8 +2446,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "The Regent Cinema in Dunmore has reopened after being closed for six years. A local group raised 400,000 euros to restore the building, which first opened in 1936. The restored cinema has three screens, comfortable seats and a small café. Tickets cost seven euros, and on Tuesdays all seats are four euros. The first film shown was a classic comedy from the 1950s, chosen by the town's residents in an online vote. Organisers hope the cinema will become a meeting place for people of all ages.",
@@ -2598,8 +2585,7 @@
     "ielts_academic",
     "cambridge_b2_first",
     "cambridge_c1_advanced",
-    "pte_academic",
-    "det"
+    "pte_academic"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Heavy snow overnight has caused serious disruption across the north of the country. More than two hundred schools are closed, and many roads are blocked. Trains are running at reduced speed, and several flights from the city's airport have been cancelled. The weather service has issued a warning for ice on Thursday morning and advises drivers to travel only if necessary. Council workers are spreading salt on the main roads, but they say side streets may not be cleared until the weekend.",
@@ -2736,7 +2722,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -2875,7 +2860,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -3013,7 +2997,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar"
    ],
    "instructions": "Read the text, then answer the questions.",
@@ -3153,8 +3136,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Offshore wind farms have grown rapidly because winds over the sea are stronger and steadier than those on land. A modern turbine can be taller than a hundred-storey building and can power thousands of homes. Building them at sea is expensive, however, since the foundations must withstand waves and corrosion, and ships are needed for maintenance. Costs have nevertheless fallen by about two-thirds in a decade as designs have improved. Environmental groups welcome the shift but are monitoring the effects of noise during construction on marine mammals.",
@@ -3318,8 +3300,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Coffee is one of the most widely traded commodities in the world, yet the people who grow it often earn very little. Around twenty-five million farmers, most of them on small plots, supply the beans that are drunk in about two billion cups every day. Prices fluctuate sharply, and a poor harvest in Brazil, the largest producer, can send them soaring. Climate change adds to the uncertainty: warmer temperatures and new diseases threaten the best growing areas, and some studies predict that half of the land suited to coffee could be lost by 2050.",
@@ -3483,8 +3464,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "The Silk Road was not a single road but a network of routes linking China with the Mediterranean for over a thousand years. Merchants rarely travelled the whole distance; instead, goods passed through many hands, and prices rose at every stage. Silk was the most famous product, but spices, glass, paper and horses also moved along the routes, together with religions, languages and diseases. The decline of the Silk Road began in the fifteenth century, when sea routes proved cheaper and safer, though cities along the old routes, such as Samarkand, still bear the marks of their past wealth.",
@@ -3648,8 +3628,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Many teachers believe that pupils learn best when information is presented in their preferred style: visual, auditory or kinaesthetic. The idea is intuitively appealing and widely taught in teacher training. Yet controlled experiments have repeatedly failed to show that matching teaching to a student's supposed style improves results. What does help is matching the method to the content: geometry is best taught visually, while pronunciation requires listening, whatever the learner's preference. Researchers conclude that the popularity of learning styles owes more to its flattering message that everyone has a special gift than to evidence.",

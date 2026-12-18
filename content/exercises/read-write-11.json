@@ -10,7 +10,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -187,7 +186,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -307,7 +305,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -356,8 +353,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Sir or Madam, I stayed at your hotel from 3 to 7 August. Unfortunately, my stay was not as pleasant as I had hoped. The air conditioning in my room did not work, and although I told reception on the first day, no one repaired it until the last evening. In addition, the breakfast was often cold. I would like a partial refund for the inconvenience. I look forward to hearing from you. Yours faithfully, J. Moreno",
@@ -411,8 +407,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Few topics divide parents and teachers as sharply as homework. Supporters argue that it teaches children to work independently and reinforces what they have learned in class. Opponents reply that after a full day at school, children need time to play, rest and spend with their families, and they cite research showing little benefit for primary pupils. My own view is that quantity matters less than purpose: short, interesting tasks that children can finish alone are valuable, while hours of repetitive exercises merely breed resentment.",
@@ -466,7 +461,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -517,8 +511,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Since the first planet outside our solar system was confirmed in 1995, astronomers have found more than five thousand. Most are detected indirectly: when a planet passes in front of its star, the star's light dims slightly, a signal that telescopes can measure. Such observations reveal a planet's size and orbit, but not whether it supports life. For that, scientists analyse the light passing through a planet's atmosphere, searching for gases such as oxygen and methane that might indicate biological activity. So far, no convincing sign of life has been found, though the search has barely begun.",
@@ -569,7 +562,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -676,7 +668,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -793,8 +784,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Learning foreign languages is attracting more and more attention. Languages help careers, travel and understanding other cultures. Many people add that the effects can already be seen in everyday life. Others are less sure. Time is limited, and translation apps make languages less necessary. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -845,7 +835,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -907,8 +896,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Brightway Appliances is recalling the model K9 kettle sold between January and March after reports that the lid can overheat. No injuries have been reported, but customers are advised to stop using the kettle immediately. Customers can return the kettle to the shop where they bought it for a full refund or a free replacement with a redesigned lid. Proof of purchase is not required. For more information, call the helpline on 0800 555 0199, open from 8 a.m. to 8 p.m.",
@@ -962,7 +950,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1013,8 +1000,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Ms Obi, thank you for your application for the post of marketing officer. We were impressed by your experience and would like to invite you to an interview on Thursday 18 April at 2.30 p.m. at our head office, 12 King Street. The interview will last about forty-five minutes and will include a short presentation. Please prepare a five-minute talk on how you would promote a new product to young customers. If this date is not convenient, please contact Mr Park by 12 April. Please bring a form of identification.",
@@ -1068,7 +1054,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1125,8 +1110,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Because of work on the line between Northbridge and Eastfield, trains on the Coastal route will run every hour instead of every thirty minutes until 30 June. Some journeys will take fifteen minutes longer. Passengers travelling to Eastfield should change at Northbridge, where free buses will take them the rest of the way. Tickets remain valid. For updates, check the website before you travel.",
@@ -1180,7 +1164,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1291,7 +1274,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1346,7 +1328,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",

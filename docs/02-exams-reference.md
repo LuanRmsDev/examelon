@@ -22,7 +22,6 @@ Use these identifiers in code, data and content tags.
 | `cambridge_c1_advanced` | Cambridge C1 Advanced | Cambridge University Press & Assessment |
 | `cambridge_c2_proficiency` | Cambridge C2 Proficiency **(verify)** | Cambridge University Press & Assessment |
 | `toeic_lr` | TOEIC Listening & Reading | ETS |
-| `det` | Duolingo English Test | Duolingo |
 | `pte_academic` | PTE Academic | Pearson |
 | `svar` | SVAR Spoken English | SHL (formerly Aspiring Minds) |
 
@@ -86,31 +85,6 @@ About 2 hours and 200 multiple-choice questions.
 - **To simulate:** the pace of 200 questions, single-play audio, workplace contexts.
 - TOEIC Speaking & Writing is a separate test and is not covered yet.
 
-## Duolingo English Test (DET)
-
-Checked 2026-12-17 against the *DET Question Guide (2026)* and the *Scoring Guide for Teachers, 2026*; details, timings and counts per type are in [`exams/det/README.md`](../exams/det/README.md).
-
-- **Length:** about 1 hour, at home. Every question has its own timer; most of the first part is adaptive after each answer.
-- **13 question types, in the guide's order:**
-  1. Read and Select (5 s each)
-  2. Fill in the Blanks (20 s)
-  3. Read and Complete (3 min)
-  4. Listen and Type (1 min, up to 3 plays)
-  5. Interactive Reading (six questions on one passage, including Highlight the Answer)
-  6. Interactive Listening (Listen and Complete, Listen and Respond, Summarize the Conversation)
-  7. Write About the Photo
-  8. Interactive Writing
-  9. Speak About the Photo
-  10. Read, Then Speak
-  11. Interactive Speaking
-  12. Writing Sample
-  13. Speaking Sample (12 and 13 are scored in 2026 and sent to schools)
-- **Scale:** 10–160 in steps of 5.
-  - Four subscores: Listening, Speaking, Reading, Writing. The overall is their average, rounded up to 5.
-  - Four combined subscores: Comprehension, Conversation, Literacy, Production.
-- **CEFR (official table):** C2 155–160, C1 130–150, B2 100–125, B1 60–95, A1–A2 10–55.
-- **To simulate:** very short timed items, adaptivity, a conversation with turns, photos.
-
 ## PTE Academic
 
 About 2 hours in three parts. Sources disagree on the length of each part.
@@ -148,17 +122,17 @@ Many task types repeat across exams. These shared types are the core of the exer
 | `task_type` | Skill | Appears in |
 | --- | --- | --- |
 | `listen_comprehension` (dialogue, announcement, talk) | Listening | All seven exams |
-| `speak_interview` | Speaking | IELTS, TOEFL (Take an Interview), Cambridge, DET (Interactive Speaking) |
+| `speak_interview` | Speaking | IELTS, TOEFL (Take an Interview), Cambridge |
 | `grammar_choose_correct` / `grammar_gap` / `build_sentence` | Grammar | TOEIC (Incomplete Sentences), Cambridge (Use of English), TOEFL (Build a Sentence), SVAR |
 | `write_essay` / `write_discussion` | Writing | IELTS, Cambridge, PTE (Write Essay), TOEFL (Academic Discussion) |
 | `listen_repeat` | Speaking | TOEFL (Listen and Repeat), PTE (Repeat Sentence), SVAR |
-| `describe_image` (spoken or written) | Speaking, Writing | PTE (Describe Image), DET (Speak/Write About the Photo), Cambridge (Speaking long turn) |
-| `speak_free_topic` | Speaking | IELTS (Part 2), DET (Read, Then Speak), SVAR (free speech) |
+| `describe_image` (spoken or written) | Speaking, Writing | PTE (Describe Image), Cambridge (Speaking long turn) |
+| `speak_free_topic` | Speaking | IELTS (Part 2), SVAR (free speech) |
 | `read_aloud` | Speaking | PTE (Read Aloud), SVAR (Reading) |
-| `dictation` | Listening | PTE (Write from Dictation), DET (Listen and Type) |
+| `dictation` | Listening | PTE (Write from Dictation) |
 | `choose_response` | Listening | TOEFL (Listen and Choose a Response), TOEIC (Question-Response) |
-| `complete_words` | Reading, Vocabulary | TOEFL (Complete the Words), DET (Fill in the Blanks, Read and Complete) |
-| `summarize` (text or audio) | Writing | PTE (Summarize Written/Spoken Text), DET (Interactive Listening) |
+| `complete_words` | Reading, Vocabulary | TOEFL (Complete the Words) |
+| `summarize` (text or audio) | Writing | PTE (Summarize Written/Spoken Text) |
 | `write_email_letter` | Writing | TOEFL (Write an Email), IELTS General Training (letter) |
 | `describe_visual_data` | Writing | IELTS Academic (Task 1) |
 | `spoken_error_identification` | Grammar | SVAR |
@@ -172,7 +146,6 @@ Many task types repeat across exams. These shared types are the core of the exer
 | IELTS | 0–9 bands (0.5 steps) | Same scale for Academic and General Training |
 | Cambridge | Cambridge English Scale | C1 Advanced: 180–199 |
 | TOEIC L&R | 10–990 | 5–495 per section |
-| DET | 10–160 (steps of 5) | Overall and subscores |
 | PTE Academic | 10–90 | |
 | SVAR | Overall + 6 subscores | Shown to employers as percentiles |
 
@@ -186,8 +159,6 @@ Mappings between these scales and CEFR MUST come from each owner's official conc
 - [C1 Advanced exam format — Cambridge English](https://cambridgeenglish.org/exams-and-tests/advanced/exam-format/)
 - [TOEIC L&R test format — IIBC](https://www.iibc-global.org/english/toeic/test/lr/about/format.html)
 - [TOEIC listening — EF](https://www.ef.com/ca/english-tests/toeic/listening/)
-- [DET Question Guide (2026) — Duolingo](https://englishtest-static.duolingo.com/media/resources/Questions%20Guide%202026.pdf)
-- [DET Scoring Guide for Teachers (2026) — Duolingo](https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20(2026).pdf)
 - [PTE Academic format — PrepEx](https://prepex.ai/pte/format)
 - [SVAR Test 2026 guide — FACE Prep](https://faceprep.in/article/svar-test-complete-guide-2026/)
 - [SVAR Spoken English (U.S.) fact sheet — SHL](https://service.shl.com/docs/SVAR%20-%20Spoken%20English%20%28U.S.%29.pdf)

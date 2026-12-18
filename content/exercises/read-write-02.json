@@ -65,7 +65,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -119,7 +118,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -290,8 +288,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Sir or Madam, I would like to cancel my gym membership with effect from 1 July. I joined in January, but because I have started a new job abroad, I will no longer be able to use the facilities. According to the contract, a month's notice is required, so I understand that I must pay for June. Please confirm the cancellation in writing and tell me whether any money will be returned from my annual payment. Yours faithfully, Elena Torres",
@@ -400,7 +397,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -451,7 +447,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -499,7 +494,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -619,8 +613,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome living in a big city? Supporters say that cities offer jobs, culture, transport and services. Critics reply that they are noisy, polluted and expensive, while rural life is calmer and healthier. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -674,8 +667,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome eating fast food? Supporters say that a tax on junk food would reduce sales and raise money for health services. Critics reply that taxes hurt poor families most and do not teach people to choose better. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -729,7 +721,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -780,7 +771,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -839,8 +829,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Many adults feel that years pass faster than they did in childhood. One explanation is proportional: a year is a fifth of a ten-year-old's life but only a fiftieth of a fifty-year-old's. Another is based on memory. New experiences are recorded in detail, whereas routine blurs together, so a year without novelty seems short when we look back on it. This suggests a practical remedy: deliberately seeking new experiences, such as travelling or learning skills, may make time feel richer and slower, at least in retrospect.",
@@ -894,7 +883,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -942,7 +930,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1173,7 +1160,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1397,7 +1383,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1459,7 +1444,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1565,7 +1549,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1746,8 +1729,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "All new employees are invited to a half-day training session on workplace safety. The session will take place in Meeting Room 3 on Thursday 12 September from 9 a.m. to 1 p.m. Coffee and sandwiches will be provided. Attendance is compulsory, and employees who cannot attend must contact Training Coordinator Paula Reyes before Monday to arrange another date. Participants will receive a certificate at the end of the session.",
@@ -1799,8 +1781,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The council is changing how rubbish is collected. From 1 April, paper and cardboard will be collected every Wednesday and glass every second Friday. Plastic and cans go in the new blue bin, which will be delivered to every home this month. Food waste must be put in the small green box. Please do not put plastic bags in the blue bin, as they damage the machines.",
@@ -1909,7 +1890,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1963,7 +1943,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2017,7 +1996,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2134,7 +2112,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2191,8 +2168,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about free entry to museums. According to the researchers, free entry lets everyone, including poorer families, enjoy culture and learn. However, a large minority disagreed. They argued that museums need money to protect collections, and visitors who pay value them more. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -2367,7 +2343,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2415,7 +2390,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2468,8 +2442,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Invoice 4471. Date: 15 May. Customer: Delta Print Ltd. Items: 200 brochures at 1.20 euros each; delivery 30 euros. Total: 270 euros. Payment is due within thirty days. A discount of 2% is available if payment is received within ten days. Late payments will be charged an additional 5% fee. Please make payment by bank transfer and quote the invoice number.",
@@ -2523,8 +2496,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "It is widely believed that children learn languages more easily than adults, but the evidence is more complicated. Young children do tend to acquire a native-like accent, and they absorb grammar without formal instruction. Adults, however, often progress faster in the early stages because they can use study strategies and already understand how languages work. What adults lack is not ability but time and exposure: a child may hear thousands of hours of speech before speaking fluently, whereas an adult may have only a few hours of lessons each week. Researchers therefore suggest that the key is not age but the quantity and quality of practice.",
@@ -2638,7 +2610,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2692,7 +2663,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2754,8 +2724,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Coral reefs cover less than one per cent of the ocean floor, yet they support about a quarter of all marine species. They also protect coastlines from storms and provide food and jobs for millions of people. Rising sea temperatures cause corals to expel the algae that live in their tissues, turning them white in a process known as bleaching. A bleached coral is not dead, but it is weak, and repeated bleaching can kill it. Conservationists are experimenting with heat-resistant corals and with reducing local pollution, but they agree that cutting greenhouse gas emissions is essential.",
@@ -2809,7 +2778,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2868,7 +2836,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3103,7 +3070,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3160,7 +3126,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3274,7 +3239,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3326,7 +3290,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3378,7 +3341,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3493,7 +3455,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3544,7 +3505,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3647,7 +3607,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3706,7 +3665,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3879,8 +3837,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "In the event of a fire, press the nearest alarm and leave the building by the closest exit. Do not use the lifts. Walk quickly but do not run, and do not stop to collect your belongings. Go to the assembly point in the car park and wait for the fire warden to check that everyone is out. Do not re-enter the building until you are told that it is safe. Fire drills take place twice a year, and attendance is compulsory.",
@@ -3931,7 +3888,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3985,7 +3941,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4044,7 +3999,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4099,8 +4053,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The Silk Road was not a single road but a network of routes linking China with the Mediterranean for over a thousand years. Merchants rarely travelled the whole distance; instead, goods passed through many hands, and prices rose at every stage. Silk was the most famous product, but spices, glass, paper and horses also moved along the routes, together with religions, languages and diseases. The decline of the Silk Road began in the fifteenth century, when sea routes proved cheaper and safer, though cities along the old routes, such as Samarkand, still bear the marks of their past wealth.",
@@ -4270,7 +4223,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4318,7 +4270,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4375,7 +4326,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4610,7 +4560,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4661,7 +4610,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4767,8 +4715,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "At the age of twelve, Amara Obi has become the youngest ever winner of the national chess championship. She began playing at five, taught by her grandfather, and now practises for three hours every day before school. Asked about her success, she credited her habit of analysing every game she loses. Her coach says that her calm under pressure is unusual in a player so young. Amara hopes to compete in the world junior championship next year, although she insists that she will not give up her other hobby, football.",
@@ -4822,7 +4769,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4928,7 +4874,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5092,7 +5037,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5145,8 +5089,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Congratulations to our customer service team, who won the regional Service Excellence Award last week. The award recognises teams that achieve the highest customer satisfaction scores, and ours reached 96%. The team will receive a trophy and a day out, paid for by the company. Team leader Hannah Moore said she was proud of everyone and thanked customers for their feedback. The trophy will be displayed in the main reception from Monday.",
@@ -5200,8 +5143,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Employees travelling on company business may claim reasonable expenses. Flights must be booked in economy class at least fourteen days in advance, unless a manager gives written permission. Hotels should not exceed 120 euros per night. Meals are reimbursed up to forty euros a day on presentation of receipts. Alcohol is not covered. Claims must be submitted within thirty days of the trip, and claims made later will not be paid. Employees who use their own cars will receive thirty cents per kilometre.",
@@ -5255,7 +5197,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5306,7 +5247,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5362,7 +5302,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5419,8 +5358,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A new study of polar bears in the Arctic suggests that populations are declining fastest in regions where sea ice disappears earliest in spring. Bears hunt seals from the ice, and when it melts, they are forced to fast on land, living off stored fat. Researchers tracked two hundred bears over ten years and found that those which spent longer on land were thinner and produced fewer cubs. The scientists stress that polar bears can survive short fasts, but warn that the periods are growing longer, leaving the animals less time to recover.",
@@ -5474,8 +5412,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "About 800 million people live within one hundred kilometres of an active volcano. They do so because volcanic soil is exceptionally fertile, and the ash that can be dangerous in an eruption also enriches farmland for decades. In Indonesia, where dozens of volcanoes are active, farmers return to the slopes soon after an eruption. Scientists monitor gas emissions and small earthquakes to give warnings, and some communities practise evacuation drills. Even so, predicting the exact timing of an eruption remains difficult, and people must weigh the risks against the benefits.",
@@ -5526,7 +5463,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"

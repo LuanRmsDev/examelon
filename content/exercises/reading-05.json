@@ -9,7 +9,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -123,7 +122,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -238,7 +236,6 @@
    "exams": [
     "toeic_lr",
     "ielts_general",
-    "det",
     "svar",
     "cambridge_b2_first"
    ],
@@ -379,8 +376,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Honeybees pollinate about a third of the food crops that people eat, so a fall in their numbers worries farmers and scientists alike. Several causes have been suggested: pesticides that damage the bees' sense of direction, a parasite called the varroa mite, and the loss of wild flowers as farmland expands. No single factor explains the decline, and researchers now believe that the causes combine. Some countries have limited the use of certain pesticides, and beekeepers have begun to breed stronger colonies. Still, many experts warn that without wider changes in farming, the problem will continue.",
@@ -598,8 +594,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Scientists have long known that sleep is essential, but they have only recently begun to understand why. During sleep, the brain moves information from short-term to long-term memory and clears away waste products that build up during the day. People who sleep fewer than six hours a night perform worse on tests of attention and memory, and they are more likely to develop health problems. Teenagers need more sleep than adults, yet many go to bed late because their body clocks shift during adolescence. Some schools have responded by starting lessons later, and early results suggest that students' grades improve.",
@@ -788,8 +783,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Planting trees in cities is often presented as a simple way to improve urban life. Trees provide shade, which can lower temperatures by several degrees on hot days, and they absorb pollution from traffic. Residents who live near green spaces also report lower stress. However, trees need space for their roots and regular care, and planting the wrong species can cause problems such as damaged pavements. Planners therefore argue that cities should choose trees carefully and involve local people, who are more likely to protect the trees they helped to plant.",
@@ -978,8 +972,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Microplastics, fragments smaller than five millimetres, have been found in oceans, rivers, soil and even human blood. Some originate from larger items that break down over time; others, such as the tiny beads once used in cosmetics, are manufactured at that size. Because they are so small, they are almost impossible to remove from the environment once released. Research into their effects on health is still at an early stage, and findings so far are inconclusive: laboratory studies show cell damage at high doses, but it is unclear whether the amounts people actually absorb are harmful. Several countries have banned microbeads, though critics point out that these represent only a small share of the problem.",
@@ -1193,8 +1186,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Students often reread their notes in the belief that familiarity equals learning, yet research suggests that this is among the least effective strategies. The so-called testing effect shows that retrieving information from memory strengthens it far more than studying it again. In one experiment, participants who took a practice test remembered considerably more a week later than those who spent the same time rereading. The benefit holds even when the practice answers are wrong, provided that feedback follows. Paradoxically, the learners who gained most were the ones who felt that the method was harder and less productive.",
@@ -1383,8 +1375,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "The Romans built more than 80,000 kilometres of paved roads, which allowed armies and officials to move quickly across their empire. The roads were constructed in layers: large stones at the bottom, then gravel, and finally flat paving stones set in a curve so that rain ran off. Every few kilometres there were stations where travellers could rest and change horses. Although the roads were built for military reasons, they soon carried merchants, pilgrims and ordinary travellers, helping ideas as well as goods to spread. Many modern European routes still follow the original lines.",
@@ -1573,8 +1564,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Glaciers store about two-thirds of the world's fresh water, and many of them are shrinking. Satellite images show that Alpine glaciers have lost around half of their volume since 1900. The immediate effect is a rise in sea levels, but there are other consequences: communities that depend on meltwater for drinking and farming may face shortages within decades. At the same time, some regions face the opposite problem, as lakes formed by melting ice can burst and flood valleys. Governments are being urged to prepare for both risks.",
@@ -1763,8 +1753,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "It is widely believed that children learn languages more easily than adults, but the evidence is more complicated. Young children do tend to acquire a native-like accent, and they absorb grammar without formal instruction. Adults, however, often progress faster in the early stages because they can use study strategies and already understand how languages work. What adults lack is not ability but time and exposure: a child may hear thousands of hours of speech before speaking fluently, whereas an adult may have only a few hours of lessons each week. Researchers therefore suggest that the key is not age but the quantity and quality of practice.",
@@ -1953,8 +1942,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Coral reefs cover less than one per cent of the ocean floor, yet they support about a quarter of all marine species. They also protect coastlines from storms and provide food and jobs for millions of people. Rising sea temperatures cause corals to expel the algae that live in their tissues, turning them white in a process known as bleaching. A bleached coral is not dead, but it is weak, and repeated bleaching can kill it. Conservationists are experimenting with heat-resistant corals and with reducing local pollution, but they agree that cutting greenhouse gas emissions is essential.",
@@ -2143,8 +2131,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "When Johannes Gutenberg introduced movable type to Europe around 1450, the cost of producing books fell dramatically. Before then, a book had to be copied by hand, which took months and made it a luxury. Within fifty years, millions of books had been printed, and literacy began to spread beyond the church and the nobility. Ideas travelled faster than ever before, helping to fuel the Reformation and the growth of science. Some historians argue that the printing press shaped modern society as profoundly as the internet has shaped ours.",
@@ -2333,8 +2320,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "As wind and solar power expand, the main challenge is no longer generating electricity but managing it. Wind turbines produce power only when the wind blows, and solar panels only when the sun shines, so supply does not always match demand. Large batteries can store surplus energy for a few hours, but storing it for weeks is far more difficult and costly. Engineers are therefore exploring alternatives such as hydrogen, which can be produced from surplus electricity and used later, and smarter grids that adjust demand by encouraging households to use power when it is plentiful. None of these solutions is sufficient alone.",
@@ -2523,8 +2509,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Much of what we do each day is driven by habit rather than conscious decision. Psychologists describe a habit loop in three parts: a cue, a routine and a reward. The cue, such as the smell of coffee, triggers the routine, such as buying a cup, and the reward, a feeling of alertness, reinforces the pattern. Because the loop operates automatically, simply deciding to stop a habit rarely works. A more successful approach is to keep the cue and the reward but replace the routine with a healthier one. Studies also show that habits form more reliably when the new behaviour is attached to an existing routine.",
@@ -2713,8 +2698,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "About 800 million people live within one hundred kilometres of an active volcano. They do so because volcanic soil is exceptionally fertile, and the ash that can be dangerous in an eruption also enriches farmland for decades. In Indonesia, where dozens of volcanoes are active, farmers return to the slopes soon after an eruption. Scientists monitor gas emissions and small earthquakes to give warnings, and some communities practise evacuation drills. Even so, predicting the exact timing of an eruption remains difficult, and people must weigh the risks against the benefits.",
@@ -2903,8 +2887,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Bilingual people constantly manage two languages, even when only one is in use, and this seems to train the brain's executive functions: the ability to focus, switch between tasks and ignore distractions. Some studies suggest that bilinguals develop symptoms of dementia several years later than monolinguals. However, not all research confirms a cognitive advantage in young adults, and critics argue that earlier positive results may have been influenced by differences in education and background. The most cautious conclusion is that bilingualism is beneficial in later life, while its effects earlier on are uncertain.",
@@ -3093,8 +3076,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Fast fashion, the rapid production of cheap clothing in response to trends, has transformed how people shop. The average consumer now buys far more garments than two decades ago, but wears each one fewer times. The environmental cost is significant: making a single cotton shirt can require thousands of litres of water, and synthetic fibres release microplastics when washed. Labour conditions in some factories have also drawn criticism. Companies have responded with recycling schemes and sustainable ranges, yet critics regard these as marketing, arguing that the real solution is to produce and buy less.",
@@ -3279,8 +3261,7 @@
     "ielts_academic",
     "pte_academic",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then answer the questions.",
    "passage": "Noise is one of the most common but least discussed urban problems. Long exposure to traffic noise has been linked to sleep disturbance, high blood pressure and difficulty concentrating, particularly among children at school. Quiet streets, by contrast, tend to have higher property prices. Cities have begun to respond with lower speed limits, quieter road surfaces and tree barriers that absorb sound. But the simplest remedy may be the most effective: fewer cars. Cities that restricted traffic in their centres reported noise reductions of up to ten decibels.",

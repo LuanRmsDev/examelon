@@ -1,7 +1,6 @@
 package app.examelon.server
 
 import app.examelon.server.domain.mock.cambridge.CambridgeC1Mock
-import app.examelon.server.domain.mock.det.DetMock
 import app.examelon.server.domain.mock.ielts.IeltsMock
 import app.examelon.server.domain.mock.pte.PteAcademicMock
 import app.examelon.server.domain.mock.toefl.ToeflMock
@@ -12,7 +11,7 @@ import kotlin.test.assertTrue
 
 /** Every mock test tells the learner, before it starts, how it differs from the real exam (`MockExamDefinition.differences`). */
 class MockDifferencesTest {
-    private val exams = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock, DetMock, PteAcademicMock)
+    private val exams = listOf(ToeflMock, ToeicMock, IeltsMock, CambridgeC1Mock, PteAcademicMock)
 
     @Test
     fun everyExamSaysHowItDiffersFromTheRealOne() {

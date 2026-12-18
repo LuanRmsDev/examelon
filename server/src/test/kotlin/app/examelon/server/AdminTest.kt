@@ -693,7 +693,7 @@ class AdminTest {
         "transcript":[{"text":"Hello there.","speaker":"A","startMs":0,"endMs":1500}],"audio":"$audio","durationMs":$durationMs,
         "questions":[{"id":"q1","engine":"MULTIPLE_CHOICE","prompt":"?","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],
         "key":{"correct":["a"]},"explanation":"$explanation","evidence":{"startMs":0,"endMs":1500}}]}],
-        "tests":[{"id":"t1","exam":"det","title":"Test","kind":"mini","parts":[{"passageId":"p1","title":"Part 1"}]}]}"""
+        "tests":[{"id":"t1","exam":"pte_academic","title":"Test","kind":"mini","parts":[{"passageId":"p1","title":"Part 1"}]}]}"""
 
     /** Looks like an MP4 audio file to the checks: an "ftyp" box after the size. */
     private fun m4a(seed: Int) = ByteArray(2000) { (it + seed).toByte() }.also { "ftypM4A ".encodeToByteArray().copyInto(it, 4) }
@@ -867,7 +867,7 @@ class AdminTest {
         }
 
     private fun testJson(id: String = "t9", parts: String = """[{"passageId":"p9","title":"Part 1","replayLimit":1}]""", title: String = "A test") =
-        """{"id":"$id","exam":"det","title":"$title","kind":"mini","timeLimitSec":300,"parts":$parts}"""
+        """{"id":"$id","exam":"pte_academic","title":"$title","kind":"mini","timeLimitSec":300,"parts":$parts}"""
 
     private suspend fun HttpClient.sendJson(method: HttpMethod, path: String, body: String, extra: HttpRequestBuilder.() -> Unit = {}): HttpResponse =
         request(path) { this.method = method; contentType(ContentType.Application.Json); setBody(body); extra() }
@@ -1022,7 +1022,7 @@ class AdminTest {
         val c = browser(); c.signInAsAdmin(w)
         assertEquals(HttpStatusCode.Created, c.importBundle(bundleJson(), mapOf("a.m4a" to m4a(1)), status = "published").status)
         // What the editor sends: every field, empty replay limit as null, the format version of the import.
-        val body = """{"id":"t1","exam":"det","title":"Test","kind":"mini","timeLimitSec":420,"formatVersion":"2026-11",
+        val body = """{"id":"t1","exam":"pte_academic","title":"Test","kind":"mini","timeLimitSec":420,"formatVersion":"2026-11",
             "parts":[{"passageId":"p1","title":"Part 1","instructions":"","replayLimit":null}]}"""
         val res = c.sendJson(HttpMethod.Put, "/admin/api/listening/tests/t1", body)
         assertEquals(HttpStatusCode.OK, res.status, res.bodyAsText())

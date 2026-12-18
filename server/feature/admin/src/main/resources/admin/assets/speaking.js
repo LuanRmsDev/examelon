@@ -4,7 +4,7 @@ const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 
 const TASKS = [['read_aloud', 'Read aloud'], ['speak_topic', 'Speak on a topic'], ['interview', 'Interview question'], ['cue_card', 'Cue card (long turn)'],
   ['situation', 'Situation (role play)'], ['short_answer', 'Short answer'], ['opposite', 'Opposites'], ['sentence_build', 'Sentence build'], ['retell', 'Re-tell']];
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2'];
-const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['det', 'Duolingo English Test'], ['toefl_ibt', 'TOEFL iBT'],
+const EXAMS = [['ielts_academic', 'IELTS Academic'], ['ielts_general', 'IELTS General Training'], ['toefl_ibt', 'TOEFL iBT'],
   ['pte_academic', 'PTE Academic'], ['toeic_speaking', 'TOEIC Speaking'], ['toeic_lr', 'TOEIC'], ['cambridge_b2_first', 'Cambridge B2 First'], ['cambridge_c1_advanced', 'Cambridge C1 Advanced'],
   ['cambridge_c2_proficiency', 'Cambridge C2 Proficiency'], ['svar', 'SVAR Spoken English']];
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;

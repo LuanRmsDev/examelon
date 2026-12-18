@@ -10,7 +10,6 @@ private val labels = mapOf(
     "cambridge_c2_proficiency" to "Cambridge C2 Proficiency",
     "toeic_lr" to "TOEIC",
     "toeic_speaking" to "TOEIC Speaking",
-    "det" to "Duolingo",
     "pte_academic" to "PTE Academic",
     "svar" to "SVAR",
 )

@@ -1,0 +1,559 @@
+{
+  "passages": [
+    {
+      "id": "photo-vegetable-basket",
+      "taskType": "photo_description",
+      "title": "Vegetable basket",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "food"
+      ],
+      "image": "vegetable-basket.jpg",
+      "imageAlt": "A wooden basket on grey wooden boards, filled with carrots with their green leaves, and red and brown onions.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-vegetable-basket-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "Some carrots and onions are in a wooden basket on a table."
+            ],
+            "slots": [
+              [
+                "carrot"
+              ],
+              [
+                "onion"
+              ],
+              [
+                "basket"
+              ],
+              [
+                "wood",
+                "table",
+                "boards"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “Some carrots and onions are in a wooden basket on a table.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-flower-bicycle",
+      "taskType": "photo_description",
+      "title": "Flower bicycle",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "transport",
+        "city"
+      ],
+      "image": "flower-bicycle.jpg",
+      "imageAlt": "A white bicycle parked against an old yellow wall on a stone street, with a wooden box of pink flowers on the back.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-flower-bicycle-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "A white bicycle with a box of pink flowers is parked next to an old wall."
+            ],
+            "slots": [
+              [
+                "bicycle",
+                "bike"
+              ],
+              [
+                "flowers"
+              ],
+              [
+                "wall"
+              ],
+              [
+                "box",
+                "basket",
+                "back"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “A white bicycle with a box of pink flowers is parked next to an old wall.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-reading-room",
+      "taskType": "photo_description",
+      "title": "Reading room",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "home",
+        "books"
+      ],
+      "image": "reading-room.jpg",
+      "imageAlt": "A bright room with a long wooden bookshelf full of books on the right, a blue sofa, an armchair and a small table in front of a large window with white curtains.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-reading-room-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "This is a bright, quiet room with a blue sofa and a long shelf full of books."
+            ],
+            "slots": [
+              [
+                "books",
+                "bookshelf",
+                "shelf"
+              ],
+              [
+                "sofa",
+                "couch"
+              ],
+              [
+                "window",
+                "curtains",
+                "light",
+                "bright"
+              ],
+              [
+                "chair",
+                "armchair",
+                "table"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “This is a bright, quiet room with a blue sofa and a long shelf full of books.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-breakfast-table",
+      "taskType": "photo_description",
+      "title": "Breakfast table",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "food"
+      ],
+      "image": "breakfast-table.jpg",
+      "imageAlt": "A wooden table seen from above with pancakes covered in sugar on a blue and white plate, two cups of hot chocolate, a jug, a glass of orange juice and cutlery.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-breakfast-table-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "A breakfast of pancakes and hot chocolate is served on a wooden table."
+            ],
+            "slots": [
+              [
+                "pancake",
+                "pancakes"
+              ],
+              [
+                "chocolate",
+                "coffee",
+                "drink",
+                "cups"
+              ],
+              [
+                "juice",
+                "orange"
+              ],
+              [
+                "plate",
+                "table",
+                "breakfast"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “A breakfast of pancakes and hot chocolate is served on a wooden table.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-mountain-lake",
+      "taskType": "photo_description",
+      "title": "Mountain lake",
+      "accent": "US",
+      "cefrLevel": "B1",
+      "topics": [
+        "nature",
+        "travel"
+      ],
+      "image": "mountain-lake.jpg",
+      "imageAlt": "A calm turquoise lake surrounded by steep mountains covered with forest, with snow on the peaks far away and one small red boat on the water.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-mountain-lake-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "A small red boat is crossing a turquoise lake between high mountains."
+            ],
+            "slots": [
+              [
+                "lake",
+                "water"
+              ],
+              [
+                "mountains"
+              ],
+              [
+                "boat",
+                "canoe"
+              ],
+              [
+                "snow",
+                "trees",
+                "forest"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “A small red boat is crossing a turquoise lake between high mountains.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-snowy-cabin",
+      "taskType": "photo_description",
+      "title": "Snowy cabin",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "nature",
+        "home"
+      ],
+      "image": "snowy-cabin.jpg",
+      "imageAlt": "A small red house standing alone in a wide snowy field, with a frozen bay and white mountains behind it under a pale sky.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-snowy-cabin-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "A lonely red house stands in a snowy landscape with white mountains behind it."
+            ],
+            "slots": [
+              [
+                "house",
+                "cabin",
+                "hut"
+              ],
+              [
+                "snow",
+                "winter",
+                "cold"
+              ],
+              [
+                "mountains"
+              ],
+              [
+                "alone",
+                "lonely",
+                "isolated",
+                "quiet"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “A lonely red house stands in a snowy landscape with white mountains behind it.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-beach-bicycles",
+      "taskType": "photo_description",
+      "title": "Beach bicycles",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "transport",
+        "holiday"
+      ],
+      "image": "beach-bicycles.jpg",
+      "imageAlt": "Four colourful bicycles, black, yellow, green and blue, leaning against a low wooden fence on a sandy path, with a grassy sand dune behind them.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-beach-bicycles-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "Four colourful bicycles are leaning against a fence near the beach."
+            ],
+            "slots": [
+              [
+                "bicycles",
+                "bikes"
+              ],
+              [
+                "fence"
+              ],
+              [
+                "sand",
+                "beach",
+                "dune"
+              ],
+              [
+                "colour",
+                "colourful",
+                "colorful",
+                "yellow",
+                "green"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “Four colourful bicycles are leaning against a fence near the beach.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-family-kitchen",
+      "taskType": "photo_description",
+      "title": "Family kitchen",
+      "accent": "US",
+      "cefrLevel": "B2",
+      "topics": [
+        "home"
+      ],
+      "image": "family-kitchen.jpg",
+      "imageAlt": "A large, bright kitchen with white cupboards, a big fridge, two lamps hanging over a turquoise kitchen island, chairs and windows letting in the light.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-family-kitchen-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "This is a bright, modern kitchen with white cupboards and a large island in the middle."
+            ],
+            "slots": [
+              [
+                "kitchen"
+              ],
+              [
+                "cupboards",
+                "fridge",
+                "island"
+              ],
+              [
+                "lamps",
+                "lights"
+              ],
+              [
+                "bright",
+                "clean",
+                "modern",
+                "white"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “This is a bright, modern kitchen with white cupboards and a large island in the middle.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-beach-snack",
+      "taskType": "photo_description",
+      "title": "Beach snack",
+      "accent": "US",
+      "cefrLevel": "A2",
+      "topics": [
+        "food",
+        "holiday"
+      ],
+      "image": "beach-snack.jpg",
+      "imageAlt": "Two halves of a watermelon lying on a striped towel in blue, red, yellow and white, on the sand.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-beach-snack-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "Two halves of a watermelon are lying on a striped towel on the beach."
+            ],
+            "slots": [
+              [
+                "watermelon",
+                "fruit"
+              ],
+              [
+                "towel"
+              ],
+              [
+                "stripes",
+                "striped",
+                "colourful",
+                "colorful"
+              ],
+              [
+                "sand",
+                "beach"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “Two halves of a watermelon are lying on a striped towel on the beach.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photo-harbour-town",
+      "taskType": "photo_description",
+      "title": "Harbour town",
+      "accent": "US",
+      "cefrLevel": "C1",
+      "topics": [
+        "travel",
+        "city"
+      ],
+      "image": "harbour-town.jpg",
+      "imageAlt": "A small coastal town with red-roofed houses along a bay full of sailing boats, green hills rising behind it under a dramatic, cloudy evening sky, and flowers in the foreground.",
+      "transcript": [
+        {
+          "text": "Write one or more sentences that describe the image.",
+          "speaker": "Narrator"
+        }
+      ],
+      "questions": [
+        {
+          "id": "photo-harbour-town-1",
+          "engine": "WRITTEN_RESPONSE",
+          "prompt": "Write one or more sentences that describe the image.",
+          "key": {
+            "correct": [
+              "The picture shows a peaceful harbour town where sailing boats rest in the bay below green hills."
+            ],
+            "slots": [
+              [
+                "boats",
+                "sailing",
+                "yachts"
+              ],
+              [
+                "town",
+                "houses",
+                "village"
+              ],
+              [
+                "hills",
+                "mountains"
+              ],
+              [
+                "sky",
+                "clouds",
+                "evening",
+                "sunset"
+              ]
+            ]
+          },
+          "explanation": "A good description says what is in the picture and where. For example: “The picture shows a peaceful harbour town where sailing boats rest in the bay below green hills.”",
+          "evidenceLines": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": []
+}

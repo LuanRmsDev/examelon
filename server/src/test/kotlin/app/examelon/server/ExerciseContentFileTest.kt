@@ -34,12 +34,13 @@ class ExerciseContentFileTest {
     fun thereAreMoreThanAThousandItemsAcrossAllLevelsAndEveryEngine() {
         val items = sets.flatMap { it.items }
         assertTrue(items.size >= 1_000, "only ${items.size} items")
-        assertTrue(sets.all { it.exams.isNotEmpty() }, "every set must say which exams it prepares for")
+        // General vocabulary practice that no exam asks for in this form (real or fake words) is the one kind with no exam.
+        assertTrue(sets.all { it.exams.isNotEmpty() || it.topic in GENERAL_TOPICS }, "every set must say which exams it prepares for")
         assertTrue(sets.map { it.level }.toSet().containsAll(listOf("A2", "B1", "B2", "C1")), "A2 to C1 must all have sets")
         assertEquals(setOf("grammar", "vocabulary", "reading", "writing", "listen_write", "read_write"), sets.map { it.skill }.toSet())
         assertTrue(sets.map { it.topic }.toSet().size >= 20, "too few topics")
         assertEquals(setOf("MULTIPLE_CHOICE", "FILL_BLANKS", "ORDERING", "TRUE_FALSE_NG", "MATCHING", "WRITTEN_RESPONSE", "DICTATION", "HIGHLIGHT"), items.map { it.engine.name }.toSet())
-        // Each gap of a text to complete (DET Read and Complete: one paragraph, ten gaps) counts as a question. An exam's own set may
+        // Each gap of a text to complete (complete the text: one paragraph, ten gaps) counts as a question. An exam's own set may
         // be one task of that exam's format, as the exam gives it: one passage and its question (PTE Reorder Paragraphs).
         val ownTopics = File("../exams").listFiles { f -> f.isDirectory }.orEmpty().map { it.name.substringBefore('-') + "_" }
         val small = sets.filter { it.skill != "writing" && it.skill != "read_write" && ownTopics.none { p -> it.topic.startsWith(p) } }
@@ -60,11 +61,11 @@ class ExerciseContentFileTest {
     fun writingHasAThousandTasksOfEveryKindForManyExams() {
         val writing = sets.filter { it.skill == "writing" }
         assertTrue(writing.size >= 1_000, "only ${writing.size} writing tasks")
-        // One task per set; DET Interactive Writing is a question and its follow-up.
-        assertTrue(writing.all { it.items.all { i -> i.engine.name == "WRITTEN_RESPONSE" } && (it.items.size == 1 || (it.topic == "det_interactive_writing" && it.items.size == 2)) })
+        // One task per set; an answer with a follow-up is a question and its follow-up.
+        assertTrue(writing.all { it.items.all { i -> i.engine.name == "WRITTEN_RESPONSE" } && (it.items.size == 1 || (it.topic == "answer_and_follow_up" && it.items.size == 2)) })
         assertTrue(writing.map { it.topic }.toSet().size >= 14, "too few task types")
         val exams = writing.flatMap { it.exams }.toSet()
-        assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")
+        assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "cambridge_c2_proficiency", "pte_academic", "toeic_lr", "svar")), "exams: $exams")
     }
 
     @Test
@@ -77,10 +78,14 @@ class ExerciseContentFileTest {
         assertTrue(lw.map { it.topic }.toSet().size >= 5 && rw.map { it.topic }.toSet().size >= 10, "task types")
         for (group in listOf(lw, rw)) {
             val exams = group.flatMap { it.exams }.toSet()
-            assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "pte_academic", "toeic_lr", "det", "svar")), "exams: $exams")
+            assertTrue(exams.containsAll(listOf("ielts_academic", "ielts_general", "toefl_ibt", "cambridge_b2_first", "cambridge_c1_advanced", "pte_academic", "toeic_lr", "svar")), "exams: $exams")
         }
         assertTrue(rw.all { !it.passage.isNullOrBlank() })
         // The clips themselves live in the production catalog: the import checks that each exists.
         assertTrue(lw.flatMap { it.items }.all { Regex("lr-\\d{3,5}").matches(it.audioClipId.orEmpty()) }, "audio clip ids look like lr-123")
+    }
+
+    private companion object {
+        val GENERAL_TOPICS = setOf("real_or_fake_words")
     }
 }

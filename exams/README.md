@@ -8,7 +8,6 @@ One folder per exam, named by its exam code with hyphens (`toefl-ibt` is the cod
 | TOEIC Listening & Reading | [`toeic-lr/`](toeic-lr/README.md) | Built, including Part 1 (pictures); content still to load in production. |
 | IELTS Academic | [`ielts-academic/`](ielts-academic/README.md) | First version built; three passages and three recordings per part, which need loading and growing. |
 | Cambridge C1 Advanced | [`cambridge-c1/`](cambridge-c1/README.md) | First version built (profile, score on the Cambridge scale, mock definition, a small pool of content); needs review and loading in production. |
-| Duolingo English Test | [`det/`](det/README.md) | First version built 2026-12-17 (profile, score on the DET scale, task rules, mock definition, a small pool of content); needs review and loading in production. |
 | PTE Academic | [`pte-academic/`](pte-academic/README.md) | First version built 2026-12-17 (format and scoring from Pearson's July 2025 score guide): all 21 scored question types, content in `pte-academic/content/`. |
 | SVAR | not started | Planned after PTE (`docs/15-mock-tests-plan.md`). |
 

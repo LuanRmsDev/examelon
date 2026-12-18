@@ -39,7 +39,7 @@ Primary audience: adults who already speak English (about CEFR B1 and above) and
 
 | Segment | Goal | Typical exams |
 | --- | --- | --- |
-| Study abroad | University admission | TOEFL iBT, IELTS Academic, DET, PTE Academic, Cambridge C1/C2 |
+| Study abroad | University admission | TOEFL iBT, IELTS Academic, PTE Academic, Cambridge C1/C2 |
 | Immigration | Visa or residence | IELTS General Training, PTE Academic |
 | Career | Job requirement, promotion | TOEIC, Cambridge, IELTS |
 | Job screening | Customer-service and call-center hiring | SVAR |

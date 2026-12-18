@@ -11,7 +11,6 @@ fun listeningExamCodes(examName: String): List<String>? = when (examName) {
     "Cambridge C1 Advanced" -> listOf("cambridge_c1_advanced")
     "Cambridge C2 Proficiency" -> listOf("cambridge_c2_proficiency")
     "TOEIC Listening & Reading" -> listOf("toeic_lr")
-    "Duolingo English Test" -> listOf("det")
     "PTE Academic" -> listOf("pte_academic")
     "SVAR Spoken English" -> listOf("svar")
     else -> null

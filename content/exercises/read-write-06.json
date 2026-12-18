@@ -10,8 +10,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A primary school in Leeds has begun using a small robot to help children who struggle with reading. The robot listens as pupils read aloud and gently corrects their mistakes, never showing impatience. Teachers report that shy children are more willing to read to the robot than to an adult or classmate. Nevertheless, the head teacher stresses that the robot is an assistant, not a replacement: it cannot judge understanding or encourage creativity. The pilot scheme will run for a year, after which the school will measure reading scores before deciding whether to buy more robots.",
@@ -65,7 +64,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -124,8 +122,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "In the second quarter, the company's revenue rose by eight per cent to 42 million euros, driven by strong demand in Asia. Operating costs increased by only three per cent, which improved the profit margin to 11 per cent. The board expects growth to continue but notes that rising raw material prices are a risk. The new factory in Poland will open in September and will create three hundred jobs. A dividend of twenty cents per share will be paid in October.",
@@ -179,7 +176,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -293,8 +289,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Join award-winning photographer Lena Park for a weekend workshop on landscape photography. The course begins on Saturday at 8 a.m. with a sunrise shoot in the national park, followed by lunch and an afternoon of editing techniques. On Sunday, participants will review their work and receive personal feedback. No experience is necessary, but you must bring your own camera. The fee is 220 euros, which includes lunch on both days, and there is a 15% reduction for students. Places are limited to twelve.",
@@ -345,7 +340,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -407,8 +401,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dolphins and some birds sleep with only half of their brain at a time, keeping the other half awake. This allows a dolphin to keep swimming to the surface to breathe and to watch for predators.\n\nOther animals take the opposite approach and sleep deeply but briefly. Giraffes, for example, rarely sleep for more than thirty minutes a day in total, usually in short naps.\n\nIn contrast, some mammals sleep for most of the day. Koalas can sleep for twenty hours, mainly because their diet of leaves provides very little energy.",
@@ -459,7 +452,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -516,8 +508,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Professor Hughes, I hope you are well. I am applying for a master's degree in environmental science at the University of Bristol, and the application requires an academic reference. As you supervised my final-year project and know my work well, I wondered whether you would be willing to write one for me. The deadline is 15 March, and the university will contact you directly by email. I would be happy to send you my CV or a summary of my project if that would help. Thank you very much for considering my request.",
@@ -631,7 +622,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -688,8 +678,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Fast fashion, the rapid production of cheap clothing in response to trends, has transformed how people shop. The average consumer now buys far more garments than two decades ago, but wears each one fewer times. The environmental cost is significant: making a single cotton shirt can require thousands of litres of water, and synthetic fibres release microplastics when washed. Labour conditions in some factories have also drawn criticism. Companies have responded with recycling schemes and sustainable ranges, yet critics regard these as marketing, arguing that the real solution is to produce and buy less.",
@@ -806,8 +795,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Microplastics, fragments smaller than five millimetres, have been found in oceans, rivers, soil and even human blood. Some originate from larger items that break down over time; others, such as the tiny beads once used in cosmetics, are manufactured at that size. Because they are so small, they are almost impossible to remove from the environment once released. Research into their effects on health is still at an early stage, and findings so far are inconclusive: laboratory studies show cell damage at high doses, but it is unclear whether the amounts people actually absorb are harmful. Several countries have banned microbeads, though critics point out that these represent only a small share of the problem.",
@@ -1045,7 +1033,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1104,7 +1091,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1152,7 +1138,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1262,7 +1247,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1316,7 +1300,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1495,8 +1478,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Harper's Bookshop is looking for a part-time shop assistant to work weekends. Duties include helping customers, arranging displays and working at the till. Experience is not necessary because full training is given, but you must be friendly and organised. The pay is eleven euros an hour. To apply, send your CV and a short letter to jobs@harpers.example by 20 October.",
@@ -1671,8 +1653,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Coffee is one of the most widely traded commodities in the world, yet the people who grow it often earn very little. Around twenty-five million farmers, most of them on small plots, supply the beans that are drunk in about two billion cups every day. Prices fluctuate sharply, and a poor harvest in Brazil, the largest producer, can send them soaring. Climate change adds to the uncertainty: warmer temperatures and new diseases threaten the best growing areas, and some studies predict that half of the land suited to coffee could be lost by 2050.",
@@ -1724,8 +1705,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Welcome to Seaview Hostel. Rooms have four or six beds, and bed sheets are included. The kitchen is open from 7 a.m. to 10 p.m., and you can cook your own food. Please wash your plates after use. Quiet time is from 11 p.m. to 7 a.m. Reception closes at midnight, so please tell us if you will arrive late.",
@@ -1779,7 +1759,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1838,7 +1817,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1886,7 +1864,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1943,8 +1920,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "From Mexican tacos to Thai noodles, street food feeds an estimated two and a half billion people every day. It is popular because it is cheap, quick and often cooked in front of the customer. For many families in developing countries, it is also a vital source of income, especially for women. Yet food safety is a concern, since stalls may lack running water or refrigeration. Governments in several Asian cities have responded with training courses and licensing schemes, aiming to protect customers without destroying the informal businesses that give street food its character.",
@@ -1995,7 +1971,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2054,7 +2029,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2111,7 +2085,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2160,8 +2133,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Mr Silva, thank you for your order of the grey sofa. Unfortunately, the sofa is out of stock, and the new delivery will arrive on 12 March. We can deliver it to your home on 14 March. If you prefer, we can give you your money back. Please reply to this email to tell us what you would like. Best wishes, Lena, Customer Service",
@@ -2215,7 +2187,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2266,8 +2237,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Switching to electric cars is attracting more and more attention. Electric cars produce no exhaust fumes and are cheaper to run. Many people add that the effects can already be seen in everyday life. Others are less sure. They are expensive, charging points are few, and batteries create waste. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2379,8 +2349,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "For centuries, universities have defined themselves by place: lecture halls, libraries, campus life. The expansion of online courses has challenged that model, offering degrees to students who cannot attend in person. Supporters see an opportunity to widen access and lower costs; critics note that completion rates for online courses are far lower, and that much of the value of a degree lies in networks formed in person. Many institutions are therefore moving towards blended models, which combine online lectures with small in-person seminars, an approach that appears to preserve the advantages of both.",
@@ -2552,8 +2521,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome wearing a school uniform? Supporters say that uniforms make students equal, save time in the morning and build a sense of belonging. Critics reply that they limit self-expression and can be expensive for some families. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -2607,8 +2575,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Using nuclear power is attracting more and more attention. Nuclear plants produce large amounts of low-carbon electricity. Many people add that the effects can already be seen in everyday life. Others are less sure. They create dangerous waste, cost a lot and can have accidents. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2722,7 +2689,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2776,7 +2742,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2833,8 +2798,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about wasting food. According to the researchers, giving food away helps hungry people and reduces waste. However, a large minority disagreed. They argued that shops already try to cut waste, and strict rules could raise prices. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -3004,7 +2968,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3063,8 +3026,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Ancient Greek orators memorised speeches by imagining a familiar building and placing each idea in a different room. To recall the speech, they simply walked through the building in their mind. Modern memory champions use the same technique, known as the method of loci, to memorise thousands of digits or the order of a shuffled pack of cards in minutes. Brain scans show that using the method activates regions responsible for spatial navigation, which may explain why it works: humans evolved to remember places far better than abstract lists. Anyone, researchers say, can learn it with a few weeks of practice.",
@@ -3173,8 +3135,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Glaciers store about two-thirds of the world's fresh water, and many of them are shrinking. Satellite images show that Alpine glaciers have lost around half of their volume since 1900. The immediate effect is a rise in sea levels, but there are other consequences: communities that depend on meltwater for drinking and farming may face shortages within decades. At the same time, some regions face the opposite problem, as lakes formed by melting ice can burst and flood valleys. Governments are being urged to prepare for both risks.",
@@ -3228,7 +3189,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3285,8 +3245,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Every year millions of people give their time to charities. Some help in shops, others serve meals to people without homes, and some walk dogs at animal shelters.\n\nVolunteers often say that they gain as much as they give. Many learn new skills, meet new friends, and find that helping others makes them feel happier.\n\nFor employers, voluntary work can also be valuable. Managers say that people who have volunteered often show more confidence and better teamwork.",
@@ -3340,7 +3299,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3518,8 +3476,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The Regent Cinema in Dunmore has reopened after being closed for six years. A local group raised 400,000 euros to restore the building, which first opened in 1936. The restored cinema has three screens, comfortable seats and a small café. Tickets cost seven euros, and on Tuesdays all seats are four euros. The first film shown was a classic comedy from the 1950s, chosen by the town's residents in an online vote. Organisers hope the cinema will become a meeting place for people of all ages.",
@@ -3573,8 +3530,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Ocean currents act as a global conveyor belt, carrying warm water from the equator towards the poles and returning cold water at depth. This circulation moves enormous quantities of heat and strongly influences regional climates.\n\nNorthern Europe is a striking case. Thanks to the warm Gulf Stream, its winters are far milder than those of Canada at the same latitude.\n\nScientists are concerned that melting ice could slow the circulation. Fresh water from glaciers is less dense than salt water, and if it accumulates in the North Atlantic, it may weaken the system that drives the current.",
@@ -3628,7 +3584,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3679,7 +3634,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3730,7 +3684,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3778,7 +3731,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3837,7 +3789,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3889,7 +3840,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3943,7 +3893,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -3998,7 +3947,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4046,7 +3994,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4101,7 +4048,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4149,7 +4095,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4203,7 +4148,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4260,7 +4204,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4311,7 +4254,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4370,8 +4312,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "The Hallström Museum reopened yesterday, three months after the theft of a seventeenth-century portrait which the police believe was taken to order for a private collector. The painting has not been recovered, and the museum has since installed a new alarm system and doubled its night staff. Director Ingrid Falk acknowledged that security had been inadequate, though she insisted that the museum must remain open and welcoming. Visitors, who were allowed in free on the first day, were generally sympathetic, though several complained that the empty wall where the portrait had hung felt like a wound.",
@@ -4422,7 +4363,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4476,7 +4416,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4656,8 +4595,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Many teachers believe that pupils learn best when information is presented in their preferred style: visual, auditory or kinaesthetic. The idea is intuitively appealing and widely taught in teacher training. Yet controlled experiments have repeatedly failed to show that matching teaching to a student's supposed style improves results. What does help is matching the method to the content: geometry is best taught visually, while pronunciation requires listening, whatever the learner's preference. Researchers conclude that the popularity of learning styles owes more to its flattering message that everyone has a special gift than to evidence.",
@@ -4774,7 +4712,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4833,7 +4770,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4881,7 +4817,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4938,8 +4873,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Producing beef requires far more land and water than producing plants, and cattle emit methane, a greenhouse gas many times more potent than carbon dioxide over a short period. Yet the picture is not uniform. Beef raised on pasture that cannot grow crops makes use of land that would otherwise be unproductive, and well-managed grazing can even store carbon in soil. Nutritionists add that meat provides nutrients, such as iron and vitamin B12, that are harder to obtain from plants. The debate, therefore, is less about whether to eat meat than about how much, and how it is produced.",
@@ -5045,7 +4979,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -5104,7 +5037,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -5161,8 +5093,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Health officials have issued a red alert as temperatures are expected to reach forty degrees this week, the highest ever recorded in the region. Elderly people, young children and those with heart conditions are most at risk and are advised to stay indoors between noon and 5 p.m. Schools will close early, and outdoor events have been cancelled. Hospitals are preparing for an increase in patients suffering from heat exhaustion. Meanwhile, farmers warn that the lack of rain could reduce this year's harvest by up to a fifth.",
@@ -5335,8 +5266,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Dear Ms Clarke, I am writing to apply for the position of office assistant advertised on your website. I have two years' experience in a busy dental clinic, where I organised appointments and answered the phone. I am organised, reliable and good with people. I am available for an interview at any time and can start work in September. Please find my CV attached. Yours sincerely, David Ortiz",
@@ -5387,7 +5317,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5442,7 +5371,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",

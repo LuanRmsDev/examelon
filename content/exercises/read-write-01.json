@@ -10,8 +10,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Students often reread their notes in the belief that familiarity equals learning, yet research suggests that this is among the least effective strategies. The so-called testing effect shows that retrieving information from memory strengthens it far more than studying it again. In one experiment, participants who took a practice test remembered considerably more a week later than those who spent the same time rereading. The benefit holds even when the practice answers are wrong, provided that feedback follows. Paradoxically, the learners who gained most were the ones who felt that the method was harder and less productive.",
@@ -188,7 +187,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -247,7 +245,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -306,7 +303,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -363,8 +359,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about sharing personal data online. According to the researchers, free services and personalised offers depend on data. However, a large minority disagreed. They argued that people should control who sees their data, and companies often misuse it. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -415,7 +410,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -467,7 +461,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -524,8 +517,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Studying online is attracting more and more attention. Online courses are flexible, cheaper and open to people who cannot attend in person. Many people add that the effects can already be seen in everyday life. Others are less sure. Students miss discussion, teamwork and the support of teachers on campus. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -695,8 +687,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about volunteering. According to the researchers, volunteering teaches responsibility and helps communities. However, a large minority disagreed. They argued that forcing students takes away the meaning of volunteering and adds to their workload. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -748,8 +739,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Heavy snow overnight has caused serious disruption across the north of the country. More than two hundred schools are closed, and many roads are blocked. Trains are running at reduced speed, and several flights from the city's airport have been cancelled. The weather service has issued a warning for ice on Thursday morning and advises drivers to travel only if necessary. Council workers are spreading salt on the main roads, but they say side streets may not be cleared until the weekend.",
@@ -803,7 +793,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -967,7 +956,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1022,8 +1010,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about traditional customs. According to the researchers, customs give people identity, history and a sense of community. However, a large minority disagreed. They argued that some traditions are outdated, and societies must change with time. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1077,8 +1064,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Last week a national survey asked people about space exploration. According to the researchers, space programmes produce new technology and inspire young scientists. However, a large minority disagreed. They argued that the money could be used to fight poverty, disease and climate change on Earth. The researchers concluded that more evidence is needed before anyone can say which side is right.",
@@ -1132,8 +1118,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "When Antonie van Leeuwenhoek, a Dutch cloth merchant, ground his own lenses in the 1670s, he did not set out to found a science. He wanted to examine the quality of thread. What he saw in a drop of pond water, however, astonished him: tiny living creatures, which he called \"animalcules\". The Royal Society in London was initially sceptical, but after its own members confirmed his observations, microscopy transformed biology. Two centuries later, it would help to establish that diseases are caused by microorganisms, overturning long-held beliefs.",
@@ -1184,7 +1169,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -1239,7 +1223,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1287,7 +1270,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1344,8 +1326,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Open-plan offices were introduced to encourage collaboration, and they also made it cheaper to fit more workers into a given space. Architects promised that removing walls would lead to more conversations and better ideas.\n\nResearch, however, tells a different story. A study of two companies that adopted open plans found that face-to-face interaction fell by about seventy per cent, as employees withdrew behind headphones and used email instead.\n\nNot everyone suffers equally. Workers who do routine tasks cope better than those who need deep concentration, which suggests that offices should offer a range of spaces to match different kinds of work.",
@@ -1397,8 +1378,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "To: All staff. From: Human Resources. Date: 3 June. Subject: Summer dress code. From 1 July until 31 August, staff who do not meet clients may wear smart casual clothes instead of formal business wear. Jeans, sandals and sports clothes are still not permitted. Employees who meet clients should continue to wear business clothes. Please speak to your line manager if you are unsure. Thank you for your cooperation.",
@@ -1449,7 +1429,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -1511,7 +1490,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1562,7 +1540,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1610,7 +1587,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -1730,7 +1706,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -1789,8 +1764,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Offshore wind farms have grown rapidly because winds over the sea are stronger and steadier than those on land. A modern turbine can be taller than a hundred-storey building and can power thousands of homes. Building them at sea is expensive, however, since the foundations must withstand waves and corrosion, and ships are needed for maintenance. Costs have nevertheless fallen by about two-thirds in a decade as designs have improved. Environmental groups welcome the shift but are monitoring the effects of noise during construction on marine mammals.",
@@ -1904,7 +1878,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2018,8 +1991,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Buying a home is attracting more and more attention. Owning a home gives security and is an investment for the future. Many people add that the effects can already be seen in everyday life. Others are less sure. Renting is more flexible, and house prices are too high for many young people. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2125,7 +2097,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -2178,8 +2149,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Meet the author! Children's writer Nina Rossi will visit Page One Bookshop on Saturday 5 October at 11 a.m. to read from her new book, The Silver Fox. After the reading, she will answer questions and sign copies. The event is free, but places are limited, so please reserve a seat at the shop or by phone. Children who come dressed as their favourite book character will receive a small prize. The shop café will offer hot chocolate at half price during the event.",
@@ -2233,8 +2203,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Honeybees pollinate about a third of the food crops that people eat, so a fall in their numbers worries farmers and scientists alike. Several causes have been suggested: pesticides that damage the bees' sense of direction, a parasite called the varroa mite, and the loss of wild flowers as farmland expands. No single factor explains the decline, and researchers now believe that the causes combine. Some countries have limited the use of certain pesticides, and beekeepers have begun to breed stronger colonies. Still, many experts warn that without wider changes in farming, the problem will continue.",
@@ -2346,8 +2315,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Mass tourism is attracting more and more attention. Tourism creates jobs and income and encourages people to protect local culture. Many people add that the effects can already be seen in everyday life. Others are less sure. It raises prices, damages nature and fills towns with crowds and noise. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -2401,7 +2369,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -2449,7 +2416,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2503,7 +2469,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2565,8 +2530,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Discover the Greek islands with our eight-day Island Explorer package, which includes return flights from Manchester, seven nights in a four-star hotel with breakfast, and a boat trip to three islands. Prices start at 749 euros per person based on two people sharing. Single travellers pay a supplement of 180 euros. Travel insurance and lunches are not included. Book before 31 January and receive a free upgrade to a sea-view room, subject to availability. Cancellations made within fourteen days of departure are not refundable.",
@@ -2620,8 +2584,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Every year, thousands of people decide to run their first marathon, and many of them make the same mistake: they train too hard too soon. Coaches recommend a gradual plan of at least sixteen weeks, increasing weekly distance by no more than ten per cent. Rest days are just as important as running days, since muscles become stronger during recovery. Runners are also advised to practise eating and drinking during long runs, because what works at home may upset the stomach on race day. Above all, newcomers should aim to finish rather than to chase a fast time.",
@@ -2672,7 +2635,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -2781,7 +2743,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -2956,7 +2917,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3013,7 +2973,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3064,7 +3023,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3115,7 +3073,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3164,8 +3121,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "From next week, Blue Door Café will open an hour earlier, at 7 a.m., to serve breakfast to commuters. We are also introducing a new menu with more vegetarian dishes. Prices stay the same, except for coffee, which will rise by twenty cents. Customers who show this notice before the end of the month will get a free cake with any coffee.",
@@ -3219,8 +3175,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Working from home is attracting more and more attention. Working from home saves time and money and lets people organise their day. Many people add that the effects can already be seen in everyday life. Others are less sure. Remote workers can feel lonely and find it hard to separate work from private life. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -3274,7 +3229,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3386,8 +3340,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "A dog that went missing two years ago has been reunited with its owners after a vet scanned its microchip. Bella, a brown terrier, disappeared from a garden in Bath in 2021. She was found last week wandering near a motorway, thin but healthy, about two hundred kilometres from home. The owners, the Hendersons, said they had almost given up hope. Animal charities are using the story to remind pet owners to keep their contact details up to date, as microchips are useless if the information is out of date.",
@@ -3441,8 +3394,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome taking a gap year? Supporters say that a gap year lets young people travel, work and mature before they study. Critics reply that it costs money and some students lose the habit of study and never return. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -3551,7 +3503,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -3739,7 +3690,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -3790,8 +3740,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome organic farming? Supporters say that organic farming protects soil, water and wildlife and avoids harmful chemicals. Critics reply that it gives smaller harvests and higher prices, which could cause hunger. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -3842,7 +3791,6 @@
    "topic": "headline_and_summary",
    "level": "B2",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -3957,7 +3905,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4005,7 +3952,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4125,7 +4071,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4184,7 +4129,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4235,8 +4179,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "It has become fashionable to call for cars to be banned from city centres, and the arguments are persuasive: cleaner air, safer streets and quieter evenings. Yet I wonder whether we are overlooking those for whom a car is not a luxury. Elderly residents, disabled people and parents with small children often have no practical alternative, and shopkeepers fear that customers will simply go elsewhere. A sensible policy, in my view, would restrict traffic gradually while improving public transport, rather than imposing a sudden ban.",
@@ -4463,7 +4406,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -4515,7 +4457,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4569,7 +4510,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
@@ -4689,7 +4629,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4748,8 +4687,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Giving homework is attracting more and more attention. Homework helps pupils practise and learn to work alone. Many people add that the effects can already be seen in everyday life. Others are less sure. Too much homework leaves children no time to rest, play or spend with their family. Experts suggest that the final result will depend on how carefully the idea is put into practice, and on whether ordinary people are involved in the decisions.",
@@ -4800,7 +4738,6 @@
    "topic": "email_to_friend",
    "level": "B1",
    "exams": [
-    "det",
     "cambridge_b2_first",
     "ielts_general",
     "toeic_lr"
@@ -4862,7 +4799,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4913,7 +4849,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -4969,7 +4904,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5079,7 +5013,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5127,7 +5060,6 @@
    "topic": "reply_comment",
    "level": "B1",
    "exams": [
-    "det",
     "toefl_ibt",
     "svar"
    ],
@@ -5182,7 +5114,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5233,7 +5164,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5284,7 +5214,6 @@
     "toefl_ibt",
     "ielts_academic",
     "pte_academic",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5343,8 +5272,7 @@
     "pte_academic",
     "toefl_ibt",
     "cambridge_c1_advanced",
-    "cambridge_c2_proficiency",
-    "det"
+    "cambridge_c2_proficiency"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Should we welcome buying cheap fashion? Supporters say that cheap clothes lead to waste, pollution and unfair pay for workers. Critics reply that consumers enjoy low prices, and rules could cost jobs. Between these views lies a practical middle path: try the idea on a small scale, measure what happens, and change course if the costs prove greater than the benefits.",
@@ -5396,8 +5324,7 @@
    "level": "B1",
    "exams": [
     "pte_academic",
-    "toefl_ibt",
-    "det"
+    "toefl_ibt"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
    "passage": "Chocolate is made from the beans of the cacao tree, which grows only in hot, humid regions near the equator. About seventy per cent of the world's cacao comes from West Africa. After the beans are harvested, they are left to ferment for several days, then dried, roasted and ground into a paste. Farmers usually earn very little, and many struggle to make a living. Some companies now pay higher prices to farmers who follow fair trade rules, and consumers can recognise these products by a special label.",
@@ -5451,7 +5378,6 @@
     "ielts_academic",
     "ielts_general",
     "toefl_ibt",
-    "det",
     "cambridge_b2_first"
    ],
    "instructions": "Read the text, then write your answer. Check it against the feedback and the model answer.",
@@ -5499,7 +5425,6 @@
    "topic": "headline_and_summary",
    "level": "B1",
    "exams": [
-    "det",
     "svar",
     "toeic_lr",
     "pte_academic"
