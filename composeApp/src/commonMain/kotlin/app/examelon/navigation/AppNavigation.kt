@@ -109,6 +109,8 @@ class SignedInActions(
 fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: SignedInActions, plan: PlanState = PlanState(), progress: ProgressState = ProgressState(), profile: ProfileState = ProfileState()) {
     // The name the learner gave in the questions wins over the one from sign-up.
     val account = profile.profile?.displayName?.let { signedInAccount.copy(name = it) } ?: signedInAccount
+    // Practice lists the task types of the learner's target exam first.
+    val targetExam = profile.profile?.targetExam
     val nav = rememberNavController()
     BindBrowserHistory(nav)
     NavHost(
@@ -192,16 +194,16 @@ fun SignedInNavHost(signedInAccount: Account, settings: SettingsState, actions: 
 
         flow<ListeningRoute> { entry ->
             val route = entry.toRoute<ListeningRoute>()
-            ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() })
+            ListeningScreen(route.exams, route.title, onBack = { nav.popBackStack() }, targetExam = targetExam)
         }
         flow<ListenRepeatRoute> { ListenRepeatScreen(settings.defaultAccents, onBack = { nav.popBackStack() }) }
-        flow<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }) }
-        flow<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }) }
-        flow<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }) }
-        flow<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }) }
-        flow<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }) }
-        flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }) }
-        flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }) }
+        flow<SpeakingRoute> { SpeakingScreen(onBack = { nav.popBackStack() }, onOpenHistory = { nav.navigate(SpeakingHistoryRoute) }, targetExam = targetExam) }
+        flow<GrammarRoute> { ExerciseScreen(ExerciseSkill.GRAMMAR, onBack = { nav.popBackStack() }, targetExam = targetExam) }
+        flow<ListenWriteRoute> { ExerciseScreen(ExerciseSkill.LISTEN_WRITE, onBack = { nav.popBackStack() }, targetExam = targetExam) }
+        flow<ReadWriteRoute> { ExerciseScreen(ExerciseSkill.READ_WRITE, onBack = { nav.popBackStack() }, targetExam = targetExam) }
+        flow<WritingRoute> { ExerciseScreen(ExerciseSkill.WRITING, onBack = { nav.popBackStack() }, targetExam = targetExam) }
+        flow<ReadingRoute> { ExerciseScreen(ExerciseSkill.READING, onBack = { nav.popBackStack() }, targetExam = targetExam) }
+        flow<VocabularyRoute> { ExerciseScreen(ExerciseSkill.VOCABULARY, onBack = { nav.popBackStack() }, targetExam = targetExam) }
         flow<SpeakingHistoryRoute> { SpeakingHistoryScreen(onBack = { nav.popBackStack() }) }
         flow<PlacementRoute> {
             PlacementScreen(

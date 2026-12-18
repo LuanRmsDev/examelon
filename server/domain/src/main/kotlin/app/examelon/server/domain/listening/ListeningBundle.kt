@@ -33,9 +33,10 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
 
     /**
      * The quality gate: everything a published item must have. [built] also demands what the audio step adds
-     * (a recording, its length, timings that fit). Returns plain sentences, empty when the content is fine.
+     * (a recording, its length, timings that fit). [onServer] are recordings already on the server that a test may use
+     * without carrying them, with their question types. Returns plain sentences, empty when the content is fine.
      */
-    fun problems(built: Boolean): List<String> = buildList {
+    fun problems(built: Boolean, onServer: Map<String, Set<ListeningEngine>> = emptyMap()): List<String> = buildList {
         val ids = passages.map { it.id }
         // Ids end up in URLs, object names and the audit log: keep them plain.
         (ids + passages.flatMap { p -> p.questions.map { it.id } } + tests.map { it.id }).filterNot { ID.matches(it) }
@@ -102,9 +103,12 @@ class ListeningBundle(val passages: List<BundlePassage>, val tests: List<BundleT
         }
         for (t in tests) {
             if (t.parts.isEmpty()) add("Test ${t.id} has no parts")
-            t.parts.filter { it.passageId !in ids }.forEach { add("Test ${t.id} uses the unknown passage ${it.passageId}") }
+            t.parts.filter { it.passageId !in ids && it.passageId !in onServer }.forEach { add("Test ${t.id} uses the unknown passage ${it.passageId}") }
             // Listening practice tests go to apps that may not know written answers: those recordings are for mock tests only.
-            t.parts.filter { part -> passages.any { p -> p.id == part.passageId && p.questions.any { it.engine in MOCK_ONLY } } }
+            t.parts.filter { part ->
+                passages.any { p -> p.id == part.passageId && p.questions.any { it.engine in MOCK_ONLY } } ||
+                    onServer[part.passageId].orEmpty().any { it in MOCK_ONLY }
+            }
                 .forEach { add("Test ${t.id} uses ${it.passageId}, which asks for a written answer or selected words: such recordings are only for mock tests") }
             if (t.kind != "full" && t.kind != "mini") add("Test ${t.id} has the kind ${t.kind}")
         }

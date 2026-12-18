@@ -14,6 +14,11 @@ import app.examelon.ui.components.SplitPage
 import app.examelon.ui.components.LoadingScreen
 import app.examelon.ui.components.LoadingSpinner
 import app.examelon.ui.components.PreparesFor
+import app.examelon.ui.components.TaskTypeCard
+import app.examelon.domain.practice.isTargetExam
+import app.examelon.domain.practice.targetExamFirst
+import app.examelon.shared.examLabels
+import app.examelon.shared.exercise.TaskTypes
 import app.examelon.ui.components.PrimaryButton
 import app.examelon.ui.components.ProgressTrack
 import app.examelon.ui.components.QuietAction
@@ -78,30 +83,40 @@ private fun ExerciseSkill.subtitle() = when (this) {
     ExerciseSkill.WRITING -> "Essays, emails, summaries and graphs. Write, then get feedback on length, content and structure."
 }
 
-/** The route: gets the ViewModel for [skill] and the state, and hands both to the stateless [ExerciseContent]. */
+/**
+ * The route: gets the ViewModel for [skill] and the state, and hands both to the stateless [ExerciseContent].
+ * [targetExam] is the learner's target exam code, whose task types are listed first.
+ */
 @Composable
-fun ExerciseScreen(skill: ExerciseSkill, onBack: () -> Unit) {
+fun ExerciseScreen(skill: ExerciseSkill, onBack: () -> Unit, targetExam: String? = null) {
     val viewModel = koinViewModel<ExerciseViewModel>(key = skill.wire) { parametersOf(skill) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.onIntent(ExerciseIntent.Open) }
     val player = rememberAudioPlayer()
     DisposableEffect(player) { onDispose { player.stop() } }
-    ExerciseContent(state, viewModel::onIntent, onBack, onPlay = { player.play(it) })
+    ExerciseContent(state, viewModel::onIntent, onBack, onPlay = { player.play(it) }, targetExam = targetExam)
 }
 
 @Composable
-fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onBack: () -> Unit, onPlay: (String) -> Unit = {}) {
+fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, onBack: () -> Unit, onPlay: (String) -> Unit = {}, targetExam: String? = null) {
     val c = Examelon.colors
     val kind = state.skill.kind()
-    val firstLoad = state.step == ExerciseStep.CHOOSE && !state.listLoaded && state.message == null
-    val listFailed = state.step == ExerciseStep.CHOOSE && state.sets.isEmpty() && state.message != null
+    val choosingType = state.step == ExerciseStep.CHOOSE && state.topic == null
+    // Choosing a task type waits for the types; a chosen type waits for its first page of sets.
+    val firstLoad = state.step == ExerciseStep.CHOOSE && state.message == null && (if (choosingType) state.facets == null else !state.listLoaded)
+    val listFailed = state.step == ExerciseStep.CHOOSE && state.message != null && (if (choosingType) state.facets == null else state.sets.isEmpty())
     if (listFailed || state.step == ExerciseStep.LOAD_FAILED || state.step == ExerciseStep.SUBMIT_FAILED) {
         val sending = state.step == ExerciseStep.SUBMIT_FAILED
         ErrorScreen(
             message = state.message ?: if (sending) "Your answers could not be sent." else "This could not load.",
             title = if (sending) "We couldn't send your answers" else "We couldn't load this",
             onRetry = { onIntent(ExerciseIntent.Reload) },
-            onBack = if (sending) null else if (state.step == ExerciseStep.LOAD_FAILED) { { onIntent(ExerciseIntent.BackToList) } } else onBack,
+            onBack = when {
+                sending -> null
+                state.step == ExerciseStep.LOAD_FAILED -> { { onIntent(ExerciseIntent.BackToList) } }
+                choosingType -> onBack
+                else -> { { onIntent(ExerciseIntent.SetTopic(null)) } }
+            },
             secondaryLabel = if (sending) "Review my answers" else null,
             onSecondary = if (sending) { { onIntent(ExerciseIntent.KeepEditing) } } else null,
         )
@@ -111,18 +126,23 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         LoadingScreen(
             when {
                 state.step == ExerciseStep.SUBMITTING -> null
-                firstLoad -> onBack
+                firstLoad && choosingType -> onBack
+                firstLoad -> { { onIntent(ExerciseIntent.SetTopic(null)) } }
                 else -> { { onIntent(ExerciseIntent.BackToList) } }
             },
         )
         return
     }
-    val inList = state.step == ExerciseStep.CHOOSE
+    val type = state.topic?.let { TaskTypes.of(state.skill.wire, it) }
     FeatureScaffold(
         maxWidth = PageWidth.Wide,
-        title = kind.label,
-        subtitle = state.skill.subtitle(),
-        onBack = if (inList) onBack else { { onIntent(ExerciseIntent.BackToList) } },
+        title = if (state.step == ExerciseStep.CHOOSE) type?.title ?: kind.label else kind.label,
+        subtitle = if (state.step == ExerciseStep.CHOOSE && type != null) type.description.ifBlank { null } else state.skill.subtitle(),
+        onBack = when {
+            choosingType -> onBack
+            state.step == ExerciseStep.CHOOSE -> { { onIntent(ExerciseIntent.SetTopic(null)) } }
+            else -> { { onIntent(ExerciseIntent.BackToList) } }
+        },
         headerTrailing = {
             state.set?.takeIf { state.step == ExerciseStep.PLAYING }?.let {
                 Text("Question ${state.index + 1} of ${it.items.size}", style = Examelon.type.label, color = c.inkMuted)
@@ -131,7 +151,7 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
         titleExtras = { Row(Modifier.padding(top = Space.s2)) { SkillChip(kind) } },
     ) {
         when (state.step) {
-            ExerciseStep.CHOOSE -> ChooseSet(state, onIntent)
+            ExerciseStep.CHOOSE -> if (choosingType) ChooseType(state, targetExam, onIntent) else ChooseSet(state, targetExam, onIntent)
             ExerciseStep.LOADING, ExerciseStep.SUBMITTING -> Unit // drawn full screen above
             ExerciseStep.LOAD_FAILED, ExerciseStep.SUBMIT_FAILED -> Unit // drawn full screen above
             ExerciseStep.PLAYING -> Playing(state, onIntent, onPlay)
@@ -140,18 +160,38 @@ fun ExerciseContent(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit, on
     }
 }
 
-// ───────────────────────────── choosing a set ─────────────────────────────
+// ───────────────────────────── choosing a task type, then a set ─────────────────────────────
 
 @Composable
-private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) {
+private fun ChooseType(state: ExerciseState, targetExam: String?, onIntent: (ExerciseIntent) -> Unit) {
     val c = Examelon.colors
+    val facets = state.facets ?: return
+    if (facets.topics.isEmpty()) {
+        Text("No exercises here yet. More are on the way.", style = Examelon.type.body, color = c.inkMuted)
+        return
+    }
+    val examsOf = facets.topicExams.associate { it.topic to it.exams }
+    val types = facets.topics
+        .map { it to TaskTypes.of(state.skill.wire, it.value) }
+        .sortedBy { it.second.title }
+        .targetExamFirst(targetExam) { examsOf[it.first.value].orEmpty() }
+    val target = targetExam?.takeIf(::isTargetExam)?.let { examLabels(listOf(it)).first() }
+    Text("Choose a type of task", style = Examelon.type.heading2, color = c.ink)
+    Grid(types, minCell = GridCell.Wide) { (facet, type) ->
+        val sets = if (facet.count == 1) "1 set" else "${facet.count} sets"
+        TaskTypeCard(type.title, type.description, sets, examLabels(examsOf[facet.value].orEmpty()), target) { onIntent(ExerciseIntent.SetTopic(facet.value)) }
+    }
+}
+
+@Composable
+private fun ChooseSet(state: ExerciseState, targetExam: String?, onIntent: (ExerciseIntent) -> Unit) {
+    val c = Examelon.colors
+    val target = targetExam?.takeIf(::isTargetExam)?.let { examLabels(listOf(it)).first() }
     val facets = state.facets
-    if (facets != null && facets.sets > 0) {
+    if (facets != null && facets.levels.size > 1) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.s3)) {
             Text("Level", style = Examelon.type.label, color = c.ink)
             Chips(listOf(null) + facets.levels.map { it.value }.sorted(), state.level, { it ?: "All" }) { onIntent(ExerciseIntent.SetLevel(it)) }
-            Text("Topic", style = Examelon.type.label, color = c.ink)
-            Chips(listOf(null) + facets.topics.map { it.value }.sorted(), state.topic, { it?.let(::topicLabel) ?: "All" }) { onIntent(ExerciseIntent.SetTopic(it)) }
         }
     }
     when {
@@ -159,19 +199,19 @@ private fun ChooseSet(state: ExerciseState, onIntent: (ExerciseIntent) -> Unit) 
         state.sets.isEmpty() -> Text("No sets match these filters yet.", style = Examelon.type.body, color = c.inkMuted)
         else -> {
             Text("${state.total} sets · a random order each time", style = Examelon.type.caption, color = c.inkMuted)
-            Grid(state.sets, minCell = GridCell.Wide) { SetCard(it) { onIntent(ExerciseIntent.StartSet(it.id)) } }
+            Grid(state.sets, minCell = GridCell.Wide) { SetCard(it, target) { onIntent(ExerciseIntent.StartSet(it.id)) } }
             if (state.canLoadMore) PrimaryButton("Show more sets", { onIntent(ExerciseIntent.LoadMore) }, Modifier.fillMaxWidth(), loading = state.loadingList)
         }
     }
 }
 
 @Composable
-private fun SetCard(set: ExerciseSetSummary, onClick: () -> Unit) {
+private fun SetCard(set: ExerciseSetSummary, target: String?, onClick: () -> Unit) {
     val c = Examelon.colors
     ExCard(spacing = Space.s2, onClick = onClick) {
         Text(set.title, style = Examelon.type.heading3, color = c.ink)
-        Text("${topicLabel(set.topic)} · Level ${set.level} · ${set.itemCount} questions", style = Examelon.type.caption, color = c.inkMuted)
-        PreparesFor(app.examelon.shared.examLabels(set.exams))
+        Text("Level ${set.level} · ${if (set.itemCount == 1) "1 question" else "${set.itemCount} questions"}", style = Examelon.type.caption, color = c.inkMuted)
+        PreparesFor(examLabels(set.exams), target = target)
     }
 }
 
@@ -195,8 +235,6 @@ private fun Chips(values: List<String?>, selected: String?, label: (String?) -> 
         }
     }
 }
-
-fun topicLabel(code: String): String = code.replace('_', ' ').replaceFirstChar { it.uppercase() }
 
 // ───────────────────────────── answering ─────────────────────────────
 

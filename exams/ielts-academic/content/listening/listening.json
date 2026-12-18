@@ -3734,5 +3734,198 @@
    ]
   }
  ],
- "tests": []
+ "tests": [
+  {
+   "id": "ielts-practice-everyday-conversation-01",
+   "exam": "ielts_academic",
+   "title": "Everyday conversation, set 1",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l1-01",
+     "title": "Enquiry about an evening course",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-everyday-conversation-02",
+   "exam": "ielts_academic",
+   "title": "Everyday conversation, set 2",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l1-02",
+     "title": "Booking a hotel room",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-everyday-conversation-03",
+   "exam": "ielts_academic",
+   "title": "Everyday conversation, set 3",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l1-03",
+     "title": "Joining a sports centre",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-talk-on-an-everyday-topic-01",
+   "exam": "ielts_academic",
+   "title": "Talk on an everyday topic, set 1",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l2-01",
+     "title": "A walk round a nature reserve",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-talk-on-an-everyday-topic-02",
+   "exam": "ielts_academic",
+   "title": "Talk on an everyday topic, set 2",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l2-02",
+     "title": "Orientation for new students",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-talk-on-an-everyday-topic-03",
+   "exam": "ielts_academic",
+   "title": "Talk on an everyday topic, set 3",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l2-03",
+     "title": "A food festival announcement",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-academic-discussion-01",
+   "exam": "ielts_academic",
+   "title": "Academic discussion, set 1",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l3-01",
+     "title": "A tutorial about a research project",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-academic-discussion-02",
+   "exam": "ielts_academic",
+   "title": "Academic discussion, set 2",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l3-02",
+     "title": "Planning a group presentation",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-academic-discussion-03",
+   "exam": "ielts_academic",
+   "title": "Academic discussion, set 3",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l3-03",
+     "title": "A tutorial about an essay",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-lecture-01",
+   "exam": "ielts_academic",
+   "title": "Lecture, set 1",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l4-01",
+     "title": "Cooling the city",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-lecture-02",
+   "exam": "ielts_academic",
+   "title": "Lecture, set 2",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l4-02",
+     "title": "How glaciers shape the land",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  },
+  {
+   "id": "ielts-practice-lecture-03",
+   "exam": "ielts_academic",
+   "title": "Lecture, set 3",
+   "kind": "mini",
+   "timeLimitSec": 480,
+   "formatVersion": "2026-12",
+   "parts": [
+    {
+     "passageId": "ielts-l4-03",
+     "title": "The cost of fast fashion",
+     "instructions": "Listen and answer the questions. You will hear the recording once.",
+     "replayLimit": 1
+    }
+   ]
+  }
+ ]
 }

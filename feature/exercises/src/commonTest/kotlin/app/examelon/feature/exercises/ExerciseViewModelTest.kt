@@ -49,10 +49,11 @@ class ExerciseViewModelTest {
 
     private class FakeBackend(val sets: List<ExerciseSetSummary>, val full: ExerciseSet) : ExerciseBackend {
         var setsFail = false
+        var facetsFail = false
         var submitFail: String? = null
         val requests = mutableListOf<Triple<String?, Long?, Int>>()
         var submitted: ExerciseSubmit? = null
-        override suspend fun facets(skill: ExerciseSkill) = ExerciseFacets(
+        override suspend fun facets(skill: ExerciseSkill) = if (facetsFail) throw ApiException("no facets") else ExerciseFacets(
             topics = listOf(FacetCount("tenses", 2), FacetCount("articles", 1)), levels = listOf(FacetCount("B1", 3)), exams = emptyList(), sets = sets.size, items = 9,
         )
         override suspend fun sets(skill: ExerciseSkill, topic: String?, level: String?, seed: Long?, offset: Int, limit: Int): ExerciseSetList {
@@ -69,19 +70,48 @@ class ExerciseViewModelTest {
         }
     }
 
-    private fun TestScope.vm(backend: FakeBackend = FakeBackend(listOf(summary("s1"), summary("s2", "articles"), summary("s3")), ExerciseSet(summary("s1"), items = listOf(choice, gap, order, multi))), page: Int = 10) =
-        ExerciseViewModel(ExerciseSkill.GRAMMAR, backend, pageSize = page, now = { 0L }).also { it.onIntent(ExerciseIntent.Open); runCurrent() }
+    /** Opens the screen and, unless [topic] is null, chooses that task type. */
+    private fun TestScope.vm(
+        backend: FakeBackend = FakeBackend(listOf(summary("s1"), summary("s2", "articles"), summary("s3")), ExerciseSet(summary("s1"), items = listOf(choice, gap, order, multi))),
+        page: Int = 10,
+        topic: String? = "tenses",
+    ) = ExerciseViewModel(ExerciseSkill.GRAMMAR, backend, pageSize = page, now = { 0L }).also {
+        it.onIntent(ExerciseIntent.Open); runCurrent()
+        if (topic != null) { it.onIntent(ExerciseIntent.SetTopic(topic)); runCurrent() }
+    }
 
 
     @Test
-    fun opensWithTheFiltersAndTheFirstPage() = runTest(dispatcher) {
+    fun opensWithTheTaskTypesAndLoadsNoSetsUntilOneIsChosen() = runTest(dispatcher) {
+        val backend = FakeBackend(listOf(summary("s1"), summary("s2", "articles"), summary("s3")), ExerciseSet(summary("s1"), items = listOf(choice)))
+        val vm = vm(backend, topic = null)
+        assertEquals(ExerciseStep.CHOOSE, vm.state.value.step)
+        assertNotNull(vm.state.value.facets)
+        assertTrue(vm.state.value.sets.isEmpty())
+        assertTrue(backend.requests.isEmpty(), "no sets are asked for before a task type is chosen")
+    }
+
+    @Test
+    fun choosingATaskTypeLoadsItsSetsAndBackReturnsToTheTypes() = runTest(dispatcher) {
         val vm = vm()
-        val s = vm.state.value
-        assertEquals(ExerciseStep.CHOOSE, s.step)
-        assertEquals(listOf("s1", "s2", "s3"), s.sets.map { it.id })
-        assertEquals(3, s.total)
-        assertNotNull(s.facets)
-        assertTrue(!s.canLoadMore)
+        assertEquals(listOf("s1", "s3"), vm.state.value.sets.map { it.id })
+        assertEquals(2, vm.state.value.total)
+        assertTrue(!vm.state.value.canLoadMore)
+        vm.onIntent(ExerciseIntent.SetTopic(null)); runCurrent()
+        assertNull(vm.state.value.topic)
+        assertTrue(vm.state.value.sets.isEmpty())
+    }
+
+    @Test
+    fun failedTaskTypesShowTheMessageAndRetryWorks() = runTest(dispatcher) {
+        val backend = FakeBackend(listOf(summary("s1")), ExerciseSet(summary("s1"), items = listOf(choice))).also { it.facetsFail = true }
+        val vm = vm(backend, topic = null)
+        assertEquals("no facets", vm.state.value.message)
+        assertNull(vm.state.value.facets)
+        backend.facetsFail = false
+        vm.onIntent(ExerciseIntent.Reload); runCurrent()
+        assertNull(vm.state.value.message)
+        assertNotNull(vm.state.value.facets)
     }
 
     @Test
@@ -209,7 +239,7 @@ class ExerciseViewModelTest {
         assertEquals(ExerciseStep.CHOOSE, s.step)
         assertNull(s.set)
         assertTrue(s.answers.isEmpty())
-        assertEquals(3, s.sets.size, "the list is still there")
+        assertEquals(2, s.sets.size, "the list is still there")
     }
 
     @Test

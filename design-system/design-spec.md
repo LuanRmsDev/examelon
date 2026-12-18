@@ -190,11 +190,20 @@ Every screen and sheet is styled with Examelon design system tokens, so light an
 - Type: Bricolage Grotesque for titles, badges and the avatar; Instrument Sans for everything else. Tab titles are 34/40 px, the Home greeting 26/32, card titles 20/26, body text 15/22 and captions 12/16.
 - Corners: 12 px for buttons, fields and icon tiles; 16 px for cards and lists; fully rounded for badges and the active tab pill.
 
+## Practice: choosing a task type
+
+Added Dec 18, 2026 (NAV-07), built from the existing components; no canvas design yet.
+
+- After a practice type opens, the first screen is "Choose a type of task": a `Grid` (`GridCell.Wide`) of task-type cards. Each card (`TaskTypeCard`) has the type's name (card title), a one-line description (body, `ink-muted`), a count ("12 sets", "3 tests"; Speaking shows none), the "Prepares for" tags and a chevron.
+- The learner's target exam leads the "Prepares for" tags as a "Target · IELTS Academic" tag (`exam-soft`), and the types that exam uses come first. Without a target exam the order is alphabetical (Speaking keeps its groups).
+- Opening a type shows its sets or tests under the type's name and description, with the Level chips where there is more than one level. Back returns to the task types.
+- Practice is never split by exam; exam names appear only in the "Prepares for" tags.
+
 ## Open items
 
 These are the gaps in the design as it stands.
 
-- [ ] Give each list item its next screen: each exam, each practice type, the Your details rows and the legal links.
+- [ ] Give each list item its next screen: each exam, the Your details rows and the legal links. (Each practice type now opens "Choose a type of task", above; it still needs a canvas design.)
 - [ ] Link Sign in to Home, and design the screens after "Start placement test" and "Practice speaking".
 - [ ] Decide whether Sign in gets Continue with Apple or Google, and the Terms line. (Forgot password and Delete account are built; they need a proper design pass.)
 - [ ] Link the screens to the component sheets, so one edit updates every screen.

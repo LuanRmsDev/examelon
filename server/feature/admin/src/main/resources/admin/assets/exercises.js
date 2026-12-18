@@ -11,7 +11,11 @@ const TOPIC = /^[a-z0-9_]{1,40}$/;
 
 export function exercisesViews({ h, api, shell, toast, dialog, select, route, runWithProgress }) {
   const label = (list, value) => (list.find(([v]) => v === value) || [value, value])[1];
-  const field = (text, input, hint) => h('label', {}, text, input, hint ? h('span', { class: 'small muted', text: hint }) : null);
+  const field = (text, input, hint) => h('label', {}, text, input, typeof hint === 'string' ? h('span', { class: 'small muted', text: hint }) : hint || null);
+  // The names learners see for each topic (Practice lists topics as task types), by skill. Loaded once; codes stand in if it fails.
+  let taskTypes = null;
+  const loadTaskTypes = async () => { if (!taskTypes) taskTypes = await api('/exercises/task-types').catch(() => ({})); return taskTypes; };
+  const typeName = (skill, code) => (taskTypes && taskTypes[skill] && taskTypes[skill][code] && taskTypes[skill][code].title) || code;
   const crumbs = (skill, ...parts) => h('div', { class: 'crumbs' }, h('a', { href: '#/', text: 'Features' }), ' / ', h('a', { href: '#/' + skill, text: label(SKILLS, skill) }), parts.map((p) => [' / ', p]));
 
   function statusSelect(item) {
@@ -67,14 +71,15 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
 
   async function viewExercises(skill) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
-    const sets = (await api('/exercises/sets')).filter((s) => s.skill === skill);
+    const [all] = await Promise.all([api('/exercises/sets'), loadTaskTypes()]);
+    const sets = all.filter((s) => s.skill === skill);
     const filter = { level: '', status: '', q: '', page: 1, size: 50 };
     const body = h('section', { class: 'card' });
     const tile = (value, text) => h('div', { class: 'tile' }, h('b', { text: value }), h('span', { text }));
     const published = sets.filter((s) => s.status === 'published');
 
     const matches = () => sets.filter((s) => (!filter.level || s.level === filter.level)
-      && (!filter.status || s.status === filter.status) && (!filter.q || (s.id + ' ' + s.title + ' ' + s.topic).toLowerCase().includes(filter.q)));
+      && (!filter.status || s.status === filter.status) && (!filter.q || (s.id + ' ' + s.title + ' ' + s.topic + ' ' + typeName(skill, s.topic)).toLowerCase().includes(filter.q)));
 
     async function bulk(ids, status) {
       const word = label(STATUSES, status).toLowerCase();
@@ -90,7 +95,7 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
       filter.page = Math.min(filter.page, pages);
       const shown = all.slice((filter.page - 1) * filter.size, filter.page * filter.size);
       const rows = shown.map((s) => h('tr', { class: s.status === 'published' ? '' : 'off' },
-        h('td', { class: 'mono', text: s.id }), h('td', { class: 'sentence', text: s.title }), h('td', { text: s.topic }), h('td', { text: s.level }), h('td', { text: s.itemCount }), h('td', { text: s.attempts }),
+        h('td', { class: 'mono', text: s.id }), h('td', { class: 'sentence', text: s.title }), h('td', { text: typeName(skill, s.topic), title: s.topic }), h('td', { text: s.level }), h('td', { text: s.itemCount }), h('td', { text: s.attempts }),
         h('td', {}, statusSelect(s)),
         h('td', { class: 'actions' },
           h('a', { class: 'btn small', href: '#/' + skill + '/set/' + s.id, text: 'Open' }),
@@ -151,14 +156,20 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
 
   async function viewSetEditor(section, id) {
     shell('features', h('p', { class: 'muted', text: 'Loading…' }));
-    const old = id ? await api('/exercises/sets/' + id) : null;
+    const [old] = await Promise.all([id ? api('/exercises/sets/' + id) : null, loadTaskTypes()]);
     const st = old ? { ...old, exams: old.exams.slice() }
       : { id: '', skill: section, title: '', topic: '', level: 'B1', exams: [], instructions: '', passage: '', timeLimitSec: '', items: NEW_ITEMS, status: 'draft' };
     const error = h('div', { class: 'error', role: 'alert', hidden: true });
     const itemsBox = h('textarea', { rows: '24', spellcheck: 'false', class: 'mono', 'aria-label': 'Items as JSON', value: JSON.stringify(st.items, null, 2) });
     const passage = h('textarea', { rows: '8', value: st.passage || '', oninput: (e) => { st.passage = e.target.value; } });
     const skill = select('Skill', SKILLS, st.skill);
-    skill.addEventListener('change', () => { st.skill = skill.value; });
+    const learnersSee = () => 'A code: lowercase letters, digits, underscores. Learners see it as “' + typeName(st.skill, st.topic) + '”.';
+    const topicName = h('span', { class: 'small muted', text: learnersSee() });
+    // Suggestions for the topic field: the named task types of the chosen skill.
+    const topicCodes = h('datalist', { id: 'topic-codes' });
+    const fillTopicCodes = () => topicCodes.replaceChildren(...Object.entries((taskTypes || {})[st.skill] || {}).map(([code, t]) => h('option', { value: code, label: t.title })));
+    fillTopicCodes();
+    skill.addEventListener('change', () => { st.skill = skill.value; topicName.textContent = learnersSee(); fillTopicCodes(); });
     const level = select('Level', LEVELS.map((l) => [l, l]), st.level);
     level.addEventListener('change', () => { st.level = level.value; });
     const examBoxes = EXAMS.map(([code, name]) => h('label', { class: 'row' },
@@ -183,7 +194,8 @@ export function exercisesViews({ h, api, shell, toast, dialog, select, route, ru
           field('Id', h('input', { value: st.id, maxlength: '64', required: true, readonly: !!old, placeholder: 'gram-tenses-b1-01', oninput: (e) => { st.id = e.target.value.trim(); } }), old ? 'The id cannot change.' : 'Lowercase letters, digits and hyphens.'),
           field('Title', h('input', { value: st.title, maxlength: '120', required: true, oninput: (e) => { st.title = e.target.value; } })),
           field('Skill', skill), field('Level', level),
-          field('Topic', h('input', { value: st.topic, maxlength: '40', required: true, placeholder: 'tenses', oninput: (e) => { st.topic = e.target.value.trim(); } }), 'A code: lowercase letters, digits, underscores.'),
+          field('Topic (task type)', h('input', { value: st.topic, maxlength: '40', required: true, placeholder: 'tenses', list: 'topic-codes', oninput: (e) => { st.topic = e.target.value.trim(); topicName.textContent = learnersSee(); } }), topicName),
+          topicCodes,
           field('Time limit (seconds)', h('input', { type: 'number', min: '30', max: '7200', value: st.timeLimitSec == null ? '' : String(st.timeLimitSec), oninput: (e) => { st.timeLimitSec = e.target.value; } }), 'Optional.')),
         field('Instructions', h('input', { value: st.instructions || '', maxlength: '400', oninput: (e) => { st.instructions = e.target.value; } })),
         field('Passage (reading) or the text to answer (writing)', passage, 'The text the questions are about.')),

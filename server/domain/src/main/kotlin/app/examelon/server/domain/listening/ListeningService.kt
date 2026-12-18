@@ -12,6 +12,7 @@ import app.examelon.shared.api.ListeningTestSummary
 import app.examelon.shared.api.PassageReview
 import app.examelon.shared.api.QuestionReview
 import app.examelon.shared.api.SubmitRequest
+import app.examelon.shared.exercise.TaskTypes
 import app.examelon.shared.scoring.ListeningScoring
 import kotlin.math.roundToInt
 
@@ -34,8 +35,10 @@ class ListeningService(
     fun tests(exams: List<String>): ListeningTestList {
         val tests = repository.publishedTests(exams.filter { it.isNotBlank() })
         // One query for every test's questions: a query per test is slow when the database is a network hop away.
-        val perPassage = repository.questionsOf(tests.flatMap { t -> t.parts.map { it.passageId } }.distinct()).groupingBy { it.passageId }.eachCount()
-        return ListeningTestList(tests.map { summary(it, it.parts.sumOf { part -> perPassage[part.passageId] ?: 0 }) })
+        val passageIds = tests.flatMap { t -> t.parts.map { it.passageId } }.distinct()
+        val perPassage = repository.questionsOf(passageIds).groupingBy { it.passageId }.eachCount()
+        val taskTypes = repository.passages(passageIds).associate { it.id to it.taskType }
+        return ListeningTestList(tests.map { summary(it, it.parts.sumOf { part -> perPassage[part.passageId] ?: 0 }, mainTaskType(it, taskTypes)) })
     }
 
     /** A published test as the learner sees it: **no answer keys, explanations or transcripts**. */
@@ -90,9 +93,20 @@ class ListeningService(
         repository.passage(q.passageId)?.status == "published" &&
             repository.publishedTests().any { test -> test.parts.any { it.passageId == q.passageId } }
 
-    private fun summary(test: StoredTest, questionCount: Int) = ListeningTestSummary(
+    private fun summary(test: StoredTest, questionCount: Int, taskType: String?) = ListeningTestSummary(
         id = test.id, exam = test.exam, title = test.title, kind = test.kind, questionCount = questionCount, timeLimitSec = test.timeLimitSec,
+        taskType = taskType,
     )
+
+    /**
+     * The task type most of a test's recordings have, as the shared type (an exam's own name for a task is grouped with
+     * the same kind of task from other exams); a tie goes to the one that comes first in the test.
+     */
+    private fun mainTaskType(test: StoredTest, taskTypes: Map<String, String>): String? {
+        val inOrder = test.parts.mapNotNull { taskTypes[it.passageId]?.let { t -> TaskTypes.canonical(TaskTypes.LISTENING, t) } }
+        val counts = inOrder.groupingBy { it }.eachCount()
+        return inOrder.distinct().maxByOrNull { counts.getValue(it) }
+    }
 
     /** Builds the learner's view of a test. Null when a part's recording is missing. */
     private fun assemble(test: StoredTest): ListeningTest? {
@@ -108,7 +122,7 @@ class ListeningService(
             )
         }
         return ListeningTest(
-            summary = ListeningTestSummary(test.id, test.exam, test.title, test.kind, parts.sumOf { it.questions.size }, test.timeLimitSec),
+            summary = summary(test, parts.sumOf { it.questions.size }, mainTaskType(test, passages.mapValues { it.value.taskType })),
             parts = parts,
         )
     }

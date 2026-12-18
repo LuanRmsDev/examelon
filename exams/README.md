@@ -27,7 +27,8 @@ Content that several exams use (general grammar, vocabulary, reading, speaking p
 ## How exams stay independent
 
 - **Code.** Each exam owns three small things and nothing else: its profile and score conversion in `shared/.../exam/<exam>/`, its mock definition in `server/domain/.../mock/<exam>/` (which task takes its questions from where, and how skills become its scale), and its folder here. `MockTestService` knows only the interface `MockExamDefinition`; it never names an exam. The one place exams are listed is `MOCK_EXAMS` in `server/.../Application.kt`.
-- **Content.** Topic and task names that only one exam uses carry the exam's prefix (`toefl_conversation`), so two exams cannot take each other's sets by accident.
+- **Content.** Topic and task names that only one exam uses carry the exam's prefix (`toefl_conversation`), so two exams cannot take each other's sets by accident. Learners never see those codes: Practice shows the names in `shared/.../exercise/TaskTypes.kt`, where an exam's own listening type joins the shared one it is a kind of (`toefl_conversation` is listed under "Conversations and talks"). A new code needs an entry there; `ExerciseContentFileTest` fails without one.
+- **Practice tests.** The recordings in `content/listening/` also reach Practice → Listening through the practice tests in the same `listening.json` (`tests`, a few recordings of one type each, titled by the task, never by the exam). Recordings with written answers or selected words stay in mock tests only (the import refuses them in a practice test).
 - **No imports between exams.** An exam's package must not import another exam's package. If two exams need the same thing (a CEFR band table, a speaking scorer), it moves up into the generic code (`ExamProfile`, `LevelEstimator`, the scorers).
 
 ## Content must be copyright free

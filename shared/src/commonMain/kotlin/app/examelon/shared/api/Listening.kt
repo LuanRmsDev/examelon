@@ -90,6 +90,8 @@ data class ListeningTestSummary(
     val kind: String,
     val questionCount: Int,
     val timeLimitSec: Int? = null,
+    /** The task type most of its recordings have (`listen_comprehension`, `choose_response`, `dictation` …); Practice groups tests by it. */
+    val taskType: String? = null,
 )
 
 @Serializable

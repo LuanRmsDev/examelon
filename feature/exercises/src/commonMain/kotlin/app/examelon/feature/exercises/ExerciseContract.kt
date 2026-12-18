@@ -14,8 +14,9 @@ data class ExerciseState(
     val skill: ExerciseSkill,
     val step: ExerciseStep = ExerciseStep.CHOOSE,
     val facets: ExerciseFacets? = null,
-    /** The filters: null means all. */
+    /** The task type chosen (a set topic); null while the learner is choosing one. */
     val topic: String? = null,
+    /** The level filter: null means all. */
     val level: String? = null,
     val sets: List<ExerciseSetSummary> = emptyList(),
     /** How many sets match the filters in all. */
@@ -40,6 +41,7 @@ data class ExerciseState(
 sealed interface ExerciseIntent {
     /** The screen opened. Does nothing to a session already under way (a rotation must not restart it). */
     data object Open : ExerciseIntent
+    /** Opens a task type's sets, or (null) goes back to the task types. */
     data class SetTopic(val topic: String?) : ExerciseIntent
     data class SetLevel(val level: String?) : ExerciseIntent
     data object LoadMore : ExerciseIntent

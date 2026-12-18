@@ -2407,7 +2407,7 @@
     {
       "id": "toeic-listening-set-1-responses-a",
       "exam": "toeic_lr",
-      "title": "TOEIC Listening: question and response, set A",
+      "title": "Question and response, set A",
       "kind": "mini",
       "timeLimitSec": 180,
       "formatVersion": "2026-11",
@@ -2447,7 +2447,7 @@
     {
       "id": "toeic-listening-set-1-responses-b",
       "exam": "toeic_lr",
-      "title": "TOEIC Listening: question and response, set B",
+      "title": "Question and response, set B",
       "kind": "mini",
       "timeLimitSec": 180,
       "formatVersion": "2026-11",
@@ -2487,7 +2487,7 @@
     {
       "id": "toeic-listening-set-1-conversations-a",
       "exam": "toeic_lr",
-      "title": "TOEIC Listening: conversations, set A",
+      "title": "Workplace conversations, set A",
       "kind": "mini",
       "timeLimitSec": 360,
       "formatVersion": "2026-11",
@@ -2509,7 +2509,7 @@
     {
       "id": "toeic-listening-set-1-conversations-b",
       "exam": "toeic_lr",
-      "title": "TOEIC Listening: conversations, set B",
+      "title": "Workplace conversations, set B",
       "kind": "mini",
       "timeLimitSec": 360,
       "formatVersion": "2026-11",
@@ -2531,7 +2531,7 @@
     {
       "id": "toeic-listening-set-1-talks-a",
       "exam": "toeic_lr",
-      "title": "TOEIC Listening: short talks, set A",
+      "title": "Short talks, set A",
       "kind": "mini",
       "timeLimitSec": 240,
       "formatVersion": "2026-11",
@@ -2633,7 +2633,7 @@
     {
       "id": "ielts-listening-set-1-part-1",
       "exam": "ielts_academic",
-      "title": "IELTS Listening, set 1: two everyday conversations",
+      "title": "Two everyday conversations",
       "kind": "mini",
       "timeLimitSec": 600,
       "formatVersion": "2026-11",
@@ -2655,7 +2655,7 @@
     {
       "id": "ielts-listening-set-1-part-2",
       "exam": "ielts_academic",
-      "title": "IELTS Listening, set 1: two talks",
+      "title": "Two talks on everyday topics",
       "kind": "mini",
       "timeLimitSec": 600,
       "formatVersion": "2026-11",
@@ -2677,7 +2677,7 @@
     {
       "id": "ielts-listening-set-1-part-3-4",
       "exam": "ielts_academic",
-      "title": "IELTS Listening, set 1: a discussion and a lecture",
+      "title": "A discussion and a lecture",
       "kind": "mini",
       "timeLimitSec": 600,
       "formatVersion": "2026-11",

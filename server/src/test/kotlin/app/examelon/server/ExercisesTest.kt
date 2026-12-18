@@ -126,6 +126,7 @@ class ExercisesTest {
         assertEquals(2, f.sets); assertEquals(6, f.items)
         assertEquals(2, f.topics.single { it.value == "tenses" }.count)
         assertEquals(2, f.exams.single { it.value == "toeic_lr" }.count)
+        assertEquals(listOf("toeic_lr"), f.topicExams.single { it.topic == "tenses" }.exams, "each topic says which exams it prepares for")
     }
 
     @Test

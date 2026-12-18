@@ -47,7 +47,7 @@ class ListeningViewModelTest {
         listOf(ListeningPart("p1", "Part 1", accent = "UK", durationMs = 1000, audioUrl = "https://cdn/p1.mp3", replayLimit = 1, questions = listOf(q1))),
     )
 
-    private class FakeBackend(val test: ListeningTest, val summary: ListeningTestSummary) : ListeningBackend {
+    private class FakeBackend(val test: ListeningTest, val summary: ListeningTestSummary, val list: List<ListeningTestSummary> = listOf(summary)) : ListeningBackend {
         var listFails = false
         var submitFails = false
         var testFails = false
@@ -57,7 +57,7 @@ class ListeningViewModelTest {
         override suspend fun tests(exams: List<String>): ListeningTestList {
             listCalls++
             if (listFails) throw ApiException("offline")
-            return ListeningTestList(listOf(summary))
+            return ListeningTestList(list)
         }
         override suspend fun test(id: String): ListeningTest {
             if (testFails) throw ApiException("offline")
@@ -85,6 +85,27 @@ class ListeningViewModelTest {
         vm.onIntent(ListeningIntent.Open) // a rotation opens the screen again
         advanceUntilIdle()
         assertEquals(1, backend.listCalls)
+    }
+
+    @Test
+    fun choosingATaskTypeListsItsTestsAndLeavingATestKeepsIt() = runTest(dispatcher) {
+        val dictation = ListeningTestSummary("t2", "pte_academic", "Dictation", "mini", 5, null, taskType = "dictation")
+        val vm = vm(FakeBackend(test, summary, listOf(summary.copy(taskType = "listen_comprehension"), dictation)))
+        assertEquals(null, vm.state.value.taskType)
+        vm.onIntent(ListeningIntent.ChooseType("dictation"))
+        assertEquals(listOf(dictation), vm.state.value.testsOfType)
+        vm.onIntent(ListeningIntent.Start(dictation)); runCurrent()
+        vm.onIntent(ListeningIntent.ChooseType(null)) // ignored while a test is open
+        vm.onIntent(ListeningIntent.LeaveTest)
+        assertEquals("dictation", vm.state.value.taskType, "back from a test returns to that type's list")
+        vm.onIntent(ListeningIntent.ChooseType(null))
+        assertEquals(null, vm.state.value.taskType)
+    }
+
+    @Test
+    fun aTestFromAnOlderServerWithNoTaskTypeIsListedUnderOther() {
+        assertEquals(OTHER_TASK_TYPE, summary.typeCode)
+        assertEquals(listOf(summary), ListeningState(tests = listOf(summary), taskType = OTHER_TASK_TYPE).testsOfType)
     }
 
     @Test
