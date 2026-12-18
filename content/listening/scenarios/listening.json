@@ -95,7 +95,7 @@
         {
           "id": "scn-library-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Sam says: “Hi! Are you ready for the history test on Friday?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -128,7 +128,7 @@
         {
           "id": "scn-library-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Sam says: “Me too. Do you want to study together at the library?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -161,7 +161,7 @@
         {
           "id": "scn-library-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Sam says: “How about tomorrow after lunch, at two o'clock?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -194,7 +194,7 @@
         {
           "id": "scn-library-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Sam says: “Great. Can you bring your notes from last week? I was ill.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -227,7 +227,7 @@
         {
           "id": "scn-library-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Sam says: “Thanks so much. See you at the library tomorrow!” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -255,35 +255,6 @@
           "evidenceLines": [
             5,
             5
-          ]
-        },
-        {
-          "id": "scn-library-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "history",
-                "test"
-              ],
-              [
-                "library"
-              ],
-              [
-                "two",
-                "2",
-                "tomorrow"
-              ],
-              [
-                "notes"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
           ]
         }
       ]
@@ -384,7 +355,7 @@
         {
           "id": "scn-extension-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Patel says: “Come in. What can I do for you today?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -417,7 +388,7 @@
         {
           "id": "scn-extension-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Patel says: “Of course. Is there a problem with it?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -450,7 +421,7 @@
         {
           "id": "scn-extension-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Patel says: “I'm sorry to hear that. Are you feeling better now?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -483,7 +454,7 @@
         {
           "id": "scn-extension-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Patel says: “I see. How much extra time do you think you need?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -516,7 +487,7 @@
         {
           "id": "scn-extension-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Patel says: “That's fine. Please send it to me by next Monday, then.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -544,35 +515,6 @@
           "evidenceLines": [
             5,
             5
-          ]
-        },
-        {
-          "id": "scn-extension-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "essay"
-              ],
-              [
-                "ill",
-                "sick"
-              ],
-              [
-                "week",
-                "extra time",
-                "extension"
-              ],
-              [
-                "monday"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
           ]
         }
       ]
@@ -673,7 +615,7 @@
         {
           "id": "scn-club-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Jordan says: “Hi there! Have you ever thought about joining the photography club?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -706,7 +648,7 @@
         {
           "id": "scn-club-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Jordan says: “Great! What kind of photos do you like to take?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -739,7 +681,7 @@
         {
           "id": "scn-club-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Jordan says: “Nice. We go on trips to the mountains twice a term. Would you be interested?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -772,7 +714,7 @@
         {
           "id": "scn-club-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Jordan says: “Not at all. Lots of members just use their phones.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -805,7 +747,7 @@
         {
           "id": "scn-club-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Jordan says: “Just write your email here, and we'll send you the details of our first meeting.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -833,37 +775,6 @@
           "evidenceLines": [
             5,
             5
-          ]
-        },
-        {
-          "id": "scn-club-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "photography",
-                "photo"
-              ],
-              [
-                "phone",
-                "camera"
-              ],
-              [
-                "trips",
-                "mountains"
-              ],
-              [
-                "email",
-                "sign up",
-                "join"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
           ]
         }
       ]
@@ -964,7 +875,7 @@
         {
           "id": "scn-lab-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Morgan says: “Good afternoon. You said in your email that something went wrong with the experiment?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -997,7 +908,7 @@
         {
           "id": "scn-lab-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Morgan says: “Interesting. Did you follow the procedure exactly as it's written?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1030,7 +941,7 @@
         {
           "id": "scn-lab-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Morgan says: “That could explain it. Did you measure the temperature at every stage?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1063,7 +974,7 @@
         {
           "id": "scn-lab-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Morgan says: “Then that's probably the reason. Do you have time to repeat that part this week?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1096,7 +1007,7 @@
         {
           "id": "scn-lab-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Dr Morgan says: “The lab is open until five on Thursday. Remember to record every reading this time.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1124,36 +1035,6 @@
           "evidenceLines": [
             5,
             5
-          ]
-        },
-        {
-          "id": "scn-lab-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "results",
-                "experiment"
-              ],
-              [
-                "temperature",
-                "reading",
-                "measure"
-              ],
-              [
-                "repeat",
-                "again"
-              ],
-              [
-                "thursday"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
           ]
         }
       ]
@@ -1254,7 +1135,7 @@
         {
           "id": "scn-flat-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Alex says: “Hey, you said you wanted to talk about something?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1287,7 +1168,7 @@
         {
           "id": "scn-flat-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Alex says: “Oh, I know it's been a bit messy. I've been really busy with my project.” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1320,7 +1201,7 @@
         {
           "id": "scn-flat-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Alex says: “So what do you suggest?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1353,7 +1234,7 @@
         {
           "id": "scn-flat-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Alex says: “That sounds fair. But what if one of us is away for a weekend?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1386,7 +1267,7 @@
         {
           "id": "scn-flat-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Alex says: “OK, let's try it. Should we write it down somewhere?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1414,39 +1295,6 @@
           "evidenceLines": [
             5,
             5
-          ]
-        },
-        {
-          "id": "scn-flat-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "kitchen",
-                "clean"
-              ],
-              [
-                "turns",
-                "week",
-                "each"
-              ],
-              [
-                "away",
-                "swap",
-                "cover"
-              ],
-              [
-                "list",
-                "fridge",
-                "write"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
           ]
         }
       ]
@@ -1547,7 +1395,7 @@
         {
           "id": "scn-research-r1",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Professor Hughes says: “So, have you settled on a topic for your dissertation?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1580,7 +1428,7 @@
         {
           "id": "scn-research-r2",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Professor Hughes says: “That's a big area. What aspect interests you most?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1613,7 +1461,7 @@
         {
           "id": "scn-research-r3",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Professor Hughes says: “Good, that's more focused. How would you gather evidence?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1646,7 +1494,7 @@
         {
           "id": "scn-research-r4",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Professor Hughes says: “Two towns is manageable. Do you anticipate any difficulties?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1679,7 +1527,7 @@
         {
           "id": "scn-research-r5",
           "engine": "MULTIPLE_CHOICE",
-          "prompt": "Listen and respond: choose the best reply.",
+          "prompt": "Professor Hughes says: “Then contact the editors early. Could you send me a one-page proposal by the end of the month?” Choose the best reply.",
           "options": [
             {
               "id": "a",
@@ -1708,40 +1556,66 @@
             5,
             5
           ]
-        },
-        {
-          "id": "scn-research-s",
-          "engine": "WRITTEN_RESPONSE",
-          "prompt": "Summarize the conversation you just had in 75 seconds. Write who you spoke to, what the problem or plan was, and what you agreed.",
-          "key": {
-            "slots": [
-              [
-                "social media",
-                "online"
-              ],
-              [
-                "local news",
-                "newspapers"
-              ],
-              [
-                "two towns",
-                "compare",
-                "readership"
-              ],
-              [
-                "proposal",
-                "editors"
-              ]
-            ]
-          },
-          "explanation": "A good summary names the situation, the main point of the conversation and what was agreed at the end.",
-          "evidenceLines": [
-            0,
-            6
-          ]
         }
       ]
     }
   ],
-  "tests": []
+  "tests": [
+    {
+      "id": "scenario-practice-01",
+      "exam": "ielts_academic",
+      "title": "Conversation scenarios, set 1",
+      "kind": "mini",
+      "timeLimitSec": 1140,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "scn-library",
+          "title": "Studying for a test",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "scn-extension",
+          "title": "Asking for more time",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "scn-club",
+          "title": "Joining a club",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        }
+      ]
+    },
+    {
+      "id": "scenario-practice-02",
+      "exam": "ielts_academic",
+      "title": "Conversation scenarios, set 2",
+      "kind": "mini",
+      "timeLimitSec": 1140,
+      "formatVersion": "2026-12",
+      "parts": [
+        {
+          "passageId": "scn-lab",
+          "title": "A problem with the lab report",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "scn-flat",
+          "title": "Sharing a flat",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        },
+        {
+          "passageId": "scn-research",
+          "title": "Choosing a research topic",
+          "instructions": "Read the situation, listen to the conversation, then fill in the missing words.",
+          "replayLimit": 1
+        }
+      ]
+    }
+  ]
 }

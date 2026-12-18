@@ -1188,7 +1188,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-3",
+      "id": "ls-dictation-3",
       "taskType": "dictation",
       "title": "Type what you hear 3",
       "accent": "US",
@@ -1203,7 +1203,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-3-1",
+          "id": "ls-dictation-3-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1222,7 +1222,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-4",
+      "id": "ls-dictation-4",
       "taskType": "dictation",
       "title": "Type what you hear 4",
       "accent": "UK",
@@ -1237,7 +1237,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-4-1",
+          "id": "ls-dictation-4-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1256,7 +1256,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-5",
+      "id": "ls-dictation-5",
       "taskType": "dictation",
       "title": "Type what you hear 5",
       "accent": "US",
@@ -1271,7 +1271,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-5-1",
+          "id": "ls-dictation-5-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1290,7 +1290,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-6",
+      "id": "ls-dictation-6",
       "taskType": "dictation",
       "title": "Type what you hear 6",
       "accent": "UK",
@@ -1305,7 +1305,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-6-1",
+          "id": "ls-dictation-6-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1324,7 +1324,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-7",
+      "id": "ls-dictation-7",
       "taskType": "dictation",
       "title": "Type what you hear 7",
       "accent": "US",
@@ -1339,7 +1339,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-7-1",
+          "id": "ls-dictation-7-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1358,7 +1358,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-8",
+      "id": "ls-dictation-8",
       "taskType": "dictation",
       "title": "Type what you hear 8",
       "accent": "UK",
@@ -1373,7 +1373,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-8-1",
+          "id": "ls-dictation-8-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-9",
+      "id": "ls-dictation-9",
       "taskType": "dictation",
       "title": "Type what you hear 9",
       "accent": "US",
@@ -1407,7 +1407,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-9-1",
+          "id": "ls-dictation-9-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1426,7 +1426,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-10",
+      "id": "ls-dictation-10",
       "taskType": "dictation",
       "title": "Type what you hear 10",
       "accent": "UK",
@@ -1441,7 +1441,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-10-1",
+          "id": "ls-dictation-10-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-11",
+      "id": "ls-dictation-11",
       "taskType": "dictation",
       "title": "Type what you hear 11",
       "accent": "US",
@@ -1475,7 +1475,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-11-1",
+          "id": "ls-dictation-11-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-12",
+      "id": "ls-dictation-12",
       "taskType": "dictation",
       "title": "Type what you hear 12",
       "accent": "UK",
@@ -1509,7 +1509,7 @@
       ],
       "questions": [
         {
-          "id": "ls-det-dictation-12-1",
+          "id": "ls-dictation-12-1",
           "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {
@@ -2551,7 +2551,7 @@
       ]
     },
     {
-      "id": "det-listening-set-1-type-a",
+      "id": "dictation-set-1-a",
       "exam": "pte_academic",
       "title": "Write from dictation, set A",
       "kind": "mini",
@@ -2559,31 +2559,31 @@
       "formatVersion": "2026-11",
       "parts": [
         {
-          "passageId": "ls-det-dictation-3",
+          "passageId": "ls-dictation-3",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-4",
+          "passageId": "ls-dictation-4",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-5",
+          "passageId": "ls-dictation-5",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-6",
+          "passageId": "ls-dictation-6",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-7",
+          "passageId": "ls-dictation-7",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
@@ -2591,7 +2591,7 @@
       ]
     },
     {
-      "id": "det-listening-set-1-type-b",
+      "id": "dictation-set-1-b",
       "exam": "pte_academic",
       "title": "Write from dictation, set B",
       "kind": "mini",
@@ -2599,31 +2599,31 @@
       "formatVersion": "2026-11",
       "parts": [
         {
-          "passageId": "ls-det-dictation-8",
+          "passageId": "ls-dictation-8",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-9",
+          "passageId": "ls-dictation-9",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-10",
+          "passageId": "ls-dictation-10",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-11",
+          "passageId": "ls-dictation-11",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3
         },
         {
-          "passageId": "ls-det-dictation-12",
+          "passageId": "ls-dictation-12",
           "title": "Listen and type",
           "instructions": "Type the sentence you hear. You can listen up to three times.",
           "replayLimit": 3

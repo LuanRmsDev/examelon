@@ -163,7 +163,8 @@ object TaskTypes {
         // Listening tests
         "listen_comprehension" to t("Conversations and talks", "Listen to a conversation or a talk and answer questions."),
         "choose_response" to t("Choose the response", "Hear a question or remark and pick the best reply."),
-        "conversation_scenario" to t("Conversation scenarios", "Follow a conversation and choose what to say."),
+        "conversation_scenario" to t("Conversation scenarios", "Read a situation, listen to the conversation and fill in what you heard."),
+        "write_about_photo" to t("Write about a photo", "Look at a photo and write sentences that describe it."),
         "photo_description" to t("Photo descriptions", "Look at a photo and pick the sentence that describes it."),
         "cambridge_listening_matching" to t("Match the speakers", "Hear several speakers and match each one to what they say."),
         "cambridge_sentence_completion" to t("Complete the sentences", "Listen and complete sentences with words you hear."),
@@ -211,8 +212,8 @@ object TaskTypes {
             "pte_summarize_written_text",
         ),
         LISTENING to listOf(
-            "listen_comprehension", "choose_response", "dictation", "conversation_scenario", "photo_description", "cambridge_listening_matching",
-            "cambridge_sentence_completion", "pte_correct_summary", "pte_describe_image", "pte_group_discussion", "pte_incorrect_words",
+            "listen_comprehension", "choose_response", "dictation", "conversation_scenario", "photo_description", "write_about_photo",
+            "cambridge_listening_matching", "cambridge_sentence_completion", "pte_correct_summary", "pte_describe_image", "pte_group_discussion", "pte_incorrect_words",
             "pte_listening_gaps", "pte_listening_multiple", "pte_missing_word", "pte_retell_lecture", "pte_short_question", "pte_spoken_text",
         ),
     )
