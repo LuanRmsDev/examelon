@@ -115,7 +115,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-1",
+      "id": "ls-dictation-1",
       "taskType": "dictation",
       "title": "Type what you hear 1",
       "accent": "US",
@@ -124,7 +124,7 @@
       "transcript": [{"text": "The library closes early on Friday evenings."}],
       "questions": [
         {
-          "id": "ls-det-dictation-1-1", "engine": "DICTATION",
+          "id": "ls-dictation-1-1", "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {"slots": [["The library closes early on Friday evenings."]]},
           "explanation": "Listen for the verb closes and the plural evenings. Spelling and capital letters do not change your score.",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "id": "ls-det-dictation-2",
+      "id": "ls-dictation-2",
       "taskType": "dictation",
       "title": "Type what you hear 2",
       "accent": "UK",
@@ -142,7 +142,7 @@
       "transcript": [{"text": "Passengers are advised to arrive at the station thirty minutes before departure."}],
       "questions": [
         {
-          "id": "ls-det-dictation-2-1", "engine": "DICTATION",
+          "id": "ls-dictation-2-1", "engine": "DICTATION",
           "prompt": "Type the sentence you hear.",
           "key": {"slots": [["Passengers are advised to arrive at the station thirty minutes before departure."]]},
           "explanation": "Notice are advised to, followed by the infinitive arrive, and the number thirty.",
@@ -169,12 +169,12 @@
       ]
     },
     {
-      "id": "det-listening-sample-1", "exam": "pte_academic", "kind": "mini", "timeLimitSec": 240,
+      "id": "dictation-sample-1", "exam": "pte_academic", "kind": "mini", "timeLimitSec": 240,
       "title": "Write from dictation, sample",
       "formatVersion": "2026-11",
       "parts": [
-        {"passageId": "ls-det-dictation-1", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3},
-        {"passageId": "ls-det-dictation-2", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3}
+        {"passageId": "ls-dictation-1", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3},
+        {"passageId": "ls-dictation-2", "title": "Listen and type", "instructions": "Type the sentence you hear. You can listen up to three times.", "replayLimit": 3}
       ]
     }
   ]

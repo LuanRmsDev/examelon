@@ -2,7 +2,7 @@
   "passages": [
     {
       "id": "photo-vegetable-basket",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Vegetable basket",
       "accent": "US",
       "cefrLevel": "A2",
@@ -53,7 +53,7 @@
     },
     {
       "id": "photo-flower-bicycle",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Flower bicycle",
       "accent": "US",
       "cefrLevel": "A2",
@@ -106,7 +106,7 @@
     },
     {
       "id": "photo-reading-room",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Reading room",
       "accent": "US",
       "cefrLevel": "B1",
@@ -164,7 +164,7 @@
     },
     {
       "id": "photo-breakfast-table",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Breakfast table",
       "accent": "US",
       "cefrLevel": "B1",
@@ -220,7 +220,7 @@
     },
     {
       "id": "photo-mountain-lake",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Mountain lake",
       "accent": "US",
       "cefrLevel": "B1",
@@ -274,7 +274,7 @@
     },
     {
       "id": "photo-snowy-cabin",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Snowy cabin",
       "accent": "US",
       "cefrLevel": "B2",
@@ -331,7 +331,7 @@
     },
     {
       "id": "photo-beach-bicycles",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Beach bicycles",
       "accent": "US",
       "cefrLevel": "A2",
@@ -388,7 +388,7 @@
     },
     {
       "id": "photo-family-kitchen",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Family kitchen",
       "accent": "US",
       "cefrLevel": "B2",
@@ -443,7 +443,7 @@
     },
     {
       "id": "photo-beach-snack",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Beach snack",
       "accent": "US",
       "cefrLevel": "A2",
@@ -498,7 +498,7 @@
     },
     {
       "id": "photo-harbour-town",
-      "taskType": "photo_description",
+      "taskType": "write_about_photo",
       "title": "Harbour town",
       "accent": "US",
       "cefrLevel": "C1",
